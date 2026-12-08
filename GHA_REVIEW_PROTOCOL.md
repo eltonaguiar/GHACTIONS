@@ -251,9 +251,19 @@ without a class; the "upstream" bucket quotes its evidence.
 **Phase 3 — Defect repair.** Work the repo-defect bucket by blast radius, not by
 count: a failure in a scheduled writer that commits data outranks 40 warnings in
 an optional enrichment path. Each fix ships with its validation run (§5).
-Current known defect cluster: `module_not_found` in four scheduled workflows
-(`torontoevent-backtest-and-deploy`, `alpha-engine-fast`, `deploy-riseoftheclaw`,
-`torontoevent-deploy-riseoftheclaw`), all from a shared import-path bug class.
+
+The refreshed `module_not_found` set (72 findings, 2026-12-08) is not one bug —
+it splits into two fixes with different owners:
+
+| Missing module | Hits | Likely cause | Class |
+|---|---|---|---|
+| `transaction_costs` | 20 | repo package, warning only ("using defaults") | import path / silent degradation |
+| `fredapi`, `pandas_datareader`, `pymysql`, `sklearn`, `requests` | 28 | third-party package not installed in the job | dependency declaration |
+| `paper_trading`, `audit_trail`, `incubator` | 13 | repo package executed as a script (no parent package) | import path |
+
+The third-party group is fixed by declaring the dependency (or by making the
+optional path say so); the repo-package group by the `sys.path` insert described
+in §5.2. Treating them as one cluster is how a fix "works" and changes nothing.
 
 **Phase 4 — Silent-failure audit.** Enumerate every `continue-on-error: true` and
 `|| true`; classify each as optional-by-design or masked-required; add the runtime
