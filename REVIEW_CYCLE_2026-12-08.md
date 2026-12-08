@@ -14,7 +14,12 @@ not superseded here — read them alongside this one:
 [FULL_AUDIT_APPROACH_2026-12-08.md](FULL_AUDIT_APPROACH_2026-12-08.md) (coverage
 denominator: 421 YAML paths, 3,317 readable logs, 886 missing) and
 [TRACKING_AND_LOG_EXTRACTION.md](TRACKING_AND_LOG_EXTRACTION.md) (reviewed-flag
-columns, dedupe key, log layout, API budgeting, alerting). Where this document
+columns, dedupe key, log layout, API budgeting, alerting).
+A third, [REVIEW_CYCLE_2026-12-08_EVIDENCE.md](REVIEW_CYCLE_2026-12-08_EVIDENCE.md), holds the
+measurement log behind this one: the 434-workflow `branch=main` census (383 green / 8 red / 4 cancelled / 18
+never-ran, **zero YAML drift** since the 20:21Z cut), the finding that **834 of 862 tracker findings sit in runs
+that succeeded**, the empty `steps[]` column that makes masked failures undetectable, and the ci-tests queue
+starvation measurement. Where this document
 gives a different number, it is the same measurement taken at a different scope,
 and the scope is named:
 
