@@ -80,13 +80,13 @@ Show operational status separately: unreviewed, claimed, collecting, reviewed, v
 
 ## Review identity and end-to-end checks
 
-A review is reusable only for the same repository, workflow identity, YAML SHA, run/attempt set and review-rules version. Record agent/provider identity and cited evidence, not unsupported model assertions.
+A review is reusable only for the same repository, workflow identity, YAML SHA, referenced script/action revisions, run/attempt set and review-rules version. Record agent/provider identity and cited evidence, not unsupported model assertions.
 
 Check triggers, cron cadence, runner/queue behavior, dependencies, required inputs, masked errors, output freshness/schema, publication and downstream consumers. A green badge does not establish any of these.
 
 Distinguish **no retained runs observed** from a proven **never ran** claim. Derive staleness from expected triggers/cadence and observed activity; do not label quiet manual/reusable workflows broken merely because they lack independent runs.
 
-Never mark a fix verified until fresh execution shows both the failure gone and the required effect present. Preserve old reviews; changed YAML, new runs or regressions invalidate only the applicable current verdict.
+Never mark a fix verified until fresh execution shows both the failure gone and the required effect present. Preserve old reviews; changed YAML or referenced code, new runs or regressions invalidate only the applicable current verdict.
 
 ## Parallel Windows/Linux agents and FREELLM
 
