@@ -316,6 +316,46 @@ workflow lists for ~15, logs never change after a run completes. Serve stale dat
 with an explicit "last refreshed" timestamp rather than burning quota to refresh
 something that has not changed.
 
+### 7.1 Conditional extraction: do not re-download a log you already have
+
+Log collection is the expensive part (one call for the jobs page plus one per run
+for the zip). Before fetching, decide with a fingerprint, not with a guess.
+
+A run is **reusable** — skip jobs page, skip zip, zero calls — only when all hold:
+
+1. it is stored `completed` (an in-progress run has no final artefact; fetching one
+   buys a redirect or a 404);
+2. the incoming `run_attempt` equals the stored `run_attempt`;
+3. it has jobs recorded and **every** job has its stored log text.
+
+The correction that matters: **`run_attempt` is the rerun key, not `run_id`.** A
+rerun keeps the `run_id` and bumps the attempt, and the new attempt writes new
+logs. A cache keyed on `run_id` alone silently freezes the superseded attempt's
+findings for ever.
+
+Second correction, found by writing the test: compare **before** the metadata
+upsert. Checking after it compares the new attempt against itself, so the rerun
+case never triggers and the bug looks fixed.
+
+Rules that keep it honest:
+
+- a run with any missing log is **retried**, never frozen as done (expired upstream
+  logs, split zips, interrupted passes);
+- re-mining stored logs with new patterns costs **zero** calls — pattern work never
+  justifies a re-download;
+- a `--force` flag exists for the case where the stored text must be refetched
+  deliberately; automation must not use it.
+
+Measured on 420 workflows / 823 runs in the window, real database, real code,
+stubbed transport: **2,066 calls → 618 (−70%)**, and the baseline model reproduces
+the observed 2,071-call pass within five calls. Tests: 9, covering the fresh
+matrix, rerun invalidation, partial-log retry, in-progress runs and `--force`.
+
+An error-signature cache (hash the normalised failure text, reuse analysis across
+runs) is a different optimisation and was deliberately **not** built here: findings
+are already stored per job and re-mining is free, so a second hash layer would add
+a schema and a second source of truth without removing an API call.
+
 ## 8. Multi-agent protocol (one writer, many readers)
 
 Several agents work the same repository. SQLite is many-readers/one-writer, and
