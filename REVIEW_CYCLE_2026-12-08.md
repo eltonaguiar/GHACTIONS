@@ -1,7 +1,8 @@
 # Review cycle 2026-12-08 — what was done, what was learned, what to change
 
-Target: `eltonaguiar/findtorontoevents_antigravity.ca` (441 files in
-`.github/workflows/`, 420 of them `*.yml`). Cut-off of the numbers below:
+Target: `eltonaguiar/findtorontoevents_antigravity.ca` (442 files under
+`.github/workflows/` on `main`: 421 `*.yml`, of which 2 are `_`-prefixed
+templates, plus 15 `*.yml.disabled` and 6 `*.yml.retired`/`.draft`). Cut-off of the numbers below:
 **2026-12-08T20:21Z** (tracker `last_run`), API probes between 20:55Z and 21:03Z.
 
 This is a cycle log, not a rewrite of the method. The method lives in
@@ -119,8 +120,9 @@ Tracker snapshot, 438 workflow rows / 3,700 runs / 4,203 job rows:
 | Signal | Value |
 |---|---|
 | Workflow rows in the tracker | 438 |
-| `*.yml` files in the checkout | 420 (+15 `*.yml.disabled`, 2 `_template`) |
-| Rows with no file in the current checkout | 18 |
+| `*.yml` files on `main` | 421 (+15 `*.yml.disabled`, 6 `*.yml.retired`/`.draft`, 2 `_` templates among the 421) |
+| Rows that are **GitHub-managed dynamic workflows** (no file by design) | 4 — `pages-build-deployment`, `copilot`, `update-graph`, `dependabot-updates` |
+| Rows whose file no longer exists on `main` | 13 (10 deleted, 3 renamed to `*.yml.disabled`) |
 | Rows with no `schedule:` | 95 |
 | `state=disabled_manually` | 13 · 3 rows have no state at all |
 | Runs in window | 3,700 (3,667 attempt 1, 20 attempt 2, 13 attempt 3) |
@@ -378,16 +380,20 @@ ALTER TABLE workflows ADD COLUMN stale_threshold_sec INTEGER;  -- 2 x interval, 
 ### 4.3 A distinct-state table, so non-running workflows stop polluting "no recent run"
 
 Measured pollution in this snapshot: 95 rows with no `schedule:`, 13
-`disabled_manually`, 3 with no state, 15 `*.yml.disabled` files, 2 `_template`
-files, 18 rows whose file no longer exists. All of them currently answer "no
-recent run", which reads like a defect and is not one.
+`disabled_manually`, 3 with no state, 15 `*.yml.disabled` and 6
+`*.yml.retired`/`.draft` files, 2 `_` templates, 13 rows whose file no longer
+exists on `main`, and 4 rows that are **GitHub-managed dynamic workflows with no
+file at all** (`pages-build-deployment`, `copilot`, `update-graph`,
+`dependabot-updates`). That last group can never be linted, reviewed or fixed
+from the repository — it needs its own state, not a place in a failure list. All
+of the rest currently answer "no recent run", which reads like a defect and is not one.
 
 ```sql
 CREATE TABLE workflow_state (
   path        TEXT PRIMARY KEY,
   state       TEXT NOT NULL CHECK (state IN
               ('active','disabled_manually','disabled_file','template',
-               'retired','unregistered','no_runs_yet')),
+               'retired','unregistered','dynamic','no_runs_yet')),
   reason      TEXT,          -- "*.yml.disabled", "no schedule:", "file deleted 2026-12-07"
   since       TEXT,          -- when this state was first observed
   source      TEXT NOT NULL, -- 'api' | 'checkout' | 'both'
@@ -402,8 +408,10 @@ Derivation rules:
 | file present, registered in `/actions/workflows`, `state=active` | `active` |
 | file present, not in the API list | **`unregistered`** (YAML rejected — see §3.2) |
 | file name ends `.yml.disabled` | `disabled_file` |
+| file name ends `.yml.retired` / `.draft` | `retired` |
 | file name starts `_` | `template` |
 | file gone, rows remain | `retired` |
+| registered, no file, created by a GitHub app | **`dynamic`** (never reviewable from the repo) |
 | registered but no runs in window | `no_runs_yet` |
 
 Only `active` and `no_runs_yet` belong in a "workflow did not run" report.
@@ -509,6 +517,13 @@ would collapse 3 real lines into 1.
 - **Whether `gh run list` ever omits a run that the API returns.** Not proven
   either way in this cycle; the verified statement is narrower — a "failure"
   query returns none of the 32 `startup_failure` runs.
+- **The four GitHub-managed dynamic workflows** (`pages-build-deployment`,
+  `copilot`, `update-graph`, `dependabot-updates`). They have runs but no file,
+  so nothing in this repository can review or fix them; they need an explicit
+  `dynamic` state rather than a place in a "did not run" list.
+- **Workflow rows for files deleted from `main`** (13 of them). Their red rows
+  can never clear, and no run will ever change their conclusion. Deleting the
+  rows is the fix, not re-running anything.
 
 ## 6. Reproduce
 

@@ -10,7 +10,7 @@ dispatch a bunch of agents, and use /worthlesspieceofshitbrowser  or /worthlessp
 
 # GHACTIONS
 
-Reviewing and repairing GitHub Actions in a repository with **420 workflows**, where
+Reviewing and repairing GitHub Actions in a repository with **421 workflows**, where
 manual PR review stopped being feasible a long time ago.
 
 This repo holds the method, not the data: how a job is reviewed, what counts as
