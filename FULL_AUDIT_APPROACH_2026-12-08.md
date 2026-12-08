@@ -302,9 +302,16 @@ Fresh **main** workflow-lint run `48173799953` also completed successfully:
 420 files linted, 12 queue-contract tests and 9 pin-floor tests passed. The stale
 exemption correction is therefore verified on main, not only in PR checks.
 
-**Verification boundary:** full installed Genome execution, quality output,
-promotion and publication are being monitored in automatically triggered main
-run `48173799749` and are not yet claimed here. Peer PR #1661 overlaps the Genome runtime change; it must re-check
+**Genome runtime proof on main:** run `48173799749`, job `147860310908`,
+passed Python setup, dependency installation, DNA permutation and backtesting.
+Its data-collection job also passed. The original NumPy/Python install blocker
+is therefore fixed in actual GitHub execution, not just the local resolver.
+
+**Verification boundary:** final registry update, quality output, promotion and
+publication were not observed to completion. The watcher hit shared REST quota
+HTTP 403 at 22:23:53 UTC; that is a monitoring failure, **not a workflow failure
+conclusion**. The quota-free public page rendered no annotations, which likewise
+does not prove success. Peer PR #1661 overlaps the Genome runtime change; it must re-check
 its diff against the merged correction rather than land conflicting copies blindly.
 
 ETF forward tracking has a new successful run (`48168581966`), so its old failure
