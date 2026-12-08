@@ -17,7 +17,7 @@ dispatch a bunch of agents, and use /worthlesspieceofshitbrowser  or /worthlessp
 > semantic end-to-end review are **not complete**. The earlier counts below are
 > historical collection figures, not the current coverage denominator.
 
-Reviewing and repairing GitHub Actions in a repository with **420 workflows**, where
+Reviewing and repairing GitHub Actions in a repository with **421 workflows**, where
 manual PR review stopped being feasible a long time ago.
 
 This repo holds the method, not the data: how a job is reviewed, what counts as
@@ -27,6 +27,13 @@ before it is called fixed.
 > **Full method:** [GHA_REVIEW_PROTOCOL.md](GHA_REVIEW_PROTOCOL.md) — the review
 > protocol, the coverage plan, the fix lifecycle (including the mandatory
 > validation run), the API-budget playbook and the ELI5 glossary.
+>
+> **Five-minute procedure:** [JOB_REVIEW_5_MIN.md](JOB_REVIEW_5_MIN.md) — the
+> one-screen checklist, plus the traps that cost the most time.
+>
+> **Latest cycle log:** [REVIEW_CYCLE_2026-12-08.md](REVIEW_CYCLE_2026-12-08.md) —
+> the method as actually executed, the measured API behaviour (filters that lie,
+> routes by cost, attempts), and the tracking changes to build.
 >
 > Earlier brainstorm notes are kept in [README.old.md](README.old.md). They were
 > useful as a checklist of ideas (CODEOWNERS, actionlint, runner allow-lists,
