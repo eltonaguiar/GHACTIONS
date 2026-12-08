@@ -268,3 +268,36 @@ SELECT kind, COUNT(*) FROM audit_gaps GROUP BY kind;
 Filter by `pass_id` when multiple passes have been merged. A readable local log
 is not, by itself, proof that the upstream archive was complete or that the
 workflow's intended effect occurred.
+
+## 8. Repair follow-up: fresh checks changed the plan
+
+[Target PR #1660](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/pull/1660)
+contains two bounded corrections:
+
+1. **DNA Genome dependency install:** run `48168663555` could not install
+   `numpy>=2.5.5` on Python 3.11. Both jobs that install the Genome manifest now
+   use Python 3.12, with their cache keyed on that manifest. Python 3.11 resolution
+   reproduces the failure; the complete manifest resolves on local Python 3.12,
+   and numerical wheels resolve for GitHub-hosted x86_64. Trading logic, schedules
+   and promotion gates are unchanged.
+2. **Workflow-lint's stale queue exemption:** fresh PR run `48172078816` passed
+   structural lint but failed the strict contract test because `ci-tests.yml`
+   remained exempted after its `concurrency.queue` was removed. Removing only
+   the obsolete three-line exemption changes the existing test result from
+   1 failed/11 passed to **12 passed**. Full-workflow structural actionlint passes;
+   no assertion, global ignore or queue behavior was weakened.
+
+Independent source reviewers quoted the original runtime blocks and exemption
+before reviewing each correction. The findings and validation limits are recorded
+in the peer SQLite `audit_repairs` table and retained COMS notes. Standard owner
+merge does not automatically adopt that table; an owner receipt is still required.
+
+**Verification boundary:** local resolver/static/contract checks pass. Fresh
+GitHub checks for the corrected PR are monitored separately. Full installed
+Genome execution, quality output, promotion and publication require a post-merge
+run and are not claimed here. Peer PR #1661 overlaps the Genome runtime change;
+merge order must be coordinated rather than landing conflicting copies blindly.
+
+ETF forward tracking has a new successful run (`48168581966`), so its old failure
+was not patched again. DB Freshness Guardian's `status_standardization` missing
+timestamp remains enforced and unresolved, not relabelled healthy.
