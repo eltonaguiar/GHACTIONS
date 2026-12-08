@@ -10,6 +10,13 @@ dispatch a bunch of agents, and use /worthlesspieceofshitbrowser  or /worthlessp
 
 # GHACTIONS
 
+> **2026-12-08 full-audit approach:** [Coverage, full-log extraction, SQLite
+> integration and efficiency](FULL_AUDIT_APPROACH_2026-12-08.md).
+> A later consistent snapshot contains 421 current YAML paths, 4,203 stored jobs,
+> 3,317 readable local logs and 886 missing logs. Full historical extraction and
+> semantic end-to-end review are **not complete**. The earlier counts below are
+> historical collection figures, not the current coverage denominator.
+
 Reviewing and repairing GitHub Actions in a repository with **420 workflows**, where
 manual PR review stopped being feasible a long time ago.
 
@@ -41,7 +48,7 @@ caught `FileNotFoundError` and returned an empty list.
 So the review never reads conclusions alone. It reads **the log text**, stores it,
 and mines it. Conclusions are metadata; the log is the evidence.
 
-## What is tracked today
+## Earlier collection baseline
 
 Measured on the target repository, 2026-12-08 (latest full collection pass):
 
