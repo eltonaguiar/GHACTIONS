@@ -7,6 +7,11 @@ This document is the method. It is written so that someone who has never seen th
 repository can review a job, decide whether it is broken, fix it, and prove the
 fix — without guessing, and without leaking a credential.
 
+The figures and completed collection phases below describe the earlier latest-N
+snapshot, not an exhaustive history audit. See the
+[2026-12-08 full-audit approach](FULL_AUDIT_APPROACH_2026-12-08.md) for the later
+measured coverage, unresolved gaps and stricter completion gate.
+
 Contents
 
 1. [Why conclusions are not evidence](#1-why-conclusions-are-not-evidence)
@@ -299,17 +304,20 @@ passes per hour is not possible; so the ordering matters:
 
 1. **Re-mine locally first.** Pattern work over already-collected logs costs zero
    API calls. Do not re-collect to test a new regex.
-2. **GraphQL for nested data.** One query can return workflows → runs → jobs →
-   steps, instead of an N+1 REST walk. Always read `rateLimit { remaining cost
-   resetAt }` in the same request and refuse to start a query you cannot afford.
-3. **REST for single-resource actions.** Rerun a job, cancel a run, read one log.
+2. **REST for Actions metadata and logs.** Paginate workflows/runs/jobs and fetch
+   one archive per run attempt, reusing immutable evidence. GraphQL must not be
+   assumed to expose the workflow → run → job → step tree: verify schema support
+   and a real query before proposing it for any related resource.
+3. **Targeted operations only when authorized.** Rerun a job, cancel a run or read
+   a missing job log; do not confuse audit collection with remediation authority.
 4. **Browser (CDP / chrome-devtools-mcp) only as a last resort**, for reading the
    UI when both quotas are gone. It is fragile (selectors change), it costs human
    attention when GitHub challenges the session, and automated access to
    github.com is governed by GitHub's terms — so it is for internal, incidental
    unblocking, never for bulk crawling.
-5. **The durable fix is push, not poll**: `workflow_run` / `workflow_job` webhooks
-   remove the polling cost entirely.
+5. **Completion-driven capture reduces polling**: `workflow_run` or authenticated
+   webhook delivery can enqueue completed runs. Metadata/log requests and a
+   reconciliation poll are still required; event delivery does not make capture free.
 
 Caching rule regardless of transport: run status is fresh for a couple of minutes,
 workflow lists for ~15, logs never change after a run completes. Serve stale data

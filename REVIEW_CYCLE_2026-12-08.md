@@ -9,6 +9,23 @@ This is a cycle log, not a rewrite of the method. The method lives in
 [GHA_REVIEW_PROTOCOL.md](GHA_REVIEW_PROTOCOL.md); the one-screen procedure that
 came out of this cycle is [JOB_REVIEW_5_MIN.md](JOB_REVIEW_5_MIN.md).
 
+**Sibling documents.** Two other write-ups landed on `main` the same day and are
+not superseded here — read them alongside this one:
+[FULL_AUDIT_APPROACH_2026-12-08.md](FULL_AUDIT_APPROACH_2026-12-08.md) (coverage
+denominator: 421 YAML paths, 3,317 readable logs, 886 missing) and
+[TRACKING_AND_LOG_EXTRACTION.md](TRACKING_AND_LOG_EXTRACTION.md) (reviewed-flag
+columns, dedupe key, log layout, API budgeting, alerting). Where this document
+gives a different number, it is the same measurement taken at a different scope,
+and the scope is named:
+
+- `startup_failure`: 8 runs in the 2026-12-07T19:11–19:24Z window (the incident),
+  **32 repository-wide** (§3.2) — the incident is one night, the class is not.
+- workflow files: 421 `*.yml` on `main`, plus 15 `*.yml.disabled` and 6
+  `*.yml.retired`/`.draft` that are not workflows (§2).
+- `TRACKING_AND_LOG_EXTRACTION.md` item 2 (a `UNIQUE` dedupe key so a recurring
+  failure keeps one row **with a count**) and §4.4 here are the same defect seen
+  from two sides: dedupe without an `occurrences` column loses the count.
+
 Every number here came from a command in [§6](#6-reproduce) or from the tracker
 snapshot named there. Where a claim that circulated this cycle did **not**
 survive measurement, it is marked **[correction]** and the measured shape is
