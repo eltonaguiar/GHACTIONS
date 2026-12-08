@@ -21,6 +21,13 @@ before it is called fixed.
 > protocol, the coverage plan, the fix lifecycle (including the mandatory
 > validation run), the API-budget playbook and the ELI5 glossary.
 >
+> **Five-minute procedure:** [JOB_REVIEW_5_MIN.md](JOB_REVIEW_5_MIN.md) — the
+> one-screen checklist, plus the traps that cost the most time.
+>
+> **Latest cycle log:** [REVIEW_CYCLE_2026-12-08.md](REVIEW_CYCLE_2026-12-08.md) —
+> the method as actually executed, the measured API behaviour (filters that lie,
+> routes by cost, attempts), and the tracking changes to build.
+>
 > Earlier brainstorm notes are kept in [README.old.md](README.old.md). They were
 > useful as a checklist of ideas (CODEOWNERS, actionlint, runner allow-lists,
 > canary steps) and several of those ideas are now folded into the protocol; the
