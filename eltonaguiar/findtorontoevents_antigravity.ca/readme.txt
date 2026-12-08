@@ -1,5 +1,3 @@
-eltonaguiar/findtorontoevents_antigravity.ca
-============================================
 
 Repo under review : https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Corpus repo       : https://github.com/eltonaguiar/GHACTIONS

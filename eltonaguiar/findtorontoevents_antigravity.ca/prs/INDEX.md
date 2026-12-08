@@ -1,0 +1,40 @@
+# Open PRs — eltonaguiar/findtorontoevents_antigravity.ca
+
+- #1549 | feat: box-local model routing + promotion pre-flight, and wh | eltonaguiar | mergeable=UNKNOWN | review= | +13150/-181 | 2026-12-08
+- #1567 | fix(hub): classify the last two status-less exits in reclass | eltonaguiar | mergeable=UNKNOWN | review= | +1118/-68 | 2026-12-08
+- #1572 | fix(hub): cluster on entry_date - 24 rows lost their t to a  | eltonaguiar | mergeable=UNKNOWN | review= | +206371/-166087 | 2026-12-08
+- #1618 | fix(prereg): the Bonferroni denominator comes from the regis | eltonaguiar | mergeable=UNKNOWN | review= | +1335/-39 | 2026-12-08
+- #1620 | fix(f821): np missing from the pick publisher, three htf_con | eltonaguiar | mergeable=UNKNOWN | review= | +2612/-16 | 2026-12-08
+- #1634 | GHA tracker: re-mine findings when a workflow file changes;  | eltonaguiar | mergeable=UNKNOWN | review= | +1021/-72 | 2026-12-08
+- #1646 | fix(gha-tracker): stop counting echoed script, intentional o | eltonaguiar | mergeable=UNKNOWN | review= | +565/-48 | 2026-12-08
+- #1647 | fix(gha): put the repo root on sys.path for `python path/to/ | eltonaguiar | mergeable=UNKNOWN | review= | +830/-14 | 2026-12-08
+- #1648 | feat(tools): fan-out triage for the 68 silent GHA findings + | eltonaguiar | mergeable=UNKNOWN | review= | +6048/-0 | 2026-12-08
+- #1649 | fix(symbols): one verified normaliser for the whole yfinance | eltonaguiar | mergeable=UNKNOWN | review= | +893/-188 | 2026-12-08
+- #1652 | tools: clear 339 workflows from cached logs; fix the BOND FR | eltonaguiar | mergeable=UNKNOWN | review= | +5699/-1 | 2026-12-08
+- #1656 | fix(ci): green ci-tests.yml — DSR baseline audited against m | eltonaguiar | mergeable=UNKNOWN | review= | +251/-10 | 2026-12-08
+- #1657 | fix(security): scrub committed keys/passwords + un-blind the | eltonaguiar | mergeable=UNKNOWN | review= | +491/-54 | 2026-12-08
+- #1661 | fix(p1): genome jobs on py3.12; describe non-canonical statu | eltonaguiar | mergeable=UNKNOWN | review= | +207/-8 | 2026-12-08
+- #1664 | census: "latest run" is read from any branch, so 6 of 12 ACT | eltonaguiar | mergeable=UNKNOWN | review= | +256/-7 | 2026-12-08
+- #1666 | fix(master-picks): health embed degrades to n/a instead of T | eltonaguiar | mergeable=UNKNOWN | review= | +1170/-97 | 2026-12-08
+- #1667 | chore(gha): stop dead-script workflows from no-op'ing silent | eltonaguiar | mergeable=UNKNOWN | review= | +237/-710 | 2026-12-08
+- #1668 | gha-tracker: capture logs for jobs whose name contains '/',  | eltonaguiar | mergeable=UNKNOWN | review= | +154/-17 | 2026-12-08
+- #1670 | fix(gha): wave 2 — missing_file, asset_class_mismatch, money | eltonaguiar | mergeable=UNKNOWN | review= | +321/-40 | 2026-12-08
+- #1671 | fix(gha): wave 3 — fix 5 scheduled silent defects (predictio | eltonaguiar | mergeable=UNKNOWN | review= | +90/-10 | 2026-12-08
+- #1672 | fix(gha): add repo-root sys.path and PYTHONPATH for hyro-dai | eltonaguiar | mergeable=UNKNOWN | review= | +25/-0 | 2026-12-08
+- #1673 | chore(gha): schedule hygiene — retire 2 dead crons, archive  | eltonaguiar | mergeable=UNKNOWN | review= | +57/-9 | 2026-12-08
+- #1674 | fix(gha-tracker): extract top-level job logs and retry pream | eltonaguiar | mergeable=UNKNOWN | review= | +77/-6 | 2026-12-08
+- #1675 | fix(gha): wire COINGECKO_API_KEY, avoid Bybit Cloudflare 403 | eltonaguiar | mergeable=UNKNOWN | review= | +51/-9 | 2026-12-08
+- #1676 | fix(gha): declare missing pymysql and yfinance deps uncovere | eltonaguiar | mergeable=UNKNOWN | review= | +19/-4 | 2026-12-08
+- #1681 | fix(gha): bound the forward-tracker commit step - it hung in | eltonaguiar | mergeable=UNKNOWN | review= | +414/-27 | 2026-12-08
+- #1683 | fix(gha): validate cached log artifacts before skipping coll | eltonaguiar | mergeable=UNKNOWN | review= | +166/-6 | 2026-12-08
+- #1688 | fix(gha): workflow-level PYTHONPATH for the 13 remaining rep | eltonaguiar | mergeable=UNKNOWN | review= | +537/-0 | 2026-12-08
+- #1689 | docs(gha): final 2026-12-08 review state from a fresh 22:47Z | eltonaguiar | mergeable=UNKNOWN | review= | +88/-0 | 2026-12-08
+- #1691 | ci: least-privilege permissions on 49 workflows | eltonaguiar | mergeable=UNKNOWN | review= | +256/-2 | 2026-12-08
+- #1692 | ci: raise backfill and signal-recorder to the v7 action floo | eltonaguiar | mergeable=UNKNOWN | review= | +4/-4 | 2026-12-08
+- #1693 | fix(gha): unlock signal-engine's retrain cron and stop stock | eltonaguiar | mergeable=UNKNOWN | review= | +18/-6 | 2026-12-08
+- #1694 | test(ci): make the forward-progress horizon reproduce, and a | eltonaguiar | mergeable=UNKNOWN | review= | +11/-4 | 2026-12-08
+- #1697 | fix(resolver): emit canonical statuses (stop legacy WON) + c | eltonaguiar | mergeable=UNKNOWN | review= | +231/-40 | 2026-12-08
+- #1698 | fix(genome): save picks with a bare output filename | eltonaguiar | mergeable=UNKNOWN | review= | +63/-1 | 2026-12-08
+- #1701 | fix(multi-asset): DAX -> ^GDAXI, and annotate symbols that r | eltonaguiar | mergeable=UNKNOWN | review= | +84/-1 | 2026-12-08
+- #1702 | ci(tests): fix the blanket-red CI Tests fixtures (GITHUB_REF | eltonaguiar | mergeable=UNKNOWN | review= | +207/-4 | 2026-12-08
+- #1703 | fix(ci): stop two silent failures that matter (pick store, l | eltonaguiar | mergeable=UNKNOWN | review= | +97/-20 | 2026-12-08
