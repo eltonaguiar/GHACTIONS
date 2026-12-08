@@ -1,3 +1,5 @@
+> **IDEA (2026-12-08T23:40Z)** - parallel, claim-based review corpus: every workflow gets a folder with its evidence, every agent a claim. Design: [IDEA_2026-12-08T2340Z_parallel_gha_review_corpus.md](IDEA_2026-12-08T2340Z_parallel_gha_review_corpus.md) - scaffold: [eltonaguiar/findtorontoevents_antigravity.ca/](eltonaguiar/findtorontoevents_antigravity.ca/)
+
 --------------
 prompt example:"
 review the sqlite database (see COMS) and  dispatch some tasks specific to reviewing each github actions job under github.com/eltonaguiar/findtorontoevents_antigravity.ca 
@@ -133,3 +135,4 @@ reported without a validation run.** See
 - **Generated artefacts are labelled as such.** Data pages are snapshots with a
   timestamp, never hand-edited.
 - **One writer per database.** Readers copy and merge deltas.
+

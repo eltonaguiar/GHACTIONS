@@ -1,3 +1,6 @@
+> **IDEA (2026-12-08T23:40Z)** — a git-backed, claim-based review corpus so a fleet of
+> agents on Windows and Linux can review every workflow once, with evidence, without
+> re-spending the same GitHub quota. Design below; scaffold in this folder.
 # Design: a parallel, multi-agent, evidence-first GHA review corpus
 
 **Status:** proposal, 2026-12-09. Extends `GHA_REVIEW_PROTOCOL.md` and
@@ -344,3 +347,180 @@ material, not required reading.
 - **Redaction can miss.** The gitleaks gate is the backstop; anything it flags is not
   committed, and the workflow is marked `UNVERIFIABLE` (hash + summary only) rather than
   published.
+
+---
+
+# 11. Final feedback: the billing exports change the priority order
+
+**Added 2026-12-09 after reviewing nine Actions usage exports** (job/workflow minutes,
+runner and OS failure rates). These are the first *cost* data the review has had; every
+verdict up to now was correctness-only, and that turned out to be an incomplete lens.
+
+## 11.1 What the exports say
+
+Two windows are present (the second is roughly 2× the first — treat them as "recent" and
+"wider"):
+
+| Metric | Value |
+|---|---|
+| Workflows with usage | 387 (window B) |
+| Total minutes | **157,170** = **2,620 runner-hours** |
+| Failure-attributed waste | **11,772 min (7.5%)** |
+| Top 10 workflows | 41.3% of all minutes |
+| Workflows with 0 failures | 350 |
+| Workflows at ≥10% failure | 22 |
+| Workflows averaging >30 min/run | 8 |
+| Self-hosted share | 286 of 15,115 job runs (**1.9%**), **0.00% failure**, 0.48 min avg |
+| Hosted | 14,829 job runs, **4.97% failure**, 2.8 min avg |
+
+Top of the waste table (minutes × failure rate):
+
+| wasted | minutes | fail | runs | workflow |
+|---|---|---|---|---|
+| **8,567** | 14,106 | 60.7% | 849 | `ci-tests.yml` |
+| 1,540 | 5,649 | 27.3% | 76 | `audit-dashboard.yml` |
+| 254 | 1,947 | 13.0% | 75 | `genome-daily-pipeline.yml` |
+| 242 | 2,177 | 11.1% | 222 | `qa-market-validation.yml` |
+| 144 | 6,750 | 2.1% | 252 | `copy-trader-intelligence.yml` |
+
+And the cost defects that no failure metric would ever show:
+
+| avg/run | minutes | runs | fail | workflow |
+|---|---|---|---|---|
+| **343.6 min** | 11,338 | 33 | 0.0% | `discord-bot.yml` |
+| 185.2 min | 741 | 4 | 0.0% | `branch-large-file-dup-guard.yml` |
+| 122.2 min | 733 | 6 | 0.0% | `2hour_challenge.yml` |
+| 74.3 min | 5,649 | 76 | 27.3% | `audit-dashboard.yml` |
+| 53.0 min | 5,620 | 106 | 0.0% | `alpha-engine-live.yml` |
+
+## 11.2 The correction this forces
+
+`discord-bot.yml` burns **343 minutes per run** — 7.2% of the entire fleet's runner time —
+and has a **0% failure rate**. My own review classified it `BENIGN` because the only thing
+I measured was whether its last run was cancelled. It is not benign; it is the second most
+expensive workflow in the repository, and a green run is exactly how it stays invisible.
+
+So: **a verdict is not complete until it says what the workflow costs.** The rubric gains a
+fifth question and a seventh verdict.
+
+### New verdict: `COST_DEFECT`
+
+Assign when any of:
+
+- `avg_minutes_per_run > 30` **and** `failure_rate < 5%` (green and slow), or
+- `total_minutes > 2000` **and** `runs < 100` (expensive and rare), or
+- a guard/lint/health workflow averages more than 10× the fleet median for its class.
+
+A `COST_DEFECT` is not a bug — it is a decision to take: cap the timeout, run less often,
+move to the self-hosted runner, or accept the spend explicitly.
+
+## 11.3 Priority is now cost-weighted
+
+Review order, replacing "scheduled first, then main":
+
+1. **`wasted_minutes` desc** — `minutes × failure_rate/100`. This is what the fleet actually
+   loses, and it put `ci-tests` (55% of all waste) at the top, which matches where the
+   session's effort went.
+2. **`COST_DEFECT`** — green workflows whose minutes are disproportionate.
+3. **`SILENT_FAILURE`** — green runs hiding failed steps (correctness, not cost).
+4. **`STALE` / `NEVER_RAN`** — coverage gaps.
+5. Everything else, by category.
+
+The corpus `meta.json` gains:
+
+```json
+"cost": {
+  "window": "2026-11-08..2026-12-08",
+  "minutes": 14106,
+  "runs": 849,
+  "failure_pct": 60.7,
+  "avg_minutes_per_run": 16.6,
+  "wasted_minutes": 8567,
+  "source": "actions usage export (workflow+job minutes, failure rates)"
+}
+```
+
+`INDEX.md` shows `wasted` next to the verdict, so the first screen of the index is a
+prioritised work queue rather than an alphabetical list.
+
+## 11.4 Runner economics
+
+Self-hosted gx10 runners carry 1.9% of job runs, fail **0.00%** of the time, and run a
+median job in **0.48 min** against **2.8 min** hosted — roughly 6× faster, which is what
+you would expect from a warm machine with the repo already cloned. At 2,620 runner-hours
+per window, shifting even the top-20 workflows to `[self-hosted, gx10]` is the largest
+single saving available, and it needs no code change beyond `runs-on`.
+
+Constraint to respect: the runners are one box. Anything that writes to the repo, runs a
+browser test, or needs a clean filesystem stays hosted; the collectors already learned this
+the hard way (the fleet's self-hosted jobs are dispatch-only except a read-only audit).
+
+## 11.5 Data plumbing (what the design must add)
+
+- GitHub exposes these CSVs **only through the UI** (Settings → Billing → Actions), not as
+  an API on this plan. So the collector treats them as a manual monthly artifact:
+  `_state/usage/<yyyy-mm>/{os,job,workflow}_*.csv`, committed raw (they contain no secrets),
+  and a `tools/merge_usage.py` that joins them into every `meta.json` by workflow path.
+- The join key is the workflow **path** (`runs-on` exports already use it), which is why
+  the corpus keys on path and not on display name.
+- Freshness: if the newest usage export is older than 45 days, `meta.json.cost` is marked
+  `stale_cost: true` and the index says so — a stale cost figure is worse than none.
+
+## 11.6 What I would do next, now that cost is visible
+
+1. `discord-bot.yml`: find out why a Discord bot needs 5.7 h per run. Almost certainly a
+   long-poll loop under `timeout-minutes: 360`; it should be an idle-exit or a cron tick.
+   Expected saving: ~11,000 minutes per window (~7% of the fleet).
+2. `branch-large-file-dup-guard.yml` at 185 min/run for a guard: the guard should fail fast;
+   it is probably cloning or hashing the whole repo. Expected: ~700 min.
+3. `audit-dashboard.yml`: 74 min/run **and** 27.3% failure. Fixing the failure (the
+   `pp_price` crash, already in PR form) also removes ~1,540 wasted minutes; capping the
+   runtime is a second, separate win.
+4. Keep `ci-tests` at the top of the queue: it is 55% of the waste, and its two causes are
+   fixed — the saving only materialises once the fix is on `main` and the failure rate
+   drops. **That is the metric to watch**: `ci-tests` failure_pct should fall from 60.7%
+   to <5% in the next window.
+5. Move the top-20 minute consumers to self-hosted where the workload allows (no repo
+   writes, no browser).
+
+## 11.7 The honest summary
+
+Correctness review found the bugs. Cost review found that the second most expensive
+workflow in the repository is green and has been for the entire window, and that 41% of
+spend sits in ten workflows — several of which exist to police the others. If I had started
+from these CSVs, the first hour would have gone to `discord-bot` and `branch-large-file-dup-guard`,
+not to the CI fixtures. **Cost belongs in the verdict, not in a follow-up report.**
+
+
+## 11.8 Tooling and artifact rules (implemented in this scaffold)
+
+Two scripts under `tools/`, both deterministic and re-runnable:
+
+| script | does | input | output |
+|---|---|---|---|
+| `merge_usage.py` | joins the billing exports into every workflow | `_state/usage/<month>/*.csv` | `cost` block in each `meta.json`, and a `COST_DEFECT` verdict where the thresholds fire |
+| `build_index.py` | rebuilds the index from the metas | `WORKFLOWS/*/meta.json` | `INDEX.json` + `INDEX.md` |
+
+Rules that came out of doing it:
+
+- **`meta.json` is the source of truth; the index is derived.** Never hand-edit `INDEX.*`;
+  regenerate it. Two agents then cannot disagree about ordering.
+- **Generated artifacts are ASCII-only.** An em-dash or a middle dot renders as `?` in a
+  Windows cp1252 console and as mojibake in some editors; the index uses `|` and `-` so a
+  Windows and a Linux reader see the same bytes. (The prose docs may use typography; the
+  data files may not.)
+- **CSV recognition is by columns, not filename.** Both exports start with `workflow_`, so
+  the joiner keys on the header set (`Total minutes` vs `Has job failures`). A filename
+  convention would have silently merged failure rates as minutes - it did, once, before
+  this rule.
+- **The 10x-median rule is class-scoped.** Only guard/lint/health/check workflows are
+  flagged for being far slower than the fleet median; a 20-minute data pipeline is a cost
+  to acknowledge, a 20-minute guard is a defect. Implemented, and the flagged set is 7.
+- **Cost-only verdicts never overwrite a correctness verdict.** `PROTECTED = RED,
+  SILENT_FAILURE, STALE, NEVER_RAN, UNVERIFIABLE` - a failing workflow keeps its verdict and
+  gets the cost block anyway.
+
+Result of the first merge: 378 workflows matched, fleet median 2.0 min/run, **7
+COST_DEFECT** (`discord-bot` 343.6 min/run, `branch-large-file-dup-guard` 185.2,
+`2hour_challenge` 122.2, `alpha-engine-live` 53.0, `ml-monthly-retrain` 43.0,
+`strategy-exploration` 37.6, `dynamic-alpha-engine` 33.0).
