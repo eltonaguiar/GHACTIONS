@@ -115,9 +115,11 @@ reserve it for supported related resources such as PR/check metadata.
 
 ### Three collector changes worth prioritizing
 
-**Cache validity:** the current `run_is_fresh` checks populated `log_path` values,
-not actual files, readable gzip content or truncation. This pass measured **530
-populated paths without a local file**. A cache hit must require an accessible,
+**Cache validity:** the baseline `run_is_fresh` checks populated `log_path` values,
+not actual files, readable gzip content or truncation. The frozen baseline measured
+**530 populated paths without a local file**; a later owner pass recovered these
+artifacts (**3,692 populated paths, zero missing files**). This historical count
+is not a current missing-file incident. A cache hit must require an accessible,
 nonempty, integrity-checked artifact for the exact attempt and its manifest.
 Existing non-null paths are not proof of evidence retention.
 
@@ -135,8 +137,9 @@ archive member was extracted. Stream archives without an analysis-text cap;
 disk/quota limits must record incomplete evidence explicitly and stop cleanly,
 not produce a success-shaped partial archive.
 
-These are recommendations; this documentation change does **not** modify the
-collector or assert that its fixes have shipped.
+Attempt identity and uncapped archive streaming remain recommendations. The
+bounded cache fix below is tested and proposed in PR #1683, not yet claimed
+shipped. This documentation repository does not modify the collector.
 
 ## 4. End-to-end review card, one per workflow version
 
@@ -244,8 +247,8 @@ The audit is complete only when:
 5. Confirmed fixes have fresh run/consumer proof, or remain explicitly unresolved.
 6. Owner acknowledges the SQLite merge and a rendered report reconciles to it.
 
-Next: owner merge of this pass's analysis tables; reconcile the 530 missing
-populated log paths; complete 30-day metadata/attempt/archive acquisition under
+Next: owner merge of this pass's analysis tables; retain the missing-path
+recovery proof without erasing the historical gap; complete 30-day metadata/attempt/archive acquisition under
 the shared quota; assign review cards, starting with scheduled production writers.
 **Current status: evidence/static baseline recorded; full historical extraction,
 semantic end-to-end reviews and owner merge acceptance remain open.**
@@ -317,3 +320,31 @@ its diff against the merged correction rather than land conflicting copies blind
 ETF forward tracking has a new successful run (`48168581966`), so its old failure
 was not patched again. DB Freshness Guardian's `status_standardization` missing
 timestamp remains enforced and unresolved, not relabelled healthy.
+
+## 9. Cache-integrity repair: reproduced, not inferred from stale counts
+
+[Target PR #1683](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/pull/1683)
+fixes a latent collector defect: a non-null path could freeze deleted, empty,
+corrupt, or marked-truncated log evidence as "fresh".
+
+Seven new regression cases failed before the code change; afterward the combined
+cache/miner suite passed **33 tests**. The gate resolves relative/absolute paths
+and streams gzip through EOF in 1 MiB chunks, checking nonempty content and the
+trailer. Existing force/attempt behavior and extraction budgets are unchanged.
+Missing evidence triggers collection again; expired upstream archives and the
+unchanged extraction cap are still explicit incompleteness, not fabricated success.
+
+An independent reviewer quoted the original count-only implementation verbatim
+and found no significant issue. CLI `--help`, syntax compilation and diff checks
+passed. Remote CI is pending at PR creation; local tests are not remote proof.
+
+**Real-cache preservation check:** a consistent owner SQLite backup contained
+**3,893 completed runs**. Both old and new gates classified **3,181** as fresh:
+**zero changed classifications**, zero log-network requests and zero owner-database
+writes; SQLite integrity was `ok`. This confirms the current valid corpus is
+preserved. It neither creates a current missing-file incident nor certifies every
+workflow's intended effect.
+
+Evidence is recorded in `audit_repairs` and retained COMS topic
+`notes/2026-12-08/copilot-6509-cache-repair`. Owner-only adoption remains required.
+The full historical/attempt/log/semantic audit is still open.
