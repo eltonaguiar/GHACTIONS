@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 SEVERITY = ["RED", "SILENT_FAILURE", "COST_DEFECT", "STALE", "NEVER_RAN", "SKIPPED",
-            "UNVERIFIABLE", "BY_DESIGN", "GREEN_VERIFIED"]
+            "UNVERIFIABLE", "BY_DESIGN", "PROVISIONAL_GREEN", "GREEN_VERIFIED"]
 
 
 def main():
@@ -25,11 +25,20 @@ def main():
     rows = []
     for m in metas:
         c = m.get("cost") or {}
+        # A green run is not a review. Until a review exists for this workflow the
+        # honest label is PROVISIONAL_GREEN (CANONICAL.md rule 4).
+        verdict = m.get("verdict")
+        slug_dir = repo / "WORKFLOWS" / m["slug"]
+        has_review = list((slug_dir / "latest").glob("REVIEW.md")) or \
+            list((slug_dir / "reviews").glob("*.md"))
+        if verdict == "GREEN_VERIFIED" and not has_review:
+            verdict = "PROVISIONAL_GREEN"
+
         rows.append({
             "slug": m["slug"], "file": m["file"], "path": m.get("path"),
             "category": m.get("category"), "shard": m.get("shard"),
             "triggers": m.get("triggers", []), "crons": m.get("crons", 0),
-            "verdict": m.get("verdict"), "claimed_by": m.get("claimed_by"),
+            "verdict": verdict, "claimed_by": m.get("claimed_by"),
             "reviewed_at": m.get("reviewed_at"),
             "last_completed_run": m.get("last_completed_run"),
             "cost": {
