@@ -298,10 +298,13 @@ passed** and **9 pin-floor tests passed**. The live inventory at that run differ
 from the earlier frozen 421-file baseline; do not merge the two denominators.
 PR #1660 was squash-merged at 22:12:17 UTC as
 `d126eb9bd8ae7a8a30399246fa40580e9d8bd056`.
+Fresh **main** workflow-lint run `48173799953` also completed successfully:
+420 files linted, 12 queue-contract tests and 9 pin-floor tests passed. The stale
+exemption correction is therefore verified on main, not only in PR checks.
 
 **Verification boundary:** full installed Genome execution, quality output,
-promotion and publication still require the post-merge pipeline and are not
-claimed here. Peer PR #1661 overlaps the Genome runtime change; it must re-check
+promotion and publication are being monitored in automatically triggered main
+run `48173799749` and are not yet claimed here. Peer PR #1661 overlaps the Genome runtime change; it must re-check
 its diff against the merged correction rather than land conflicting copies blindly.
 
 ETF forward tracking has a new successful run (`48168581966`), so its old failure
