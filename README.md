@@ -12,6 +12,8 @@ dispatch a bunch of agents, and use /worthlesspieceofshitbrowser  or /worthlessp
 
 # GHACTIONS
 
+> **IDEA - 2026-12-08 23:40:47 UTC:** [Shared workflow/PR folder structure and multi-agent design](IDEA_2026-12-08_234047UTC_SHARED_AUDIT_ARCHIVE.md).
+
 > **2026-12-08 full-audit approach:** [Coverage, full-log extraction, SQLite
 > integration and efficiency](FULL_AUDIT_APPROACH_2026-12-08.md).
 > A later consistent snapshot contains 421 current YAML paths, 4,203 stored jobs,
