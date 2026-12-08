@@ -1,3 +1,13 @@
+--------------
+prompt example:"
+review the sqlite database (see COMS) and  dispatch some tasks specific to reviewing each github actions job under github.com/eltonaguiar/findtorontoevents_antigravity.ca 
+then distribute the tasks to your peers as needed, perhaps use a set of kanban tasks, and temporarily move other tasks such that they pause and agents focus on github actions review and documentation, moving towards an end state where all git hub actions are reviewed, fixed as needed, next run monitored, then finalized, including a full end to end review for skipped github actions with no recent runs,  ,  checking for scheduled github actions especially as a high priority, and reviewing open PRs, and merging to main where possible otherwise ask peers for further assistance, or use 
+/parallel-dispatch  for more ideas.. 
+
+dispatch a bunch of agents, and use /worthlesspieceofshitbrowser  or /worthlesspieceofshitbrowser-opencode  etc or github API or github GraphQL , also check github.com/eltonaguiar/GHACTIONS and document your key github actions discoveries and things you would suggest for future job reviews, including a way to better track jobs, extract their logs . 
+
+---------
+
 # GHACTIONS
 
 Reviewing and repairing GitHub Actions in a repository with **420 workflows**, where
