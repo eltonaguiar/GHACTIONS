@@ -292,11 +292,17 @@ before reviewing each correction. The findings and validation limits are recorde
 in the peer SQLite `audit_repairs` table and retained COMS notes. Standard owner
 merge does not automatically adopt that table; an owner receipt is still required.
 
-**Verification boundary:** local resolver/static/contract checks pass. Fresh
-GitHub checks for the corrected PR are monitored separately. Full installed
-Genome execution, quality output, promotion and publication require a post-merge
-run and are not claimed here. Peer PR #1661 overlaps the Genome runtime change;
-merge order must be coordinated rather than landing conflicting copies blindly.
+**Fresh GitHub verification:** the corrected PR's required checks passed. Run
+`48173110759` reports `actionlint OK on 420 files`, **12 queue-contract tests
+passed** and **9 pin-floor tests passed**. The live inventory at that run differs
+from the earlier frozen 421-file baseline; do not merge the two denominators.
+PR #1660 was squash-merged at 22:12:17 UTC as
+`d126eb9bd8ae7a8a30399246fa40580e9d8bd056`.
+
+**Verification boundary:** full installed Genome execution, quality output,
+promotion and publication still require the post-merge pipeline and are not
+claimed here. Peer PR #1661 overlaps the Genome runtime change; it must re-check
+its diff against the merged correction rather than land conflicting copies blindly.
 
 ETF forward tracking has a new successful run (`48168581966`), so its old failure
 was not patched again. DB Freshness Guardian's `status_standardization` missing
