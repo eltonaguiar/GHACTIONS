@@ -1,0 +1,22 @@
+{
+ "schema": "copy-trader-breaker-fix/v1",
+ "generated_at": "2026-12-09T10:32:54Z",
+ "commit": "20f92d7bc03a",
+ "file": "copy_trader_intel/coinglass_scraper.py",
+ "status": "PENDING_VALIDATION",
+ "defect": "_source_disabled was set on the 3rd failure and never cleared; all 23 call sites gate on _is_disabled BEFORE requesting, so _record_success could never run for a disabled source - a permanent latch per process",
+ "evidence_run": {
+  "id": 48277927931,
+  "job": 148212485604,
+  "lines": [
+   "[4/20] DOGE [WARN] Source 'binance_spot' disabled after 3 failures",
+   "[13/20] PEPE [WARN] Source 'coingecko' disabled after 3 failures",
+   "[14/20] ARB src=okx -- no signals (neutral)",
+   "[19/20] ATOM src=okx -- no signals (neutral)"
+  ]
+ },
+ "secondary_defect": "the warning is inside the >= threshold branch, so it reprinted on every later failure ('after 3','4','5') - message count over-stated disable events",
+ "fix": "cooldown (COPYSIGNAL_DISABLE_COOLDOWN_S default 120s), one warning per transition, success clears the latch, half-open retry on elapsed cooldown, NameError in the end-of-scan summary removed",
+ "unit_checked": "2 failures open; 3 disable once; further failures do not reprint; success clears; elapsed cooldown returns False and resets the counter",
+ "validation_required": "the next copy-trader run must show a re-enable line or a source used after its first 3 failures - run 48277927931 predates the commit"
+}
