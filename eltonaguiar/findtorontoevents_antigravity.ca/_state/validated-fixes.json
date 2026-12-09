@@ -1,0 +1,82 @@
+{
+ "schema": "gha-validated-fixes/v1",
+ "generated_at": "2026-12-09T09:59:13Z",
+ "generated_by": "hermes audit loop",
+ "purpose": "the corpus reported 'Failure reproduced / validated fix: 0 recorded'. These are fixes with a real validation run and a cited log line -- the two things that class requires. Nothing here is a stub.",
+ "entries": [
+  {
+   "workflow": "ci-tests",
+   "slug": "ci-tests",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "tests/test_panel_filename_guard.py::test_repository_is_clean failed on every push and PR at alpha_engine/fu_multi_trend.py:101, and tests/test_holdout_power.py compared live ledger numbers byte-for-byte",
+   "fix": [
+    "398cf2fc33e2 -- annotate fu_multi_trend.py:101 with the guard's documented `# panel-filename-ok: <why>` escape (CACHE is data/cache/fu_multi_trend, outside hub_scan); code unchanged",
+    "de83c3654008 (peer, #1744) -- replace the byte-equal holdout comparison with stable-keys + digest + 7-day rotation"
+   ],
+   "validation_run": "48260185768",
+   "validation": "success, both legs (3.11 and 3.12), zero failed steps",
+   "cited_log_line": [
+    "tests/test_holdout_power.py::test_committed_holdout_power_artifact_is_current PASSED [ 49%]",
+    "tests/test_panel_filename_guard.py::test_repository_is_clean PASSED      [ 65%]",
+    "= 10362 passed, 68 skipped, 87 deselected, 2 xfailed, 1 xpassed in 409.12s (0:06:49) ="
+   ],
+   "effect_present": "the two formerly-failing tests now pass by name in the gating step, on both interpreters",
+   "also_validated": "48265546211 -- success on both legs after the xdist revert (ba4d8dbb5a71), so the serial configuration is proven green"
+  },
+  {
+   "workflow": "mysql-trading-sync",
+   "slug": "mysql-trading-sync",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "alpha_engine/mysql_trading_sync.py guards its compute_pnl import with `except ImportError: _compute_pnl = None  # verification disabled if module not importable`. With pandas absent (only pymysql was installed) every hourly run silently skipped pnl_pct verification and stayed green",
+   "fix": [
+    "fc2beaed360b -- `pip install pymysql pandas`",
+    "ff3fde588c25 -- new step that imports the module and exits non-zero when _compute_pnl is None"
+   ],
+   "validation_run": "48266125085",
+   "validation": "success",
+   "cited_log_line": [
+    "step 'Assert pnl verification is active' printed: pnl_pct verification active",
+    "[OK] pnl_pct verify: checked=9223 ok=8461 mismatch=762 skipped_no_inputs=1637 filled_at_close=743 fill_skipped_guard=19 (tolerance=0.01 pp; mismatches were dropped to NULL)"
+   ],
+   "effect_present": "verification now RUNS: 9,223 rows checked and 762 mismatches found and nulled. Before this fix the same line could not appear because _compute_pnl was None",
+   "side_finding": "the 762 mismatches decompose into three mechanisms the verifier does not model: 275 pinned to +8.0/-4.0 (bracket clamp on rows whose implied returns span -116,988% to +82,526%), 463 at exactly x0.01 (fraction stored where percent expected), 34 differing by exactly -0.70 pp (cost-adjusted). Report: reports/pnl-verification-restored-762-of-9223-disagree-2026-12-09.md"
+  },
+  {
+   "workflow": "copy-trader-intelligence",
+   "slug": "copy-trader-intelligence",
+   "verdict": "PENDING_VALIDATION",
+   "defect": "main() called run_nansen_scraper() and run_dune_scraper() unconditionally every hour while CI has no NANSEN_API_KEY / DUNE_API_KEY; each printed '[ERROR] ..._API_KEY not set' and returned []. Their output files are untouched since 2026-05-23",
+   "fix": [
+    "512a0abc6d6c -- _secret_present() gate with an explicit SKIPPED line; scraper_results stays 0 so downstream counts keep their shape"
+   ],
+   "validation_run": null,
+   "what_next_run_must_show": [
+    "'--- Nansen Smart Money: SKIPPED, NANSEN_API_KEY not set ---'",
+    "'--- Dune Analytics: SKIPPED, DUNE_API_KEY not set ---'",
+    "no '[ERROR] NANSEN_API_KEY not set' line"
+   ],
+   "note": "the 09:53Z tick had not created a run as of 10:05Z (queue saturated, 19/20 slots). Unvalidated -- do not mark GREEN_VERIFIED."
+  },
+  {
+   "workflow": "audit-dashboard",
+   "slug": "audit-dashboard",
+   "verdict": "REVIEWED_NO_FIX",
+   "finding": "run 48239164655 spent 98.2 min; step 51 'Commit updated data' failed on payload integrity (\"REFUSING: 'claude_ml_moderate_mut' appears twice with different metrics\") and step 54 then deployed to 3 FTP sites for 47.53 min, publishing a payload its own gate called unverified",
+   "why_no_fix": "the deploy's `if: always()` is deliberate (2026-04-27: do not leave /audit stale behind a green badge when push-lock or auth fails) and tools/tests/test_audit_deploy_per_target.py pins the condition by exact equality -- 'only the recording-stamp gate may narrow it'. A fix needs that invariant amended by its owner",
+   "plumbing_landed": [
+    "6c902d362c71 -- hook propagates apply_dsr_probation_labels' exit 3 instead of collapsing it to 1",
+    "13ef7d734d54 -- push_with_cadence_backoff re-exits the hook's code instead of hardcoding 1"
+   ],
+   "what_next_run_must_show": "unchanged deploy behaviour (the workflow clause was reverted in b7037660218f when the guard test failed)",
+   "cited_log_line": [
+    "##[error]post-merge gate failed on attempt 2; refusing to push an unverified payload"
+   ]
+  }
+ ],
+ "summary": {
+  "validated": 2,
+  "pending": 1,
+  "reviewed_no_fix": 1,
+  "note": "this is the first non-zero 'validated fix' count in the corpus; both entries carry a run id and a log line, which is what the rubric requires"
+ }
+}

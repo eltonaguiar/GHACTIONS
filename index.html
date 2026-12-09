@@ -207,7 +207,7 @@
       <tr><td>Live Actions inventory reconciled</td><td class="ok">434 live / 442 corpus</td><td>11 dark workflows (no YAML on main) + 4 GitHub-managed dynamic</td></tr>
       <tr><td>Findings mined from logs</td><td>364 (earlier pass)</td><td>lead, not verdict; not yet re-run against current logs</td></tr>
       <tr><td>Review stubs generated</td><td class="warn">86</td><td>19 FAIL + 67 SUSPECT; each cites a log line; confirmation pending</td></tr>
-      <tr><td>Failure reproduced / validated fix</td><td class="bad">0 recorded</td><td>validation-run gate not yet exercised at scale</td></tr>
+      <tr><td>Failure reproduced / validated fix</td><td class="warn" id="validated-fix-cell">reading ledger…</td><td id="validated-fix-note">derived from <code>_state/validated-fixes.json</code>; each entry carries a validating run id and a cited log line</td></tr>
     </tbody>
   </table>
 
@@ -1025,6 +1025,28 @@ function copyPrompt(){
 fetch('data/log-manifest.json').then(r=>r.ok?r.json():null).then(m=>{
   if(m){ state.logs=m.bySlug||m; if(state.data) render(); }
 }).catch(()=>{});
+</script>
+<script>
+// 2026-12-09: this row used to be the literal "0 recorded", which is exactly the
+// kind of hand-typed count this page forbids everywhere else. It now reads the
+// ledger, so a validated fix (run id + cited log line) appears here the moment it
+// is recorded in _state/validated-fixes.json.
+fetch('eltonaguiar/findtorontoevents_antigravity.ca/_state/validated-fixes.json', {cache:'no-store'})
+  .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(function (d) {
+    var s = d.summary || {};
+    var cell = document.getElementById('validated-fix-cell');
+    cell.textContent = (s.validated || 0) + ' validated \u00b7 ' + (s.pending || 0) + ' pending \u00b7 ' + (s.reviewed_no_fix || 0) + ' reviewed, no fix';
+    cell.className = (s.validated ? 'ok' : 'warn');
+    document.getElementById('validated-fix-note').innerHTML =
+      'ledger <code>_state/validated-fixes.json</code> at ' + (d.generated_at || 'unknown time') +
+      '; a validated fix requires a run id and a cited log line, per the rubric';
+  })
+  .catch(function (e) {
+    var cell = document.getElementById('validated-fix-cell');
+    cell.textContent = 'ledger unreadable (' + e.message + ')';
+    cell.className = 'bad';
+  });
 </script>
 </body>
 </html>
