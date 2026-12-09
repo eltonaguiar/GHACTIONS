@@ -167,3 +167,25 @@ jobs:
         # 250 lines are baselined with a reason, a new oversized block fails the build, and a baselined
         # block that grows more than 10% fails too.
         run: python3 tools/check_inline_blocks.py
+      - name: Self-test (the review counter must reject a stale evidence figure)
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          d="$tmp/eltonaguiar/findtorontoevents_antigravity.ca"
+          mkdir -p "$d/WORKFLOWS/x/reviews" "$tmp/data"
+          printf '# review\n- verdict: GREEN_VERIFIED\n- run 48274455543\n\n```\nsome cited log line\n```\n' > "$d/WORKFLOWS/x/reviews/x.md"
+          python3 tools/count_reviews.py --write --root "$tmp"
+          python3 tools/count_reviews.py --check --root "$tmp"
+          printf '# review\n- verdict: GREEN_VERIFIED\n- run 48274455543\n' > "$d/WORKFLOWS/x/reviews/x.md"
+          if python3 tools/count_reviews.py --check --root "$tmp"; then
+            echo "::error::review counter passed after the quoted log line was removed"
+            exit 1
+          fi
+          echo "self-test OK: evidence figure change detected"
+
+      - name: Review evidence (does any review actually cite a log line)
+        # Why: the page claimed "86 review stubs, each cites a log line". Measured on 2026-12-09 there are
+        # 433 review documents, 404 cite a run id, 418 state a verdict, 3 quote a log line and 2 meet the
+        # corpus's own rubric. The claim understated the gap by roughly 5x, on the page whose stated
+        # purpose is evidence. This step keeps the measured figures honest as documents are added.
+        run: python3 tools/count_reviews.py --check
