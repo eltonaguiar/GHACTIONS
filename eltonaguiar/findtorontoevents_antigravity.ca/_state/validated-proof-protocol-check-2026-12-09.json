@@ -1,0 +1,34 @@
+{
+ "schema": "validated-fix/v1",
+ "generated_at": "2026-12-09T12:37:58Z",
+ "fix": "0b8386b0e7",
+ "status": "VALIDATED",
+ "run": {
+  "id": 48300733413,
+  "workflow": "gainer-predictor.yml",
+  "event": "schedule",
+  "sha": "47f3e31c0",
+  "conclusion": "success",
+  "step": "Validate proof-protocol metadata",
+  "step_conclusion": "success",
+  "at": "2026-12-09T12:36:49Z"
+ },
+ "cited_lines": [
+  "##[warning]Gainer pick 0 missing proof-protocol keys: ['pf', 'sharpe', 'n', 'wr', 'oos_pf']",
+  "##[warning]Gainer pick 19 missing proof-protocol keys: ['pf', 'sharpe', 'n', 'wr', 'oos_pf']",
+  "##[warning]Proof-protocol metadata incomplete on 20 checked picks (of 20) - candidates not money-ready"
+ ],
+ "before_after": {
+  "items_inspected": "6 key names -> 20 picks",
+  "warnings": "6 -> 20",
+  "keys_reported": "'n' missing at indices 1,4,5 (substring artefact) -> all five listed for 20/20",
+  "summary": "no count -> 'incomplete on 20 checked picks (of 20)'"
+ },
+ "established": "all 20 gainer candidates carry none of pf/sharpe/n/wr/oos_pf - a pick without them can be ranked but not scored",
+ "session_validated_fixes": [
+  "0b8386b0e7 gainer proof-protocol reader",
+  "corpus verdict gate (48297711870)",
+  "deploy-gate guards (0b53fd388 - comment/behaviour only, still needs a failing-commit run)"
+ ],
+ "rule": "measure the instrument before trusting its reading - a validator must state what it looked at; 'checked N of M' is what made this defect visible"
+}
