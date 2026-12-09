@@ -99,6 +99,7 @@ def expected(root):
         "c-prose-logs2": fmt(art["logs"]),
         "c-prose-folders": fmt(art["log_folders"]),
         "c-prose-folders2": fmt(art["log_folders"]),
+        "c-prose-folders3": fmt(art["log_folders"]),
         "c-prose-withlogs": fmt(with_logs),
         "c-prose-live": fmt(len(rows) - len(nia)),
         "c-prose-corp": fmt(len(rows)),
