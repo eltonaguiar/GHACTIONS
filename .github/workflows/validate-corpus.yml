@@ -1,0 +1,59 @@
+name: Corpus validator
+
+# Why: this repository is the evidence layer an audit reads, and it had no check of its own. On
+# 2026-12-08 commit 7bad1f69 landed merge-conflict markers inside 28 meta.json files; they parsed
+# because the markers sat in string values, so nothing failed and the page kept building from them
+# until a human stripped them (dc5604a0). This is the missing guard.
+#
+# It fails on corruption only:
+#   * any tracked .json that is not valid JSON
+#   * any conflict-marker token in a .json (always corruption)
+#   * any conflict-marker token at the start of a line in prose (so a report may still quote one inline)
+#
+# It does NOT fail on the 347 GREEN_VERIFIED rows that cite no run id in REVIEW.md. That is a real
+# evidence gap against the corpus's own rule, but demoting them is a recorded product decision, not a
+# side effect of adding a guard. The count is printed and annotated on every run instead.
+
+on:
+  push:
+    paths:
+      - 'INDEX.json'
+      - 'INDEX.md'
+      - 'WORKFLOWS/**'
+      - 'data/**'
+      - 'tools/**'
+      - '.github/workflows/validate-corpus.yml'
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: corpus-validator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate corpus integrity
+        run: python3 tools/validate_corpus.py .
+      - name: Self-test (the guard must catch a marker hidden in a JSON string)
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          mkdir -p "$tmp/WORKFLOWS/x/latest"
+          printf '{"note": "<<<<<<< HEAD\\nours\\n=======\\ntheirs\\n>>>>>>> b"}' > "$tmp/WORKFLOWS/x/meta.json"
+          printf '{"workflows": []}' > "$tmp/INDEX.json"
+          if python3 tools/validate_corpus.py "$tmp"; then
+            echo "::error::validator passed a tree containing conflict markers inside a JSON string"
+            exit 1
+          fi
+          echo "self-test OK: hidden-marker tree rejected"
