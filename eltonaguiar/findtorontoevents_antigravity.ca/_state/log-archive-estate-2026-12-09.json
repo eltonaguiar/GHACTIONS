@@ -1,0 +1,75 @@
+{
+ "schema": "log-archive-estate/v1",
+ "generated_at": "2026-12-09T11:10:34Z",
+ "total_archives": 618,
+ "total_bytes": 40400000,
+ "via_api": {
+  "count": 218,
+  "bytes": 20200000,
+  "scope": "latest schedule run per workflow",
+  "why": "first pass; the estate rule says one collector per cycle, and this was it"
+ },
+ "via_browser": {
+  "count": 400,
+  "bytes": 20300000,
+  "scope": "every other workflow's last completed run",
+  "api_calls": 0,
+  "method": "one github.com page fetch per run to read the head sha and job ids from the HTML, then /commit/<sha>/checks/<job_id>/logs per job, zipped locally as <run>_<workflow>.zip",
+  "why_browser": "explicit instruction: get every archive without spending the shared REST quota",
+  "throttle": "92 runs hit github.com's own page 429 on the first attempt; re-running with a 1.2 s pause resolved them with no further 429s",
+  "unavailable": 11,
+  "unavailable_cause": "9 runs expose no job link (jobs were never created - the phantom/half-created run class) and 2 have empty logs"
+ },
+ "top_annotation_emitters_non_schedule": [
+  {
+   "wf": "ai-model-portfolios-daily",
+   "annotations": 94,
+   "tracebacks": 0,
+   "conclusion": "success"
+  },
+  {
+   "wf": "alpha-engine-daily-picks",
+   "annotations": 20,
+   "tracebacks": 0,
+   "conclusion": "success"
+  },
+  {
+   "wf": "schema-drift-watchdog",
+   "annotations": 18,
+   "tracebacks": 0,
+   "conclusion": "success"
+  },
+  {
+   "wf": "gha-failure-digest",
+   "annotations": 10,
+   "tracebacks": 0,
+   "conclusion": "success"
+  },
+  {
+   "wf": "research-orchestrator",
+   "annotations": 9,
+   "tracebacks": 0,
+   "conclusion": "success"
+  },
+  {
+   "wf": "gainer-predictor",
+   "annotations": 7,
+   "tracebacks": 0,
+   "conclusion": "success"
+  },
+  {
+   "wf": "peer-claim-verification",
+   "annotations": 7,
+   "tracebacks": 0,
+   "conclusion": "success"
+  },
+  {
+   "wf": "ci-tests",
+   "annotations": 4,
+   "tracebacks": 0,
+   "conclusion": "failure"
+  }
+ ],
+ "note": "annotations counts ##[error] and ##[warning] together; the schedule-only pass separated them (5 green runs emitted ##[error])",
+ "location": "C:\\Users\\zerou\\Downloads\\gha_logs_2026-12-09"
+}
