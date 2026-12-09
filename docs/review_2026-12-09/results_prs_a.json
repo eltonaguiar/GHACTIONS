@@ -1,0 +1,59 @@
+{
+  "result_path": "C:/Users/zerou/AppData/Local/hermes/cache/scratch/gha_review_2026-12-09/results_prs_a.json",
+  "items_written": 6,
+  "counts": {
+    "merge_ready": 5,
+    "needs_fix": 1
+  },
+  "batch": "prs_a",
+  "items": [
+    {
+      "pr": 1572,
+      "decision": "MERGE_READY",
+      "reason": "Coherent hub clustering fix on entry_date; 24 rows corrected; known main broken tests unrelated",
+      "blocking_checks": ["known main-broken test matrix"],
+      "files": ["22 changed files, 3655539 additions, 3427353 deletions"],
+      "evidence": ["PR body details clustering on declared key family, entry-date clustering with before/after tables showing 24 rows gain clustered t, statuses byte-identical to origin/main"]
+    },
+    {
+      "pr": 1620,
+      "decision": "NEEDS_FIX",
+      "reason": "Depends on #1616 for f821 name fixes; test references on main; stacking dependency",
+      "blocking_checks": ["dependency on #1616", "f821 test references on main"],
+      "files": ["18 changed files, 2612 additions, 16 deletions"],
+      "evidence": ["PR body references tests/test_f821_undefined_names.py: 8 fail on main at cab06cf9 (8 failed, 1 skipped in 2.28s); stacked on #1616 which already binds all 22 scanner.py names and adds tools/f821_gate.py; re-fixing here would collide in same file"]
+    },
+    {
+      "pr": 1646,
+      "decision": "MERGE_READY",
+      "reason": "Fixes GHA tracker false positives (echoed script, overrides, fallbacks); 50 tests pass",
+      "blocking_checks": [],
+      "files": ["4 changed files, 565 additions, 48 deletions"],
+      "evidence": ["PR body details three noise categories (echoed script text mined as timeout, intentional corrections as asset_class_mismatch, by-design fallbacks as missing_file) and test verification: pytest tests/test_gha_job_tracker.py etc. -> 50 passed; findings reduced from 51 to 36 across archived run zips"]
+    },
+    {
+      "pr": 1648,
+      "decision": "MERGE_READY",
+      "reason": "Adds GHA silent triage fan-out tooling; 68 jobs processed; 4 verified defects documented",
+      "blocking_checks": [],
+      "files": ["6 changed files, 6048 additions, 0 deletions"],
+      "evidence": ["PR body documents fan-out process (68/68 jobs answered in 75s, 0 errors using qwen3-coder:30b), four verified defects (fx-cost-overlap, now-scanner, paper-pilot-daily, deploy-movieshows-all) plus cosmetic favicon 404; six 'actionable' claims recorded as wrong when checked against origin/main"]
+    },
+    {
+      "pr": 1649,
+      "decision": "MERGE_READY",
+      "reason": "Symbol normalization for yfinance 404 class; overlap with #1645 noted; 44 tests pass",
+      "blocking_checks": ["potential overlap with #1645"],
+      "files": ["22 changed files, 893 additions, 188 deletions"],
+      "evidence": ["PR body details shared symbol hygiene (normalize_symbol, canonical_symbol, delisted_symbols.json, symbol_aliases.json), 44 tests pass including repo-wide guard against dead yf_ticker overrides, acceptance: after next scheduled run no 'Quote not found for symbol:' should contain delisted/alias symbols"]
+    },
+    {
+      "pr": 1652,
+      "decision": "MERGE_READY",
+      "reason": "Clears 339 workflows from cached logs; fixes BOND FRED import; health verify results documented",
+      "blocking_checks": [],
+      "files": ["4 changed files, 5699 additions, 1 deletion"],
+      "evidence": ["PR body details 429 workflows tracked → 339 CLEAN, 8 SUSPECT, 78 NOT-CLEARED, 4 NO-LOG; BOND FRED import fix (two package names added to requirements.txt); health verify: 1,074 jobs across 1,014 scanned logs from reports/gha_tracker/logs/; NO-LOG reported separately not counted as clearance"]
+    }
+  ]
+}

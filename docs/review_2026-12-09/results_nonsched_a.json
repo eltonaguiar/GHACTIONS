@@ -1,0 +1,483 @@
+{
+  "batch": "nonsched_a",
+  "items": [
+    {
+      "slug": "_dynamic-runner-template",
+      "class": "LEGIT_UTILITY",
+      "reason": "BY_DESIGN verdict, workflow_call only - reusable workflow never runs standalone",
+      "evidence": [
+        "BY_DESIGN verdict",
+        "workflow_call only",
+        "runs null, state active"
+      ]
+    },
+    {
+      "slug": "_schedule-fields",
+      "class": "LEGIT_UTILITY",
+      "reason": "BY_DESIGN verdict, workflow_call only - reusable workflow never runs standalone",
+      "evidence": [
+        "BY_DESIGN verdict",
+        "workflow_call only",
+        "runs null, state active"
+      ]
+    },
+    {
+      "slug": "ai-leaderboard-refresh",
+      "class": "DEAD",
+      "reason": "YAML says 'Superseded by ai-leaderboard-freshness.yml (daily FTP + MA + truth panel). Kept for manual leaderboard-only rebuilds.'",
+      "evidence": [
+        "YAML: 'Superseded by ai-leaderboard-freshness.yml'",
+        "runs null, state disabled"
+      ]
+    },
+    {
+      "slug": "ai-leaderboard-refresh-2",
+      "class": "DEAD",
+      "reason": "YAML says 'Superseded by ai-leaderboard-freshness.yml (daily FTP + MA + truth panel). Kept for manual leaderboard-only rebuilds.'",
+      "evidence": [
+        "YAML: 'Superseded by ai-leaderboard-freshness.yml'",
+        "state not_in_api, runs null, disabled"
+      ]
+    },
+    {
+      "slug": "battleground-mass-backtest",
+      "class": "ONE_OFF_DONE",
+      "reason": "backtest workflow, disabled, no runs - purpose served",
+      "evidence": [
+        "state disabled",
+        "runs null",
+        "backtest workflow with no current consumer"
+      ]
+    },
+    {
+      "slug": "battleground-mass-backtest-part2",
+      "class": "ONE_OFF_DONE",
+      "reason": "backtest part 2 workflow, disabled, no runs - purpose served",
+      "evidence": [
+        "state disabled",
+        "runs null",
+        "backtest workflow part 2"
+      ]
+    },
+    {
+      "slug": "battleground-mass-backtest-part2-2",
+      "class": "DEAD",
+      "reason": "state=not_in_api, no runs, disabled - path not in API",
+      "evidence": [
+        "state not_in_api",
+        "runs null",
+        "disabled"
+      ]
+    },
+    {
+      "slug": "bestiejob-page-qa",
+      "class": "LEGIT_UTILITY",
+      "reason": "pull_request triggered, runs=12, QA checks for page changes",
+      "evidence": [
+        "pull_request trigger",
+        "runs=12",
+        "active state"
+      ]
+    },
+    {
+      "slug": "ci",
+      "class": "LEGIT_UTILITY",
+      "reason": "push triggered, runs=895, main CI pipeline",
+      "evidence": [
+        "push trigger",
+        "runs=895",
+        "active state"
+      ]
+    },
+    {
+      "slug": "ci-tests",
+      "class": "DEAD",
+      "reason": "verdict RED, currently failing on main - ImportError 'cannot import name check_family_trials from tools.hub_prereg_forward' + /tmp/known_drift_tests.txt missing",
+      "evidence": [
+        "verdict RED",
+        "last_run conclusion=failure",
+        "runs=849 but currently failing"
+      ]
+    },
+    {
+      "slug": "clear-channel-command",
+      "class": "DEAD",
+      "reason": "verdict RED, Discord bot lacks MANAGE_MESSAGES in channel 1476311595977150779; repo cannot grant it",
+      "evidence": [
+        "verdict RED",
+        "verdict_note: 'Discord bot lacks MANAGE_MESSAGES'",
+        "runs=6, state disabled"
+      ]
+    },
+    {
+      "slug": "closed-picks-command",
+      "class": "ONE_OFF_DONE",
+      "reason": "disabled, one-off closed picks command",
+      "evidence": [
+        "state disabled",
+        "runs null",
+        "one-off command"
+      ]
+    },
+    {
+      "slug": "conflict-marker-check",
+      "class": "LEGIT_UTILITY",
+      "reason": "pull_request triggered, runs=733, conflict detection",
+      "evidence": [
+        "pull_request trigger",
+        "runs=733",
+        "active state"
+      ]
+    },
+    {
+      "slug": "db-credentials-test",
+      "class": "UNCLEAR",
+      "reason": "runs null, state disabled, manually-triggered test with no one-off marker in YAML",
+      "evidence": [
+        "runs null",
+        "state disabled",
+        "YAML: 'Manually-triggered test \u2014 verifies GitHub Actions can authenticate to all 10 MySQL databases'",
+        "no 'once/initial/migration/seed/cleanup' marker"
+      ]
+    },
+    {
+      "slug": "db-password-leak-guard",
+      "class": "DEAD",
+      "reason": "verdict RED, guard published the 9 legacy DB passwords it polices - purpose served",
+      "evidence": [
+        "verdict RED",
+        "verdict_note: 'guard published the 9 legacy DB passwords it polices, and echoed matches'",
+        "runs=590, state active"
+      ]
+    },
+    {
+      "slug": "deploy-alpha-dashboard",
+      "class": "ONE_OFF_DONE",
+      "reason": "runs=1 - single execution, dashboard deployed once",
+      "evidence": [
+        "runs=1",
+        "active state, single run"
+      ]
+    },
+    {
+      "slug": "deploy-bestiejob-page",
+      "class": "ONE_OFF_DONE",
+      "reason": "disabled, YAML says 'Manual dispatch only' - opt-in manual deploy",
+      "evidence": [
+        "state disabled",
+        "YAML: 'Manual dispatch only'",
+        "runs null"
+      ]
+    },
+    {
+      "slug": "deploy-competition-to-site",
+      "class": "LEGIT_UTILITY",
+      "reason": "workflow_run triggered, runs=1013, active deploy of competition to live site via FTP",
+      "evidence": [
+        "workflow_run trigger",
+        "runs=1013",
+        "active state",
+        "verdict PROVISIONAL_GREEN"
+      ]
+    },
+    {
+      "slug": "deploy-fc-api-env-godaddy",
+      "class": "ONE_OFF_DONE",
+      "reason": "disabled, env deploy to GoDaddy (torontoevent.net) - purpose served",
+      "evidence": [
+        "state disabled",
+        "runs null",
+        "FTP env deploy"
+      ]
+    },
+    {
+      "slug": "deploy-fc-api-hotfix",
+      "class": "ONE_OFF_DONE",
+      "reason": "disabled, FC API hotfix deploy (3 domains) - purpose served",
+      "evidence": [
+        "state disabled",
+        "runs null",
+        "FTP hotfix deploy"
+      ]
+    },
+    {
+      "slug": "deploy-fc-frontend",
+      "class": "ONE_OFF_DONE",
+      "reason": "runs=1 - single frontend deployment",
+      "evidence": [
+        "runs=1",
+        "active state"
+      ]
+    },
+    {
+      "slug": "deploy-friendtracker",
+      "class": "ONE_OFF_DONE",
+      "reason": "runs=1 - single friendtracker deployment",
+      "evidence": [
+        "runs=1",
+        "active state"
+      ]
+    },
+    {
+      "slug": "deploy-fte-events-json",
+      "class": "LEGIT_UTILITY",
+      "reason": "workflow_run triggered, runs=16, deploy events.json (next/events.json) to findtorontoevents.ca (50webs FTP) - without this, live site stays stuck on last manually uploaded events.json",
+      "evidence": [
+        "workflow_run trigger",
+        "runs=16",
+        "active state",
+        "YAML: 'Without this, the live site stays stuck on whatever events.json was last manually uploaded'"
+      ]
+    },
+    {
+      "slug": "deploy-fte-index",
+      "class": "LEGIT_UTILITY",
+      "reason": "workflow_run triggered, runs=18, deploy core site to findtorontoevents.ca (50webs FTP) - deploys index.html + _next + data + events.json + last_update.json",
+      "evidence": [
+        "workflow_run trigger",
+        "runs=18",
+        "active state",
+        "YAML mentions concurrency group fte-ftp-deploy shared with deploy-fte-events-json"
+      ]
+    },
+    {
+      "slug": "deploy-fte-integrations",
+      "class": "LEGIT_UTILITY",
+      "reason": "push triggered, runs=2, integrations deploy - uploads only /integrations/index.html, overlaps neither events nor index paths",
+      "evidence": [
+        "push trigger",
+        "runs=2",
+        "active state",
+        "YAML: 'overlaps neither, so it moved to its own group instead of waiting behind two unrelated deploys'"
+      ]
+    },
+    {
+      "slug": "deploy-movies-status-oracle",
+      "class": "ONE_OFF_DONE",
+      "reason": "repair path completed (4 runs), now disabled - oracle repair served (only file MOVIESHOWS3/log/api_status.php that drifted for days at a time)",
+      "evidence": [
+        "runs=4",
+        "state disabled",
+        "YAML: 'This workflow exists to replace only that file on both hosts and to prove the contract, so repairing the oracle never requires re-uploading the homepage'"
+      ]
+    },
+    {
+      "slug": "deploy-movieshows-all",
+      "class": "LEGIT_UTILITY",
+      "reason": "workflow_dispatch triggered, runs=33, movies deploy across 3 domains (MOVIESHOWS2 + MOVIESHOWS3 + MOVIESHOWS3 hotfix)",
+      "evidence": [
+        "workflow_dispatch trigger",
+        "runs=33",
+        "active state"
+      ]
+    },
+    {
+      "slug": "deploy-movieshows2",
+      "class": "ONE_OFF_DONE",
+      "reason": "disabled, drift audit 2026-11-26 - one-time scope decision fix (IN: api/movies.php rewrite, api/get-movies.php OPTIONS preflight fix; OUT: api/sync-providers.php unexplained 176-byte drift)",
+      "evidence": [
+        "state disabled",
+        "runs null",
+        "YAML drift audit 2026-11-26 scope decision"
+      ]
+    },
+    {
+      "slug": "deploy-movieshows3-hotfix",
+      "class": "ONE_OFF_DONE",
+      "reason": "disabled, MOVIESHOWS3 hotfix - purpose served",
+      "evidence": [
+        "state disabled",
+        "runs null",
+        "hotfix deploy"
+      ]
+    },
+    {
+      "slug": "deploy-pages",
+      "class": "DEAD",
+      "reason": "state=not_in_api, no runs, disabled - GitHub Pages path not in API",
+      "evidence": [
+        "state not_in_api",
+        "runs null",
+        "disabled"
+      ]
+    },
+    {
+      "slug": "discord-token-selftest",
+      "class": "ONE_OFF_DONE",
+      "reason": "runs=1, YAML says 'Manual only' - token validation ran once then disabled",
+      "evidence": [
+        "runs=1",
+        "state disabled",
+        "YAML: 'Manual only'"
+      ]
+    },
+    {
+      "slug": "dispatch-registry-changed",
+      "class": "LEGIT_UTILITY",
+      "reason": "push triggered, runs=3, registry dispatch on push",
+      "evidence": [
+        "push trigger",
+        "runs=3",
+        "active state"
+      ]
+    },
+    {
+      "slug": "f821-gate",
+      "class": "DEAD",
+      "reason": "YAML says 'RETIRED 2026-04-18: dormant since mid-March 2026, no consumer downstream. To revive, rename back to .yml and re-enable schedule.'",
+      "evidence": [
+        "YAML: 'RETIRED 2026-04-18: dormant since mid-March 2026, no consumer downstream'",
+        "state not_in_api, runs null"
+      ]
+    },
+    {
+      "slug": "fast-stocks-competition",
+      "class": "DEAD",
+      "reason": "YAML says 'KEEP DISABLED. Assessed 2026-11-26... Reason it is off: blocked 2026-03-16 as a proven loser (-98% PnL, 12% WR, PF'. Competition blocked and disabled as proven loser.",
+      "evidence": [
+        "YAML: 'KEEP DISABLED'",
+        "runs null, state disabled",
+        "YAML: 'blocked 2026-03-16 as a proven loser (-98% PnL, 12% WR, PF)'"
+      ]
+    },
+    {
+      "slug": "fast-stocks-competition-2",
+      "class": "DEAD",
+      "reason": "state=not_in_api, no runs, disabled - competition expired",
+      "evidence": [
+        "state not_in_api",
+        "runs null",
+        "disabled"
+      ]
+    },
+    {
+      "slug": "fast-variants-master",
+      "class": "DEAD",
+      "reason": "YAML mentions deleted code with DISABLED, state not_in_api",
+      "evidence": [
+        "YAML mentions deleted code",
+        "state not_in_api",
+        "runs null",
+        "disabled"
+      ]
+    },
+    {
+      "slug": "fetch-movies",
+      "class": "DEAD",
+      "reason": "YAML says 'Daily database refresh belongs to fetch-movies-v3.yml. Both apps share the DB.' - superseded by fetch-movies-v3",
+      "evidence": [
+        "YAML: 'Daily database refresh belongs to fetch-movies-v3.yml. Both apps share the DB.'",
+        "runs null, state disabled"
+      ]
+    },
+    {
+      "slug": "fix-battleground",
+      "class": "LEGIT_UTILITY",
+      "reason": "push triggered, runs=4, fix battleground deployment",
+      "evidence": [
+        "push trigger",
+        "runs=4",
+        "active state",
+        "verdict PROVISIONAL_GREEN"
+      ]
+    },
+    {
+      "slug": "fix-ghost-cards",
+      "class": "ONE_OFF_DONE",
+      "reason": "disabled, ghost cards fix applied",
+      "evidence": [
+        "state disabled",
+        "runs null",
+        "fix applied to findtorontoevents.ca"
+      ]
+    },
+    {
+      "slug": "forward-test-daily",
+      "class": "DEAD",
+      "reason": "YAML says 'DISABLED 2026-05-29: STOCKS/competition/forward_test.py deleted \u2014 workflow fails on every run.' schedule commented out",
+      "evidence": [
+        "YAML: 'DISABLED 2026-05-29: forward_test.py deleted'",
+        "schedule commented out",
+        "state not_in_api"
+      ]
+    },
+    {
+      "slug": "gha-scan-job",
+      "class": "LEGIT_UTILITY",
+      "reason": "BY_DESIGN verdict, workflow_call only - reusable workflow never runs standalone",
+      "evidence": [
+        "BY_DESIGN verdict",
+        "workflow_call only",
+        "runs null, state active"
+      ]
+    },
+    {
+      "slug": "guard-ops-workflows",
+      "class": "LEGIT_UTILITY",
+      "reason": "push triggered, runs=2, guard ops workflows - prevents stale index reverts",
+      "evidence": [
+        "push trigger",
+        "runs=2",
+        "active state",
+        "verdict PROVISIONAL_GREEN"
+      ]
+    },
+    {
+      "slug": "hypothesis-registry-guard",
+      "class": "LEGIT_UTILITY",
+      "reason": "pull_request triggered, runs=44, hypothesis registry guard",
+      "evidence": [
+        "pull_request trigger",
+        "runs=44",
+        "active state"
+      ]
+    },
+    {
+      "slug": "kimi-fetch-movies",
+      "class": "DEAD",
+      "reason": "state=not_in_api, no runs, disabled, YAML says 'The retired CLI fetcher is empty. Use the verified production API instead.'",
+      "evidence": [
+        "state not_in_api",
+        "runs null",
+        "disabled",
+        "YAML: 'The retired CLI fetcher is empty. Use the verified production API instead.'"
+      ]
+    },
+    {
+      "slug": "masking-policy-lint",
+      "class": "LEGIT_UTILITY",
+      "reason": "pull_request triggered, runs=341, policy linting",
+      "evidence": [
+        "pull_request trigger",
+        "runs=341",
+        "active state"
+      ]
+    },
+    {
+      "slug": "ml-battleground-a",
+      "class": "DEAD",
+      "reason": "YAML says 'RETIRED 2026-04-18: dormant since mid-March 2026, no consumer downstream. To revive, rename back to .yml and re-enable schedule.'",
+      "evidence": [
+        "YAML: 'RETIRED 2026-04-18: dormant since mid-March 2026, no consumer downstream'",
+        "state not_in_api, runs null"
+      ]
+    },
+    {
+      "slug": "ml-battleground-abc-pilots",
+      "class": "DEAD",
+      "reason": "YAML says 'RETIRED 2026-04-18: dormant since mid-March 2026, no consumer downstream. To revive, rename back to .yml and re-enable schedule.'",
+      "evidence": [
+        "YAML: 'RETIRED 2026-04-18: dormant since mid-March 2026, no consumer downstream'",
+        "state not_in_api, runs null"
+      ]
+    }
+  ],
+  "counts": {
+    "LEGIT_UTILITY": 16,
+    "ONE_OFF_DONE": 14,
+    "DEAD": 16,
+    "UNCLEAR": 1
+  },
+  "result_path": "C:\\Users\\zerou\\AppData\\Local\\hermes\\cache\\scratch\\gha_review_2026-12-09\\results_nonsched_a.json",
+  "items_written": 47
+}

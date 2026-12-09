@@ -1,0 +1,39 @@
+{
+ "ci-tests": {
+  "class": "BROKEN_STREAK",
+  "reason": "Active pull_request+push gate (849 runs, ran today). Reviewer called it DEAD because the suite is red; red is a defect to fix, not a file to delete. Latest main run fails on 7 gating tests.",
+  "evidence": [
+   "event_type=pull_request, triggers=pull_request,push,workflow_dispatch",
+   "last run 2026-12-09T04:38Z"
+  ]
+ },
+ "db-password-leak-guard": {
+  "class": "LEGIT_UTILITY",
+  "reason": "Forward guard against NEW hardcoded DB passwords on PRs. Reviewer claimed it published the 9 leaked passwords; the run log says 'OK - no new hardcoded DB password literals' and the job succeeded. Claim refuted.",
+  "evidence": [
+   "gh run view 48169718837 --log : 'OK - no new hardcoded DB password literals'",
+   "conclusion=success"
+  ]
+ },
+ "deploy-alpha-dashboard": {
+  "class": "LEGIT_UTILITY",
+  "reason": "push+dispatch deploy tool; 'runs=1' is a new workflow, not a finished one-off.",
+  "evidence": [
+   "triggers=push,workflow_dispatch"
+  ]
+ },
+ "deploy-fc-frontend": {
+  "class": "LEGIT_UTILITY",
+  "reason": "push+dispatch deploy tool; single run so far.",
+  "evidence": [
+   "triggers=push,workflow_dispatch"
+  ]
+ },
+ "deploy-friendtracker": {
+  "class": "LEGIT_UTILITY",
+  "reason": "push+dispatch deploy tool; single run so far.",
+  "evidence": [
+   "triggers=push,workflow_dispatch"
+  ]
+ }
+}

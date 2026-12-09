@@ -1,0 +1,169 @@
+{
+ "batch": "cost_silent",
+ "items": [
+  {
+   "slug": "2hour_challenge",
+   "class": "COST_DEFECT",
+   "reason": "COST_DEFECT at Once a day at 12:05, Mon\u2013Fri (None runs/day); 5 masking construct(s) in the YAML",
+   "cadence": "Once a day at 12:05, Mon\u2013Fri",
+   "last_ran": null,
+   "evidence": [
+    "# (exit 128) every run. `|| true` guards: the script may crash before",
+    "git add REAL_CHALLENGE_RESULTS.json || true"
+   ]
+  },
+  {
+   "slug": "alpha-engine-live",
+   "class": "COST_DEFECT",
+   "reason": "COST_DEFECT at Every 2 hours at :25 (None runs/day); 69 masking construct(s) in the YAML",
+   "cadence": "Every 2 hours at :25",
+   "last_ran": null,
+   "evidence": [
+    "run: pip install yfinance pandas numpy scikit-learn joblib requests pymysql ccxt xgboost lightgbm pyarrow pytz",
+    "run: python cross_aggregation/enhanced_data_feeds.py || echo \"Enhanced data feeds failed (non-fatal)\""
+   ]
+  },
+  {
+   "slug": "branch-large-file-dup-guard",
+   "class": "COST_DEFECT",
+   "reason": "COST_DEFECT at Once a day at 06:19, on Sun (None runs/day); 2 masking construct(s) in the YAML",
+   "cadence": "Once a day at 06:19, on Sun",
+   "last_ran": null,
+   "evidence": [
+    "if: always()",
+    "if: always()"
+   ]
+  },
+  {
+   "slug": "cross-aggregator",
+   "class": "SILENT_FAILURE",
+   "reason": "SILENT_FAILURE at 2 times an hour at :10, :40 (None runs/day); 23 masking construct(s) in the YAML",
+   "cadence": "2 times an hour at :10, :40",
+   "last_ran": null,
+   "evidence": [
+    "git rm --cached tmp/fte_clone 2>/dev/null || true",
+    "python -m strategy_registry || echo \"Registry: no envelopes to process\""
+   ]
+  },
+  {
+   "slug": "dashboard-pick-trader",
+   "class": "SILENT_FAILURE",
+   "reason": "SILENT_FAILURE at Every hour at :38 (None runs/day); 3 masking construct(s) in the YAML",
+   "cadence": "Every hour at :38",
+   "last_ran": null,
+   "evidence": [
+    "git diff --quiet alpha_engine/data/portfolio_1x.json alpha_engine/data/portfolio_20x.json alpha_engine/data/da",
+    "git diff --cached --quiet || git commit -m \"Dashboard pick trader: ${TIMESTAMP} [skip ci]\" || true"
+   ]
+  },
+  {
+   "slug": "db-freshness-guardian",
+   "class": "SILENT_FAILURE",
+   "reason": "SILENT_FAILURE at Every hour at :12 (None runs/day); 3 masking construct(s) in the YAML",
+   "cadence": "Every hour at :12",
+   "last_ran": null,
+   "evidence": [
+    "# 2026-11-26: this step used to set continue-on-error: true, which discarded",
+    "if: always()"
+   ]
+  },
+  {
+   "slug": "discord-bot",
+   "class": "COST_DEFECT",
+   "reason": "COST_DEFECT at Every 6 hours at :07 (None runs/day); 3 masking construct(s) in the YAML",
+   "cadence": "Every 6 hours at :07",
+   "last_ran": null,
+   "evidence": [
+    "# Do NOT mask the bot with `|| true` \u2014 that made a crash in minute 5",
+    "set +e"
+   ]
+  },
+  {
+   "slug": "dynamic-alpha-engine",
+   "class": "COST_DEFECT",
+   "reason": "COST_DEFECT at Every 2 hours at :23 (None runs/day); 2 masking construct(s) in the YAML",
+   "cadence": "Every 2 hours at :23",
+   "last_ran": null,
+   "evidence": [
+    "git rebase --abort 2>/dev/null || true",
+    "pip install catboost 2>/dev/null || echo \"catboost optional\""
+   ]
+  },
+  {
+   "slug": "forward-signal-scanner",
+   "class": "SILENT_FAILURE",
+   "reason": "SILENT_FAILURE at Every 2 hours at :44 (None runs/day); 2 masking construct(s) in the YAML",
+   "cadence": "Every 2 hours at :44",
+   "last_ran": null,
+   "evidence": [
+    "if: always()",
+    "run: python discord_freshpicks_baby.py --send || echo \"Freshpicks notification skipped\""
+   ]
+  },
+  {
+   "slug": "hyro-daily",
+   "class": "SILENT_FAILURE",
+   "reason": "SILENT_FAILURE at Once a day at 13:02 (None runs/day); 4 masking construct(s) in the YAML",
+   "cadence": "Once a day at 13:02",
+   "last_ran": null,
+   "evidence": [
+    "continue-on-error: true",
+    "continue-on-error: true"
+   ]
+  },
+  {
+   "slug": "master-picks-health",
+   "class": "SILENT_FAILURE",
+   "reason": "SILENT_FAILURE at Every 4 hours at :54 (None runs/day); 1 masking construct(s) in the YAML",
+   "cadence": "Every 4 hours at :54",
+   "last_ran": null,
+   "evidence": [
+    "if: always()"
+   ]
+  },
+  {
+   "slug": "ml-monthly-retrain",
+   "class": "COST_DEFECT",
+   "reason": "COST_DEFECT at Once a day at 04:51, on the 1st of the month (None runs/day); 3 masking construct(s) in the YAML",
+   "cadence": "Once a day at 04:51, on the 1st of the month",
+   "last_ran": null,
+   "evidence": [
+    "pip install -r mercury2/requirements.txt 2>/dev/null || true",
+    "git add ml_battleground/ mercury2/models/ mercury2/data/ ml_crypto_predictor/enhanced_models/models/ ml_crypto"
+   ]
+  },
+  {
+   "slug": "monthly-calibrator-refit",
+   "class": "SILENT_FAILURE",
+   "reason": "SILENT_FAILURE at Once a day at 07:34, on the 1st of the month (None runs/day); 3 masking construct(s) in the YAML",
+   "cadence": "Once a day at 07:34, on the 1st of the month",
+   "last_ran": null,
+   "evidence": [
+    "|| echo \"WARNING: calibrator refit failed \u2014 check alpha_engine/confidence_calibrator.py\"",
+    "git add alpha_engine/data/confidence_calibrators.json || true"
+   ]
+  },
+  {
+   "slug": "mysql-trading-sync",
+   "class": "SILENT_FAILURE",
+   "reason": "SILENT_FAILURE at Every hour at :54 (None runs/day); 1 masking construct(s) in the YAML",
+   "cadence": "Every hour at :54",
+   "last_ran": null,
+   "evidence": [
+    "if: always()"
+   ]
+  },
+  {
+   "slug": "strategy-exploration",
+   "class": "COST_DEFECT",
+   "reason": "COST_DEFECT at Every 6 hours at :12 (None runs/day); 5 masking construct(s) in the YAML",
+   "cadence": "Every 6 hours at :12",
+   "last_ran": null,
+   "evidence": [
+    "if: always()",
+    "if: always()"
+   ]
+  }
+ ],
+ "counts": {}
+}

@@ -1,0 +1,50 @@
+{
+  "batch": "prs_b",
+  "items": [
+    {
+      "pr": 1656,
+      "decision": "NEEDS_FIX",
+      "reason": "PR fixes real CI test failures (DSR baseline, trade unit conformance, cost readers) with verified fixes (61 tests pass after fix). However, 'zero checks (never triggered)' prevents CI quality gate validation - the ci-tests workflow did not produce actionable check results, which matters because without automated validation there's no guarantee fixes work in CI environment. Fix addresses documented root causes: rolling window vs historical search space (pf_registry.json canonical view only covers recent closed picks), fixtures predating writer refusals.",
+      "blocking_checks": ["ci-tests not triggered (zero checks)", "main has 7 pre-existing failing tests unrelated to PR"],
+      "files": ["ci-tests.yml", "tools/dsr_trial_baseline_report.py", "tests/test_dsr_trial_baselines.py", "tests/test_trade_unit_conformance.py", "tests/test_cost_readers_fail_loud.py"],
+      "evidence": ["PR body references run 48146690991 failed on test (3.11) and test (3.12) identical", "pytest tests/test_dsr_trial_baselines.py tests/test_trade_unit_conformance.py tests/test_cost_readers_fail_loud.py tests/test_forward_progress_source_gate.py tests/test_dsr_baseline_skip.py -q -> 61 passed", "Fix: audit baseline against max(today's window, max-ever cells); snapshot never shrinks"]
+    },
+    {
+      "pr": 1664,
+      "decision": "NEEDS_FIX",
+      "reason": "PR fixes census `latest_run()` reading from any branch instead of main, causing 6 of 12 ACTIVE reds to be false positives. Fix threads `branch=None` through `fetch_census()` with URL-encoded branch param; `gha-workflow-census.yml` calls tool with no arguments picking up new default. Tests pass (4 tests OK). But change affects core census logic and any-branch behavior needs verification.",
+      "blocking_checks": ["core census logic change - any-branch latest_run() behavior", "256 additions across 3 files indicate significant change"],
+      "files": [".github/workflows/gha-workflow-census.yml", "tools/gha_census.py", "tests/test_gha_workflow_census_branch.py"],
+      "evidence": ["Body documents defect: latest_run() with exclude_pull_requests=false queried any-branch runs", "Fix: latest_run(..., branch=None) sends &branch=<url-encoded>", "4 tests test_gha_workflow_census_branch OK: Ran 4 tests, OK"]
+    },
+    {
+      "pr": 1666,
+      "decision": "MERGE_READY",
+      "reason": "PR fixes TypeError when health embed encounters unscored picks with pnl_percent=None, providing graceful degradation (n/a embed) instead of crashing. Well-tested: 6 tests pass locally and with real Discord webhook. Fix is contained and minimal: get_pnl_percent() coercion point, calculate_health_score() split into scored/unscored, format_health_embed() n/a rendering.",
+      "blocking_checks": [],
+      "files": ["signal_aggregator/master_picks_tracker.py", "signal_aggregator/picks_router.py", "tests/test_master_picks_health_embed.py"],
+      "evidence": ["6 tests test_master_picks_health_embed.py pass after fix", "Local end-to-end probe: health score sent successfully, embed shows 'n/a — 5 tracked pick(s), none with a realized P/L yet'", "Discord webhook accepted 204 with no ERROR line - previously silent path now delivers honest n/a embed"]
+    },
+    {
+      "pr": 1668,
+      "decision": "MERGE_READY",
+      "reason": "PR fixes gha-tracker log capture for jobs with '/' in names, and stops merge from blanking log_path. Verified with real data: repairing 3317 pointers took health review from 4 NO-LOG workflows to 2, and re-collecting captured logs for 4 of 5 workflows. Well-documented with two defect explanations and fixes (normalize both sides, UPSERT instead of INSERT OR REPLACE, repair_log_paths).",
+      "blocking_checks": [],
+      "files": [".github/workflows/gha_tracker.yml", "gha_tracker_peer_merge.py", "scripts/repair_log_paths.py"],
+      "evidence": ["Body documents two defects: (1) extract_logs matched zip members on raw job name, GitHub flattens '/' to '_'; (2) gha_tracker_peer_merge.py INSERT OR REPLACE deleting local rows", "Fix: normalize both sides, parse root-level step logs, fall back to all members when run has exactly one job; UPSERT instead of INSERT OR REPLACE", "Verified on gx10-c9b9: repairing 3317 pointers took health review from 4 NO-LOG workflows to 2, 4 of 5 workflows captured logs"]
+    },
+    {
+      "pr": 1683,
+      "decision": "MERGE_READY",
+      "reason": "PR validates cached log artifacts before skipping collection, rejecting deleted/empty/corrupt/marked-truncated artifacts with bounded-memory gzip streaming to EOF. Tests pass after fix: 33 passed vs 7 failed before. Fix addresses latent cache defect where invalid cached artifacts were being reused. Data caveat about dashboard_payload.json acknowledged as separate FLAT_CLOSE_BUG issue, not claimed by this PR.",
+      "blocking_checks": ["acknowledged limitation: does not validate against audit_trail/data/dashboard_payload.json without FLAT_CLOSE_BUG"],
+      "files": ["tools/gha_job_tracker.py", "tests/test_gha_job_tracker_cache.py", "tests/test_gha_job_tracker.py"],
+      "evidence": ["Before fix: python3 -m pytest tests/test_gha_job_tracker_cache.py -q: 7 failed, 10 passed (failures were intended artifact-integrity assertions)", "After fix: python3 -m pytest tests/test_gha_job_tracker_cache.py tests/test_gha_job_tracker.py -q: 33 passed", "PR body documents artifact rejection and gzip streaming to EOF with bounded memory"]
+    }
+  ],
+  "counts": {
+    "merge_ready": 3,
+    "needs_fix": 2,
+    "total": 5
+  }
+}

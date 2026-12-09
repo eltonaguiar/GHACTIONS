@@ -1,0 +1,6068 @@
+{
+ "counts": {
+  "ACTIVE_COST_DEFECT": 7,
+  "ACTIVE_INFRA_FLAKE": 2,
+  "ACTIVE_REAL_DEFECT": 2,
+  "ACTIVE_SILENT_FAILURE": 8,
+  "ACTIVE_VERDICT_STALE": 1,
+  "BROKEN_STREAK": 4,
+  "DEAD": 28,
+  "HEALTHY": 305,
+  "LEGIT_UTILITY": 54,
+  "ONE_OFF_DONE": 12,
+  "STALE_SCHEDULE": 16,
+  "UNCLEAR": 3
+ },
+ "coverage": {
+  "reviewed": 442,
+  "workflows": 442
+ },
+ "items": {
+  "2hour_challenge": {
+   "class": "ACTIVE_COST_DEFECT",
+   "flag_reasons": {
+    "COST_DEFECT": "COST_DEFECT at Once a day at 12:05, Mon\u2013Fri (None runs/day); 5 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "COST_DEFECT"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "_dynamic-runner-template": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "BY_DESIGN verdict",
+    "workflow_call only",
+    "runs null, state active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "BY_DESIGN verdict, workflow_call only - reusable workflow never runs standalone",
+   "review_date": "review_2026-12-09"
+  },
+  "_schedule-fields": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "BY_DESIGN verdict",
+    "workflow_call only",
+    "runs null, state active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "BY_DESIGN verdict, workflow_call only - reusable workflow never runs standalone",
+   "review_date": "review_2026-12-09"
+  },
+  "ab_analysis": {
+   "batch": "sched_1",
+   "cadence": "minute 16 hour 5",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 16 5 * * *",
+    "last_run: 2026-12-08T21:44:52Z",
+    "runs: 10",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T21:44:52Z",
+   "reason": "ran within 2x cadence (0.3d ago, cadence minute 16 hour 5)",
+   "review_date": "review_2026-12-09"
+  },
+  "academic-strategies-daily": {
+   "batch": "sched_1",
+   "cadence": "minute 11 hour 13",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 11 13 * * *",
+    "last_run: 2026-12-08T13:17:13Z",
+    "runs: 8",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T13:17:13Z",
+   "reason": "ran within 2x cadence (0.7d ago, cadence minute 11 hour 13)",
+   "review_date": "review_2026-12-09"
+  },
+  "actions-failure-guardian": {
+   "batch": "sched_1",
+   "cadence": "step 30 from 19 every hour",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 19/30 * * * *",
+    "last_run: 2026-12-09T04:31:05Z",
+    "runs: 378",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:31:05Z",
+   "reason": "ran within 2x cadence (0.0d ago, cadence step 30 from 19 every hour)",
+   "review_date": "review_2026-12-09"
+  },
+  "adaptive-trust-tuner": {
+   "batch": "sched_1",
+   "cadence": "minute 16 every 12h",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 16 0,12 * * *",
+    "last_run: 2026-12-09T00:42:39Z",
+    "runs: 16",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:42:39Z",
+   "reason": "ran within 2x cadence (0.2d ago, cadence minute 16 every 12h)",
+   "review_date": "review_2026-12-09"
+  },
+  "ai-leaderboard-freshness": {
+   "batch": "sched_1",
+   "cadence": "minute 50 hour 4",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 50 4 * * *",
+    "last_run: 2026-12-08T04:52:57Z",
+    "runs: 9",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T04:52:57Z",
+   "reason": "ran within 2x cadence (1.0d ago, cadence minute 50 hour 4)",
+   "review_date": "review_2026-12-09"
+  },
+  "ai-leaderboard-refresh": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "YAML: 'Superseded by ai-leaderboard-freshness.yml'",
+    "runs null, state disabled"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "YAML says 'Superseded by ai-leaderboard-freshness.yml (daily FTP + MA + truth panel). Kept for manual leaderboard-only rebuilds.'",
+   "review_date": "review_2026-12-09"
+  },
+  "ai-leaderboard-refresh-2": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "YAML: 'Superseded by ai-leaderboard-freshness.yml'",
+    "state not_in_api, runs null, disabled"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "YAML says 'Superseded by ai-leaderboard-freshness.yml (daily FTP + MA + truth panel). Kept for manual leaderboard-only rebuilds.'",
+   "review_date": "review_2026-12-09"
+  },
+  "ai-model-portfolios-daily": {
+   "batch": "sched_1",
+   "cadence": "minute 56 hour 22 weekdays",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 56 22 * * 1-5",
+    "last_run: 2026-12-08T23:05:17Z",
+    "runs: 6",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T23:05:17Z",
+   "reason": "ran within 2x cadence (0.2d ago, cadence minute 56 hour 22 weekdays)",
+   "review_date": "review_2026-12-09"
+  },
+  "ai-tournament-pipeline": {
+   "batch": "sched_1",
+   "cadence": "minute 33 hour 12",
+   "class": "BROKEN_STREAK",
+   "evidence": [
+    "cron: 33 12 * * *",
+    "last_run: 2026-12-08T16:06:04Z",
+    "runs: None",
+    "state: disabled"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T16:06:04Z",
+   "reason": "latest run skipped",
+   "review_date": "review_2026-12-09"
+  },
+  "ai-tournament-price-tracker": {
+   "batch": "sched_1",
+   "cadence": "minute 41 hour 23",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 41 23 * * *",
+    "last_run: 2026-12-09T00:13:24Z",
+    "runs: 7",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:13:24Z",
+   "reason": "ran within 2x cadence (0.2d ago, cadence minute 41 hour 23)",
+   "review_date": "review_2026-12-09"
+  },
+  "algorithm-competition-refresh": {
+   "batch": "sched_1",
+   "cadence": "minute 41 hour 10 Sunday",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "cron: 41 10 * * 0",
+    "last_run: 2026-12-06T10:43:46Z",
+    "runs: 1",
+    "state: disabled"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-06T10:43:46Z",
+   "reason": "schedule disabled",
+   "review_date": "review_2026-12-09"
+  },
+  "alpha-engine-bond": {
+   "batch": "sched_1",
+   "cadence": "minute 10 hour 6",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "cron: 10 6 * * *",
+    "last_run: never",
+    "runs: None",
+    "state: not_in_api"
+   ],
+   "flags": [],
+   "last_ran": "never",
+   "reason": "never ran",
+   "review_date": "review_2026-12-09"
+  },
+  "alpha-engine-daily-picks": {
+   "batch": "sched_1",
+   "cadence": "minute 14 hour 22 dow=1-5,",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 14 22 * * 1-5, 14 5 * * 0",
+    "last_run: 2026-12-08T22:20:29Z",
+    "runs: 7",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T22:20:29Z",
+   "reason": "ran within 2x cadence (0.3d ago, cadence minute 14 hour 22 dow=1-5,)",
+   "review_date": "review_2026-12-09"
+  },
+  "alpha-engine-etf": {
+   "batch": "sched_1",
+   "cadence": "minute 25 every 6h",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 25 */6 * * *",
+    "last_run: 2026-12-09T00:48:33Z",
+    "runs: 32",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:48:33Z",
+   "reason": "ran within 2x cadence (0.2d ago, cadence minute 25 every 6h)",
+   "review_date": "review_2026-12-09"
+  },
+  "alpha-engine-fast": {
+   "batch": "sched_1",
+   "cadence": "minute 3 every hour",
+   "class": "BROKEN_STREAK",
+   "evidence": [
+    "cron: 3 * * * *",
+    "last_run: 2026-12-09T03:24:49Z",
+    "runs: 206",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:24:49Z",
+   "reason": "latest run cancelled",
+   "review_date": "review_2026-12-09"
+  },
+  "alpha-engine-live": {
+   "class": "ACTIVE_COST_DEFECT",
+   "flag_reasons": {
+    "COST_DEFECT": "COST_DEFECT at Every 2 hours at :25 (None runs/day); 69 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "COST_DEFECT"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "alpha-equity-breakout": {
+   "batch": "sched_1",
+   "cadence": "minute 54 hour 22 weekdays",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 54 22 * * 1-5",
+    "last_run: 2026-12-08T22:57:18Z",
+    "runs: 6",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T22:57:18Z",
+   "reason": "ran within 2x cadence (0.3d ago, cadence minute 54 hour 22 weekdays)",
+   "review_date": "review_2026-12-09"
+  },
+  "alpha-gainer-capture": {
+   "batch": "sched_1",
+   "cadence": "at minutes 40,10 every hour",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 40,10 * * * *",
+    "last_run: 2026-12-09T04:23:23Z",
+    "runs: 379",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:23:23Z",
+   "reason": "ran within 2x cadence (0.0d ago, cadence at minutes 40,10 every hour)",
+   "review_date": "review_2026-12-09"
+  },
+  "alpha-quant-stack": {
+   "batch": "sched_1",
+   "cadence": "at minutes 5,35 every hour",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 5,35 * * * *",
+    "last_run: 2026-12-09T04:42:59Z",
+    "runs: 379",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:42:59Z",
+   "reason": "ran within 2x cadence (0.0d ago, cadence at minutes 5,35 every hour)",
+   "review_date": "review_2026-12-09"
+  },
+  "alpha-suite-daily-refresh": {
+   "batch": "sched_1",
+   "cadence": "minute 35 hour 21 weekdays",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "cron: 35 21 * * 1-5",
+    "last_run: never",
+    "runs: None",
+    "state: not_in_api"
+   ],
+   "flags": [],
+   "last_ran": "never",
+   "reason": "never ran",
+   "review_date": "review_2026-12-09"
+  },
+  "alpha-trend-catcher": {
+   "batch": "sched_1",
+   "cadence": "minute 5 every 4h",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 5 0,4,8,12,16,20 * * *",
+    "last_run: 2026-12-09T04:19:28Z",
+    "runs: 48",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:19:28Z",
+   "reason": "ran within 2x cadence (0.0d ago, cadence minute 5 every 4h)",
+   "review_date": "review_2026-12-09"
+  },
+  "alpha-verify-predictions": {
+   "batch": "sched_1",
+   "cadence": "minute 5 every 2h",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 5 */2 * * *",
+    "last_run: 2026-12-09T04:21:13Z",
+    "runs: 97",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:21:13Z",
+   "reason": "ran within 2x cadence (0.0d ago, cadence minute 5 every 2h)",
+   "review_date": "review_2026-12-09"
+  },
+  "alpha-weekly-validation": {
+   "batch": "sched_1",
+   "cadence": "minute 20 hour 6 Monday",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 20 6 * * 1",
+    "last_run: 2026-12-07T06:46:16Z",
+    "runs: 1",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T06:46:16Z",
+   "reason": "ran within 2x cadence (1.9d ago, cadence minute 20 hour 6 Monday)",
+   "review_date": "review_2026-12-09"
+  },
+  "analyst-tracker": {
+   "batch": "sched_1",
+   "cadence": "minute 15 every 4h dow=*,",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 15 */4 * * *, 28 * * * *",
+    "last_run: 2026-12-09T04:38:38Z",
+    "runs: 241",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:38:38Z",
+   "reason": "ran within 2x cadence (0.0d ago, cadence minute 15 every 4h dow=*,)",
+   "review_date": "review_2026-12-09"
+  },
+  "anti-overfit-gate": {
+   "batch": "sched_1",
+   "cadence": "minute 41 hour 5",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 41 5 * * *",
+    "last_run: 2026-12-08T05:46:02Z",
+    "runs: 31",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T05:46:02Z",
+   "reason": "ran within 2x cadence (1.0d ago, cadence minute 41 hour 5)",
+   "review_date": "review_2026-12-09"
+  },
+  "asset-class-freshness-watchdog": {
+   "batch": "sched_1",
+   "cadence": "minute 15 hour 13",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 15 13 * * *",
+    "last_run: 2026-12-08T13:21:26Z",
+    "runs: 19",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T13:21:26Z",
+   "reason": "ran within 2x cadence (0.7d ago, cadence minute 15 hour 13)",
+   "review_date": "review_2026-12-09"
+  },
+  "asterdex-paper-trading": {
+   "batch": "sched_1",
+   "cadence": "minute 12 every hour dow=*,",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 12 * * * *, 39 0 * * *",
+    "last_run: 2026-12-09T04:23:54Z",
+    "runs: 184",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:23:54Z",
+   "reason": "ran within 2x cadence (0.0d ago, cadence minute 12 every hour dow=*,)",
+   "review_date": "review_2026-12-09"
+  },
+  "audit-dashboard": {
+   "batch": "sched_1",
+   "cadence": "minute 10 every 3h",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 10 */3 * * *",
+    "last_run: 2026-12-09T02:29:00Z",
+    "runs: 76",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T02:29:00Z",
+   "reason": "ran within 2x cadence (0.1d ago, cadence minute 10 every 3h)",
+   "review_date": "review_2026-12-09"
+  },
+  "audit-drift-telemetry": {
+   "batch": "sched_1",
+   "cadence": "minute 42 every 6h",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 42 */6 * * *",
+    "last_run: 2026-12-09T00:54:59Z",
+    "runs: 215",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:54:59Z",
+   "reason": "ran within 2x cadence (0.2d ago, cadence minute 42 every 6h)",
+   "review_date": "review_2026-12-09"
+  },
+  "audit-frontend-manifest": {
+   "batch": "sched_1",
+   "cadence": "minute 35 hour 7",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 35 7 * * *",
+    "last_run: 2026-12-08T12:09:38Z",
+    "runs: 60",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T12:09:38Z",
+   "reason": "ran within 2x cadence (0.7d ago, cadence minute 35 hour 7)",
+   "review_date": "review_2026-12-09"
+  },
+  "audit-hourly-update": {
+   "batch": "sched_1",
+   "cadence": "minute 19 every hour",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 19 * * * *",
+    "last_run: 2026-12-09T04:31:32Z",
+    "runs: 192",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:31:32Z",
+   "reason": "ran within 2x cadence (0.0d ago, cadence minute 19 every hour)",
+   "review_date": "review_2026-12-09"
+  },
+  "audit-impact-tracker": {
+   "batch": "sched_1",
+   "cadence": "minute 32 every 6h",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 32 */6 * * *",
+    "last_run: 2026-12-09T00:55:40Z",
+    "runs: 32",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:55:40Z",
+   "reason": "ran within 2x cadence (0.2d ago, cadence minute 32 every 6h)",
+   "review_date": "review_2026-12-09"
+  },
+  "audit3-denylist-watchdog": {
+   "batch": "sched_1",
+   "cadence": "minute 45 every hour",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 45 * * * *",
+    "last_run: 2026-12-09T03:52:53Z",
+    "runs: 202",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:52:53Z",
+   "reason": "ran within 2x cadence (0.0d ago, cadence minute 45 every hour)",
+   "review_date": "review_2026-12-09"
+  },
+  "audit3-evidence": {
+   "batch": "sched_1",
+   "cadence": "minute 41 hour 5 Monday",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 41 5 * * 1",
+    "last_run: 2026-12-07T05:43:44Z",
+    "runs: 1",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T05:43:44Z",
+   "reason": "ran within 2x cadence (2.0d ago, cadence minute 41 hour 5 Monday)",
+   "review_date": "review_2026-12-09"
+  },
+  "audit3-health": {
+   "batch": "sched_1",
+   "cadence": "minute 20 at hours 5,17",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 20 5,17 * * *",
+    "last_run: 2026-12-08T17:24:46Z",
+    "runs: 16",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T17:24:46Z",
+   "reason": "ran within 2x cadence (0.5d ago, cadence minute 20 at hours 5,17)",
+   "review_date": "review_2026-12-09"
+  },
+  "audit3-ledger": {
+   "batch": "sched_1",
+   "cadence": "minute 23 every 6h",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 23 */6 * * *",
+    "last_run: 2026-12-09T00:50:54Z",
+    "runs: 32",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:50:54Z",
+   "reason": "ran within 2x cadence (0.2d ago, cadence minute 23 every 6h)",
+   "review_date": "review_2026-12-09"
+  },
+  "auto-retire-daily": {
+   "batch": "sched_1",
+   "cadence": "minute 3 hour 9",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 3 9 * * *",
+    "last_run: 2026-12-08T09:15:10Z",
+    "runs: 8",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T09:15:10Z",
+   "reason": "ran within 2x cadence (0.8d ago, cadence minute 3 hour 9)",
+   "review_date": "review_2026-12-09"
+  },
+  "auto-shutdown-monitor": {
+   "batch": "sched_1",
+   "cadence": "minute 6 hour 8",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 6 8 * * *",
+    "last_run: 2026-12-08T08:18:54Z",
+    "runs: 8",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T08:18:54Z",
+   "reason": "ran within 2x cadence (0.9d ago, cadence minute 6 hour 8)",
+   "review_date": "review_2026-12-09"
+  },
+  "automated-reporting": {
+   "batch": "sched_1",
+   "cadence": "minute 40 hour 8 dow=*,",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 40 8 * * *, 40 9 * * 1",
+    "last_run: 2026-12-08T08:47:16Z",
+    "runs: 11",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T08:47:16Z",
+   "reason": "ran within 2x cadence (0.8d ago, cadence minute 40 hour 8 dow=*,)",
+   "review_date": "review_2026-12-09"
+  },
+  "autonomous_trading": {
+   "batch": "sched_1",
+   "cadence": "minute 42 every 4h",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 42 */4 * * *",
+    "last_run: 2026-12-09T00:57:51Z",
+    "runs: 53",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:57:51Z",
+   "reason": "ran within 2x cadence (0.2d ago, cadence minute 42 every 4h)",
+   "review_date": "review_2026-12-09"
+  },
+  "baby-strat-forward-paper": {
+   "batch": "sched_1",
+   "cadence": "minute 25 every hour",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 25 * * * *",
+    "last_run: 2026-12-09T03:54:17Z",
+    "runs: 199",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:54:17Z",
+   "reason": "ran within 2x cadence (0.0d ago, cadence minute 25 every hour)",
+   "review_date": "review_2026-12-09"
+  },
+  "backfill": {
+   "class": "ACTIVE_REAL_DEFECT",
+   "flag_reasons": {
+    "REAL_DEFECT": "Python error in audit_trail/backfill_missing_sources.py line 354: _with_transient_retry(lambda: _run_session(creds)) transient retry failure"
+   },
+   "flags": [
+    "REAL_DEFECT"
+   ],
+   "review_date": "review_2026-12-09",
+   "run_ids": {
+    "REAL_DEFECT": 48215076484
+   }
+  },
+  "backfill-features": {
+   "batch": "sched_1",
+   "cadence": "minute 34 hour 4",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 34 4 * * *",
+    "last_run: 2026-12-09T04:45:19Z",
+    "runs: 8",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:45:19Z",
+   "reason": "ran within 2x cadence (0.0d ago, cadence minute 34 hour 4)",
+   "review_date": "review_2026-12-09"
+  },
+  "backtest-and-deploy": {
+   "batch": "sched_1",
+   "cadence": "minute 54 hour 6 dow=*,",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 54 6 * * *, 54 14,16,18,20 * * 1-5, 54 */4 * * 0,6",
+    "last_run: 2026-12-09T03:14:55Z",
+    "runs: 54",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:14:55Z",
+   "reason": "ran within 2x cadence (0.1d ago, cadence minute 54 hour 6 dow=*,)",
+   "review_date": "review_2026-12-09"
+  },
+  "backtest-trades-import": {
+   "batch": "sched_1",
+   "cadence": "minute 41 hour 5",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 41 5 * * *",
+    "last_run: 2026-12-08T05:44:05Z",
+    "runs: 22",
+    "state: active"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T05:44:05Z",
+   "reason": "ran within 2x cadence (1.0d ago, cadence minute 41 hour 5)",
+   "review_date": "review_2026-12-09"
+  },
+  "backup-verify": {
+   "batch": "sched_2",
+   "cadence": "monthly on 34 6 15 * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-11-26",
+   "reason": "Ran within 2x monthly cadence, no run count but recent last_run, scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "battle_test": {
+   "batch": "sched_2",
+   "cadence": "unknown",
+   "class": "STALE_SCHEDULE",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-06-13",
+   "reason": "Last ran 179 days ago",
+   "review_date": "review_2026-12-09"
+  },
+  "battleground-mass-backtest": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "ONE_OFF_DONE",
+   "evidence": [
+    "state disabled",
+    "runs null",
+    "backtest workflow with no current consumer"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "backtest workflow, disabled, no runs - purpose served",
+   "review_date": "review_2026-12-09"
+  },
+  "battleground-mass-backtest-part2": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "ONE_OFF_DONE",
+   "evidence": [
+    "state disabled",
+    "runs null",
+    "backtest workflow part 2"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "backtest part 2 workflow, disabled, no runs - purpose served",
+   "review_date": "review_2026-12-09"
+  },
+  "battleground-mass-backtest-part2-2": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "state not_in_api",
+    "runs null",
+    "disabled"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "state=not_in_api, no runs, disabled - path not in API",
+   "review_date": "review_2026-12-09"
+  },
+  "benchmark-comparison": {
+   "batch": "sched_2",
+   "cadence": "daily at 23 7 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-08",
+   "reason": "Ran within 2x daily cadence, 8 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "bestiejob-page-qa": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "pull_request trigger",
+    "runs=12",
+    "active state"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "pull_request triggered, runs=12, QA checks for page changes",
+   "review_date": "review_2026-12-09"
+  },
+  "beta-portfolio-refresh": {
+   "batch": "sched_2",
+   "cadence": "monthly on 10 6 1 * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-01",
+   "reason": "Ran within 2x monthly cadence, 1 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "blacklist-reconciler": {
+   "batch": "sched_2",
+   "cadence": "daily at 18 4 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 8 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "bond-agent": {
+   "batch": "sched_2",
+   "cadence": "weekly on 1 14 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-08",
+   "reason": "Ran within 2x weekly cadence, 6 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "branch-large-file-dup-guard": {
+   "class": "ACTIVE_COST_DEFECT",
+   "flag_reasons": {
+    "COST_DEFECT": "COST_DEFECT at Once a day at 06:19, on Sun (None runs/day); 2 masking construct(s) in the YAML",
+    "INFRA_FLAKE": "No explicit error visible in captured log; runner provisioning only; failure likely resource/timeout based on COST_DEFECT verdict"
+   },
+   "flags": [
+    "COST_DEFECT",
+    "INFRA_FLAKE"
+   ],
+   "review_date": "review_2026-12-09",
+   "run_ids": {
+    "INFRA_FLAKE": 48213939782
+   }
+  },
+  "breakout-arena": {
+   "batch": "sched_2",
+   "cadence": "daily at 50 * * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 191 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "bt-backtest-trades-sync": {
+   "batch": "sched_2",
+   "cadence": "weekly on 24 4 * * 0",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-06",
+   "reason": "Ran within 2x weekly cadence, 1 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "bt-backtest-trades-sync-2": {
+   "batch": "sched_2",
+   "cadence": "weekly on 0 4 * * 0",
+   "class": "DEAD",
+   "evidence": "Cron: ",
+   "flags": [],
+   "last_ran": "never",
+   "reason": "Draft workflow, no runs, not in GitHub API",
+   "review_date": "review_2026-12-09"
+  },
+  "buy-now-analysis": {
+   "batch": "sched_2",
+   "cadence": "daily at 33 */6 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 32 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "cftc-cot-refresh": {
+   "batch": "sched_2",
+   "cadence": "weekly on 35 12 * * 6",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-05",
+   "reason": "Ran within 2x weekly cadence, 1 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "check-streamer-status": {
+   "batch": "sched_2",
+   "cadence": "daily at 51 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 96 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "ci": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "push trigger",
+    "runs=895",
+    "active state"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "push triggered, runs=895, main CI pipeline",
+   "review_date": "review_2026-12-09"
+  },
+  "ci-tests": {
+   "batch": "qc_override",
+   "cadence": null,
+   "class": "BROKEN_STREAK",
+   "evidence": [
+    "event_type=pull_request, triggers=pull_request,push,workflow_dispatch",
+    "last run 2026-12-09T04:38Z"
+   ],
+   "flag_reasons": {
+    "STALE_FIXTURE": "/tmp/known_drift_tests.txt is missing or empty; Write known-drift quarantine list step did not complete"
+   },
+   "flags": [
+    "STALE_FIXTURE"
+   ],
+   "last_ran": null,
+   "overridden": true,
+   "reason": "Active pull_request+push gate (849 runs, ran today). Reviewer called it DEAD because the suite is red; red is a defect to fix, not a file to delete. Latest main run fails on 7 gating tests.",
+   "review_date": "review_2026-12-09",
+   "run_ids": {
+    "STALE_FIXTURE": 48228632069
+   }
+  },
+  "claude-gainer-ml-live": {
+   "batch": "sched_2",
+   "cadence": "23,53 * * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x list cadence, 378 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "claude-gainer-short-term": {
+   "batch": "sched_2",
+   "cadence": "40,10 * * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x list cadence, 379 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "claude-gainer-tracker": {
+   "batch": "sched_2",
+   "cadence": "daily at 15 */4 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 59 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "claudes-test-portfolios": {
+   "batch": "sched_2",
+   "cadence": "46,16 * * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x list cadence, 386 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "clean-ledger-v2-rebuild": {
+   "batch": "sched_2",
+   "cadence": "daily at 23 */6 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 34 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "clear-channel-command": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "verdict RED",
+    "verdict_note: 'Discord bot lacks MANAGE_MESSAGES'",
+    "runs=6, state disabled"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "verdict RED, Discord bot lacks MANAGE_MESSAGES in channel 1476311595977150779; repo cannot grant it",
+   "review_date": "review_2026-12-09"
+  },
+  "closed-picks-command": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "ONE_OFF_DONE",
+   "evidence": [
+    "state disabled",
+    "runs null",
+    "one-off command"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "disabled, one-off closed picks command",
+   "review_date": "review_2026-12-09"
+  },
+  "coinglass-scanner": {
+   "batch": "sched_2",
+   "cadence": "daily at 32 * * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 197 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "commodities-agent": {
+   "batch": "sched_2",
+   "cadence": "weekly on 29 10 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-08",
+   "reason": "Ran within 2x weekly cadence, 13 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "conflict-marker-check": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "pull_request trigger",
+    "runs=733",
+    "active state"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "pull_request triggered, runs=733, conflict detection",
+   "review_date": "review_2026-12-09"
+  },
+  "consensus-outcome-tracker": {
+   "batch": "sched_2",
+   "cadence": "daily at 2/30 * * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 377 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "contested-pick-checker": {
+   "batch": "sched_2",
+   "cadence": "daily at 27 * * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 192 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "continuous-improvement-monitor": {
+   "batch": "sched_2",
+   "cadence": "daily at 11 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 97 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "conviction-picks": {
+   "batch": "sched_2",
+   "cadence": "daily at 50 * * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 192 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "copy-trader-forward-test": {
+   "batch": "sched_2",
+   "cadence": "daily at 32 * * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 193 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "copy-trader-intelligence": {
+   "batch": "sched_2",
+   "cadence": "daily at 53 * * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 252 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "copytrader-tracker": {
+   "batch": "sched_2",
+   "cadence": "daily at 40 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 97 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "correlation-monitor": {
+   "batch": "sched_2",
+   "cadence": "42 0,6,12,18 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x list cadence, 32 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "cross-aggregator": {
+   "class": "ACTIVE_SILENT_FAILURE",
+   "flag_reasons": {
+    "SILENT_FAILURE": "SILENT_FAILURE at 2 times an hour at :10, :40 (None runs/day); 23 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "SILENT_FAILURE"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "cross-db-audit": {
+   "batch": "sched_2",
+   "cadence": "daily at 7 6 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 10 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "crypto-intraday-sim": {
+   "batch": "sched_2",
+   "cadence": "7,37 * * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x list cadence, 377 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "crypto-ml-tracker": {
+   "batch": "sched_2",
+   "cadence": "daily at 45 * * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 192 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "crypto-ohlcv-refresh": {
+   "batch": "sched_2",
+   "cadence": "daily at 52 */4 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 48 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "crypto-smart-picks": {
+   "batch": "sched_2",
+   "cadence": "daily at 41 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 97 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "crypto-test-portfolios": {
+   "batch": "sched_2",
+   "cadence": "daily at 26 */4 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 50 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "crypto-winner-scan": {
+   "batch": "sched_2",
+   "cadence": "daily at */15 * * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 33 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "daily-feed-summary": {
+   "batch": "sched_2",
+   "cadence": "daily at 40 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 96 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "daily-miracle-scan": {
+   "batch": "sched_2",
+   "cadence": "weekly on 1 23 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-08",
+   "reason": "Ran within 2x weekly cadence, 6 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "daily-picks-snapshot": {
+   "batch": "sched_2",
+   "cadence": "weekly on 2 22 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-08",
+   "reason": "Ran within 2x weekly cadence, 7 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "daily-prices-yf-refresh": {
+   "batch": "sched_2",
+   "cadence": "weekly on 33 8 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-08",
+   "reason": "Ran within 2x weekly cadence, 6 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "daily-scrutiny-engine": {
+   "batch": "sched_2",
+   "cadence": "daily at 37 7 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-08",
+   "reason": "Ran within 2x daily cadence, 8 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "daily-stock-refresh": {
+   "batch": "sched_2",
+   "cadence": "weekly on 41 22 * * 1-5",
+   "class": "STALE_SCHEDULE",
+   "evidence": "Cron: ",
+   "flags": [],
+   "last_ran": "never",
+   "reason": "No runs recorded, workflow not in API",
+   "review_date": "review_2026-12-09"
+  },
+  "daily-top-picks-filter": {
+   "batch": "sched_2",
+   "cadence": "daily at 20 */4 * * *",
+   "class": "HEALTHY",
+   "evidence": "No spe",
+   "flags": [],
+   "last_ran": "2026-12-09",
+   "reason": "Ran within 2x daily cadence, 48 runs recorded",
+   "review_date": "review_2026-12-09"
+  },
+  "daily_runs": {
+   "batch": "sched_3",
+   "cadence": "10 0 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "4h since last_run",
+    "threshold=48h",
+    "cron=10 0 * * *",
+    "conclusion=success",
+    "runs=8"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:41:47Z",
+   "reason": "Ran within 2x cadence (4h ago, thr=48h); cron: 10 0 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "darwin-evolution": {
+   "batch": "sched_3",
+   "cadence": "49 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "0h since last_run",
+    "threshold=48h",
+    "cron=49 * * * *",
+    "conclusion=success",
+    "runs=192"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:02:44Z",
+   "reason": "Ran within 2x cadence (0h ago, thr=48h); cron: 49 * * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "dashboard-pick-trader": {
+   "class": "ACTIVE_SILENT_FAILURE",
+   "flag_reasons": {
+    "SILENT_FAILURE": "SILENT_FAILURE at Every hour at :38 (None runs/day); 3 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "SILENT_FAILURE"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "data-pipeline-test": {
+   "batch": "sched_3",
+   "cadence": "6 */6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "4h since last_run",
+    "threshold=48h",
+    "cron=6 */6 * * *",
+    "conclusion=success",
+    "runs=32"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:40:28Z",
+   "reason": "Ran within 2x cadence (4h ago, thr=48h); cron: 6 */6 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "db-backup-email": {
+   "batch": "sched_3",
+   "cadence": "32 4 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "0h since last_run",
+    "threshold=48h",
+    "cron=32 4 * * *",
+    "conclusion=success",
+    "runs=8"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:45:04Z",
+   "reason": "Ran within 2x cadence (0h ago, thr=48h); cron: 32 4 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "db-credentials-test": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "UNCLEAR",
+   "evidence": [
+    "runs null",
+    "state disabled",
+    "YAML: 'Manually-triggered test \u2014 verifies GitHub Actions can authenticate to all 10 MySQL databases'",
+    "no 'once/initial/migration/seed/cleanup' marker"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "runs null, state disabled, manually-triggered test with no one-off marker in YAML",
+   "review_date": "review_2026-12-09"
+  },
+  "db-freshness-guardian": {
+   "class": "ACTIVE_SILENT_FAILURE",
+   "flag_reasons": {
+    "SILENT_FAILURE": "SILENT_FAILURE at Every hour at :12 (None runs/day); 3 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "SILENT_FAILURE"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "db-password-leak-guard": {
+   "batch": "qc_override",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "gh run view 48169718837 --log : 'OK - no new hardcoded DB password literals'",
+    "conclusion=success"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "overridden": true,
+   "reason": "Forward guard against NEW hardcoded DB passwords on PRs. Reviewer claimed it published the 9 leaked passwords; the run log says 'OK - no new hardcoded DB password literals' and the job succeeded. Claim refuted.",
+   "review_date": "review_2026-12-09"
+  },
+  "db-sync-bidirectional": {
+   "batch": "sched_3",
+   "cadence": "41 8 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "20h since last_run",
+    "threshold=48h",
+    "cron=41 8 * * *",
+    "conclusion=success",
+    "runs=8"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T08:43:15Z",
+   "reason": "Ran within 2x cadence (20h ago, thr=48h); cron: 41 8 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "db-sync-to-mirror": {
+   "batch": "sched_3",
+   "cadence": "58 6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "21h since last_run",
+    "threshold=48h",
+    "cron=58 6 * * *",
+    "conclusion=success",
+    "runs=19"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T07:05:27Z",
+   "reason": "Ran within 2x cadence (21h ago, thr=48h); cron: 58 6 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "deals-refresh": {
+   "batch": "sched_3",
+   "cadence": "41 14 * * 1",
+   "class": "HEALTHY",
+   "evidence": [
+    "38h since last_run",
+    "threshold=168h",
+    "cron=41 14 * * 1",
+    "conclusion=success",
+    "runs=2"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T14:41:58Z",
+   "reason": "Ran within 2x cadence (38h ago, thr=168h); cron: 41 14 * * 1; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "decile-separation-test": {
+   "batch": "sched_3",
+   "cadence": "47 6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "22h since last_run",
+    "threshold=48h",
+    "cron=47 6 * * *",
+    "conclusion=success",
+    "runs=8"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T06:51:46Z",
+   "reason": "Ran within 2x cadence (22h ago, thr=48h); cron: 47 6 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-alpha-dashboard": {
+   "batch": "qc_override",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "triggers=push,workflow_dispatch"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "overridden": true,
+   "reason": "push+dispatch deploy tool; 'runs=1' is a new workflow, not a finished one-off.",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-battleground-ftp": {
+   "batch": "sched_3",
+   "cadence": "59 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "0h since last_run",
+    "threshold=48h",
+    "cron=59 * * * *",
+    "conclusion=success",
+    "runs=228"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:12:03Z",
+   "reason": "Ran within 2x cadence (0h ago, thr=48h); cron: 59 * * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-bestiejob-page": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "ONE_OFF_DONE",
+   "evidence": [
+    "state disabled",
+    "YAML: 'Manual dispatch only'",
+    "runs null"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "disabled, YAML says 'Manual dispatch only' - opt-in manual deploy",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-competition-to-site": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "workflow_run trigger",
+    "runs=1013",
+    "active state",
+    "verdict PROVISIONAL_GREEN"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "workflow_run triggered, runs=1013, active deploy of competition to live site via FTP",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-fc-api-env-godaddy": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "ONE_OFF_DONE",
+   "evidence": [
+    "state disabled",
+    "runs null",
+    "FTP env deploy"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "disabled, env deploy to GoDaddy (torontoevent.net) - purpose served",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-fc-api-hotfix": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "ONE_OFF_DONE",
+   "evidence": [
+    "state disabled",
+    "runs null",
+    "FTP hotfix deploy"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "disabled, FC API hotfix deploy (3 domains) - purpose served",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-fc-frontend": {
+   "batch": "qc_override",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "triggers=push,workflow_dispatch"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "overridden": true,
+   "reason": "push+dispatch deploy tool; single run so far.",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-findcryptopairs-ftp": {
+   "batch": "sched_3",
+   "cadence": "21 */6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "0h since last_run",
+    "threshold=48h",
+    "cron=21 */6 * * *",
+    "conclusion=success",
+    "runs=403"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:09:36Z",
+   "reason": "Ran within 2x cadence (0h ago, thr=48h); cron: 21 */6 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-friendtracker": {
+   "batch": "qc_override",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "triggers=push,workflow_dispatch"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "overridden": true,
+   "reason": "push+dispatch deploy tool; single run so far.",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-fte-events-json": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "workflow_run trigger",
+    "runs=16",
+    "active state",
+    "YAML: 'Without this, the live site stays stuck on whatever events.json was last manually uploaded'"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "workflow_run triggered, runs=16, deploy events.json (next/events.json) to findtorontoevents.ca (50webs FTP) - without this, live site stays stuck on last manually uploaded events.json",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-fte-index": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "workflow_run trigger",
+    "runs=18",
+    "active state",
+    "YAML mentions concurrency group fte-ftp-deploy shared with deploy-fte-events-json"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "workflow_run triggered, runs=18, deploy core site to findtorontoevents.ca (50webs FTP) - deploys index.html + _next + data + events.json + last_update.json",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-fte-integrations": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "push trigger",
+    "runs=2",
+    "active state",
+    "YAML: 'overlaps neither, so it moved to its own group instead of waiting behind two unrelated deploys'"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "push triggered, runs=2, integrations deploy - uploads only /integrations/index.html, overlaps neither events nor index paths",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-movies-status-oracle": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "ONE_OFF_DONE",
+   "evidence": [
+    "runs=4",
+    "state disabled",
+    "YAML: 'This workflow exists to replace only that file on both hosts and to prove the contract, so repairing the oracle never requires re-uploading the homepage'"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "repair path completed (4 runs), now disabled - oracle repair served (only file MOVIESHOWS3/log/api_status.php that drifted for days at a time)",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-movieshows-all": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "workflow_dispatch trigger",
+    "runs=33",
+    "active state"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "workflow_dispatch triggered, runs=33, movies deploy across 3 domains (MOVIESHOWS2 + MOVIESHOWS3 + MOVIESHOWS3 hotfix)",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-movieshows2": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "ONE_OFF_DONE",
+   "evidence": [
+    "state disabled",
+    "runs null",
+    "YAML drift audit 2026-11-26 scope decision"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "disabled, drift audit 2026-11-26 - one-time scope decision fix (IN: api/movies.php rewrite, api/get-movies.php OPTIONS preflight fix; OUT: api/sync-providers.php unexplained 176-byte drift)",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-movieshows3-hotfix": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "ONE_OFF_DONE",
+   "evidence": [
+    "state disabled",
+    "runs null",
+    "hotfix deploy"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "disabled, MOVIESHOWS3 hotfix - purpose served",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-pages": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "state not_in_api",
+    "runs null",
+    "disabled"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "state=not_in_api, no runs, disabled - GitHub Pages path not in API",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-riseoftheclaw": {
+   "batch": "sched_3",
+   "cadence": "49,2 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "0h since last_run",
+    "threshold=48h",
+    "cron=49,2 * * * *",
+    "conclusion=success",
+    "runs=393"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:22:07Z",
+   "reason": "Ran within 2x cadence (0h ago, thr=48h); cron: 49,2 * * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "deploy-vetted-picks": {
+   "batch": "sched_3",
+   "cadence": "44 */4 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "4h since last_run",
+    "threshold=48h",
+    "cron=44 */4 * * *",
+    "conclusion=success",
+    "runs=49"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:59:22Z",
+   "reason": "Ran within 2x cadence (4h ago, thr=48h); cron: 44 */4 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "discord-bot": {
+   "class": "ACTIVE_COST_DEFECT",
+   "flag_reasons": {
+    "COST_DEFECT": "COST_DEFECT at Every 6 hours at :07 (None runs/day); 3 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "COST_DEFECT"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "discord-heartbeat": {
+   "batch": "sched_3",
+   "cadence": "11 */4 * * *",
+   "class": "DEAD",
+   "evidence": [
+    "state=disabled",
+    "last_run=2026-12-09T00:45:14Z",
+    "cron=11 */4 * * *",
+    "workflow_file_MISSING"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:45:14Z",
+   "reason": "Workflow disabled; last run 4h ago; cron: 11 */4 * * *",
+   "review_date": "review_2026-12-09"
+  },
+  "discord-token-selftest": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "ONE_OFF_DONE",
+   "evidence": [
+    "runs=1",
+    "state disabled",
+    "YAML: 'Manual only'"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "runs=1, YAML says 'Manual only' - token validation ran once then disabled",
+   "review_date": "review_2026-12-09"
+  },
+  "discord_status": {
+   "batch": "sched_3",
+   "cadence": "33 * * * *",
+   "class": "DEAD",
+   "evidence": [
+    "state=disabled",
+    "last_run=2026-12-09T00:52:51Z",
+    "cron=33 * * * *",
+    "workflow_file_MISSING"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:52:51Z",
+   "reason": "Workflow disabled; last run 4h ago; cron: 33 * * * *",
+   "review_date": "review_2026-12-09"
+  },
+  "dispatch-registry-changed": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "push trigger",
+    "runs=3",
+    "active state"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "push triggered, runs=3, registry dispatch on push",
+   "review_date": "review_2026-12-09"
+  },
+  "dna-mutation-cycle": {
+   "batch": "sched_3",
+   "cadence": "10 5 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "23h since last_run",
+    "threshold=48h",
+    "cron=10 5 * * *",
+    "conclusion=success",
+    "runs=8"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T05:16:50Z",
+   "reason": "Ran within 2x cadence (23h ago, thr=48h); cron: 10 5 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "dna_strategy_pipeline": {
+   "batch": "sched_3",
+   "cadence": "30 */4 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "0h since last_run",
+    "threshold=48h",
+    "cron=30 */4 * * *",
+    "conclusion=success",
+    "runs=56"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:40:52Z",
+   "reason": "Ran within 2x cadence (0h ago, thr=48h); cron: 30 */4 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "dxy-state-update": {
+   "batch": "sched_3",
+   "cadence": "54 13 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": [
+    "15h since last_run",
+    "threshold=168h",
+    "cron=54 13 * * 1-5",
+    "conclusion=success",
+    "runs=6"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T13:56:20Z",
+   "reason": "Ran within 2x cadence (15h ago, thr=168h); cron: 54 13 * * 1-5; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "dynamic-alpha-engine": {
+   "class": "ACTIVE_COST_DEFECT",
+   "flag_reasons": {
+    "COST_DEFECT": "COST_DEFECT at Every 2 hours at :23 (None runs/day); 2 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "COST_DEFECT"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "dynamic-universe": {
+   "batch": "sched_3",
+   "cadence": "10 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "0h since last_run",
+    "threshold=24h",
+    "cron=10 */2 * * *",
+    "conclusion=success",
+    "runs=97"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:23:50Z",
+   "reason": "Ran within 2x cadence (0h ago, thr=24h); cron: 10 */2 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "edge-decay-check": {
+   "batch": "sched_3",
+   "cadence": "4 7 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": [
+    "21h since last_run",
+    "threshold=168h",
+    "cron=4 7 * * 1-5",
+    "conclusion=success",
+    "runs=6"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T07:14:50Z",
+   "reason": "Ran within 2x cadence (21h ago, thr=168h); cron: 4 7 * * 1-5; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "edge-stability-daily": {
+   "batch": "sched_3",
+   "cadence": "18 1 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "3h since last_run",
+    "threshold=48h",
+    "cron=18 1 * * *",
+    "conclusion=success",
+    "runs=8"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T01:24:17Z",
+   "reason": "Ran within 2x cadence (3h ago, thr=48h); cron: 18 1 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "edge-stability-refresh": {
+   "batch": "sched_3",
+   "cadence": "29 0 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "4h since last_run",
+    "threshold=48h",
+    "cron=29 0 * * *",
+    "conclusion=success",
+    "runs=9"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:49:02Z",
+   "reason": "Ran within 2x cadence (4h ago, thr=48h); cron: 29 0 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "ema-retracement-scan": {
+   "batch": "sched_3",
+   "cadence": "46 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "1h since last_run",
+    "threshold=48h",
+    "cron=46 * * * *",
+    "conclusion=success",
+    "runs=191"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:52:19Z",
+   "reason": "Ran within 2x cadence (1h ago, thr=48h); cron: 46 * * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "enhanced-ml-crypto": {
+   "batch": "sched_3",
+   "cadence": "38 2 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "2h since last_run",
+    "threshold=48h",
+    "cron=38 2 * * *",
+    "conclusion=success",
+    "runs=139"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T02:56:11Z",
+   "reason": "Ran within 2x cadence (2h ago, thr=48h); cron: 38 2 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "eq-forward-tracker": {
+   "batch": "sched_3",
+   "cadence": "47 5 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "5h since last_run",
+    "threshold=48h",
+    "cron=47 5 * * *",
+    "conclusion=success",
+    "runs=8"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T23:50:43Z",
+   "reason": "Ran within 2x cadence (5h ago, thr=48h); cron: 47 5 * * *; conclusion=success; EA7770/ea7770abdb80 fixed gap-down stop fills; state file needs re-stamp",
+   "review_date": "review_2026-12-09"
+  },
+  "equities-agent": {
+   "batch": "sched_3",
+   "cadence": "14 13 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": [
+    "1h since last_run",
+    "threshold=168h",
+    "cron=14 13 * * 1-5",
+    "conclusion=success",
+    "runs=12"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:20:57Z",
+   "reason": "Ran within 2x cadence (1h ago, thr=168h); cron: 14 13 * * 1-5; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "etf-agent": {
+   "batch": "sched_3",
+   "cadence": "22 14 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": [
+    "1h since last_run",
+    "threshold=168h",
+    "cron=22 14 * * 1-5",
+    "conclusion=success",
+    "runs=7"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:21:01Z",
+   "reason": "Ran within 2x cadence (1h ago, thr=168h); cron: 22 14 * * 1-5; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "etf-bond-scanner": {
+   "batch": "sched_3",
+   "cadence": "29 13 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": [
+    "14h since last_run",
+    "threshold=168h",
+    "cron=29 13 * * 1-5",
+    "conclusion=success",
+    "runs=12"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T14:34:40Z",
+   "reason": "Ran within 2x cadence (14h ago, thr=168h); cron: 29 13 * * 1-5; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "etf-forward-tracker": {
+   "class": "ACTIVE_REAL_DEFECT",
+   "flag_reasons": {
+    "REAL_DEFECT": "[REGRESSION-FAIL] ET-05: replay n=407 vs hub n=406; replay end=2026-12-07 vs hub end=2026-11-30. Refusing forward emit"
+   },
+   "flags": [
+    "REAL_DEFECT"
+   ],
+   "review_date": "review_2026-12-09",
+   "run_ids": {
+    "REAL_DEFECT": 47996598990
+   }
+  },
+  "etf-trend-forward-month-end": {
+   "batch": "sched_3",
+   "cadence": "40 22 * * 2-6",
+   "class": "HEALTHY",
+   "evidence": [
+    "6h since last_run",
+    "threshold=168h",
+    "cron=40 22 * * 2-6",
+    "conclusion=success",
+    "runs=13"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T22:44:49Z",
+   "reason": "Ran within 2x cadence (6h ago, thr=168h); cron: 40 22 * * 2-6; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "f821-gate": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "YAML: 'RETIRED 2026-04-18: dormant since mid-March 2026, no consumer downstream'",
+    "state not_in_api, runs null"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "YAML says 'RETIRED 2026-04-18: dormant since mid-March 2026, no consumer downstream. To revive, rename back to .yml and re-enable schedule.'",
+   "review_date": "review_2026-12-09"
+  },
+  "fast-stocks-competition": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "YAML: 'KEEP DISABLED'",
+    "runs null, state disabled",
+    "YAML: 'blocked 2026-03-16 as a proven loser (-98% PnL, 12% WR, PF)'"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "YAML says 'KEEP DISABLED. Assessed 2026-11-26... Reason it is off: blocked 2026-03-16 as a proven loser (-98% PnL, 12% WR, PF'. Competition blocked and disabled as proven loser.",
+   "review_date": "review_2026-12-09"
+  },
+  "fast-stocks-competition-2": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "state not_in_api",
+    "runs null",
+    "disabled"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "state=not_in_api, no runs, disabled - competition expired",
+   "review_date": "review_2026-12-09"
+  },
+  "fast-variants-master": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "YAML mentions deleted code",
+    "state not_in_api",
+    "runs null",
+    "disabled"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "YAML mentions deleted code with DISABLED, state not_in_api",
+   "review_date": "review_2026-12-09"
+  },
+  "fc-crypto-pro": {
+   "batch": "sched_3",
+   "cadence": "53 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "2h since last_run",
+    "threshold=24h",
+    "cron=53 */2 * * *",
+    "conclusion=success",
+    "runs=97"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T02:58:26Z",
+   "reason": "Ran within 2x cadence (2h ago, thr=24h); cron: 53 */2 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "feature-signals-hourly": {
+   "batch": "sched_3",
+   "cadence": "26 0,8,16 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "4h since last_run",
+    "threshold=32h",
+    "cron=26 0,8,16 * * *",
+    "conclusion=success",
+    "runs=24"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:47:01Z",
+   "reason": "Ran within 2x cadence (4h ago, thr=32h); cron: 26 0,8,16 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "feature-stability-check": {
+   "batch": "sched_3",
+   "cadence": "23 6 * * 1",
+   "class": "HEALTHY",
+   "evidence": [
+    "46h since last_run",
+    "threshold=168h",
+    "cron=23 6 * * 1",
+    "conclusion=success",
+    "runs=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T06:46:19Z",
+   "reason": "Ran within 2x cadence (46h ago, thr=168h); cron: 23 6 * * 1; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "feed-health": {
+   "batch": "sched_3",
+   "cadence": "35 */1 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "0h since last_run",
+    "threshold=48h",
+    "cron=35 */1 * * *",
+    "conclusion=success",
+    "runs=192"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:45:32Z",
+   "reason": "Ran within 2x cadence (0h ago, thr=48h); cron: 35 */1 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "fetch-movies": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "YAML: 'Daily database refresh belongs to fetch-movies-v3.yml. Both apps share the DB.'",
+    "runs null, state disabled"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "YAML says 'Daily database refresh belongs to fetch-movies-v3.yml. Both apps share the DB.' - superseded by fetch-movies-v3",
+   "review_date": "review_2026-12-09"
+  },
+  "fetch-movies-v3": {
+   "batch": "sched_3",
+   "cadence": "3 9 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "19h since last_run",
+    "threshold=48h",
+    "cron=3 9 * * *",
+    "conclusion=success",
+    "runs=27"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T09:15:43Z",
+   "reason": "Ran within 2x cadence (19h ago, thr=48h); cron: 3 9 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "fix-battleground": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "push trigger",
+    "runs=4",
+    "active state",
+    "verdict PROVISIONAL_GREEN"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "push triggered, runs=4, fix battleground deployment",
+   "review_date": "review_2026-12-09"
+  },
+  "fix-ghost-cards": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "ONE_OFF_DONE",
+   "evidence": [
+    "state disabled",
+    "runs null",
+    "fix applied to findtorontoevents.ca"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "disabled, ghost cards fix applied",
+   "review_date": "review_2026-12-09"
+  },
+  "forex-agent": {
+   "batch": "sched_3",
+   "cadence": "25 0,8,13,17 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": [
+    "4h since last_run",
+    "threshold=168h",
+    "cron=25 0,8,13,17 * * 1-5",
+    "conclusion=success",
+    "runs=24"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:47:55Z",
+   "reason": "Ran within 2x cadence (4h ago, thr=168h); cron: 25 0,8,13,17 * * 1-5; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "forex-smart-picks": {
+   "batch": "sched_3",
+   "cadence": "7 8,10,12,14 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": [
+    "14h since last_run",
+    "threshold=168h",
+    "cron=7 8,10,12,14 * * 1-5",
+    "conclusion=success",
+    "runs=24"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T14:15:02Z",
+   "reason": "Ran within 2x cadence (14h ago, thr=168h); cron: 7 8,10,12,14 * * 1-5; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "forward-benchmark-ledger": {
+   "batch": "sched_3",
+   "cadence": "51 8 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "20h since last_run",
+    "threshold=48h",
+    "cron=51 8 * * *",
+    "conclusion=success",
+    "runs=18"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T08:52:47Z",
+   "reason": "Ran within 2x cadence (20h ago, thr=48h); cron: 51 8 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "forward-ledger-sync": {
+   "batch": "sched_3",
+   "cadence": "37 5 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "23h since last_run",
+    "threshold=48h",
+    "cron=37 5 * * *",
+    "conclusion=success",
+    "runs=14"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T05:39:26Z",
+   "reason": "Ran within 2x cadence (23h ago, thr=48h); cron: 37 5 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "forward-observations-ingest": {
+   "batch": "sched_3",
+   "cadence": "41 */6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "4h since last_run",
+    "threshold=48h",
+    "cron=41 */6 * * *",
+    "conclusion=success",
+    "runs=48"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:56:32Z",
+   "reason": "Ran within 2x cadence (4h ago, thr=48h); cron: 41 */6 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "forward-signal-scanner": {
+   "class": "ACTIVE_SILENT_FAILURE",
+   "flag_reasons": {
+    "SILENT_FAILURE": "SILENT_FAILURE at Every 2 hours at :44 (None runs/day); 2 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "SILENT_FAILURE"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "forward-test-daily": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "YAML: 'DISABLED 2026-05-29: forward_test.py deleted'",
+    "schedule commented out",
+    "state not_in_api"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "YAML says 'DISABLED 2026-05-29: STOCKS/competition/forward_test.py deleted \u2014 workflow fails on every run.' schedule commented out",
+   "review_date": "review_2026-12-09"
+  },
+  "forward-test-new-strategies": {
+   "batch": "sched_3",
+   "cadence": "43 */6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "4h since last_run",
+    "threshold=48h",
+    "cron=43 */6 * * *",
+    "conclusion=success",
+    "runs=32"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:58:08Z",
+   "reason": "Ran within 2x cadence (4h ago, thr=48h); cron: 43 */6 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "forward-tracking-v2": {
+   "batch": "sched_3",
+   "cadence": "28 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "0h since last_run",
+    "threshold=48h",
+    "cron=28 * * * *",
+    "conclusion=success",
+    "runs=194"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:43:31Z",
+   "reason": "Ran within 2x cadence (0h ago, thr=48h); cron: 28 * * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "forward_test": {
+   "batch": "sched_3",
+   "cadence": "43 0,4,8,12,16,20 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "4h since last_run",
+    "threshold=16h",
+    "cron=43 0,4,8,12,16,20 * * *",
+    "conclusion=success",
+    "runs=49"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:58:26Z",
+   "reason": "Ran within 2x cadence (4h ago, thr=16h); cron: 43 0,4,8,12,16,20 * * *; conclusion=success",
+   "review_date": "review_2026-12-09"
+  },
+  "fred-macro-refresh": {
+   "batch": "sched_4",
+   "cadence": "57 */6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T01:05:10Z",
+    "cron '57 */6 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T01:05:10Z",
+   "reason": "Ran within ~2x cadence (3.9h ago, threshold: 12h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "full-site-js-errors": {
+   "batch": "sched_4",
+   "cadence": "23 6 * * 1",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T22:50:54Z",
+    "cron '23 6 * * 1'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T22:50:54Z",
+   "reason": "Ran within ~2x cadence (6.2h ago, threshold: 336h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "full-suite-timing": {
+   "batch": "sched_4",
+   "cadence": "38 9 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T15:26:51Z",
+    "cron '38 9 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T15:26:51Z",
+   "reason": "Ran within ~2x cadence (13.6h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "funding-rate-collector": {
+   "batch": "sched_4",
+   "cadence": "42 0 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T00:56:16Z",
+    "cron '42 0 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:56:16Z",
+   "reason": "Ran within ~2x cadence (4.1h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "futures-agent": {
+   "batch": "sched_4",
+   "cadence": "59 14 * * 1-5, 59 22 * * 1-5, 59 22 * * 0",
+   "class": "UNCLEAR",
+   "evidence": [
+    "last_run at 2026-12-09T03:21:32Z",
+    "cron '59 14 * * 1-5, 59 22 * * 1-5, 59 22 * * 0' (weekday/Sunday schedule)"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:21:32Z",
+   "reason": "last_run at 2026-12-09T03:21:32Z on Tuesday doesn't match weekday 14:05/22:05 and Sunday 22:05 cron schedule; need to verify run source",
+   "review_date": "review_2026-12-09"
+  },
+  "fx-cost-overlap": {
+   "batch": "sched_4",
+   "cadence": "48 13 * * 1-5, 56 13 * * 1-5, 52 14 * * 1-5, 57 14 * * 1-5, 54 15 * * 1-5, 58 15 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T16:01:51Z",
+    "cron '48 13 * * 1-5, 56 13 * * 1-5, 52 14 * * 1-5, 57 14 * * 1-5, 54 15 * * 1-5, 58 15 * * 1-5'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T16:01:51Z",
+   "reason": "Ran within ~2x cadence (13.0h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "gainer-predictor": {
+   "batch": "sched_4",
+   "cadence": "30,3 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:31:15Z",
+    "cron '30,3 * * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:31:15Z",
+   "reason": "Ran within ~2x cadence (0.5h ago, threshold: 2h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "gate-config-emit": {
+   "batch": "sched_4",
+   "cadence": "16 5 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T13:08:46Z",
+    "cron '16 5 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T13:08:46Z",
+   "reason": "Ran within ~2x cadence (15.9h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "genome-daily-pipeline": {
+   "batch": "sched_4",
+   "cadence": "5 */3 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T03:50:23Z",
+    "cron '5 */3 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:50:23Z",
+   "reason": "Ran within ~2x cadence (1.2h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "genome-evolution": {
+   "batch": "sched_4",
+   "cadence": "45 6 * * 0",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-06T06:49:32Z",
+    "cron '45 6 * * 0'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-06T06:49:32Z",
+   "reason": "Ran within ~2x cadence (70.2h ago, threshold: 336h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "gha-failure-digest": {
+   "batch": "sched_4",
+   "cadence": "37 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:45:58Z",
+    "cron '37 */2 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:45:58Z",
+   "reason": "Ran within ~2x cadence (0.2h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "gha-health-audit": {
+   "batch": "sched_4",
+   "cadence": "37 */4 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:46:06Z",
+    "cron '37 */4 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:46:06Z",
+   "reason": "Ran within ~2x cadence (0.2h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "gha-job-census": {
+   "batch": "sched_4",
+   "cadence": "41 */6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T00:44:34Z",
+    "cron '41 */6 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:44:34Z",
+   "reason": "Ran within ~2x cadence (4.3h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "gha-quality-framework": {
+   "batch": "sched_4",
+   "cadence": "13 */6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T00:44:23Z",
+    "cron '13 */6 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:44:23Z",
+   "reason": "Ran within ~2x cadence (4.3h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "gha-queue-audit": {
+   "batch": "sched_4",
+   "cadence": "17 */4 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:26:34Z",
+    "cron '17 */4 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:26:34Z",
+   "reason": "Ran within ~2x cadence (0.6h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "gha-scan-job": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "BY_DESIGN verdict",
+    "workflow_call only",
+    "runs null, state active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "BY_DESIGN verdict, workflow_call only - reusable workflow never runs standalone",
+   "review_date": "review_2026-12-09"
+  },
+  "gha-skipped-run-gate": {
+   "class": "ACTIVE_INFRA_FLAKE",
+   "flag_reasons": {
+    "INFRA_FLAKE": "[skipped-gate] cannot enumerate runs: HTTP Error 403: Forbidden"
+   },
+   "flags": [
+    "INFRA_FLAKE"
+   ],
+   "review_date": "review_2026-12-09",
+   "run_ids": {
+    "INFRA_FLAKE": 48229243638
+   }
+  },
+  "gha-stale-workflows-audit": {
+   "batch": "sched_4",
+   "cadence": "9 5 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T05:16:29Z",
+    "cron '9 5 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T05:16:29Z",
+   "reason": "Ran within ~2x cadence (23.7h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "gha-summary-report": {
+   "batch": "sched_4",
+   "cadence": "50 */6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T01:03:36Z",
+    "cron '50 */6 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T01:03:36Z",
+   "reason": "Ran within ~2x cadence (3.9h ago, threshold: 12h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "gha-workflow-audit": {
+   "batch": "sched_4",
+   "cadence": "17 6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T16:08:02Z",
+    "cron '17 6 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T16:08:02Z",
+   "reason": "Ran within ~2x cadence (12.9h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "gha-workflow-census": {
+   "batch": "sched_4",
+   "cadence": "17 */6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T00:45:52Z",
+    "cron '17 */6 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:45:52Z",
+   "reason": "Ran within ~2x cadence (4.2h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "ghcopilot-paper-monitor": {
+   "batch": "sched_4",
+   "cadence": "20 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:33:07Z",
+    "cron '20 * * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:33:07Z",
+   "reason": "Ran within ~2x cadence (0.4h ago, threshold: 40h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "goldmine-tracker": {
+   "batch": "sched_4",
+   "cadence": "35 7 * * *, 35 18 * * *, 35 0 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T00:52:13Z",
+    "cron '35 7 * * *, 35 18 * * *, 35 0 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:52:13Z",
+   "reason": "Ran within ~2x cadence (4.1h ago, threshold: 16h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "growth-stock-screener-daily": {
+   "batch": "sched_4",
+   "cadence": "28 14 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T14:33:18Z",
+    "cron '28 14 * * 1-5'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T14:33:18Z",
+   "reason": "Ran within ~2x cadence (14.4h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "guard-bare-git-add": {
+   "batch": "sched_4",
+   "cadence": "17 7 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:09:26Z",
+    "cron '17 7 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:09:26Z",
+   "reason": "Ran within ~2x cadence (0.8h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "guard-ops-workflows": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "push trigger",
+    "runs=2",
+    "active state",
+    "verdict PROVISIONAL_GREEN"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "push triggered, runs=2, guard ops workflows - prevents stale index reverts",
+   "review_date": "review_2026-12-09"
+  },
+  "h004-backtest": {
+   "batch": "sched_4",
+   "cadence": "9 6 * * 1",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-07T06:34:24Z",
+    "cron '9 6 * * 1'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T06:34:24Z",
+   "reason": "Ran within ~2x cadence (46.4h ago, threshold: 336h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "h103-forward-logger": {
+   "batch": "sched_4",
+   "cadence": "25",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "last_run at 2026-12-01T14:34:12Z",
+    "cron '25'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-01T14:34:12Z",
+   "reason": "Last run 182.4h ago exceeds ~2x cadence threshold of 120h; success conclusion",
+   "review_date": "review_2026-12-09"
+  },
+  "hc-parity": {
+   "class": "ACTIVE_VERDICT_STALE",
+   "flag_reasons": {
+    "VERDICT_STALE": "Process completed with exit code 1 but output shows successful run (3500 picks, divergent=1 js=0.15s py=0.01s); exit code 1 from non-critical step"
+   },
+   "flags": [
+    "VERDICT_STALE"
+   ],
+   "review_date": "review_2026-12-09",
+   "run_ids": {
+    "VERDICT_STALE": 47860290193
+   }
+  },
+  "hierarchical-bayes": {
+   "batch": "sched_4",
+   "cadence": "19 2 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T02:29:13Z",
+    "cron '19 2 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T02:29:13Z",
+   "reason": "Ran within ~2x cadence (2.5h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "hindsight-learner": {
+   "batch": "sched_4",
+   "cadence": "13 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:28:34Z",
+    "cron '13 * * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:28:34Z",
+   "reason": "Ran within ~2x cadence (0.5h ago, threshold: 2h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "hoffman-tracker": {
+   "batch": "sched_4",
+   "cadence": "14 */6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T00:43:40Z",
+    "cron '14 */6 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:43:40Z",
+   "reason": "Ran within ~2x cadence (4.3h ago, threshold: 12h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "honest-kill-switch": {
+   "batch": "sched_4",
+   "cadence": "49 */12 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T01:02:25Z",
+    "cron '49 */12 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T01:02:25Z",
+   "reason": "Ran within ~2x cadence (4.0h ago, threshold: 24h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "hourly-master-picks": {
+   "batch": "sched_4",
+   "cadence": "47 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T03:52:55Z",
+    "cron '47 * * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:52:55Z",
+   "reason": "Ran within ~2x cadence (1.1h ago, threshold: 2h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "hub-sync": {
+   "batch": "sched_4",
+   "cadence": "6 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:19:37Z",
+    "cron '6 * * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:19:37Z",
+   "reason": "Ran within ~2x cadence (0.7h ago, threshold: 2h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "hypothesis-registry-guard": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "pull_request trigger",
+    "runs=44",
+    "active state"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "pull_request triggered, runs=44, hypothesis registry guard",
+   "review_date": "review_2026-12-09"
+  },
+  "hyro-bridge-regen": {
+   "batch": "sched_4",
+   "cadence": "27 5 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T05:31:46Z",
+    "cron '27 5 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T05:31:46Z",
+   "reason": "Ran within ~2x cadence (23.5h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "hyro-daily": {
+   "class": "ACTIVE_SILENT_FAILURE",
+   "flag_reasons": {
+    "SILENT_FAILURE": "SILENT_FAILURE at Once a day at 13:02 (None runs/day); 4 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "SILENT_FAILURE"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "incidents-enhancements-nightly": {
+   "batch": "sched_4",
+   "cadence": "51 4 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T04:54:55Z",
+    "cron '51 4 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T04:54:55Z",
+   "reason": "Ran within ~2x cadence (24.1h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "incubator-pipeline": {
+   "batch": "sched_4",
+   "cadence": "51 6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T06:52:55Z",
+    "cron '51 6 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T06:52:55Z",
+   "reason": "Ran within ~2x cadence (22.1h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "incubator-strategies": {
+   "batch": "sched_4",
+   "cadence": "53 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:23:16Z",
+    "cron '53 */2 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:23:16Z",
+   "reason": "Ran within ~2x cadence (0.6h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "index-creator-content": {
+   "batch": "sched_4",
+   "cadence": "47 3 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T03:58:26Z",
+    "cron '47 3 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:58:26Z",
+   "reason": "Ran within ~2x cadence (1.0h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "insider-trades-refresh": {
+   "batch": "sched_4",
+   "cadence": "59 11 * * 1",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-07T12:09:48Z",
+    "cron '59 11 * * 1'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T12:09:48Z",
+   "reason": "Ran within ~2x cadence (40.8h ago, threshold: 336h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "kalshi-snapshot": {
+   "batch": "sched_4",
+   "cadence": "20 */6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T00:47:16Z",
+    "cron '20 */6 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:47:16Z",
+   "reason": "Ran within ~2x cadence (4.2h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "kimi-feb172026-live": {
+   "batch": "sched_4",
+   "cadence": "32 */2 * * *, 32 */4 * * *, 32 0 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:45:29Z",
+    "cron '32 */2 * * *, 32 */4 * * *, 32 0 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:45:29Z",
+   "reason": "Ran within ~2x cadence (0.2h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "kimi-fetch-movies": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "state not_in_api",
+    "runs null",
+    "disabled",
+    "YAML: 'The retired CLI fetcher is empty. Use the verified production API instead.'"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "state=not_in_api, no runs, disabled, YAML says 'The retired CLI fetcher is empty. Use the verified production API instead.'",
+   "review_date": "review_2026-12-09"
+  },
+  "kimi-goldmine-collector": {
+   "batch": "sched_4",
+   "cadence": "8 13,15,17,19 * * 1-5, 8 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:22:16Z",
+    "cron '8 13,15,17,19 * * 1-5, 8 */2 * * *'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:22:16Z",
+   "reason": "Ran within ~2x cadence (0.6h ago, threshold: 48h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "live-monitor-refresh": {
+   "batch": "sched_4",
+   "cadence": "42 * * * *, 35 2 * * 0",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T03:50:03Z",
+    "cron '42 * * * *, 35 2 * * 0'"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:50:03Z",
+   "reason": "Ran within ~2x cadence (1.2h ago, threshold: 2h); success conclusion; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "live_spike_trading": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:35:39Z",
+    "hours_since_run\u22480.4"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:35:39Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "live_tracker": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:34:02Z",
+    "hours_since_run\u22480.4"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:34:02Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "live_trading": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:13:44Z",
+    "hours_since_run\u22480.8"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:13:44Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "live_trading_canada": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:24:15Z",
+    "hours_since_run\u22480.6"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:24:15Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "low-score-tracker": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:27:25Z",
+    "hours_since_run\u22480.5"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:27:25Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "luxalgo-signals": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T03:49:19Z",
+    "hours_since_run\u22481.2"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:49:19Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "macd-rsi-m048-shadow-daily": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-08T23:27:24Z",
+    "hours_since_run\u22485.5"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T23:27:24Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "market_beating": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T02:52:22Z",
+    "hours_since_run\u22482.1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T02:52:22Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "masking-policy-lint": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "pull_request trigger",
+    "runs=341",
+    "active state"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "pull_request triggered, runs=341, policy linting",
+   "review_date": "review_2026-12-09"
+  },
+  "master-automation-scheduler": {
+   "batch": "sched_5",
+   "cadence": "every 6h (4x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=4",
+    "last_run=2026-12-09T04:24:27Z",
+    "hours_since_run\u22480.6"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:24:27Z",
+   "reason": "Ran within 2x every 6h (4x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "master-picks-health": {
+   "class": "ACTIVE_SILENT_FAILURE",
+   "flag_reasons": {
+    "SILENT_FAILURE": "SILENT_FAILURE at Every 4 hours at :54 (None runs/day); 1 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "SILENT_FAILURE"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "mega-mutation-tracker": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:45:05Z",
+    "hours_since_run\u22480.2"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:45:05Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "meme-scanner": {
+   "batch": "sched_5",
+   "cadence": "every 12h (2x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=2",
+    "last_run=2026-12-09T04:19:08Z",
+    "hours_since_run\u22480.7"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:19:08Z",
+   "reason": "Ran within 2x every 12h (2x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "meme-scanner-v2": {
+   "batch": "sched_5",
+   "cadence": "every 8h (3x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=3",
+    "last_run=2026-12-09T04:46:43Z",
+    "hours_since_run\u22480.2"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:46:43Z",
+   "reason": "Ran within 2x every 8h (3x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "mercury2-retrain": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-06T02:38:32Z",
+    "hours_since_run\u224874.4"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-06T02:38:32Z",
+   "reason": "No run in >48h (2x daily (1x/day)); last run 2026-12-06T02:38:32Z",
+   "review_date": "review_2026-12-09"
+  },
+  "mercury2-scan": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T03:54:07Z",
+    "hours_since_run\u22481.1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:54:07Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "meta-strategy": {
+   "batch": "sched_5",
+   "cadence": "every 12h (2x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=2",
+    "last_run=2026-12-09T04:22:28Z",
+    "hours_since_run\u22480.6"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:22:28Z",
+   "reason": "Ran within 2x every 12h (2x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "mirror-site": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T01:25:11Z",
+    "hours_since_run\u22483.6"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T01:25:11Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "missed-opportunity-scan": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:33:11Z",
+    "hours_since_run\u22480.4"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:33:11Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-battleground-a": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "YAML: 'RETIRED 2026-04-18: dormant since mid-March 2026, no consumer downstream'",
+    "state not_in_api, runs null"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "YAML says 'RETIRED 2026-04-18: dormant since mid-March 2026, no consumer downstream. To revive, rename back to .yml and re-enable schedule.'",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-battleground-abc-pilots": {
+   "batch": "nonsched_a",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "YAML: 'RETIRED 2026-04-18: dormant since mid-March 2026, no consumer downstream'",
+    "state not_in_api, runs null"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "YAML says 'RETIRED 2026-04-18: dormant since mid-March 2026, no consumer downstream. To revive, rename back to .yml and re-enable schedule.'",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-battleground-b": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "File ml-battleground-b.yml.retired not in checkout .github/workflows"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Workflow file ml-battleground-b.yml.retired missing from checkout; retired workflow",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-battleground-c": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "File ml-battleground-c.yml.retired not in checkout .github/workflows"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Workflow file ml-battleground-c.yml.retired missing from checkout; retired workflow",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-battleground-f": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:41:52Z",
+    "hours_since_run\u22480.3"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:41:52Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-battleground-retrain": {
+   "class": "ACTIVE_INFRA_FLAKE",
+   "flag_reasons": {
+    "INFRA_FLAKE": "ERROR: Could not find a version that satisfies the requirement scikit-learn>=1.9.1 (Python 3.10 incompatible)"
+   },
+   "flags": [
+    "INFRA_FLAKE"
+   ],
+   "review_date": "review_2026-12-09",
+   "run_ids": {
+    "INFRA_FLAKE": 48229737040
+   }
+  },
+  "ml-feedback-loop": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T00:45:08Z",
+    "hours_since_run\u22484.2"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:45:08Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-feedback-retrain": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T00:39:45Z",
+    "hours_since_run\u22484.3"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:39:45Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-forward-test": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T01:03:56Z",
+    "hours_since_run\u22483.9"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T01:03:56Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-gatekeeper-ab-bootstrap": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "File ml-gatekeeper-ab-bootstrap.yml.disabled not in checkout .github/workflows"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Workflow file ml-gatekeeper-ab-bootstrap.yml.disabled missing from checkout; one-shot bootstrap disabled and not in API",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-gatekeeper-train-ab": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-08T19:42:52Z",
+    "hours_since_run\u22489.3"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T19:42:52Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-health-monitor": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T00:25:49Z",
+    "hours_since_run\u22484.6"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:25:49Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-model-autotraining": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T00:54:18Z",
+    "hours_since_run\u22484.1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:54:18Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-monthly-retrain": {
+   "class": "ACTIVE_COST_DEFECT",
+   "flag_reasons": {
+    "COST_DEFECT": "COST_DEFECT at Once a day at 04:51, on the 1st of the month (None runs/day); 3 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "COST_DEFECT"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "ml-staleness-watchdog": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-08T13:38:58Z",
+    "hours_since_run\u224815.4"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T13:38:58Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "ml-strategy-reviver": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:19:01Z",
+    "hours_since_run\u22480.7"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:19:01Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "model-picks-emission": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T01:28:49Z",
+    "hours_since_run\u22483.5"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T01:28:49Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "momentum-catcher": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:23:42Z",
+    "hours_since_run\u22480.6"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:23:42Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "momentum-scanner": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T00:56:02Z",
+    "hours_since_run\u22484.1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:56:02Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "momentum-tracker": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T03:58:19Z",
+    "hours_since_run\u22481.0"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:58:19Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "money-ready-registry-gate": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/money-ready-registry-gate.yml, active with 24 runs"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Consistency gate blocking on MONEY_READY vs PF-registry; 24 runs, active state, pull_request/push/workflow_dispatch triggers",
+   "review_date": "review_2026-12-09"
+  },
+  "money-ready-snapshot": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-08T21:32:24Z",
+    "hours_since_run\u22487.5"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T21:32:24Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "monthly-calibrator-refit": {
+   "class": "ACTIVE_SILENT_FAILURE",
+   "flag_reasons": {
+    "SILENT_FAILURE": "SILENT_FAILURE at Once a day at 07:34, on the 1st of the month (None runs/day); 3 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "SILENT_FAILURE"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "monthly-tournament": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-01T07:07:14Z",
+    "hours_since_run\u2248189.9"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-01T07:07:14Z",
+   "reason": "No run in >48h (2x daily (1x/day)); last run 2026-12-01T07:07:14Z",
+   "review_date": "review_2026-12-09"
+  },
+  "multi-asset-scanner": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:25:22Z",
+    "hours_since_run\u22480.6"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:25:22Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "mutation-analysis-report": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-07T06:36:23Z",
+    "hours_since_run\u224846.4"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T06:36:23Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "mutation-lab": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T03:44:58Z",
+    "hours_since_run\u22481.3"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:44:58Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "mutation-lifecycle-runner": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-08T05:18:29Z",
+    "hours_since_run\u224823.7"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T05:18:29Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "mysql-q001-sync": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "File mysql-q001-sync.yml.disabled not in checkout .github/workflows"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Workflow file mysql-q001-sync.yml.disabled missing from checkout; one-time sync with passed dated trigger",
+   "review_date": "review_2026-12-09"
+  },
+  "mysql-stale-picks-resolver": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:37:40Z",
+    "hours_since_run\u22480.4"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:37:40Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "mysql-trading-sync": {
+   "class": "ACTIVE_SILENT_FAILURE",
+   "flag_reasons": {
+    "SILENT_FAILURE": "SILENT_FAILURE at Every hour at :54 (None runs/day); 1 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "SILENT_FAILURE"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "mysql_dedup_fix": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/mysql_dedup_fix.yml, workflow_dispatch with dry_run input"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Manual trigger for deduping trading_picks with dry_run option; repeatable data repair tool",
+   "review_date": "review_2026-12-09"
+  },
+  "news-video-healthcheck": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-07T15:13:46Z",
+    "hours_since_run\u224837.8"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T15:13:46Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "no-stale-db-passwords": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/no-stale-db-passwords.yml, 1072 runs, active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Active guard with 1072 runs; catches stale hardcoded DB passwords on PRs and pushes to main",
+   "review_date": "review_2026-12-09"
+  },
+  "non-crypto-ab-test": {
+   "batch": "sched_5",
+   "cadence": "every 6h (4x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=4",
+    "last_run=2026-12-09T01:19:41Z",
+    "hours_since_run\u22483.7"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T01:19:41Z",
+   "reason": "Ran within 2x every 6h (4x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "now-scanner": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:08:05Z",
+    "hours_since_run\u22480.9"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:08:05Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "obi-snapshot": {
+   "batch": "sched_5",
+   "cadence": "daily (1x/day)",
+   "class": "HEALTHY",
+   "evidence": [
+    "crons=1",
+    "last_run=2026-12-09T04:47:10Z",
+    "hours_since_run\u22480.2"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:47:10Z",
+   "reason": "Ran within 2x daily (1x/day) cadence",
+   "review_date": "review_2026-12-09"
+  },
+  "operator-review-today": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-08T07:25:56Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T07:25:56Z",
+   "reason": "ran within 21h 34m, within 2x daily cadence; scripts exist (build_operator_review_today.py, operator_review_seed.json, safe_push.sh)",
+   "review_date": "review_2026-12-09"
+  },
+  "ops-ftp-docroot-probe": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/ops-ftp-docroot-probe.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Read-only FTP docroot probe; diagnostic for db-sync-to-mirror, dispatch-only",
+   "review_date": "review_2026-12-09"
+  },
+  "ops-ftp-docroot-test": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/ops-ftp-docroot-test.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "FTP docroot write probe; writes/deletes probes to test docroot authenticity",
+   "review_date": "review_2026-12-09"
+  },
+  "ops-ftp-locate": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/ops-ftp-locate.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "FTP docroot locate (read-only); prints FTP root and directory names without credentials",
+   "review_date": "review_2026-12-09"
+  },
+  "ops-ftp-matrix": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/ops-ftp-matrix.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "FTP credential matrix probe; prints ok/fail per host/user/pass combination without credential values",
+   "review_date": "review_2026-12-09"
+  },
+  "ops-ftp-names": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/ops-ftp-names.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Filename block test; isolates which part of filename triggers FTP rejection",
+   "review_date": "review_2026-12-09"
+  },
+  "ops-ftp-php-test": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/ops-ftp-php-test.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "FTP PHP-serve test; uploads .php probe and fetches it to test PHP serving",
+   "review_date": "review_2026-12-09"
+  },
+  "ops-htaccess-audit": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/ops-htaccess-audit.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Read-only .htaccess audit; checks for hijacking, redirects, eval/base64 payloads",
+   "review_date": "review_2026-12-09"
+  },
+  "ops-log-audit": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:44:23Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:44:23Z",
+   "reason": "ran within 30m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "optimize-score-thresholds": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T03:20:42Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:20:42Z",
+   "reason": "ran within 1h 40m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "outcome-resolver": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T03:56:34Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:56:34Z",
+   "reason": "ran within 1h 4m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "overnight-mutations": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "last_run 2026-12-05T02:56:37Z (4 days ago), crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-05T02:56:37Z",
+   "reason": "no run in 4 days exceeds 2x daily cadence (48h); scripts exist but schedule dormant",
+   "review_date": "review_2026-12-09"
+  },
+  "panel-filename-guard": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/panel-filename-guard.yml, 512 runs active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Read-only guard checking panel filename patterns; fails when wrong pattern used",
+   "review_date": "review_2026-12-09"
+  },
+  "paper-pilot-daily": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-08T13:36:58Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T13:36:58Z",
+   "reason": "ran within 15h 24m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "paper-trading": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "File paper-trading.yml.retired not in checkout .github/workflows; content says retired"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Retired workflow (RETIRED 2026-04-18); dormant since mid-March 2026, no consumer downstream",
+   "review_date": "review_2026-12-09"
+  },
+  "parquet-ingest": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:44:49Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:44:49Z",
+   "reason": "ran within 21m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "pead-shadow-collector": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-08T22:20:22Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T22:20:22Z",
+   "reason": "ran within 6h 40m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "peer-claim-verification": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "last_run 2026-12-07T06:45:11Z (1 day 22h ago), crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T06:45:11Z",
+   "reason": "no run in 1 day 22h exceeds 2x daily cadence; scripts exist but schedule stalled",
+   "review_date": "review_2026-12-09"
+  },
+  "penny-skyrocket-runner": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-08T14:38:30Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T14:38:30Z",
+   "reason": "ran within 14h 22m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "penny-stock-picks": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-08T12:21:16Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T12:21:16Z",
+   "reason": "ran within 16h 39m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "php52-compat-lint": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/php52-compat-lint.yml, 15 runs, active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "PHP 5.2 compatibility lint gate; catches 5.4+ constructs that fail on 5.2.17 production host",
+   "review_date": "review_2026-12-09"
+  },
+  "php52-gate": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/php52-gate.yml, 12 runs, active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "PHP 5.2 gate for served surfaces; read-only, gates only served PHP at PR time",
+   "review_date": "review_2026-12-09"
+  },
+  "pick-data-quality-gate": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-08T13:26:49Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T13:26:49Z",
+   "reason": "ran within 15h 34m, within 2x daily cadence; scripts exist (pick_data_quality_gate.py)",
+   "review_date": "review_2026-12-09"
+  },
+  "pick-flow-snapshot-fast": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/pick-flow-snapshot-fast.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Manual dispatch workflow for pick flow snapshot; workflow_dispatch only, could be re-dispatched",
+   "review_date": "review_2026-12-09"
+  },
+  "pick-flow-snapshot-fast-2": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "File pick-flow-snapshot-fast.yml.disabled not in checkout .github/workflows"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Workflow file pick-flow-snapshot-fast.yml.disabled missing from checkout; disabled duplicate",
+   "review_date": "review_2026-12-09"
+  },
+  "pick-funnel-nightly": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:46:36Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:46:36Z",
+   "reason": "ran within 2m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "pick-monitor-30min": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:17:21Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:17:21Z",
+   "reason": "ran within 17m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "picks-now-live-pnl": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:34:56Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:34:56Z",
+   "reason": "ran within 11m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "picks-now-refresh": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-08T18:32:08Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T18:32:08Z",
+   "reason": "ran within 10h 28m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "picks_dispatch": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T00:43:59Z, crons=1, state=disabled"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:43:59Z",
+   "reason": "ran within 4h 16m, within 2x daily cadence; scripts exist; state=disabled but last run successful",
+   "review_date": "review_2026-12-09"
+  },
+  "poc-picks-checkpoint": {
+   "batch": "sched_6",
+   "cadence": "twice daily (crons=2)",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "last_run 2026-11-26T08:27:31Z (14 days ago), crons=2, state=disabled"
+   ],
+   "flags": [],
+   "last_ran": "2026-11-26T08:27:31Z",
+   "reason": "no run in 14 days exceeds 2x twice-daily cadence; scripts exist but schedule disabled",
+   "review_date": "review_2026-12-09"
+  },
+  "pod-emission-audit": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-08T05:16:32Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T05:16:32Z",
+   "reason": "ran within 23h 44m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "pod-equity-breakout-emit": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/pod-equity-breakout-emit.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "POD-EQUITY-BREAKOUT emitter; manual dispatch, existed from 2026-11-26, nothing ever scheduled it",
+   "review_date": "review_2026-12-09"
+  },
+  "pod-h201-forward-clock": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-08T22:32:31Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T22:32:31Z",
+   "reason": "ran within 6h 28m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "polymarket-signals": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:22:03Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:22:03Z",
+   "reason": "ran within 28m, within 2x daily cadence; scripts exist (polymarket_signals.py, kalshi_signals.py)",
+   "review_date": "review_2026-12-09"
+  },
+  "populate-alpha-macro-daily": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-08T21:12:16Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T21:12:16Z",
+   "reason": "ran within 7h 48m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "portfolio-tracker": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:21:45Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:21:45Z",
+   "reason": "ran within 13m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "portfolio-trackers": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T03:55:14Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:55:14Z",
+   "reason": "ran within 1h 5m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "pre-spike-scan": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-08T14:29:33Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T14:29:33Z",
+   "reason": "ran within 14h 31m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "prediction-market-agents": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:25:54Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:25:54Z",
+   "reason": "ran within 24m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "prediction-quality-tracker": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:44:33Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:44:33Z",
+   "reason": "ran within 23m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "protected-path-guard": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/protected-path-guard.yml, 779 runs, active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Protected path guard; actively runs on pull_request with 779 runs; guards against unauthorized file deletions",
+   "review_date": "review_2026-12-09"
+  },
+  "proven-strategies-scanner": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T02:58:34Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T02:58:34Z",
+   "reason": "ran within 2h 1m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "provenance-verify": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T03:58:13Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:58:13Z",
+   "reason": "ran within 52m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "prune-strategy-performance": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T03:21:07Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:21:07Z",
+   "reason": "ran within 1h 39m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "qa-market-validation": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:28:15Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:28:15Z",
+   "reason": "ran within 22m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "quan-engine-live": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:26:23Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:26:23Z",
+   "reason": "ran within 23m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "quant-auditor-deep-nightly": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-08T06:46:39Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T06:46:39Z",
+   "reason": "ran within 22h 14m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "quant-auditor-fast-pr": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/quant-auditor-fast-pr.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Quant auditor fast PR check; runs on every PR touching audit-relevant files, 22 runs active",
+   "review_date": "review_2026-12-09"
+  },
+  "queue-reaper-selftest": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "ONE_OFF_DONE",
+   "evidence": [
+    "Verdict SKIPPED, runs=1, conclusion=cancelled, note 'manual dispatch, cancelled by the operator'"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Manual dispatch self-test; 1 run, cancelled by operator; diagnostic only for starvation harness",
+   "review_date": "review_2026-12-09"
+  },
+  "quick-guess-ml": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:20:33Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:20:33Z",
+   "reason": "ran within 23m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "rapid-validation-claudecode_feb152026": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:28:28Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:28:28Z",
+   "reason": "ran within 22m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "real_2hour_challenge": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/real_2hour_challenge.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "2-hour challenge workflow; manual dispatch only via workflow_dispatch, could be re-dispatched",
+   "review_date": "review_2026-12-09"
+  },
+  "realtime-challenge": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:40:23Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:40:23Z",
+   "reason": "ran within 10m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "recommended-portfolio": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T04:47:46Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:47:46Z",
+   "reason": "ran within 2m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "refresh-creator-updates": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T03:02:07Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:02:07Z",
+   "reason": "ran within 1h 58m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "refresh-top-movies": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-09T00:56:25Z, crons=1"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:56:25Z",
+   "reason": "ran within 4h 4m, within 2x daily cadence; scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "regime-detector": {
+   "batch": "sched_6",
+   "cadence": "twice daily (crons=2)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run success at 2026-12-08T20:34:20Z, crons=2"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T20:34:20Z",
+   "reason": "ran within 8h 26m, within 2x twice-daily cadence; scripts exist (regime_detector.py)",
+   "review_date": "review_2026-12-09"
+  },
+  "regime-terminal": {
+   "batch": "sched_6",
+   "cadence": "daily (crons=1)",
+   "class": "BROKEN_STREAK",
+   "evidence": [
+    "last_run success at 2026-12-09T04:45:39Z, crons=1, verdict=RED, timeout overrun"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:45:39Z",
+   "reason": "latest verdict=RED with note: commit step overran timeout-minutes: 5 on unbounded git pull --rebase; failing streak",
+   "review_date": "review_2026-12-09"
+  },
+  "research-orchestrator": {
+   "batch": "sched_7",
+   "cadence": "29 6 * * 6",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: weekly Saturday 06:00 UTC",
+    "last_run: 2026-12-05T06:36:27Z",
+    "runs: 1, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-05T06:36:27Z",
+   "reason": "last run 3.9d ago within 2x weekly (14d); scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "resolver-step5-6-backfill": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/resolver-step5-6-backfill.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Manually-triggered backfill for symbol normalization (Defect 1); runs against production MySQL, idempotent",
+   "review_date": "review_2026-12-09"
+  },
+  "resolver-step7-apply": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "UNCLEAR",
+   "evidence": [
+    "Verdict BY_DESIGN, note 'workflow_dispatch only; the manual APPLY was never fired', runs=null, state=disabled"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "BY_DESIGN verdict; workflow_dispatch only, manual APPLY was never fired; cannot decide from YAML alone if design artifact or one-off",
+   "review_date": "review_2026-12-09"
+  },
+  "riseoftheclaw-weekly-backtest": {
+   "batch": "sched_7",
+   "cadence": "39 3 * * 0",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: weekly Sunday 03:00 UTC",
+    "last_run: 2026-12-06T03:42:05Z",
+    "runs: 1, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-06T03:42:05Z",
+   "reason": "last run 3.1d ago within 2x weekly (14d); scripts exist",
+   "review_date": "review_2026-12-09"
+  },
+  "robust-edge-miner": {
+   "batch": "sched_7",
+   "cadence": "41 */12 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every 12 hours at :40 UTC",
+    "last_run: 2026-12-09T00:58:28Z",
+    "runs: 16, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:58:28Z",
+   "reason": "last run 0.2d ago within 2x 12h (1d); high run count",
+   "review_date": "review_2026-12-09"
+  },
+  "rsi5070-forward-snapshot": {
+   "batch": "sched_7",
+   "cadence": "40 7 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: daily 07:00 UTC",
+    "last_run: 2026-12-08T07:43:54Z",
+    "runs: 9, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T07:43:54Z",
+   "reason": "last run 0.9d ago within 2x daily (2d); daily snapshot writer",
+   "review_date": "review_2026-12-09"
+  },
+  "runner-smoke-test": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/runner-smoke-test.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Runner smoke validation harness; temporary file to delete once runners proven; 4 runs active",
+   "review_date": "review_2026-12-09"
+  },
+  "runner-smoke-test-linux": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/runner-smoke-test-linux.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Linux runner smoke probe; on-demand capability probe for self-hosted runners, no secrets",
+   "review_date": "review_2026-12-09"
+  },
+  "schedule-guard-gate": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/schedule-guard-gate.yml, 248 runs, active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Schedule guard gate; promotes DEAD_SCHEDULE_GUARD finding from daily report to gate, 248 runs active",
+   "review_date": "review_2026-12-09"
+  },
+  "schema-drift-audit": {
+   "batch": "sched_7",
+   "cadence": "40 3 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: daily 03:00 UTC",
+    "last_run: 2026-12-09T03:47:53Z",
+    "runs: 8, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:47:53Z",
+   "reason": "last run 0.1d ago within 2x daily (2d); nightly audit",
+   "review_date": "review_2026-12-09"
+  },
+  "schema-drift-watchdog": {
+   "batch": "sched_7",
+   "cadence": "50 9 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: daily 09:15 UTC",
+    "last_run: 2026-12-08T21:44:52Z",
+    "runs: 10, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T21:44:52Z",
+   "reason": "last run 0.3d ago within 2x daily (2d); drift watcher",
+   "review_date": "review_2026-12-09"
+  },
+  "scrape-events": {
+   "batch": "sched_7",
+   "cadence": "58 4 * * *,58 3 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: dual daily (04:58 UTC / 03:58 UTC for EDT/EST)",
+    "last_run: 2026-12-09T04:00:04Z",
+    "runs: 16, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:00:04Z",
+   "reason": "last run 0.0d ago within 2x daily (2d); dual-cron events scraper",
+   "review_date": "review_2026-12-09"
+  },
+  "sec-edgar-fetch": {
+   "batch": "sched_7",
+   "cadence": "6 13 * * 1-5,6 6 * * 0",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: weekdays 13:00 UTC + Sunday 06:00 UTC",
+    "last_run: 2026-12-08T13:15:17Z",
+    "runs: 7, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T13:15:17Z",
+   "reason": "last run 0.7d ago within 2x mixed weekday+weekly; insider-trade fetcher",
+   "review_date": "review_2026-12-09"
+  },
+  "secret-rotation-check": {
+   "batch": "sched_7",
+   "cadence": "? ",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: daily per description",
+    "last_run: 2026-12-08T13:51:32Z",
+    "runs: 1, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T13:51:32Z",
+   "reason": "last run 0.6d ago within 2x daily; credential rotation verifier",
+   "review_date": "review_2026-12-09"
+  },
+  "secret-rotation-reminder": {
+   "batch": "sched_7",
+   "cadence": "6 9 1 * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: 09:00 UTC on 1st of month",
+    "last_run: 2026-12-01T09:23:36Z",
+    "runs: 1, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-01T09:23:36Z",
+   "reason": "last run 7.8d ago within 2x monthly (60d); monthly issue creator",
+   "review_date": "review_2026-12-09"
+  },
+  "secret-scan": {
+   "batch": "sched_7",
+   "cadence": "? ",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: daily + PR + workflow_dispatch",
+    "last_run: 2026-12-08T04:47:43Z",
+    "runs: 677, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T04:47:43Z",
+   "reason": "last run 1.0d ago within 2x daily; high run count (677) confirms activity",
+   "review_date": "review_2026-12-09"
+  },
+  "self_optimizing_trading": {
+   "batch": "sched_7",
+   "cadence": "13 */4 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every 4 hours at :13 UTC",
+    "last_run: 2026-12-09T04:27:12Z",
+    "runs: 58, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:27:12Z",
+   "reason": "last run 0.0d ago within 2x 4h (8h); active trading bot",
+   "review_date": "review_2026-12-09"
+  },
+  "send-accountability-reminders": {
+   "batch": "sched_7",
+   "cadence": "20 * * * *",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "cron: every hour at :20 UTC",
+    "last_run: 2026-12-09T03:23:00Z",
+    "runs: 192, state: disabled",
+    "workflow disabled - STALE_SCHEDULE"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:23:00Z",
+   "reason": "state=disabled; last run within 2x hourly (2h) but workflow disabled",
+   "review_date": "review_2026-12-09"
+  },
+  "sidecar-status-update": {
+   "batch": "sched_7",
+   "cadence": "32 */4 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every 4h at :32 UTC",
+    "last_run: 2026-12-09T04:19:19Z",
+    "runs: 49, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:19:19Z",
+   "reason": "last run 0.0d ago within 2x 4h (8h); status markdown generator",
+   "review_date": "review_2026-12-09"
+  },
+  "sign-coherence-gate": {
+   "batch": "sched_7",
+   "cadence": "33 4 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: daily 04:00 UTC",
+    "last_run: 2026-12-09T04:44:58Z",
+    "runs: 11, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:44:58Z",
+   "reason": "last run 0.0d ago within 2x daily (2d); integrity gate",
+   "review_date": "review_2026-12-09"
+  },
+  "signal-engine": {
+   "batch": "sched_7",
+   "cadence": "39,9 * * * *,40 2 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every 30min + daily 02:00 UTC",
+    "last_run: 2026-12-09T04:47:33Z",
+    "runs: 388, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:47:33Z",
+   "reason": "last run 0.0d ago within 2x 30min+ daily; crypto signal scanner",
+   "review_date": "review_2026-12-09"
+  },
+  "signal-integrator": {
+   "batch": "sched_7",
+   "cadence": "24 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every hour at :24 UTC",
+    "last_run: 2026-12-09T04:30:31Z",
+    "runs: 192, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:30:31Z",
+   "reason": "last run 0.0d ago within 2x hourly (2h); signal aggregator",
+   "review_date": "review_2026-12-09"
+  },
+  "signal-quality-monitor": {
+   "batch": "sched_7",
+   "cadence": "14 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every hour at :14 UTC",
+    "last_run: 2026-12-09T04:24:35Z",
+    "runs: 192, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:24:35Z",
+   "reason": "last run 0.0d ago within 2x hourly (2h); quality monitor",
+   "review_date": "review_2026-12-09"
+  },
+  "signal-recorder": {
+   "batch": "sched_7",
+   "cadence": "33 * * * *,3 4 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: hourly at :33 UTC + daily 04:03 UTC",
+    "last_run: 2026-12-09T04:46:16Z",
+    "runs: 202, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:46:16Z",
+   "reason": "last run 0.0d ago within 2x hourly (2h)+nightly; signal recorder",
+   "review_date": "review_2026-12-09"
+  },
+  "signal_tracking": {
+   "batch": "sched_7",
+   "cadence": "35 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every 2 hours at :35 UTC",
+    "last_run: 2026-12-09T04:45:47Z",
+    "runs: 104, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:45:47Z",
+   "reason": "last run 0.0d ago within 2x 2h (4h); market-beat tracker",
+   "review_date": "review_2026-12-09"
+  },
+  "simulation-picks-resolver": {
+   "batch": "sched_7",
+   "cadence": "29 23 * * 6",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: weekly Saturday 23:00 UTC",
+    "last_run: 2026-12-05T23:32:43Z",
+    "runs: 1, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-05T23:32:43Z",
+   "reason": "last run 3.2d ago within 2x weekly (14d); Saturday weekly resolver",
+   "review_date": "review_2026-12-09"
+  },
+  "skyrocket-detector": {
+   "batch": "sched_7",
+   "cadence": "4 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every hour at :04 UTC",
+    "last_run: 2026-12-09T04:21:49Z",
+    "runs: 192, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:21:49Z",
+   "reason": "last run 0.0d ago within 2x hourly (2h); live scanner",
+   "review_date": "review_2026-12-09"
+  },
+  "sleeve-daily": {
+   "batch": "sched_7",
+   "cadence": "17 22 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: daily 22:17 UTC",
+    "last_run: 2026-12-08T22:31:08Z",
+    "runs: 8, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T22:31:08Z",
+   "reason": "last run 0.3d ago within 2x daily (2d); marks-only daily record",
+   "review_date": "review_2026-12-09"
+  },
+  "smart-money-tracker": {
+   "batch": "sched_7",
+   "cadence": "20 11 * * 1-5,20 14 * * 0",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: weekdays 11:00 UTC + Sundays 14:00 UTC",
+    "last_run: 2026-12-08T11:23:49Z",
+    "runs: 8, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T11:23:49Z",
+   "reason": "last run 0.7d ago within 2x weekday-only (3d); money intelligence",
+   "review_date": "review_2026-12-09"
+  },
+  "smart-picks-tracker": {
+   "batch": "sched_7",
+   "cadence": "20 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every hour at :20 UTC",
+    "last_run: 2026-12-09T04:23:08Z",
+    "runs: 192, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:23:08Z",
+   "reason": "last run 0.0d ago within 2x hourly (2h); picks tracker",
+   "review_date": "review_2026-12-09"
+  },
+  "social-prediction-tracker": {
+   "batch": "sched_7",
+   "cadence": "55 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every 2 hours at :55 UTC",
+    "last_run: 2026-12-09T03:02:28Z",
+    "runs: 97, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:02:28Z",
+   "reason": "last run 0.1d ago within 2x 2h (4h); social media scanner",
+   "review_date": "review_2026-12-09"
+  },
+  "social_investigation": {
+   "batch": "sched_7",
+   "cadence": "24 12 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: daily 12:00 UTC",
+    "last_run: 2026-12-08T12:33:33Z",
+    "runs: 8, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T12:33:33Z",
+   "reason": "last run 0.7d ago within 2x daily (2d); investigation workflow",
+   "review_date": "review_2026-12-09"
+  },
+  "specialized-scanners": {
+   "batch": "sched_7",
+   "cadence": "32 1,5,9,13,17,21 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every 4h at :32 UTC (6 runs daily)",
+    "last_run: 2026-12-09T01:39:32Z",
+    "runs: 49, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T01:39:32Z",
+   "reason": "last run 0.1d ago within 2x 4h (8h); 6x daily scanners",
+   "review_date": "review_2026-12-09"
+  },
+  "spike-scanner": {
+   "batch": "sched_7",
+   "cadence": "26 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every 2 hours at :26 UTC",
+    "last_run: 2026-12-09T04:35:35Z",
+    "runs: 96, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:35:35Z",
+   "reason": "last run 0.0d ago within 2x 2h (4h); pattern detector",
+   "review_date": "review_2026-12-09"
+  },
+  "sports-betting-refresh": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "Content says \"2026-11-28 \u2014 sports betting is scrapped for now\""
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Sports betting scrapped 2026-11-28; 17 tables dropped, workflow disabled per updates/2026-11-28-empty-category-cleared-and-sports-db-scrapped.md",
+   "review_date": "review_2026-12-09"
+  },
+  "sports-data-snapshots": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "Content says \"2026-11-28 \u2014 disabled with the sports scrapping\""
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Sports data snapshots disabled with sports scrapping; last run Nov 2026, project superseded",
+   "review_date": "review_2026-12-09"
+  },
+  "sports-forensics-weekly": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "Content says \"2026-11-28 \u2014 disabled with the sports scrapping\""
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Sports forensics weekly disabled with sports scrapping; project superseded",
+   "review_date": "review_2026-12-09"
+  },
+  "sports-prediction-market-sync": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "Content says \"2026-11-28 \u2014 disabled with the sports scrapping\""
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Sports prediction market sync disabled with sports scrapping; project superseded",
+   "review_date": "review_2026-12-09"
+  },
+  "sports-smoke-and-e2e": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "DEAD",
+   "evidence": [
+    "Content says \"2026-11-28 \u2014 disabled with the sports scrapping\""
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Sports smoke and E2E disabled with sports scrapping; project superseded",
+   "review_date": "review_2026-12-09"
+  },
+  "spy-data-refresh": {
+   "batch": "sched_7",
+   "cadence": "43 6 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: daily 06:00 UTC",
+    "last_run: 2026-12-08T06:48:28Z",
+    "runs: 8, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T06:48:28Z",
+   "reason": "last run 0.9d ago within 2x daily (2d); SPY return refresher",
+   "review_date": "review_2026-12-09"
+  },
+  "stale-branch-cleanup": {
+   "batch": "sched_7",
+   "cadence": "31 6 * * 1",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: weekly Monday 06:31 UTC",
+    "last_run: 2026-12-07T06:52:07Z",
+    "runs: 1, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T06:52:07Z",
+   "reason": "last run 1.9d ago within 2x weekly (14d); branch cleanup",
+   "review_date": "review_2026-12-09"
+  },
+  "statistical_validation": {
+   "batch": "sched_7",
+   "cadence": "23 0 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: daily 00:23 UTC",
+    "last_run: 2026-12-09T00:51:52Z",
+    "runs: 8, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:51:52Z",
+   "reason": "last run 0.2d ago within 2x daily (2d); signal validation",
+   "review_date": "review_2026-12-09"
+  },
+  "stock-picks-writer": {
+   "batch": "sched_7",
+   "cadence": "30 13 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: daily 13:30 UTC",
+    "last_run: 2026-12-08T13:35:06Z",
+    "runs: 8, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T13:35:06Z",
+   "reason": "last run 0.6d ago within 2x daily (2d); legacy table backfill",
+   "review_date": "review_2026-12-09"
+  },
+  "stocks-daily": {
+   "batch": "sched_7",
+   "cadence": "41 21 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: weekdays 21:41 UTC (4:41 PM EST)",
+    "last_run: 2026-12-08T21:45:11Z",
+    "runs: 6, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T21:45:11Z",
+   "reason": "last run 0.3d ago within 2x weekday-only (3d); weekday stock picks",
+   "review_date": "review_2026-12-09"
+  },
+  "stocks-daily-stocksunify": {
+   "batch": "sched_7",
+   "cadence": "32 21 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: weekdays 21:32 UTC",
+    "last_run: 2026-12-08T21:36:57Z",
+    "runs: 6, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T21:36:57Z",
+   "reason": "last run 0.3d ago within 2x weekday-only (3d); STOCKSUNIFY daily",
+   "review_date": "review_2026-12-09"
+  },
+  "stocksunify2-ledger-port": {
+   "batch": "sched_7",
+   "cadence": "24 21 * * 1-5",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: weekdays 21:24 UTC",
+    "last_run: 2026-12-08T21:26:41Z",
+    "runs: 6, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T21:26:41Z",
+   "reason": "last run 0.3d ago within 2x weekday-only (3d); in-repo ledger port",
+   "review_date": "review_2026-12-09"
+  },
+  "stocksunify2-pull": {
+   "batch": "sched_7",
+   "cadence": "14 13 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: daily 13:14 UTC",
+    "last_run: 2026-12-08T13:17:17Z",
+    "runs: 9, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T13:17:17Z",
+   "reason": "last run 0.7d ago within 2x daily (2d); ledger sync pull",
+   "review_date": "review_2026-12-09"
+  },
+  "strategy-exploration": {
+   "class": "ACTIVE_COST_DEFECT",
+   "flag_reasons": {
+    "COST_DEFECT": "COST_DEFECT at Every 6 hours at :12 (None runs/day); 5 masking construct(s) in the YAML"
+   },
+   "flags": [
+    "COST_DEFECT"
+   ],
+   "review_date": "review_2026-12-09"
+  },
+  "strategy-forward-tester": {
+   "batch": "sched_7",
+   "cadence": "47 */2 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every 2 hours at :47 UTC",
+    "last_run: 2026-12-09T02:50:47Z",
+    "runs: 97, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T02:50:47Z",
+   "reason": "last run 0.1d ago within 2x 2h (4h); strategy forward tester",
+   "review_date": "review_2026-12-09"
+  },
+  "strategy-funnel-hourly": {
+   "batch": "sched_7",
+   "cadence": "31 * * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every hour at :31 UTC",
+    "last_run: 2026-12-09T04:41:07Z",
+    "runs: 192, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:41:07Z",
+   "reason": "last run 0.0d ago within 2x hourly (2h); funnel hourly refresh",
+   "review_date": "review_2026-12-09"
+  },
+  "strategy-health-monitor": {
+   "batch": "sched_7",
+   "cadence": "31 */4 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: every 4 hours at :31 UTC",
+    "last_run: 2026-12-09T04:45:14Z",
+    "runs: 48, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:45:14Z",
+   "reason": "last run 0.0d ago within 2x 4h (8h); health monitor",
+   "review_date": "review_2026-12-09"
+  },
+  "strategy-health-report": {
+   "batch": "sched_7",
+   "cadence": "52 8 * * *",
+   "class": "HEALTHY",
+   "evidence": [
+    "cron: daily 08:52 UTC",
+    "last_run: 2026-12-08T08:53:36Z",
+    "runs: 8, state: active",
+    "within 2x cadence threshold"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T08:53:36Z",
+   "reason": "last run 0.8d ago within 2x daily (2d); health report publisher",
+   "review_date": "review_2026-12-09"
+  },
+  "strategy-hub-db-publish": {
+   "batch": "sched_8",
+   "cadence": "every 25 minutes (cron: 25 * * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:36:42Z (success)",
+    "runs=119, avg_minutes=2.0",
+    "cron '25 * * * *' fires every 25 minutes"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:36:42Z",
+   "reason": "Ran within ~2x cadence (last run ~1h ago; 2x minutely threshold ~50min); scripts exist; active state; 119 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "strategy-perf-by-class-rebuild": {
+   "batch": "sched_8",
+   "cadence": "daily at 13:22 UTC (cron: 22 13 * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T13:25:29Z (success)",
+    "runs=8, avg_minutes=1.6",
+    "cron '22 13 * * *' fires daily at 13:22 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T13:25:29Z",
+   "reason": "Last run ~24h ago within 2x daily cadence (~48h); active; 8 runs; successful conclusion.",
+   "review_date": "review_2026-12-09"
+  },
+  "strategy-performance-no-regression": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/strategy-performance-no-regression.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "No-regression guard for strategy_performance.json; guards against PRs shrinking coverage",
+   "review_date": "review_2026-12-09"
+  },
+  "strategy-tribunal": {
+   "batch": "sched_8",
+   "cadence": "weekly Friday 14:53 UTC (cron: 53 14 * * 5)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-04T14:57:14Z (success)",
+    "runs=1",
+    "cron '53 14 * * 5' fires weekly on Friday at 14:53 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-04T14:57:14Z",
+   "reason": "Last run 5 days ago within 2x weekly cadence (~14d); active; 1 run; successful conclusion.",
+   "review_date": "review_2026-12-09"
+  },
+  "sustained-gainer-scan": {
+   "batch": "sched_8",
+   "cadence": "every 30 minutes (cron: 25,55 * * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:36:11Z (success)",
+    "runs=379, avg_minutes=1.6",
+    "cron '25,55 * * * *' fires every 30 minutes"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:36:11Z",
+   "reason": "Ran within ~2x cadence (last run ~1h ago; 2x 30min threshold ~1h); scripts exist; active; 379 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "swarm-janitor": {
+   "batch": "sched_8",
+   "cadence": "daily at 04:12 UTC (cron: 12 4 * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:23:22Z (success)",
+    "runs=8, avg_minutes=1.0",
+    "cron '12 4 * * *' fires daily at 04:12 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:23:22Z",
+   "reason": "Ran within ~2x cadence (last run ~45min ago; 2x daily ~48h); scripts exist; active; 8 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "swarm-pick-review": {
+   "batch": "sched_8",
+   "cadence": "daily at 03:48 UTC (cron: 48 3 * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T03:54:46Z (success)",
+    "runs=8, avg_minutes=2.6",
+    "cron '48 3 * * *' fires daily at 03:48 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:54:46Z",
+   "reason": "Ran within ~2x cadence (last run ~1h ago; 2x daily ~48h); scripts exist; active; 8 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "swarm-sync-v2": {
+   "batch": "sched_8",
+   "cadence": "every 30 minutes (cron: 4/30 * * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:44:01Z (success)",
+    "runs=376, avg_minutes=1.0",
+    "cron '4/30 * * * *' fires every 30 minutes at :04 past"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:44:01Z",
+   "reason": "Ran within ~2x cadence (last run ~16min ago; 2x 30min ~1h); scripts exist; active; 376 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "swing_screener_daily": {
+   "batch": "sched_8",
+   "cadence": "Mon-Fri 14:00 UTC (cron: 11 14 * * 1-5)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T14:17:41Z (success)",
+    "runs=6",
+    "cron '11 14 * * 1-5' fires Mon-Fri at 14:00 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T14:17:41Z",
+   "reason": "Last run ~14.7h ago within 2x daily cadence (~48h); Mon-Fri schedule; next run today at 13:30 UTC; active.",
+   "review_date": "review_2026-12-09"
+  },
+  "system-health-check": {
+   "batch": "sched_8",
+   "cadence": "every 2 hours (cron: 36 */2 * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:45:54Z (success)",
+    "runs=97, avg_minutes=1.2",
+    "cron '36 */2 * * *' fires every 2 hours at :36 past"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:45:54Z",
+   "reason": "Ran within ~2x cadence (last run ~10min ago; 2x 2h ~4h); scripts exist; active; 97 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "taste-profile-scan": {
+   "batch": "sched_8",
+   "cadence": "weekly Sunday 03:42 UTC (cron: 42 3 * * 0)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-06T03:43:59Z (success)",
+    "runs=1",
+    "cron '42 3 * * 0' fires weekly on Sunday at 03:42 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-06T03:43:59Z",
+   "reason": "Last run ~3.3d ago within 2x weekly cadence (~14d); scripts exist; active; 1 run.",
+   "review_date": "review_2026-12-09"
+  },
+  "test-fast": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/test-fast.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Test fast variants; simple workflow_dispatch test, could be re-dispatched",
+   "review_date": "review_2026-12-09"
+  },
+  "test-portfolios": {
+   "batch": "sched_8",
+   "cadence": "every 16 minutes (cron: 16 * * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:28:30Z (success)",
+    "runs=190, avg_minutes=1.1",
+    "cron '16 * * * *' fires every 16 minutes"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:28:30Z",
+   "reason": "Ran within ~2x cadence (last run ~30min ago; 2x 16min ~32min); scripts exist; active; 190 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "top-gainers-scan": {
+   "batch": "sched_8",
+   "cadence": "every 30 min during US market hours Mon-Fri 13:30-19:30 UTC (cron: 34,4 13-19 * * 1-5)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T19:36:07Z (success)",
+    "runs=84, avg_minutes=1.1",
+    "cron '34,4 13-19 * * 1-5' fires every 30min market hours Mon-Fri"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T19:36:07Z",
+   "reason": "Last run Mon 19:36 within normal market-hour cadence; Tue ~05:00 is ~33.4h later but only Mon-Fri runs; active; 84 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "torontoevent-algorithm-refresh": {
+   "batch": "sched_8",
+   "cadence": "weekly Sunday 10:00 UTC (cron: 58 10 * * 0)",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "last_run at 2026-12-06T11:00:18Z (success)",
+    "runs=1, state=disabled",
+    "cron '58 10 * * 0' fires weekly on Sunday at 10:00 UTC; state=disabled"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-06T11:00:18Z",
+   "reason": "Workflow disabled; last run ~3d ago (70.7h) for weekly schedule; 2x weekly ~14d exceeded; runs=1; state=disabled.",
+   "review_date": "review_2026-12-09"
+  },
+  "torontoevent-backtest-and-deploy": {
+   "batch": "sched_8",
+   "cadence": "daily 06:00 UTC + market hours + every 4h weekends (3 cron lines)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T03:15:21Z (success)",
+    "runs=207, avg_minutes=3.9",
+    "3 cron schedules: daily 06:00, market hours 15min, weekends every 4h"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T03:15:21Z",
+   "reason": "Ran today at 03:15 within 2x daily cadence (~48h); active; 207 runs; 3 cron schedules for backtest/deploy.",
+   "review_date": "review_2026-12-09"
+  },
+  "torontoevent-backtest-and-deploy-roocode": {
+   "batch": "sched_8",
+   "cadence": "daily 06:00 UTC + market hours + weekends (3 cron lines; crons=3)",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "last_run.at=null, runs=null",
+    "state=not_in_api",
+    "3 cron schedules: daily 06:00, market hours every 15min, weekends every 4h; never in sample"
+   ],
+   "flags": [],
+   "last_ran": "never (null)",
+   "reason": "Never ran (runs=null, last_run.at=null); state=not_in_api; 3 cron schedules but workflow not in API; effectively stale/never executed.",
+   "review_date": "review_2026-12-09"
+  },
+  "torontoevent-deploy-competition": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/torontoevent-deploy-competition.yml, 191 runs, active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Deploy competition arena to torontoevent.net via FTP; workflow_run + workflow_dispatch, 191 runs active",
+   "review_date": "review_2026-12-09"
+  },
+  "torontoevent-deploy-live-monitor": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/torontoevent-deploy-live-monitor.yml"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Deploy live-monitor APIs to torontoevent.net; push + workflow_dispatch, active with 1 run",
+   "review_date": "review_2026-12-09"
+  },
+  "torontoevent-deploy-riseoftheclaw": {
+   "batch": "sched_8",
+   "cadence": "every 30 minutes (cron: 17/30 * * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:34:50Z (success)",
+    "runs=641, avg_minutes=4.4",
+    "cron '17/30 * * * *' fires every 30min at :17 past"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:34:50Z",
+   "reason": "Ran within ~2x cadence (last run ~1h 25min ago; 2x 30min ~1h); scripts exist; active; 641 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "torontoevent-goldmine-tracker": {
+   "batch": "sched_8",
+   "cadence": "3x daily (cron lines: 15 7 * * *, 15 18 * * *, 15 0 * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T00:41:12Z (success)",
+    "runs=24, avg_minutes=1.0",
+    "3 cron schedules: daily at 00:15, 07:15, 18:15 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T00:41:12Z",
+   "reason": "Ran within ~2x cadence (last run ~4.3h ago; 2x 8h interval ~16h); scripts exist; active; 24 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "torontoevent-rapid-validation": {
+   "batch": "sched_8",
+   "cadence": "every hour at :57 past (cron: 57 * * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:01:43Z (success)",
+    "runs=194, avg_minutes=1.0",
+    "cron '57 * * * *' fires every hour at :57 past"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:01:43Z",
+   "reason": "Ran within ~2x cadence (last run ~55min ago; 2x 1h ~2h); scripts exist; active; 194 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "torontoevent-spike-scanner": {
+   "batch": "sched_8",
+   "cadence": "every 30 minutes (cron: 29/30 * * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:41:16Z (success)",
+    "runs=379, avg_minutes=1.1",
+    "cron '29/30 * * * *' fires every 30min at :29 past"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:41:16Z",
+   "reason": "Ran within ~2x cadence (last run ~15min ago; 2x 30min ~1h); scripts exist; active; 379 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "track-quick-picks": {
+   "batch": "sched_8",
+   "cadence": "daily 23:57 UTC Mon-Fri + Sunday 12:57 UTC (2 cron lines; crons=2)",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "last_run.at=null, runs=null",
+    "state=not_in_api",
+    "2 cron schedules: daily at 23:57 Mon-Fri, Sunday at 12:57 UTC; never in sample"
+   ],
+   "flags": [],
+   "last_ran": "never (null)",
+   "reason": "Never ran (runs=null, last_run.at=null); state=not_in_api; 2 cron schedules but workflow not in API; effectively stale/never executed.",
+   "review_date": "review_2026-12-09"
+  },
+  "traditional-test-portfolios": {
+   "batch": "sched_8",
+   "cadence": "4x daily on weekdays (cron lines: 43 13 * * 1-5, 43 19 * * 1-5, 43 1 * * 1-5, 43 7 * * 1-5)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T01:47:55Z (success)",
+    "runs=24, avg_minutes=2.4",
+    "4 cron schedules: daily at 01:43, 07:43, 13:43, 19:43 UTC Mon-Fri"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T01:47:55Z",
+   "reason": "Ran within ~2x cadence (last run ~3.3h ago; 2x ~8h interval); active; 24 runs; 4 cron schedules aligned with market hours.",
+   "review_date": "review_2026-12-09"
+  },
+  "tribunal-runtime-gate": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/tribunal-runtime-gate.yml, 706 runs, active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Tribunal runtime gate; runs on every pull request, 706 runs active, verifies real tribunal execution",
+   "review_date": "review_2026-12-09"
+  },
+  "tv-paper-tpsl-watchdog": {
+   "batch": "sched_8",
+   "cadence": "every 15 minutes (cron: 26,41,56,11 * * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:39:12Z (success)",
+    "runs=700, avg_minutes=1.0",
+    "cron '26,41,56,11 * * * *' fires every 15min (4x/hr)"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:39:12Z",
+   "reason": "Ran within ~2x cadence (last run ~11min ago; 2x 15min ~30min); scripts exist; active; 700 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "tv-strategy-scanner": {
+   "batch": "sched_8",
+   "cadence": "every 4 hours (cron: 22 */4 * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:34:34Z (success)",
+    "runs=49, avg_minutes=1.1",
+    "cron '22 */4 * * *' fires every 4 hours at :22 past"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:34:34Z",
+   "reason": "Ran within ~2x cadence (last run ~16min ago; 2x 4h ~8h); scripts exist; active; 49 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "ueps-pick-runner": {
+   "batch": "sched_8",
+   "cadence": "every 4 hours (cron: 43 */4 * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T01:10:26Z (success)",
+    "runs=49, avg_minutes=13.0",
+    "cron '43 */4 * * *' fires every 4 hours at :43 past"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T01:10:26Z",
+   "reason": "Ran within ~2x cadence (last run ~3h 50min ago; 2x 4h ~8h); scripts exist; active; 49 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "ueps_smoke_tests": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/ueps_smoke_tests.yml, 11 runs, active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "UEPS smoke-test gate; runs on PRs touching UEPS source files, 11 runs active, catches contract drift early",
+   "review_date": "review_2026-12-09"
+  },
+  "universe-expander": {
+   "batch": "sched_8",
+   "cadence": "every 4 hours (cron: 24 */4 * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:35:27Z (success)",
+    "runs=49, avg_minutes=2.0",
+    "cron '24 */4 * * *' fires every 4 hours at :24 past"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:35:27Z",
+   "reason": "Ran within ~2x cadence (last run ~1h 25min ago; 2x 4h ~8h); scripts exist; active; 49 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "update-creator-news": {
+   "batch": "sched_8",
+   "cadence": "every 2 hours (cron: 33 */2 * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:48:06Z (success)",
+    "runs=96, avg_minutes=4.7",
+    "cron '33 */2 * * *' fires every 2 hours at :33 past"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:48:06Z",
+   "reason": "Ran within ~2x cadence (last run ~12min ago; 2x 2h ~4h); scripts exist; active; 96 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "validate-hf-asset-class": {
+   "batch": "sched_8",
+   "cadence": "daily at 06:35 UTC (cron: 35 6 * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T06:43:34Z (success)",
+    "runs=11, avg_minutes=1.0",
+    "cron '35 6 * * *' fires daily at 06:35 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T06:43:34Z",
+   "reason": "Last run ~23.6h ago within 2x daily cadence (~48h); scripts exist; active; 11 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "validation-gates": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/validation-gates.yml, 81 runs, active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Validation gates (P0.0h); CI enforcement of PBO/CPCV/DSR gates, 81 runs active, blocking on PRs",
+   "review_date": "review_2026-12-09"
+  },
+  "value_resolver_quarterly": {
+   "batch": "sched_8",
+   "cadence": "quarterly 7th of month 07:35 UTC (cron: 35 7 1 */3 *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-11-26T08:29:06Z (success)",
+    "runs=None (1 run recorded)",
+    "cron '35 7 1 */3 *' fires quarterly on 7th of every 3rd month at 07:35 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-11-26T08:29:06Z",
+   "reason": "Last run 13 days ago within 2x quarterly cadence (~90d threshold ~180d); scripts exist; active; 1 run.",
+   "review_date": "review_2026-12-09"
+  },
+  "value_screener_weekly": {
+   "batch": "sched_8",
+   "cadence": "Monday 06:00 UTC (cron: 27 6 * * 1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-07T06:48:41Z (success)",
+    "runs=1",
+    "cron '27 6 * * 1' fires Mondays at 06:00 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T06:48:41Z",
+   "reason": "Last run ~46h ago within 2x weekly cadence (~14d); scripts exist; active; 1 run.",
+   "review_date": "review_2026-12-09"
+  },
+  "verification-tests": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/verification-tests.yml, 371 runs, active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Consistency guards; guards against regression in peer-claim engine, 371 runs active",
+   "review_date": "review_2026-12-09"
+  },
+  "verified-pilot-daily": {
+   "batch": "sched_8",
+   "cadence": "daily at 06:53 UTC (cron: 53 6 * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T06:55:00Z (success)",
+    "runs=8, avg_minutes=2.1",
+    "cron '53 6 * * *' fires daily at 06:53 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T06:55:00Z",
+   "reason": "Last run ~23.1h ago within 2x daily cadence (~48h); scripts exist; active; 8 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "volatile-alt-scanner": {
+   "batch": "sched_8",
+   "cadence": "every hour at :24 past (cron: 24 * * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:33:42Z (success)",
+    "runs=193, avg_minutes=1.3",
+    "cron '24 * * * *' fires every hour at :24 past"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:33:42Z",
+   "reason": "Ran within ~2x cadence (last run ~25min ago; 2x 1h ~2h); scripts exist; active; 193 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "walk-forward-backtest": {
+   "batch": "sched_8",
+   "cadence": "weekly Sunday 08:15 UTC (cron: 15 8 * * 0)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-06T08:20:33Z (success)",
+    "runs=1",
+    "cron '15 8 * * 0' fires weekly on Sunday at 08:15 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-06T08:20:33Z",
+   "reason": "Last run ~3.3d ago within 2x weekly cadence (~14d); scripts exist; active; 1 run.",
+   "review_date": "review_2026-12-09"
+  },
+  "walkforward-gate": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/walkforward-gate.yml, 76 runs, active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Walk-forward CI gate (freebuff B1); blocks strategies with BT WR > 85% unless FWD validation passes",
+   "review_date": "review_2026-12-09"
+  },
+  "weekly-filter": {
+   "batch": "sched_8",
+   "cadence": "Monday 06:00 UTC (cron: 1 6 * * 1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-07T06:30:36Z (success)",
+    "runs=1",
+    "cron '1 6 * * 1' fires Mondays at 06:00 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T06:30:36Z",
+   "reason": "Last run ~46.5h ago within 2x weekly cadence (~14d); scripts exist; active; 1 run.",
+   "review_date": "review_2026-12-09"
+  },
+  "weekly-scorecard": {
+   "batch": "sched_8",
+   "cadence": "Monday 06:17 UTC (cron: 17 6 * * 1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-07T06:38:43Z (success)",
+    "runs=1",
+    "cron '17 6 * * 1' fires Mondays at 06:17 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T06:38:43Z",
+   "reason": "Last run ~46.5h ago within 2x weekly cadence (~14d); scripts exist; active; 1 run.",
+   "review_date": "review_2026-12-09"
+  },
+  "weekly-stock-simulation": {
+   "batch": "sched_8",
+   "cadence": "weekly (cron not found; crons=1; disabled .yml.disabled file)",
+   "class": "STALE_SCHEDULE",
+   "evidence": [
+    "last_run.at=null, runs=null",
+    "state=not_in_api",
+    "workflow file: weekly-stock-simulation.yml.disabled; no cron found in YAML"
+   ],
+   "flags": [],
+   "last_ran": "never (null)",
+   "reason": "Never ran (runs=null, last_run.at=null); state=not_in_api; workflow file is .disabled; no cron expression found in YAML; stale by default.",
+   "review_date": "review_2026-12-09"
+  },
+  "weekly-strategy-scorecard": {
+   "batch": "sched_8",
+   "cadence": "Sunday midnight UTC (cron: 11 0 * * 0)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-06T00:38:18Z (success)",
+    "runs=1, avg_minutes=6.0",
+    "cron '11 0 * * 0' fires Sunday midnight at 00:11 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-06T00:38:18Z",
+   "reason": "Last run ~3d ago within 2x weekly cadence (~14d); scripts exist; active; 1 run.",
+   "review_date": "review_2026-12-09"
+  },
+  "weekly_score_quartile_spread": {
+   "batch": "sched_8",
+   "cadence": "Monday 14:15 UTC (cron: 49 14 * * 1)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-07T14:51:44Z (success)",
+    "runs=1, avg_minutes=2.0",
+    "cron '49 14 * * 1' fires Mondays at 14:15 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-07T14:51:44Z",
+   "reason": "Last run ~43.5h ago within 2x weekly cadence (~14d); scripts exist; active; 1 run.",
+   "review_date": "review_2026-12-09"
+  },
+  "what-worked-insights": {
+   "batch": "sched_8",
+   "cadence": "every 4 hours (cron: 49 */4 * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T01:03:11Z (success)",
+    "runs=50, avg_minutes=1.1",
+    "cron '49 */4 * * *' fires every 4 hours at :49 past"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T01:03:11Z",
+   "reason": "Ran within ~2x cadence (last run ~3h 57min ago; 2x 4h ~8h); scripts exist; active; 50 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "winner-pattern-scanner": {
+   "batch": "sched_8",
+   "cadence": "every 30 minutes (cron: 22,52 * * * *)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-09T04:32:56Z (success)",
+    "runs=379, avg_minutes=2.1",
+    "cron '22,52 * * * *' fires every 30min at :22 and :52 past"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-09T04:32:56Z",
+   "reason": "Ran within ~2x cadence (last run ~30min ago; 2x 30min ~1h); scripts exist; active; 379 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "won-pnl-contradiction-backfill": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/won-pnl-contradiction-backfill.yml, runs=1, disabled but idempotent"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "Won vs PnL contradiction backfill; runs once on-demand via workflow_dispatch, idempotent safe-to-re-run data repair",
+   "review_date": "review_2026-12-09"
+  },
+  "workflow-lint": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/workflow-lint.yml, 808 runs, active"
+   ],
+   "flag_reasons": {
+    "REAL_DEFECT": "unexpected key \"queue\" for \"concurrency\" section in two workflow YAML files"
+   },
+   "flags": [
+    "REAL_DEFECT"
+   ],
+   "last_ran": null,
+   "reason": "Workflow lint with actionlint; catches invalid keys like queue: max, 808 runs active",
+   "review_date": "review_2026-12-09",
+   "run_ids": {
+    "REAL_DEFECT": 48231143973
+   }
+  },
+  "worldclass-intelligence": {
+   "batch": "sched_8",
+   "cadence": "daily weekdays 11:30 UTC + Sunday 14:55 UTC (2 cron lines: 30 11 * * 1-5, 55 14 * * 0)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T11:34:12Z (success)",
+    "runs=8, avg_minutes=4.9",
+    "2 cron schedules: daily weekdays at 11:30 UTC, Sunday at 14:55 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T11:34:12Z",
+   "reason": "Last run ~27.4h ago within 2x weekday daily cadence (~48h); scripts exist; active; 8 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "worldclass-pipeline": {
+   "batch": "sched_8",
+   "cadence": "daily weekdays 20:45 UTC + Sunday 08:15 UTC (2 cron lines: 45 20 * * 1-5, 8 15 * * 0)",
+   "class": "HEALTHY",
+   "evidence": [
+    "last_run at 2026-12-08T20:56:33Z (success)",
+    "runs=11, avg_minutes=11.8",
+    "2 cron schedules: daily weekdays at 20:45 UTC, Sunday at 08:15 UTC"
+   ],
+   "flags": [],
+   "last_ran": "2026-12-08T20:56:33Z",
+   "reason": "Last run ~28.1h ago within 2x weekday daily cadence (~48h); scripts exist; active; 11 runs.",
+   "review_date": "review_2026-12-09"
+  },
+  "wsl-runner-manager": {
+   "batch": "nonsched_b",
+   "cadence": null,
+   "class": "LEGIT_UTILITY",
+   "evidence": [
+    "Verified in checkout .github/workflows/wsl-runner-manager.yml, 6 runs, active"
+   ],
+   "flags": [],
+   "last_ran": null,
+   "reason": "WSL runner manager; workflow_dispatch with action: status/start/stop/restart, 6 runs active",
+   "review_date": "review_2026-12-09"
+  }
+ },
+ "missing_value_review": [],
+ "removal_candidates": [
+  "ai-leaderboard-refresh",
+  "ai-leaderboard-refresh-2",
+  "algorithm-competition-refresh",
+  "alpha-engine-bond",
+  "alpha-suite-daily-refresh",
+  "battle_test",
+  "battleground-mass-backtest",
+  "battleground-mass-backtest-part2",
+  "battleground-mass-backtest-part2-2",
+  "bt-backtest-trades-sync-2",
+  "clear-channel-command",
+  "closed-picks-command",
+  "daily-stock-refresh",
+  "deploy-bestiejob-page",
+  "deploy-fc-api-env-godaddy",
+  "deploy-fc-api-hotfix",
+  "deploy-movies-status-oracle",
+  "deploy-movieshows2",
+  "deploy-movieshows3-hotfix",
+  "deploy-pages",
+  "discord-heartbeat",
+  "discord-token-selftest",
+  "discord_status",
+  "f821-gate",
+  "fast-stocks-competition",
+  "fast-stocks-competition-2",
+  "fast-variants-master",
+  "fetch-movies",
+  "fix-ghost-cards",
+  "forward-test-daily",
+  "h103-forward-logger",
+  "kimi-fetch-movies",
+  "mercury2-retrain",
+  "ml-battleground-a",
+  "ml-battleground-abc-pilots",
+  "ml-battleground-b",
+  "ml-battleground-c",
+  "ml-gatekeeper-ab-bootstrap",
+  "monthly-tournament",
+  "mysql-q001-sync",
+  "overnight-mutations",
+  "paper-trading",
+  "peer-claim-verification",
+  "pick-flow-snapshot-fast-2",
+  "poc-picks-checkpoint",
+  "queue-reaper-selftest",
+  "send-accountability-reminders",
+  "sports-betting-refresh",
+  "sports-data-snapshots",
+  "sports-forensics-weekly",
+  "sports-prediction-market-sync",
+  "sports-smoke-and-e2e",
+  "torontoevent-algorithm-refresh",
+  "torontoevent-backtest-and-deploy-roocode",
+  "track-quick-picks",
+  "weekly-stock-simulation"
+ ],
+ "removal_needs_review": [
+  "ai-leaderboard-refresh",
+  "algorithm-competition-refresh",
+  "battle_test",
+  "battleground-mass-backtest",
+  "battleground-mass-backtest-part2",
+  "clear-channel-command",
+  "closed-picks-command",
+  "deploy-bestiejob-page",
+  "deploy-fc-api-env-godaddy",
+  "deploy-fc-api-hotfix",
+  "deploy-movies-status-oracle",
+  "deploy-movieshows2",
+  "deploy-movieshows3-hotfix",
+  "deploy-pages",
+  "discord-heartbeat",
+  "discord-token-selftest",
+  "discord_status",
+  "f821-gate",
+  "fast-stocks-competition",
+  "fetch-movies",
+  "fix-ghost-cards",
+  "h103-forward-logger",
+  "kimi-fetch-movies",
+  "mercury2-retrain",
+  "monthly-tournament",
+  "overnight-mutations",
+  "peer-claim-verification",
+  "poc-picks-checkpoint",
+  "queue-reaper-selftest",
+  "send-accountability-reminders",
+  "sports-betting-refresh",
+  "sports-data-snapshots",
+  "sports-forensics-weekly",
+  "sports-prediction-market-sync",
+  "sports-smoke-and-e2e",
+  "torontoevent-algorithm-refresh",
+  "torontoevent-backtest-and-deploy-roocode"
+ ],
+ "removal_safe": [
+  "ai-leaderboard-refresh-2",
+  "alpha-engine-bond",
+  "alpha-suite-daily-refresh",
+  "battleground-mass-backtest-part2-2",
+  "bt-backtest-trades-sync-2",
+  "daily-stock-refresh",
+  "fast-stocks-competition-2",
+  "fast-variants-master",
+  "forward-test-daily",
+  "ml-battleground-a",
+  "ml-battleground-abc-pilots",
+  "ml-battleground-b",
+  "ml-battleground-c",
+  "ml-gatekeeper-ab-bootstrap",
+  "mysql-q001-sync",
+  "paper-trading",
+  "pick-flow-snapshot-fast-2",
+  "track-quick-picks",
+  "weekly-stock-simulation"
+ ],
+ "schema": "gha-review/v1",
+ "source": "docs/review_*/results_*.json via tools/build_review_matrix.py"
+}
