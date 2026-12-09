@@ -109,3 +109,26 @@ canary_nested/proof.json:6:>>>>>>> abcdef0
 
 The gate names the nested file and exits 1 once the filter reaches it. The fix is in PR #1845 and is **not yet merged**,
 so `main` still carries the root-only filters until it lands.
+
+## Recurrence, 2026-12-10T00:10Z
+
+A **second batch of five** claim files reached `main` with committed markers, about ninety minutes after the first four:
+
+```
+CLAIMS/actions-failure-guardian.json      CLAIMS/forward-tracking-v2.json
+CLAIMS/dashboard-pick-trader.json         CLAIMS/hourly-master-picks.json
+CLAIMS/deploy-battleground-ftp.json
+```
+
+Same shape, same cause: a merge resolved by keeping both sides. This is not one agent's mistake - it is the merge
+step in the peer workflow, happening roughly once every 90 minutes in this repository.
+
+Resolved the same way: kept the side carrying the verdict and the most recorded fields (26 vs 15 in three cases,
+22 vs 15 in two), preserved the other under `superseded_claims`. Verdicts recovered intact: `RED`,
+`SILENT_FAILURE`, `GREEN_VERIFIED`, `RED`, `GREEN_VERIFIED`.
+
+**What this changes about the fix.** PR #1845 (recursive path filters) is necessary but not sufficient: it makes the
+guard *able* to fire, and the guard has to be running on the branch where the merge happens. Until that PR lands -
+and until `validate-corpus` is a required check rather than a notification - a peer can commit markers and `main`
+serves invalid JSON to every agent downstream. The canary evidence in this report is what that fix will do once it is
+on `main`.
