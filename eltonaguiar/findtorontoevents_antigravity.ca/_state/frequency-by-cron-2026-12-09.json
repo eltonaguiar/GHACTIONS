@@ -1,0 +1,2908 @@
+{
+ "meta": {
+  "schema": "frequency-by-cron/v1",
+  "generated_at": "2026-12-09T11:55:56Z",
+  "method": "parse on.schedule[*].cron; expand *, a,b, a-b, */n, a-b/n; minutes*hours; /7 for sunday-only",
+  "scheduled_workflows": 335,
+  "total_runs_per_day": 3462,
+  "corpus_claims_corrected": [
+   {
+    "workflow": "tv-paper-tpsl-watchdog",
+    "claimed": 96,
+    "cron_runs_per_day": 48,
+    "measured_per_day": 87,
+    "note": "48 cron + push runs; schedule reduced 4/h->2/h today"
+   },
+   {
+    "workflow": "crypto-winner-scan",
+    "claimed": 96,
+    "cron_runs_per_day": 4,
+    "measured_per_day": 4.3,
+    "note": "22x off"
+   },
+   {
+    "workflow": "gainer-predictor",
+    "claimed": 48,
+    "cron_runs_per_day": 24,
+    "measured_per_day": 45.6,
+    "note": "24 cron + push; reduced 2/h->1/h today"
+   }
+  ],
+  "busiest": {
+   "workflow": "meme-scanner-v2.yml",
+   "runs_per_day": 176,
+   "crons": [
+    "6-59/10 * * * *",
+    "28 */3 * * *",
+    "29 * * * *"
+   ],
+   "not_drift": "branches on github.event.schedule: L50 health check, L84 scan, L140+L181 resolve/snapshot",
+   "near_miss": "I nearly deleted the two extra crons as leftovers - that would have silently disabled the hourly health check and 3-hourly resolve while badges stayed green"
+  },
+  "rules": [
+   "frequency = the sum of the crons; each cron entry spawns its own run",
+   "run counts measure attempts (push/dispatch/retry) and go stale when a trigger changes - derive frequency from cron",
+   "grep 'event.schedule' before touching a multi-cron workflow: drift or multiplexer, only that tells you"
+  ],
+  "top15": [
+   {
+    "workflow": "meme-scanner-v2.yml",
+    "runs_per_day": 176.0,
+    "crons": [
+     "6-59/10 * * * *",
+     "28 */3 * * *",
+     "29 * * * *"
+    ],
+    "also_push": false
+   },
+   {
+    "workflow": "realtime-challenge.yml",
+    "runs_per_day": 96.0,
+    "crons": [
+     "12-59/15 * * * *"
+    ],
+    "also_push": false
+   },
+   {
+    "workflow": "signal-engine.yml",
+    "runs_per_day": 49.0,
+    "crons": [
+     "39,9 * * * *",
+     "40 2 * * *"
+    ],
+    "also_push": false
+   },
+   {
+    "workflow": "alpha-gainer-capture.yml",
+    "runs_per_day": 48.0,
+    "crons": [
+     "40,10 * * * *"
+    ],
+    "also_push": false
+   },
+   {
+    "workflow": "alpha-quant-stack.yml",
+    "runs_per_day": 48.0,
+    "crons": [
+     "5,35 * * * *"
+    ],
+    "also_push": false
+   },
+   {
+    "workflow": "claudes-test-portfolios.yml",
+    "runs_per_day": 48.0,
+    "crons": [
+     "46,16 * * * *"
+    ],
+    "also_push": true
+   },
+   {
+    "workflow": "cross-aggregator.yml",
+    "runs_per_day": 48.0,
+    "crons": [
+     "31,1 * * * *"
+    ],
+    "also_push": false
+   },
+   {
+    "workflow": "crypto-intraday-sim.yml",
+    "runs_per_day": 48.0,
+    "crons": [
+     "7,37 * * * *"
+    ],
+    "also_push": false
+   },
+   {
+    "workflow": "deploy-riseoftheclaw.yml",
+    "runs_per_day": 48.0,
+    "crons": [
+     "49,2 * * * *"
+    ],
+    "also_push": false
+   },
+   {
+    "workflow": "momentum-catcher.yml",
+    "runs_per_day": 48.0,
+    "crons": [
+     "42,12 * * * *"
+    ],
+    "also_push": false
+   },
+   {
+    "workflow": "now-scanner.yml",
+    "runs_per_day": 48.0,
+    "crons": [
+     "34,4 * * * *"
+    ],
+    "also_push": false
+   },
+   {
+    "workflow": "ops-log-audit.yml",
+    "runs_per_day": 48.0,
+    "crons": [
+     "5-59/30 * * * *"
+    ],
+    "also_push": true
+   },
+   {
+    "workflow": "polymarket-signals.yml",
+    "runs_per_day": 48.0,
+    "crons": [
+     "2,32 * * * *"
+    ],
+    "also_push": false
+   },
+   {
+    "workflow": "quan-engine-live.yml",
+    "runs_per_day": 48.0,
+    "crons": [
+     "43,13 * * * *"
+    ],
+    "also_push": false
+   },
+   {
+    "workflow": "regime-terminal.yml",
+    "runs_per_day": 48.0,
+    "crons": [
+     "36,6 * * * *"
+    ],
+    "also_push": false
+   }
+  ]
+ },
+ "all_workflows": [
+  {
+   "workflow": "meme-scanner-v2.yml",
+   "runs_per_day": 176.0,
+   "crons": [
+    "6-59/10 * * * *",
+    "28 */3 * * *",
+    "29 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "realtime-challenge.yml",
+   "runs_per_day": 96.0,
+   "crons": [
+    "12-59/15 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "signal-engine.yml",
+   "runs_per_day": 49.0,
+   "crons": [
+    "39,9 * * * *",
+    "40 2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "alpha-gainer-capture.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "40,10 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "alpha-quant-stack.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "5,35 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "claudes-test-portfolios.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "46,16 * * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "cross-aggregator.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "31,1 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "crypto-intraday-sim.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "7,37 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "deploy-riseoftheclaw.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "49,2 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "momentum-catcher.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "42,12 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "now-scanner.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "34,4 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ops-log-audit.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "5-59/30 * * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "polymarket-signals.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "2,32 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "quan-engine-live.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "43,13 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "regime-terminal.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "36,6 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "sustained-gainer-scan.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "25,55 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "tv-paper-tpsl-watchdog.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "11,41 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "winner-pattern-scanner.yml",
+   "runs_per_day": 48.0,
+   "crons": [
+    "22,52 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "master-automation-scheduler.yml",
+   "runs_per_day": 31.1,
+   "crons": [
+    "11 * * * *",
+    "2 */4 * * *",
+    "43 3 * * *",
+    "47 0 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "analyst-tracker.yml",
+   "runs_per_day": 30.0,
+   "crons": [
+    "15 */4 * * *",
+    "28 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "meta-strategy.yml",
+   "runs_per_day": 28.0,
+   "crons": [
+    "8 * * * *",
+    "56 5,11,17,23 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "torontoevent-backtest-and-deploy.yml",
+   "runs_per_day": 25.6,
+   "crons": [
+    "22 6 * * *",
+    "7-59/15 14-21 * * 1-5",
+    "22 */4 * * 0,6"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "asterdex-paper-trading.yml",
+   "runs_per_day": 25.0,
+   "crons": [
+    "12 * * * *",
+    "39 0 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "signal-recorder.yml",
+   "runs_per_day": 25.0,
+   "crons": [
+    "36 * * * *",
+    "3 4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "live-monitor-refresh.yml",
+   "runs_per_day": 24.1,
+   "crons": [
+    "42 * * * *",
+    "35 2 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "actions-failure-guardian.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "19/30 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "audit-hourly-update.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "19 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "audit3-denylist-watchdog.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "45 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "baby-strat-forward-paper.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "25 * * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "breakout-arena.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "50 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "coinglass-scanner.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "32 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "consensus-outcome-tracker.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "2/30 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "contested-pick-checker.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "27 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "conviction-picks.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "52 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "copy-trader-forward-test.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "34 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "crypto-ml-tracker.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "51 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "darwin-evolution.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "49 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "dashboard-pick-trader.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "38 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "db-freshness-guardian.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "1 * * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "deploy-battleground-ftp.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "59 * * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "ema-retracement-scan.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "46 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "feed-health.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "35 */1 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "forward-tracking-v2.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "30 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "gainer-predictor.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "3 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ghcopilot-paper-monitor.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "20 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "hindsight-learner.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "13 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "hourly-master-picks.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "47 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "hub-sync.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "6 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "live_tracker.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "24 * * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "low-score-tracker.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "15 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "luxalgo-signals.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "39 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "mega-mutation-tracker.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "35 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "mercury2-scan.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "43 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "missed-opportunity-scan.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "22 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ml-battleground-f.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "29 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "momentum-tracker.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "55 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "multi-asset-scanner.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "14/30 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "mysql-trading-sync.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "54 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "obi-snapshot.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "40 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "outcome-resolver.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "47 */1 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "picks-now-live-pnl.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "17 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "portfolio-tracker.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "7 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "portfolio-trackers.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "48 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "prediction-quality-tracker.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "37 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "provenance-verify.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "56 * * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "qa-market-validation.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "2 * * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "quick-guess-ml.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "5 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "recommended-portfolio.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "41 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "send-accountability-reminders.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "9 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "signal-integrator.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "18 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "signal-quality-monitor.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "14 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "skyrocket-detector.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "4 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "smart-picks-tracker.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "10 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "strategy-funnel-hourly.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "31 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "strategy-hub-db-publish.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "23 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "swarm-sync-v2.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "4/30 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "test-portfolios.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "16 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "torontoevent-deploy-riseoftheclaw.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "17/30 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "torontoevent-rapid-validation.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "57 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "torontoevent-spike-scanner.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "29/30 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "volatile-alt-scanner.yml",
+   "runs_per_day": 24.0,
+   "crons": [
+    "21 * * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "meme-scanner.yml",
+   "runs_per_day": 20.0,
+   "crons": [
+    "4 */2 * * *",
+    "4 */3 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "kimi-feb172026-live.yml",
+   "runs_per_day": 19.0,
+   "crons": [
+    "32 */2 * * *",
+    "32 */4 * * *",
+    "32 0 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "kimi-goldmine-collector.yml",
+   "runs_per_day": 14.9,
+   "crons": [
+    "8 13,15,17,19 * * 1-5",
+    "8 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "enhanced-ml-crypto.yml",
+   "runs_per_day": 13.0,
+   "crons": [
+    "38 2 * * *",
+    "38 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "alpha-engine-fast.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "3 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "alpha-engine-live.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "25 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "alpha-verify-predictions.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "5 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "backfill.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "34 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "check-streamer-status.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "51 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "claude-gainer-ml-live.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "23 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "claude-gainer-short-term.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "41 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "continuous-improvement-monitor.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "11 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "copy-trader-intelligence.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "53 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "copytrader-tracker.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "40 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "crypto-smart-picks.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "41 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "daily-feed-summary.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "3 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "dynamic-universe.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "10 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "fc-crypto-pro.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "53 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "forward-signal-scanner.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "44 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "gha-failure-digest.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "37 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "gha-skipped-run-gate.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "21 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "incubator-strategies.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "7 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "live_spike_trading.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "6 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "market_beating.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "45 */2 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "ml-strategy-reviver.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "2 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "pick-monitor-30min.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "1 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "prediction-market-agents.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "12 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "proven-strategies-scanner.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "50 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "signal_tracking.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "35 */2 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "social-prediction-tracker.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "55 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "spike-scanner.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "26 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "strategy-forward-tester.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "47 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "system-health-check.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "36 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "update-creator-news.yml",
+   "runs_per_day": 12.0,
+   "crons": [
+    "33 */2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "top-gainers-scan.yml",
+   "runs_per_day": 10.0,
+   "crons": [
+    "34,4 13-19 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "audit-dashboard.yml",
+   "runs_per_day": 8.0,
+   "crons": [
+    "10 */3 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "genome-daily-pipeline.yml",
+   "runs_per_day": 8.0,
+   "crons": [
+    "5 */3 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "mutation-lab.yml",
+   "runs_per_day": 8.0,
+   "crons": [
+    "31 */3 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "claude-gainer-tracker.yml",
+   "runs_per_day": 7.1,
+   "crons": [
+    "3 */4 * * *",
+    "1 13 * * *",
+    "1 6 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "alpha-trend-catcher.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "5 0,4,8,12,16,20 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "autonomous_trading.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "42 */4 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "ci-tests.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "17 */4 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "crypto-ohlcv-refresh.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "52 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "crypto-test-portfolios.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "26 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "daily-top-picks-filter.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "20 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "deploy-vetted-picks.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "44 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "dna_strategy_pipeline.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "30 */4 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "dynamic-alpha-engine.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "23 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "forward_test.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "43 0,4,8,12,16,20 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "gha-health-audit.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "37 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "gha-queue-audit.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "17 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "live_trading.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "1 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "live_trading_canada.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "12 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "master-picks-health.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "54 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ml-forward-test.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "55 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "momentum-scanner.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "41 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "parquet-ingest.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "35 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "picks_dispatch.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "4 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "rapid-validation-CLAUDECODE_Feb152026.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "19 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "self_optimizing_trading.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "13 */4 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "sidecar-status-update.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "5 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "specialized-scanners.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "32 1,5,9,13,17,21 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "strategy-health-monitor.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "34 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "tv-strategy-scanner.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "22 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ueps-pick-runner.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "43 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "universe-expander.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "24 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "what-worked-insights.yml",
+   "runs_per_day": 6.0,
+   "crons": [
+    "49 */4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "backtest-and-deploy.yml",
+   "runs_per_day": 5.6,
+   "crons": [
+    "54 6 * * *",
+    "54 14,16,18,20 * * 1-5",
+    "54 */4 * * 0,6"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "fx-cost-overlap.yml",
+   "runs_per_day": 4.3,
+   "crons": [
+    "48 13 * * 1-5",
+    "56 13 * * 1-5",
+    "52 14 * * 1-5",
+    "57 14 * * 1-5",
+    "54 15 * * 1-5",
+    "58 15 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "crypto-winner-scan.yml",
+   "runs_per_day": 4.1,
+   "crons": [
+    "2 */6 * * *",
+    "2 3 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "alpha-engine-etf.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "25 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "audit-drift-telemetry.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "42 */6 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "audit-impact-tracker.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "7 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "audit3-ledger.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "23 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "buy-now-analysis.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "33 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "clean-ledger-v2-rebuild.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "1 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "correlation-monitor.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "42 0,6,12,18 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "data-pipeline-test.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "6 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "deploy-findcryptopairs-ftp.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "21 */6 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "forward-observations-ingest.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "41 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "forward-test-new-strategies.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "43 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "fred-macro-refresh.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "57 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "gha-job-census.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "4 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "gha-quality-framework.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "13 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "gha-summary-report.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "50 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "gha-workflow-census.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "17 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "hoffman-tracker.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "14 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "kalshi-snapshot.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "20 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "mirror-site.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "22 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ml-feedback-loop.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "15 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ml-health-monitor.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "3 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ml-model-autotraining.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "35 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "refresh-top-movies.yml",
+   "runs_per_day": 4.0,
+   "crons": [
+    "44 */6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "feature-signals-hourly.yml",
+   "runs_per_day": 3.0,
+   "crons": [
+    "26 0,8,16 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "goldmine-tracker.yml",
+   "runs_per_day": 3.0,
+   "crons": [
+    "1 7 * * *",
+    "35 18 * * *",
+    "35 0 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "picks-now-refresh.yml",
+   "runs_per_day": 3.0,
+   "crons": [
+    "27 6,12,18 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "torontoevent-goldmine-tracker.yml",
+   "runs_per_day": 3.0,
+   "crons": [
+    "15 7 * * *",
+    "15 18 * * *",
+    "15 0 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "forex-agent.yml",
+   "runs_per_day": 2.9,
+   "crons": [
+    "25 0,8,13,17 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "forex-smart-picks.yml",
+   "runs_per_day": 2.9,
+   "crons": [
+    "7 8,10,12,14 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "non-crypto-ab-test.yml",
+   "runs_per_day": 2.9,
+   "crons": [
+    "1 13 * * 1-5",
+    "14 19 * * 1-5",
+    "14 1 * * 1-5",
+    "14 7 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "traditional-test-portfolios.yml",
+   "runs_per_day": 2.9,
+   "crons": [
+    "43 13 * * 1-5",
+    "43 19 * * 1-5",
+    "43 1 * * 1-5",
+    "43 7 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "pre-spike-scan.yml",
+   "runs_per_day": 2.1,
+   "crons": [
+    "26 12,13,14 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "adaptive-trust-tuner.yml",
+   "runs_per_day": 2.0,
+   "crons": [
+    "16 0,12 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "audit3-health.yml",
+   "runs_per_day": 2.0,
+   "crons": [
+    "20 5,17 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "honest-kill-switch.yml",
+   "runs_per_day": 2.0,
+   "crons": [
+    "49 */12 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ml-feedback-retrain.yml",
+   "runs_per_day": 2.0,
+   "crons": [
+    "14 */12 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "robust-edge-miner.yml",
+   "runs_per_day": 2.0,
+   "crons": [
+    "41 */12 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "scrape-events.yml",
+   "runs_per_day": 2.0,
+   "crons": [
+    "58 4 * * *",
+    "58 3 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "strategy-exploration.yml",
+   "runs_per_day": 2.0,
+   "crons": [
+    "12 */12 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "futures-agent.yml",
+   "runs_per_day": 1.6,
+   "crons": [
+    "59 14 * * 1-5",
+    "59 22 * * 1-5",
+    "59 22 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "commodities-agent.yml",
+   "runs_per_day": 1.4,
+   "crons": [
+    "29 10 * * 1-5",
+    "29 20 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "equities-agent.yml",
+   "runs_per_day": 1.4,
+   "crons": [
+    "14 13 * * 1-5",
+    "14 21 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "etf-bond-scanner.yml",
+   "runs_per_day": 1.4,
+   "crons": [
+    "29 13 * * 1-5",
+    "29 14 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "automated-reporting.yml",
+   "runs_per_day": 1.1,
+   "crons": [
+    "40 8 * * *",
+    "40 9 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ab_analysis.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "16 5 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "academic-strategies-daily.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "11 13 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ai-leaderboard-freshness.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "50 4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ai-tournament-pipeline.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "33 12 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ai-tournament-price-tracker.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "41 23 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "anti-overfit-gate.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "41 5 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "asset-class-freshness-watchdog.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "15 13 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "audit-frontend-manifest.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "35 7 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "auto-retire-daily.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "3 9 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "auto-shutdown-monitor.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "6 8 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "backfill-features.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "34 4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "backtest-trades-import.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "3 5 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "benchmark-comparison.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "23 7 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "blacklist-reconciler.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "18 4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "cross-db-audit.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "7 6 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "daily-scrutiny-engine.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "37 7 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "daily_runs.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "10 0 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "db-backup-email.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "32 4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "db-sync-bidirectional.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "41 8 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "db-sync-to-mirror.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "58 6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "decile-separation-test.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "47 6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "dna-mutation-cycle.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "10 5 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "edge-stability-daily.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "18 1 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "edge-stability-refresh.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "29 0 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "eq-forward-tracker.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "47 5 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "etf-forward-tracker.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "43 5 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "fetch-movies-v3.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "1 9 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "forward-benchmark-ledger.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "51 8 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "forward-ledger-sync.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "37 5 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "full-suite-timing.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "38 9 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "funding-rate-collector.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "42 0 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "gate-config-emit.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "2 5 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "gha-stale-workflows-audit.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "9 5 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "gha-workflow-audit.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "17 6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "guard-bare-git-add.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "17 7 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "hierarchical-bayes.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "19 2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "hyro-bridge-regen.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "27 5 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "hyro-daily.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "2 13 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "incidents-enhancements-nightly.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "51 4 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "incubator-pipeline.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "51 6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "index-creator-content.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "47 3 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "macd-rsi-m048-shadow-daily.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "19 23 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ml-battleground-retrain.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "28 4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ml-gatekeeper-train-ab.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "41 19 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ml-staleness-watchdog.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "35 13 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "model-picks-emission.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "26 1 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "money-ready-snapshot.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "52 6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "mutation-lifecycle-runner.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "13 5 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "mysql-stale-picks-resolver.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "25 4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "operator-review-today.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "19 7 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "optimize-score-thresholds.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "3 3 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "paper-pilot-daily.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "31 13 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "pick-data-quality-gate.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "22 13 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "pick-funnel-nightly.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "36 4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "pod-emission-audit.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "1 5 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "pod-h201-forward-clock.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "20 22 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "populate-alpha-macro-daily.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "7 21 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "prune-strategy-performance.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "7 3 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "quant-auditor-deep-nightly.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "40 6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "refresh-creator-updates.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "39 2 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "rsi5070-forward-snapshot.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "40 7 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "schema-drift-audit.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "40 3 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "schema-drift-watchdog.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "50 9 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "secret-rotation-check.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "13 7 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "secret-scan.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "41 4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "sign-coherence-gate.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "33 4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "sleeve-daily.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "17 22 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "social_investigation.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "24 12 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "spy-data-refresh.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "43 6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "statistical_validation.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "23 0 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "stock-picks-writer.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "30 13 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "stocksunify2-pull.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "14 13 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "strategy-health-report.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "52 8 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "strategy-perf-by-class-rebuild.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "3 13 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "swarm-janitor.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "12 4 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "swarm-pick-review.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "48 3 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "validate-hf-asset-class.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "35 6 * * *"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "verified-pilot-daily.yml",
+   "runs_per_day": 1.0,
+   "crons": [
+    "53 6 * * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "alpha-engine-daily-picks.yml",
+   "runs_per_day": 0.9,
+   "crons": [
+    "14 22 * * 1-5",
+    "14 5 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "daily-picks-snapshot.yml",
+   "runs_per_day": 0.9,
+   "crons": [
+    "2 22 * * 1-5",
+    "2 5 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "regime-detector.yml",
+   "runs_per_day": 0.9,
+   "crons": [
+    "30 20 * * 1-5",
+    "43 14 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "sec-edgar-fetch.yml",
+   "runs_per_day": 0.9,
+   "crons": [
+    "6 13 * * 1-5",
+    "6 6 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "smart-money-tracker.yml",
+   "runs_per_day": 0.9,
+   "crons": [
+    "20 11 * * 1-5",
+    "20 14 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "worldclass-intelligence.yml",
+   "runs_per_day": 0.9,
+   "crons": [
+    "30 11 * * 1-5",
+    "55 14 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "worldclass-pipeline.yml",
+   "runs_per_day": 0.9,
+   "crons": [
+    "45 20 * * 1-5",
+    "8 15 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "2hour_challenge.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "5 12 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ai-model-portfolios-daily.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "56 22 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "alpha-equity-breakout.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "54 22 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "bond-agent.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "1 14 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "daily-miracle-scan.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "1 23 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "daily-prices-yf-refresh.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "33 8 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "dxy-state-update.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "54 13 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "edge-decay-check.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "4 7 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "etf-agent.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "22 14 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "etf-trend-forward-month-end.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "40 22 * * 2-6"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "growth-stock-screener-daily.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "28 14 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "pead-shadow-collector.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "11 22 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "penny-skyrocket-runner.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "34 14 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "penny-stock-picks.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "9 12 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "stocks-daily-stocksunify.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "32 21 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "stocks-daily.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "41 21 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "stocksunify2-ledger-port.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "24 21 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "swing_screener_daily.yml",
+   "runs_per_day": 0.7,
+   "crons": [
+    "11 14 * * 1-5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "news-video-healthcheck.yml",
+   "runs_per_day": 0.3,
+   "crons": [
+    "3 15 * * 1,4"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "deals-refresh.yml",
+   "runs_per_day": 0.2,
+   "crons": [
+    "41 14 * * 1",
+    "41 14 1 * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "alpha-weekly-validation.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "20 6 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "audit3-evidence.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "41 5 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "branch-large-file-dup-guard.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "19 6 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "bt-backtest-trades-sync.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "24 4 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "cftc-cot-refresh.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "35 12 * * 6"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "feature-stability-check.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "23 6 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "full-site-js-errors.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "2 6 * * 1"
+   ],
+   "also_push": true
+  },
+  {
+   "workflow": "genome-evolution.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "45 6 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "h004-backtest.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "9 6 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "hc-parity.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "55 15 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "insider-trades-refresh.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "59 11 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "mercury2-retrain.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "33 2 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "mutation-analysis-report.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "13 6 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "overnight-mutations.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "55 2 * * 6"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "peer-claim-verification.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "18 6 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "research-orchestrator.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "29 6 * * 6"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "riseoftheclaw-weekly-backtest.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "39 3 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "simulation-picks-resolver.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "29 23 * * 6"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "stale-branch-cleanup.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "31 6 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "strategy-tribunal.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "53 14 * * 5"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "taste-profile-scan.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "42 3 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "value_screener_weekly.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "27 6 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "walk-forward-backtest.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "15 8 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "weekly-filter.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "1 6 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "weekly-scorecard.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "17 6 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "weekly-strategy-scorecard.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "11 0 * * 0"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "weekly_score_quartile_spread.yml",
+   "runs_per_day": 0.1,
+   "crons": [
+    "49 14 * * 1"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "backup-verify.yml",
+   "runs_per_day": 0.0,
+   "crons": [
+    "34 6 15 * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "beta-portfolio-refresh.yml",
+   "runs_per_day": 0.0,
+   "crons": [
+    "10 6 1 * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "h103-forward-logger.yml",
+   "runs_per_day": 0.0,
+   "crons": [
+    "25 14 1 * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "ml-monthly-retrain.yml",
+   "runs_per_day": 0.0,
+   "crons": [
+    "51 4 1 * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "monthly-calibrator-refit.yml",
+   "runs_per_day": 0.0,
+   "crons": [
+    "34 7 1 * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "monthly-tournament.yml",
+   "runs_per_day": 0.0,
+   "crons": [
+    "54 6 1 * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "secret-rotation-reminder.yml",
+   "runs_per_day": 0.0,
+   "crons": [
+    "6 9 1 * *"
+   ],
+   "also_push": false
+  },
+  {
+   "workflow": "value_resolver_quarterly.yml",
+   "runs_per_day": 0.0,
+   "crons": [
+    "35 7 1 */3 *"
+   ],
+   "also_push": false
+  }
+ ]
+}
