@@ -1,0 +1,82 @@
+2026-12-09T07:26:23.7180784Z Current runner version: '2.338.2'
+2026-12-09T07:26:23.7204015Z ##[group]Runner Image Provisioner
+2026-12-09T07:26:23.7204932Z Hosted Compute Agent
+2026-12-09T07:26:23.7205519Z Version: 20261111.635
+2026-12-09T07:26:23.7206187Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T07:26:23.7206951Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T07:26:23.7207871Z Worker ID: {08d5edfa-9cb8-4e14-ac8e-197ccdeb3cfa}
+2026-12-09T07:26:23.7208629Z Region: centralus
+2026-12-09T07:26:23.7209183Z Cloud: Azure
+2026-12-09T07:26:23.7209739Z ##[endgroup]
+2026-12-09T07:26:23.7211342Z ##[group]Operating System
+2026-12-09T07:26:23.7211952Z Ubuntu
+2026-12-09T07:26:23.7212539Z 26.04.1
+2026-12-09T07:26:23.7213067Z LTS
+2026-12-09T07:26:23.7213595Z ##[endgroup]
+2026-12-09T07:26:23.7214192Z ##[group]Runner Image
+2026-12-09T07:26:23.7214765Z Image: ubuntu-26.04
+2026-12-09T07:26:23.7215379Z Version: 20261129.15.1
+2026-12-09T07:26:23.7216585Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T07:26:23.7218347Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T07:26:23.7219275Z ##[endgroup]
+2026-12-09T07:26:23.7220403Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T07:26:23.7222625Z Contents: read
+2026-12-09T07:26:23.7223248Z Metadata: read
+2026-12-09T07:26:23.7223797Z ##[endgroup]
+2026-12-09T07:26:23.7225827Z Secret source: Actions
+2026-12-09T07:26:23.7226774Z Cache mode: write
+2026-12-09T07:26:23.7227950Z Prepare workflow directory
+2026-12-09T07:26:23.7556663Z Prepare all required actions
+2026-12-09T07:26:23.7665824Z Complete job name: track-and-maintain
+2026-12-09T07:26:23.8756080Z ##[group]Run echo " Triggering goldmine tracker archive + outcomes on torontoevent.net..."
+2026-12-09T07:26:23.8758423Z [36;1mecho " Triggering goldmine tracker archive + outcomes on torontoevent.net..."[0m
+2026-12-09T07:26:23.8759809Z [36;1m[0m
+2026-12-09T07:26:23.8760809Z [36;1m# Step 1: Archive new picks from all source systems[0m
+2026-12-09T07:26:23.8762008Z [36;1mARCHIVE=$(curl -sf --max-time 25 \[0m
+2026-12-09T07:26:23.8763527Z [36;1m  "https://torontoevent.net/live-monitor/api/goldmine_tracker.php?action=archive_and_check" \[0m
+2026-12-09T07:26:23.8765606Z [36;1m  2>&1 || echo '{"ok":false,"error":"timeout or blocked"}')[0m
+2026-12-09T07:26:23.8766684Z [36;1mecho "Archive response: $ARCHIVE"[0m
+2026-12-09T07:26:23.8767865Z [36;1m[0m
+2026-12-09T07:26:23.8768917Z [36;1m# Step 2: Run maintenance (expire stale picks, deduplicate alerts, fix prices)[0m
+2026-12-09T07:26:23.8770198Z [36;1mecho ""[0m
+2026-12-09T07:26:23.8771288Z [36;1mecho " Running maintenance tasks..."[0m
+2026-12-09T07:26:23.8772278Z [36;1mMAINT=$(curl -sf --max-time 25 \[0m
+2026-12-09T07:26:23.8773667Z [36;1m  "https://torontoevent.net/live-monitor/api/goldmine_maintenance.php?action=run" \[0m
+2026-12-09T07:26:23.8775166Z [36;1m  2>&1 || echo '{"ok":false,"error":"timeout or blocked"}')[0m
+2026-12-09T07:26:23.8776193Z [36;1mecho "Maintenance response: $MAINT"[0m
+2026-12-09T07:26:23.8777527Z [36;1m[0m
+2026-12-09T07:26:23.8778331Z [36;1m# Step 3: Check final status[0m
+2026-12-09T07:26:23.8779340Z [36;1mecho ""[0m
+2026-12-09T07:26:23.8780135Z [36;1mecho " Final status check..."[0m
+2026-12-09T07:26:23.8781046Z [36;1mSTATUS=$(curl -sf --max-time 10 \[0m
+2026-12-09T07:26:23.8782463Z [36;1m  "https://torontoevent.net/live-monitor/api/goldmine_maintenance.php?action=status" \[0m
+2026-12-09T07:26:23.8783912Z [36;1m  2>&1 || echo '{"ok":false,"error":"timeout"}')[0m
+2026-12-09T07:26:23.8785057Z [36;1mecho "Status: $STATUS"[0m
+2026-12-09T07:26:23.8785929Z [36;1m[0m
+2026-12-09T07:26:23.8786677Z [36;1m# Step 4: Show alert count[0m
+2026-12-09T07:26:23.8787913Z [36;1mecho ""[0m
+2026-12-09T07:26:23.8788727Z [36;1mecho " Current alerts..."[0m
+2026-12-09T07:26:23.8789733Z [36;1mALERTS=$(curl -sf --max-time 10 \[0m
+2026-12-09T07:26:23.8791073Z [36;1m  "https://torontoevent.net/live-monitor/api/goldmine_tracker.php?action=alerts" \[0m
+2026-12-09T07:26:23.8792778Z [36;1m  2>&1 || echo '{"ok":false}')[0m
+2026-12-09T07:26:23.8794533Z [36;1mALERT_COUNT=$(echo "$ALERTS" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('active_count','?'))" 2>/dev/null || echo "?")[0m
+2026-12-09T07:26:23.8796293Z [36;1mecho "Active alerts: $ALERT_COUNT"[0m
+2026-12-09T07:26:23.8797913Z [36;1m[0m
+2026-12-09T07:26:23.8798638Z [36;1mecho ""[0m
+2026-12-09T07:26:23.8799819Z [36;1mecho " Goldmine tracker maintenance complete on torontoevent.net"[0m
+2026-12-09T07:26:23.9042075Z shell: /usr/bin/bash -e {0}
+2026-12-09T07:26:23.9042915Z ##[endgroup]
+2026-12-09T07:26:23.9235778Z  Triggering goldmine tracker archive + outcomes on torontoevent.net...
+2026-12-09T07:26:24.7248120Z Archive response: {"ok":false,"error":"timeout or blocked"}
+2026-12-09T07:26:24.7249310Z 
+2026-12-09T07:26:24.7249787Z  Running maintenance tasks...
+2026-12-09T07:26:24.9760609Z Maintenance response: {"status":{"stale_sports_picks":0,"stale_meme_picks":0,"stale_penny_picks":0,"consolidated_missing_price":0,"active_alerts":10,"duplicate_alerts":0},"expire":{"sports_expired":0,"meme_expired":0,"other_expired":0,"consolidated_missing_prices":[]},"prices":{"fixed":0,"failed":[],"details":[]},"alerts":{"duplicates_resolved":0,"remaining_active":[{"source_system":"portfolio","alert_type":"systemic_failure","severity":"warning","title":"Portfolio: 2 systems underperforming","alert_date":"2026-02-16"},{"source_system":"sports","alert_type":"stale_data","severity":"warning","title":"sports: 4 days since last pick","alert_date":"2026-02-16"},{"source_system":"meme","alert_type":"stale_data","severity":"warning","title":"meme: 4 days since last pick","alert_date":"2026-02-16"},{"source_system":"meme","alert_type":"losing_streak","severity":"warning","title":"meme: 6 consecutive losses","alert_date":"2026-02-16"},{"source_system":"edge","alert_type":"stale_data","severity":"warning","title":"edge: 6 days since last pick","alert_date":"2026-02-16"},{"source_system":"live_signal","alert_type":"algo_underperform","severity":"warning","title":"live_signal: Algorithm \"Consensus\" underperforming (24.2% win rate)","alert_date":"2026-02-16"},{"source_system":"consolidated","alert_type":"negative_roi","severity":"warning","title":"consolidated: Average return negative (-3.3%)","alert_date":"2026-02-16"},{"source_system":"live_signal","alert_type":"losing_streak","severity":"critical","title":"live_signal: 11 consecutive losses","alert_date":"2026-02-16"},{"source_system":"meme","alert_type":"algo_underperform","severity":"critical","title":"meme: Algorithm \"Meme Scanner\" failing (0% win rate)","alert_date":"2026-02-16"},{"source_system":"consolidated","alert_type":"accuracy_drop","severity":"critical","title":"consolidated: Win rate critically low (11.1%)","alert_date":"2026-02-16"}],"remaining_count":10},"ok":true,"action":"run","dry_run":false,"timestamp":"2026-12-09 07:26:24"}
+2026-12-09T07:26:24.9791400Z 
+2026-12-09T07:26:24.9791973Z  Final status check...
+2026-12-09T07:26:25.2150699Z Status: {"status":{"stale_sports_picks":0,"stale_meme_picks":0,"stale_penny_picks":0,"consolidated_missing_price":0,"active_alerts":10,"duplicate_alerts":0},"ok":true,"action":"status","dry_run":false,"timestamp":"2026-12-09 07:26:25"}
+2026-12-09T07:26:25.2154573Z 
+2026-12-09T07:26:25.2155043Z  Current alerts...
+2026-12-09T07:26:25.4704519Z Active alerts: ?
+2026-12-09T07:26:25.4705136Z 
+2026-12-09T07:26:25.4706286Z  Goldmine tracker maintenance complete on torontoevent.net
+2026-12-09T07:26:25.4858238Z Cleaning up orphan processes

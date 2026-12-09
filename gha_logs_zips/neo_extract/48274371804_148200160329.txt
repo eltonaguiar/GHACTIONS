@@ -1,0 +1,205 @@
+2026-12-09T09:47:27.1843572Z Current runner version: '2.338.2'
+2026-12-09T09:47:27.1866292Z ##[group]Runner Image Provisioner
+2026-12-09T09:47:27.1867007Z Hosted Compute Agent
+2026-12-09T09:47:27.1867538Z Version: 20261111.635
+2026-12-09T09:47:27.1868220Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T09:47:27.1868841Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T09:47:27.1869679Z Worker ID: {53f4dfb7-b04a-4f2c-975d-a3f449ee9074}
+2026-12-09T09:47:27.1870256Z Region: eastus2
+2026-12-09T09:47:27.1870743Z Cloud: Azure
+2026-12-09T09:47:27.1871200Z ##[endgroup]
+2026-12-09T09:47:27.1872353Z ##[group]Operating System
+2026-12-09T09:47:27.1872951Z Ubuntu
+2026-12-09T09:47:27.1873381Z 26.04.1
+2026-12-09T09:47:27.1873790Z LTS
+2026-12-09T09:47:27.1874270Z ##[endgroup]
+2026-12-09T09:47:27.1874729Z ##[group]Runner Image
+2026-12-09T09:47:27.1875311Z Image: ubuntu-26.04
+2026-12-09T09:47:27.1875776Z Version: 20261129.15.1
+2026-12-09T09:47:27.1876850Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T09:47:27.1878075Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T09:47:27.1878933Z ##[endgroup]
+2026-12-09T09:47:27.1880122Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T09:47:27.1881805Z Contents: read
+2026-12-09T09:47:27.1882305Z Metadata: read
+2026-12-09T09:47:27.1882819Z ##[endgroup]
+2026-12-09T09:47:27.1884661Z Secret source: Actions
+2026-12-09T09:47:27.1885427Z Cache mode: write
+2026-12-09T09:47:27.1886085Z Prepare workflow directory
+2026-12-09T09:47:27.2172947Z Prepare all required actions
+2026-12-09T09:47:27.2277219Z Complete job name: live-refresh
+2026-12-09T09:47:27.3272464Z ##[group]Run set -euo pipefail
+2026-12-09T09:47:27.3273046Z [36;1mset -euo pipefail[0m
+2026-12-09T09:47:27.3273609Z [36;1mecho "=== Fetching live prices (crypto + forex + stocks) ==="[0m
+2026-12-09T09:47:27.3274373Z [36;1mBODY=$(curl -sS --max-time 45 --fail-with-body \[0m
+2026-12-09T09:47:27.3275259Z [36;1m  "https://findtorontoevents.ca/live-monitor/api/live_prices.php?action=fetch&key=livetrader2026") || {[0m
+2026-12-09T09:47:27.3276403Z [36;1m    echo "::error title=live-monitor-unreachable::live_prices.php did not answer - the monitor cannot price the book"[0m
+2026-12-09T09:47:27.3277202Z [36;1m    exit 1[0m
+2026-12-09T09:47:27.3277563Z [36;1m  }[0m
+2026-12-09T09:47:27.3277944Z [36;1mprintf '%s' "$BODY" | python3 -c '[0m
+2026-12-09T09:47:27.3278409Z [36;1mimport json, sys[0m
+2026-12-09T09:47:27.3278791Z [36;1mtry:[0m
+2026-12-09T09:47:27.3279315Z [36;1m    d = json.load(sys.stdin)[0m
+2026-12-09T09:47:27.3279768Z [36;1mexcept Exception as exc:[0m
+2026-12-09T09:47:27.3280433Z [36;1m    print("::error title=live-monitor-bad-payload::response was not JSON: %s" % exc)[0m
+2026-12-09T09:47:27.3281111Z [36;1m    sys.exit(1)[0m
+2026-12-09T09:47:27.3281515Z [36;1mif not d.get("ok"):[0m
+2026-12-09T09:47:27.3282089Z [36;1m    print("::error title=price-fetch-failed::%s" % d.get("error", "unknown"))[0m
+2026-12-09T09:47:27.3282708Z [36;1m    sys.exit(1)[0m
+2026-12-09T09:47:27.3283177Z [36;1mprint("Crypto: %d/14" % d.get("crypto_fetched", 0))[0m
+2026-12-09T09:47:27.3283768Z [36;1mprint("Forex:  %d/10" % d.get("forex_fetched", 0))[0m
+2026-12-09T09:47:27.3284519Z [36;1mprint("Stocks: %d/12 (market_open=%s)" % (d.get("stock_fetched", 0), d.get("market_open", False)))[0m
+2026-12-09T09:47:27.3285281Z [36;1mprint("Total:  %d updated" % d.get("total_updated", 0))[0m
+2026-12-09T09:47:27.3286021Z [36;1merrs = d.get("crypto_errors", []) + d.get("forex_errors", []) + d.get("stock_errors", [])[0m
+2026-12-09T09:47:27.3286664Z [36;1mfor e in errs[:5]:[0m
+2026-12-09T09:47:27.3287080Z [36;1m    print("  Error: %s" % e)[0m
+2026-12-09T09:47:27.3287500Z [36;1m'[0m
+2026-12-09T09:47:27.3782870Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:47:27.3783676Z ##[endgroup]
+2026-12-09T09:47:27.3939805Z === Fetching live prices (crypto + forex + stocks) ===
+2026-12-09T09:47:29.4200525Z Crypto: 27/14
+2026-12-09T09:47:29.4200952Z Forex:  10/10
+2026-12-09T09:47:29.4201688Z Stocks: 0/12 (market_open=False)
+2026-12-09T09:47:29.4201947Z Total:  37 updated
+2026-12-09T09:47:29.4202220Z   Error: BNBUSD: all sources failed
+2026-12-09T09:47:29.4202502Z   Error: MATICUSD: all sources failed
+2026-12-09T09:47:29.4202792Z   Error: EOSUSD: all sources failed
+2026-12-09T09:47:29.4203089Z   Error: FTMUSD: all sources failed
+2026-12-09T09:47:29.4203388Z   Error: MKRUSD: all sources failed
+2026-12-09T09:47:29.4329706Z ##[group]Run echo "=== Tracking open positions ==="
+2026-12-09T09:47:29.4330156Z [36;1mecho "=== Tracking open positions ==="[0m
+2026-12-09T09:47:29.4330856Z [36;1mRESULT=$(curl -s --max-time 30 "https://findtorontoevents.ca/live-monitor/api/live_trade.php?action=track&key=livetrader2026") || true[0m
+2026-12-09T09:47:29.4331405Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-09T09:47:29.4331669Z [36;1mimport sys, json[0m
+2026-12-09T09:47:29.4331923Z [36;1md = json.load(sys.stdin)[0m
+2026-12-09T09:47:29.4332211Z [36;1mif d.get('ok'):[0m
+2026-12-09T09:47:29.4332522Z [36;1m    print(f'Tracked: {d.get(\"tracked\",0)} positions')[0m
+2026-12-09T09:47:29.4332875Z [36;1m    print(f'Auto-closed: {d.get(\"closed\",0)}')[0m
+2026-12-09T09:47:29.4333187Z [36;1m    for c in d.get('closed_details', []):[0m
+2026-12-09T09:47:29.4333611Z [36;1m        print(f'  {c.get(\"symbol\",\"?\")}: {c.get(\"exit_reason\",\"?\")} PnL={c.get(\"realized_pnl_usd\",0)}')[0m
+2026-12-09T09:47:29.4334045Z [36;1melse:[0m
+2026-12-09T09:47:29.4334300Z [36;1m    print(f'Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-09T09:47:29.4334619Z [36;1m" || echo "Track: $RESULT"[0m
+2026-12-09T09:47:29.4364002Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:47:29.4364290Z ##[endgroup]
+2026-12-09T09:47:29.4413717Z === Tracking open positions ===
+2026-12-09T09:47:29.8310205Z Tracked: 1 positions
+2026-12-09T09:47:29.8310566Z Auto-closed: 0
+2026-12-09T09:47:29.8373204Z ##[group]Run echo "=== Scanning for trading signals ==="
+2026-12-09T09:47:29.8373642Z [36;1mecho "=== Scanning for trading signals ==="[0m
+2026-12-09T09:47:29.8374308Z [36;1mRESULT=$(curl -s --max-time 60 "https://findtorontoevents.ca/live-monitor/api/live_signals.php?action=scan&key=livetrader2026") || true[0m
+2026-12-09T09:47:29.8374876Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-09T09:47:29.8375140Z [36;1mimport sys, json[0m
+2026-12-09T09:47:29.8375378Z [36;1md = json.load(sys.stdin)[0m
+2026-12-09T09:47:29.8375629Z [36;1mif d.get('ok'):[0m
+2026-12-09T09:47:29.8376102Z [36;1m    print(f'Symbols scanned: {d.get(\"symbols_scanned\",0)} (stocks: {d.get(\"stocks_scanned\",0)}, market_open={d.get(\"market_open\",False)})')[0m
+2026-12-09T09:47:29.8376658Z [36;1m    print(f'Signals generated: {d.get(\"signals_generated\",0)}')[0m
+2026-12-09T09:47:29.8377005Z [36;1m    for s in d.get('signals', []):[0m
+2026-12-09T09:47:29.8377475Z [36;1m        print(f'  {s[\"symbol\"]:8s} {s[\"algorithm_name\"]:22s} {s[\"signal_type\"]:5s} strength={s[\"signal_strength\"]}')[0m
+2026-12-09T09:47:29.8377892Z [36;1melse:[0m
+2026-12-09T09:47:29.8378146Z [36;1m    print(f'Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-09T09:47:29.8378436Z [36;1m" || echo "Scan: $RESULT"[0m
+2026-12-09T09:47:29.8407204Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:47:29.8407466Z ##[endgroup]
+2026-12-09T09:47:29.8453294Z === Scanning for trading signals ===
+2026-12-09T09:47:35.8178388Z Symbols scanned: 40 (stocks: 0, market_open=False)
+2026-12-09T09:47:35.8178765Z Signals generated: 16
+2026-12-09T09:47:35.8178984Z   BTCUSD   Trend Sniper           BUY   strength=45
+2026-12-09T09:47:35.8179450Z   BTCUSD   VAM                    BUY   strength=57
+2026-12-09T09:47:35.8179731Z   XRPUSD   Awesome Oscillator     BUY   strength=30
+2026-12-09T09:47:35.8180001Z   NEARUSD  ADX Trend Strength     SHORT strength=9
+2026-12-09T09:47:35.8180273Z   TRXUSD   MACD Crossover         BUY   strength=40
+2026-12-09T09:47:35.8180578Z   TRXUSD   Trend Sniper           BUY   strength=57
+2026-12-09T09:47:35.8180839Z   TRXUSD   ADX Trend Strength     BUY   strength=21
+2026-12-09T09:47:35.8181494Z   APTUSD   Trend Sniper           SHORT strength=52
+2026-12-09T09:47:35.8181764Z   ARBUSD   Trend Sniper           SHORT strength=64
+2026-12-09T09:47:35.8182148Z   HBARUSD  Trend Sniper           SHORT strength=53
+2026-12-09T09:47:35.8182427Z   HBARUSD  VAM                    SHORT strength=56
+2026-12-09T09:47:35.8182680Z   HBARUSD  ADX Trend Strength     SHORT strength=26
+2026-12-09T09:47:35.8182960Z   AAVEUSD  ADX Trend Strength     BUY   strength=17
+2026-12-09T09:47:35.8183248Z   INJUSD   Trend Sniper           BUY   strength=58
+2026-12-09T09:47:35.8183513Z   SUIUSD   Trend Sniper           SHORT strength=50
+2026-12-09T09:47:35.8183769Z   PEPEUSD  ADX Trend Strength     BUY   strength=15
+2026-12-09T09:47:35.8233520Z ##[group]Run echo "=== Auto-executing strong signals (strength >= 70) ==="
+2026-12-09T09:47:35.8233971Z [36;1mecho "=== Auto-executing strong signals (strength >= 70) ==="[0m
+2026-12-09T09:47:35.8234630Z [36;1mRESULT=$(curl -s --max-time 30 "https://findtorontoevents.ca/live-monitor/api/live_trade.php?action=auto_execute&key=livetrader2026&min_strength=70&max_entries=3") || true[0m
+2026-12-09T09:47:35.8235219Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-09T09:47:35.8235439Z [36;1mimport sys, json[0m
+2026-12-09T09:47:35.8235646Z [36;1md = json.load(sys.stdin)[0m
+2026-12-09T09:47:35.8235857Z [36;1mif d.get('ok'):[0m
+2026-12-09T09:47:35.8236185Z [36;1m    print(f'Candidates: {d.get(\"candidates\",0)} (strength >= {d.get(\"min_strength\",70)})')[0m
+2026-12-09T09:47:35.8236693Z [36;1m    print(f'Entered: {d.get(\"entered\",0)} | Skipped: {d.get(\"skipped\",0)} | Open: {d.get(\"positions_open\",0)}')[0m
+2026-12-09T09:47:35.8237176Z [36;1m    print(f'Portfolio: \${d.get(\"portfolio_value\",0):,.2f}')[0m
+2026-12-09T09:47:35.8237481Z [36;1m    for e in d.get('entered_details', []):[0m
+2026-12-09T09:47:35.8237961Z [36;1m        print(f'  ENTERED: {e[\"symbol\"]:8s} {e[\"direction\"]:5s} {e[\"algorithm\"]:22s} str={e[\"signal_strength\"]} \${e[\"position_value\"]:,.2f}')[0m
+2026-12-09T09:47:35.8238447Z [36;1m    for s in d.get('skipped_details', [])[:5]:[0m
+2026-12-09T09:47:35.8238743Z [36;1m        print(f'  SKIP: {s[\"symbol\"]:8s} reason={s[\"reason\"]}')[0m
+2026-12-09T09:47:35.8239213Z [36;1melse:[0m
+2026-12-09T09:47:35.8239454Z [36;1m    print(f'Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-09T09:47:35.8239719Z [36;1m" || echo "Auto-exec: $RESULT"[0m
+2026-12-09T09:47:35.8269334Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:47:35.8269554Z ##[endgroup]
+2026-12-09T09:47:35.8314207Z === Auto-executing strong signals (strength >= 70) ===
+2026-12-09T09:47:36.0496128Z Candidates: 7 (strength >= 70)
+2026-12-09T09:47:36.0496609Z Entered: 0 | Skipped: 7 | Open: 1
+2026-12-09T09:47:36.0496985Z Portfolio: $7,967.87
+2026-12-09T09:47:36.0497300Z   SKIP: NFLX     reason=duplicate_position
+2026-12-09T09:47:36.0497671Z   SKIP: NFLX     reason=duplicate_position
+2026-12-09T09:47:36.0498047Z   SKIP: NFLX     reason=duplicate_position
+2026-12-09T09:47:36.0498420Z   SKIP: NFLX     reason=duplicate_position
+2026-12-09T09:47:36.0498814Z   SKIP: NFLX     reason=duplicate_position
+2026-12-09T09:47:36.0623461Z ##[group]Run curl -s --max-time 10 "https://findtorontoevents.ca/live-monitor/api/live_signals.php?action=expire" > /dev/null 2>&1 || true
+2026-12-09T09:47:36.0624262Z [36;1mcurl -s --max-time 10 "https://findtorontoevents.ca/live-monitor/api/live_signals.php?action=expire" > /dev/null 2>&1 || true[0m
+2026-12-09T09:47:36.0653788Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:47:36.0654009Z ##[endgroup]
+2026-12-09T09:47:36.2774089Z ##[group]Run curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/live_trade.php?action=recalculate_kelly&key=livetrader2026" > /dev/null 2>&1 || true
+2026-12-09T09:47:36.2775017Z [36;1mcurl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/live_trade.php?action=recalculate_kelly&key=livetrader2026" > /dev/null 2>&1 || true[0m
+2026-12-09T09:47:36.2804171Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:47:36.2804381Z ##[endgroup]
+2026-12-09T09:47:36.6778818Z ##[group]Run echo "=== Checking circuit breakers ==="
+2026-12-09T09:47:36.6780434Z [36;1mecho "=== Checking circuit breakers ==="[0m
+2026-12-09T09:47:36.6781304Z [36;1mRESULT=$(curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/breaker_live.php?action=check&key=livetrader2026") || true[0m
+2026-12-09T09:47:36.6782783Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-09T09:47:36.6783259Z [36;1mimport sys, json[0m
+2026-12-09T09:47:36.6783453Z [36;1md = json.load(sys.stdin)[0m
+2026-12-09T09:47:36.6783656Z [36;1mif d.get('ok'):[0m
+2026-12-09T09:47:36.6783983Z [36;1m    active = d.get('active_breakers', [])[0m
+2026-12-09T09:47:36.6784335Z [36;1m    if active:[0m
+2026-12-09T09:47:36.6784624Z [36;1m        print(f'ACTIVE BREAKERS: {len(active)}')[0m
+2026-12-09T09:47:36.6784879Z [36;1m        for b in active:[0m
+2026-12-09T09:47:36.6785277Z [36;1m            print(f'  {b.get(\"rule\",\"?\")}: {b.get(\"reason\",\"?\")} (cooldown: {b.get(\"remaining_minutes\",0)}m)')[0m
+2026-12-09T09:47:36.6785657Z [36;1m    else:[0m
+2026-12-09T09:47:36.6786098Z [36;1m        print('No active circuit breakers - trading allowed')[0m
+2026-12-09T09:47:36.6786389Z [36;1m" || echo "Breakers: $RESULT"[0m
+2026-12-09T09:47:36.6828150Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:47:36.6828600Z ##[endgroup]
+2026-12-09T09:47:36.6900500Z === Checking circuit breakers ===
+2026-12-09T09:47:37.0204832Z No active circuit breakers - trading allowed
+2026-12-09T09:47:37.0322186Z ##[group]Run echo "=== Live Monitor Portfolio Summary ==="
+2026-12-09T09:47:37.0322569Z [36;1mecho "=== Live Monitor Portfolio Summary ==="[0m
+2026-12-09T09:47:37.0323063Z [36;1mRESULT=$(curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/live_trade.php?action=dashboard") || true[0m
+2026-12-09T09:47:37.0323498Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-09T09:47:37.0323721Z [36;1mimport sys, json[0m
+2026-12-09T09:47:37.0323910Z [36;1md = json.load(sys.stdin)[0m
+2026-12-09T09:47:37.0324130Z [36;1mif d.get('ok'):[0m
+2026-12-09T09:47:37.0324339Z [36;1m    pv = d.get('portfolio_value', 0)[0m
+2026-12-09T09:47:37.0324572Z [36;1m    s = d.get('stats', {})[0m
+2026-12-09T09:47:37.0324798Z [36;1m    snap = d.get('latest_snapshot', {})[0m
+2026-12-09T09:47:37.0325047Z [36;1m    print(f'Portfolio Value: \${pv:,.2f}')[0m
+2026-12-09T09:47:37.0325346Z [36;1m    print(f'Open Positions: {len(d.get(\"open_positions\",[]))}')[0m
+2026-12-09T09:47:37.0325853Z [36;1m    print(f'Total Trades: {s.get(\"total_trades\",0)} (W:{s.get(\"wins\",0)} L:{s.get(\"losses\",0)} WR:{s.get(\"win_rate\",0)}%)')[0m
+2026-12-09T09:47:37.0326334Z [36;1m    print(f'Cumulative PnL: \${s.get(\"total_pnl_usd\",0):,.2f}')[0m
+2026-12-09T09:47:37.0326661Z [36;1m    print(f'Drawdown: {snap.get(\"drawdown_pct\",0)}%')[0m
+2026-12-09T09:47:37.0326974Z [36;1m    for p in d.get('open_positions', []):[0m
+2026-12-09T09:47:37.0327425Z [36;1m        print(f'  {p[\"symbol\"]:8s} {p[\"direction\"]:5s} entry={p[\"entry_price\"]} PnL={p[\"unrealized_pnl_usd\"]} ({p[\"unrealized_pct\"]}%)')[0m
+2026-12-09T09:47:37.0327858Z [36;1m" || echo "Dashboard: $RESULT"[0m
+2026-12-09T09:47:37.0355890Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:47:37.0356103Z ##[endgroup]
+2026-12-09T09:47:37.0398964Z === Live Monitor Portfolio Summary ===
+2026-12-09T09:47:37.3975491Z Portfolio Value: $7,967.87
+2026-12-09T09:47:37.3975815Z Open Positions: 1
+2026-12-09T09:47:37.3976041Z Total Trades: 386 (W:81 L:305 WR:20.98%)
+2026-12-09T09:47:37.3976360Z Cumulative PnL: $-1,049.05
+2026-12-09T09:47:37.3976554Z Drawdown: 20.4994%
+2026-12-09T09:47:37.3976754Z   NFLX     LONG  entry=59.28000000 PnL=0.12 (0.4555%)
+2026-12-09T09:47:37.4073934Z Cleaning up orphan processes

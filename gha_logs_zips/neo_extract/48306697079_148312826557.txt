@@ -1,0 +1,491 @@
+2026-12-09T12:55:30.0094640Z Current runner version: '2.338.2'
+2026-12-09T12:55:30.0116466Z ##[group]Runner Image Provisioner
+2026-12-09T12:55:30.0117256Z Hosted Compute Agent
+2026-12-09T12:55:30.0117918Z Version: 20261111.635
+2026-12-09T12:55:30.0118448Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T12:55:30.0119091Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T12:55:30.0119684Z Worker ID: {311c5461-ec7b-48c1-b311-951e08374b43}
+2026-12-09T12:55:30.0120321Z Region: eastus2
+2026-12-09T12:55:30.0120780Z Cloud: Azure
+2026-12-09T12:55:30.0121254Z ##[endgroup]
+2026-12-09T12:55:30.0122439Z ##[group]Operating System
+2026-12-09T12:55:30.0122942Z Ubuntu
+2026-12-09T12:55:30.0123402Z 26.04.1
+2026-12-09T12:55:30.0123876Z LTS
+2026-12-09T12:55:30.0124299Z ##[endgroup]
+2026-12-09T12:55:30.0124767Z ##[group]Runner Image
+2026-12-09T12:55:30.0125302Z Image: ubuntu-26.04
+2026-12-09T12:55:30.0125777Z Version: 20261129.15.1
+2026-12-09T12:55:30.0126919Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T12:55:30.0128471Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T12:55:30.0129315Z ##[endgroup]
+2026-12-09T12:55:30.0130329Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T12:55:30.0131952Z Contents: read
+2026-12-09T12:55:30.0132427Z Metadata: read
+2026-12-09T12:55:30.0132971Z ##[endgroup]
+2026-12-09T12:55:30.0134802Z Secret source: Actions
+2026-12-09T12:55:30.0135686Z Cache mode: write
+2026-12-09T12:55:30.0136251Z Prepare workflow directory
+2026-12-09T12:55:30.0417177Z Prepare all required actions
+2026-12-09T12:55:30.0473275Z Getting action download info
+2026-12-09T12:55:30.3116150Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T12:55:30.3781083Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T12:55:30.4755948Z Download action repository 'actions/upload-artifact@v6' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-09T12:55:30.7273314Z Complete job name: check-streamers
+2026-12-09T12:55:30.7963525Z ##[group]Run actions/checkout@v7
+2026-12-09T12:55:30.7964201Z with:
+2026-12-09T12:55:30.7964649Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:55:30.7968261Z   token: ***
+2026-12-09T12:55:30.7968631Z   ssh-strict: true
+2026-12-09T12:55:30.7969037Z   ssh-user: git
+2026-12-09T12:55:30.7969399Z   persist-credentials: true
+2026-12-09T12:55:30.7969798Z   clean: true
+2026-12-09T12:55:30.7970158Z   sparse-checkout-cone-mode: true
+2026-12-09T12:55:30.7970569Z   fetch-depth: 1
+2026-12-09T12:55:30.7970914Z   fetch-tags: false
+2026-12-09T12:55:30.7971280Z   show-progress: true
+2026-12-09T12:55:30.7971644Z   lfs: false
+2026-12-09T12:55:30.7971989Z   submodules: false
+2026-12-09T12:55:30.7972356Z   set-safe-directory: true
+2026-12-09T12:55:30.7972772Z   allow-unsafe-pr-checkout: false
+2026-12-09T12:55:30.7973389Z ##[endgroup]
+2026-12-09T12:55:31.0603848Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:55:31.0606860Z ##[group]Getting Git version info
+2026-12-09T12:55:31.0608275Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:55:31.0609601Z [command]/usr/bin/git version
+2026-12-09T12:55:31.0610056Z git version 2.56.1
+2026-12-09T12:55:31.0613349Z ##[endgroup]
+2026-12-09T12:55:31.0620325Z Temporarily overriding HOME='/home/runner/work/_temp/b811b5a6-23c7-48dc-b675-18610d11ebdf' before making global git config changes
+2026-12-09T12:55:31.0622761Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:55:31.0625910Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:55:31.0690360Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:55:31.0692598Z ##[group]Determining repository object format
+2026-12-09T12:55:31.0694181Z ##[endgroup]
+2026-12-09T12:55:31.0694951Z ##[group]Initializing the repository
+2026-12-09T12:55:31.0698223Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:55:31.0779100Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T12:55:31.0780163Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T12:55:31.0780945Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T12:55:31.0781574Z hint: call:
+2026-12-09T12:55:31.0781932Z hint:
+2026-12-09T12:55:31.0782544Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T12:55:31.0783323Z hint:
+2026-12-09T12:55:31.0784134Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T12:55:31.0785393Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T12:55:31.0786456Z hint:
+2026-12-09T12:55:31.0787084Z hint: 	git branch -m <name>
+2026-12-09T12:55:31.0787887Z hint:
+2026-12-09T12:55:31.0788725Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T12:55:31.0798746Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T12:55:31.0808244Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:55:31.0852465Z ##[endgroup]
+2026-12-09T12:55:31.0853182Z ##[group]Disabling automatic garbage collection
+2026-12-09T12:55:31.0855145Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T12:55:31.0886035Z ##[endgroup]
+2026-12-09T12:55:31.0887564Z ##[group]Setting up auth
+2026-12-09T12:55:31.0888557Z Removing SSH command configuration
+2026-12-09T12:55:31.0889938Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:55:31.0918954Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:55:31.1275923Z Removing HTTP extra header
+2026-12-09T12:55:31.1280879Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:55:31.1310085Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:55:31.1539569Z Removing includeIf entries pointing to credentials config files
+2026-12-09T12:55:31.1543505Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:55:31.1576521Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:55:31.1826369Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e1dd0560-c7e8-4fa0-a0b1-6db563ff6136.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T12:55:31.1859624Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-e1dd0560-c7e8-4fa0-a0b1-6db563ff6136.config
+2026-12-09T12:55:31.1888903Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e1dd0560-c7e8-4fa0-a0b1-6db563ff6136.config
+2026-12-09T12:55:31.1917807Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e1dd0560-c7e8-4fa0-a0b1-6db563ff6136.config
+2026-12-09T12:55:31.1944760Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e1dd0560-c7e8-4fa0-a0b1-6db563ff6136.config
+2026-12-09T12:55:31.1971047Z ##[endgroup]
+2026-12-09T12:55:31.1971747Z ##[group]Fetching the repository
+2026-12-09T12:55:31.1977722Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b3df3f72801b4ce46d66bdc4dbcbe5ed65834a41:refs/remotes/origin/main
+2026-12-09T12:55:51.8246565Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:55:51.8247205Z  * [new ref]           b3df3f72801b4ce46d66bdc4dbcbe5ed65834a41 -> origin/main
+2026-12-09T12:55:51.8256134Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T12:55:51.8283085Z   origin/main
+2026-12-09T12:55:51.8290591Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T12:55:51.8314401Z b3df3f72801b4ce46d66bdc4dbcbe5ed65834a41
+2026-12-09T12:55:51.8317892Z ##[endgroup]
+2026-12-09T12:55:51.8318455Z ##[group]Determining the checkout info
+2026-12-09T12:55:51.8319269Z ##[endgroup]
+2026-12-09T12:55:51.8323550Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T12:55:51.8375558Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T12:55:51.8406204Z ##[group]Checking out the ref
+2026-12-09T12:55:51.8409962Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T12:55:52.8998528Z Updating files:  20% (10972/53277)
+2026-12-09T12:55:52.9571457Z Updating files:  21% (11189/53277)
+2026-12-09T12:55:53.0104942Z Updating files:  22% (11721/53277)
+2026-12-09T12:55:53.0765049Z Updating files:  23% (12254/53277)
+2026-12-09T12:55:53.1245525Z Updating files:  24% (12787/53277)
+2026-12-09T12:55:53.2299441Z Updating files:  25% (13320/53277)
+2026-12-09T12:55:53.3341218Z Updating files:  26% (13853/53277)
+2026-12-09T12:55:53.3600364Z Updating files:  27% (14385/53277)
+2026-12-09T12:55:53.5891156Z Updating files:  28% (14918/53277)
+2026-12-09T12:55:53.8406304Z Updating files:  29% (15451/53277)
+2026-12-09T12:55:53.8746684Z Updating files:  30% (15984/53277)
+2026-12-09T12:55:54.0474325Z Updating files:  30% (16004/53277)
+2026-12-09T12:55:54.1028865Z Updating files:  31% (16516/53277)
+2026-12-09T12:55:54.1844148Z Updating files:  32% (17049/53277)
+2026-12-09T12:55:54.2135020Z Updating files:  33% (17582/53277)
+2026-12-09T12:55:54.3603455Z Updating files:  34% (18115/53277)
+2026-12-09T12:55:54.6416261Z Updating files:  35% (18647/53277)
+2026-12-09T12:55:54.6758380Z Updating files:  36% (19180/53277)
+2026-12-09T12:55:54.7073315Z Updating files:  37% (19713/53277)
+2026-12-09T12:55:54.7473998Z Updating files:  38% (20246/53277)
+2026-12-09T12:55:54.7847852Z Updating files:  39% (20779/53277)
+2026-12-09T12:55:54.8256723Z Updating files:  40% (21311/53277)
+2026-12-09T12:55:54.8418495Z Updating files:  41% (21844/53277)
+2026-12-09T12:55:54.8582627Z Updating files:  42% (22377/53277)
+2026-12-09T12:55:54.8742001Z Updating files:  43% (22910/53277)
+2026-12-09T12:55:54.9166264Z Updating files:  43% (23048/53277)
+2026-12-09T12:55:54.9745160Z Updating files:  44% (23442/53277)
+2026-12-09T12:55:55.0180970Z Updating files:  45% (23975/53277)
+2026-12-09T12:55:55.0498152Z Updating files:  46% (24508/53277)
+2026-12-09T12:55:55.0832034Z Updating files:  47% (25041/53277)
+2026-12-09T12:55:55.1176898Z Updating files:  48% (25573/53277)
+2026-12-09T12:55:55.1501643Z Updating files:  49% (26106/53277)
+2026-12-09T12:55:55.1851223Z Updating files:  50% (26639/53277)
+2026-12-09T12:55:55.2181365Z Updating files:  51% (27172/53277)
+2026-12-09T12:55:55.2523005Z Updating files:  52% (27705/53277)
+2026-12-09T12:55:55.2865786Z Updating files:  53% (28237/53277)
+2026-12-09T12:55:55.3213430Z Updating files:  54% (28770/53277)
+2026-12-09T12:55:55.3547839Z Updating files:  55% (29303/53277)
+2026-12-09T12:55:55.3905795Z Updating files:  56% (29836/53277)
+2026-12-09T12:55:55.4257988Z Updating files:  57% (30368/53277)
+2026-12-09T12:55:55.4587827Z Updating files:  58% (30901/53277)
+2026-12-09T12:55:55.4923696Z Updating files:  59% (31434/53277)
+2026-12-09T12:55:55.5249189Z Updating files:  60% (31967/53277)
+2026-12-09T12:55:55.5599817Z Updating files:  61% (32499/53277)
+2026-12-09T12:55:55.5955388Z Updating files:  62% (33032/53277)
+2026-12-09T12:55:55.6286171Z Updating files:  63% (33565/53277)
+2026-12-09T12:55:55.6519153Z Updating files:  64% (34098/53277)
+2026-12-09T12:55:55.7580100Z Updating files:  65% (34631/53277)
+2026-12-09T12:55:55.9584045Z Updating files:  66% (35163/53277)
+2026-12-09T12:55:56.0139778Z Updating files:  66% (35423/53277)
+2026-12-09T12:55:56.0627031Z Updating files:  67% (35696/53277)
+2026-12-09T12:55:56.1020667Z Updating files:  68% (36229/53277)
+2026-12-09T12:55:56.1385320Z Updating files:  69% (36762/53277)
+2026-12-09T12:55:56.1713635Z Updating files:  70% (37294/53277)
+2026-12-09T12:55:56.1910312Z Updating files:  71% (37827/53277)
+2026-12-09T12:55:56.2057563Z Updating files:  72% (38360/53277)
+2026-12-09T12:55:56.2206901Z Updating files:  73% (38893/53277)
+2026-12-09T12:55:56.2361360Z Updating files:  74% (39425/53277)
+2026-12-09T12:55:56.2505157Z Updating files:  75% (39958/53277)
+2026-12-09T12:55:56.2865106Z Updating files:  76% (40491/53277)
+2026-12-09T12:55:56.3324497Z Updating files:  77% (41024/53277)
+2026-12-09T12:55:56.3734931Z Updating files:  78% (41557/53277)
+2026-12-09T12:55:56.3995507Z Updating files:  79% (42089/53277)
+2026-12-09T12:55:56.4299394Z Updating files:  80% (42622/53277)
+2026-12-09T12:55:56.4522114Z Updating files:  81% (43155/53277)
+2026-12-09T12:55:56.4737934Z Updating files:  82% (43688/53277)
+2026-12-09T12:55:56.4946871Z Updating files:  83% (44220/53277)
+2026-12-09T12:55:56.5146425Z Updating files:  84% (44753/53277)
+2026-12-09T12:55:56.5348788Z Updating files:  85% (45286/53277)
+2026-12-09T12:55:56.5879430Z Updating files:  86% (45819/53277)
+2026-12-09T12:55:56.6028282Z Updating files:  87% (46351/53277)
+2026-12-09T12:55:56.6396482Z Updating files:  88% (46884/53277)
+2026-12-09T12:55:56.6737255Z Updating files:  89% (47417/53277)
+2026-12-09T12:55:56.6995935Z Updating files:  90% (47950/53277)
+2026-12-09T12:55:56.7254106Z Updating files:  91% (48483/53277)
+2026-12-09T12:55:56.7546846Z Updating files:  92% (49015/53277)
+2026-12-09T12:55:56.7932631Z Updating files:  93% (49548/53277)
+2026-12-09T12:55:56.8666841Z Updating files:  94% (50081/53277)
+2026-12-09T12:55:56.8742060Z Updating files:  95% (50614/53277)
+2026-12-09T12:55:56.8995348Z Updating files:  95% (50728/53277)
+2026-12-09T12:55:56.9345093Z Updating files:  96% (51146/53277)
+2026-12-09T12:55:56.9651874Z Updating files:  97% (51679/53277)
+2026-12-09T12:55:56.9953160Z Updating files:  98% (52212/53277)
+2026-12-09T12:55:57.0681774Z Updating files:  99% (52745/53277)
+2026-12-09T12:55:57.0682155Z Updating files: 100% (53277/53277)
+2026-12-09T12:55:57.0682537Z Updating files: 100% (53277/53277), done.
+2026-12-09T12:55:57.1289119Z Switched to a new branch 'main'
+2026-12-09T12:55:57.1292873Z branch 'main' set up to track 'origin/main'.
+2026-12-09T12:55:57.1441201Z ##[endgroup]
+2026-12-09T12:55:57.1496733Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T12:55:57.1527176Z b3df3f72801b4ce46d66bdc4dbcbe5ed65834a41
+2026-12-09T12:55:57.1989936Z ##[group]Run actions/setup-python@v7
+2026-12-09T12:55:57.1990238Z with:
+2026-12-09T12:55:57.1990441Z   update-environment: true
+2026-12-09T12:55:57.1990681Z   python-version: 3.11
+2026-12-09T12:55:57.1990923Z   check-latest: false
+2026-12-09T12:55:57.1992994Z   token: ***
+2026-12-09T12:55:57.1993297Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T12:55:57.1993633Z   allow-prereleases: false
+2026-12-09T12:55:57.1993843Z   freethreaded: false
+2026-12-09T12:55:57.1994048Z ##[endgroup]
+2026-12-09T12:55:57.2977992Z ##[group]Installed versions
+2026-12-09T12:55:57.3173381Z Successfully set up CPython (3.11.18)
+2026-12-09T12:55:57.3173857Z ##[endgroup]
+2026-12-09T12:55:57.3563425Z ##[group]Run python .github/scripts/check_streamer_status.py
+2026-12-09T12:55:57.3563876Z [36;1mpython .github/scripts/check_streamer_status.py[0m
+2026-12-09T12:55:57.3607140Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:55:57.3607497Z env:
+2026-12-09T12:55:57.3607736Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:55:57.3608310Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:55:57.3608648Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:55:57.3608950Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:55:57.3609261Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:55:57.3609562Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:55:57.3609881Z   FC_API_BASE: https://findtorontoevents.ca/fc
+2026-12-09T12:55:57.3610162Z   FC_CHECKER_EMAIL: github-actions@findtorontoevents.ca
+2026-12-09T12:55:57.3610475Z   FC_MAX_STREAMERS: 50
+2026-12-09T12:55:57.3610656Z   FC_MIN_AGE_MINUTES: 30
+2026-12-09T12:55:57.3610834Z ##[endgroup]
+2026-12-09T12:57:30.4448243Z [2026-12-09T12:55:57.489688] ============================================================
+2026-12-09T12:57:30.4448767Z [2026-12-09T12:55:57.489707] Starting streamer status check
+2026-12-09T12:57:30.4449234Z [2026-12-09T12:55:57.489709] API Base: https://findtorontoevents.ca/fc
+2026-12-09T12:57:30.4449831Z [2026-12-09T12:55:57.489711] Checker: github-actions@findtorontoevents.ca
+2026-12-09T12:57:30.4450391Z [2026-12-09T12:55:57.489712] ============================================================
+2026-12-09T12:57:30.4450917Z [2026-12-09T12:55:57.813407] Database stats: 1007 total tracked, 0 checked in last hour, 79 currently live
+2026-12-09T12:57:30.4451358Z [2026-12-09T12:55:57.813424] Fetched 50 streamers to check (limit=50, min_age=30min)
+2026-12-09T12:57:30.4451783Z [2026-12-09T12:55:57.813429]   - WTFPreston (tiktok) - last checked: 2026-10-07 12:48:20
+2026-12-09T12:57:30.4452199Z [2026-12-09T12:55:57.813432]   - WTFPreston (tiktok) - last checked: 2026-10-07 12:48:20
+2026-12-09T12:57:30.4452572Z [2026-12-09T12:55:57.813433]   - WTFPreston (tiktok) - last checked: 2026-10-07 12:48:20
+2026-12-09T12:57:30.4452884Z [2026-12-09T12:55:57.813435]   ... and 47 more
+2026-12-09T12:57:30.4453139Z [2026-12-09T12:55:57.813438] Checking 50 streamers
+2026-12-09T12:57:30.4453371Z [2026-12-09T12:55:57.813444] 
+2026-12-09T12:57:30.4453570Z [1/50] Checking WTFPreston (tiktok)
+2026-12-09T12:57:30.4453845Z [2026-12-09T12:55:58.478758]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4454122Z [2026-12-09T12:55:59.478885] 
+2026-12-09T12:57:30.4454318Z [2/50] Checking WTFPreston (tiktok)
+2026-12-09T12:57:30.4454579Z [2026-12-09T12:55:59.889962]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4454847Z [2026-12-09T12:56:00.890084] 
+2026-12-09T12:57:30.4455035Z [3/50] Checking WTFPreston (tiktok)
+2026-12-09T12:57:30.4455299Z [2026-12-09T12:56:01.318828]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4455558Z [2026-12-09T12:56:02.318994] 
+2026-12-09T12:57:30.4455739Z [4/50] Checking WTFPreston (tiktok)
+2026-12-09T12:57:30.4455992Z [2026-12-09T12:56:02.746216]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4456249Z [2026-12-09T12:56:03.746343] 
+2026-12-09T12:57:30.4456438Z [5/50] Checking Chavcriss (youtube)
+2026-12-09T12:57:30.4456680Z [2026-12-09T12:56:04.020067]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4456932Z [2026-12-09T12:56:05.020200] 
+2026-12-09T12:57:30.4457117Z [6/50] Checking Chavcriss (youtube)
+2026-12-09T12:57:30.4457521Z [2026-12-09T12:56:05.373273]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4457901Z [2026-12-09T12:56:06.373444] 
+2026-12-09T12:57:30.4458147Z [7/50] Checking Chavcriss (youtube)
+2026-12-09T12:57:30.4458482Z [2026-12-09T12:56:06.718006]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4458823Z [2026-12-09T12:56:07.718164] 
+2026-12-09T12:57:30.4459731Z [8/50] Checking Chavcriss (youtube)
+2026-12-09T12:57:30.4460085Z [2026-12-09T12:56:08.046566]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4460431Z [2026-12-09T12:56:09.046681] 
+2026-12-09T12:57:30.4460691Z [9/50] Checking Tony Robbins (twitch)
+2026-12-09T12:57:30.4461054Z [2026-12-09T12:56:09.341729]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4461644Z [2026-12-09T12:56:10.341920] 
+2026-12-09T12:57:30.4461931Z [10/50] Checking WTFPreston (tiktok)
+2026-12-09T12:57:30.4462336Z [2026-12-09T12:56:10.718482]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4462751Z [2026-12-09T12:56:11.718664] 
+2026-12-09T12:57:30.4463034Z [11/50] Checking Chavcriss (youtube)
+2026-12-09T12:57:30.4463426Z [2026-12-09T12:56:11.989346]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4463816Z [2026-12-09T12:56:12.989484] 
+2026-12-09T12:57:30.4464108Z [12/50] Checking Tony Robbins (twitch)
+2026-12-09T12:57:30.4464501Z [2026-12-09T12:56:13.283586]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4464911Z [2026-12-09T12:56:14.283786] 
+2026-12-09T12:57:30.4465219Z [13/50] Checking Tony Robbins (twitch)
+2026-12-09T12:57:30.4465646Z [2026-12-09T12:56:14.567900]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4466080Z [2026-12-09T12:56:15.568070] 
+2026-12-09T12:57:30.4466387Z [14/50] Checking Tony Robbins (twitch)
+2026-12-09T12:57:30.4466717Z [2026-12-09T12:56:15.801433]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4466980Z [2026-12-09T12:56:16.801567] 
+2026-12-09T12:57:30.4467174Z [15/50] Checking Chavcriss (youtube)
+2026-12-09T12:57:30.4467661Z [2026-12-09T12:56:17.174012]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4467917Z [2026-12-09T12:56:18.174157] 
+2026-12-09T12:57:30.4468110Z [16/50] Checking WTFPreston (tiktok)
+2026-12-09T12:57:30.4468401Z [2026-12-09T12:56:18.549401]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4468668Z [2026-12-09T12:56:19.549584] 
+2026-12-09T12:57:30.4468859Z [17/50] Checking Chavcriss (youtube)
+2026-12-09T12:57:30.4469096Z [2026-12-09T12:56:19.912796]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4469339Z [2026-12-09T12:56:20.912943] 
+2026-12-09T12:57:30.4469522Z [18/50] Checking Tony Robbins (twitch)
+2026-12-09T12:57:30.4469814Z [2026-12-09T12:56:21.158548]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4470176Z [2026-12-09T12:56:22.158676] 
+2026-12-09T12:57:30.4470359Z [19/50] Checking Chavcriss (youtube)
+2026-12-09T12:57:30.4470595Z [2026-12-09T12:56:22.465999]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4470845Z [2026-12-09T12:56:23.466139] 
+2026-12-09T12:57:30.4471038Z [20/50] Checking WTFPreston (tiktok)
+2026-12-09T12:57:30.4471298Z [2026-12-09T12:56:23.939400]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4471557Z [2026-12-09T12:56:24.939539] 
+2026-12-09T12:57:30.4471748Z [21/50] Checking Tony Robbins (twitch)
+2026-12-09T12:57:30.4472003Z [2026-12-09T12:56:25.118450]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4472264Z [2026-12-09T12:56:26.118610] 
+2026-12-09T12:57:30.4472453Z [22/50] Checking WTFPreston (tiktok)
+2026-12-09T12:57:30.4472705Z [2026-12-09T12:56:26.607611]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4472962Z [2026-12-09T12:56:27.607763] 
+2026-12-09T12:57:30.4473141Z [23/50] Checking Tony Robbins (twitch)
+2026-12-09T12:57:30.4473649Z [2026-12-09T12:56:27.825838]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4474052Z [2026-12-09T12:56:28.825953] 
+2026-12-09T12:57:30.4474346Z [24/50] Checking Chavcriss (youtube)
+2026-12-09T12:57:30.4474745Z [2026-12-09T12:56:29.172193]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4475146Z [2026-12-09T12:56:30.172330] 
+2026-12-09T12:57:30.4475380Z [25/50] Checking WTFPreston (tiktok)
+2026-12-09T12:57:30.4475651Z [2026-12-09T12:56:30.591663]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4475921Z [2026-12-09T12:56:31.591834] 
+2026-12-09T12:57:30.4476116Z [26/50] Checking Chavcriss (youtube)
+2026-12-09T12:57:30.4476575Z [2026-12-09T12:56:31.890650]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4476836Z [2026-12-09T12:56:32.890788] 
+2026-12-09T12:57:30.4477037Z [27/50] Checking WTFPreston (tiktok)
+2026-12-09T12:57:30.4477314Z [2026-12-09T12:56:33.217838]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4477966Z [2026-12-09T12:56:34.217984] 
+2026-12-09T12:57:30.4478161Z [28/50] Checking Tony Robbins (twitch)
+2026-12-09T12:57:30.4478424Z [2026-12-09T12:56:34.510811]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4478687Z [2026-12-09T12:56:35.510948] 
+2026-12-09T12:57:30.4478871Z [29/50] Checking Chavcriss (youtube)
+2026-12-09T12:57:30.4479113Z [2026-12-09T12:56:35.789335]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4479364Z [2026-12-09T12:56:36.789497] 
+2026-12-09T12:57:30.4479550Z [30/50] Checking Chavcriss (youtube)
+2026-12-09T12:57:30.4479805Z [2026-12-09T12:56:37.076520]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4480079Z [2026-12-09T12:56:38.076642] 
+2026-12-09T12:57:30.4480278Z [31/50] Checking Tony Robbins (twitch)
+2026-12-09T12:57:30.4480563Z [2026-12-09T12:56:38.266792]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4480834Z [2026-12-09T12:56:39.266957] 
+2026-12-09T12:57:30.4481031Z [32/50] Checking Chantellfloress (tiktok)
+2026-12-09T12:57:30.4481344Z [2026-12-09T12:56:39.736587]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4481614Z [2026-12-09T12:56:40.736768] 
+2026-12-09T12:57:30.4481801Z [33/50] Checking Tony Robbins (kick)
+2026-12-09T12:57:30.4482071Z [2026-12-09T12:57:02.875726]   Status: offline (method: kick_api_failed)
+2026-12-09T12:57:30.4482345Z [2026-12-09T12:57:03.875897] 
+2026-12-09T12:57:30.4482550Z [34/50] Checking Tony Robbins (twitch)
+2026-12-09T12:57:30.4482820Z [2026-12-09T12:57:04.054901]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4483097Z [2026-12-09T12:57:05.055039] 
+2026-12-09T12:57:30.4483290Z [35/50] Checking Tony Robbins (youtube)
+2026-12-09T12:57:30.4483559Z [2026-12-09T12:57:05.409640]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4483813Z [2026-12-09T12:57:06.409776] 
+2026-12-09T12:57:30.4484023Z [36/50] Checking Tony Robbins (tiktok)
+2026-12-09T12:57:30.4484287Z [2026-12-09T12:57:06.759760]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4484565Z [2026-12-09T12:57:07.759879] 
+2026-12-09T12:57:30.4484762Z [37/50] Checking Chantellfloress (tiktok)
+2026-12-09T12:57:30.4485033Z [2026-12-09T12:57:08.152278]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4485298Z [2026-12-09T12:57:09.152395] 
+2026-12-09T12:57:30.4485487Z [38/50] Checking WTFPreston (tiktok)
+2026-12-09T12:57:30.4485746Z [2026-12-09T12:57:09.573470]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4486009Z [2026-12-09T12:57:10.573602] 
+2026-12-09T12:57:30.4486199Z [39/50] Checking WTFPreston (youtube)
+2026-12-09T12:57:30.4486461Z [2026-12-09T12:57:10.988444]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4486733Z [2026-12-09T12:57:11.988627] 
+2026-12-09T12:57:30.4486922Z [40/50] Checking Clavicular (kick)
+2026-12-09T12:57:30.4487216Z [2026-12-09T12:57:12.608669]   Status: offline (method: kick_api_v2_no_stream_direct)
+2026-12-09T12:57:30.4487753Z [2026-12-09T12:57:13.608827] 
+2026-12-09T12:57:30.4487956Z [41/50] Checking Clavicular (twitch)
+2026-12-09T12:57:30.4488224Z [2026-12-09T12:57:13.795097]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4488498Z [2026-12-09T12:57:14.795218] 
+2026-12-09T12:57:30.4488688Z [42/50] Checking The Benji Show (tiktok)
+2026-12-09T12:57:30.4488953Z [2026-12-09T12:57:15.250391]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4489224Z [2026-12-09T12:57:16.250569] 
+2026-12-09T12:57:30.4489408Z [43/50] Checking Zarthestar (tiktok)
+2026-12-09T12:57:30.4489666Z [2026-12-09T12:57:16.776644]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4489930Z [2026-12-09T12:57:17.776789] 
+2026-12-09T12:57:30.4490386Z [44/50] Checking Adin Ross (kick)
+2026-12-09T12:57:30.4490818Z [2026-12-09T12:57:18.088853]   Status: offline (method: kick_api_v2_no_stream_direct)
+2026-12-09T12:57:30.4491259Z [2026-12-09T12:57:19.089025] 
+2026-12-09T12:57:30.4491559Z [45/50] Checking Adin Ross (youtube)
+2026-12-09T12:57:30.4491975Z [2026-12-09T12:57:19.473056]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4492592Z [2026-12-09T12:57:20.473220] 
+2026-12-09T12:57:30.4492923Z [46/50] Checking Chavcriss (tiktok)
+2026-12-09T12:57:30.4493236Z [2026-12-09T12:57:20.917295]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4493505Z [2026-12-09T12:57:21.917430] 
+2026-12-09T12:57:30.4493694Z [47/50] Checking Chavcriss (youtube)
+2026-12-09T12:57:30.4493941Z [2026-12-09T12:57:22.222101]   Status: offline (method: fallback)
+2026-12-09T12:57:30.4494191Z [2026-12-09T12:57:23.222250] 
+2026-12-09T12:57:30.4494381Z [48/50] Checking Jubal Fresh (youtube)
+2026-12-09T12:57:30.4494648Z [2026-12-09T12:57:24.266112]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4494911Z [2026-12-09T12:57:25.266254] 
+2026-12-09T12:57:30.4495103Z [49/50] Checking Jubal Fresh (tiktok)
+2026-12-09T12:57:30.4495363Z [2026-12-09T12:57:25.726732]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4495622Z [2026-12-09T12:57:26.726924] 
+2026-12-09T12:57:30.4495833Z [50/50] Checking Clip2prankmain (tiktok)
+2026-12-09T12:57:30.4496124Z [2026-12-09T12:57:27.061368]   Status: offline (method: consensus_offline)
+2026-12-09T12:57:30.4496380Z [2026-12-09T12:57:28.061528] 
+2026-12-09T12:57:30.4496634Z Sending batch update for 50 streamers (single DB connection)...
+2026-12-09T12:57:30.4497032Z [2026-12-09T12:57:28.320668]   Batch update attempt 1 failed: HTTP Error 500: Internal Server Error
+2026-12-09T12:57:38.2501662Z [2026-12-09T12:57:30.444548]   Batch update attempt 2 failed: HTTP Error 500: Internal Server Error
+2026-12-09T12:57:38.2502478Z [2026-12-09T12:57:32.569007]   Batch update attempt 3 failed: HTTP Error 500: Internal Server Error
+2026-12-09T12:57:38.2503257Z [2026-12-09T12:57:32.569823]   Batch update failed after all retries, falling back to individual updates
+2026-12-09T12:57:38.2503838Z [2026-12-09T12:57:33.827992] API error: Insert failed: 
+2026-12-09T12:57:38.2504222Z [2026-12-09T12:57:34.692502] API error: Insert failed: 
+2026-12-09T12:57:38.2504609Z [2026-12-09T12:57:34.803989] API error: Insert failed: 
+2026-12-09T12:57:38.2504974Z [2026-12-09T12:57:35.017286] API error: Insert failed: 
+2026-12-09T12:57:38.2505334Z [2026-12-09T12:57:35.115729] API error: Insert failed: 
+2026-12-09T12:57:38.2505707Z [2026-12-09T12:57:35.314562] API error: Insert failed: 
+2026-12-09T12:57:38.2506076Z [2026-12-09T12:57:35.515329] API error: Insert failed: 
+2026-12-09T12:57:38.2506460Z [2026-12-09T12:57:35.713709] API error: Insert failed: 
+2026-12-09T12:57:38.2506820Z [2026-12-09T12:57:35.813614] API error: Insert failed: 
+2026-12-09T12:57:38.2507181Z [2026-12-09T12:57:36.028391] API error: Insert failed: 
+2026-12-09T12:57:38.2507736Z [2026-12-09T12:57:36.128465] API error: Insert failed: 
+2026-12-09T12:57:38.2508145Z [2026-12-09T12:57:36.358891] API error: Missing required field: is_live
+2026-12-09T12:57:38.2508524Z [2026-12-09T12:57:38.249863] 
+2026-12-09T12:57:38.2508825Z ============================================================
+2026-12-09T12:57:38.2509170Z [2026-12-09T12:57:38.249878] Check complete!
+2026-12-09T12:57:38.2509488Z [2026-12-09T12:57:38.249881] Total: 50
+2026-12-09T12:57:38.2509762Z [2026-12-09T12:57:38.249882] Live: 0
+2026-12-09T12:57:38.2510041Z [2026-12-09T12:57:38.249884] Offline: 50
+2026-12-09T12:57:38.2510331Z [2026-12-09T12:57:38.249902] Errors: 0
+2026-12-09T12:57:38.2510615Z [2026-12-09T12:57:38.249904] Updated: 38
+2026-12-09T12:57:38.2510993Z [2026-12-09T12:57:38.249905] ============================================================
+2026-12-09T12:57:38.2511297Z 
+2026-12-09T12:57:38.2511431Z Success: Checked 50 streamers, 0 currently live
+2026-12-09T12:57:38.2651827Z ##[group]Run actions/upload-artifact@v6
+2026-12-09T12:57:38.2652075Z with:
+2026-12-09T12:57:38.2652254Z   name: streamer-check-results
+2026-12-09T12:57:38.2652506Z   path: streamer_check_results.json
+streamer_check_log.txt
+
+2026-12-09T12:57:38.2652767Z   retention-days: 7
+2026-12-09T12:57:38.2652945Z   if-no-files-found: warn
+2026-12-09T12:57:38.2653132Z   compression-level: 6
+2026-12-09T12:57:38.2653462Z   overwrite: false
+2026-12-09T12:57:38.2653650Z   include-hidden-files: false
+2026-12-09T12:57:38.2653844Z env:
+2026-12-09T12:57:38.2654044Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:57:38.2654376Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:57:38.2654708Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:57:38.2655002Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:57:38.2655293Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:57:38.2655625Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:57:38.2655884Z ##[endgroup]
+2026-12-09T12:57:38.3955297Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-09T12:57:38.3957766Z The least common ancestor is /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca. This will be the root directory of the artifact
+2026-12-09T12:57:38.3958891Z With the provided path, there will be 2 files uploaded
+2026-12-09T12:57:38.3961546Z Artifact name is valid!
+2026-12-09T12:57:38.3962575Z Root directory input is valid!
+2026-12-09T12:57:38.6140613Z Beginning upload of artifact content to blob storage
+2026-12-09T12:57:38.6877894Z Uploaded bytes 3031
+2026-12-09T12:57:38.7062117Z Finished uploading artifact content to blob storage!
+2026-12-09T12:57:38.7063218Z SHA256 digest of uploaded artifact zip is 9e629f6c1f7906a37a4ce7366f11c2ed00d2270226810702f028f118ead8c0d7
+2026-12-09T12:57:38.7064327Z Finalizing artifact upload
+2026-12-09T12:57:39.0948496Z Artifact streamer-check-results.zip successfully finalized. Artifact ID 16287115418
+2026-12-09T12:57:39.0949518Z Artifact streamer-check-results has been successfully uploaded! Final size is 3031 bytes. Artifact ID is 16287115418
+2026-12-09T12:57:39.0950580Z Artifact download URL: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48306697079/artifacts/16287115418
+2026-12-09T12:57:39.1136279Z Post job cleanup.
+2026-12-09T12:57:39.2210287Z Post job cleanup.
+2026-12-09T12:57:39.2956212Z [command]/usr/bin/git version
+2026-12-09T12:57:39.3001106Z git version 2.56.1
+2026-12-09T12:57:39.3029446Z Temporarily overriding HOME='/home/runner/work/_temp/fda23133-4e11-49ec-9daf-b32d8176c70f' before making global git config changes
+2026-12-09T12:57:39.3030388Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:57:39.3033371Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:57:39.3065642Z Removing SSH command configuration
+2026-12-09T12:57:39.3071878Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:57:39.3107915Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:57:39.3439377Z Removing HTTP extra header
+2026-12-09T12:57:39.3445595Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:57:39.3492824Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:57:39.3833892Z Removing includeIf entries pointing to credentials config files
+2026-12-09T12:57:39.3841058Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:57:39.3872571Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T12:57:39.3873662Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T12:57:39.3874621Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T12:57:39.3875656Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T12:57:39.3882279Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T12:57:39.3909687Z /home/runner/work/_temp/git-credentials-e1dd0560-c7e8-4fa0-a0b1-6db563ff6136.config
+2026-12-09T12:57:39.3922407Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-e1dd0560\-c7e8\-4fa0\-a0b1\-6db563ff6136\.config
+2026-12-09T12:57:39.3963164Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T12:57:39.3989963Z /home/runner/work/_temp/git-credentials-e1dd0560-c7e8-4fa0-a0b1-6db563ff6136.config
+2026-12-09T12:57:39.4006959Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-e1dd0560\-c7e8\-4fa0\-a0b1\-6db563ff6136\.config
+2026-12-09T12:57:39.4043376Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T12:57:39.4068549Z /github/runner_temp/git-credentials-e1dd0560-c7e8-4fa0-a0b1-6db563ff6136.config
+2026-12-09T12:57:39.4075370Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-e1dd0560\-c7e8\-4fa0\-a0b1\-6db563ff6136\.config
+2026-12-09T12:57:39.4109141Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T12:57:39.4134035Z /github/runner_temp/git-credentials-e1dd0560-c7e8-4fa0-a0b1-6db563ff6136.config
+2026-12-09T12:57:39.4141539Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-e1dd0560\-c7e8\-4fa0\-a0b1\-6db563ff6136\.config
+2026-12-09T12:57:39.4177161Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:57:39.4513807Z Removing credentials config '/home/runner/work/_temp/git-credentials-e1dd0560-c7e8-4fa0-a0b1-6db563ff6136.config'
+2026-12-09T12:57:39.4666776Z Cleaning up orphan processes

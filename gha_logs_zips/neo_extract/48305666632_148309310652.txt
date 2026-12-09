@@ -1,0 +1,768 @@
+2026-12-09T12:49:52.0102627Z Current runner version: '2.338.2'
+2026-12-09T12:49:52.0139787Z ##[group]Runner Image Provisioner
+2026-12-09T12:49:52.0141273Z Hosted Compute Agent
+2026-12-09T12:49:52.0142639Z Version: 20261111.635
+2026-12-09T12:49:52.0143807Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T12:49:52.0145027Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T12:49:52.0146263Z Worker ID: {6cb80367-0489-4f17-8390-d5a1ad103736}
+2026-12-09T12:49:52.0147663Z Region: eastus2
+2026-12-09T12:49:52.0148648Z Cloud: Azure
+2026-12-09T12:49:52.0149672Z ##[endgroup]
+2026-12-09T12:49:52.0151957Z ##[group]Operating System
+2026-12-09T12:49:52.0154595Z Ubuntu
+2026-12-09T12:49:52.0155959Z 26.04.1
+2026-12-09T12:49:52.0156928Z LTS
+2026-12-09T12:49:52.0158031Z ##[endgroup]
+2026-12-09T12:49:52.0158985Z ##[group]Runner Image
+2026-12-09T12:49:52.0160123Z Image: ubuntu-26.04
+2026-12-09T12:49:52.0161215Z Version: 20261129.15.1
+2026-12-09T12:49:52.0163474Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T12:49:52.0166398Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T12:49:52.0168209Z ##[endgroup]
+2026-12-09T12:49:52.0170243Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T12:49:52.0173573Z Contents: write
+2026-12-09T12:49:52.0174598Z Metadata: read
+2026-12-09T12:49:52.0175665Z ##[endgroup]
+2026-12-09T12:49:52.0178789Z Secret source: Actions
+2026-12-09T12:49:52.0180480Z Cache mode: write
+2026-12-09T12:49:52.0181675Z Prepare workflow directory
+2026-12-09T12:49:52.0690567Z Prepare all required actions
+2026-12-09T12:49:52.0797593Z Getting action download info
+2026-12-09T12:49:52.3695848Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T12:49:52.4946190Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T12:49:52.5646066Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-09T12:49:52.7133738Z Download action repository 'actions/upload-artifact@v6' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-09T12:49:52.9187623Z Complete job name: run-ueps-pickers
+2026-12-09T12:49:53.0164579Z ##[group]Run actions/checkout@v7
+2026-12-09T12:49:53.0165736Z with:
+2026-12-09T12:49:53.0166226Z   fetch-depth: 1
+2026-12-09T12:49:53.0166743Z   filter: blob:none
+2026-12-09T12:49:53.0167456Z   token: ***
+2026-12-09T12:49:53.0168069Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:53.0168794Z   ssh-strict: true
+2026-12-09T12:49:53.0169271Z   ssh-user: git
+2026-12-09T12:49:53.0169764Z   persist-credentials: true
+2026-12-09T12:49:53.0170294Z   clean: true
+2026-12-09T12:49:53.0170778Z   sparse-checkout-cone-mode: true
+2026-12-09T12:49:53.0171339Z   fetch-tags: false
+2026-12-09T12:49:53.0172137Z   show-progress: true
+2026-12-09T12:49:53.0173187Z   lfs: false
+2026-12-09T12:49:53.0173689Z   submodules: false
+2026-12-09T12:49:53.0174197Z   set-safe-directory: true
+2026-12-09T12:49:53.0174798Z   allow-unsafe-pr-checkout: false
+2026-12-09T12:49:53.0175723Z ##[endgroup]
+2026-12-09T12:49:53.3996137Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:53.3998807Z ##[group]Getting Git version info
+2026-12-09T12:49:53.4000510Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:49:53.4003104Z [command]/usr/bin/git version
+2026-12-09T12:49:53.4011850Z git version 2.56.1
+2026-12-09T12:49:53.4033381Z ##[endgroup]
+2026-12-09T12:49:53.4044633Z Temporarily overriding HOME='/home/runner/work/_temp/03711e00-d9eb-4c2f-8486-f3902b7dc915' before making global git config changes
+2026-12-09T12:49:53.4048211Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:49:53.4051270Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:49:53.4111342Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:49:53.4117303Z ##[group]Determining repository object format
+2026-12-09T12:49:53.4119975Z ##[endgroup]
+2026-12-09T12:49:53.4122644Z ##[group]Initializing the repository
+2026-12-09T12:49:53.4125590Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:49:53.4231054Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T12:49:53.4234493Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T12:49:53.4237381Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T12:49:53.4239854Z hint: call:
+2026-12-09T12:49:53.4241560Z hint:
+2026-12-09T12:49:53.4243999Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T12:49:53.4246847Z hint:
+2026-12-09T12:49:53.4249458Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T12:49:53.4253898Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T12:49:53.4257122Z hint:
+2026-12-09T12:49:53.4258959Z hint: 	git branch -m <name>
+2026-12-09T12:49:53.4261406Z hint:
+2026-12-09T12:49:53.4263635Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T12:49:53.4267676Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T12:49:53.4274737Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:53.4306768Z ##[endgroup]
+2026-12-09T12:49:53.4309871Z ##[group]Disabling automatic garbage collection
+2026-12-09T12:49:53.4312730Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T12:49:53.4344541Z ##[endgroup]
+2026-12-09T12:49:53.4347665Z ##[group]Setting up auth
+2026-12-09T12:49:53.4349853Z Removing SSH command configuration
+2026-12-09T12:49:53.4353188Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:49:53.4387022Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:49:53.4794995Z Removing HTTP extra header
+2026-12-09T12:49:53.4800454Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:49:53.4834920Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:49:53.5097485Z Removing includeIf entries pointing to credentials config files
+2026-12-09T12:49:53.5100993Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:49:53.5136077Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:49:53.5410700Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-279ec85e-73a4-4893-a920-53a3a64da017.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T12:49:53.5451837Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-279ec85e-73a4-4893-a920-53a3a64da017.config
+2026-12-09T12:49:53.5484086Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-279ec85e-73a4-4893-a920-53a3a64da017.config
+2026-12-09T12:49:53.5518647Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-279ec85e-73a4-4893-a920-53a3a64da017.config
+2026-12-09T12:49:53.5551527Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-279ec85e-73a4-4893-a920-53a3a64da017.config
+2026-12-09T12:49:53.5581343Z ##[endgroup]
+2026-12-09T12:49:53.5583515Z ##[group]Fetching the repository
+2026-12-09T12:49:53.5587979Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +a4748d0c155d2a5b51409c5eecfa399661ad8a69:refs/remotes/origin/main
+2026-12-09T12:49:53.8864039Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:53.8867277Z  * [new ref]         a4748d0c155d2a5b51409c5eecfa399661ad8a69 -> origin/main
+2026-12-09T12:49:53.8872812Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T12:49:53.8901728Z   origin/main
+2026-12-09T12:49:53.8910227Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T12:49:53.8934359Z a4748d0c155d2a5b51409c5eecfa399661ad8a69
+2026-12-09T12:49:53.8940555Z ##[endgroup]
+2026-12-09T12:49:53.8943176Z ##[group]Determining the checkout info
+2026-12-09T12:49:53.8946162Z ##[endgroup]
+2026-12-09T12:49:53.8947539Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T12:49:53.8997589Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T12:49:53.9030276Z ##[group]Checking out the ref
+2026-12-09T12:49:53.9033423Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T12:51:05.4164189Z Updating files:   0% (1/53277)
+2026-12-09T12:51:05.4528312Z Updating files:   1% (533/53277)
+2026-12-09T12:51:05.5137640Z Updating files:   2% (1066/53277)
+2026-12-09T12:51:05.5859564Z Updating files:   3% (1599/53277)
+2026-12-09T12:51:05.6870372Z Updating files:   4% (2132/53277)
+2026-12-09T12:51:05.7569972Z Updating files:   5% (2664/53277)
+2026-12-09T12:51:05.8303092Z Updating files:   6% (3197/53277)
+2026-12-09T12:51:05.9369686Z Updating files:   7% (3730/53277)
+2026-12-09T12:51:05.9648770Z Updating files:   7% (3863/53277)
+2026-12-09T12:51:06.0006331Z Updating files:   8% (4263/53277)
+2026-12-09T12:51:06.0383058Z Updating files:   9% (4795/53277)
+2026-12-09T12:51:06.0761845Z Updating files:  10% (5328/53277)
+2026-12-09T12:51:06.1132958Z Updating files:  11% (5861/53277)
+2026-12-09T12:51:06.1504898Z Updating files:  12% (6394/53277)
+2026-12-09T12:51:06.1880130Z Updating files:  13% (6927/53277)
+2026-12-09T12:51:06.2253353Z Updating files:  14% (7459/53277)
+2026-12-09T12:51:06.2904320Z Updating files:  15% (7992/53277)
+2026-12-09T12:51:06.3598038Z Updating files:  16% (8525/53277)
+2026-12-09T12:51:06.4338172Z Updating files:  17% (9058/53277)
+2026-12-09T12:51:06.5131028Z Updating files:  18% (9590/53277)
+2026-12-09T12:51:06.5904995Z Updating files:  19% (10123/53277)
+2026-12-09T12:51:06.6683145Z Updating files:  20% (10656/53277)
+2026-12-09T12:51:06.7360994Z Updating files:  21% (11189/53277)
+2026-12-09T12:51:06.8026163Z Updating files:  22% (11721/53277)
+2026-12-09T12:51:06.8844846Z Updating files:  23% (12254/53277)
+2026-12-09T12:51:06.9370874Z Updating files:  24% (12787/53277)
+2026-12-09T12:51:06.9429280Z Updating files:  24% (13259/53277)
+2026-12-09T12:51:07.0668683Z Updating files:  25% (13320/53277)
+2026-12-09T12:51:07.1901230Z Updating files:  26% (13853/53277)
+2026-12-09T12:51:07.2226220Z Updating files:  27% (14385/53277)
+2026-12-09T12:51:07.4916381Z Updating files:  28% (14918/53277)
+2026-12-09T12:51:07.7647936Z Updating files:  29% (15451/53277)
+2026-12-09T12:51:07.9399675Z Updating files:  30% (15984/53277)
+2026-12-09T12:51:08.0130469Z Updating files:  30% (16062/53277)
+2026-12-09T12:51:08.0825109Z Updating files:  31% (16516/53277)
+2026-12-09T12:51:08.1771312Z Updating files:  32% (17049/53277)
+2026-12-09T12:51:08.2136391Z Updating files:  33% (17582/53277)
+2026-12-09T12:51:08.3885573Z Updating files:  34% (18115/53277)
+2026-12-09T12:51:08.7156559Z Updating files:  35% (18647/53277)
+2026-12-09T12:51:08.7526551Z Updating files:  36% (19180/53277)
+2026-12-09T12:51:08.7929923Z Updating files:  37% (19713/53277)
+2026-12-09T12:51:08.8361725Z Updating files:  38% (20246/53277)
+2026-12-09T12:51:08.8824137Z Updating files:  39% (20779/53277)
+2026-12-09T12:51:08.9334062Z Updating files:  40% (21311/53277)
+2026-12-09T12:51:08.9368790Z Updating files:  41% (21844/53277)
+2026-12-09T12:51:08.9548950Z Updating files:  41% (21930/53277)
+2026-12-09T12:51:08.9765620Z Updating files:  42% (22377/53277)
+2026-12-09T12:51:09.0461603Z Updating files:  43% (22910/53277)
+2026-12-09T12:51:09.1186726Z Updating files:  44% (23442/53277)
+2026-12-09T12:51:09.1715720Z Updating files:  45% (23975/53277)
+2026-12-09T12:51:09.2117021Z Updating files:  46% (24508/53277)
+2026-12-09T12:51:09.2540434Z Updating files:  47% (25041/53277)
+2026-12-09T12:51:09.2978213Z Updating files:  48% (25573/53277)
+2026-12-09T12:51:09.3390850Z Updating files:  49% (26106/53277)
+2026-12-09T12:51:09.3836456Z Updating files:  50% (26639/53277)
+2026-12-09T12:51:09.4257930Z Updating files:  51% (27172/53277)
+2026-12-09T12:51:09.4691609Z Updating files:  52% (27705/53277)
+2026-12-09T12:51:09.5139655Z Updating files:  53% (28237/53277)
+2026-12-09T12:51:09.5580831Z Updating files:  54% (28770/53277)
+2026-12-09T12:51:09.6015405Z Updating files:  55% (29303/53277)
+2026-12-09T12:51:09.6465233Z Updating files:  56% (29836/53277)
+2026-12-09T12:51:09.6910358Z Updating files:  57% (30368/53277)
+2026-12-09T12:51:09.7326850Z Updating files:  58% (30901/53277)
+2026-12-09T12:51:09.7755292Z Updating files:  59% (31434/53277)
+2026-12-09T12:51:09.8160109Z Updating files:  60% (31967/53277)
+2026-12-09T12:51:09.8594217Z Updating files:  61% (32499/53277)
+2026-12-09T12:51:09.9042944Z Updating files:  62% (33032/53277)
+2026-12-09T12:51:09.9369151Z Updating files:  63% (33565/53277)
+2026-12-09T12:51:09.9455590Z Updating files:  63% (33932/53277)
+2026-12-09T12:51:09.9749506Z Updating files:  64% (34098/53277)
+2026-12-09T12:51:10.1005466Z Updating files:  65% (34631/53277)
+2026-12-09T12:51:10.2582157Z Updating files:  66% (35163/53277)
+2026-12-09T12:51:10.3215845Z Updating files:  67% (35696/53277)
+2026-12-09T12:51:10.3689360Z Updating files:  68% (36229/53277)
+2026-12-09T12:51:10.4122964Z Updating files:  69% (36762/53277)
+2026-12-09T12:51:10.4514531Z Updating files:  70% (37294/53277)
+2026-12-09T12:51:10.4759859Z Updating files:  71% (37827/53277)
+2026-12-09T12:51:10.4952009Z Updating files:  72% (38360/53277)
+2026-12-09T12:51:10.5140671Z Updating files:  73% (38893/53277)
+2026-12-09T12:51:10.5337009Z Updating files:  74% (39425/53277)
+2026-12-09T12:51:10.5596785Z Updating files:  75% (39958/53277)
+2026-12-09T12:51:10.6033104Z Updating files:  76% (40491/53277)
+2026-12-09T12:51:10.6575845Z Updating files:  77% (41024/53277)
+2026-12-09T12:51:10.7045637Z Updating files:  78% (41557/53277)
+2026-12-09T12:51:10.7364517Z Updating files:  79% (42089/53277)
+2026-12-09T12:51:10.7746345Z Updating files:  80% (42622/53277)
+2026-12-09T12:51:10.8041453Z Updating files:  81% (43155/53277)
+2026-12-09T12:51:10.8333727Z Updating files:  82% (43688/53277)
+2026-12-09T12:51:10.8634807Z Updating files:  83% (44220/53277)
+2026-12-09T12:51:10.8915573Z Updating files:  84% (44753/53277)
+2026-12-09T12:51:10.9187343Z Updating files:  85% (45286/53277)
+2026-12-09T12:51:10.9369557Z Updating files:  86% (45819/53277)
+2026-12-09T12:51:10.9772893Z Updating files:  86% (46158/53277)
+2026-12-09T12:51:10.9956957Z Updating files:  87% (46351/53277)
+2026-12-09T12:51:11.0394404Z Updating files:  88% (46884/53277)
+2026-12-09T12:51:11.0814062Z Updating files:  89% (47417/53277)
+2026-12-09T12:51:11.1176316Z Updating files:  90% (47950/53277)
+2026-12-09T12:51:11.1592690Z Updating files:  91% (48483/53277)
+2026-12-09T12:51:11.2016820Z Updating files:  92% (49015/53277)
+2026-12-09T12:51:11.2473912Z Updating files:  93% (49548/53277)
+2026-12-09T12:51:11.3335834Z Updating files:  94% (50081/53277)
+2026-12-09T12:51:11.3722051Z Updating files:  95% (50614/53277)
+2026-12-09T12:51:11.4133781Z Updating files:  96% (51146/53277)
+2026-12-09T12:51:11.4492678Z Updating files:  97% (51679/53277)
+2026-12-09T12:51:11.4850933Z Updating files:  98% (52212/53277)
+2026-12-09T12:51:11.5421166Z Updating files:  99% (52745/53277)
+2026-12-09T12:51:11.5421875Z Updating files: 100% (53277/53277)
+2026-12-09T12:51:11.5422495Z Updating files: 100% (53277/53277), done.
+2026-12-09T12:51:11.5987189Z Switched to a new branch 'main'
+2026-12-09T12:51:11.5992850Z branch 'main' set up to track 'origin/main'.
+2026-12-09T12:51:11.6153290Z ##[endgroup]
+2026-12-09T12:51:11.6206129Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T12:51:11.6233694Z a4748d0c155d2a5b51409c5eecfa399661ad8a69
+2026-12-09T12:51:11.6508844Z ##[group]Run actions/setup-python@v7
+2026-12-09T12:51:11.6509157Z with:
+2026-12-09T12:51:11.6509368Z   python-version: 3.11
+2026-12-09T12:51:11.6509607Z   check-latest: false
+2026-12-09T12:51:11.6511800Z   token: ***
+2026-12-09T12:51:11.6512158Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T12:51:11.6512728Z   update-environment: true
+2026-12-09T12:51:11.6512982Z   allow-prereleases: false
+2026-12-09T12:51:11.6513233Z   freethreaded: false
+2026-12-09T12:51:11.6513460Z ##[endgroup]
+2026-12-09T12:51:11.7666437Z ##[group]Installed versions
+2026-12-09T12:51:11.7769964Z Successfully set up CPython (3.11.18)
+2026-12-09T12:51:11.7770830Z ##[endgroup]
+2026-12-09T12:51:11.7932012Z ##[group]Run actions/cache@v6
+2026-12-09T12:51:11.7932488Z with:
+2026-12-09T12:51:11.7932710Z   path: ~/.cache/pip
+2026-12-09T12:51:11.7932969Z   key: Linux-pip-ueps-pick-runner-py311-v1
+2026-12-09T12:51:11.7933323Z   restore-keys: Linux-pip-ueps-pick-runner-py311-
+
+2026-12-09T12:51:11.7933661Z   enableCrossOsArchive: false
+2026-12-09T12:51:11.7933916Z   fail-on-cache-miss: false
+2026-12-09T12:51:11.7934158Z   lookup-only: false
+2026-12-09T12:51:11.7934369Z   save-always: false
+2026-12-09T12:51:11.7934569Z env:
+2026-12-09T12:51:11.7934827Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:11.7935292Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:51:11.7935732Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:11.7936136Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:11.7936523Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:11.7936949Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:51:11.7937278Z ##[endgroup]
+2026-12-09T12:51:12.0121134Z Cache not found for input keys: Linux-pip-ueps-pick-runner-py311-v1, Linux-pip-ueps-pick-runner-py311-
+2026-12-09T12:51:12.0279931Z ##[group]Run python -m pip install --upgrade pip
+2026-12-09T12:51:12.0280943Z [36;1mpython -m pip install --upgrade pip[0m
+2026-12-09T12:51:12.0281664Z [36;1m# Install UEPS hard deps FIRST so they are present even when[0m
+2026-12-09T12:51:12.0282666Z [36;1m# requirements.txt does not pin them (it currently doesn't).[0m
+2026-12-09T12:51:12.0283527Z [36;1m# Root cause of run 25066227910's "yfinance unavailable — market[0m
+2026-12-09T12:51:12.0284322Z [36;1m# caps cannot be fetched" was the conditional skipping this line[0m
+2026-12-09T12:51:12.0285165Z [36;1m# whenever requirements.txt exists. The new failover module[0m
+2026-12-09T12:51:12.0286022Z [36;1m# (alpha_engine/equity_price_failover.py) demotes yfinance to a[0m
+2026-12-09T12:51:12.0286905Z [36;1m# tier-5 fallback, but we still want it available for parity with[0m
+2026-12-09T12:51:12.0287598Z [36;1m# dev boxes.[0m
+2026-12-09T12:51:12.0288043Z [36;1mpip install pandas pyarrow yfinance[0m
+2026-12-09T12:51:12.0288655Z [36;1mif [ -f requirements.txt ]; then[0m
+2026-12-09T12:51:12.0289191Z [36;1m  pip install -r requirements.txt[0m
+2026-12-09T12:51:12.0289876Z [36;1mfi[0m
+2026-12-09T12:51:12.0337085Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:51:12.0337353Z env:
+2026-12-09T12:51:12.0337631Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:12.0338095Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:51:12.0338541Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:12.0339144Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:12.0339529Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:12.0339928Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:51:12.0340275Z ##[endgroup]
+2026-12-09T12:51:13.0605613Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+2026-12-09T12:51:13.8016484Z Collecting pandas
+2026-12-09T12:51:13.8428712Z   Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-09T12:51:13.9281536Z Collecting pyarrow
+2026-12-09T12:51:13.9360915Z   Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+2026-12-09T12:51:13.9632902Z Collecting yfinance
+2026-12-09T12:51:13.9709648Z   Downloading yfinance-1.8.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-09T12:51:14.1584746Z Collecting numpy>=2.0.2 (from pandas)
+2026-12-09T12:51:14.1666730Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-09T12:51:14.1821950Z Collecting python-dateutil>=2.9.0 (from pandas)
+2026-12-09T12:51:14.1897178Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-09T12:51:14.2096757Z Collecting beautifulsoup4>=4.11.1 (from yfinance)
+2026-12-09T12:51:14.2172899Z   Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+2026-12-09T12:51:14.2948627Z Collecting curl_cffi>=0.17 (from yfinance)
+2026-12-09T12:51:14.3049330Z   Downloading curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (18 kB)
+2026-12-09T12:51:14.5242574Z Collecting lxml>=4.9.0 (from yfinance)
+2026-12-09T12:51:14.5324050Z   Downloading lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+2026-12-09T12:51:14.5581829Z Collecting peewee>=3.16.2 (from yfinance)
+2026-12-09T12:51:14.5655166Z   Downloading peewee-4.5.3-py3-none-any.whl.metadata (10 kB)
+2026-12-09T12:51:14.5908302Z Collecting platformdirs>=2.0.0 (from yfinance)
+2026-12-09T12:51:14.5986760Z   Downloading platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+2026-12-09T12:51:14.7456150Z Collecting protobuf>=3.19.0 (from yfinance)
+2026-12-09T12:51:14.7536445Z   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+2026-12-09T12:51:14.7859328Z Collecting pytz>=2022.5 (from yfinance)
+2026-12-09T12:51:14.7961722Z   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+2026-12-09T12:51:14.8187144Z Collecting requests>=2.31 (from yfinance)
+2026-12-09T12:51:14.8263009Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-09T12:51:14.9382611Z Collecting websockets>=13.0 (from yfinance)
+2026-12-09T12:51:14.9462562Z   Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-12-09T12:51:14.9668895Z Collecting soupsieve>=1.6.1 (from beautifulsoup4>=4.11.1->yfinance)
+2026-12-09T12:51:14.9742164Z   Downloading soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+2026-12-09T12:51:14.9931974Z Collecting typing-extensions>=4.0.0 (from beautifulsoup4>=4.11.1->yfinance)
+2026-12-09T12:51:15.0005940Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-09T12:51:15.0944506Z Collecting cffi>=2.1.1 (from curl_cffi>=0.17->yfinance)
+2026-12-09T12:51:15.1025153Z   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-09T12:51:15.1206217Z Collecting certifi>=2026.10.19 (from curl_cffi>=0.17->yfinance)
+2026-12-09T12:51:15.1282061Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T12:51:15.1430895Z Collecting pycparser (from cffi>=2.1.1->curl_cffi>=0.17->yfinance)
+2026-12-09T12:51:15.1504066Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-09T12:51:15.1686852Z Collecting tzdata (from python-dateutil>=2.9.0->pandas)
+2026-12-09T12:51:15.1759901Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-09T12:51:15.3277327Z Collecting charset_normalizer<4,>=2 (from requests>=2.31->yfinance)
+2026-12-09T12:51:15.3356013Z   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-09T12:51:15.3558304Z Collecting idna<4,>=2.5 (from requests>=2.31->yfinance)
+2026-12-09T12:51:15.3632909Z   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T12:51:15.3935654Z Collecting urllib3<3,>=1.26 (from requests>=2.31->yfinance)
+2026-12-09T12:51:15.4009743Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T12:51:15.4152045Z Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+2026-12-09T12:51:15.4751049Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 244.1 MB/s  0:00:00
+2026-12-09T12:51:15.4828492Z Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+2026-12-09T12:51:15.7648874Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 195.9 MB/s  0:00:00
+2026-12-09T12:51:15.7725727Z Downloading yfinance-1.8.0-py3-none-any.whl (158 kB)
+2026-12-09T12:51:15.8147272Z Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+2026-12-09T12:51:15.8623808Z Downloading curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (13.7 MB)
+2026-12-09T12:51:15.9669050Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.7/13.7 MB 133.4 MB/s  0:00:00
+2026-12-09T12:51:15.9763407Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T12:51:16.1142507Z Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+2026-12-09T12:51:16.1611187Z Downloading lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+2026-12-09T12:51:16.4105229Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 20.3 MB/s  0:00:00
+2026-12-09T12:51:16.4185007Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-09T12:51:16.5116028Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 185.3 MB/s  0:00:00
+2026-12-09T12:51:16.5194735Z Downloading peewee-4.5.3-py3-none-any.whl (194 kB)
+2026-12-09T12:51:16.6217828Z Downloading platformdirs-4.14.10-py3-none-any.whl (94 kB)
+2026-12-09T12:51:16.6334957Z Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+2026-12-09T12:51:16.7205181Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-09T12:51:16.7314122Z Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+2026-12-09T12:51:16.8601363Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-09T12:51:16.9680963Z Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-09T12:51:17.0210786Z Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T12:51:17.1822988Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T12:51:17.2088450Z Downloading soupsieve-4.1.4-py3-none-any.whl (62 kB)
+2026-12-09T12:51:17.2708982Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-09T12:51:17.2834728Z Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-12-09T12:51:17.3187353Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-09T12:51:17.3286133Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-09T12:51:17.5789332Z Installing collected packages: pytz, websockets, urllib3, tzdata, typing-extensions, soupsieve, pycparser, pyarrow, protobuf, platformdirs, peewee, numpy, lxml, idna, charset_normalizer, certifi, requests, python-dateutil, cffi, beautifulsoup4, pandas, curl_cffi, yfinance
+2026-12-09T12:51:26.5068903Z 
+2026-12-09T12:51:26.5085057Z Successfully installed beautifulsoup4-4.15.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 curl_cffi-0.17.1 idna-3.21 lxml-6.2.1 numpy-2.4.6 pandas-3.1.2 peewee-4.5.3 platformdirs-4.14.10 protobuf-7.36.2 pyarrow-26.0.1 pycparser-3.12 python-dateutil-4.0.0 pytz-2026.6 requests-2.34.2 soupsieve-4.1.4 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 websockets-17.4 yfinance-1.8.0
+2026-12-09T12:51:26.9836973Z Collecting pandas==2.1.4 (from -r requirements.txt (line 2))
+2026-12-09T12:51:27.0166351Z   Downloading pandas-2.1.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+2026-12-09T12:51:27.1963893Z Collecting numpy==1.26.2 (from -r requirements.txt (line 3))
+2026-12-09T12:51:27.2049068Z   Downloading numpy-1.26.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+2026-12-09T12:51:27.2319084Z Collecting requests==2.31.0 (from -r requirements.txt (line 4))
+2026-12-09T12:51:27.2389020Z   Downloading requests-2.31.0-py3-none-any.whl.metadata (4.6 kB)
+2026-12-09T12:51:27.2832231Z Collecting python-dotenv==1.0.0 (from -r requirements.txt (line 5))
+2026-12-09T12:51:27.2904831Z   Downloading python_dotenv-1.0.0-py3-none-any.whl.metadata (21 kB)
+2026-12-09T12:51:27.2947510Z Requirement already satisfied: pyarrow>=14 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from -r requirements.txt (line 6)) (26.0.1)
+2026-12-09T12:51:27.3738700Z Collecting scikit-learn>=1.9.1 (from -r requirements.txt (line 7))
+2026-12-09T12:51:27.3810632Z   Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+2026-12-09T12:51:27.5006933Z Collecting scipy>=1.10.0 (from -r requirements.txt (line 8))
+2026-12-09T12:51:27.5083535Z   Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-09T12:51:27.5654278Z Collecting arch>=7.0.0 (from -r requirements.txt (line 12))
+2026-12-09T12:51:27.5755173Z   Downloading arch-9.0.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (12 kB)
+2026-12-09T12:51:27.5905005Z Collecting fredapi>=0.5.2 (from -r requirements.txt (line 15))
+2026-12-09T12:51:27.5980613Z   Downloading fredapi-0.5.2-py3-none-any.whl.metadata (5.0 kB)
+2026-12-09T12:51:27.6135791Z Collecting pandas-datareader>=0.10.0 (from -r requirements.txt (line 16))
+2026-12-09T12:51:27.6213934Z   Downloading pandas_datareader-0.11.1-py3-none-any.whl.metadata (3.8 kB)
+2026-12-09T12:51:27.6243911Z Requirement already satisfied: yfinance>=0.2.50 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from -r requirements.txt (line 22)) (1.8.0)
+2026-12-09T12:51:27.6381449Z Collecting pymysql>=1.1.0 (from -r requirements.txt (line 28))
+2026-12-09T12:51:27.6452813Z   Downloading pymysql-1.2.4-py3-none-any.whl.metadata (4.2 kB)
+2026-12-09T12:51:27.6808766Z Collecting mysql-connector-python>=8.0.0 (from -r requirements.txt (line 29))
+2026-12-09T12:51:27.6878669Z   Downloading mysql_connector_python-26.10.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (11 kB)
+2026-12-09T12:51:27.7130236Z Collecting redis>=5.0.0 (from -r requirements.txt (line 30))
+2026-12-09T12:51:27.7200993Z   Downloading redis-8.2.0-py3-none-any.whl.metadata (18 kB)
+2026-12-09T12:51:27.7246181Z Requirement already satisfied: beautifulsoup4>=4.12.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from -r requirements.txt (line 31)) (4.15.0)
+2026-12-09T12:51:27.7595486Z Collecting PyYAML>=6.0 (from -r requirements.txt (line 32))
+2026-12-09T12:51:27.7665988Z   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-09T12:51:27.7707578Z Requirement already satisfied: python-dateutil>=2.8.2 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas==2.1.4->-r requirements.txt (line 2)) (4.0.0)
+2026-12-09T12:51:27.7710799Z Requirement already satisfied: pytz>=2020.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas==2.1.4->-r requirements.txt (line 2)) (2026.6)
+2026-12-09T12:51:27.7714403Z Requirement already satisfied: tzdata>=2022.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas==2.1.4->-r requirements.txt (line 2)) (2026.6)
+2026-12-09T12:51:27.7726813Z Requirement already satisfied: charset-normalizer<4,>=2 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from requests==2.31.0->-r requirements.txt (line 4)) (3.5.3)
+2026-12-09T12:51:27.7730784Z Requirement already satisfied: idna<4,>=2.5 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from requests==2.31.0->-r requirements.txt (line 4)) (3.21)
+2026-12-09T12:51:27.7735172Z Requirement already satisfied: urllib3<3,>=1.21.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from requests==2.31.0->-r requirements.txt (line 4)) (2.8.0)
+2026-12-09T12:51:27.7738621Z Requirement already satisfied: certifi>=2017.4.17 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from requests==2.31.0->-r requirements.txt (line 4)) (2026.11.20)
+2026-12-09T12:51:27.7953539Z Collecting joblib>=1.4.0 (from scikit-learn>=1.9.1->-r requirements.txt (line 7))
+2026-12-09T12:51:27.8023973Z   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+2026-12-09T12:51:27.8345952Z Collecting narwhals>=2.0.1 (from scikit-learn>=1.9.1->-r requirements.txt (line 7))
+2026-12-09T12:51:27.8416341Z   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+2026-12-09T12:51:27.8571731Z Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.9.1->-r requirements.txt (line 7))
+2026-12-09T12:51:27.8641354Z   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+2026-12-09T12:51:27.8702917Z Collecting scipy>=1.10.0 (from -r requirements.txt (line 8))
+2026-12-09T12:51:27.8785948Z   Downloading scipy-1.17.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-09T12:51:27.8914555Z INFO: pip is looking at multiple versions of scipy to determine which version is compatible with other requirements. This could take a while.
+2026-12-09T12:51:27.8987261Z   Downloading scipy-1.16.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (62 kB)
+2026-12-09T12:51:27.9550875Z Collecting statsmodels>=0.13.1 (from arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:51:27.9621608Z   Downloading statsmodels-0.15.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.6 kB)
+2026-12-09T12:51:27.9852529Z Collecting packaging (from arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:51:27.9921227Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-09T12:51:27.9960096Z Requirement already satisfied: lxml in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas-datareader>=0.10.0->-r requirements.txt (line 16)) (6.2.1)
+2026-12-09T12:51:27.9974676Z Requirement already satisfied: setuptools in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas-datareader>=0.10.0->-r requirements.txt (line 16)) (79.0.1)
+2026-12-09T12:51:27.9984740Z Requirement already satisfied: curl_cffi>=0.17 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance>=0.2.50->-r requirements.txt (line 22)) (0.17.1)
+2026-12-09T12:51:28.0000567Z Requirement already satisfied: peewee>=3.16.2 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance>=0.2.50->-r requirements.txt (line 22)) (4.5.3)
+2026-12-09T12:51:28.0004497Z Requirement already satisfied: platformdirs>=2.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance>=0.2.50->-r requirements.txt (line 22)) (4.14.10)
+2026-12-09T12:51:28.0007938Z Requirement already satisfied: protobuf>=3.19.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance>=0.2.50->-r requirements.txt (line 22)) (7.36.2)
+2026-12-09T12:51:28.0017596Z Requirement already satisfied: websockets>=13.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance>=0.2.50->-r requirements.txt (line 22)) (17.4)
+2026-12-09T12:51:28.0043658Z Requirement already satisfied: soupsieve>=1.6.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from beautifulsoup4>=4.12.0->-r requirements.txt (line 31)) (4.1.4)
+2026-12-09T12:51:28.0047460Z Requirement already satisfied: typing-extensions>=4.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from beautifulsoup4>=4.12.0->-r requirements.txt (line 31)) (4.16.0)
+2026-12-09T12:51:28.0070176Z Requirement already satisfied: cffi>=2.1.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from curl_cffi>=0.17->yfinance>=0.2.50->-r requirements.txt (line 22)) (2.1.1)
+2026-12-09T12:51:28.0098535Z Requirement already satisfied: pycparser in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from cffi>=2.1.1->curl_cffi>=0.17->yfinance>=0.2.50->-r requirements.txt (line 22)) (3.12)
+2026-12-09T12:51:28.0236239Z Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=1.9.1->-r requirements.txt (line 7))
+2026-12-09T12:51:28.0305159Z   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-12-09T12:51:28.0532066Z Collecting patsy>=0.5.6 (from statsmodels>=0.13.1->arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:51:28.0600124Z   Downloading patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+2026-12-09T12:51:28.0759838Z Collecting formulaic>=1.1.0 (from statsmodels>=0.13.1->arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:51:28.0827515Z   Downloading formulaic-1.2.2-py3-none-any.whl.metadata (7.0 kB)
+2026-12-09T12:51:28.0979151Z Collecting interface-meta>=1.2.0 (from formulaic>=1.1.0->statsmodels>=0.13.1->arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:51:28.1048119Z   Downloading interface_meta-2.0.1-py3-none-any.whl.metadata (6.4 kB)
+2026-12-09T12:51:28.4429334Z Collecting wrapt>=1.0 (from formulaic>=1.1.0->statsmodels>=0.13.1->arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:51:28.4504844Z   Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+2026-12-09T12:51:28.4710960Z Downloading pandas-2.1.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.2 MB)
+2026-12-09T12:51:28.5255197Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.2/12.2 MB 254.5 MB/s  0:00:00
+2026-12-09T12:51:28.5335731Z Downloading numpy-1.26.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+2026-12-09T12:51:28.6208657Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 212.5 MB/s  0:00:00
+2026-12-09T12:51:28.6285202Z Downloading requests-2.31.0-py3-none-any.whl (62 kB)
+2026-12-09T12:51:28.6372475Z Downloading python_dotenv-1.0.0-py3-none-any.whl (19 kB)
+2026-12-09T12:51:28.6461528Z Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+2026-12-09T12:51:28.6927119Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 209.9 MB/s  0:00:00
+2026-12-09T12:51:28.7006518Z Downloading scipy-1.16.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (35.9 MB)
+2026-12-09T12:51:28.9012813Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.9/35.9 MB 180.2 MB/s  0:00:00
+2026-12-09T12:51:28.9113751Z Downloading arch-9.0.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.5 MB)
+2026-12-09T12:51:28.9189162Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 220.9 MB/s  0:00:00
+2026-12-09T12:51:28.9267477Z Downloading fredapi-0.5.2-py3-none-any.whl (11 kB)
+2026-12-09T12:51:28.9364538Z Downloading pandas_datareader-0.11.1-py3-none-any.whl (65 kB)
+2026-12-09T12:51:28.9452199Z Downloading pymysql-1.2.4-py3-none-any.whl (46 kB)
+2026-12-09T12:51:28.9543178Z Downloading mysql_connector_python-26.10.0-cp311-cp311-manylinux_2_28_x86_64.whl (21.5 MB)
+2026-12-09T12:51:29.0457043Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.5/21.5 MB 244.8 MB/s  0:00:00
+2026-12-09T12:51:29.0531722Z Downloading redis-8.2.0-py3-none-any.whl (732 kB)
+2026-12-09T12:51:29.0580340Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 732.9/732.9 kB 173.9 MB/s  0:00:00
+2026-12-09T12:51:29.0653584Z Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+2026-12-09T12:51:29.0712525Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 143.9 MB/s  0:00:00
+2026-12-09T12:51:29.0788951Z Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+2026-12-09T12:51:29.0881512Z Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-12-09T12:51:29.0966680Z Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+2026-12-09T12:51:29.1068331Z Downloading statsmodels-0.15.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (12.1 MB)
+2026-12-09T12:51:29.1648812Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 214.9 MB/s  0:00:00
+2026-12-09T12:51:29.1722192Z Downloading formulaic-1.2.2-py3-none-any.whl (118 kB)
+2026-12-09T12:51:29.1812080Z Downloading interface_meta-2.0.1-py3-none-any.whl (15 kB)
+2026-12-09T12:51:29.1901403Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-09T12:51:29.1992073Z Downloading patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+2026-12-09T12:51:29.2084466Z Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+2026-12-09T12:51:29.2173783Z Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (240 kB)
+2026-12-09T12:51:29.4899933Z Installing collected packages: wrapt, threadpoolctl, requests, redis, PyYAML, python-dotenv, pymysql, packaging, numpy, narwhals, mysql-connector-python, interface-meta, cloudpickle, scipy, patsy, pandas, joblib, scikit-learn, pandas-datareader, fredapi, formulaic, statsmodels, arch
+2026-12-09T12:51:29.5315955Z   Attempting uninstall: requests
+2026-12-09T12:51:29.5341834Z     Found existing installation: requests 2.34.2
+2026-12-09T12:51:29.5374803Z     Uninstalling requests-2.34.2:
+2026-12-09T12:51:29.5383381Z       Successfully uninstalled requests-2.34.2
+2026-12-09T12:51:30.1482141Z   Attempting uninstall: numpy
+2026-12-09T12:51:30.1500218Z     Found existing installation: numpy 2.4.6
+2026-12-09T12:51:30.1915906Z     Uninstalling numpy-2.4.6:
+2026-12-09T12:51:30.1998302Z       Successfully uninstalled numpy-2.4.6
+2026-12-09T12:51:36.2899134Z   Attempting uninstall: pandas
+2026-12-09T12:51:36.2917334Z     Found existing installation: pandas 3.1.2
+2026-12-09T12:51:36.3888174Z     Uninstalling pandas-3.1.2:
+2026-12-09T12:51:36.4031788Z       Successfully uninstalled pandas-3.1.2
+2026-12-09T12:51:45.5366245Z 
+2026-12-09T12:51:45.5386948Z Successfully installed PyYAML-6.0.4 arch-9.0.0 cloudpickle-3.1.3 formulaic-1.2.2 fredapi-0.5.2 interface-meta-2.0.1 joblib-1.6.0 mysql-connector-python-26.10.0 narwhals-2.31.0 numpy-1.26.2 packaging-26.4 pandas-2.1.4 pandas-datareader-0.11.1 patsy-1.0.3 pymysql-1.2.4 python-dotenv-1.0.0 redis-8.2.0 requests-2.31.0 scikit-learn-1.9.1 scipy-1.16.3 statsmodels-0.15.0 threadpoolctl-3.8.0 wrapt-2.5.2
+2026-12-09T12:51:45.6353321Z ##[group]Run if python -c "import importlib.util, sys; sys.exit(0 if importlib.util.find_spec('tools.run_ueps_pickers') else 1)" 2>/dev/null; then
+2026-12-09T12:51:45.6354401Z [36;1mif python -c "import importlib.util, sys; sys.exit(0 if importlib.util.find_spec('tools.run_ueps_pickers') else 1)" 2>/dev/null; then[0m
+2026-12-09T12:51:45.6355291Z [36;1m  echo "module_exists=true" >> "$GITHUB_OUTPUT"[0m
+2026-12-09T12:51:45.6355601Z [36;1melse[0m
+2026-12-09T12:51:45.6355852Z [36;1m  echo "module_exists=false" >> "$GITHUB_OUTPUT"[0m
+2026-12-09T12:51:45.6356261Z [36;1m  echo "::warning::tools.run_ueps_pickers not found — skipping"[0m
+2026-12-09T12:51:45.6356621Z [36;1mfi[0m
+2026-12-09T12:51:45.6388307Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:51:45.6388560Z env:
+2026-12-09T12:51:45.6388838Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:45.6389285Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:51:45.6389753Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:45.6390139Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:45.6390521Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:45.6390909Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:51:45.6391244Z ##[endgroup]
+2026-12-09T12:51:45.6703255Z ##[group]Run python -m tools.run_ueps_pickers --skip-active-sync
+2026-12-09T12:51:45.6703785Z [36;1mpython -m tools.run_ueps_pickers --skip-active-sync[0m
+2026-12-09T12:51:45.6733165Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:51:45.6733425Z env:
+2026-12-09T12:51:45.6733695Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:45.6734156Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:51:45.6734603Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:45.6734994Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:45.6735414Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:51:45.6735825Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:51:45.6736365Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:51:45.6736882Z   UEPS_LONG_HORIZON_GATE_BYPASS_ENABLED: 1
+2026-12-09T12:51:45.6737188Z ##[endgroup]
+2026-12-09T12:51:45.7847280Z 2026-12-09 12:51:45,784 INFO __main__: Fetching market caps for 51 tickers…
+2026-12-09T12:51:48.0606569Z 2026-12-09 12:51:48,060 INFO alpha_engine.equity_price_failover: fetch_market_cap(AAPL) <- $5145118638080 via _adapter_yfinance_marketcap
+2026-12-09T12:51:48.0669272Z 2026-12-09 12:51:48,066 INFO alpha_engine.equity_price_failover: fetch_market_cap(AMZN) <- $2805252227072 via _adapter_yfinance_marketcap
+2026-12-09T12:51:48.0678202Z 2026-12-09 12:51:48,067 INFO alpha_engine.equity_price_failover: fetch_market_cap(GOOG) <- $3443057491968 via _adapter_yfinance_marketcap
+2026-12-09T12:51:48.0684986Z 2026-12-09 12:51:48,068 INFO alpha_engine.equity_price_failover: fetch_market_cap(GOOGL) <- $3498257416192 via _adapter_yfinance_marketcap
+2026-12-09T12:51:48.0691399Z 2026-12-09 12:51:48,068 INFO alpha_engine.equity_price_failover: fetch_market_cap(META) <- $1688703991808 via _adapter_yfinance_marketcap
+2026-12-09T12:51:48.0857471Z 2026-12-09 12:51:48,085 INFO alpha_engine.equity_price_failover: fetch_market_cap(MSFT) <- $3541403697152 via _adapter_yfinance_marketcap
+2026-12-09T12:51:48.1154072Z 2026-12-09 12:51:48,115 INFO alpha_engine.equity_price_failover: fetch_market_cap(NVDA) <- $3135729303552 via _adapter_yfinance_marketcap
+2026-12-09T12:51:48.1290802Z 2026-12-09 12:51:48,128 INFO alpha_engine.equity_price_failover: fetch_market_cap(TSLA) <- $1441570881536 via _adapter_yfinance_marketcap
+2026-12-09T12:51:49.7500559Z 2026-12-09 12:51:49,749 INFO alpha_engine.equity_price_failover: fetch_market_cap(GS) <- $232544616448 via _adapter_yfinance_marketcap
+2026-12-09T12:51:49.7962050Z 2026-12-09 12:51:49,795 INFO alpha_engine.equity_price_failover: fetch_market_cap(V) <- $816231546880 via _adapter_yfinance_marketcap
+2026-12-09T12:51:49.9669353Z 2026-12-09 12:51:49,966 INFO alpha_engine.equity_price_failover: fetch_market_cap(MA) <- $590160855040 via _adapter_yfinance_marketcap
+2026-12-09T12:51:50.1162185Z 2026-12-09 12:51:50,116 INFO alpha_engine.equity_price_failover: fetch_market_cap(NFLX) <- $244162134016 via _adapter_yfinance_marketcap
+2026-12-09T12:51:50.1909393Z 2026-12-09 12:51:50,190 INFO alpha_engine.equity_price_failover: fetch_market_cap(JPM) <- $827302084608 via _adapter_yfinance_marketcap
+2026-12-09T12:51:50.1927412Z 2026-12-09 12:51:50,192 INFO alpha_engine.equity_price_failover: fetch_market_cap(BA) <- $129898389504 via _adapter_yfinance_marketcap
+2026-12-09T12:51:50.2362235Z 2026-12-09 12:51:50,236 INFO alpha_engine.equity_price_failover: fetch_market_cap(DIS) <- $227287531520 via _adapter_yfinance_marketcap
+2026-12-09T12:51:50.2635631Z 2026-12-09 12:51:50,263 INFO alpha_engine.equity_price_failover: fetch_market_cap(AMD) <- $693406269440 via _adapter_yfinance_marketcap
+2026-12-09T12:51:51.2752099Z 2026-12-09 12:51:51,274 INFO alpha_engine.equity_price_failover: fetch_market_cap(LLY) <- $1268509966336 via _adapter_yfinance_marketcap
+2026-12-09T12:51:51.7393351Z 2026-12-09 12:51:51,739 INFO alpha_engine.equity_price_failover: fetch_market_cap(ABBV) <- $514217246720 via _adapter_yfinance_marketcap
+2026-12-09T12:51:51.8968070Z 2026-12-09 12:51:51,896 INFO alpha_engine.equity_price_failover: fetch_market_cap(PFE) <- $163756802048 via _adapter_yfinance_marketcap
+2026-12-09T12:51:51.9842547Z 2026-12-09 12:51:51,983 INFO alpha_engine.equity_price_failover: fetch_market_cap(HD) <- $347681652736 via _adapter_yfinance_marketcap
+2026-12-09T12:51:52.1048532Z 2026-12-09 12:51:52,104 INFO alpha_engine.equity_price_failover: fetch_market_cap(JNJ) <- $644773969920 via _adapter_yfinance_marketcap
+2026-12-09T12:51:52.2185418Z 2026-12-09 12:51:52,218 INFO alpha_engine.equity_price_failover: fetch_market_cap(TMO) <- $264603926528 via _adapter_yfinance_marketcap
+2026-12-09T12:51:52.4290198Z 2026-12-09 12:51:52,428 INFO alpha_engine.equity_price_failover: fetch_market_cap(PYPL) <- $47438897152 via _adapter_yfinance_marketcap
+2026-12-09T12:51:52.4916218Z 2026-12-09 12:51:52,491 INFO alpha_engine.equity_price_failover: fetch_market_cap(AVGO) <- $1489563549696 via _adapter_yfinance_marketcap
+2026-12-09T12:51:54.0581070Z 2026-12-09 12:51:54,057 INFO alpha_engine.equity_price_failover: fetch_market_cap(ORCL) <- $302978859008 via _adapter_yfinance_marketcap
+2026-12-09T12:51:54.0627834Z 2026-12-09 12:51:54,062 INFO alpha_engine.equity_price_failover: fetch_market_cap(WMT) <- $1000181923840 via _adapter_yfinance_marketcap
+2026-12-09T12:51:54.1252940Z 2026-12-09 12:51:54,124 INFO alpha_engine.equity_price_failover: fetch_market_cap(COST) <- $481176420352 via _adapter_yfinance_marketcap
+2026-12-09T12:51:54.1992185Z 2026-12-09 12:51:54,198 INFO alpha_engine.equity_price_failover: fetch_market_cap(KO) <- $417499643904 via _adapter_yfinance_marketcap
+2026-12-09T12:51:54.2816357Z 2026-12-09 12:51:54,281 INFO alpha_engine.equity_price_failover: fetch_market_cap(MRK) <- $354625617920 via _adapter_yfinance_marketcap
+2026-12-09T12:51:54.2821731Z 2026-12-09 12:51:54,282 INFO alpha_engine.equity_price_failover: fetch_market_cap(CVX) <- $414543839232 via _adapter_yfinance_marketcap
+2026-12-09T12:51:54.4725227Z 2026-12-09 12:51:54,472 INFO alpha_engine.equity_price_failover: fetch_market_cap(PEP) <- $186831814656 via _adapter_yfinance_marketcap
+2026-12-09T12:51:54.4817933Z 2026-12-09 12:51:54,481 INFO alpha_engine.equity_price_failover: fetch_market_cap(XOM) <- $663852679168 via _adapter_yfinance_marketcap
+2026-12-09T12:51:55.9662608Z 2026-12-09 12:51:55,965 INFO alpha_engine.equity_price_failover: fetch_market_cap(ACN) <- $148836302848 via _adapter_yfinance_marketcap
+2026-12-09T12:51:56.1350530Z 2026-12-09 12:51:56,134 INFO alpha_engine.equity_price_failover: fetch_market_cap(CRM) <- $145970479104 via _adapter_yfinance_marketcap
+2026-12-09T12:51:56.1386582Z 2026-12-09 12:51:56,138 INFO alpha_engine.equity_price_failover: fetch_market_cap(QCOM) <- $167668989952 via _adapter_yfinance_marketcap
+2026-12-09T12:51:56.1394234Z 2026-12-09 12:51:56,139 INFO alpha_engine.equity_price_failover: fetch_market_cap(INTC) <- $294185238528 via _adapter_yfinance_marketcap
+2026-12-09T12:51:56.2072590Z 2026-12-09 12:51:56,207 INFO alpha_engine.equity_price_failover: fetch_market_cap(ADBE) <- $85849735168 via _adapter_yfinance_marketcap
+2026-12-09T12:51:56.3250226Z 2026-12-09 12:51:56,324 INFO alpha_engine.equity_price_failover: fetch_market_cap(TXN) <- $252355952640 via _adapter_yfinance_marketcap
+2026-12-09T12:51:56.4006828Z 2026-12-09 12:51:56,400 INFO alpha_engine.equity_price_failover: fetch_market_cap(IBM) <- $270484127744 via _adapter_yfinance_marketcap
+2026-12-09T12:51:56.4023184Z 2026-12-09 12:51:56,402 INFO alpha_engine.equity_price_failover: fetch_market_cap(CSCO) <- $461305872384 via _adapter_yfinance_marketcap
+2026-12-09T12:51:58.6199595Z 2026-12-09 12:51:58,619 INFO alpha_engine.equity_price_failover: fetch_market_cap(T) <- $154197868544 via _adapter_yfinance_marketcap
+2026-12-09T12:51:58.6499624Z 2026-12-09 12:51:58,649 INFO alpha_engine.equity_price_failover: fetch_market_cap(UNH) <- $323983835136 via _adapter_yfinance_marketcap
+2026-12-09T12:52:07.4585236Z 2026-12-09 12:52:07,458 INFO alpha_engine.equity_price_failover: fetch_market_cap(BMY) <- $126896857088 via _adapter_yfinance_marketcap
+2026-12-09T12:52:07.5914161Z 2026-12-09 12:52:07,591 INFO alpha_engine.equity_price_failover: fetch_market_cap(CMCSA) <- $96977977344 via _adapter_yfinance_marketcap
+2026-12-09T12:52:07.7166982Z 2026-12-09 12:52:07,716 INFO alpha_engine.equity_price_failover: fetch_market_cap(VZ) <- $203209654272 via _adapter_yfinance_marketcap
+2026-12-09T12:52:17.5093357Z 2026-12-09 12:52:17,509 INFO alpha_engine.equity_price_failover: fetch_market_cap(LIN) <- $237529956352 via _adapter_yfinance_marketcap
+2026-12-09T12:52:17.5744742Z 2026-12-09 12:52:17,574 INFO alpha_engine.equity_price_failover: fetch_market_cap(DHR) <- $165765922816 via _adapter_yfinance_marketcap
+2026-12-09T12:52:18.1810611Z 2026-12-09 12:52:18,180 INFO alpha_engine.equity_price_failover: fetch_market_cap(MDT) <- $114913247232 via _adapter_yfinance_marketcap
+2026-12-09T12:52:29.5799048Z 2026-12-09 12:52:29,579 INFO alpha_engine.equity_price_failover: fetch_market_cap(MCD) <- $199984119808 via _adapter_yfinance_marketcap
+2026-12-09T12:52:30.0015236Z 2026-12-09 12:52:30,001 INFO alpha_engine.equity_price_failover: fetch_market_cap(ABT) <- $186478149632 via _adapter_yfinance_marketcap
+2026-12-09T12:52:31.1743249Z 2026-12-09 12:52:31,173 INFO alpha_engine.equity_price_failover: fetch_market_cap(NKE) <- $51064918016 via _adapter_yfinance_marketcap
+2026-12-09T12:52:31.1756213Z 2026-12-09 12:52:31,175 INFO __main__: Building screener inputs…
+2026-12-09T12:52:41.4190664Z 2026-12-09 12:52:41,418 INFO alpha_engine.equity_price_failover: fetch_quote(AAPL) <- yfinance @ 354.04998779296875
+2026-12-09T12:52:52.4355730Z 2026-12-09 12:52:52,435 INFO alpha_engine.equity_price_failover: fetch_quote(MSFT) <- yfinance @ 476.8800048828125
+2026-12-09T12:53:03.4469828Z 2026-12-09 12:53:03,446 INFO alpha_engine.equity_price_failover: fetch_quote(GOOGL) <- yfinance @ 284.54998779296875
+2026-12-09T12:53:03.9813350Z 2026-12-09 12:53:03,980 INFO alpha_engine.value_screener_runner: Skipping GOOG — CIK 1652044 already in universe (mirror share class)
+2026-12-09T12:53:14.4006755Z 2026-12-09 12:53:14,400 INFO alpha_engine.equity_price_failover: fetch_quote(AMZN) <- yfinance @ 259.42999267578125
+2026-12-09T12:53:25.2117880Z 2026-12-09 12:53:25,211 INFO alpha_engine.equity_price_failover: fetch_quote(TSLA) <- yfinance @ 364.70001220703125
+2026-12-09T12:53:35.9927385Z 2026-12-09 12:53:35,992 INFO alpha_engine.equity_price_failover: fetch_quote(META) <- yfinance @ 660.6199951171875
+2026-12-09T12:53:46.6687071Z 2026-12-09 12:53:46,668 INFO alpha_engine.equity_price_failover: fetch_quote(NVDA) <- yfinance @ 129.86000061035156
+2026-12-09T12:53:57.6449832Z 2026-12-09 12:53:57,644 INFO alpha_engine.equity_price_failover: fetch_quote(AMD) <- yfinance @ 418.9599914550781
+2026-12-09T12:54:08.7147390Z 2026-12-09 12:54:08,714 INFO alpha_engine.equity_price_failover: fetch_quote(NFLX) <- yfinance @ 59.459999084472656
+2026-12-09T12:54:19.7040991Z 2026-12-09 12:54:19,703 INFO alpha_engine.equity_price_failover: fetch_quote(DIS) <- yfinance @ 133.07000732421875
+2026-12-09T12:54:30.9527200Z 2026-12-09 12:54:30,952 INFO alpha_engine.equity_price_failover: fetch_quote(BA) <- yfinance @ 163.9199981689453
+2026-12-09T12:54:42.3143645Z 2026-12-09 12:54:42,314 INFO alpha_engine.equity_price_failover: fetch_quote(JPM) <- yfinance @ 311.5299987792969
+2026-12-09T12:54:43.1992578Z 2026-12-09 12:54:43,198 INFO alpha_engine.value_screener_runner: Skipping GS — incomplete fundamentals
+2026-12-09T12:54:53.5248888Z 2026-12-09 12:54:53,524 INFO alpha_engine.equity_price_failover: fetch_quote(V) <- yfinance @ 437.4700012207031
+2026-12-09T12:55:04.4607400Z 2026-12-09 12:55:04,460 INFO alpha_engine.equity_price_failover: fetch_quote(MA) <- yfinance @ 677.4299926757812
+2026-12-09T12:55:15.2488536Z 2026-12-09 12:55:15,248 INFO alpha_engine.equity_price_failover: fetch_quote(PYPL) <- yfinance @ 57.11000061035156
+2026-12-09T12:55:26.0459183Z 2026-12-09 12:55:26,045 INFO alpha_engine.equity_price_failover: fetch_quote(JNJ) <- yfinance @ 267.8399963378906
+2026-12-09T12:55:37.4685017Z 2026-12-09 12:55:37,468 INFO alpha_engine.equity_price_failover: fetch_quote(PFE) <- yfinance @ 28.729999542236328
+2026-12-09T12:55:48.7800658Z 2026-12-09 12:55:48,779 INFO alpha_engine.equity_price_failover: fetch_quote(ABBV) <- yfinance @ 290.9100036621094
+2026-12-09T12:55:59.5902153Z 2026-12-09 12:55:59,589 INFO alpha_engine.equity_price_failover: fetch_quote(AVGO) <- yfinance @ 312.0400085449219
+2026-12-09T12:56:10.4449378Z 2026-12-09 12:56:10,444 INFO alpha_engine.equity_price_failover: fetch_quote(HD) <- yfinance @ 348.42999267578125
+2026-12-09T12:56:31.5401945Z 2026-12-09 12:56:31,539 ERROR yfinance: Failed to get ticker 'LLY' reason: Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+2026-12-09T12:57:01.5432597Z 2026-12-09 12:57:01,542 WARNING alpha_engine.equity_price_failover: fetch_quote(LLY): ALL 7 sources failed
+2026-12-09T12:57:01.5434071Z 2026-12-09 12:57:01,543 INFO alpha_engine.value_screener_runner: Skipping LLY — no current price
+2026-12-09T12:57:21.6873953Z 2026-12-09 12:57:21,686 ERROR yfinance: Failed to get ticker 'TMO' reason: Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+2026-12-09T12:58:06.4188658Z 2026-12-09 12:58:06,418 WARNING alpha_engine.equity_price_failover: fetch_quote(TMO): ALL 7 sources failed
+2026-12-09T12:58:06.4190387Z 2026-12-09 12:58:06,418 INFO alpha_engine.value_screener_runner: Skipping TMO — no current price
+2026-12-09T12:58:20.0442097Z 2026-12-09 12:58:20,043 INFO alpha_engine.equity_price_failover: fetch_quote(ORCL) <- yfinance @ 97.18000030517578
+2026-12-09T12:58:37.2537757Z 2026-12-09 12:58:37,253 INFO alpha_engine.equity_price_failover: fetch_quote(KO) <- yfinance @ 97.05000305175781
+2026-12-09T12:58:49.7283512Z 2026-12-09 12:58:49,728 INFO alpha_engine.equity_price_failover: fetch_quote(PEP) <- yfinance @ 137.10000610351562
+2026-12-09T12:59:01.3258100Z 2026-12-09 12:59:01,325 INFO alpha_engine.equity_price_failover: fetch_quote(WMT) <- yfinance @ 126.30999755859375
+2026-12-09T12:59:12.9753463Z 2026-12-09 12:59:12,975 INFO alpha_engine.equity_price_failover: fetch_quote(COST) <- yfinance @ 1085.8599853515625
+2026-12-09T12:59:24.1716612Z 2026-12-09 12:59:24,171 INFO alpha_engine.equity_price_failover: fetch_quote(CVX) <- yfinance @ 212.4499969482422
+2026-12-09T12:59:35.7933702Z 2026-12-09 12:59:35,793 INFO alpha_engine.equity_price_failover: fetch_quote(XOM) <- yfinance @ 162.74000549316406
+2026-12-09T12:59:47.4760975Z 2026-12-09 12:59:47,475 INFO alpha_engine.equity_price_failover: fetch_quote(MRK) <- yfinance @ 143.85000610351562
+2026-12-09T12:59:59.2580707Z 2026-12-09 12:59:59,257 INFO alpha_engine.equity_price_failover: fetch_quote(TXN) <- yfinance @ 276.1700134277344
+2026-12-09T13:00:11.4539600Z 2026-12-09 13:00:11,453 INFO alpha_engine.equity_price_failover: fetch_quote(QCOM) <- yfinance @ 156.6999969482422
+2026-12-09T13:00:22.8886672Z 2026-12-09 13:00:22,888 INFO alpha_engine.equity_price_failover: fetch_quote(ADBE) <- yfinance @ 220.5800018310547
+2026-12-09T13:00:34.2519817Z 2026-12-09 13:00:34,251 INFO alpha_engine.equity_price_failover: fetch_quote(CRM) <- yfinance @ 183.3800048828125
+2026-12-09T13:00:45.6383536Z 2026-12-09 13:00:45,638 INFO alpha_engine.equity_price_failover: fetch_quote(INTC) <- yfinance @ 55.349998474121094
+2026-12-09T13:00:56.9990360Z 2026-12-09 13:00:56,998 INFO alpha_engine.equity_price_failover: fetch_quote(CSCO) <- yfinance @ 117.01000213623047
+2026-12-09T13:01:08.2158635Z 2026-12-09 13:01:08,215 INFO alpha_engine.equity_price_failover: fetch_quote(IBM) <- yfinance @ 286.19000244140625
+2026-12-09T13:01:19.7352037Z 2026-12-09 13:01:19,734 INFO alpha_engine.equity_price_failover: fetch_quote(ACN) <- yfinance @ 251.9499969482422
+2026-12-09T13:01:30.9388557Z 2026-12-09 13:01:30,938 INFO alpha_engine.equity_price_failover: fetch_quote(BMY) <- yfinance @ 62.08000183105469
+2026-12-09T13:01:42.3445318Z 2026-12-09 13:01:42,344 INFO alpha_engine.equity_price_failover: fetch_quote(LIN) <- yfinance @ 517.4000244140625
+2026-12-09T13:01:53.4960160Z 2026-12-09 13:01:53,495 INFO alpha_engine.equity_price_failover: fetch_quote(DHR) <- yfinance @ 235.6199951171875
+2026-12-09T13:02:04.7641374Z 2026-12-09 13:02:04,763 INFO alpha_engine.equity_price_failover: fetch_quote(MDT) <- yfinance @ 93.69999694824219
+2026-12-09T13:02:16.4221411Z 2026-12-09 13:02:16,421 INFO alpha_engine.equity_price_failover: fetch_quote(UNH) <- yfinance @ 361.5799865722656
+2026-12-09T13:02:27.8303224Z 2026-12-09 13:02:27,829 INFO alpha_engine.equity_price_failover: fetch_quote(T) <- yfinance @ 22.889999389648438
+2026-12-09T13:02:39.3327737Z 2026-12-09 13:02:39,332 INFO alpha_engine.equity_price_failover: fetch_quote(VZ) <- yfinance @ 49.029998779296875
+2026-12-09T13:02:50.5168797Z 2026-12-09 13:02:50,516 INFO alpha_engine.equity_price_failover: fetch_quote(CMCSA) <- yfinance @ 27.309999465942383
+2026-12-09T13:03:01.9651861Z 2026-12-09 13:03:01,964 INFO alpha_engine.equity_price_failover: fetch_quote(MCD) <- yfinance @ 283.3500061035156
+2026-12-09T13:03:13.5726552Z 2026-12-09 13:03:13,572 INFO alpha_engine.equity_price_failover: fetch_quote(NKE) <- yfinance @ 34.380001068115234
+2026-12-09T13:03:24.9370841Z 2026-12-09 13:03:24,936 INFO alpha_engine.equity_price_failover: fetch_quote(ABT) <- yfinance @ 107.66999816894531
+2026-12-09T13:03:25.9521946Z 2026-12-09 13:03:25,951 INFO __main__: Built 47 screener inputs (filtered from 51 universe).
+2026-12-09T13:03:25.9523766Z 2026-12-09 13:03:25,952 INFO __main__: Fetching prior-year fundamentals for Beneish M + full Piotroski…
+2026-12-09T13:03:48.8766637Z 2026-12-09 13:03:48,876 INFO __main__: Got prior-year records for 47/47 tickers.
+2026-12-09T13:03:48.8860674Z 2026-12-09 13:03:48,885 INFO __main__: Wrote audit_dashboard/data/ueps_picks.json (long=22 short=0 swing=0)
+2026-12-09T13:03:48.8864004Z 2026-12-09 13:03:48,885 INFO __main__: Skipping active_picks sync (--skip-active-sync)
+2026-12-09T13:03:48.8883912Z {
+2026-12-09T13:03:48.8884269Z   "n_long": 22,
+2026-12-09T13:03:48.8884621Z   "n_short": 0,
+2026-12-09T13:03:48.8884887Z   "n_swing": 0
+2026-12-09T13:03:48.8885079Z }
+2026-12-09T13:03:49.0255554Z ##[group]Run git config user.name "github-actions[bot]"
+2026-12-09T13:03:49.0256032Z [36;1mgit config user.name "github-actions[bot]"[0m
+2026-12-09T13:03:49.0256472Z [36;1mgit config user.email "github-actions[bot]@users.noreply.github.com"[0m
+2026-12-09T13:03:49.0256983Z [36;1m# Stage only ueps_picks.json — it is now registered directly in[0m
+2026-12-09T13:03:49.0257454Z [36;1m# JSON_PICK_SOURCES so the dashboard reads it without relying on[0m
+2026-12-09T13:03:49.0257910Z [36;1m# the racy active_picks.json sync path (B28 fix 2026-05-01).[0m
+2026-12-09T13:03:49.0258322Z [36;1mgit add audit_dashboard/data/ueps_picks.json[0m
+2026-12-09T13:03:49.0258662Z [36;1mif git diff --cached --quiet; then[0m
+2026-12-09T13:03:49.0259240Z [36;1m  echo "No changes to commit"[0m
+2026-12-09T13:03:49.0259499Z [36;1m  exit 0[0m
+2026-12-09T13:03:49.0259699Z [36;1mfi[0m
+2026-12-09T13:03:49.0259984Z [36;1mbash .github/scripts/assert_no_conflict_markers.sh || exit 1[0m
+2026-12-09T13:03:49.0260414Z [36;1mTS=$(date -u +"%Y-%m-%d %H:%M UTC")[0m
+2026-12-09T13:03:49.0261050Z [36;1mN_LONG=$(python -c "import json; print(json.load(open('audit_dashboard/data/ueps_picks.json'))['summary']['n_long'])" 2>/dev/null || echo "?")[0m
+2026-12-09T13:03:49.0262025Z [36;1mN_SHORT=$(python -c "import json; print(json.load(open('audit_dashboard/data/ueps_picks.json'))['summary']['n_short'])" 2>/dev/null || echo "?")[0m
+2026-12-09T13:03:49.0263097Z [36;1mgit commit -m "data: ueps picks refresh - long=${N_LONG} short=${N_SHORT} (${TS}) [skip ci]"[0m
+2026-12-09T13:03:49.0263822Z [36;1mgit remote set-url origin "https://x-access-token:${TOKEN_FOR_PUSH}@github.com/${GITHUB_REPOSITORY}.git"[0m
+2026-12-09T13:03:49.0264339Z [36;1mfor i in 1 2 3; do[0m
+2026-12-09T13:03:49.0264636Z [36;1m  if bash .github/scripts/safe_push.sh; then[0m
+2026-12-09T13:03:49.0264935Z [36;1m    exit 0[0m
+2026-12-09T13:03:49.0265134Z [36;1m  fi[0m
+2026-12-09T13:03:49.0265372Z [36;1m  echo "Push attempt $i failed, retrying..."[0m
+2026-12-09T13:03:49.0265688Z [36;1m  sleep 5[0m
+2026-12-09T13:03:49.0265892Z [36;1mdone[0m
+2026-12-09T13:03:49.0266250Z [36;1mecho "::warning::UEPS picks push failed after 3 retries (continue-on-error step)"[0m
+2026-12-09T13:03:49.0266676Z [36;1mexit 1[0m
+2026-12-09T13:03:49.0298916Z shell: /usr/bin/bash -e {0}
+2026-12-09T13:03:49.0299182Z env:
+2026-12-09T13:03:49.0299464Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T13:03:49.0299910Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T13:03:49.0300357Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T13:03:49.0300746Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T13:03:49.0301159Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T13:03:49.0301572Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T13:03:49.0302881Z   TOKEN_FOR_PUSH: ***
+2026-12-09T13:03:49.0303144Z ##[endgroup]
+2026-12-09T13:03:49.5684309Z [main b0e9d552] data: ueps picks refresh - long=22.0 short=0.0 (2026-12-09 13:03 UTC) [skip ci]
+2026-12-09T13:03:49.5685215Z  1 file changed, 252 insertions(+), 252 deletions(-)
+2026-12-09T13:03:49.5967738Z   (remote URL updated with push token)
+2026-12-09T13:03:50.1623813Z   (token auth validated OK)
+2026-12-09T13:03:50.1698000Z   (shallow repo — deepening history for pull/rebase)
+2026-12-09T13:03:50.7004831Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T13:03:50.7005646Z  * branch              main       -> FETCH_HEAD
+2026-12-09T13:03:50.7006199Z    a4748d0c..0c6580da  main       -> origin/main
+2026-12-09T13:03:50.7104164Z === Push attempt 1/8 (budget 270s) ===
+2026-12-09T13:03:53.8776233Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T13:03:53.8776841Z  * branch              main       -> FETCH_HEAD
+2026-12-09T13:03:53.8777146Z Rebasing (1/1)
+2026-12-09T13:03:53.8777415Z Successfully rebased and updated refs/heads/main.
+2026-12-09T13:03:54.0650818Z Already up to date.
+2026-12-09T13:03:56.2211867Z remote: 
+2026-12-09T13:03:56.2213413Z remote: GitHub found 164 vulnerabilities on eltonaguiar/findtorontoevents_antigravity.ca's default branch (2 critical, 51 high, 72 moderate, 39 low). To find out more, visit:        
+2026-12-09T13:03:56.2215322Z remote:      https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/security/dependabot        
+2026-12-09T13:03:56.2215907Z remote: 
+2026-12-09T13:03:56.2216494Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca.git
+2026-12-09T13:03:56.2217038Z    0c6580da..08250e62  HEAD -> main
+2026-12-09T13:03:56.2217357Z Pushed successfully on attempt 1
+2026-12-09T13:03:56.2284619Z ##[group]Run actions/upload-artifact@v6
+2026-12-09T13:03:56.2285114Z with:
+2026-12-09T13:03:56.2285324Z   name: ueps_picks_48305666632
+2026-12-09T13:03:56.2285604Z   path: audit_dashboard/data/ueps_picks.json
+2026-12-09T13:03:56.2285902Z   if-no-files-found: warn
+2026-12-09T13:03:56.2286141Z   retention-days: 30
+2026-12-09T13:03:56.2286368Z   compression-level: 6
+2026-12-09T13:03:56.2286591Z   overwrite: false
+2026-12-09T13:03:56.2286813Z   include-hidden-files: false
+2026-12-09T13:03:56.2287054Z env:
+2026-12-09T13:03:56.2287322Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T13:03:56.2287760Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T13:03:56.2288190Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T13:03:56.2288599Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T13:03:56.2289000Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T13:03:56.2289440Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T13:03:56.2289782Z ##[endgroup]
+2026-12-09T13:03:56.3998461Z With the provided path, there will be 1 file uploaded
+2026-12-09T13:03:56.4005192Z Artifact name is valid!
+2026-12-09T13:03:56.4005853Z Root directory input is valid!
+2026-12-09T13:03:56.6147468Z Beginning upload of artifact content to blob storage
+2026-12-09T13:03:56.6910351Z Uploaded bytes 10576
+2026-12-09T13:03:56.7107697Z Finished uploading artifact content to blob storage!
+2026-12-09T13:03:56.7108721Z SHA256 digest of uploaded artifact zip is 598001e4bdcd61da24da3eccd794583b9af6a77a1780e8dcc485512941e9da67
+2026-12-09T13:03:56.7110313Z Finalizing artifact upload
+2026-12-09T13:03:57.1170640Z Artifact ueps_picks_48305666632.zip successfully finalized. Artifact ID 16285877347
+2026-12-09T13:03:57.1171939Z Artifact ueps_picks_48305666632 has been successfully uploaded! Final size is 10576 bytes. Artifact ID is 16285877347
+2026-12-09T13:03:57.1177602Z Artifact download URL: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48305666632/artifacts/16285877347
+2026-12-09T13:03:57.1335269Z ##[group]Run {
+2026-12-09T13:03:57.1335534Z [36;1m{[0m
+2026-12-09T13:03:57.1335756Z [36;1m  echo "## UEPS Pick Runner"[0m
+2026-12-09T13:03:57.1336053Z [36;1m  echo "- module_present: true"[0m
+2026-12-09T13:03:57.1336369Z [36;1m  echo "- pickers_outcome: success"[0m
+2026-12-09T13:03:57.1336719Z [36;1m  echo "- commit_outcome: success"[0m
+2026-12-09T13:03:57.1337037Z [36;1m} >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-09T13:03:57.1369303Z shell: /usr/bin/bash -e {0}
+2026-12-09T13:03:57.1369575Z env:
+2026-12-09T13:03:57.1369871Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T13:03:57.1370330Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T13:03:57.1370793Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T13:03:57.1371194Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T13:03:57.1371603Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T13:03:57.1372076Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T13:03:57.1372538Z ##[endgroup]
+2026-12-09T13:03:57.1509431Z Post job cleanup.
+2026-12-09T13:03:57.2942873Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca --files-from manifest.txt --use-compress-program zstdmt
+2026-12-09T13:03:58.7386650Z Sent 17387015 of 218713607 (7.9%), 16.6 MBs/sec
+2026-12-09T13:03:58.9929114Z Sent 218713607 of 218713607 (100.0%), 166.2 MBs/sec
+2026-12-09T13:03:59.1409301Z Cache saved with key: Linux-pip-ueps-pick-runner-py311-v1
+2026-12-09T13:03:59.1565077Z Post job cleanup.
+2026-12-09T13:03:59.2877989Z Post job cleanup.
+2026-12-09T13:03:59.3742000Z [command]/usr/bin/git version
+2026-12-09T13:03:59.3784367Z git version 2.56.1
+2026-12-09T13:03:59.3821741Z Temporarily overriding HOME='/home/runner/work/_temp/a7cff6c1-2a0a-4851-b913-d77beac5abf3' before making global git config changes
+2026-12-09T13:03:59.3823754Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T13:03:59.3828485Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T13:03:59.3866873Z Removing SSH command configuration
+2026-12-09T13:03:59.3873986Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T13:03:59.3912991Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T13:03:59.4268069Z Removing HTTP extra header
+2026-12-09T13:03:59.4273633Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T13:03:59.4313431Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T13:03:59.4668954Z Removing includeIf entries pointing to credentials config files
+2026-12-09T13:03:59.4675162Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T13:03:59.4707075Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T13:03:59.4709171Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T13:03:59.4710888Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T13:03:59.4711903Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T13:03:59.4717647Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T13:03:59.4745082Z /home/runner/work/_temp/git-credentials-279ec85e-73a4-4893-a920-53a3a64da017.config
+2026-12-09T13:03:59.4756862Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-279ec85e\-73a4\-4893\-a920\-53a3a64da017\.config
+2026-12-09T13:03:59.4804975Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T13:03:59.4833540Z /home/runner/work/_temp/git-credentials-279ec85e-73a4-4893-a920-53a3a64da017.config
+2026-12-09T13:03:59.4843856Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-279ec85e\-73a4\-4893\-a920\-53a3a64da017\.config
+2026-12-09T13:03:59.4882972Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T13:03:59.4910139Z /github/runner_temp/git-credentials-279ec85e-73a4-4893-a920-53a3a64da017.config
+2026-12-09T13:03:59.4918329Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-279ec85e\-73a4\-4893\-a920\-53a3a64da017\.config
+2026-12-09T13:03:59.4955208Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T13:03:59.4982155Z /github/runner_temp/git-credentials-279ec85e-73a4-4893-a920-53a3a64da017.config
+2026-12-09T13:03:59.4989160Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-279ec85e\-73a4\-4893\-a920\-53a3a64da017\.config
+2026-12-09T13:03:59.5027409Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T13:03:59.5379805Z Removing credentials config '/home/runner/work/_temp/git-credentials-279ec85e-73a4-4893-a920-53a3a64da017.config'
+2026-12-09T13:03:59.5525454Z Cleaning up orphan processes

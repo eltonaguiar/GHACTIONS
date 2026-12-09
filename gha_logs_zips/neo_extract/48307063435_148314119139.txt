@@ -1,0 +1,510 @@
+2026-12-09T12:57:37.1700814Z Current runner version: '2.338.2'
+2026-12-09T12:57:37.1738791Z ##[group]Runner Image Provisioner
+2026-12-09T12:57:37.1740154Z Hosted Compute Agent
+2026-12-09T12:57:37.1740911Z Version: 20261111.635
+2026-12-09T12:57:37.1741768Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T12:57:37.1742549Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T12:57:37.1743374Z Worker ID: {a96ff1c6-4ac2-430b-ade9-273febfcdb22}
+2026-12-09T12:57:37.1744138Z Region: northcentralus
+2026-12-09T12:57:37.1744726Z Cloud: Azure
+2026-12-09T12:57:37.1745408Z ##[endgroup]
+2026-12-09T12:57:37.1747575Z ##[group]Operating System
+2026-12-09T12:57:37.1748449Z Ubuntu
+2026-12-09T12:57:37.1749022Z 26.04.1
+2026-12-09T12:57:37.1749573Z LTS
+2026-12-09T12:57:37.1750249Z ##[endgroup]
+2026-12-09T12:57:37.1750823Z ##[group]Runner Image
+2026-12-09T12:57:37.1751497Z Image: ubuntu-26.04
+2026-12-09T12:57:37.1752102Z Version: 20261129.15.1
+2026-12-09T12:57:37.1753505Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T12:57:37.1755107Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T12:57:37.1756432Z ##[endgroup]
+2026-12-09T12:57:37.1758125Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T12:57:37.1760547Z Contents: write
+2026-12-09T12:57:37.1761178Z Metadata: read
+2026-12-09T12:57:37.1761883Z ##[endgroup]
+2026-12-09T12:57:37.1764129Z Secret source: Actions
+2026-12-09T12:57:37.1765262Z Cache mode: write
+2026-12-09T12:57:37.1766632Z Prepare workflow directory
+2026-12-09T12:57:37.2215747Z Prepare all required actions
+2026-12-09T12:57:37.2330782Z Getting action download info
+2026-12-09T12:57:37.5266501Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T12:57:37.6189498Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T12:57:37.6842201Z Download action repository 'actions/upload-artifact@v6' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-09T12:57:38.1596881Z Complete job name: verify
+2026-12-09T12:57:38.2784071Z ##[group]Run actions/checkout@v7
+2026-12-09T12:57:38.2785562Z with:
+2026-12-09T12:57:38.2786586Z   fetch-depth: 1
+2026-12-09T12:57:38.2787768Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:57:38.2798604Z   token: ***
+2026-12-09T12:57:38.2799500Z   ssh-strict: true
+2026-12-09T12:57:38.2800412Z   ssh-user: git
+2026-12-09T12:57:38.2801329Z   persist-credentials: true
+2026-12-09T12:57:38.2802446Z   clean: true
+2026-12-09T12:57:38.2803383Z   sparse-checkout-cone-mode: true
+2026-12-09T12:57:38.2804743Z   fetch-tags: false
+2026-12-09T12:57:38.2805987Z   show-progress: true
+2026-12-09T12:57:38.2807299Z   lfs: false
+2026-12-09T12:57:38.2808342Z   submodules: false
+2026-12-09T12:57:38.2809487Z   set-safe-directory: true
+2026-12-09T12:57:38.2810769Z   allow-unsafe-pr-checkout: false
+2026-12-09T12:57:38.2812317Z ##[endgroup]
+2026-12-09T12:57:38.5501886Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:57:38.5504239Z ##[group]Getting Git version info
+2026-12-09T12:57:38.5505361Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:57:38.5507021Z [command]/usr/bin/git version
+2026-12-09T12:57:38.5525575Z git version 2.56.1
+2026-12-09T12:57:38.5547314Z ##[endgroup]
+2026-12-09T12:57:38.5558533Z Temporarily overriding HOME='/home/runner/work/_temp/67a2b102-5598-4a4c-9907-a53c75723a86' before making global git config changes
+2026-12-09T12:57:38.5560537Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:57:38.5563615Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:57:38.5627106Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:57:38.5630364Z ##[group]Determining repository object format
+2026-12-09T12:57:38.5633247Z ##[endgroup]
+2026-12-09T12:57:38.5635203Z ##[group]Initializing the repository
+2026-12-09T12:57:38.5638262Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:57:38.5741129Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T12:57:38.5742537Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T12:57:38.5743955Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T12:57:38.5744997Z hint: call:
+2026-12-09T12:57:38.5745725Z hint:
+2026-12-09T12:57:38.5747001Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T12:57:38.5747904Z hint:
+2026-12-09T12:57:38.5749109Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T12:57:38.5750981Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T12:57:38.5752513Z hint:
+2026-12-09T12:57:38.5753500Z hint: 	git branch -m <name>
+2026-12-09T12:57:38.5754298Z hint:
+2026-12-09T12:57:38.5755866Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T12:57:38.5758326Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T12:57:38.5763642Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:57:38.5817283Z ##[endgroup]
+2026-12-09T12:57:38.5818444Z ##[group]Disabling automatic garbage collection
+2026-12-09T12:57:38.5820452Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T12:57:38.5854199Z ##[endgroup]
+2026-12-09T12:57:38.5855532Z ##[group]Setting up auth
+2026-12-09T12:57:38.5857080Z Removing SSH command configuration
+2026-12-09T12:57:38.5861094Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:57:38.5895262Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:57:38.6334142Z Removing HTTP extra header
+2026-12-09T12:57:38.6340615Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:57:38.6375934Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:57:38.6648110Z Removing includeIf entries pointing to credentials config files
+2026-12-09T12:57:38.6652254Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:57:38.6694219Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:57:38.6981650Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-44bc26d7-6042-4309-96fb-333f03796f30.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T12:57:38.7022166Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-44bc26d7-6042-4309-96fb-333f03796f30.config
+2026-12-09T12:57:38.7055350Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-44bc26d7-6042-4309-96fb-333f03796f30.config
+2026-12-09T12:57:38.7090363Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-44bc26d7-6042-4309-96fb-333f03796f30.config
+2026-12-09T12:57:38.7121698Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-44bc26d7-6042-4309-96fb-333f03796f30.config
+2026-12-09T12:57:38.7152081Z ##[endgroup]
+2026-12-09T12:57:38.7153697Z ##[group]Fetching the repository
+2026-12-09T12:57:38.7157650Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +90c4e39c7ec6827700f40524073e73d22d8e31bc:refs/remotes/origin/main
+2026-12-09T12:57:58.8018886Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:57:58.8020074Z  * [new ref]           90c4e39c7ec6827700f40524073e73d22d8e31bc -> origin/main
+2026-12-09T12:57:58.8029410Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T12:57:58.8059896Z   origin/main
+2026-12-09T12:57:58.8069937Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T12:57:58.8099179Z 90c4e39c7ec6827700f40524073e73d22d8e31bc
+2026-12-09T12:57:58.8104748Z ##[endgroup]
+2026-12-09T12:57:58.8105624Z ##[group]Determining the checkout info
+2026-12-09T12:57:58.8112345Z ##[endgroup]
+2026-12-09T12:57:58.8122880Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T12:57:58.8175187Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T12:57:58.8219742Z ##[group]Checking out the ref
+2026-12-09T12:57:58.8224732Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T12:57:59.9079368Z Updating files:  17% (9262/53277)
+2026-12-09T12:57:59.9893176Z Updating files:  18% (9590/53277)
+2026-12-09T12:58:00.0689085Z Updating files:  19% (10123/53277)
+2026-12-09T12:58:00.1482289Z Updating files:  20% (10656/53277)
+2026-12-09T12:58:00.2261778Z Updating files:  21% (11189/53277)
+2026-12-09T12:58:00.2940745Z Updating files:  22% (11721/53277)
+2026-12-09T12:58:00.3765792Z Updating files:  23% (12254/53277)
+2026-12-09T12:58:00.4411734Z Updating files:  24% (12787/53277)
+2026-12-09T12:58:00.5683967Z Updating files:  25% (13320/53277)
+2026-12-09T12:58:00.6917476Z Updating files:  26% (13853/53277)
+2026-12-09T12:58:00.7247504Z Updating files:  27% (14385/53277)
+2026-12-09T12:58:00.9878135Z Updating files:  28% (14918/53277)
+2026-12-09T12:58:01.0022254Z Updating files:  28% (15407/53277)
+2026-12-09T12:58:01.2990976Z Updating files:  29% (15451/53277)
+2026-12-09T12:58:01.5408242Z Updating files:  30% (15984/53277)
+2026-12-09T12:58:01.6114735Z Updating files:  31% (16516/53277)
+2026-12-09T12:58:01.7119592Z Updating files:  32% (17049/53277)
+2026-12-09T12:58:01.7486621Z Updating files:  33% (17582/53277)
+2026-12-09T12:58:01.8675894Z Updating files:  34% (18115/53277)
+2026-12-09T12:58:01.9253746Z Updating files:  34% (18374/53277)
+2026-12-09T12:58:02.2589253Z Updating files:  35% (18647/53277)
+2026-12-09T12:58:02.3001581Z Updating files:  36% (19180/53277)
+2026-12-09T12:58:02.3402023Z Updating files:  37% (19713/53277)
+2026-12-09T12:58:02.3897902Z Updating files:  38% (20246/53277)
+2026-12-09T12:58:02.4365910Z Updating files:  39% (20779/53277)
+2026-12-09T12:58:02.4886873Z Updating files:  40% (21311/53277)
+2026-12-09T12:58:02.5107037Z Updating files:  41% (21844/53277)
+2026-12-09T12:58:02.5331861Z Updating files:  42% (22377/53277)
+2026-12-09T12:58:02.6039201Z Updating files:  43% (22910/53277)
+2026-12-09T12:58:02.6813834Z Updating files:  44% (23442/53277)
+2026-12-09T12:58:02.7352896Z Updating files:  45% (23975/53277)
+2026-12-09T12:58:02.7763178Z Updating files:  46% (24508/53277)
+2026-12-09T12:58:02.8199967Z Updating files:  47% (25041/53277)
+2026-12-09T12:58:02.8598126Z Updating files:  48% (25573/53277)
+2026-12-09T12:58:02.8660394Z Updating files:  48% (26029/53277)
+2026-12-09T12:58:02.9088959Z Updating files:  49% (26106/53277)
+2026-12-09T12:58:02.9546336Z Updating files:  50% (26639/53277)
+2026-12-09T12:58:02.9980919Z Updating files:  51% (27172/53277)
+2026-12-09T12:58:03.0427100Z Updating files:  52% (27705/53277)
+2026-12-09T12:58:03.0875093Z Updating files:  53% (28237/53277)
+2026-12-09T12:58:03.1327767Z Updating files:  54% (28770/53277)
+2026-12-09T12:58:03.1762824Z Updating files:  55% (29303/53277)
+2026-12-09T12:58:03.2226646Z Updating files:  56% (29836/53277)
+2026-12-09T12:58:03.2685446Z Updating files:  57% (30368/53277)
+2026-12-09T12:58:03.3115200Z Updating files:  58% (30901/53277)
+2026-12-09T12:58:03.3563841Z Updating files:  59% (31434/53277)
+2026-12-09T12:58:03.3991043Z Updating files:  60% (31967/53277)
+2026-12-09T12:58:03.4441556Z Updating files:  61% (32499/53277)
+2026-12-09T12:58:03.4905542Z Updating files:  62% (33032/53277)
+2026-12-09T12:58:03.5332429Z Updating files:  63% (33565/53277)
+2026-12-09T12:58:03.5636549Z Updating files:  64% (34098/53277)
+2026-12-09T12:58:03.6906919Z Updating files:  65% (34631/53277)
+2026-12-09T12:58:03.8482844Z Updating files:  66% (35163/53277)
+2026-12-09T12:58:03.8597104Z Updating files:  67% (35696/53277)
+2026-12-09T12:58:03.9100064Z Updating files:  67% (35711/53277)
+2026-12-09T12:58:03.9589672Z Updating files:  68% (36229/53277)
+2026-12-09T12:58:04.0036402Z Updating files:  69% (36762/53277)
+2026-12-09T12:58:04.0439541Z Updating files:  70% (37294/53277)
+2026-12-09T12:58:04.0696748Z Updating files:  71% (37827/53277)
+2026-12-09T12:58:04.0896580Z Updating files:  72% (38360/53277)
+2026-12-09T12:58:04.1093264Z Updating files:  73% (38893/53277)
+2026-12-09T12:58:04.1297243Z Updating files:  74% (39425/53277)
+2026-12-09T12:58:04.1493926Z Updating files:  75% (39958/53277)
+2026-12-09T12:58:04.1940777Z Updating files:  76% (40491/53277)
+2026-12-09T12:58:04.2498594Z Updating files:  77% (41024/53277)
+2026-12-09T12:58:04.3006613Z Updating files:  78% (41557/53277)
+2026-12-09T12:58:04.3338446Z Updating files:  79% (42089/53277)
+2026-12-09T12:58:04.3734713Z Updating files:  80% (42622/53277)
+2026-12-09T12:58:04.4043464Z Updating files:  81% (43155/53277)
+2026-12-09T12:58:04.4368268Z Updating files:  82% (43688/53277)
+2026-12-09T12:58:04.4674053Z Updating files:  83% (44220/53277)
+2026-12-09T12:58:04.5032602Z Updating files:  84% (44753/53277)
+2026-12-09T12:58:04.5301934Z Updating files:  85% (45286/53277)
+2026-12-09T12:58:04.5952455Z Updating files:  86% (45819/53277)
+2026-12-09T12:58:04.6145302Z Updating files:  87% (46351/53277)
+2026-12-09T12:58:04.6596709Z Updating files:  88% (46884/53277)
+2026-12-09T12:58:04.7029771Z Updating files:  89% (47417/53277)
+2026-12-09T12:58:04.7365273Z Updating files:  90% (47950/53277)
+2026-12-09T12:58:04.7701967Z Updating files:  91% (48483/53277)
+2026-12-09T12:58:04.8172091Z Updating files:  92% (49015/53277)
+2026-12-09T12:58:04.8597339Z Updating files:  93% (49548/53277)
+2026-12-09T12:58:04.8713876Z Updating files:  93% (49980/53277)
+2026-12-09T12:58:04.9608939Z Updating files:  94% (50081/53277)
+2026-12-09T12:58:05.0007282Z Updating files:  95% (50614/53277)
+2026-12-09T12:58:05.0433232Z Updating files:  96% (51146/53277)
+2026-12-09T12:58:05.0806012Z Updating files:  97% (51679/53277)
+2026-12-09T12:58:05.1178075Z Updating files:  98% (52212/53277)
+2026-12-09T12:58:05.1768160Z Updating files:  99% (52745/53277)
+2026-12-09T12:58:05.1769003Z Updating files: 100% (53277/53277)
+2026-12-09T12:58:05.1769481Z Updating files: 100% (53277/53277), done.
+2026-12-09T12:58:05.2281796Z Switched to a new branch 'main'
+2026-12-09T12:58:05.2286664Z branch 'main' set up to track 'origin/main'.
+2026-12-09T12:58:05.2442885Z ##[endgroup]
+2026-12-09T12:58:05.2501088Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T12:58:05.2532266Z 90c4e39c7ec6827700f40524073e73d22d8e31bc
+2026-12-09T12:58:05.2848854Z ##[group]Run actions/setup-python@v7
+2026-12-09T12:58:05.2849172Z with:
+2026-12-09T12:58:05.2849386Z   python-version: 3.12
+2026-12-09T12:58:05.2849622Z   check-latest: false
+2026-12-09T12:58:05.2852179Z   token: ***
+2026-12-09T12:58:05.2852529Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T12:58:05.2852944Z   update-environment: true
+2026-12-09T12:58:05.2853197Z   allow-prereleases: false
+2026-12-09T12:58:05.2853435Z   freethreaded: false
+2026-12-09T12:58:05.2853655Z ##[endgroup]
+2026-12-09T12:58:05.4060772Z ##[group]Installed versions
+2026-12-09T12:58:05.4173262Z Successfully set up CPython (3.12.16)
+2026-12-09T12:58:05.4174145Z ##[endgroup]
+2026-12-09T12:58:05.4311831Z ##[group]Run python3 tools/provenance_ledger.py --selftest
+2026-12-09T12:58:05.4312523Z [36;1mpython3 tools/provenance_ledger.py --selftest[0m
+2026-12-09T12:58:05.4361273Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:58:05.4361562Z env:
+2026-12-09T12:58:05.4361853Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:05.4362324Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:58:05.4362784Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:05.4363177Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:05.4363594Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:05.4364022Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:58:05.4364381Z ##[endgroup]
+2026-12-09T12:58:05.5332081Z ==============================================================================
+2026-12-09T12:58:05.5333090Z SELFTEST -- prove the chain detects edits, deletions and reordering
+2026-12-09T12:58:05.5333911Z ==============================================================================
+2026-12-09T12:58:05.5334543Z   emitted 3  rejected 0
+2026-12-09T12:58:05.5335026Z   verify clean chain        -> ok=True n=3
+2026-12-09T12:58:05.5335787Z   after editing record 2    -> ok=False index=1 reason=sha256 mismatch: record was modified after write
+2026-12-09T12:58:05.5337115Z   after re-hashing the edit -> ok=True (chain re-linked, so this is the known limitation)
+2026-12-09T12:58:05.5337861Z   after deleting record 2   -> ok=False index=1 reason=seq gap: expected 2, found 3
+2026-12-09T12:58:05.5338586Z   caller-supplied created_at -> rejected 1: caller supplied created_at -- refused
+2026-12-09T12:58:05.5339364Z   LONG with tp<sl            -> rejected 1: LONG requires sl < entry_ref < tp (got 110.0, 100.0, 90.0)
+2026-12-09T12:58:05.5339838Z 
+2026-12-09T12:58:05.5339964Z   ALL SELFTESTS PASSED
+2026-12-09T12:58:05.5340375Z   KNOWN LIMITATION PROVEN, NOT ASSERTED: re-hashing an edit and
+2026-12-09T12:58:05.5340964Z   re-linking the chain is undetectable by verify() alone. That is why
+2026-12-09T12:58:05.5341549Z   chain_head() exposes seq + head_sha256 so the head can be anchored
+2026-12-09T12:58:05.5342129Z   out of band (commit message, external log). An unanchored chain only
+2026-12-09T12:58:05.5342611Z   proves internal consistency.
+2026-12-09T12:58:05.5436534Z ##[group]Run python3 tools/provenance_ledger.py --status
+2026-12-09T12:58:05.5437227Z [36;1mpython3 tools/provenance_ledger.py --status[0m
+2026-12-09T12:58:05.5474275Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:58:05.5474543Z env:
+2026-12-09T12:58:05.5474828Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:05.5475289Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:58:05.5475743Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:05.5476355Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:05.5476776Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:05.5477194Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:58:05.5477531Z ##[endgroup]
+2026-12-09T12:58:05.5927115Z {
+2026-12-09T12:58:05.5927493Z  "generated_utc": "2026-12-09T12:58:05.591920+00:00",
+2026-12-09T12:58:05.5927897Z  "chain_ok": true,
+2026-12-09T12:58:05.5928271Z  "fail_index": null,
+2026-12-09T12:58:05.5928604Z  "fail_reason": "empty ledger (nothing to verify)",
+2026-12-09T12:58:05.5929051Z  "n_records": 0,
+2026-12-09T12:58:05.5929331Z  "head_sha256": null,
+2026-12-09T12:58:05.5929590Z  "first_record_utc": null,
+2026-12-09T12:58:05.5929875Z  "last_record_utc": null,
+2026-12-09T12:58:05.5930137Z  "n_forward": 0,
+2026-12-09T12:58:05.5930374Z  "n_resolved": 0,
+2026-12-09T12:58:05.5930641Z  "pct_forward": null,
+2026-12-09T12:58:05.5930989Z  "note": "no outcomes file supplied -- nothing resolved yet"
+2026-12-09T12:58:05.5931381Z }
+2026-12-09T12:58:05.5931502Z 
+2026-12-09T12:58:05.5931633Z wrote reports/provenance/status.json
+2026-12-09T12:58:05.6034743Z ##[group]Run pip install --quiet --disable-pip-version-check pandas yfinance
+2026-12-09T12:58:05.6035371Z [36;1mpip install --quiet --disable-pip-version-check pandas yfinance[0m
+2026-12-09T12:58:05.6069253Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:58:05.6069526Z env:
+2026-12-09T12:58:05.6069813Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:05.6070264Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:58:05.6070702Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:05.6071112Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:05.6071524Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:05.6071920Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:58:05.6072259Z ##[endgroup]
+2026-12-09T12:58:19.5889874Z ##[group]Run python3 tools/provenance_resolver.py --selftest
+2026-12-09T12:58:19.5890351Z [36;1mpython3 tools/provenance_resolver.py --selftest[0m
+2026-12-09T12:58:19.5923294Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:58:19.5923557Z env:
+2026-12-09T12:58:19.5923836Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:19.5924293Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:58:19.5924742Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:19.5925133Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:19.5925515Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:19.5925903Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:58:19.5926446Z ##[endgroup]
+2026-12-09T12:58:19.9662809Z ==============================================================================
+2026-12-09T12:58:19.9663713Z SELFTEST -- pessimistic tie-break, no-mutation, forward clock
+2026-12-09T12:58:19.9664203Z ==============================================================================
+2026-12-09T12:58:19.9664680Z   bar touches TP and SL together -> outcome=SL (must be SL)
+2026-12-09T12:58:19.9665144Z   bar touches TP only            -> outcome=TP (must be TP)
+2026-12-09T12:58:19.9665605Z   entry price used               -> 100.0 (must be a bar Open)
+2026-12-09T12:58:19.9666310Z   pick file unchanged after resolving -> True
+2026-12-09T12:58:19.9666822Z   edited resolution detected          -> ok=False reason=sha256 mismatch
+2026-12-09T12:58:19.9667270Z   symbol mapping:
+2026-12-09T12:58:19.9667570Z     BTCUSDT    -> BTC-USD    CRYPTO     ok
+2026-12-09T12:58:19.9667919Z     BTC/USDT   -> BTC-USD    CRYPTO     ok
+2026-12-09T12:58:19.9668264Z     BTC-USD    -> BTC-USD    CRYPTO     ok
+2026-12-09T12:58:19.9668600Z     ETHUSDT    -> ETH-USD    CRYPTO     ok
+2026-12-09T12:58:19.9668934Z     BTCUSD     -> BTC-USD    CRYPTO     ok
+2026-12-09T12:58:19.9669279Z     EURUSD     -> EURUSD=X   FOREX      ok
+2026-12-09T12:58:19.9669612Z     EUR/USD    -> EURUSD=X   FOREX      ok
+2026-12-09T12:58:19.9669962Z     GBPJPY     -> GBPJPY=X   FOREX      ok
+2026-12-09T12:58:19.9670306Z     XAUUSD     -> GC=F       COMMODITY  ok
+2026-12-09T12:58:19.9670637Z     WTIUSD     -> CL=F       COMMODITY  ok
+2026-12-09T12:58:19.9670963Z     SPY        -> SPY        EQUITY     ok
+2026-12-09T12:58:19.9671293Z     AAPL       -> AAPL       EQUITY     ok
+2026-12-09T12:58:19.9671618Z     TLT        -> TLT        BOND       ok
+2026-12-09T12:58:19.9671940Z     IEF        -> IEF        BOND       ok
+2026-12-09T12:58:19.9672272Z     BRK.B      -> BRK.B      EQUITY     ok
+2026-12-09T12:58:19.9672600Z     ^GSPC      -> ^GSPC      INDEX      ok
+2026-12-09T12:58:19.9672928Z     CL=F       -> CL=F       FUTURE     ok
+2026-12-09T12:58:19.9673254Z     ALPHAB     -> ALPHAB     EQUITY     ok
+2026-12-09T12:58:19.9673644Z   daily bar spans TP+SL         -> outcome=SL (must be SL)
+2026-12-09T12:58:19.9674058Z   daily bars_held is day-counted -> 2
+2026-12-09T12:58:19.9674541Z   fill gaps above both levels  -> outcome=INVALID_LEVELS (must be INVALID_LEVELS)
+2026-12-09T12:58:19.9675216Z 
+2026-12-09T12:58:19.9675345Z   ALL RESOLVER SELFTESTS PASSED
+2026-12-09T12:58:20.0312034Z ##[group]Run # Resolving needs market data; a network hiccup must not fail the gate.
+2026-12-09T12:58:20.0312671Z [36;1m# Resolving needs market data; a network hiccup must not fail the gate.[0m
+2026-12-09T12:58:20.0313199Z [36;1m# Soft-mask honesty (2026-12-04): emit ::warning, not a notice that[0m
+2026-12-09T12:58:20.0313736Z [36;1m# claims "no data / empty ledger" — that wording was a false-green[0m
+2026-12-09T12:58:20.0314252Z [36;1m# signal when the real cause was a network/API failure with a full ledger.[0m
+2026-12-09T12:58:20.0314762Z [36;1mif ! python3 tools/provenance_resolver.py --resolve; then[0m
+2026-12-09T12:58:20.0315276Z [36;1m  echo "::warning::resolver pass failed (network/API/empty); gate still runs"[0m
+2026-12-09T12:58:20.0315703Z [36;1mfi[0m
+2026-12-09T12:58:20.0349385Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:58:20.0349677Z env:
+2026-12-09T12:58:20.0349989Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.0350513Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:58:20.0350961Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.0351371Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.0351769Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.0352172Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:58:20.0352501Z ##[endgroup]
+2026-12-09T12:58:20.0838519Z BLOCKED: pick ledger is empty. Nothing to resolve.
+2026-12-09T12:58:20.0839406Z It fills the first time alpha_engine/production_scanner.py runs with
+2026-12-09T12:58:20.0840083Z the section-6y provenance hook merged.
+2026-12-09T12:58:20.0917675Z ##[warning]resolver pass failed (network/API/empty); gate still runs
+2026-12-09T12:58:20.0966614Z ##[group]Run python3 tools/provenance_resolver.py --status || true
+2026-12-09T12:58:20.0967232Z [36;1mpython3 tools/provenance_resolver.py --status || true[0m
+2026-12-09T12:58:20.0999714Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:58:20.0999990Z env:
+2026-12-09T12:58:20.1000280Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.1000754Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:58:20.1001202Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.1001595Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.1001996Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.1002400Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:58:20.1002734Z ##[endgroup]
+2026-12-09T12:58:20.1481621Z {
+2026-12-09T12:58:20.1482263Z  "generated_utc": "2026-12-09T12:58:20+00:00",
+2026-12-09T12:58:20.1483053Z  "n_emitted": 0,
+2026-12-09T12:58:20.1483524Z  "n_resolved": 0,
+2026-12-09T12:58:20.1483941Z  "n_open": 0,
+2026-12-09T12:58:20.1484313Z  "n_forward": 0,
+2026-12-09T12:58:20.1484634Z  "pct_forward": null,
+2026-12-09T12:58:20.1485075Z  "resolution_chain_ok": true
+2026-12-09T12:58:20.1485425Z }
+2026-12-09T12:58:20.1485653Z 
+2026-12-09T12:58:20.1486229Z wrote reports/provenance/resolved_status.json
+2026-12-09T12:58:20.1577856Z ##[group]Run python3 tools/provenance_resolver.py --gate
+2026-12-09T12:58:20.1578329Z [36;1mpython3 tools/provenance_resolver.py --gate[0m
+2026-12-09T12:58:20.1611497Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:58:20.1611769Z env:
+2026-12-09T12:58:20.1612060Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.1612511Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:58:20.1612946Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.1613362Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.1613753Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.1614144Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:58:20.1614662Z ##[endgroup]
+2026-12-09T12:58:20.2107954Z GATE: PASS (no picks emitted yet -- nothing to measure)
+2026-12-09T12:58:20.2204473Z ##[group]Run python3 tools/provenance_ledger.py --head
+2026-12-09T12:58:20.2204937Z [36;1mpython3 tools/provenance_ledger.py --head[0m
+2026-12-09T12:58:20.2237517Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:58:20.2237777Z env:
+2026-12-09T12:58:20.2238060Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.2238516Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:58:20.2238971Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.2239376Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.2239771Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.2240168Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:58:20.2240503Z ##[endgroup]
+2026-12-09T12:58:20.2695643Z {
+2026-12-09T12:58:20.2696490Z  "seq": 0,
+2026-12-09T12:58:20.2697231Z  "head_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+2026-12-09T12:58:20.2698009Z  "first_record_utc": null,
+2026-12-09T12:58:20.2698476Z  "last_record_utc": null
+2026-12-09T12:58:20.2698855Z }
+2026-12-09T12:58:20.2825178Z ##[group]Run actions/upload-artifact@v6
+2026-12-09T12:58:20.2825497Z with:
+2026-12-09T12:58:20.2825724Z   name: provenance-status
+2026-12-09T12:58:20.2825978Z   path: reports/provenance/
+2026-12-09T12:58:20.2826559Z   retention-days: 90
+2026-12-09T12:58:20.2826798Z   if-no-files-found: warn
+2026-12-09T12:58:20.2827039Z   compression-level: 6
+2026-12-09T12:58:20.2827260Z   overwrite: false
+2026-12-09T12:58:20.2827485Z   include-hidden-files: false
+2026-12-09T12:58:20.2827726Z env:
+2026-12-09T12:58:20.2827983Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.2828437Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:58:20.2828902Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.2829292Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.2829686Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:20.2830113Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:58:20.2830447Z ##[endgroup]
+2026-12-09T12:58:20.4617344Z With the provided path, there will be 3 files uploaded
+2026-12-09T12:58:20.4618274Z Artifact name is valid!
+2026-12-09T12:58:20.4618715Z Root directory input is valid!
+2026-12-09T12:58:20.7379538Z Beginning upload of artifact content to blob storage
+2026-12-09T12:58:20.8754990Z Uploaded bytes 1474
+2026-12-09T12:58:20.9061661Z Finished uploading artifact content to blob storage!
+2026-12-09T12:58:20.9063109Z SHA256 digest of uploaded artifact zip is 10885fa170886a4f3bf837c4887e2093ebf7f1419dc2da7deeac7b9725a23d8b
+2026-12-09T12:58:20.9064383Z Finalizing artifact upload
+2026-12-09T12:58:21.3044304Z Artifact provenance-status.zip successfully finalized. Artifact ID 16286925633
+2026-12-09T12:58:21.3046025Z Artifact provenance-status has been successfully uploaded! Final size is 1474 bytes. Artifact ID is 16286925633
+2026-12-09T12:58:21.3050621Z Artifact download URL: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48307063435/artifacts/16286925633
+2026-12-09T12:58:21.3193105Z ##[group]Run git config user.name  "github-actions[bot]"
+2026-12-09T12:58:21.3193574Z [36;1mgit config user.name  "github-actions[bot]"[0m
+2026-12-09T12:58:21.3194020Z [36;1mgit config user.email "github-actions[bot]@users.noreply.github.com"[0m
+2026-12-09T12:58:21.3194869Z [36;1mHEAD_SHA=$(python3 -c "import json,os; p='reports/provenance/status.json'; print(json.load(open(p)).get('head_sha256') or 'none') if os.path.exists(p) else 'none'")[0m
+2026-12-09T12:58:21.3195920Z [36;1mN=$(python3 -c "import json,os; p='reports/provenance/status.json'; print(json.load(open(p)).get('n_records') or 0) if os.path.exists(p) else 0")[0m
+2026-12-09T12:58:21.3197524Z [36;1mgit add reports/provenance/ || true[0m
+2026-12-09T12:58:21.3198175Z [36;1mif git diff --cached --quiet; then[0m
+2026-12-09T12:58:21.3198553Z [36;1m  echo "no change to provenance status"[0m
+2026-12-09T12:58:21.3198858Z [36;1melse[0m
+2026-12-09T12:58:21.3199219Z [36;1m  # The head sha goes in the SUBJECT so a silent rewrite of history is[0m
+2026-12-09T12:58:21.3199719Z [36;1m  # detectable by reading the log: the anchored value stops matching.[0m
+2026-12-09T12:58:21.3200251Z [36;1m  git commit -m "chore(provenance): chain n=${N} head=${HEAD_SHA:0:16} [skip ci]"[0m
+2026-12-09T12:58:21.3200789Z [36;1m  # Was a hand-rolled deepen/rebase/sleep loop (5 attempts, no jitter).[0m
+2026-12-09T12:58:21.3201291Z [36;1m  # safe_push.sh now targets GITHUB_REF_NAME and carries shared budget[0m
+2026-12-09T12:58:21.3201782Z [36;1m  # + jitter (updates/2026-12-04-gha-commit-contention-core.md #7).[0m
+2026-12-09T12:58:21.3202200Z [36;1m  bash .github/scripts/safe_push.sh[0m
+2026-12-09T12:58:21.3202489Z [36;1mfi[0m
+2026-12-09T12:58:21.3234855Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:58:21.3235124Z env:
+2026-12-09T12:58:21.3235403Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:21.3235854Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:58:21.3236524Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:21.3236930Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:21.3237332Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:58:21.3237731Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:58:21.3238532Z   TOKEN_FOR_PUSH: ***
+2026-12-09T12:58:21.3238786Z   SAFE_PUSH_BUDGET_SEC: 270
+2026-12-09T12:58:21.3239040Z ##[endgroup]
+2026-12-09T12:58:21.6009967Z [main aec20c93] chore(provenance): chain n=0 head=none [skip ci]
+2026-12-09T12:58:21.6322124Z  2 files changed, 2 insertions(+), 2 deletions(-)
+2026-12-09T12:58:21.6322986Z   (remote URL updated with push token)
+2026-12-09T12:58:22.1761402Z   (token auth validated OK)
+2026-12-09T12:58:22.1839397Z   (shallow repo — deepening history for pull/rebase)
+2026-12-09T12:58:24.0075587Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:58:24.0077026Z  * branch                main       -> FETCH_HEAD
+2026-12-09T12:58:24.0077841Z    90c4e39c7..ecd1f7bc6  main       -> origin/main
+2026-12-09T12:58:24.0174710Z === Push attempt 1/8 (budget 270s) ===
+2026-12-09T12:58:25.2003978Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:58:25.2005183Z  * branch                main       -> FETCH_HEAD
+2026-12-09T12:58:25.2005985Z Rebasing (1/1)
+2026-12-09T12:58:25.2007118Z Successfully rebased and updated refs/heads/main.
+2026-12-09T12:58:27.4073219Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca.git
+2026-12-09T12:58:27.4074066Z    ecd1f7bc6..7f87aa84c  HEAD -> main
+2026-12-09T12:58:27.4077518Z Pushed successfully on attempt 1
+2026-12-09T12:58:27.4176452Z Post job cleanup.
+2026-12-09T12:58:27.5523993Z Post job cleanup.
+2026-12-09T12:58:27.6502362Z [command]/usr/bin/git version
+2026-12-09T12:58:27.6554987Z git version 2.56.1
+2026-12-09T12:58:27.6597559Z Temporarily overriding HOME='/home/runner/work/_temp/f43ad01e-2601-46a9-86f7-cbdf3ced212f' before making global git config changes
+2026-12-09T12:58:27.6599224Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:58:27.6605578Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:58:27.6655206Z Removing SSH command configuration
+2026-12-09T12:58:27.6664292Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:58:27.6718247Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:58:27.7105663Z Removing HTTP extra header
+2026-12-09T12:58:27.7111404Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:58:27.7153185Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:58:27.7512370Z Removing includeIf entries pointing to credentials config files
+2026-12-09T12:58:27.7518885Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:58:27.7551450Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T12:58:27.7552696Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T12:58:27.7553444Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T12:58:27.7553871Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T12:58:27.7560843Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T12:58:27.7586783Z /home/runner/work/_temp/git-credentials-44bc26d7-6042-4309-96fb-333f03796f30.config
+2026-12-09T12:58:27.7596909Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-44bc26d7\-6042\-4309\-96fb\-333f03796f30\.config
+2026-12-09T12:58:27.7637642Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T12:58:27.7667554Z /home/runner/work/_temp/git-credentials-44bc26d7-6042-4309-96fb-333f03796f30.config
+2026-12-09T12:58:27.7676541Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-44bc26d7\-6042\-4309\-96fb\-333f03796f30\.config
+2026-12-09T12:58:27.7713302Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T12:58:27.7739180Z /github/runner_temp/git-credentials-44bc26d7-6042-4309-96fb-333f03796f30.config
+2026-12-09T12:58:27.7748868Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-44bc26d7\-6042\-4309\-96fb\-333f03796f30\.config
+2026-12-09T12:58:27.7785917Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T12:58:27.7813532Z /github/runner_temp/git-credentials-44bc26d7-6042-4309-96fb-333f03796f30.config
+2026-12-09T12:58:27.7821700Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-44bc26d7\-6042\-4309\-96fb\-333f03796f30\.config
+2026-12-09T12:58:27.7857331Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:58:27.8212453Z Removing credentials config '/home/runner/work/_temp/git-credentials-44bc26d7-6042-4309-96fb-333f03796f30.config'
+2026-12-09T12:58:27.8377242Z Cleaning up orphan processes

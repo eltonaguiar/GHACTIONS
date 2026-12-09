@@ -1,0 +1,984 @@
+2026-12-09T10:42:40.5082879Z Current runner version: '2.338.2'
+2026-12-09T10:42:40.5118969Z ##[group]Runner Image Provisioner
+2026-12-09T10:42:40.5120573Z Hosted Compute Agent
+2026-12-09T10:42:40.5121790Z Version: 20261111.635
+2026-12-09T10:42:40.5122790Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T10:42:40.5123616Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T10:42:40.5124304Z Worker ID: {336bcbb9-515b-4f19-8241-47e3d52ab21d}
+2026-12-09T10:42:40.5125131Z Region: centralus
+2026-12-09T10:42:40.5125738Z Cloud: Azure
+2026-12-09T10:42:40.5126434Z ##[endgroup]
+2026-12-09T10:42:40.5128025Z ##[group]Operating System
+2026-12-09T10:42:40.5128680Z Ubuntu
+2026-12-09T10:42:40.5129388Z 26.04.1
+2026-12-09T10:42:40.5129928Z LTS
+2026-12-09T10:42:40.5131297Z ##[endgroup]
+2026-12-09T10:42:40.5131939Z ##[group]Runner Image
+2026-12-09T10:42:40.5132708Z Image: ubuntu-26.04
+2026-12-09T10:42:40.5133334Z Version: 20261129.15.1
+2026-12-09T10:42:40.5134726Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T10:42:40.5136318Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T10:42:40.5137339Z ##[endgroup]
+2026-12-09T10:42:40.5138505Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T10:42:40.5141128Z Contents: write
+2026-12-09T10:42:40.5141810Z Metadata: read
+2026-12-09T10:42:40.5142374Z ##[endgroup]
+2026-12-09T10:42:40.5144592Z Secret source: Actions
+2026-12-09T10:42:40.5145622Z Cache mode: write
+2026-12-09T10:42:40.5146791Z Prepare workflow directory
+2026-12-09T10:42:40.5562453Z Prepare all required actions
+2026-12-09T10:42:40.5671530Z Getting action download info
+2026-12-09T10:42:40.9027025Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T10:42:41.0038662Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T10:42:41.1777690Z Complete job name: enhanced-ml
+2026-12-09T10:42:41.2797232Z ##[group]Run actions/checkout@v7
+2026-12-09T10:42:41.2798279Z with:
+2026-12-09T10:42:41.2799059Z   token: ***
+2026-12-09T10:42:41.2799543Z   fetch-depth: 1
+2026-12-09T10:42:41.2800161Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:42:41.2801104Z   ssh-strict: true
+2026-12-09T10:42:41.2801616Z   ssh-user: git
+2026-12-09T10:42:41.2802122Z   persist-credentials: true
+2026-12-09T10:42:41.2802674Z   clean: true
+2026-12-09T10:42:41.2803200Z   sparse-checkout-cone-mode: true
+2026-12-09T10:42:41.2803796Z   fetch-tags: false
+2026-12-09T10:42:41.2804430Z   show-progress: true
+2026-12-09T10:42:41.2804961Z   lfs: false
+2026-12-09T10:42:41.2805437Z   submodules: false
+2026-12-09T10:42:41.2805947Z   set-safe-directory: true
+2026-12-09T10:42:41.2806518Z   allow-unsafe-pr-checkout: false
+2026-12-09T10:42:41.2807462Z ##[endgroup]
+2026-12-09T10:42:41.5982685Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:42:41.5986500Z ##[group]Getting Git version info
+2026-12-09T10:42:41.5988862Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T10:42:41.5992073Z [command]/usr/bin/git version
+2026-12-09T10:42:41.5993266Z git version 2.56.1
+2026-12-09T10:42:41.5998595Z ##[endgroup]
+2026-12-09T10:42:41.6008554Z Temporarily overriding HOME='/home/runner/work/_temp/89efa065-69cb-47d5-916a-fae356d7cb06' before making global git config changes
+2026-12-09T10:42:41.6012553Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T10:42:41.6016169Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:42:41.6081830Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T10:42:41.6085326Z ##[group]Determining repository object format
+2026-12-09T10:42:41.6087333Z ##[endgroup]
+2026-12-09T10:42:41.6089041Z ##[group]Initializing the repository
+2026-12-09T10:42:41.6092187Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:42:41.6208587Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T10:42:41.6210369Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T10:42:41.6211938Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T10:42:41.6212791Z hint: call:
+2026-12-09T10:42:41.6213264Z hint:
+2026-12-09T10:42:41.6213847Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T10:42:41.6214555Z hint:
+2026-12-09T10:42:41.6215237Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T10:42:41.6216322Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T10:42:41.6217176Z hint:
+2026-12-09T10:42:41.6217691Z hint: 	git branch -m <name>
+2026-12-09T10:42:41.6218288Z hint:
+2026-12-09T10:42:41.6219013Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T10:42:41.6237722Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T10:42:41.6249726Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:42:41.6311798Z ##[endgroup]
+2026-12-09T10:42:41.6313245Z ##[group]Disabling automatic garbage collection
+2026-12-09T10:42:41.6316277Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T10:42:41.6355991Z ##[endgroup]
+2026-12-09T10:42:41.6357884Z ##[group]Setting up auth
+2026-12-09T10:42:41.6359064Z Removing SSH command configuration
+2026-12-09T10:42:41.6363705Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T10:42:41.6399316Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T10:42:41.6849511Z Removing HTTP extra header
+2026-12-09T10:42:41.6855739Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T10:42:41.6896739Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T10:42:41.7181794Z Removing includeIf entries pointing to credentials config files
+2026-12-09T10:42:41.7187714Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T10:42:41.7245077Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T10:42:41.7527333Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-3e45c0cf-870c-4680-b8df-684482c590ea.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T10:42:41.7573126Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-3e45c0cf-870c-4680-b8df-684482c590ea.config
+2026-12-09T10:42:41.7606921Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3e45c0cf-870c-4680-b8df-684482c590ea.config
+2026-12-09T10:42:41.7643717Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3e45c0cf-870c-4680-b8df-684482c590ea.config
+2026-12-09T10:42:41.7685542Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3e45c0cf-870c-4680-b8df-684482c590ea.config
+2026-12-09T10:42:41.7716100Z ##[endgroup]
+2026-12-09T10:42:41.7717935Z ##[group]Fetching the repository
+2026-12-09T10:42:41.7723969Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +df47746635f61c2218948874ca25723086b92455:refs/remotes/origin/main
+2026-12-09T10:43:01.5141094Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:43:01.5141905Z  * [new ref]           df47746635f61c2218948874ca25723086b92455 -> origin/main
+2026-12-09T10:43:01.5150968Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T10:43:01.5180159Z   origin/main
+2026-12-09T10:43:01.5188804Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T10:43:01.5214712Z df47746635f61c2218948874ca25723086b92455
+2026-12-09T10:43:01.5219146Z ##[endgroup]
+2026-12-09T10:43:01.5220152Z ##[group]Determining the checkout info
+2026-12-09T10:43:01.5221764Z ##[endgroup]
+2026-12-09T10:43:01.5225407Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T10:43:01.5282438Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T10:43:01.5313279Z ##[group]Checking out the ref
+2026-12-09T10:43:01.5318264Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T10:43:02.6203022Z Updating files:  17% (9229/53260)
+2026-12-09T10:43:02.7009048Z Updating files:  18% (9587/53260)
+2026-12-09T10:43:02.7787646Z Updating files:  19% (10120/53260)
+2026-12-09T10:43:02.8572115Z Updating files:  20% (10652/53260)
+2026-12-09T10:43:02.9291449Z Updating files:  21% (11185/53260)
+2026-12-09T10:43:02.9964327Z Updating files:  22% (11718/53260)
+2026-12-09T10:43:03.0775045Z Updating files:  23% (12250/53260)
+2026-12-09T10:43:03.1399354Z Updating files:  24% (12783/53260)
+2026-12-09T10:43:03.2663415Z Updating files:  25% (13315/53260)
+2026-12-09T10:43:03.3895333Z Updating files:  26% (13848/53260)
+2026-12-09T10:43:03.4221300Z Updating files:  27% (14381/53260)
+2026-12-09T10:43:03.6854864Z Updating files:  28% (14913/53260)
+2026-12-09T10:43:03.6960198Z Updating files:  28% (15402/53260)
+2026-12-09T10:43:03.9840634Z Updating files:  29% (15446/53260)
+2026-12-09T10:43:04.2308663Z Updating files:  30% (15978/53260)
+2026-12-09T10:43:04.3018596Z Updating files:  31% (16511/53260)
+2026-12-09T10:43:04.4011835Z Updating files:  32% (17044/53260)
+2026-12-09T10:43:04.4381952Z Updating files:  33% (17576/53260)
+2026-12-09T10:43:04.5692410Z Updating files:  34% (18109/53260)
+2026-12-09T10:43:04.6119225Z Updating files:  34% (18421/53260)
+2026-12-09T10:43:05.0177165Z Updating files:  35% (18641/53260)
+2026-12-09T10:43:05.0588945Z Updating files:  36% (19174/53260)
+2026-12-09T10:43:05.0990089Z Updating files:  37% (19707/53260)
+2026-12-09T10:43:05.1498831Z Updating files:  38% (20239/53260)
+2026-12-09T10:43:05.1964188Z Updating files:  39% (20772/53260)
+2026-12-09T10:43:05.2483326Z Updating files:  40% (21304/53260)
+2026-12-09T10:43:05.2704207Z Updating files:  41% (21837/53260)
+2026-12-09T10:43:05.2923214Z Updating files:  42% (22370/53260)
+2026-12-09T10:43:05.3633995Z Updating files:  43% (22902/53260)
+2026-12-09T10:43:05.4359456Z Updating files:  44% (23435/53260)
+2026-12-09T10:43:05.4897527Z Updating files:  45% (23967/53260)
+2026-12-09T10:43:05.5299402Z Updating files:  46% (24500/53260)
+2026-12-09T10:43:05.5692397Z Updating files:  47% (25033/53260)
+2026-12-09T10:43:05.5740286Z Updating files:  47% (25513/53260)
+2026-12-09T10:43:05.6187110Z Updating files:  48% (25565/53260)
+2026-12-09T10:43:05.6605999Z Updating files:  49% (26098/53260)
+2026-12-09T10:43:05.7079693Z Updating files:  50% (26630/53260)
+2026-12-09T10:43:05.7540331Z Updating files:  51% (27163/53260)
+2026-12-09T10:43:05.7982413Z Updating files:  52% (27696/53260)
+2026-12-09T10:43:05.8417731Z Updating files:  53% (28228/53260)
+2026-12-09T10:43:05.8863980Z Updating files:  54% (28761/53260)
+2026-12-09T10:43:05.9305615Z Updating files:  55% (29293/53260)
+2026-12-09T10:43:05.9762256Z Updating files:  56% (29826/53260)
+2026-12-09T10:43:06.0215690Z Updating files:  57% (30359/53260)
+2026-12-09T10:43:06.0646628Z Updating files:  58% (30891/53260)
+2026-12-09T10:43:06.1082030Z Updating files:  59% (31424/53260)
+2026-12-09T10:43:06.1496843Z Updating files:  60% (31956/53260)
+2026-12-09T10:43:06.1938837Z Updating files:  61% (32489/53260)
+2026-12-09T10:43:06.2396799Z Updating files:  62% (33022/53260)
+2026-12-09T10:43:06.2818433Z Updating files:  63% (33554/53260)
+2026-12-09T10:43:06.3109656Z Updating files:  64% (34087/53260)
+2026-12-09T10:43:06.4373960Z Updating files:  65% (34619/53260)
+2026-12-09T10:43:06.5789326Z Updating files:  66% (35152/53260)
+2026-12-09T10:43:06.5967183Z Updating files:  66% (35583/53260)
+2026-12-09T10:43:06.6626907Z Updating files:  67% (35685/53260)
+2026-12-09T10:43:06.7101264Z Updating files:  68% (36217/53260)
+2026-12-09T10:43:06.7541134Z Updating files:  69% (36750/53260)
+2026-12-09T10:43:06.7933650Z Updating files:  70% (37282/53260)
+2026-12-09T10:43:06.8186818Z Updating files:  71% (37815/53260)
+2026-12-09T10:43:06.8379398Z Updating files:  72% (38348/53260)
+2026-12-09T10:43:06.8571395Z Updating files:  73% (38880/53260)
+2026-12-09T10:43:06.8774373Z Updating files:  74% (39413/53260)
+2026-12-09T10:43:06.8978181Z Updating files:  75% (39945/53260)
+2026-12-09T10:43:06.9416766Z Updating files:  76% (40478/53260)
+2026-12-09T10:43:06.9968575Z Updating files:  77% (41011/53260)
+2026-12-09T10:43:07.0474257Z Updating files:  78% (41543/53260)
+2026-12-09T10:43:07.0794686Z Updating files:  79% (42076/53260)
+2026-12-09T10:43:07.1180557Z Updating files:  80% (42608/53260)
+2026-12-09T10:43:07.1527050Z Updating files:  81% (43141/53260)
+2026-12-09T10:43:07.1854553Z Updating files:  82% (43674/53260)
+2026-12-09T10:43:07.2148712Z Updating files:  83% (44206/53260)
+2026-12-09T10:43:07.2419504Z Updating files:  84% (44739/53260)
+2026-12-09T10:43:07.2686851Z Updating files:  85% (45271/53260)
+2026-12-09T10:43:07.3334570Z Updating files:  86% (45804/53260)
+2026-12-09T10:43:07.3518643Z Updating files:  87% (46337/53260)
+2026-12-09T10:43:07.3961623Z Updating files:  88% (46869/53260)
+2026-12-09T10:43:07.4394636Z Updating files:  89% (47402/53260)
+2026-12-09T10:43:07.4733120Z Updating files:  90% (47934/53260)
+2026-12-09T10:43:07.5069030Z Updating files:  91% (48467/53260)
+2026-12-09T10:43:07.5465853Z Updating files:  92% (49000/53260)
+2026-12-09T10:43:07.5692075Z Updating files:  93% (49532/53260)
+2026-12-09T10:43:07.5929724Z Updating files:  93% (49816/53260)
+2026-12-09T10:43:07.6800090Z Updating files:  94% (50065/53260)
+2026-12-09T10:43:07.7195827Z Updating files:  95% (50597/53260)
+2026-12-09T10:43:07.7619299Z Updating files:  96% (51130/53260)
+2026-12-09T10:43:07.7990118Z Updating files:  97% (51663/53260)
+2026-12-09T10:43:07.8353928Z Updating files:  98% (52195/53260)
+2026-12-09T10:43:07.8932486Z Updating files:  99% (52728/53260)
+2026-12-09T10:43:07.8933320Z Updating files: 100% (53260/53260)
+2026-12-09T10:43:07.8933907Z Updating files: 100% (53260/53260), done.
+2026-12-09T10:43:07.9436928Z Switched to a new branch 'main'
+2026-12-09T10:43:07.9438328Z branch 'main' set up to track 'origin/main'.
+2026-12-09T10:43:07.9579517Z ##[endgroup]
+2026-12-09T10:43:07.9629424Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T10:43:07.9657204Z df47746635f61c2218948874ca25723086b92455
+2026-12-09T10:43:07.9952940Z ##[group]Run actions/setup-python@v7
+2026-12-09T10:43:07.9953266Z with:
+2026-12-09T10:43:07.9953491Z   update-environment: true
+2026-12-09T10:43:07.9953746Z   python-version: 3.11
+2026-12-09T10:43:07.9954029Z   cache: pip
+2026-12-09T10:43:07.9954241Z   check-latest: false
+2026-12-09T10:43:07.9956953Z   token: ***
+2026-12-09T10:43:07.9957330Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T10:43:07.9957755Z   allow-prereleases: false
+2026-12-09T10:43:07.9958014Z   freethreaded: false
+2026-12-09T10:43:07.9958243Z ##[endgroup]
+2026-12-09T10:43:08.1153558Z ##[group]Installed versions
+2026-12-09T10:43:08.1260234Z Successfully set up CPython (3.11.18)
+2026-12-09T10:43:08.1261366Z ##[endgroup]
+2026-12-09T10:43:11.2826282Z [command]/opt/hostedtoolcache/Python/3.11.18/x64/bin/pip cache dir
+2026-12-09T10:43:11.5842606Z /home/runner/.cache/pip
+2026-12-09T10:43:11.7642884Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-9dd13e729c5b29af751ece6bc76a03cac23ed6720bf1814e1d4858a6eac75ef5
+2026-12-09T10:43:12.9477829Z Received 92274688 of 121083357 (76.2%), 87.9 MBs/sec
+2026-12-09T10:43:13.1425749Z Received 121083357 of 121083357 (100.0%), 96.6 MBs/sec
+2026-12-09T10:43:13.1426418Z Cache Size: ~115 MB (121083357 B)
+2026-12-09T10:43:13.1477018Z [command]/usr/bin/tar -xf /home/runner/work/_temp/bfce7302-3ccd-45d8-bbb8-a5c8845fb981/cache.tzst -P -C /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca --use-compress-program unzstd
+2026-12-09T10:43:13.3818199Z Cache restored successfully
+2026-12-09T10:43:13.3875937Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-9dd13e729c5b29af751ece6bc76a03cac23ed6720bf1814e1d4858a6eac75ef5
+2026-12-09T10:43:13.5208349Z ##[group]Run # yfinance is not optional here: the SPX/VIX external-feature fetch in
+2026-12-09T10:43:13.5209464Z [36;1m# yfinance is not optional here: the SPX/VIX external-feature fetch in[0m
+2026-12-09T10:43:13.5210376Z [36;1m# the pipeline imports it, and without it every run logged[0m
+2026-12-09T10:43:13.5211443Z [36;1m# "[external] SPX/VIX fetch failed: No module named 'yfinance'" and then[0m
+2026-12-09T10:43:13.5212338Z [36;1m# exited 1 with "trained 0 models — failing critical train path"[0m
+2026-12-09T10:43:13.5213195Z [36;1m# (runs 47520860716, 2026-12-05 and daily before it). It is already a[0m
+2026-12-09T10:43:13.5213986Z [36;1m# requirements.txt dependency (yfinance>=0.2.50).[0m
+2026-12-09T10:43:13.5214577Z [36;1mpip install requests pandas numpy scikit-learn xgboost lightgbm \[0m
+2026-12-09T10:43:13.5215059Z [36;1m          joblib scipy pyarrow pytz yfinance[0m
+2026-12-09T10:43:13.5265744Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:43:13.5266202Z env:
+2026-12-09T10:43:13.5266739Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:13.5267499Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:43:13.5268290Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:13.5268981Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:13.5269699Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:13.5270208Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:43:13.5270576Z ##[endgroup]
+2026-12-09T10:43:15.8640316Z Collecting requests
+2026-12-09T10:43:15.8658879Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-09T10:43:16.0158643Z Collecting pandas
+2026-12-09T10:43:16.0177829Z   Using cached pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-09T10:43:16.2247873Z Collecting numpy
+2026-12-09T10:43:16.2265550Z   Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-09T10:43:16.3098910Z Collecting scikit-learn
+2026-12-09T10:43:16.3117643Z   Using cached scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+2026-12-09T10:43:16.3659078Z Collecting xgboost
+2026-12-09T10:43:16.4258601Z   Downloading xgboost-3.2.0-py3-none-manylinux_2_28_x86_64.whl.metadata (2.1 kB)
+2026-12-09T10:43:16.4577898Z Collecting lightgbm
+2026-12-09T10:43:16.4740024Z   Downloading lightgbm-4.7.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+2026-12-09T10:43:16.5096764Z Collecting joblib
+2026-12-09T10:43:16.5113490Z   Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+2026-12-09T10:43:16.6447776Z Collecting scipy
+2026-12-09T10:43:16.6464139Z   Using cached scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-09T10:43:16.7588340Z Collecting pyarrow
+2026-12-09T10:43:16.7749045Z   Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+2026-12-09T10:43:16.8177486Z Collecting pytz
+2026-12-09T10:43:16.8192795Z   Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+2026-12-09T10:43:16.8539045Z Collecting yfinance
+2026-12-09T10:43:16.8554615Z   Using cached yfinance-1.8.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-09T10:43:16.9831003Z Collecting charset_normalizer<4,>=2 (from requests)
+2026-12-09T10:43:16.9847611Z   Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-09T10:43:17.0105887Z Collecting idna<4,>=2.5 (from requests)
+2026-12-09T10:43:17.0120443Z   Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T10:43:17.0439374Z Collecting urllib3<3,>=1.26 (from requests)
+2026-12-09T10:43:17.0455062Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T10:43:17.0719435Z Collecting certifi>=2023.5.7 (from requests)
+2026-12-09T10:43:17.0734192Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T10:43:17.0976451Z Collecting python-dateutil>=2.9.0 (from pandas)
+2026-12-09T10:43:17.0990279Z   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-09T10:43:17.1449385Z Collecting narwhals>=2.0.1 (from scikit-learn)
+2026-12-09T10:43:17.1463212Z   Using cached narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+2026-12-09T10:43:17.1683990Z Collecting threadpoolctl>=3.5.0 (from scikit-learn)
+2026-12-09T10:43:17.1697790Z   Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+2026-12-09T10:43:17.1943512Z Collecting nvidia-nccl-cu12 (from xgboost)
+2026-12-09T10:43:17.2102343Z   Downloading nvidia_nccl_cu12-2.32.7-py3-none-manylinux_2_27_x86_64.whl.metadata (2.1 kB)
+2026-12-09T10:43:17.2394037Z Collecting cloudpickle>=3.0 (from joblib)
+2026-12-09T10:43:17.2408344Z   Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-12-09T10:43:17.2676445Z Collecting beautifulsoup4>=4.11.1 (from yfinance)
+2026-12-09T10:43:17.2690432Z   Using cached beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+2026-12-09T10:43:17.3651811Z Collecting curl_cffi>=0.17 (from yfinance)
+2026-12-09T10:43:17.3813392Z   Downloading curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (18 kB)
+2026-12-09T10:43:17.6155627Z Collecting lxml>=4.9.0 (from yfinance)
+2026-12-09T10:43:17.6171411Z   Using cached lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+2026-12-09T10:43:17.6488535Z Collecting peewee>=3.16.2 (from yfinance)
+2026-12-09T10:43:17.6502801Z   Using cached peewee-4.5.3-py3-none-any.whl.metadata (10 kB)
+2026-12-09T10:43:17.6824347Z Collecting platformdirs>=2.0.0 (from yfinance)
+2026-12-09T10:43:17.6989009Z   Downloading platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+2026-12-09T10:43:17.8699122Z Collecting protobuf>=3.19.0 (from yfinance)
+2026-12-09T10:43:17.8715822Z   Using cached protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+2026-12-09T10:43:17.9966894Z Collecting websockets>=13.0 (from yfinance)
+2026-12-09T10:43:17.9983635Z   Using cached websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-12-09T10:43:18.0252105Z Collecting soupsieve>=1.6.1 (from beautifulsoup4>=4.11.1->yfinance)
+2026-12-09T10:43:18.0266290Z   Using cached soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+2026-12-09T10:43:18.0525887Z Collecting typing-extensions>=4.0.0 (from beautifulsoup4>=4.11.1->yfinance)
+2026-12-09T10:43:18.0540529Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-09T10:43:18.1606990Z Collecting cffi>=2.1.1 (from curl_cffi>=0.17->yfinance)
+2026-12-09T10:43:18.1623541Z   Using cached cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-09T10:43:18.1846933Z Collecting pycparser (from cffi>=2.1.1->curl_cffi>=0.17->yfinance)
+2026-12-09T10:43:18.1861733Z   Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-09T10:43:18.2130710Z Collecting tzdata (from python-dateutil>=2.9.0->pandas)
+2026-12-09T10:43:18.2145671Z   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-09T10:43:18.2198569Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-09T10:43:18.2217563Z Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-09T10:43:18.2232814Z Using cached idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T10:43:18.2246804Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T10:43:18.2261245Z Using cached pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+2026-12-09T10:43:18.2322093Z Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-09T10:43:18.2398574Z Using cached scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+2026-12-09T10:43:18.2613646Z Downloading xgboost-3.2.0-py3-none-manylinux_2_28_x86_64.whl (131.7 MB)
+2026-12-09T10:43:18.7775870Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 131.7/131.7 MB 273.8 MB/s  0:00:00
+2026-12-09T10:43:18.7948135Z Downloading lightgbm-4.7.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.5 MB)
+2026-12-09T10:43:18.8072812Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 346.6 MB/s  0:00:00
+2026-12-09T10:43:18.8087885Z Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+2026-12-09T10:43:18.8103524Z Using cached scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-09T10:43:18.8406814Z Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+2026-12-09T10:43:19.0145674Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 324.5 MB/s  0:00:00
+2026-12-09T10:43:19.0161182Z Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+2026-12-09T10:43:19.0177508Z Using cached yfinance-1.8.0-py3-none-any.whl (158 kB)
+2026-12-09T10:43:19.0192470Z Using cached beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+2026-12-09T10:43:19.0206517Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T10:43:19.0221428Z Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-12-09T10:43:19.0382102Z Downloading curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (13.7 MB)
+2026-12-09T10:43:19.0775458Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.7/13.7 MB 370.0 MB/s  0:00:00
+2026-12-09T10:43:19.0790700Z Using cached cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+2026-12-09T10:43:19.0806559Z Using cached lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+2026-12-09T10:43:19.0840904Z Using cached narwhals-2.31.0-py3-none-any.whl (510 kB)
+2026-12-09T10:43:19.0856751Z Using cached peewee-4.5.3-py3-none-any.whl (194 kB)
+2026-12-09T10:43:19.1018919Z Downloading platformdirs-4.14.10-py3-none-any.whl (94 kB)
+2026-12-09T10:43:19.1056312Z Using cached protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+2026-12-09T10:43:19.1071450Z Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-09T10:43:19.1085835Z Using cached soupsieve-4.1.4-py3-none-any.whl (62 kB)
+2026-12-09T10:43:19.1099908Z Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+2026-12-09T10:43:19.1114032Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-09T10:43:19.1128273Z Using cached websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-12-09T10:43:19.1294667Z Downloading nvidia_nccl_cu12-2.32.7-py3-none-manylinux_2_27_x86_64.whl (336.6 MB)
+2026-12-09T10:43:20.5930172Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 336.6/336.6 MB 195.0 MB/s  0:00:01
+2026-12-09T10:43:20.5946372Z Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-09T10:43:20.5960644Z Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-09T10:43:21.2665409Z Installing collected packages: pytz, websockets, urllib3, tzdata, typing-extensions, threadpoolctl, soupsieve, pycparser, pyarrow, protobuf, platformdirs, peewee, nvidia-nccl-cu12, numpy, narwhals, lxml, idna, cloudpickle, charset_normalizer, certifi, scipy, requests, python-dateutil, joblib, cffi, beautifulsoup4, xgboost, scikit-learn, pandas, lightgbm, curl_cffi, yfinance
+2026-12-09T10:43:40.7788265Z 
+2026-12-09T10:43:40.7808436Z Successfully installed beautifulsoup4-4.15.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cloudpickle-3.1.3 curl_cffi-0.17.1 idna-3.21 joblib-1.6.0 lightgbm-4.7.0 lxml-6.2.1 narwhals-2.31.0 numpy-2.4.6 nvidia-nccl-cu12-2.32.7 pandas-3.1.2 peewee-4.5.3 platformdirs-4.14.10 protobuf-7.36.2 pyarrow-26.0.1 pycparser-3.12 python-dateutil-4.0.0 pytz-2026.6 requests-2.34.2 scikit-learn-1.9.1 scipy-1.17.1 soupsieve-4.1.4 threadpoolctl-3.8.0 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 websockets-17.4 xgboost-3.2.0 yfinance-1.8.0
+2026-12-09T10:43:40.9563348Z ##[group]Run # Step 1: resolve the requested mode 
+2026-12-09T10:43:40.9563827Z [36;1m# Step 1: resolve the requested mode [0m
+2026-12-09T10:43:40.9564188Z [36;1mif [ "schedule" = "workflow_dispatch" ]; then[0m
+2026-12-09T10:43:40.9564513Z [36;1m  REQUESTED=""[0m
+2026-12-09T10:43:40.9564817Z [36;1melif [ "$(date -u +%H)" = "02" ]; then[0m
+2026-12-09T10:43:40.9565136Z [36;1m  REQUESTED="train-quick"[0m
+2026-12-09T10:43:40.9565419Z [36;1melse[0m
+2026-12-09T10:43:40.9565647Z [36;1m  REQUESTED="predict"[0m
+2026-12-09T10:43:40.9565910Z [36;1mfi[0m
+2026-12-09T10:43:40.9566144Z [36;1mecho "Requested mode: $REQUESTED"[0m
+2026-12-09T10:43:40.9566447Z [36;1m[0m
+2026-12-09T10:43:40.9566760Z [36;1m# Step 2: if predict, check whether saved models match 65 features [0m
+2026-12-09T10:43:40.9567186Z [36;1mif [ "$REQUESTED" = "predict" ]; then[0m
+2026-12-09T10:43:40.9567503Z [36;1m  python - <<'PYEOF'[0m
+2026-12-09T10:43:40.9567775Z [36;1mimport glob, os, sys[0m
+2026-12-09T10:43:40.9568147Z [36;1mMODELS_DIR = "ml_crypto_predictor/enhanced_models/models"[0m
+2026-12-09T10:43:40.9568623Z [36;1mEXPECTED_FEATURES = 65 # current feature_engine.py output count[0m
+2026-12-09T10:43:40.9569007Z [36;1m[0m
+2026-12-09T10:43:40.9569315Z [36;1mlightgbm_models = glob.glob(f"{MODELS_DIR}/*_lightgbm.joblib")[0m
+2026-12-09T10:43:40.9569723Z [36;1mif not lightgbm_models:[0m
+2026-12-09T10:43:40.9570053Z [36;1m    print("No models found will force train-quick.")[0m
+2026-12-09T10:43:40.9570469Z [36;1m    with open(os.environ["GITHUB_OUTPUT"], "a") as fh:[0m
+2026-12-09T10:43:40.9571108Z [36;1m        fh.write("mode=train-quick\n")[0m
+2026-12-09T10:43:40.9571428Z [36;1m    sys.exit(0)[0m
+2026-12-09T10:43:40.9571665Z [36;1m[0m
+2026-12-09T10:43:40.9571858Z [36;1mtry:[0m
+2026-12-09T10:43:40.9572087Z [36;1m    import joblib, time[0m
+2026-12-09T10:43:40.9572460Z [36;1m    MAX_AGE_DAYS = 7   # ML staleness watchdog hard-fail flip (2026-05-12)[0m
+2026-12-09T10:43:40.9572916Z [36;1m    m = joblib.load(lightgbm_models[0])[0m
+2026-12-09T10:43:40.9573352Z [36;1m    n = getattr(m, "n_features_in_", None) or getattr(m, "n_features_", None)[0m
+2026-12-09T10:43:40.9573813Z [36;1m    # Feature-count check (existing logic)[0m
+2026-12-09T10:43:40.9574205Z [36;1m    feat_stale = (n is not None and n != EXPECTED_FEATURES)[0m
+2026-12-09T10:43:40.9574696Z [36;1m    # Mtime check (new 2026-05-12) — per ml_staleness_audit_2026-05-12.md,[0m
+2026-12-09T10:43:40.9575228Z [36;1m    # the enhanced_ml_crypto family was 44 days stale despite this workflow[0m
+2026-12-09T10:43:40.9575759Z [36;1m    # firing daily; the feature-count gate alone misses the case where the[0m
+2026-12-09T10:43:40.9576281Z [36;1m    # feature schema is stable but models simply aren't being retrained.[0m
+2026-12-09T10:43:40.9576787Z [36;1m    # Now: any .joblib older than MAX_AGE_DAYS forces train-quick.[0m
+2026-12-09T10:43:40.9577171Z [36;1m    now = time.time()[0m
+2026-12-09T10:43:40.9577469Z [36;1m    max_age_sec = MAX_AGE_DAYS * 86400[0m
+2026-12-09T10:43:40.9577881Z [36;1m    oldest_mtime = min(os.path.getmtime(f) for f in lightgbm_models)[0m
+2026-12-09T10:43:40.9578329Z [36;1m    age_days = (now - oldest_mtime) / 86400.0[0m
+2026-12-09T10:43:40.9578705Z [36;1m    mtime_stale = (now - oldest_mtime) > max_age_sec[0m
+2026-12-09T10:43:40.9579254Z [36;1m    if feat_stale or mtime_stale:[0m
+2026-12-09T10:43:40.9579549Z [36;1m        reason = [][0m
+2026-12-09T10:43:40.9579814Z [36;1m        if feat_stale:[0m
+2026-12-09T10:43:40.9580247Z [36;1m            reason.append(f"feature mismatch (model={n}, expected={EXPECTED_FEATURES})")[0m
+2026-12-09T10:43:40.9580715Z [36;1m        if mtime_stale:[0m
+2026-12-09T10:43:40.9581264Z [36;1m            reason.append(f"mtime stale ({age_days:.1f} days old; threshold={MAX_AGE_DAYS}d)")[0m
+2026-12-09T10:43:40.9581778Z [36;1m        print(f"STALE MODELS: {', '.join(reason)}.")[0m
+2026-12-09T10:43:40.9582398Z [36;1m        print("Deleting stale .joblib files so the pipeline retrains fresh.")[0m
+2026-12-09T10:43:40.9582835Z [36;1m        deleted = 0[0m
+2026-12-09T10:43:40.9583143Z [36;1m        for f in glob.glob(f"{MODELS_DIR}/*.joblib"):[0m
+2026-12-09T10:43:40.9583487Z [36;1m            os.remove(f)[0m
+2026-12-09T10:43:40.9583751Z [36;1m            deleted += 1[0m
+2026-12-09T10:43:40.9584126Z [36;1m        print(f"Deleted {deleted} model files. Forcing train-quick.")[0m
+2026-12-09T10:43:40.9584584Z [36;1m        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:[0m
+2026-12-09T10:43:40.9584964Z [36;1m            fh.write("mode=train-quick\n")[0m
+2026-12-09T10:43:40.9585269Z [36;1m    else:[0m
+2026-12-09T10:43:40.9585557Z [36;1m        feat_str = str(n) if n is not None else "unknown"[0m
+2026-12-09T10:43:40.9586086Z [36;1m        print(f"Models compatible ({feat_str} features, age={age_days:.1f}d). Running predict.")[0m
+2026-12-09T10:43:40.9586636Z [36;1m        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:[0m
+2026-12-09T10:43:40.9587006Z [36;1m            fh.write("mode=predict\n")[0m
+2026-12-09T10:43:40.9587321Z [36;1mexcept Exception as e:[0m
+2026-12-09T10:43:40.9587711Z [36;1m    print(f"WARNING: Could not inspect model ({e}). Running predict as-is.")[0m
+2026-12-09T10:43:40.9588258Z [36;1m    with open(os.environ["GITHUB_OUTPUT"], "a") as fh:[0m
+2026-12-09T10:43:40.9588643Z [36;1m        fh.write("mode=predict\n")[0m
+2026-12-09T10:43:40.9588936Z [36;1mPYEOF[0m
+2026-12-09T10:43:40.9589144Z [36;1melse[0m
+2026-12-09T10:43:40.9589536Z [36;1m  # Non-predict modes (train, train-quick, full, regime, status) pass through unchanged[0m
+2026-12-09T10:43:40.9590038Z [36;1m  echo "mode=$REQUESTED" >> $GITHUB_OUTPUT[0m
+2026-12-09T10:43:40.9590346Z [36;1mfi[0m
+2026-12-09T10:43:40.9622501Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:43:40.9622784Z env:
+2026-12-09T10:43:40.9623075Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:40.9623553Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:43:40.9624026Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:40.9624445Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:40.9624857Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:40.9625282Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:43:40.9625651Z ##[endgroup]
+2026-12-09T10:43:40.9710426Z Requested mode: predict
+2026-12-09T10:43:40.9886100Z No models found will force train-quick.
+2026-12-09T10:43:40.9981369Z ##[group]Run echo "Training feedback model from closed trade outcomes..."
+2026-12-09T10:43:40.9981978Z [36;1mecho "Training feedback model from closed trade outcomes..."[0m
+2026-12-09T10:43:40.9982634Z [36;1mmkdir -p ml_crypto_predictor/enhanced_models/models ml_crypto_predictor/enhanced_models/results[0m
+2026-12-09T10:43:40.9983293Z [36;1mif ! python -m ml_crypto_predictor.enhanced_models.feedback_trainer; then[0m
+2026-12-09T10:43:40.9983987Z [36;1m  echo "::warning title=feedback-trainer::feedback training failed (mkdir/data); continuing to main pipeline"[0m
+2026-12-09T10:43:40.9984533Z [36;1mfi[0m
+2026-12-09T10:43:41.0016624Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:43:41.0016913Z env:
+2026-12-09T10:43:41.0017208Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:41.0017871Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:43:41.0018343Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:41.0018795Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:41.0019220Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:41.0019646Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:43:41.0020022Z   PYTHONIOENCODING: utf-8
+2026-12-09T10:43:41.0020489Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:43:41.0021192Z ##[endgroup]
+2026-12-09T10:43:41.0074676Z Training feedback model from closed trade outcomes...
+2026-12-09T10:43:46.8895770Z ======================================================================
+2026-12-09T10:43:46.8896790Z ML FEEDBACK TRAINER — Learning from Closed Trade Outcomes
+2026-12-09T10:43:46.8897351Z Time: 2026-12-09T10:43:41.524730+00:00
+2026-12-09T10:43:46.8897867Z ======================================================================
+2026-12-09T10:43:46.8898238Z 
+2026-12-09T10:43:46.8898473Z [1/5] Collecting closed picks from all systems...
+2026-12-09T10:43:46.8899023Z   Collected 6825 closed trades from 8 systems
+2026-12-09T10:43:46.8899341Z 
+2026-12-09T10:43:46.8899590Z   Overall: 6825 trades, 2574 wins (37.7% WR), avg PnL 0.11%
+2026-12-09T10:43:46.8899980Z 
+2026-12-09T10:43:46.8900139Z [2/5] Building features...
+2026-12-09T10:43:46.8900560Z   Feature matrix: 6825 samples x 33 features
+2026-12-09T10:43:46.8901144Z 
+2026-12-09T10:43:46.8901334Z [3/5] Training outcome prediction model...
+2026-12-09T10:43:46.8901824Z   Training set: 5460 (37.7% win rate)
+2026-12-09T10:43:46.8902270Z   Test set: 1365 (37.7% win rate)
+2026-12-09T10:43:46.8902538Z 
+2026-12-09T10:43:46.8902701Z   === Outcome Model Metrics ===
+2026-12-09T10:43:46.8903121Z   AUC:       0.8356
+2026-12-09T10:43:46.8903502Z   Accuracy:  0.7707
+2026-12-09T10:43:46.8903857Z   Precision: 0.7919
+2026-12-09T10:43:46.8904198Z   Recall:    0.5320
+2026-12-09T10:43:46.8904527Z   F1:        0.6365
+2026-12-09T10:43:46.8904723Z 
+2026-12-09T10:43:46.8904863Z   Top 10 Features:
+2026-12-09T10:43:46.8905225Z     rr_ratio                  0.1516
+2026-12-09T10:43:46.8905668Z     symbol_hist_wr            0.1339
+2026-12-09T10:43:46.8906092Z     system_hist_avg_pnl       0.1160
+2026-12-09T10:43:46.8906558Z     direction_hist_wr         0.1138
+2026-12-09T10:43:46.8906994Z     tf_hist_wr                0.0888
+2026-12-09T10:43:46.8907413Z     sl_pct                    0.0880
+2026-12-09T10:43:46.8907862Z     tpsl_ratio                0.0714
+2026-12-09T10:43:46.8908299Z     system_hist_wr            0.0673
+2026-12-09T10:43:46.8908722Z     direction_code            0.0409
+2026-12-09T10:43:46.8909148Z     source_code               0.0287
+2026-12-09T10:43:46.8909418Z 
+2026-12-09T10:43:46.8909660Z   Classification Report (test set):
+2026-12-09T10:43:46.8910159Z               precision    recall  f1-score   support
+2026-12-09T10:43:46.8910509Z 
+2026-12-09T10:43:46.8910699Z         LOSS       0.76      0.92      0.83       850
+2026-12-09T10:43:46.8911364Z          WIN       0.79      0.53      0.64       515
+2026-12-09T10:43:46.8912096Z 
+2026-12-09T10:43:46.8912310Z     accuracy                           0.77      1365
+2026-12-09T10:43:46.8912817Z    macro avg       0.78      0.72      0.73      1365
+2026-12-09T10:43:46.8913339Z weighted avg       0.77      0.77      0.76      1365
+2026-12-09T10:43:46.8913683Z 
+2026-12-09T10:43:46.8913690Z 
+2026-12-09T10:43:46.8914633Z   Model saved to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/ml_crypto_predictor/enhanced_models/models/outcome_feedback_model.joblib
+2026-12-09T10:43:46.8916706Z   Historical stats saved to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/ml_crypto_predictor/enhanced_models/feedback_data/historical_stats.json
+2026-12-09T10:43:46.8917854Z 
+2026-12-09T10:43:46.8918369Z [4/5] Analyzing system performance...
+2026-12-09T10:43:46.8918668Z 
+2026-12-09T10:43:46.8918826Z   === System Performance ===
+2026-12-09T10:43:46.8919339Z     battleground              1494 trades  WR= 63.1%  PnL= +2.38%
+2026-12-09T10:43:46.8919951Z     mercury2                   477 trades  WR= 40.0%  PnL= +0.41%
+2026-12-09T10:43:46.8920594Z     paper_trading               34 trades  WR= 38.2%  PnL= -3.66%
+2026-12-09T10:43:46.8921350Z     kimi                      2528 trades  WR= 34.2%  PnL= -0.40%
+2026-12-09T10:43:46.8921949Z     alpha_engine              2249 trades  WR= 24.9%  PnL= -0.77%
+2026-12-09T10:43:46.8922545Z     system_a                    19 trades  WR=  5.3%  PnL= -3.29%
+2026-12-09T10:43:46.8923136Z     system_b                    19 trades  WR=  5.3%  PnL= -3.38%
+2026-12-09T10:43:46.8923727Z     system_c                     5 trades  WR=  0.0%  PnL= -1.18%
+2026-12-09T10:43:46.8924115Z 
+2026-12-09T10:43:46.8924276Z [5/5] Saving feedback report...
+2026-12-09T10:43:46.8925490Z   Report saved to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/ml_crypto_predictor/enhanced_models/feedback_data/feedback_training_report.json
+2026-12-09T10:43:46.8927628Z   Aggregated data saved to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/ml_crypto_predictor/enhanced_models/feedback_data/aggregated_closed_picks.json
+2026-12-09T10:43:46.8928796Z 
+2026-12-09T10:43:46.8929001Z ======================================================================
+2026-12-09T10:43:46.8929525Z FEEDBACK TRAINING COMPLETE
+2026-12-09T10:43:46.8929909Z   Model AUC: 0.8356
+2026-12-09T10:43:46.8930262Z   Trades used: 6825
+2026-12-09T10:43:46.8930650Z ======================================================================
+2026-12-09T10:43:46.8931154Z 
+2026-12-09T10:43:46.8931304Z Result: success
+2026-12-09T10:43:47.0389950Z ##[group]Run cd /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:43:47.0390965Z [36;1mcd /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca[0m
+2026-12-09T10:43:47.0391551Z [36;1mecho "Running pipeline in mode: train-quick"[0m
+2026-12-09T10:43:47.0391998Z [36;1mpython -m ml_crypto_predictor.enhanced_models.main train-quick[0m
+2026-12-09T10:43:47.0423620Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:43:47.0423908Z env:
+2026-12-09T10:43:47.0424204Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:47.0424681Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:43:47.0425142Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:47.0425555Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:47.0425962Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:43:47.0426402Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:43:47.0426772Z   PYTHONIOENCODING: utf-8
+2026-12-09T10:43:47.0427239Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:43:47.0427753Z ##[endgroup]
+2026-12-09T10:43:47.0479033Z Running pipeline in mode: train-quick
+2026-12-09T10:44:51.7678926Z ======================================================================
+2026-12-09T10:44:51.7679733Z ENHANCED ML CRYPTO PREDICTOR — FULL TRAINING SUITE
+2026-12-09T10:44:51.7680194Z Pairs: 10 | Timeframes: 3 | Variants: 4
+2026-12-09T10:44:51.7680577Z Total models to train: 120
+2026-12-09T10:44:51.7681173Z ======================================================================
+2026-12-09T10:44:51.7681908Z [WARN] Binance funding rates failed (451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex), trying OKX...
+2026-12-09T10:44:51.7682629Z [WARN] Binance geo-blocked, using OKX fallback for BTCUSDT
+2026-12-09T10:44:51.7683133Z [WARN] Binance geo-blocked, using OKX fallback for BTCUSDT
+2026-12-09T10:44:51.7683757Z [WARN] Binance geo-blocked, using OKX fallback for BTCUSDT
+2026-12-09T10:44:51.7685429Z 
+2026-12-09T10:44:51.7685928Z ------------------------------------------------------------
+2026-12-09T10:44:51.7687753Z TIMEFRAME: 1h (style=intraday)
+2026-12-09T10:44:51.7688551Z ------------------------------------------------------------
+2026-12-09T10:44:51.7689542Z   BTCUSDT/1h: 4051 train, 1331 test, positive_rate=0.512
+2026-12-09T10:44:51.7690454Z     [OK] A_xgboost: AUC=0.509 P=0.383 R=1.000 WR=38.3% Sharpe=1.63
+2026-12-09T10:44:51.7691609Z     [OK] B_lightgbm: AUC=0.503 P=0.372 R=0.827 WR=37.2% Sharpe=1.26
+2026-12-09T10:44:51.7692582Z     [OK] C_random_forest: AUC=0.491 P=0.360 R=0.529 WR=36.0% Sharpe=0.88
+2026-12-09T10:45:29.7619501Z     [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation
+2026-12-09T10:45:29.7620683Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:45:29.7621687Z [WARN] Binance geo-blocked, using OKX fallback for ETHUSDT
+2026-12-09T10:45:29.7622408Z   ETHUSDT/1h: 4051 train, 1331 test, positive_rate=0.529
+2026-12-09T10:45:29.7623137Z     [OK] A_xgboost: AUC=0.548 P=0.403 R=1.000 WR=40.3% Sharpe=2.25
+2026-12-09T10:45:29.7623872Z     [OK] B_lightgbm: AUC=0.533 P=0.427 R=0.825 WR=42.7% Sharpe=3.01
+2026-12-09T10:45:29.7624654Z     [OK] C_random_forest: AUC=0.485 P=0.405 R=0.953 WR=40.5% Sharpe=2.32
+2026-12-09T10:46:08.0453337Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:46:08.0454404Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:46:08.0455188Z [WARN] Binance geo-blocked, using OKX fallback for BNBUSDT
+2026-12-09T10:46:08.0455910Z   BNBUSDT/1h: 4051 train, 1331 test, positive_rate=0.500
+2026-12-09T10:46:08.0456610Z     [OK] A_xgboost: AUC=0.507 P=0.403 R=1.000 WR=40.3% Sharpe=2.25
+2026-12-09T10:46:08.0457753Z     [OK] B_lightgbm: AUC=0.485 P=0.404 R=0.578 WR=40.4% Sharpe=2.27
+2026-12-09T10:46:08.0458508Z     [OK] C_random_forest: AUC=0.502 P=0.403 R=0.688 WR=40.3% Sharpe=2.26
+2026-12-09T10:46:45.5690078Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:46:45.5691201Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:46:45.5691973Z [WARN] Binance geo-blocked, using OKX fallback for SOLUSDT
+2026-12-09T10:46:45.5692640Z   SOLUSDT/1h: 4051 train, 1331 test, positive_rate=0.494
+2026-12-09T10:46:45.5693317Z     [OK] A_xgboost: AUC=0.465 P=0.379 R=1.000 WR=37.9% Sharpe=1.51
+2026-12-09T10:46:45.5694030Z     [OK] B_lightgbm: AUC=0.477 P=0.417 R=0.125 WR=41.7% Sharpe=2.70
+2026-12-09T10:46:45.5694829Z     [OK] C_random_forest: AUC=0.490 P=0.364 R=0.210 WR=36.4% Sharpe=1.02
+2026-12-09T10:47:23.6007678Z     [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation
+2026-12-09T10:47:23.6008532Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:47:23.6009056Z [WARN] Binance geo-blocked, using OKX fallback for XRPUSDT
+2026-12-09T10:47:23.6009539Z   XRPUSDT/1h: 4051 train, 1331 test, positive_rate=0.462
+2026-12-09T10:47:23.6010027Z     [OK] A_xgboost: AUC=0.523 P=0.394 R=1.000 WR=39.4% Sharpe=1.98
+2026-12-09T10:47:23.6010517Z     [OK] B_lightgbm: AUC=0.560 P=0.607 R=0.032 WR=60.7% Sharpe=8.90
+2026-12-09T10:47:23.6011316Z     [OK] C_random_forest: AUC=0.520 P=0.551 R=0.072 WR=55.1% Sharpe=6.94
+2026-12-09T10:48:01.5072061Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:48:01.5072811Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:48:01.5073312Z [WARN] Binance geo-blocked, using OKX fallback for TRXUSDT
+2026-12-09T10:48:01.5073765Z   TRXUSDT/1h: 4051 train, 1331 test, positive_rate=0.520
+2026-12-09T10:48:01.5074229Z     [OK] A_xgboost: AUC=0.491 P=0.435 R=1.000 WR=43.5% Sharpe=3.26
+2026-12-09T10:48:01.5074722Z     [OK] B_lightgbm: AUC=0.557 P=0.471 R=0.670 WR=47.1% Sharpe=4.39
+2026-12-09T10:48:01.5075207Z     [OK] C_random_forest: AUC=0.545 P=0.445 R=0.903 WR=44.5% Sharpe=3.57
+2026-12-09T10:48:39.9592397Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:48:39.9593140Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:48:39.9593688Z [WARN] Binance geo-blocked, using OKX fallback for ADAUSDT
+2026-12-09T10:48:39.9594214Z   ADAUSDT/1h: 4051 train, 1331 test, positive_rate=0.458
+2026-12-09T10:48:39.9594736Z     [OK] A_xgboost: AUC=0.542 P=0.373 R=1.000 WR=37.3% Sharpe=1.29
+2026-12-09T10:48:39.9595258Z     [OK] B_lightgbm: AUC=0.576 P=0.000 R=0.000 WR=0.0% Sharpe=0.00
+2026-12-09T10:48:39.9595799Z     [OK] C_random_forest: AUC=0.561 P=0.000 R=0.000 WR=0.0% Sharpe=0.00
+2026-12-09T10:49:18.2649677Z     [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation
+2026-12-09T10:49:18.2651035Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:49:18.2651834Z [WARN] Binance geo-blocked, using OKX fallback for AVAXUSDT
+2026-12-09T10:49:18.2652593Z   AVAXUSDT/1h: 4051 train, 1331 test, positive_rate=0.476
+2026-12-09T10:49:18.2653334Z     [OK] A_xgboost: AUC=0.469 P=0.376 R=1.000 WR=37.6% Sharpe=1.39
+2026-12-09T10:49:18.2654087Z     [OK] B_lightgbm: AUC=0.454 P=0.000 R=0.000 WR=0.0% Sharpe=0.00
+2026-12-09T10:49:18.2654874Z     [OK] C_random_forest: AUC=0.506 P=0.000 R=0.000 WR=0.0% Sharpe=0.00
+2026-12-09T10:49:44.9420560Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:49:44.9421750Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:49:44.9422379Z [WARN] Binance geo-blocked, using OKX fallback for TAOUSDT
+2026-12-09T10:49:44.9422862Z   TAOUSDT/1h: 2466 train, 803 test, positive_rate=0.481
+2026-12-09T10:49:44.9423337Z     [OK] A_xgboost: AUC=0.594 P=0.392 R=1.000 WR=39.2% Sharpe=1.92
+2026-12-09T10:49:44.9424155Z     [OK] B_lightgbm: AUC=0.625 P=0.533 R=0.381 WR=53.3% Sharpe=6.36
+2026-12-09T10:49:44.9424700Z     [OK] C_random_forest: AUC=0.613 P=0.486 R=0.502 WR=48.6% Sharpe=4.85
+2026-12-09T10:50:23.6959214Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:50:23.6960380Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:50:23.6961545Z [WARN] Binance geo-blocked, using OKX fallback for LINKUSDT
+2026-12-09T10:50:23.6962278Z   LINKUSDT/1h: 4051 train, 1331 test, positive_rate=0.503
+2026-12-09T10:50:23.6962997Z     [OK] A_xgboost: AUC=0.512 P=0.390 R=1.000 WR=39.0% Sharpe=1.84
+2026-12-09T10:50:23.6963717Z     [OK] B_lightgbm: AUC=0.555 P=0.437 R=0.595 WR=43.7% Sharpe=3.32
+2026-12-09T10:50:23.6964452Z     [OK] C_random_forest: AUC=0.491 P=0.364 R=0.601 WR=36.5% Sharpe=1.03
+2026-12-09T10:51:02.2883251Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:51:02.2884279Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:51:02.2884782Z 
+2026-12-09T10:51:02.2885047Z ------------------------------------------------------------
+2026-12-09T10:51:02.2885703Z TIMEFRAME: 4h (style=swing)
+2026-12-09T10:51:02.2886231Z ------------------------------------------------------------
+2026-12-09T10:51:02.2886919Z [WARN] Binance geo-blocked, using OKX fallback for BTCUSDT
+2026-12-09T10:51:02.2887630Z   BTCUSDT/4h: 4051 train, 1331 test, positive_rate=0.496
+2026-12-09T10:51:02.2888308Z     [OK] A_xgboost: AUC=0.458 P=0.434 R=1.000 WR=43.4% Sharpe=3.23
+2026-12-09T10:51:02.2888900Z     [OK] B_lightgbm: AUC=0.557 P=0.479 R=0.318 WR=47.9% Sharpe=4.63
+2026-12-09T10:51:02.2889641Z     [OK] C_random_forest: AUC=0.535 P=0.465 R=0.510 WR=46.5% Sharpe=4.20
+2026-12-09T10:51:40.2972860Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:51:40.2973568Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:51:40.2974204Z [WARN] Binance geo-blocked, using OKX fallback for ETHUSDT
+2026-12-09T10:51:40.2974870Z   ETHUSDT/4h: 4051 train, 1331 test, positive_rate=0.491
+2026-12-09T10:51:40.2975870Z     [OK] A_xgboost: AUC=0.593 P=0.442 R=1.000 WR=44.2% Sharpe=3.47
+2026-12-09T10:51:40.2976535Z     [OK] B_lightgbm: AUC=0.645 P=0.544 R=0.616 WR=54.4% Sharpe=6.73
+2026-12-09T10:51:40.2977224Z     [OK] C_random_forest: AUC=0.523 P=0.452 R=0.536 WR=45.2% Sharpe=3.78
+2026-12-09T10:52:18.1058394Z     [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation
+2026-12-09T10:52:18.1059424Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:52:18.1060156Z [WARN] Binance geo-blocked, using OKX fallback for BNBUSDT
+2026-12-09T10:52:18.1061066Z   BNBUSDT/4h: 4051 train, 1331 test, positive_rate=0.506
+2026-12-09T10:52:18.1061798Z     [OK] A_xgboost: AUC=0.495 P=0.469 R=1.000 WR=46.9% Sharpe=4.31
+2026-12-09T10:52:18.1062543Z     [OK] B_lightgbm: AUC=0.508 P=0.476 R=0.982 WR=47.6% Sharpe=4.52
+2026-12-09T10:52:18.1063080Z     [OK] C_random_forest: AUC=0.479 P=0.472 R=0.982 WR=47.1% Sharpe=4.40
+2026-12-09T10:52:56.8481847Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:52:56.8482840Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:52:56.8483616Z [WARN] Binance geo-blocked, using OKX fallback for SOLUSDT
+2026-12-09T10:52:56.8484329Z   SOLUSDT/4h: 4051 train, 1331 test, positive_rate=0.476
+2026-12-09T10:52:56.8485038Z     [OK] A_xgboost: AUC=0.546 P=0.440 R=1.000 WR=44.0% Sharpe=3.42
+2026-12-09T10:52:56.8485755Z     [OK] B_lightgbm: AUC=0.547 P=0.000 R=0.000 WR=0.0% Sharpe=0.00
+2026-12-09T10:52:56.8486501Z     [OK] C_random_forest: AUC=0.556 P=0.549 R=0.295 WR=54.9% Sharpe=6.89
+2026-12-09T10:53:34.5390943Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:53:34.5392379Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:53:34.5393350Z [WARN] Binance geo-blocked, using OKX fallback for XRPUSDT
+2026-12-09T10:53:34.5394160Z   XRPUSDT/4h: 4051 train, 1331 test, positive_rate=0.461
+2026-12-09T10:53:34.5394868Z     [OK] A_xgboost: AUC=0.527 P=0.416 R=1.000 WR=41.6% Sharpe=2.67
+2026-12-09T10:53:34.5395356Z     [OK] B_lightgbm: AUC=0.545 P=0.310 R=0.023 WR=30.9% Sharpe=-0.82
+2026-12-09T10:53:34.5395823Z     [OK] C_random_forest: AUC=0.531 P=0.571 R=0.022 WR=57.1% Sharpe=7.64
+2026-12-09T10:54:12.9767670Z     [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation
+2026-12-09T10:54:12.9769398Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:54:12.9770582Z [WARN] Binance geo-blocked, using OKX fallback for TRXUSDT
+2026-12-09T10:54:12.9771714Z   TRXUSDT/4h: 4051 train, 1331 test, positive_rate=0.527
+2026-12-09T10:54:12.9772450Z     [OK] A_xgboost: AUC=0.543 P=0.490 R=1.000 WR=49.0% Sharpe=4.97
+2026-12-09T10:54:12.9773217Z     [OK] B_lightgbm: AUC=0.585 P=0.542 R=0.641 WR=54.2% Sharpe=6.65
+2026-12-09T10:54:12.9773969Z     [OK] C_random_forest: AUC=0.565 P=0.511 R=0.844 WR=51.1% Sharpe=5.63
+2026-12-09T10:54:50.8780169Z     [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation
+2026-12-09T10:54:50.8781651Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:54:50.8782521Z [WARN] Binance geo-blocked, using OKX fallback for ADAUSDT
+2026-12-09T10:54:50.8783249Z   ADAUSDT/4h: 4051 train, 1331 test, positive_rate=0.445
+2026-12-09T10:54:50.8783796Z     [OK] A_xgboost: AUC=0.487 P=0.388 R=1.000 WR=38.8% Sharpe=1.77
+2026-12-09T10:54:50.8784455Z     [OK] B_lightgbm: AUC=0.535 P=0.000 R=0.000 WR=0.0% Sharpe=0.00
+2026-12-09T10:54:50.8785043Z     [OK] C_random_forest: AUC=0.522 P=0.818 R=0.052 WR=81.8% Sharpe=10.00
+2026-12-09T10:55:28.7957563Z     [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation
+2026-12-09T10:55:28.7958768Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:55:28.7959544Z [WARN] Binance geo-blocked, using OKX fallback for AVAXUSDT
+2026-12-09T10:55:28.7960666Z   AVAXUSDT/4h: 4051 train, 1331 test, positive_rate=0.470
+2026-12-09T10:55:28.7961631Z     [OK] A_xgboost: AUC=0.472 P=0.424 R=1.000 WR=42.5% Sharpe=2.93
+2026-12-09T10:55:28.7962311Z     [OK] B_lightgbm: AUC=0.530 P=0.000 R=0.000 WR=0.0% Sharpe=0.00
+2026-12-09T10:55:28.7962844Z     [OK] C_random_forest: AUC=0.468 P=0.379 R=0.158 WR=37.9% Sharpe=1.49
+2026-12-09T10:55:38.3166916Z     [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation
+2026-12-09T10:55:38.3167834Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:55:38.3168341Z [WARN] Binance geo-blocked, using OKX fallback for TAOUSDT
+2026-12-09T10:55:38.3168777Z   TAOUSDT/4h: 280 train, 74 test, positive_rate=0.325
+2026-12-09T10:55:38.3169244Z     [OK] A_xgboost: AUC=0.751 P=0.342 R=0.722 WR=34.2% Sharpe=0.29
+2026-12-09T10:55:38.3169719Z     [OK] B_lightgbm: AUC=0.724 P=0.000 R=0.000 WR=0.0% Sharpe=0.00
+2026-12-09T10:55:38.3170200Z     [OK] C_random_forest: AUC=0.739 P=0.294 R=0.556 WR=29.4% Sharpe=-1.37
+2026-12-09T10:56:16.3448683Z     [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation
+2026-12-09T10:56:16.3449828Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:56:16.3450625Z [WARN] Binance geo-blocked, using OKX fallback for LINKUSDT
+2026-12-09T10:56:16.3451568Z   LINKUSDT/4h: 4051 train, 1331 test, positive_rate=0.474
+2026-12-09T10:56:16.3452273Z     [OK] A_xgboost: AUC=0.508 P=0.440 R=1.000 WR=44.0% Sharpe=3.42
+2026-12-09T10:56:16.3453017Z     [OK] B_lightgbm: AUC=0.525 P=0.534 R=0.160 WR=53.4% Sharpe=6.39
+2026-12-09T10:56:16.3453756Z     [OK] C_random_forest: AUC=0.550 P=0.574 R=0.186 WR=57.4% Sharpe=7.72
+2026-12-09T10:56:32.5370256Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:56:32.5371312Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:56:32.5371713Z 
+2026-12-09T10:56:32.5372259Z ------------------------------------------------------------
+2026-12-09T10:56:32.5372871Z TIMEFRAME: 1d (style=position)
+2026-12-09T10:56:32.5373344Z ------------------------------------------------------------
+2026-12-09T10:56:32.5373791Z [WARN] Binance geo-blocked, using OKX fallback for BTCUSDT
+2026-12-09T10:56:32.5374247Z   BTCUSDT/1d: 1051 train, 331 test, positive_rate=0.524
+2026-12-09T10:56:32.5374699Z     [OK] A_xgboost: AUC=0.488 P=0.411 R=1.000 WR=41.1% Sharpe=2.50
+2026-12-09T10:56:32.5375171Z     [OK] B_lightgbm: AUC=0.536 P=0.411 R=1.000 WR=41.1% Sharpe=2.50
+2026-12-09T10:56:32.5375655Z     [OK] C_random_forest: AUC=0.460 P=0.413 R=0.904 WR=41.3% Sharpe=2.56
+2026-12-09T10:56:48.2692863Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:56:48.2693861Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:56:48.2694617Z [WARN] Binance geo-blocked, using OKX fallback for ETHUSDT
+2026-12-09T10:56:48.2695344Z   ETHUSDT/1d: 1051 train, 331 test, positive_rate=0.513
+2026-12-09T10:56:48.2696077Z     [OK] A_xgboost: AUC=0.407 P=0.393 R=1.000 WR=39.3% Sharpe=1.93
+2026-12-09T10:56:48.2696589Z     [OK] B_lightgbm: AUC=0.467 P=0.393 R=1.000 WR=39.3% Sharpe=1.93
+2026-12-09T10:56:48.2697125Z     [OK] C_random_forest: AUC=0.384 P=0.318 R=0.585 WR=31.8% Sharpe=-0.52
+2026-12-09T10:57:00.8283688Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:57:00.8284348Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:57:00.8284839Z [WARN] Binance geo-blocked, using OKX fallback for BNBUSDT
+2026-12-09T10:57:00.8285284Z   BNBUSDT/1d: 639 train, 193 test, positive_rate=0.540
+2026-12-09T10:57:00.8285724Z     [OK] A_xgboost: AUC=0.571 P=0.435 R=1.000 WR=43.5% Sharpe=3.26
+2026-12-09T10:57:00.8286217Z     [OK] B_lightgbm: AUC=0.632 P=0.449 R=0.988 WR=44.9% Sharpe=3.68
+2026-12-09T10:57:00.8286701Z     [OK] C_random_forest: AUC=0.495 P=0.432 R=0.952 WR=43.2% Sharpe=3.18
+2026-12-09T10:57:17.1496745Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:57:17.1497415Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:57:17.1497907Z [WARN] Binance geo-blocked, using OKX fallback for SOLUSDT
+2026-12-09T10:57:17.1498349Z   SOLUSDT/1d: 1051 train, 331 test, positive_rate=0.512
+2026-12-09T10:57:17.1498805Z     [OK] A_xgboost: AUC=0.423 P=0.411 R=1.000 WR=41.1% Sharpe=2.50
+2026-12-09T10:57:17.1499284Z     [OK] B_lightgbm: AUC=0.497 P=0.411 R=1.000 WR=41.1% Sharpe=2.50
+2026-12-09T10:57:17.1499767Z     [OK] C_random_forest: AUC=0.510 P=0.410 R=0.838 WR=41.0% Sharpe=2.48
+2026-12-09T10:57:32.8042649Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:57:32.8043325Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:57:32.8043783Z [WARN] Binance geo-blocked, using OKX fallback for XRPUSDT
+2026-12-09T10:57:32.8044231Z   XRPUSDT/1d: 1051 train, 331 test, positive_rate=0.489
+2026-12-09T10:57:32.8044655Z     [OK] A_xgboost: AUC=0.413 P=0.332 R=1.000 WR=33.2% Sharpe=-0.03
+2026-12-09T10:57:32.8045103Z     [OK] B_lightgbm: AUC=0.400 P=0.000 R=0.000 WR=0.0% Sharpe=0.00
+2026-12-09T10:57:32.8045572Z     [OK] C_random_forest: AUC=0.550 P=0.371 R=0.536 WR=37.1% Sharpe=1.24
+2026-12-09T10:57:48.4019809Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:57:48.4020488Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:57:48.4021276Z [WARN] Binance geo-blocked, using OKX fallback for TRXUSDT
+2026-12-09T10:57:48.4021751Z   TRXUSDT/1d: 1051 train, 331 test, positive_rate=0.566
+2026-12-09T10:57:48.4022239Z     [OK] A_xgboost: AUC=0.548 P=0.508 R=1.000 WR=50.8% Sharpe=5.53
+2026-12-09T10:57:48.4023036Z     [OK] B_lightgbm: AUC=0.580 P=0.549 R=0.696 WR=54.9% Sharpe=6.89
+2026-12-09T10:57:48.4023572Z     [OK] C_random_forest: AUC=0.478 P=0.500 R=0.393 WR=50.0% Sharpe=5.29
+2026-12-09T10:58:03.7028506Z     [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation
+2026-12-09T10:58:03.7029504Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:58:03.7030377Z [WARN] Binance geo-blocked, using OKX fallback for ADAUSDT
+2026-12-09T10:58:03.7032227Z   ADAUSDT/1d: 1051 train, 331 test, positive_rate=0.450
+2026-12-09T10:58:03.7033228Z     [OK] A_xgboost: AUC=0.489 P=0.384 R=1.000 WR=38.4% Sharpe=1.64
+2026-12-09T10:58:03.7034157Z     [OK] B_lightgbm: AUC=0.626 P=0.000 R=0.000 WR=0.0% Sharpe=0.00
+2026-12-09T10:58:03.7034950Z     [OK] C_random_forest: AUC=0.605 P=0.480 R=0.480 WR=48.0% Sharpe=4.67
+2026-12-09T10:58:21.6333602Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:58:21.6334647Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:58:21.6335442Z [WARN] Binance geo-blocked, using OKX fallback for AVAXUSDT
+2026-12-09T10:58:21.6336847Z [external] OI fetch failed for AVAXUSDT (all sources): 403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear&symbol=AVAXUSDT
+2026-12-09T10:58:21.6338125Z [external] Coinbase premium failed: 'price'
+2026-12-09T10:58:21.6339219Z [external] Long/short ratio failed for AVAXUSDT: 451 Client Error:  for url: https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=AVAXUSDT&period=1h&limit=24
+2026-12-09T10:58:21.6340095Z   AVAXUSDT/1d: 1051 train, 331 test, positive_rate=0.464
+2026-12-09T10:58:21.6340513Z     [OK] A_xgboost: AUC=0.552 P=0.375 R=1.000 WR=37.5% Sharpe=1.35
+2026-12-09T10:58:21.6341192Z     [OK] B_lightgbm: AUC=0.590 P=0.000 R=0.000 WR=0.0% Sharpe=0.00
+2026-12-09T10:58:21.6341715Z     [OK] C_random_forest: AUC=0.520 P=0.372 R=0.129 WR=37.2% Sharpe=1.27
+2026-12-09T10:58:38.9605518Z     [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation
+2026-12-09T10:58:38.9606696Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:58:38.9607158Z [WARN] Binance geo-blocked, using OKX fallback for TAOUSDT
+2026-12-09T10:58:38.9607565Z   [WARN]TAOUSDT/1d: Insufficient data (163 rows)
+2026-12-09T10:58:38.9607968Z [WARN] Binance geo-blocked, using OKX fallback for LINKUSDT
+2026-12-09T10:58:38.9608798Z [external] OI fetch failed for LINKUSDT (all sources): 403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear&symbol=LINKUSDT
+2026-12-09T10:58:38.9609561Z [external] Coinbase premium failed: 'price'
+2026-12-09T10:58:38.9610409Z [external] Long/short ratio failed for LINKUSDT: 451 Client Error:  for url: https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=LINKUSDT&period=1h&limit=24
+2026-12-09T10:58:38.9611590Z   LINKUSDT/1d: 1051 train, 331 test, positive_rate=0.489
+2026-12-09T10:58:38.9612024Z     [OK] A_xgboost: AUC=0.526 P=0.432 R=1.000 WR=43.2% Sharpe=3.16
+2026-12-09T10:58:38.9612463Z     [OK] B_lightgbm: AUC=0.601 P=0.518 R=0.301 WR=51.8% Sharpe=5.87
+2026-12-09T10:58:38.9612939Z     [OK] C_random_forest: AUC=0.615 P=0.515 R=0.245 WR=51.5% Sharpe=5.76
+2026-12-09T10:58:41.3241787Z     [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.
+2026-12-09T10:58:41.3242584Z     [META] M2 skipped: cross_val_predict only works for partitions
+2026-12-09T10:58:41.3242959Z 
+2026-12-09T10:58:41.3243129Z ======================================================================
+2026-12-09T10:58:41.3243592Z ADVANCED VALIDATION GAUNTLET (6 stages)
+2026-12-09T10:58:41.3244021Z ======================================================================
+2026-12-09T10:58:41.3244453Z   Validated 23/29 pair/tf combos
+2026-12-09T10:58:41.3244689Z 
+2026-12-09T10:58:41.3245273Z ======================================================================
+2026-12-09T10:58:41.3245689Z A/B TEST EVALUATION
+2026-12-09T10:58:41.3246015Z ======================================================================
+2026-12-09T10:58:41.3246316Z 
+2026-12-09T10:58:41.3246449Z Total experiments: 29
+2026-12-09T10:58:41.3246866Z Variant wins: {'A_xgboost': 7, 'B_lightgbm': 15, 'C_random_forest': 7}
+2026-12-09T10:58:41.3247337Z Average composite scores:
+2026-12-09T10:58:41.3247678Z   A_xgboost: 0.5159
+2026-12-09T10:58:41.3247980Z   C_random_forest: 0.4962
+2026-12-09T10:58:41.3248290Z   B_lightgbm: 0.4281
+2026-12-09T10:58:41.3248580Z Overall best: A_xgboost
+2026-12-09T10:58:41.3248769Z 
+2026-12-09T10:58:41.3248894Z Total training time: 846.9s
+2026-12-09T10:58:41.3249102Z 
+2026-12-09T10:58:41.3249472Z ✅ Training complete!
+2026-12-09T10:58:41.3249775Z    Models trained: 87
+2026-12-09T10:58:41.3250077Z    A/B winner: A_xgboost
+2026-12-09T10:58:41.4575144Z /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 22 leaked semlock objects to clean up at shutdown: {'/loky-2770-13pmpkcv': 1, '/loky-2770-3a9343l_': 1, '/loky-3276-9sgbgwm4': 1, '/loky-3276-vwfib9ug': 1, '/loky-3517-fzbgh0zx': 1, '/loky-3517-75li7q4h': 1, '/loky-3637-bhg7n0i9': 1, '/loky-3637-f43b46q8': 1, '/loky-3769-upc76_e9': 1, '/loky-3769-tgajaiw2': 1, '/loky-4128-exmh22f5': 1, '/loky-4128-zaih6fzz': 1, '/loky-4929-a1on_qzy': 1, '/loky-4929-7ryspllh': 1, '/loky-5160-ikonskm6': 1, '/loky-5160-s115nmel': 1, '/loky-5274-jibms0c2': 1, '/loky-5274-vymenkol': 1, '/loky-5730-377earel': 1, '/loky-5730-dyf7d800': 1, '/loky-5960-6h_mzdet': 1, '/loky-5960-mdnvn5p5': 1}
+2026-12-09T10:58:41.4579457Z   warnings.warn(
+2026-12-09T10:58:41.5242065Z ##[group]Run python ml_crypto_predictor/enhanced_models/export_picks.py
+2026-12-09T10:58:41.5243033Z [36;1mpython ml_crypto_predictor/enhanced_models/export_picks.py[0m
+2026-12-09T10:58:41.5290065Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:58:41.5290534Z env:
+2026-12-09T10:58:41.5291213Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:41.5292030Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:58:41.5293095Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:41.5293834Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:41.5294593Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:41.5295357Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:58:41.5296362Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:58:41.5297289Z   PYTHONIOENCODING: utf-8
+2026-12-09T10:58:41.5297786Z ##[endgroup]
+2026-12-09T10:58:41.9424416Z   Binance price fetch failed (451 Client Error:  for url: https://api.binance.com/api/v3/ticker/price), trying OKX...
+2026-12-09T10:58:41.9425366Z   OKX fallback: 500 prices fetched
+2026-12-09T10:58:41.9426695Z Enhanced ML: 28 picks exported to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/ml_crypto_predictor/enhanced_models/live_picks/active_picks.json
+2026-12-09T10:58:41.9428267Z   BTCUSDT      LONG  conf=0.79 entry=48600.2000 tp=50058.2060 sl=47628.1960
+2026-12-09T10:58:41.9429167Z   ETHUSDT      LONG  conf=0.79 entry=1448.0900 tp=1491.5327 sl=1419.1282
+2026-12-09T10:58:41.9430079Z   BNBUSDT      LONG  conf=0.80 entry=450.4100 tp=463.9223 sl=441.4018
+2026-12-09T10:58:41.9431303Z   SOLUSDT      LONG  conf=0.79 entry=60.5600 tp=62.3768 sl=59.3488
+2026-12-09T10:58:41.9432099Z   XRPUSDT      LONG  conf=0.79 entry=0.8013 tp=0.8253 sl=0.7853
+2026-12-09T10:58:41.9432912Z   TRXUSDT      LONG  conf=0.80 entry=0.2706 tp=0.2787 sl=0.2652
+2026-12-09T10:58:41.9433657Z   ADAUSDT      LONG  conf=0.79 entry=0.1288 tp=0.1327 sl=0.1262
+2026-12-09T10:58:41.9434375Z   AVAXUSDT     LONG  conf=0.79 entry=5.7160 tp=5.8875 sl=5.6017
+2026-12-09T10:58:41.9435120Z   LINKUSDT     LONG  conf=0.79 entry=7.3140 tp=7.5334 sl=7.1677
+2026-12-09T10:58:41.9435841Z   NEARUSDT     LONG  conf=0.77 entry=2.8150 tp=2.8994 sl=2.7587
+2026-12-09T10:58:41.9436584Z   ETCUSDT      LONG  conf=0.69 entry=4.6570 tp=4.7967 sl=4.5639
+2026-12-09T10:58:41.9437296Z   DOGEUSDT     LONG  conf=0.69 entry=0.0489 tp=0.0504 sl=0.0479
+2026-12-09T10:58:41.9438005Z   SHIBUSDT     LONG  conf=0.71 entry=0.0000 tp=0.0000 sl=0.0000
+2026-12-09T10:58:41.9438709Z   HBARUSDT     LONG  conf=0.67 entry=0.0476 tp=0.0490 sl=0.0466
+2026-12-09T10:58:41.9439436Z   SUIUSDT      LONG  conf=0.82 entry=0.5897 tp=0.6074 sl=0.5779
+2026-12-09T10:58:41.9440142Z   OPUSDT       LONG  conf=0.81 entry=0.0621 tp=0.0639 sl=0.0608
+2026-12-09T10:58:41.9441106Z   APTUSDT      LONG  conf=0.77 entry=0.3504 tp=0.3609 sl=0.3434
+2026-12-09T10:58:41.9441823Z   ATOMUSDT     LONG  conf=0.74 entry=1.0040 tp=1.0341 sl=0.9839
+2026-12-09T10:58:41.9442530Z   ALGOUSDT     LONG  conf=0.78 entry=0.0964 tp=0.0993 sl=0.0944
+2026-12-09T10:58:41.9443272Z   AAVEUSDT     LONG  conf=0.85 entry=88.8300 tp=91.4949 sl=87.0534
+2026-12-09T10:58:41.9444002Z   DYDXUSDT     LONG  conf=0.71 entry=0.0524 tp=0.0540 sl=0.0513
+2026-12-09T10:58:41.9444559Z   FETUSDT      LONG  conf=0.86 entry=0.0833 tp=0.0858 sl=0.0816
+2026-12-09T10:58:41.9444987Z   WLDUSDT      LONG  conf=0.77 entry=0.2040 tp=0.2101 sl=0.1999
+2026-12-09T10:58:41.9445383Z   WUSDT        LONG  conf=0.71 entry=0.0073 tp=0.0075 sl=0.0071
+2026-12-09T10:58:41.9445768Z   APEUSDT      LONG  conf=0.82 entry=0.0421 tp=0.0433 sl=0.0412
+2026-12-09T10:58:41.9446163Z   CHZUSDT      LONG  conf=0.68 entry=0.0071 tp=0.0073 sl=0.0069
+2026-12-09T10:58:41.9446556Z   ZKUSDT       LONG  conf=0.69 entry=0.0060 tp=0.0062 sl=0.0059
+2026-12-09T10:58:41.9447315Z   ZROUSDT      LONG  conf=0.78 entry=0.6591 tp=0.6789 sl=0.6459
+2026-12-09T10:58:41.9638104Z ##[group]Run echo "Bridging ML predictions into alpha_engine pipeline..."
+2026-12-09T10:58:41.9638684Z [36;1mecho "Bridging ML predictions into alpha_engine pipeline..."[0m
+2026-12-09T10:58:41.9639241Z [36;1mcd alpha_engine && python ml_strategy_reviver.py && python ml_reviver_merger.py[0m
+2026-12-09T10:58:41.9671320Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:58:41.9671603Z env:
+2026-12-09T10:58:41.9671892Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:41.9672556Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:58:41.9673032Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:41.9673463Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:41.9673873Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:41.9674288Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:58:41.9674892Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:58:41.9675414Z   PYTHONIOENCODING: utf-8
+2026-12-09T10:58:41.9675675Z ##[endgroup]
+2026-12-09T10:58:41.9731535Z Bridging ML predictions into alpha_engine pipeline...
+2026-12-09T10:58:42.0809438Z [ML REVIVER] DISABLED — fabricated WRs + halted ML layer (ML_AUDIT_2026-07-04). No picks emitted.
+2026-12-09T10:58:42.0809978Z 
+2026-12-09T10:58:42.0810109Z No picks generated.
+2026-12-09T10:58:42.1371694Z   MERGED: ml_enhanced_BNBUSDT_15m_B_lightgbm BNBUSDT BUY conf=0.72
+2026-12-09T10:58:42.1372266Z   MERGED: ml_enhanced_TRXUSDT_4h_D_ensemble_stack TRXUSDT BUY conf=0.70
+2026-12-09T10:58:42.1372763Z   MERGED: ml_enhanced_LINKUSDT_4h_A_xgboost LINKUSDT BUY conf=0.70
+2026-12-09T10:58:42.1373265Z   MERGED: ml_enhanced_ARBUSDT_1h_D_ensemble_stack ARBUSDT BUY conf=0.70
+2026-12-09T10:58:42.1373735Z   MERGED: ml_enhanced_LTCUSDT_4h_A_xgboost LTCUSDT BUY conf=0.70
+2026-12-09T10:58:42.1374466Z   MERGED: inverse_ml_enhanced_BTCUSDT_15m_D BTCUSDT SELL conf=0.75
+2026-12-09T10:58:42.1374940Z   MERGED: inverse_ml_enhanced_RENDERUSDT_4h_D RENDERUSDT SELL conf=0.70
+2026-12-09T10:58:42.1375434Z   MERGED: inverse_ml_enhanced_RENDERUSDT_1h_D RENDERUSDT SELL conf=0.70
+2026-12-09T10:58:42.1375894Z Merged 8 reviver picks into active_picks.json (total: 65)
+2026-12-09T10:58:42.1447873Z ##[group]Run mkdir -p updates/data
+2026-12-09T10:58:42.1448245Z [36;1mmkdir -p updates/data[0m
+2026-12-09T10:58:42.1448536Z [36;1m[0m
+2026-12-09T10:58:42.1448756Z [36;1m# Enhanced ML predictions[0m
+2026-12-09T10:58:42.1449195Z [36;1mcp -f ml_crypto_predictor/enhanced_models/results/training_summary.json \[0m
+2026-12-09T10:58:42.1449772Z [36;1m      updates/data/enhanced_ml_training.json 2>/dev/null || true[0m
+2026-12-09T10:58:42.1450310Z [36;1mcp -f ml_crypto_predictor/enhanced_models/results/current_regime.json \[0m
+2026-12-09T10:58:42.1451053Z [36;1m      updates/data/enhanced_ml_regime.json 2>/dev/null || true[0m
+2026-12-09T10:58:42.1451604Z [36;1mcp -f ml_crypto_predictor/enhanced_models/ab_tests/ab_test_report.json \[0m
+2026-12-09T10:58:42.1452131Z [36;1m      updates/data/enhanced_ml_ab_test.json 2>/dev/null || true[0m
+2026-12-09T10:58:42.1452512Z [36;1m[0m
+2026-12-09T10:58:42.1452800Z [36;1m# Also update existing tracker if enhanced picks exist[0m
+2026-12-09T10:58:42.1453288Z [36;1mif [ -f crypto_gainer_ml/tracker/enhanced_ml_picks.json ]; then[0m
+2026-12-09T10:58:42.1453751Z [36;1m  cp -f crypto_gainer_ml/tracker/enhanced_ml_picks.json \[0m
+2026-12-09T10:58:42.1454177Z [36;1m        updates/data/enhanced_ml_predictions.json[0m
+2026-12-09T10:58:42.1454532Z [36;1mfi[0m
+2026-12-09T10:58:42.1486096Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:58:42.1486373Z env:
+2026-12-09T10:58:42.1486667Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:42.1487153Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:58:42.1487627Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:42.1488036Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:42.1488453Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:42.1488860Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:58:42.1489212Z ##[endgroup]
+2026-12-09T10:58:42.1653745Z ##[group]Run git config user.name "Antigravity ML Bot"
+2026-12-09T10:58:42.1654217Z [36;1mgit config user.name "Antigravity ML Bot"[0m
+2026-12-09T10:58:42.1654811Z [36;1mgit config user.email "ml-bot@findtorontoevents.ca"[0m
+2026-12-09T10:58:42.1655278Z [36;1mgit add -A ml_crypto_predictor/enhanced_models/results/ \[0m
+2026-12-09T10:58:42.1668136Z [36;1m          ml_crypto_predictor/enhanced_models/ab_tests/ \[0m
+2026-12-09T10:58:42.1668658Z [36;1m          ml_crypto_predictor/enhanced_models/models/ \[0m
+2026-12-09T10:58:42.1669086Z [36;1m          ml_crypto_predictor/enhanced_models/data/ \[0m
+2026-12-09T10:58:42.1669500Z [36;1m          ml_crypto_predictor/enhanced_models/live_picks/ \[0m
+2026-12-09T10:58:42.1669914Z [36;1m          alpha_engine/data/ml_reviver_picks.json \[0m
+2026-12-09T10:58:42.1670285Z [36;1m          alpha_engine/data/active_picks.json \[0m
+2026-12-09T10:58:42.1670637Z [36;1m          crypto_gainer_ml/tracker/ \[0m
+2026-12-09T10:58:42.1671272Z [36;1m          updates/data/ || true[0m
+2026-12-09T10:58:42.1671572Z [36;1m[0m
+2026-12-09T10:58:42.1671833Z [36;1mTIMESTAMP=$(date -u '+%Y-%m-%d %H:%M UTC')[0m
+2026-12-09T10:58:42.1672171Z [36;1mMODE="train-quick"[0m
+2026-12-09T10:58:42.1672427Z [36;1m[0m
+2026-12-09T10:58:42.1672650Z [36;1mgit diff --staged --quiet || \[0m
+2026-12-09T10:58:42.1673042Z [36;1m  git commit -m "Enhanced ML [$MODE]: ${TIMESTAMP} [skip ci]"[0m
+2026-12-09T10:58:42.1673461Z [36;1mbash .github/scripts/safe_push.sh[0m
+2026-12-09T10:58:42.1704119Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:58:42.1704397Z env:
+2026-12-09T10:58:42.1704912Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:42.1705677Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:58:42.1706152Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:42.1706576Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:42.1706994Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:58:42.1707432Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:58:42.1708239Z   TOKEN_FOR_PUSH: ***
+2026-12-09T10:58:42.1708500Z ##[endgroup]
+2026-12-09T10:58:42.2223227Z The following paths are ignored by one of your .gitignore files:
+2026-12-09T10:58:42.2224077Z ml_crypto_predictor/enhanced_models/live_picks
+2026-12-09T10:58:42.2224559Z hint: Use -f if you really want to add them.
+2026-12-09T10:58:42.2225111Z hint: Disable this message with "git config set advice.addIgnoredFile false"
+2026-12-09T10:58:42.8708860Z [main 90c1e8e8] Enhanced ML [train-quick]: 2026-12-09 10:58 UTC [skip ci]
+2026-12-09T10:58:42.8709670Z  6 files changed, 3735 insertions(+), 3499 deletions(-)
+2026-12-09T10:58:42.8958389Z   (remote URL updated with push token)
+2026-12-09T10:58:43.2365373Z   (token auth validated OK)
+2026-12-09T10:58:43.2439023Z   (shallow repo — deepening history for pull/rebase)
+2026-12-09T10:58:45.8510567Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:58:45.8511367Z  * branch                main       -> FETCH_HEAD
+2026-12-09T10:58:45.8511739Z    df4774663..0cbb7a78f  main       -> origin/main
+2026-12-09T10:58:45.8601702Z === Push attempt 1/8 (budget 270s) ===
+2026-12-09T10:58:48.8875781Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:58:48.8876606Z  * branch                main       -> FETCH_HEAD
+2026-12-09T10:58:48.8877295Z    0cbb7a78f..0b846f9e4  main       -> origin/main
+2026-12-09T10:58:48.8878130Z Rebasing (1/1)
+2026-12-09T10:58:48.8878703Z Successfully rebased and updated refs/heads/main.
+2026-12-09T10:58:51.7482366Z remote: 
+2026-12-09T10:58:51.7483263Z remote: GitHub found 164 vulnerabilities on eltonaguiar/findtorontoevents_antigravity.ca's default branch (2 critical, 51 high, 72 moderate, 39 low). To find out more, visit:        
+2026-12-09T10:58:51.7485517Z remote:      https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/security/dependabot        
+2026-12-09T10:58:51.7486268Z remote: 
+2026-12-09T10:58:51.7486814Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca.git
+2026-12-09T10:58:51.7487712Z    0b846f9e4..8fab258e5  HEAD -> main
+2026-12-09T10:58:51.7488045Z Pushed successfully on attempt 1
+2026-12-09T10:58:51.7613663Z Post job cleanup.
+2026-12-09T10:58:51.8773911Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-9dd13e729c5b29af751ece6bc76a03cac23ed6720bf1814e1d4858a6eac75ef5, not saving cache.
+2026-12-09T10:58:51.8925428Z Post job cleanup.
+2026-12-09T10:58:51.9841616Z [command]/usr/bin/git version
+2026-12-09T10:58:51.9890639Z git version 2.56.1
+2026-12-09T10:58:51.9926711Z Temporarily overriding HOME='/home/runner/work/_temp/04395ec0-2e9f-4622-86a4-f753a3a6cba3' before making global git config changes
+2026-12-09T10:58:51.9927624Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T10:58:51.9932575Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:58:51.9965432Z Removing SSH command configuration
+2026-12-09T10:58:51.9971714Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T10:58:52.0007423Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T10:58:52.0361628Z Removing HTTP extra header
+2026-12-09T10:58:52.0366924Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T10:58:52.0408874Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T10:58:52.0773926Z Removing includeIf entries pointing to credentials config files
+2026-12-09T10:58:52.0783263Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T10:58:52.0817994Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T10:58:52.0819299Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T10:58:52.0820296Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T10:58:52.0821312Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T10:58:52.0828354Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T10:58:52.0854881Z /home/runner/work/_temp/git-credentials-3e45c0cf-870c-4680-b8df-684482c590ea.config
+2026-12-09T10:58:52.0868515Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-3e45c0cf\-870c\-4680\-b8df\-684482c590ea\.config
+2026-12-09T10:58:52.0909257Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T10:58:52.0936316Z /home/runner/work/_temp/git-credentials-3e45c0cf-870c-4680-b8df-684482c590ea.config
+2026-12-09T10:58:52.0949363Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-3e45c0cf\-870c\-4680\-b8df\-684482c590ea\.config
+2026-12-09T10:58:52.1001792Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T10:58:52.1029180Z /github/runner_temp/git-credentials-3e45c0cf-870c-4680-b8df-684482c590ea.config
+2026-12-09T10:58:52.1041721Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-3e45c0cf\-870c\-4680\-b8df\-684482c590ea\.config
+2026-12-09T10:58:52.1080688Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T10:58:52.1107397Z /github/runner_temp/git-credentials-3e45c0cf-870c-4680-b8df-684482c590ea.config
+2026-12-09T10:58:52.1115750Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-3e45c0cf\-870c\-4680\-b8df\-684482c590ea\.config
+2026-12-09T10:58:52.1154977Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T10:58:52.1526392Z Removing credentials config '/home/runner/work/_temp/git-credentials-3e45c0cf-870c-4680-b8df-684482c590ea.config'
+2026-12-09T10:58:52.1719945Z Cleaning up orphan processes

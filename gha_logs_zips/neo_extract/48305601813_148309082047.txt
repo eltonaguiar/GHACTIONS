@@ -1,0 +1,1218 @@
+2026-12-09T12:49:28.9694053Z Current runner version: '2.338.2'
+2026-12-09T12:49:28.9713614Z ##[group]Runner Image Provisioner
+2026-12-09T12:49:28.9714225Z Hosted Compute Agent
+2026-12-09T12:49:28.9714638Z Version: 20261111.635
+2026-12-09T12:49:28.9715071Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T12:49:28.9715539Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T12:49:28.9716003Z Worker ID: {172ca0ca-4ec8-4b7c-bd40-603a66e1e0f3}
+2026-12-09T12:49:28.9716441Z Region: northcentralus
+2026-12-09T12:49:28.9716820Z Cloud: Azure
+2026-12-09T12:49:28.9717174Z ##[endgroup]
+2026-12-09T12:49:28.9718019Z ##[group]Operating System
+2026-12-09T12:49:28.9718449Z Ubuntu
+2026-12-09T12:49:28.9718998Z 26.04.1
+2026-12-09T12:49:28.9719346Z LTS
+2026-12-09T12:49:28.9719693Z ##[endgroup]
+2026-12-09T12:49:28.9720074Z ##[group]Runner Image
+2026-12-09T12:49:28.9720531Z Image: ubuntu-26.04
+2026-12-09T12:49:28.9720893Z Version: 20261129.15.1
+2026-12-09T12:49:28.9721732Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T12:49:28.9722638Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T12:49:28.9723242Z ##[endgroup]
+2026-12-09T12:49:28.9723931Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T12:49:28.9725202Z Contents: write
+2026-12-09T12:49:28.9725595Z Metadata: read
+2026-12-09T12:49:28.9725976Z ##[endgroup]
+2026-12-09T12:49:28.9727428Z Secret source: Actions
+2026-12-09T12:49:28.9728323Z Cache mode: write
+2026-12-09T12:49:28.9728974Z Prepare workflow directory
+2026-12-09T12:49:28.9960726Z Prepare all required actions
+2026-12-09T12:49:29.0014445Z Getting action download info
+2026-12-09T12:49:29.2805518Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T12:49:29.6084297Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T12:49:29.9828031Z Download action repository 'actions/upload-artifact@v6' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-09T12:49:30.3589734Z Complete job name: forward-test
+2026-12-09T12:49:30.4350836Z ##[group]Run actions/checkout@v7
+2026-12-09T12:49:30.4351673Z with:
+2026-12-09T12:49:30.4352611Z   token: ***
+2026-12-09T12:49:30.4353303Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:30.4354148Z   ssh-strict: true
+2026-12-09T12:49:30.4354712Z   ssh-user: git
+2026-12-09T12:49:30.4355289Z   persist-credentials: true
+2026-12-09T12:49:30.4355914Z   clean: true
+2026-12-09T12:49:30.4356824Z   sparse-checkout-cone-mode: true
+2026-12-09T12:49:30.4357814Z   fetch-depth: 1
+2026-12-09T12:49:30.4358777Z   fetch-tags: false
+2026-12-09T12:49:30.4359606Z   show-progress: true
+2026-12-09T12:49:30.4360442Z   lfs: false
+2026-12-09T12:49:30.4361008Z   submodules: false
+2026-12-09T12:49:30.4361598Z   set-safe-directory: true
+2026-12-09T12:49:30.4362271Z   allow-unsafe-pr-checkout: false
+2026-12-09T12:49:30.4363208Z ##[endgroup]
+2026-12-09T12:49:30.6396189Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:30.6398479Z ##[group]Getting Git version info
+2026-12-09T12:49:30.6399993Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:49:30.6401745Z [command]/usr/bin/git version
+2026-12-09T12:49:30.6402400Z git version 2.56.1
+2026-12-09T12:49:30.6407634Z ##[endgroup]
+2026-12-09T12:49:30.6415912Z Temporarily overriding HOME='/home/runner/work/_temp/91195b28-19d3-463c-8fec-575f4bd98f60' before making global git config changes
+2026-12-09T12:49:30.6417650Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:49:30.6419952Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:49:30.6473787Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:49:30.6475811Z ##[group]Determining repository object format
+2026-12-09T12:49:30.6477346Z ##[endgroup]
+2026-12-09T12:49:30.6478296Z ##[group]Initializing the repository
+2026-12-09T12:49:30.6480555Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:49:30.6563471Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T12:49:30.6564798Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T12:49:30.6565999Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T12:49:30.6566936Z hint: call:
+2026-12-09T12:49:30.6567515Z hint:
+2026-12-09T12:49:30.6568229Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T12:49:30.6569319Z hint:
+2026-12-09T12:49:30.6570405Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T12:49:30.6571898Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T12:49:30.6572840Z hint:
+2026-12-09T12:49:30.6573785Z hint: 	git branch -m <name>
+2026-12-09T12:49:30.6574740Z hint:
+2026-12-09T12:49:30.6575570Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T12:49:30.6577264Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T12:49:30.6580667Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:30.6625819Z ##[endgroup]
+2026-12-09T12:49:30.6626897Z ##[group]Disabling automatic garbage collection
+2026-12-09T12:49:30.6628056Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T12:49:30.6660824Z ##[endgroup]
+2026-12-09T12:49:30.6662644Z ##[group]Setting up auth
+2026-12-09T12:49:30.6663677Z Removing SSH command configuration
+2026-12-09T12:49:30.6665508Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:49:30.6696456Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:49:30.7030770Z Removing HTTP extra header
+2026-12-09T12:49:30.7034969Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:49:30.7067623Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:49:30.7295762Z Removing includeIf entries pointing to credentials config files
+2026-12-09T12:49:30.7299848Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:49:30.7330187Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:49:30.7566241Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a15b53dc-2797-4186-81a1-cdd94add9c68.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T12:49:30.7602864Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-a15b53dc-2797-4186-81a1-cdd94add9c68.config
+2026-12-09T12:49:30.7632870Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a15b53dc-2797-4186-81a1-cdd94add9c68.config
+2026-12-09T12:49:30.7663359Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a15b53dc-2797-4186-81a1-cdd94add9c68.config
+2026-12-09T12:49:30.7691272Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a15b53dc-2797-4186-81a1-cdd94add9c68.config
+2026-12-09T12:49:30.7716753Z ##[endgroup]
+2026-12-09T12:49:30.7717999Z ##[group]Fetching the repository
+2026-12-09T12:49:30.7721781Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f0c25203a55d915832a3bb2e6327539b2eb0cbf2:refs/remotes/origin/main
+2026-12-09T12:49:50.8192800Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:50.8194947Z  * [new ref]           f0c25203a55d915832a3bb2e6327539b2eb0cbf2 -> origin/main
+2026-12-09T12:49:50.8209814Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T12:49:50.8257898Z   origin/main
+2026-12-09T12:49:50.8266459Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T12:49:50.8324230Z f0c25203a55d915832a3bb2e6327539b2eb0cbf2
+2026-12-09T12:49:50.8333946Z ##[endgroup]
+2026-12-09T12:49:50.8334408Z ##[group]Determining the checkout info
+2026-12-09T12:49:50.8334845Z ##[endgroup]
+2026-12-09T12:49:50.8335135Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T12:49:50.8399867Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T12:49:50.8425593Z ##[group]Checking out the ref
+2026-12-09T12:49:50.8429418Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T12:49:51.8732225Z Updating files:  20% (11179/53277)
+2026-12-09T12:49:51.9287214Z Updating files:  21% (11189/53277)
+2026-12-09T12:49:51.9817506Z Updating files:  22% (11721/53277)
+2026-12-09T12:49:52.0474668Z Updating files:  23% (12254/53277)
+2026-12-09T12:49:52.0953311Z Updating files:  24% (12787/53277)
+2026-12-09T12:49:52.1973991Z Updating files:  25% (13320/53277)
+2026-12-09T12:49:52.2979351Z Updating files:  26% (13853/53277)
+2026-12-09T12:49:52.3234787Z Updating files:  27% (14385/53277)
+2026-12-09T12:49:52.5450492Z Updating files:  28% (14918/53277)
+2026-12-09T12:49:52.7935989Z Updating files:  29% (15451/53277)
+2026-12-09T12:49:52.8721177Z Updating files:  30% (15984/53277)
+2026-12-09T12:49:52.9965533Z Updating files:  30% (16027/53277)
+2026-12-09T12:49:53.0508056Z Updating files:  31% (16516/53277)
+2026-12-09T12:49:53.1283719Z Updating files:  32% (17049/53277)
+2026-12-09T12:49:53.1569519Z Updating files:  33% (17582/53277)
+2026-12-09T12:49:53.2976415Z Updating files:  34% (18115/53277)
+2026-12-09T12:49:53.5670680Z Updating files:  35% (18647/53277)
+2026-12-09T12:49:53.5989920Z Updating files:  36% (19180/53277)
+2026-12-09T12:49:53.6291940Z Updating files:  37% (19713/53277)
+2026-12-09T12:49:53.6676789Z Updating files:  38% (20246/53277)
+2026-12-09T12:49:53.7033563Z Updating files:  39% (20779/53277)
+2026-12-09T12:49:53.7427197Z Updating files:  40% (21311/53277)
+2026-12-09T12:49:53.7585286Z Updating files:  41% (21844/53277)
+2026-12-09T12:49:53.7745230Z Updating files:  42% (22377/53277)
+2026-12-09T12:49:53.8270263Z Updating files:  43% (22910/53277)
+2026-12-09T12:49:53.8721827Z Updating files:  44% (23442/53277)
+2026-12-09T12:49:53.8815547Z Updating files:  44% (23885/53277)
+2026-12-09T12:49:53.9231342Z Updating files:  45% (23975/53277)
+2026-12-09T12:49:53.9536466Z Updating files:  46% (24508/53277)
+2026-12-09T12:49:53.9858368Z Updating files:  47% (25041/53277)
+2026-12-09T12:49:54.0186710Z Updating files:  48% (25573/53277)
+2026-12-09T12:49:54.0498430Z Updating files:  49% (26106/53277)
+2026-12-09T12:49:54.0831614Z Updating files:  50% (26639/53277)
+2026-12-09T12:49:54.1208868Z Updating files:  51% (27172/53277)
+2026-12-09T12:49:54.1537910Z Updating files:  52% (27705/53277)
+2026-12-09T12:49:54.1863902Z Updating files:  53% (28237/53277)
+2026-12-09T12:49:54.2197797Z Updating files:  54% (28770/53277)
+2026-12-09T12:49:54.2524786Z Updating files:  55% (29303/53277)
+2026-12-09T12:49:54.2869677Z Updating files:  56% (29836/53277)
+2026-12-09T12:49:54.3203717Z Updating files:  57% (30368/53277)
+2026-12-09T12:49:54.3531375Z Updating files:  58% (30901/53277)
+2026-12-09T12:49:54.3855837Z Updating files:  59% (31434/53277)
+2026-12-09T12:49:54.4158340Z Updating files:  60% (31967/53277)
+2026-12-09T12:49:54.4484833Z Updating files:  61% (32499/53277)
+2026-12-09T12:49:54.4819054Z Updating files:  62% (33032/53277)
+2026-12-09T12:49:54.5139848Z Updating files:  63% (33565/53277)
+2026-12-09T12:49:54.5367475Z Updating files:  64% (34098/53277)
+2026-12-09T12:49:54.6375269Z Updating files:  65% (34631/53277)
+2026-12-09T12:49:54.8417152Z Updating files:  66% (35163/53277)
+2026-12-09T12:49:54.8720307Z Updating files:  67% (35696/53277)
+2026-12-09T12:49:54.8874457Z Updating files:  67% (36011/53277)
+2026-12-09T12:49:54.9260470Z Updating files:  68% (36229/53277)
+2026-12-09T12:49:54.9621037Z Updating files:  69% (36762/53277)
+2026-12-09T12:49:54.9934569Z Updating files:  70% (37294/53277)
+2026-12-09T12:49:55.0136963Z Updating files:  71% (37827/53277)
+2026-12-09T12:49:55.0296714Z Updating files:  72% (38360/53277)
+2026-12-09T12:49:55.0448256Z Updating files:  73% (38893/53277)
+2026-12-09T12:49:55.0601049Z Updating files:  74% (39425/53277)
+2026-12-09T12:49:55.0750535Z Updating files:  75% (39958/53277)
+2026-12-09T12:49:55.1101952Z Updating files:  76% (40491/53277)
+2026-12-09T12:49:55.1543548Z Updating files:  77% (41024/53277)
+2026-12-09T12:49:55.1944555Z Updating files:  78% (41557/53277)
+2026-12-09T12:49:55.2194581Z Updating files:  79% (42089/53277)
+2026-12-09T12:49:55.2491864Z Updating files:  80% (42622/53277)
+2026-12-09T12:49:55.2704988Z Updating files:  81% (43155/53277)
+2026-12-09T12:49:55.2908455Z Updating files:  82% (43688/53277)
+2026-12-09T12:49:55.3109816Z Updating files:  83% (44220/53277)
+2026-12-09T12:49:55.3293464Z Updating files:  84% (44753/53277)
+2026-12-09T12:49:55.3477086Z Updating files:  85% (45286/53277)
+2026-12-09T12:49:55.3972746Z Updating files:  86% (45819/53277)
+2026-12-09T12:49:55.4114395Z Updating files:  87% (46351/53277)
+2026-12-09T12:49:55.4467106Z Updating files:  88% (46884/53277)
+2026-12-09T12:49:55.4801198Z Updating files:  89% (47417/53277)
+2026-12-09T12:49:55.5058036Z Updating files:  90% (47950/53277)
+2026-12-09T12:49:55.5312261Z Updating files:  91% (48483/53277)
+2026-12-09T12:49:55.5601271Z Updating files:  92% (49015/53277)
+2026-12-09T12:49:55.5961081Z Updating files:  93% (49548/53277)
+2026-12-09T12:49:55.6663953Z Updating files:  94% (50081/53277)
+2026-12-09T12:49:55.6976220Z Updating files:  95% (50614/53277)
+2026-12-09T12:49:55.7314913Z Updating files:  96% (51146/53277)
+2026-12-09T12:49:55.7607017Z Updating files:  97% (51679/53277)
+2026-12-09T12:49:55.7903211Z Updating files:  98% (52212/53277)
+2026-12-09T12:49:55.8368798Z Updating files:  99% (52745/53277)
+2026-12-09T12:49:55.8369115Z Updating files: 100% (53277/53277)
+2026-12-09T12:49:55.8369383Z Updating files: 100% (53277/53277), done.
+2026-12-09T12:49:55.8769095Z Switched to a new branch 'main'
+2026-12-09T12:49:55.8799654Z branch 'main' set up to track 'origin/main'.
+2026-12-09T12:49:55.8915748Z ##[endgroup]
+2026-12-09T12:49:55.8972993Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T12:49:55.9004913Z f0c25203a55d915832a3bb2e6327539b2eb0cbf2
+2026-12-09T12:49:55.9277337Z ##[group]Run actions/setup-python@v7
+2026-12-09T12:49:55.9277542Z with:
+2026-12-09T12:49:55.9277688Z   update-environment: true
+2026-12-09T12:49:55.9277847Z   python-version: 3.11
+2026-12-09T12:49:55.9277993Z   check-latest: false
+2026-12-09T12:49:55.9279559Z   token: ***
+2026-12-09T12:49:55.9279766Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T12:49:55.9280022Z   allow-prereleases: false
+2026-12-09T12:49:55.9280175Z   freethreaded: false
+2026-12-09T12:49:55.9280324Z ##[endgroup]
+2026-12-09T12:49:56.0229256Z ##[group]Installed versions
+2026-12-09T12:49:56.0301531Z Successfully set up CPython (3.11.18)
+2026-12-09T12:49:56.0301984Z ##[endgroup]
+2026-12-09T12:49:56.0477633Z ##[group]Run pip install -r requirements.txt
+2026-12-09T12:49:56.0477939Z [36;1mpip install -r requirements.txt[0m
+2026-12-09T12:49:56.0478157Z [36;1mpip install yfinance pandas numpy scipy[0m
+2026-12-09T12:49:56.0520514Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:49:56.0520701Z env:
+2026-12-09T12:49:56.0520892Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:56.0521361Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:49:56.0521623Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:56.0521862Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:56.0522105Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:56.0522342Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:49:56.0522553Z ##[endgroup]
+2026-12-09T12:49:56.8655774Z Collecting pandas==2.1.4 (from -r requirements.txt (line 2))
+2026-12-09T12:49:56.9027900Z   Downloading pandas-2.1.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+2026-12-09T12:49:57.0889484Z Collecting numpy==1.26.2 (from -r requirements.txt (line 3))
+2026-12-09T12:49:57.0925528Z   Downloading numpy-1.26.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+2026-12-09T12:49:57.1155014Z Collecting requests==2.31.0 (from -r requirements.txt (line 4))
+2026-12-09T12:49:57.1187152Z   Downloading requests-2.31.0-py3-none-any.whl.metadata (4.6 kB)
+2026-12-09T12:49:57.1298199Z Collecting python-dotenv==1.0.0 (from -r requirements.txt (line 5))
+2026-12-09T12:49:57.1327007Z   Downloading python_dotenv-1.0.0-py3-none-any.whl.metadata (21 kB)
+2026-12-09T12:49:57.1810939Z Collecting pyarrow>=14 (from -r requirements.txt (line 6))
+2026-12-09T12:49:57.1843370Z   Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+2026-12-09T12:49:57.2691284Z Collecting scikit-learn>=1.9.1 (from -r requirements.txt (line 7))
+2026-12-09T12:49:57.2726335Z   Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+2026-12-09T12:49:57.3451913Z Collecting scipy>=1.10.0 (from -r requirements.txt (line 8))
+2026-12-09T12:49:57.3486091Z   Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-09T12:49:57.3870512Z Collecting arch>=7.0.0 (from -r requirements.txt (line 12))
+2026-12-09T12:49:57.3943623Z   Downloading arch-9.0.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (12 kB)
+2026-12-09T12:49:57.4040877Z Collecting fredapi>=0.5.2 (from -r requirements.txt (line 15))
+2026-12-09T12:49:57.4070740Z   Downloading fredapi-0.5.2-py3-none-any.whl.metadata (5.0 kB)
+2026-12-09T12:49:57.4281724Z Collecting pandas-datareader>=0.10.0 (from -r requirements.txt (line 16))
+2026-12-09T12:49:57.4319209Z   Downloading pandas_datareader-0.11.1-py3-none-any.whl.metadata (3.8 kB)
+2026-12-09T12:49:57.4467783Z Collecting yfinance>=0.2.50 (from -r requirements.txt (line 22))
+2026-12-09T12:49:57.4498499Z   Downloading yfinance-1.8.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-09T12:49:57.4612745Z Collecting pymysql>=1.1.0 (from -r requirements.txt (line 28))
+2026-12-09T12:49:57.4642032Z   Downloading pymysql-1.2.4-py3-none-any.whl.metadata (4.2 kB)
+2026-12-09T12:49:57.4883067Z Collecting mysql-connector-python>=8.0.0 (from -r requirements.txt (line 29))
+2026-12-09T12:49:57.4915675Z   Downloading mysql_connector_python-26.10.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (11 kB)
+2026-12-09T12:49:57.5083117Z Collecting redis>=5.0.0 (from -r requirements.txt (line 30))
+2026-12-09T12:49:57.5112494Z   Downloading redis-8.2.0-py3-none-any.whl.metadata (18 kB)
+2026-12-09T12:49:57.5230876Z Collecting beautifulsoup4>=4.12.0 (from -r requirements.txt (line 31))
+2026-12-09T12:49:57.5259886Z   Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+2026-12-09T12:49:57.5514631Z Collecting PyYAML>=6.0 (from -r requirements.txt (line 32))
+2026-12-09T12:49:57.5544997Z   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-09T12:49:57.5649205Z Collecting python-dateutil>=2.8.2 (from pandas==2.1.4->-r requirements.txt (line 2))
+2026-12-09T12:49:57.5677629Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-09T12:49:57.5897561Z Collecting pytz>=2020.1 (from pandas==2.1.4->-r requirements.txt (line 2))
+2026-12-09T12:49:57.5929907Z   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+2026-12-09T12:49:57.6043446Z Collecting tzdata>=2022.1 (from pandas==2.1.4->-r requirements.txt (line 2))
+2026-12-09T12:49:57.6073665Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-09T12:49:57.7194281Z Collecting charset-normalizer<4,>=2 (from requests==2.31.0->-r requirements.txt (line 4))
+2026-12-09T12:49:57.7230730Z   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-09T12:49:57.7358827Z Collecting idna<4,>=2.5 (from requests==2.31.0->-r requirements.txt (line 4))
+2026-12-09T12:49:57.7388204Z   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T12:49:57.7542361Z Collecting urllib3<3,>=1.21.1 (from requests==2.31.0->-r requirements.txt (line 4))
+2026-12-09T12:49:57.7573385Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T12:49:57.7702176Z Collecting certifi>=2017.4.17 (from requests==2.31.0->-r requirements.txt (line 4))
+2026-12-09T12:49:57.7737336Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T12:49:57.7881883Z Collecting joblib>=1.4.0 (from scikit-learn>=1.9.1->-r requirements.txt (line 7))
+2026-12-09T12:49:57.7912591Z   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+2026-12-09T12:49:57.8113978Z Collecting narwhals>=2.0.1 (from scikit-learn>=1.9.1->-r requirements.txt (line 7))
+2026-12-09T12:49:57.8154048Z   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+2026-12-09T12:49:57.8254459Z Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.9.1->-r requirements.txt (line 7))
+2026-12-09T12:49:57.8283175Z   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+2026-12-09T12:49:57.8331086Z Collecting scipy>=1.10.0 (from -r requirements.txt (line 8))
+2026-12-09T12:49:57.8362491Z   Downloading scipy-1.17.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-09T12:49:57.8577257Z INFO: pip is looking at multiple versions of scipy to determine which version is compatible with other requirements. This could take a while.
+2026-12-09T12:49:57.8616577Z   Downloading scipy-1.16.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (62 kB)
+2026-12-09T12:49:57.9021747Z Collecting statsmodels>=0.13.1 (from arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:49:57.9054306Z   Downloading statsmodels-0.15.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.6 kB)
+2026-12-09T12:49:57.9186504Z Collecting packaging (from arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:49:57.9216959Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-09T12:49:58.0567010Z Collecting lxml (from pandas-datareader>=0.10.0->-r requirements.txt (line 16))
+2026-12-09T12:49:58.0598741Z   Downloading lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+2026-12-09T12:49:58.0639702Z Requirement already satisfied: setuptools in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas-datareader>=0.10.0->-r requirements.txt (line 16)) (79.0.1)
+2026-12-09T12:49:58.1330863Z Collecting curl_cffi>=0.17 (from yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:49:58.1361920Z   Downloading curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (18 kB)
+2026-12-09T12:49:58.1542543Z Collecting peewee>=3.16.2 (from yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:49:58.1571815Z   Downloading peewee-4.5.3-py3-none-any.whl.metadata (10 kB)
+2026-12-09T12:49:58.1851897Z Collecting platformdirs>=2.0.0 (from yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:49:58.1881934Z   Downloading platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+2026-12-09T12:49:58.2712110Z Collecting protobuf>=3.19.0 (from yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:49:58.2744866Z   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+2026-12-09T12:49:58.3509890Z Collecting websockets>=13.0 (from yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:49:58.3543663Z   Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-12-09T12:49:58.3687466Z Collecting soupsieve>=1.6.1 (from beautifulsoup4>=4.12.0->-r requirements.txt (line 31))
+2026-12-09T12:49:58.3721357Z   Downloading soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+2026-12-09T12:49:58.3846694Z Collecting typing-extensions>=4.0.0 (from beautifulsoup4>=4.12.0->-r requirements.txt (line 31))
+2026-12-09T12:49:58.3879133Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-09T12:49:58.4955011Z Collecting cffi>=2.1.1 (from curl_cffi>=0.17->yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:49:58.4990414Z   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-09T12:49:58.5111991Z Collecting pycparser (from cffi>=2.1.1->curl_cffi>=0.17->yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:49:58.5159837Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-09T12:49:58.5263882Z Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=1.9.1->-r requirements.txt (line 7))
+2026-12-09T12:49:58.5294582Z   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-12-09T12:49:58.5431812Z Collecting patsy>=0.5.6 (from statsmodels>=0.13.1->arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:49:58.5461685Z   Downloading patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+2026-12-09T12:49:58.7186637Z Collecting formulaic>=1.1.0 (from statsmodels>=0.13.1->arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:49:58.7220527Z   Downloading formulaic-1.2.2-py3-none-any.whl.metadata (7.0 kB)
+2026-12-09T12:49:58.7322529Z Collecting interface-meta>=1.2.0 (from formulaic>=1.1.0->statsmodels>=0.13.1->arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:49:58.7350394Z   Downloading interface_meta-2.0.1-py3-none-any.whl.metadata (6.4 kB)
+2026-12-09T12:49:58.9309128Z Collecting wrapt>=1.0 (from formulaic>=1.1.0->statsmodels>=0.13.1->arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:49:58.9341161Z   Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+2026-12-09T12:49:58.9454321Z Downloading pandas-2.1.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.2 MB)
+2026-12-09T12:49:59.0351416Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.2/12.2 MB 142.6 MB/s  0:00:00
+2026-12-09T12:49:59.0418787Z Downloading numpy-1.26.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+2026-12-09T12:49:59.2569986Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 84.6 MB/s  0:00:00
+2026-12-09T12:49:59.2601528Z Downloading requests-2.31.0-py3-none-any.whl (62 kB)
+2026-12-09T12:49:59.2787423Z Downloading python_dotenv-1.0.0-py3-none-any.whl (19 kB)
+2026-12-09T12:49:59.3088262Z Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-09T12:49:59.3394680Z Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T12:49:59.3786006Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T12:49:59.4015990Z Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+2026-12-09T12:49:59.9309111Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 103.5 MB/s  0:00:00
+2026-12-09T12:49:59.9388401Z Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+2026-12-09T12:50:00.0474433Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 85.8 MB/s  0:00:00
+2026-12-09T12:50:00.0509627Z Downloading scipy-1.16.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (35.9 MB)
+2026-12-09T12:50:00.5491781Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.9/35.9 MB 71.8 MB/s  0:00:00
+2026-12-09T12:50:00.5536469Z Downloading arch-9.0.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.5 MB)
+2026-12-09T12:50:00.6265338Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 16.9 MB/s  0:00:00
+2026-12-09T12:50:00.6296754Z Downloading fredapi-0.5.2-py3-none-any.whl (11 kB)
+2026-12-09T12:50:00.7196456Z Downloading pandas_datareader-0.11.1-py3-none-any.whl (65 kB)
+2026-12-09T12:50:00.7884591Z Downloading yfinance-1.8.0-py3-none-any.whl (158 kB)
+2026-12-09T12:50:00.8094501Z Downloading pymysql-1.2.4-py3-none-any.whl (46 kB)
+2026-12-09T12:50:00.8193447Z Downloading mysql_connector_python-26.10.0-cp311-cp311-manylinux_2_28_x86_64.whl (21.5 MB)
+2026-12-09T12:50:01.0580486Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.5/21.5 MB 89.9 MB/s  0:00:00
+2026-12-09T12:50:01.0612681Z Downloading redis-8.2.0-py3-none-any.whl (732 kB)
+2026-12-09T12:50:01.3474226Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 732.9/732.9 kB 1.7 MB/s  0:00:00
+2026-12-09T12:50:01.3505403Z Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+2026-12-09T12:50:01.3699765Z Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+2026-12-09T12:50:01.4176704Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 12.3 MB/s  0:00:00
+2026-12-09T12:50:01.4207526Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T12:50:01.4485214Z Downloading curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (13.7 MB)
+2026-12-09T12:50:01.8074654Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.7/13.7 MB 37.8 MB/s  0:00:00
+2026-12-09T12:50:01.8107863Z Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+2026-12-09T12:50:02.0598177Z Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+2026-12-09T12:50:02.1987333Z Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-12-09T12:50:02.2092432Z Downloading lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+2026-12-09T12:50:02.2875657Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 65.8 MB/s  0:00:00
+2026-12-09T12:50:02.2904778Z Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+2026-12-09T12:50:02.4494323Z Downloading peewee-4.5.3-py3-none-any.whl (194 kB)
+2026-12-09T12:50:02.4982599Z Downloading platformdirs-4.14.10-py3-none-any.whl (94 kB)
+2026-12-09T12:50:02.5181748Z Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+2026-12-09T12:50:02.5790218Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-09T12:50:02.6783410Z Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+2026-12-09T12:50:02.7196470Z Downloading soupsieve-4.1.4-py3-none-any.whl (62 kB)
+2026-12-09T12:50:02.7294507Z Downloading statsmodels-0.15.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (12.1 MB)
+2026-12-09T12:50:03.0571399Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 36.3 MB/s  0:00:00
+2026-12-09T12:50:03.0615281Z Downloading formulaic-1.2.2-py3-none-any.whl (118 kB)
+2026-12-09T12:50:03.1383959Z Downloading interface_meta-2.0.1-py3-none-any.whl (15 kB)
+2026-12-09T12:50:03.3197358Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-09T12:50:03.3391327Z Downloading patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+2026-12-09T12:50:03.3591864Z Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+2026-12-09T12:50:03.4089848Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-09T12:50:03.4593671Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-09T12:50:03.5002981Z Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-12-09T12:50:03.6092298Z Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (240 kB)
+2026-12-09T12:50:03.6891841Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-09T12:50:04.2083074Z Installing collected packages: pytz, wrapt, websockets, urllib3, tzdata, typing-extensions, threadpoolctl, soupsieve, redis, PyYAML, python-dotenv, pymysql, pycparser, pyarrow, protobuf, platformdirs, peewee, packaging, numpy, narwhals, mysql-connector-python, lxml, interface-meta, idna, cloudpickle, charset-normalizer, certifi, scipy, requests, python-dateutil, patsy, joblib, cffi, beautifulsoup4, scikit-learn, pandas, curl_cffi, yfinance, pandas-datareader, fredapi, formulaic, statsmodels, arch
+2026-12-09T12:50:18.6966133Z 
+2026-12-09T12:50:18.6982017Z Successfully installed PyYAML-6.0.4 arch-9.0.0 beautifulsoup4-4.15.0 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 cloudpickle-3.1.3 curl_cffi-0.17.1 formulaic-1.2.2 fredapi-0.5.2 idna-3.21 interface-meta-2.0.1 joblib-1.6.0 lxml-6.2.1 mysql-connector-python-26.10.0 narwhals-2.31.0 numpy-1.26.2 packaging-26.4 pandas-2.1.4 pandas-datareader-0.11.1 patsy-1.0.3 peewee-4.5.3 platformdirs-4.14.10 protobuf-7.36.2 pyarrow-26.0.1 pycparser-3.12 pymysql-1.2.4 python-dateutil-4.0.0 python-dotenv-1.0.0 pytz-2026.6 redis-8.2.0 requests-2.31.0 scikit-learn-1.9.1 scipy-1.16.3 soupsieve-4.1.4 statsmodels-0.15.0 threadpoolctl-3.8.0 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 websockets-17.4 wrapt-2.5.2 yfinance-1.8.0
+2026-12-09T12:50:19.1759869Z Requirement already satisfied: yfinance in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (1.8.0)
+2026-12-09T12:50:19.1761606Z Requirement already satisfied: pandas in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (2.1.4)
+2026-12-09T12:50:19.1763803Z Requirement already satisfied: numpy in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (1.26.2)
+2026-12-09T12:50:19.1765966Z Requirement already satisfied: scipy in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (1.16.3)
+2026-12-09T12:50:19.1773369Z Requirement already satisfied: beautifulsoup4>=4.11.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance) (4.15.0)
+2026-12-09T12:50:19.1775832Z Requirement already satisfied: curl_cffi>=0.17 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance) (0.17.1)
+2026-12-09T12:50:19.1778112Z Requirement already satisfied: lxml>=4.9.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance) (6.2.1)
+2026-12-09T12:50:19.1782493Z Requirement already satisfied: peewee>=3.16.2 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance) (4.5.3)
+2026-12-09T12:50:19.1784808Z Requirement already satisfied: platformdirs>=2.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance) (4.14.10)
+2026-12-09T12:50:19.1786927Z Requirement already satisfied: protobuf>=3.19.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance) (7.36.2)
+2026-12-09T12:50:19.1799776Z Requirement already satisfied: pytz>=2022.5 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance) (2026.6)
+2026-12-09T12:50:19.1800746Z Requirement already satisfied: requests>=2.31 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance) (2.31.0)
+2026-12-09T12:50:19.1801676Z Requirement already satisfied: websockets>=13.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from yfinance) (17.4)
+2026-12-09T12:50:19.1809925Z Requirement already satisfied: python-dateutil>=2.8.2 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas) (4.0.0)
+2026-12-09T12:50:19.1812922Z Requirement already satisfied: tzdata>=2022.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas) (2026.6)
+2026-12-09T12:50:19.1876523Z Requirement already satisfied: soupsieve>=1.6.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from beautifulsoup4>=4.11.1->yfinance) (4.1.4)
+2026-12-09T12:50:19.1878454Z Requirement already satisfied: typing-extensions>=4.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from beautifulsoup4>=4.11.1->yfinance) (4.16.0)
+2026-12-09T12:50:19.1886882Z Requirement already satisfied: cffi>=2.1.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from curl_cffi>=0.17->yfinance) (2.1.1)
+2026-12-09T12:50:19.1889284Z Requirement already satisfied: certifi>=2026.10.19 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from curl_cffi>=0.17->yfinance) (2026.11.20)
+2026-12-09T12:50:19.1906390Z Requirement already satisfied: pycparser in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from cffi>=2.1.1->curl_cffi>=0.17->yfinance) (3.12)
+2026-12-09T12:50:19.1939110Z Requirement already satisfied: charset-normalizer<4,>=2 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from requests>=2.31->yfinance) (3.5.3)
+2026-12-09T12:50:19.1941856Z Requirement already satisfied: idna<4,>=2.5 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from requests>=2.31->yfinance) (3.21)
+2026-12-09T12:50:19.1944394Z Requirement already satisfied: urllib3<3,>=1.21.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from requests>=2.31->yfinance) (2.8.0)
+2026-12-09T12:50:19.3036610Z ##[group]Run mkdir -p results
+2026-12-09T12:50:19.3036839Z [36;1mmkdir -p results[0m
+2026-12-09T12:50:19.3037022Z [36;1mpython -m alpha_engine.survivor_backtest \[0m
+2026-12-09T12:50:19.3037221Z [36;1m  --strategy $STRATEGY \[0m
+2026-12-09T12:50:19.3037393Z [36;1m  --symbols $SYMBOLS \[0m
+2026-12-09T12:50:19.3037554Z [36;1m  --mode forward \[0m
+2026-12-09T12:50:19.3037750Z [36;1m  --output results/forward_test_$(date +%Y%m%d_%H%M%S).json[0m
+2026-12-09T12:50:19.3037990Z [36;1m# Also copy the default output if it exists[0m
+2026-12-09T12:50:19.3038230Z [36;1mif [ -f alpha_engine/data/survivor_backtest_results.json ]; then[0m
+2026-12-09T12:50:19.3038749Z [36;1m  cp alpha_engine/data/survivor_backtest_results.json results/forward_test_latest.json[0m
+2026-12-09T12:50:19.3039083Z [36;1mfi[0m
+2026-12-09T12:50:19.3067156Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:50:19.3067326Z env:
+2026-12-09T12:50:19.3067492Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:19.3067788Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:50:19.3068041Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:19.3068271Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:19.3068504Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:19.3068812Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:50:19.3069010Z   STRATEGY: all
+2026-12-09T12:50:19.3069136Z   SYMBOLS: 24
+2026-12-09T12:50:19.3069266Z ##[endgroup]
+2026-12-09T12:50:21.6355704Z 
+2026-12-09T12:50:21.6356159Z 1 Failed download:
+2026-12-09T12:50:21.6356558Z ['TSLA']: OperationalError('database is locked')
+2026-12-09T12:50:24.8952741Z ================================================================================
+2026-12-09T12:50:24.8953304Z   SURVIVOR BACKTEST -- Anti-Overfitting Strategy Validation
+2026-12-09T12:50:24.8953681Z   7 strategies x 24 symbols x 5 years x 8 anti-overfit checks
+2026-12-09T12:50:24.8953999Z ================================================================================
+2026-12-09T12:50:24.8954205Z 
+2026-12-09T12:50:24.8954316Z [1/3] Fetching 5 years of daily OHLCV data...
+2026-12-09T12:50:24.8954517Z   Fetching 24 symbols (5y)...
+2026-12-09T12:50:24.8954695Z   Got 23/24 symbols (1254-1827 bars)
+2026-12-09T12:50:24.8954805Z 
+2026-12-09T12:50:24.8954929Z [2/3] Running walk-forward backtests on 29 strategies x 23 symbols...
+2026-12-09T12:50:24.8955091Z 
+2026-12-09T12:50:24.8955241Z [3/3] Statistical analysis with anti-overfitting checks...
+2026-12-09T12:50:24.8955463Z 
+2026-12-09T12:50:24.8955549Z ================================================================================
+2026-12-09T12:50:24.8955735Z   RESULTS
+2026-12-09T12:50:24.8955888Z ================================================================================
+2026-12-09T12:50:24.8956433Z 
+2026-12-09T12:50:24.8956502Z   [***] connors_r3 -- SURVIVOR
+2026-12-09T12:50:24.8956734Z        Connors R3: 3-day consecutive drop + RSI(2)<10 (Connors & Alvarez)
+2026-12-09T12:50:24.8956998Z        Trades: 800 | WR: 71.5% | Sharpe: 1.99 | PF: 2.0 | p=0.0
+2026-12-09T12:50:24.8957246Z        In-sample: 419T 73.3% WR | OOS: 381T 69.6% WR (avg 0.781%)
+2026-12-09T12:50:24.8957497Z        Multi-asset: 19/23 profitable | Regimes: 2/2 profitable
+2026-12-09T12:50:24.8957732Z        Consistency: 1st half 1.08% | 2nd half 0.697%
+2026-12-09T12:50:24.8957936Z        Per-symbol breakdown:
+2026-12-09T12:50:24.8958107Z          +       NVDA:  46T  WR= 82.6%  avg=+2.962%
+2026-12-09T12:50:24.8958298Z          +   NEAR-USD:  28T  WR= 78.6%  avg=+2.476%
+2026-12-09T12:50:24.8958494Z          +    XRP-USD:  35T  WR= 80.0%  avg=+2.341%
+2026-12-09T12:50:24.8958908Z          +    ETH-USD:  35T  WR= 68.6%  avg=+1.863%
+2026-12-09T12:50:24.8959168Z          +   LINK-USD:  35T  WR= 68.6%  avg=+1.267%
+2026-12-09T12:50:24.8959461Z          +   ATOM-USD:  20T  WR= 70.0%  avg=+1.246%
+2026-12-09T12:50:24.8960003Z          +    SOL-USD:  41T  WR= 70.7%  avg=+1.177%
+2026-12-09T12:50:24.8976497Z          +        QQQ:  42T  WR= 83.3%  avg=+1.065%
+2026-12-09T12:50:24.8976799Z          +    BTC-USD:  52T  WR= 75.0%  avg=+1.061%
+2026-12-09T12:50:24.8977079Z          +       META:  37T  WR= 83.8%  avg=+0.915%
+2026-12-09T12:50:24.8977347Z          +      GOOGL:  39T  WR= 76.9%  avg=+0.875%
+2026-12-09T12:50:24.8977618Z          +        SPY:  45T  WR= 82.2%  avg=+0.662%
+2026-12-09T12:50:24.8977882Z          +       AAPL:  37T  WR= 64.9%  avg=+0.565%
+2026-12-09T12:50:24.8978157Z          +       MSFT:  31T  WR= 64.5%  avg=+0.500%
+2026-12-09T12:50:24.8978416Z          +       AMZN:  34T  WR= 67.6%  avg=+0.446%
+2026-12-09T12:50:24.8978824Z          +   AVAX-USD:  24T  WR= 70.8%  avg=+0.400%
+2026-12-09T12:50:24.8979141Z          +   GBPUSD=X:  39T  WR= 74.4%  avg=+0.095%
+2026-12-09T12:50:24.8979387Z          +   USDJPY=X:  23T  WR= 73.9%  avg=+0.083%
+2026-12-09T12:50:24.8979569Z          +        IWM:  34T  WR= 64.7%  avg=+0.080%
+2026-12-09T12:50:24.8979752Z          -   EURUSD=X:  33T  WR= 51.5%  avg=-0.093%
+2026-12-09T12:50:24.8979926Z          -    ADA-USD:  28T  WR= 53.6%  avg=-0.157%
+2026-12-09T12:50:24.8980099Z          -   AUDUSD=X:  23T  WR= 52.2%  avg=-0.258%
+2026-12-09T12:50:24.8980270Z          -    BNB-USD:  39T  WR= 64.1%  avg=-0.342%
+2026-12-09T12:50:24.8980387Z 
+2026-12-09T12:50:24.8980457Z   [***] keltner_mean_reversion -- SURVIVOR
+2026-12-09T12:50:24.8980685Z        Keltner Channel lower band mean reversion (77% WR Keltner 1960)
+2026-12-09T12:50:24.8980945Z        Trades: 107 | WR: 65.4% | Sharpe: 1.89 | PF: 2.68 | p=0.00092
+2026-12-09T12:50:24.8981182Z        In-sample: 54T 72.2% WR | OOS: 53T 58.5% WR (avg 1.975%)
+2026-12-09T12:50:24.8981420Z        Multi-asset: 15/18 profitable | Regimes: 2/2 profitable
+2026-12-09T12:50:24.8981635Z        Consistency: 1st half 3.113% | 2nd half 2.003%
+2026-12-09T12:50:24.8981830Z        Per-symbol breakdown:
+2026-12-09T12:50:24.8981992Z          +       NVDA:   7T  WR= 85.7%  avg=+9.904%
+2026-12-09T12:50:24.8982167Z          +    XRP-USD:   5T  WR= 80.0%  avg=+8.983%
+2026-12-09T12:50:24.8982341Z          +    ETH-USD:   5T  WR= 80.0%  avg=+7.147%
+2026-12-09T12:50:24.8982520Z          +    BTC-USD:   4T  WR= 75.0%  avg=+6.669%
+2026-12-09T12:50:24.8982688Z          +       META:   6T  WR= 66.7%  avg=+4.430%
+2026-12-09T12:50:24.8982852Z          +    SOL-USD:   6T  WR= 50.0%  avg=+3.444%
+2026-12-09T12:50:24.8983022Z          +    ADA-USD:   3T  WR= 66.7%  avg=+3.061%
+2026-12-09T12:50:24.8983194Z          +        SPY:   8T  WR= 87.5%  avg=+1.909%
+2026-12-09T12:50:24.8983361Z          +   LINK-USD:   3T  WR= 33.3%  avg=+1.742%
+2026-12-09T12:50:24.8983529Z          +    BNB-USD:   4T  WR= 50.0%  avg=+1.579%
+2026-12-09T12:50:24.8983696Z          +        QQQ:  12T  WR= 75.0%  avg=+1.467%
+2026-12-09T12:50:24.8983874Z          +      GOOGL:   4T  WR= 75.0%  avg=+1.333%
+2026-12-09T12:50:24.8984222Z          +       AAPL:   5T  WR= 60.0%  avg=+0.461%
+2026-12-09T12:50:24.8984390Z          +        IWM:   8T  WR= 62.5%  avg=+0.169%
+2026-12-09T12:50:24.8984554Z          +       AMZN:   5T  WR= 40.0%  avg=+0.144%
+2026-12-09T12:50:24.8984733Z          -   USDJPY=X:   8T  WR= 50.0%  avg=-0.251%
+2026-12-09T12:50:24.8985010Z          -   NEAR-USD:   5T  WR= 40.0%  avg=-1.027%
+2026-12-09T12:50:24.8985210Z          -       MSFT:   4T  WR= 50.0%  avg=-1.092%
+2026-12-09T12:50:24.8985326Z 
+2026-12-09T12:50:24.8985395Z   [***] connors_rsi2 -- SURVIVOR
+2026-12-09T12:50:24.8985580Z        Connors RSI-2 mean reversion (Connors & Alvarez 2008)
+2026-12-09T12:50:24.8985802Z        Trades: 892 | WR: 69.1% | Sharpe: 1.81 | PF: 1.85 | p=0.0
+2026-12-09T12:50:24.8986030Z        In-sample: 478T 70.3% WR | OOS: 414T 67.6% WR (avg 0.703%)
+2026-12-09T12:50:24.8986258Z        Multi-asset: 19/23 profitable | Regimes: 2/2 profitable
+2026-12-09T12:50:24.8986468Z        Consistency: 1st half 0.855% | 2nd half 0.595%
+2026-12-09T12:50:24.8986651Z        Per-symbol breakdown:
+2026-12-09T12:50:24.8986816Z          +   NEAR-USD:  31T  WR= 61.3%  avg=+2.101%
+2026-12-09T12:50:24.8987103Z          +       NVDA:  48T  WR= 75.0%  avg=+2.047%
+2026-12-09T12:50:24.8987274Z          +   ATOM-USD:  17T  WR= 70.6%  avg=+1.493%
+2026-12-09T12:50:24.8987444Z          +       META:  37T  WR= 83.8%  avg=+1.205%
+2026-12-09T12:50:24.8987626Z          +    XRP-USD:  44T  WR= 75.0%  avg=+1.186%
+2026-12-09T12:50:24.8987798Z          +   AVAX-USD:  25T  WR= 56.0%  avg=+1.149%
+2026-12-09T12:50:24.8987984Z          +    BNB-USD:  45T  WR= 68.9%  avg=+1.034%
+2026-12-09T12:50:24.8988157Z          +    BTC-USD:  57T  WR= 77.2%  avg=+0.929%
+2026-12-09T12:50:24.8988334Z          +    SOL-USD:  42T  WR= 59.5%  avg=+0.847%
+2026-12-09T12:50:24.8988502Z          +       AMZN:  40T  WR= 72.5%  avg=+0.818%
+2026-12-09T12:50:24.8988918Z          +        QQQ:  52T  WR= 80.8%  avg=+0.797%
+2026-12-09T12:50:24.8989087Z          +      GOOGL:  40T  WR= 77.5%  avg=+0.710%
+2026-12-09T12:50:24.8989264Z          +        SPY:  54T  WR= 77.8%  avg=+0.591%
+2026-12-09T12:50:24.8989434Z          +    ETH-USD:  40T  WR= 62.5%  avg=+0.570%
+2026-12-09T12:50:24.8989600Z          +       AAPL:  52T  WR= 69.2%  avg=+0.507%
+2026-12-09T12:50:24.8989765Z          +       MSFT:  33T  WR= 60.6%  avg=+0.318%
+2026-12-09T12:50:24.8989933Z          +        IWM:  41T  WR= 63.4%  avg=+0.276%
+2026-12-09T12:50:24.8990104Z          +   GBPUSD=X:  40T  WR= 77.5%  avg=+0.162%
+2026-12-09T12:50:24.8990274Z          +   LINK-USD:  35T  WR= 60.0%  avg=+0.027%
+2026-12-09T12:50:24.8990460Z          -   EURUSD=X:  35T  WR= 54.3%  avg=-0.007%
+2026-12-09T12:50:24.8990657Z          -   USDJPY=X:  28T  WR= 64.3%  avg=-0.093%
+2026-12-09T12:50:24.8990859Z          -    ADA-USD:  31T  WR= 61.3%  avg=-0.175%
+2026-12-09T12:50:24.8991055Z          -   AUDUSD=X:  25T  WR= 48.0%  avg=-0.304%
+2026-12-09T12:50:24.8991189Z 
+2026-12-09T12:50:24.8991258Z   [***] supertrend -- SURVIVOR
+2026-12-09T12:50:24.8991451Z        Supertrend ATR-based trend following
+2026-12-09T12:50:24.8991691Z        Trades: 42 | WR: 54.8% | Sharpe: 1.19 | PF: 6.22 | p=0.321984
+2026-12-09T12:50:24.8991941Z        In-sample: 25T 60.0% WR | OOS: 17T 47.1% WR (avg 2.928%)
+2026-12-09T12:50:24.8992182Z        Multi-asset: 5/6 profitable | Regimes: 3/3 profitable
+2026-12-09T12:50:24.8992410Z        Consistency: 1st half 28.91% | 2nd half 4.668%
+2026-12-09T12:50:24.8992606Z        Per-symbol breakdown:
+2026-12-09T12:50:24.8992787Z          +    ADA-USD:   3T  WR= 66.7%  avg=+54.831%
+2026-12-09T12:50:24.8992988Z          +    XRP-USD:   6T  WR= 50.0%  avg=+47.602%
+2026-12-09T12:50:24.8993198Z          +   AVAX-USD:   3T  WR=100.0%  avg=+20.759%
+2026-12-09T12:50:24.8993396Z          +    BTC-USD:   5T  WR= 40.0%  avg=+4.532%
+2026-12-09T12:50:24.8993586Z          +    BNB-USD:   4T  WR= 75.0%  avg=+4.252%
+2026-12-09T12:50:24.8993781Z          -       META:   5T  WR=  0.0%  avg=-7.173%
+2026-12-09T12:50:24.8993990Z        Failed checks: p_value_lt_05
+2026-12-09T12:50:24.8994214Z 
+2026-12-09T12:50:24.8994294Z   [***] rsi_extreme_reversal -- SURVIVOR
+2026-12-09T12:50:24.8994496Z        RSI-14 extreme reversal (oversold < 25)
+2026-12-09T12:50:24.8994729Z        Trades: 118 | WR: 55.9% | Sharpe: 0.86 | PF: 1.88 | p=0.115633
+2026-12-09T12:50:24.8994996Z        In-sample: 61T 65.6% WR | OOS: 57T 45.6% WR (avg 0.113%)
+2026-12-09T12:50:24.8995234Z        Multi-asset: 16/22 profitable | Regimes: 2/2 profitable
+2026-12-09T12:50:24.8995460Z        Consistency: 1st half 2.369% | 2nd half 2.539%
+2026-12-09T12:50:24.8995665Z        Per-symbol breakdown:
+2026-12-09T12:50:24.8995840Z          +       NVDA:   7T  WR= 85.7%  avg=+10.305%
+2026-12-09T12:50:24.8996024Z          +   NEAR-USD:   6T  WR= 50.0%  avg=+7.539%
+2026-12-09T12:50:24.8996206Z          +    BTC-USD:   5T  WR= 60.0%  avg=+6.084%
+2026-12-09T12:50:24.8996390Z          +    ETH-USD:   5T  WR= 60.0%  avg=+5.687%
+2026-12-09T12:50:24.8996576Z          +    XRP-USD:   6T  WR= 50.0%  avg=+5.362%
+2026-12-09T12:50:24.8996773Z          +   AVAX-USD:   3T  WR= 33.3%  avg=+4.717%
+2026-12-09T12:50:24.8997009Z          +       AAPL:   7T  WR= 85.7%  avg=+4.520%
+2026-12-09T12:50:24.8997413Z          +    BNB-USD:   3T  WR= 66.7%  avg=+4.006%
+2026-12-09T12:50:24.8997613Z          +      GOOGL:   5T  WR= 40.0%  avg=+3.492%
+2026-12-09T12:50:24.8997779Z          +       META:   6T  WR= 66.7%  avg=+3.107%
+2026-12-09T12:50:24.8997961Z          +        QQQ:   9T  WR= 77.8%  avg=+2.797%
+2026-12-09T12:50:24.8998135Z          +       MSFT:   4T  WR= 50.0%  avg=+2.240%
+2026-12-09T12:50:24.8998318Z          +        SPY:   6T  WR= 66.7%  avg=+2.223%
+2026-12-09T12:50:24.8998496Z          +        IWM:   6T  WR= 50.0%  avg=+1.921%
+2026-12-09T12:50:24.8998824Z          +       AMZN:   7T  WR= 57.1%  avg=+1.545%
+2026-12-09T12:50:24.8999008Z          +   EURUSD=X:   6T  WR= 66.7%  avg=+1.073%
+2026-12-09T12:50:24.8999189Z          -   GBPUSD=X:   4T  WR= 50.0%  avg=-0.611%
+2026-12-09T12:50:24.8999474Z          -   USDJPY=X:   7T  WR= 57.1%  avg=-0.663%
+2026-12-09T12:50:24.8999713Z          -   AUDUSD=X:   5T  WR= 20.0%  avg=-0.957%
+2026-12-09T12:50:24.8999896Z          -    SOL-USD:   4T  WR= 50.0%  avg=-3.061%
+2026-12-09T12:50:24.9000069Z          -    ADA-USD:   3T  WR=  0.0%  avg=-8.240%
+2026-12-09T12:50:24.9000246Z          -   LINK-USD:   3T  WR=  0.0%  avg=-11.553%
+2026-12-09T12:50:24.9000423Z        Failed checks: p_value_lt_05
+2026-12-09T12:50:24.9000529Z 
+2026-12-09T12:50:24.9000594Z   [***] bollinger_mean_reversion -- SURVIVOR
+2026-12-09T12:50:24.9000785Z        Bollinger Band lower touch with trend filter
+2026-12-09T12:50:24.9000996Z        Trades: 359 | WR: 60.7% | Sharpe: 0.64 | PF: 1.46 | p=2.8e-05
+2026-12-09T12:50:24.9001241Z        In-sample: 169T 65.1% WR | OOS: 190T 56.8% WR (avg 0.67%)
+2026-12-09T12:50:24.9001463Z        Multi-asset: 17/23 profitable | Regimes: 3/3 profitable
+2026-12-09T12:50:24.9001677Z        Consistency: 1st half 0.762% | 2nd half 1.188%
+2026-12-09T12:50:24.9001849Z        Per-symbol breakdown:
+2026-12-09T12:50:24.9002002Z          +    ADA-USD:  10T  WR= 50.0%  avg=+6.437%
+2026-12-09T12:50:24.9002174Z          +       AMZN:  13T  WR= 76.9%  avg=+3.593%
+2026-12-09T12:50:24.9002356Z          +       NVDA:  14T  WR= 71.4%  avg=+3.114%
+2026-12-09T12:50:24.9002525Z          +    XRP-USD:  25T  WR= 76.0%  avg=+2.931%
+2026-12-09T12:50:24.9002694Z          +       META:  12T  WR= 66.7%  avg=+2.531%
+2026-12-09T12:50:24.9002870Z          +      GOOGL:  14T  WR= 78.6%  avg=+2.357%
+2026-12-09T12:50:24.9003065Z          +    BTC-USD:  20T  WR= 65.0%  avg=+2.194%
+2026-12-09T12:50:24.9003233Z          +   LINK-USD:  12T  WR= 41.7%  avg=+1.757%
+2026-12-09T12:50:24.9003403Z          +       MSFT:  10T  WR= 60.0%  avg=+1.557%
+2026-12-09T12:50:24.9003571Z          +       AAPL:  14T  WR= 71.4%  avg=+1.520%
+2026-12-09T12:50:24.9003749Z          +        SPY:  22T  WR= 72.7%  avg=+1.374%
+2026-12-09T12:50:24.9003924Z          +    ETH-USD:  18T  WR= 55.6%  avg=+0.947%
+2026-12-09T12:50:24.9004092Z          +        IWM:  17T  WR= 64.7%  avg=+0.517%
+2026-12-09T12:50:24.9004362Z          +   GBPUSD=X:  22T  WR= 63.6%  avg=+0.433%
+2026-12-09T12:50:24.9004538Z          +   AUDUSD=X:  21T  WR= 61.9%  avg=+0.313%
+2026-12-09T12:50:24.9004707Z          +   EURUSD=X:  23T  WR= 65.2%  avg=+0.099%
+2026-12-09T12:50:24.9004878Z          +    BNB-USD:  19T  WR= 63.2%  avg=+0.059%
+2026-12-09T12:50:24.9005050Z          -   USDJPY=X:  19T  WR= 52.6%  avg=-0.235%
+2026-12-09T12:50:24.9005238Z          -        QQQ:  15T  WR= 46.7%  avg=-0.366%
+2026-12-09T12:50:24.9005427Z          -   ATOM-USD:   8T  WR= 37.5%  avg=-0.983%
+2026-12-09T12:50:24.9005622Z          -    SOL-USD:  15T  WR= 33.3%  avg=-1.304%
+2026-12-09T12:50:24.9005805Z          -   NEAR-USD:   8T  WR= 37.5%  avg=-3.300%
+2026-12-09T12:50:24.9005993Z          -   AVAX-USD:   8T  WR= 25.0%  avg=-6.826%
+2026-12-09T12:50:24.9006105Z 
+2026-12-09T12:50:24.9006175Z   [***] macd_divergence -- SURVIVOR
+2026-12-09T12:50:24.9006350Z        MACD histogram bullish divergence
+2026-12-09T12:50:24.9006593Z        Trades: 496 | WR: 66.7% | Sharpe: 0.6 | PF: 1.45 | p=0.0
+2026-12-09T12:50:24.9006871Z        In-sample: 229T 69.4% WR | OOS: 267T 64.4% WR (avg 0.348%)
+2026-12-09T12:50:24.9007189Z        Multi-asset: 18/23 profitable | Regimes: 3/3 profitable
+2026-12-09T12:50:24.9007425Z        Consistency: 1st half 0.904% | 2nd half 0.73%
+2026-12-09T12:50:24.9007636Z        Per-symbol breakdown:
+2026-12-09T12:50:24.9007811Z          +    XRP-USD:  28T  WR= 75.0%  avg=+4.948%
+2026-12-09T12:50:24.9007986Z          +    ADA-USD:  16T  WR= 75.0%  avg=+4.492%
+2026-12-09T12:50:24.9008168Z          +       AMZN:  18T  WR= 88.9%  avg=+4.051%
+2026-12-09T12:50:24.9008349Z          +       NVDA:  17T  WR= 76.5%  avg=+2.172%
+2026-12-09T12:50:24.9008545Z          +   LINK-USD:  23T  WR= 69.6%  avg=+1.778%
+2026-12-09T12:50:24.9008861Z          +      GOOGL:  14T  WR= 71.4%  avg=+1.581%
+2026-12-09T12:50:24.9009037Z          +       MSFT:  20T  WR= 90.0%  avg=+1.530%
+2026-12-09T12:50:24.9009227Z          +   ATOM-USD:  21T  WR= 71.4%  avg=+1.367%
+2026-12-09T12:50:24.9009416Z          +    BTC-USD:  24T  WR= 62.5%  avg=+0.857%
+2026-12-09T12:50:24.9009601Z          +   AVAX-USD:  12T  WR= 66.7%  avg=+0.648%
+2026-12-09T12:50:24.9009775Z          +   USDJPY=X:  32T  WR= 75.0%  avg=+0.332%
+2026-12-09T12:50:24.9009945Z          +        QQQ:  15T  WR= 73.3%  avg=+0.290%
+2026-12-09T12:50:24.9010125Z          +       AAPL:  16T  WR= 56.2%  avg=+0.235%
+2026-12-09T12:50:24.9010314Z          +        SPY:  15T  WR= 66.7%  avg=+0.174%
+2026-12-09T12:50:24.9010498Z          +   AUDUSD=X:  37T  WR= 70.3%  avg=+0.166%
+2026-12-09T12:50:24.9010702Z          +        IWM:  18T  WR= 61.1%  avg=+0.113%
+2026-12-09T12:50:24.9010887Z          +   EURUSD=X:  42T  WR= 64.3%  avg=+0.103%
+2026-12-09T12:50:24.9011076Z          +       META:  15T  WR= 53.3%  avg=+0.057%
+2026-12-09T12:50:24.9011268Z          -   GBPUSD=X:  31T  WR= 38.7%  avg=-0.287%
+2026-12-09T12:50:24.9011459Z          -   NEAR-USD:  16T  WR= 62.5%  avg=-0.578%
+2026-12-09T12:50:24.9011646Z          -    BNB-USD:  22T  WR= 63.6%  avg=-0.788%
+2026-12-09T12:50:24.9011840Z          -    ETH-USD:  25T  WR= 60.0%  avg=-1.052%
+2026-12-09T12:50:24.9012029Z          -    SOL-USD:  19T  WR= 52.6%  avg=-2.025%
+2026-12-09T12:50:24.9012136Z 
+2026-12-09T12:50:24.9012203Z   [***] williams_r_oversold -- SURVIVOR
+2026-12-09T12:50:24.9012401Z        Williams %R < -80 oversold reversal (81% WR documented)
+2026-12-09T12:50:24.9012633Z        Trades: 484 | WR: 59.9% | Sharpe: 0.55 | PF: 1.42 | p=7e-06
+2026-12-09T12:50:24.9012870Z        In-sample: 248T 60.1% WR | OOS: 236T 59.7% WR (avg 0.987%)
+2026-12-09T12:50:24.9013108Z        Multi-asset: 17/23 profitable | Regimes: 2/2 profitable
+2026-12-09T12:50:24.9013331Z        Consistency: 1st half 0.861% | 2nd half 1.332%
+2026-12-09T12:50:24.9013515Z        Per-symbol breakdown:
+2026-12-09T12:50:24.9013667Z          +    XRP-USD:  24T  WR= 58.3%  avg=+6.166%
+2026-12-09T12:50:24.9013842Z          +       NVDA:  28T  WR= 71.4%  avg=+4.088%
+2026-12-09T12:50:24.9014009Z          +   LINK-USD:  21T  WR= 61.9%  avg=+3.540%
+2026-12-09T12:50:24.9014293Z          +    SOL-USD:  24T  WR= 54.2%  avg=+2.880%
+2026-12-09T12:50:24.9014471Z          +    ETH-USD:  25T  WR= 64.0%  avg=+2.789%
+2026-12-09T12:50:24.9014642Z          +       AMZN:  24T  WR= 79.2%  avg=+2.353%
+2026-12-09T12:50:24.9014812Z          +      GOOGL:  22T  WR= 77.3%  avg=+2.050%
+2026-12-09T12:50:24.9014986Z          +       META:  21T  WR= 61.9%  avg=+1.929%
+2026-12-09T12:50:24.9015149Z          +        QQQ:  28T  WR= 71.4%  avg=+1.325%
+2026-12-09T12:50:24.9015314Z          +       MSFT:  17T  WR= 70.6%  avg=+1.278%
+2026-12-09T12:50:24.9015482Z          +    BNB-USD:  22T  WR= 59.1%  avg=+1.072%
+2026-12-09T12:50:24.9015665Z          +    BTC-USD:  27T  WR= 59.3%  avg=+0.849%
+2026-12-09T12:50:24.9015845Z          +    ADA-USD:  16T  WR= 37.5%  avg=+0.730%
+2026-12-09T12:50:24.9016024Z          +        SPY:  26T  WR= 61.5%  avg=+0.587%
+2026-12-09T12:50:24.9016195Z          +   EURUSD=X:  23T  WR= 69.6%  avg=+0.540%
+2026-12-09T12:50:24.9016378Z          +       AAPL:  19T  WR= 57.9%  avg=+0.486%
+2026-12-09T12:50:24.9016556Z          +   GBPUSD=X:  23T  WR= 69.6%  avg=+0.405%
+2026-12-09T12:50:24.9016825Z          -        IWM:  23T  WR= 52.2%  avg=-0.135%
+2026-12-09T12:50:24.9016999Z          -   AUDUSD=X:  17T  WR= 41.2%  avg=-0.167%
+2026-12-09T12:50:24.9017194Z          -   USDJPY=X:  12T  WR= 58.3%  avg=-0.435%
+2026-12-09T12:50:24.9017380Z          -   AVAX-USD:  16T  WR= 31.2%  avg=-5.212%
+2026-12-09T12:50:24.9017568Z          -   NEAR-USD:  14T  WR= 35.7%  avg=-5.575%
+2026-12-09T12:50:24.9017752Z          -   ATOM-USD:  12T  WR= 25.0%  avg=-6.471%
+2026-12-09T12:50:24.9017868Z 
+2026-12-09T12:50:24.9017938Z   [***] volatility_scaled -- SURVIVOR
+2026-12-09T12:50:24.9018129Z        Volatility-managed momentum (Moreira & Muir 2017 JFE)
+2026-12-09T12:50:24.9018358Z        Trades: 565 | WR: 67.8% | Sharpe: 0.55 | PF: 1.34 | p=0.0
+2026-12-09T12:50:24.9018735Z        In-sample: 303T 66.3% WR | OOS: 262T 69.5% WR (avg 0.656%)
+2026-12-09T12:50:24.9019007Z        Multi-asset: 16/23 profitable | Regimes: 2/2 profitable
+2026-12-09T12:50:24.9019224Z        Consistency: 1st half 0.554% | 2nd half 0.684%
+2026-12-09T12:50:24.9019403Z        Per-symbol breakdown:
+2026-12-09T12:50:24.9019559Z          +   ATOM-USD:   9T  WR= 77.8%  avg=+3.267%
+2026-12-09T12:50:24.9019737Z          +       NVDA:  35T  WR= 82.9%  avg=+3.095%
+2026-12-09T12:50:24.9019915Z          +    ADA-USD:  19T  WR= 57.9%  avg=+2.168%
+2026-12-09T12:50:24.9020098Z          +    XRP-USD:  24T  WR= 66.7%  avg=+1.792%
+2026-12-09T12:50:24.9020268Z          +    ETH-USD:  31T  WR= 67.7%  avg=+1.544%
+2026-12-09T12:50:24.9020447Z          +   LINK-USD:  20T  WR= 70.0%  avg=+1.258%
+2026-12-09T12:50:24.9020625Z          +       AMZN:  26T  WR= 73.1%  avg=+1.164%
+2026-12-09T12:50:24.9020797Z          +        SPY:  36T  WR= 83.3%  avg=+1.009%
+2026-12-09T12:50:24.9020979Z          +    BTC-USD:  33T  WR= 63.6%  avg=+0.978%
+2026-12-09T12:50:24.9021169Z          +        QQQ:  31T  WR= 74.2%  avg=+0.956%
+2026-12-09T12:50:24.9021354Z          +       MSFT:  22T  WR= 68.2%  avg=+0.809%
+2026-12-09T12:50:24.9021542Z          +      GOOGL:  29T  WR= 75.9%  avg=+0.762%
+2026-12-09T12:50:24.9021718Z          +       META:  23T  WR= 69.6%  avg=+0.678%
+2026-12-09T12:50:24.9021901Z          +        IWM:  27T  WR= 66.7%  avg=+0.232%
+2026-12-09T12:50:24.9022086Z          +    BNB-USD:  23T  WR= 65.2%  avg=+0.110%
+2026-12-09T12:50:24.9022280Z          +   GBPUSD=X:  29T  WR= 65.5%  avg=+0.105%
+2026-12-09T12:50:24.9022465Z          -   AUDUSD=X:  20T  WR= 70.0%  avg=-0.006%
+2026-12-09T12:50:24.9022651Z          -   USDJPY=X:  22T  WR= 54.5%  avg=-0.061%
+2026-12-09T12:50:24.9022830Z          -    SOL-USD:  27T  WR= 63.0%  avg=-0.134%
+2026-12-09T12:50:24.9023011Z          -   EURUSD=X:  21T  WR= 52.4%  avg=-0.145%
+2026-12-09T12:50:24.9023186Z          -       AAPL:  29T  WR= 65.5%  avg=-0.181%
+2026-12-09T12:50:24.9023372Z          -   AVAX-USD:  14T  WR= 50.0%  avg=-3.999%
+2026-12-09T12:50:24.9023553Z          -   NEAR-USD:  15T  WR= 46.7%  avg=-4.778%
+2026-12-09T12:50:24.9023772Z 
+2026-12-09T12:50:24.9023832Z   [***] three_day_low -- SURVIVOR
+2026-12-09T12:50:24.9024038Z        3-Day High/Low pattern (1616 trades documented by Connors)
+2026-12-09T12:50:24.9024280Z        Trades: 1129 | WR: 65.3% | Sharpe: 0.51 | PF: 1.24 | p=0.0
+2026-12-09T12:50:24.9024499Z        In-sample: 587T 66.4% WR | OOS: 542T 64.0% WR (avg 0.434%)
+2026-12-09T12:50:24.9024716Z        Multi-asset: 14/23 profitable | Regimes: 1/2 profitable
+2026-12-09T12:50:24.9024929Z        Consistency: 1st half 0.159% | 2nd half 0.444%
+2026-12-09T12:50:24.9025120Z        Per-symbol breakdown:
+2026-12-09T12:50:24.9025272Z          +       NVDA:  68T  WR= 79.4%  avg=+1.654%
+2026-12-09T12:50:24.9025442Z          +    XRP-USD:  50T  WR= 66.0%  avg=+1.478%
+2026-12-09T12:50:24.9025617Z          +       AMZN:  54T  WR= 74.1%  avg=+0.865%
+2026-12-09T12:50:24.9025795Z          +    BTC-USD:  57T  WR= 77.2%  avg=+0.850%
+2026-12-09T12:50:24.9025982Z          +       META:  49T  WR= 77.6%  avg=+0.840%
+2026-12-09T12:50:24.9026171Z          +      GOOGL:  54T  WR= 74.1%  avg=+0.671%
+2026-12-09T12:50:24.9026437Z          +        QQQ:  63T  WR= 71.4%  avg=+0.663%
+2026-12-09T12:50:24.9026623Z          +   NEAR-USD:  40T  WR= 67.5%  avg=+0.520%
+2026-12-09T12:50:24.9026792Z          +       MSFT:  47T  WR= 72.3%  avg=+0.511%
+2026-12-09T12:50:24.9026976Z          +        SPY:  70T  WR= 72.9%  avg=+0.370%
+2026-12-09T12:50:24.9027153Z          +    ETH-USD:  49T  WR= 63.3%  avg=+0.243%
+2026-12-09T12:50:24.9027323Z          +        IWM:  56T  WR= 62.5%  avg=+0.153%
+2026-12-09T12:50:24.9027490Z          +       AAPL:  46T  WR= 58.7%  avg=+0.094%
+2026-12-09T12:50:24.9027668Z          +   LINK-USD:  46T  WR= 54.3%  avg=+0.018%
+2026-12-09T12:50:24.9027842Z          -    BNB-USD:  53T  WR= 58.5%  avg=-0.126%
+2026-12-09T12:50:24.9028018Z          -   AUDUSD=X:  38T  WR= 57.9%  avg=-0.132%
+2026-12-09T12:50:24.9028202Z          -   EURUSD=X:  48T  WR= 45.8%  avg=-0.143%
+2026-12-09T12:50:24.9028392Z          -   GBPUSD=X:  51T  WR= 52.9%  avg=-0.213%
+2026-12-09T12:50:24.9028722Z          -   USDJPY=X:  42T  WR= 66.7%  avg=-0.221%
+2026-12-09T12:50:24.9028939Z          -    SOL-USD:  53T  WR= 50.9%  avg=-0.511%
+2026-12-09T12:50:24.9029114Z          -   AVAX-USD:  36T  WR= 61.1%  avg=-0.797%
+2026-12-09T12:50:24.9029291Z          -    ADA-USD:  37T  WR= 59.5%  avg=-0.872%
+2026-12-09T12:50:24.9029464Z          -   ATOM-USD:  22T  WR= 54.5%  avg=-1.357%
+2026-12-09T12:50:24.9029641Z        Failed checks: regime_2plus
+2026-12-09T12:50:24.9029742Z 
+2026-12-09T12:50:24.9029816Z   [** ] kama_pullback_continuation -- PROMISING
+2026-12-09T12:50:24.9030049Z        KAMA pullback continuation: trend + pullback + reclaim (Kaufman 1995)
+2026-12-09T12:50:24.9030301Z        Trades: 395 | WR: 34.2% | Sharpe: 0.9 | PF: 1.59 | p=1.0
+2026-12-09T12:50:24.9030520Z        In-sample: 227T 36.1% WR | OOS: 168T 31.5% WR (avg 0.667%)
+2026-12-09T12:50:24.9030749Z        Multi-asset: 16/23 profitable | Regimes: 3/3 profitable
+2026-12-09T12:50:24.9030963Z        Consistency: 1st half 1.628% | 2nd half 0.551%
+2026-12-09T12:50:24.9031152Z        Per-symbol breakdown:
+2026-12-09T12:50:24.9031319Z          +   NEAR-USD:  18T  WR= 55.6%  avg=+9.676%
+2026-12-09T12:50:24.9031512Z          +       MSFT:  12T  WR= 75.0%  avg=+4.039%
+2026-12-09T12:50:24.9031710Z          +    SOL-USD:  12T  WR= 41.7%  avg=+3.671%
+2026-12-09T12:50:24.9031899Z          +       AAPL:  16T  WR= 50.0%  avg=+2.586%
+2026-12-09T12:50:24.9032073Z          +    ETH-USD:  20T  WR= 35.0%  avg=+2.115%
+2026-12-09T12:50:24.9032258Z          +    XRP-USD:  26T  WR= 42.3%  avg=+1.783%
+2026-12-09T12:50:24.9032433Z          +    BNB-USD:  21T  WR= 38.1%  avg=+1.723%
+2026-12-09T12:50:24.9032615Z          +   AVAX-USD:  22T  WR= 31.8%  avg=+0.940%
+2026-12-09T12:50:24.9032790Z          +        IWM:  20T  WR= 35.0%  avg=+0.748%
+2026-12-09T12:50:24.9032975Z          +   ATOM-USD:  18T  WR= 33.3%  avg=+0.661%
+2026-12-09T12:50:24.9033150Z          +      GOOGL:  14T  WR= 28.6%  avg=+0.573%
+2026-12-09T12:50:24.9033425Z          +        QQQ:  20T  WR= 30.0%  avg=+0.532%
+2026-12-09T12:50:24.9033604Z          +   EURUSD=X:  10T  WR= 30.0%  avg=+0.452%
+2026-12-09T12:50:24.9033879Z          +       NVDA:  14T  WR= 28.6%  avg=+0.343%
+2026-12-09T12:50:24.9034062Z          +   GBPUSD=X:  11T  WR= 18.2%  avg=+0.128%
+2026-12-09T12:50:24.9034247Z          +   AUDUSD=X:  15T  WR= 46.7%  avg=+0.065%
+2026-12-09T12:50:24.9034430Z          -        SPY:  24T  WR= 20.8%  avg=-0.030%
+2026-12-09T12:50:24.9034618Z          -    ADA-USD:  22T  WR= 36.4%  avg=-0.070%
+2026-12-09T12:50:24.9034795Z          -   USDJPY=X:  13T  WR= 15.4%  avg=-0.284%
+2026-12-09T12:50:24.9034969Z          -       META:  17T  WR= 23.5%  avg=-0.414%
+2026-12-09T12:50:24.9035137Z          -       AMZN:  15T  WR= 33.3%  avg=-1.174%
+2026-12-09T12:50:24.9035320Z          -   LINK-USD:  16T  WR= 25.0%  avg=-1.217%
+2026-12-09T12:50:24.9035505Z          -    BTC-USD:  19T  WR= 15.8%  avg=-1.637%
+2026-12-09T12:50:24.9035709Z        Failed checks: win_rate_gt_50, p_value_lt_05
+2026-12-09T12:50:24.9035853Z 
+2026-12-09T12:50:24.9035921Z   [** ] kama_slope_reversal -- PROMISING
+2026-12-09T12:50:24.9036232Z        KAMA slope reversal from flat period (Kaufman 1995). Claude AI.
+2026-12-09T12:50:24.9036485Z        Trades: 47 | WR: 57.4% | Sharpe: 0.4 | PF: 1.26 | p=0.190847
+2026-12-09T12:50:24.9036734Z        In-sample: 27T 55.6% WR | OOS: 20T 60.0% WR (avg -0.546%)
+2026-12-09T12:50:24.9036972Z        Multi-asset: 8/10 profitable | Regimes: 2/3 profitable
+2026-12-09T12:50:24.9037206Z        Consistency: 1st half 0.198% | 2nd half 1.044%
+2026-12-09T12:50:24.9037407Z        Per-symbol breakdown:
+2026-12-09T12:50:24.9037571Z          +    BNB-USD:   5T  WR=100.0%  avg=+5.793%
+2026-12-09T12:50:24.9037763Z          +   NEAR-USD:   3T  WR= 66.7%  avg=+4.779%
+2026-12-09T12:50:24.9037942Z          +       META:   4T  WR= 75.0%  avg=+3.628%
+2026-12-09T12:50:24.9038113Z          +        SPY:   3T  WR= 66.7%  avg=+2.847%
+2026-12-09T12:50:24.9038285Z          +   EURUSD=X:   4T  WR= 75.0%  avg=+1.754%
+2026-12-09T12:50:24.9038456Z          +        IWM:   4T  WR= 50.0%  avg=+0.904%
+2026-12-09T12:50:24.9038796Z          +   AUDUSD=X:   4T  WR= 50.0%  avg=+0.616%
+2026-12-09T12:50:24.9038973Z          +        QQQ:   3T  WR= 66.7%  avg=+0.218%
+2026-12-09T12:50:24.9039151Z          -   GBPUSD=X:   4T  WR= 25.0%  avg=-0.640%
+2026-12-09T12:50:24.9039327Z          -    BTC-USD:   4T  WR= 25.0%  avg=-3.761%
+2026-12-09T12:50:24.9039505Z        Failed checks: p_value_lt_05, oos_profitable
+2026-12-09T12:50:24.9039625Z 
+2026-12-09T12:50:24.9039697Z   [** ] donchian_turtle_breakout -- PROMISING
+2026-12-09T12:50:24.9039950Z        Donchian/Turtle breakout: N-bar high/low (Richard Dennis 1983). Perplexity AI.
+2026-12-09T12:50:24.9040234Z        Trades: 1312 | WR: 46.4% | Sharpe: 0.29 | PF: 1.2 | p=0.995651
+2026-12-09T12:50:24.9040479Z        In-sample: 812T 46.9% WR | OOS: 500T 45.6% WR (avg 0.513%)
+2026-12-09T12:50:24.9040721Z        Multi-asset: 17/23 profitable | Regimes: 2/3 profitable
+2026-12-09T12:50:24.9040941Z        Consistency: 1st half 1.446% | 2nd half 0.231%
+2026-12-09T12:50:24.9041121Z        Per-symbol breakdown:
+2026-12-09T12:50:24.9041280Z          +   AVAX-USD:  67T  WR= 55.2%  avg=+4.798%
+2026-12-09T12:50:24.9041461Z          +    SOL-USD:  70T  WR= 51.4%  avg=+3.617%
+2026-12-09T12:50:24.9041638Z          +   NEAR-USD:  73T  WR= 53.4%  avg=+2.805%
+2026-12-09T12:50:24.9041818Z          +       META:  53T  WR= 47.2%  avg=+1.493%
+2026-12-09T12:50:24.9041999Z          +    BNB-USD:  65T  WR= 49.2%  avg=+1.381%
+2026-12-09T12:50:24.9042184Z          +    XRP-USD:  62T  WR= 38.7%  avg=+1.364%
+2026-12-09T12:50:24.9042447Z          +       NVDA:  55T  WR= 47.3%  avg=+1.173%
+2026-12-09T12:50:24.9042728Z          +    ETH-USD:  70T  WR= 45.7%  avg=+0.675%
+2026-12-09T12:50:24.9042982Z          +   ATOM-USD:  68T  WR= 48.5%  avg=+0.644%
+2026-12-09T12:50:24.9043194Z          +        SPY:  52T  WR= 55.8%  avg=+0.558%
+2026-12-09T12:50:24.9043365Z          +        QQQ:  50T  WR= 42.0%  avg=+0.282%
+2026-12-09T12:50:24.9043641Z          +   EURUSD=X:  36T  WR= 55.6%  avg=+0.276%
+2026-12-09T12:50:24.9043819Z          +   USDJPY=X:  37T  WR= 56.8%  avg=+0.252%
+2026-12-09T12:50:24.9043999Z          +    BTC-USD:  73T  WR= 42.5%  avg=+0.161%
+2026-12-09T12:50:24.9044167Z          +    ADA-USD:  71T  WR= 43.7%  avg=+0.104%
+2026-12-09T12:50:24.9044341Z          +   GBPUSD=X:  38T  WR= 44.7%  avg=+0.056%
+2026-12-09T12:50:24.9044510Z          +        IWM:  49T  WR= 42.9%  avg=+0.043%
+2026-12-09T12:50:24.9044687Z          -       AAPL:  50T  WR= 46.0%  avg=-0.117%
+2026-12-09T12:50:24.9044861Z          -   AUDUSD=X:  38T  WR= 42.1%  avg=-0.227%
+2026-12-09T12:50:24.9045037Z          -       MSFT:  53T  WR= 43.4%  avg=-0.275%
+2026-12-09T12:50:24.9045214Z          -       AMZN:  54T  WR= 44.4%  avg=-0.387%
+2026-12-09T12:50:24.9045403Z          -      GOOGL:  54T  WR= 35.2%  avg=-0.789%
+2026-12-09T12:50:24.9045577Z          -   LINK-USD:  74T  WR= 39.2%  avg=-1.105%
+2026-12-09T12:50:24.9045810Z        Failed checks: win_rate_gt_50, p_value_lt_05, profit_factor_gt_1_2
+2026-12-09T12:50:24.9045982Z 
+2026-12-09T12:50:24.9046201Z   [** ] cci_exhaustion_reversal -- PROMISING
+2026-12-09T12:50:24.9046442Z        CCI exhaustion reversal + volume confirmation (Lambert 1980). Claude AI.
+2026-12-09T12:50:24.9046703Z        Trades: 171 | WR: 54.4% | Sharpe: 0.26 | PF: 1.12 | p=0.142157
+2026-12-09T12:50:24.9046928Z        In-sample: 98T 50.0% WR | OOS: 73T 60.3% WR (avg 2.43%)
+2026-12-09T12:50:24.9047145Z        Multi-asset: 9/18 profitable | Regimes: 2/3 profitable
+2026-12-09T12:50:24.9047358Z        Consistency: 1st half -0.287% | 2nd half 1.325%
+2026-12-09T12:50:24.9047537Z        Per-symbol breakdown:
+2026-12-09T12:50:24.9047691Z          +    ADA-USD:  11T  WR= 72.7%  avg=+9.981%
+2026-12-09T12:50:24.9047861Z          +       AMZN:   7T  WR=100.0%  avg=+6.344%
+2026-12-09T12:50:24.9048038Z          +       META:   6T  WR= 83.3%  avg=+5.448%
+2026-12-09T12:50:24.9048208Z          +       AAPL:   8T  WR= 75.0%  avg=+4.399%
+2026-12-09T12:50:24.9048379Z          +       MSFT:   7T  WR= 85.7%  avg=+3.892%
+2026-12-09T12:50:24.9048675Z          +   ATOM-USD:  12T  WR= 58.3%  avg=+1.945%
+2026-12-09T12:50:24.9048910Z          +    ETH-USD:  12T  WR= 58.3%  avg=+1.866%
+2026-12-09T12:50:24.9049082Z          +    BTC-USD:   9T  WR= 55.6%  avg=+0.971%
+2026-12-09T12:50:24.9049250Z          +        SPY:   7T  WR= 71.4%  avg=+0.274%
+2026-12-09T12:50:24.9049421Z          -    XRP-USD:  10T  WR= 30.0%  avg=-1.566%
+2026-12-09T12:50:24.9049600Z          -        IWM:   7T  WR= 28.6%  avg=-1.600%
+2026-12-09T12:50:24.9049776Z          -   AVAX-USD:  13T  WR= 46.2%  avg=-1.630%
+2026-12-09T12:50:24.9049947Z          -      GOOGL:   5T  WR= 40.0%  avg=-2.162%
+2026-12-09T12:50:24.9050118Z          -        QQQ:   5T  WR= 40.0%  avg=-2.171%
+2026-12-09T12:50:24.9050298Z          -    BNB-USD:   7T  WR= 28.6%  avg=-3.037%
+2026-12-09T12:50:24.9050468Z          -    SOL-USD:  13T  WR= 46.2%  avg=-3.281%
+2026-12-09T12:50:24.9050639Z          -   NEAR-USD:  14T  WR= 42.9%  avg=-3.431%
+2026-12-09T12:50:24.9050814Z          -   LINK-USD:  16T  WR= 37.5%  avg=-3.849%
+2026-12-09T12:50:24.9051038Z        Failed checks: p_value_lt_05, profit_factor_gt_1_2, consistent_halves
+2026-12-09T12:50:24.9051193Z 
+2026-12-09T12:50:24.9051261Z   [** ] williams_pr_trend_mr -- PROMISING
+2026-12-09T12:50:24.9051490Z        Williams %R trend-aligned pullback (Larry Williams + SMA filter). Grok AI.
+2026-12-09T12:50:24.9051757Z        Trades: 675 | WR: 49.3% | Sharpe: 0.25 | PF: 1.15 | p=0.649829
+2026-12-09T12:50:24.9051981Z        In-sample: 394T 47.0% WR | OOS: 281T 52.7% WR (avg 1.793%)
+2026-12-09T12:50:24.9052204Z        Multi-asset: 14/23 profitable | Regimes: 3/3 profitable
+2026-12-09T12:50:24.9052411Z        Consistency: 1st half 0.268% | 2nd half 0.766%
+2026-12-09T12:50:24.9052592Z        Per-symbol breakdown:
+2026-12-09T12:50:24.9052745Z          +   ATOM-USD:  39T  WR= 56.4%  avg=+4.719%
+2026-12-09T12:50:24.9052916Z          +    ETH-USD:  33T  WR= 57.6%  avg=+2.562%
+2026-12-09T12:50:24.9053084Z          +    ADA-USD:  35T  WR= 51.4%  avg=+2.427%
+2026-12-09T12:50:24.9053359Z          +    BNB-USD:  33T  WR= 57.6%  avg=+1.674%
+2026-12-09T12:50:24.9053531Z          +   LINK-USD:  35T  WR= 51.4%  avg=+1.637%
+2026-12-09T12:50:24.9053700Z          +       META:  25T  WR= 56.0%  avg=+1.635%
+2026-12-09T12:50:24.9053863Z          +    BTC-USD:  30T  WR= 56.7%  avg=+1.465%
+2026-12-09T12:50:24.9054032Z          +       MSFT:  27T  WR= 59.3%  avg=+1.335%
+2026-12-09T12:50:24.9054200Z          +      GOOGL:  25T  WR= 52.0%  avg=+1.228%
+2026-12-09T12:50:24.9054367Z          +       NVDA:  23T  WR= 52.2%  avg=+0.759%
+2026-12-09T12:50:24.9054531Z          +       AMZN:  25T  WR= 52.0%  avg=+0.578%
+2026-12-09T12:50:24.9054709Z          +   GBPUSD=X:  26T  WR= 57.7%  avg=+0.554%
+2026-12-09T12:50:24.9054877Z          +   EURUSD=X:  31T  WR= 48.4%  avg=+0.371%
+2026-12-09T12:50:24.9055048Z          +   USDJPY=X:  20T  WR= 55.0%  avg=+0.194%
+2026-12-09T12:50:24.9055224Z          -        QQQ:  23T  WR= 47.8%  avg=-0.052%
+2026-12-09T12:50:24.9055408Z          -   AUDUSD=X:  20T  WR= 45.0%  avg=-0.163%
+2026-12-09T12:50:24.9055663Z          -        SPY:  22T  WR= 45.5%  avg=-0.216%
+2026-12-09T12:50:24.9055833Z          -        IWM:  27T  WR= 44.4%  avg=-0.440%
+2026-12-09T12:50:24.9056003Z          -       AAPL:  25T  WR= 32.0%  avg=-0.821%
+2026-12-09T12:50:24.9056177Z          -    SOL-USD:  43T  WR= 39.5%  avg=-0.822%
+2026-12-09T12:50:24.9056352Z          -   NEAR-USD:  39T  WR= 48.7%  avg=-1.670%
+2026-12-09T12:50:24.9056524Z          -   AVAX-USD:  34T  WR= 38.2%  avg=-2.489%
+2026-12-09T12:50:24.9056698Z          -    XRP-USD:  35T  WR= 34.3%  avg=-2.956%
+2026-12-09T12:50:24.9056913Z        Failed checks: win_rate_gt_50, p_value_lt_05, profit_factor_gt_1_2
+2026-12-09T12:50:24.9057063Z 
+2026-12-09T12:50:24.9057131Z   [** ] double_seven -- PROMISING
+2026-12-09T12:50:24.9057350Z        Double Seven: buy 7-day low close, sell 7-day high close (82.5% WR documented)
+2026-12-09T12:50:24.9057607Z        Trades: 891 | WR: 65.1% | Sharpe: 0.22 | PF: 1.13 | p=0.0
+2026-12-09T12:50:24.9057836Z        In-sample: 461T 63.3% WR | OOS: 430T 67.0% WR (avg 0.001%)
+2026-12-09T12:50:24.9058060Z        Multi-asset: 13/23 profitable | Regimes: 1/2 profitable
+2026-12-09T12:50:24.9058272Z        Consistency: 1st half 0.012% | 2nd half 0.569%
+2026-12-09T12:50:24.9058447Z        Per-symbol breakdown:
+2026-12-09T12:50:24.9058679Z          +    XRP-USD:  45T  WR= 60.0%  avg=+2.725%
+2026-12-09T12:50:24.9058851Z          +       NVDA:  44T  WR= 75.0%  avg=+2.534%
+2026-12-09T12:50:24.9059019Z          +       AMZN:  46T  WR= 71.7%  avg=+1.310%
+2026-12-09T12:50:24.9059186Z          +   NEAR-USD:  32T  WR= 65.6%  avg=+1.222%
+2026-12-09T12:50:24.9059357Z          +    BTC-USD:  51T  WR= 62.7%  avg=+0.923%
+2026-12-09T12:50:24.9059524Z          +        SPY:  47T  WR= 78.7%  avg=+0.715%
+2026-12-09T12:50:24.9059691Z          +      GOOGL:  45T  WR= 75.6%  avg=+0.705%
+2026-12-09T12:50:24.9059858Z          +       MSFT:  35T  WR= 65.7%  avg=+0.514%
+2026-12-09T12:50:24.9060033Z          +        QQQ:  48T  WR= 72.9%  avg=+0.502%
+2026-12-09T12:50:24.9060200Z          +       META:  34T  WR= 73.5%  avg=+0.495%
+2026-12-09T12:50:24.9060366Z          +        IWM:  43T  WR= 69.8%  avg=+0.393%
+2026-12-09T12:50:24.9060531Z          +       AAPL:  41T  WR= 65.9%  avg=+0.158%
+2026-12-09T12:50:24.9060703Z          +   EURUSD=X:  32T  WR= 62.5%  avg=+0.088%
+2026-12-09T12:50:24.9060919Z          -   GBPUSD=X:  42T  WR= 61.9%  avg=-0.017%
+2026-12-09T12:50:24.9061095Z          -   USDJPY=X:  35T  WR= 68.6%  avg=-0.058%
+2026-12-09T12:50:24.9061267Z          -    BNB-USD:  51T  WR= 68.6%  avg=-0.091%
+2026-12-09T12:50:24.9061445Z          -   AUDUSD=X:  33T  WR= 66.7%  avg=-0.205%
+2026-12-09T12:50:24.9061617Z          -    ETH-USD:  44T  WR= 59.1%  avg=-0.378%
+2026-12-09T12:50:24.9061793Z          -    ADA-USD:  29T  WR= 44.8%  avg=-0.569%
+2026-12-09T12:50:24.9061969Z          -   LINK-USD:  34T  WR= 55.9%  avg=-0.631%
+2026-12-09T12:50:24.9062147Z          -   ATOM-USD:  20T  WR= 50.0%  avg=-1.723%
+2026-12-09T12:50:24.9062420Z          -   AVAX-USD:  26T  WR= 42.3%  avg=-2.772%
+2026-12-09T12:50:24.9062595Z          -    SOL-USD:  34T  WR= 50.0%  avg=-2.837%
+2026-12-09T12:50:24.9062786Z        Failed checks: profit_factor_gt_1_2, regime_2plus
+2026-12-09T12:50:24.9062920Z 
+2026-12-09T12:50:24.9062986Z   [** ] triple_ma_trend -- PROMISING
+2026-12-09T12:50:24.9063223Z        Triple EMA trend-following: aligned 10/30/90 + breakout (CME 2018). Perplexity AI.
+2026-12-09T12:50:24.9063492Z        Trades: 918 | WR: 48.4% | Sharpe: 0.2 | PF: 1.14 | p=0.846883
+2026-12-09T12:50:24.9063717Z        In-sample: 536T 50.4% WR | OOS: 382T 45.5% WR (avg 0.076%)
+2026-12-09T12:50:24.9063935Z        Multi-asset: 18/23 profitable | Regimes: 3/3 profitable
+2026-12-09T12:50:24.9064140Z        Consistency: 1st half 0.478% | 2nd half 0.686%
+2026-12-09T12:50:24.9064317Z        Per-symbol breakdown:
+2026-12-09T12:50:24.9064474Z          +       META:  29T  WR= 69.0%  avg=+3.170%
+2026-12-09T12:50:24.9064644Z          +      GOOGL:  33T  WR= 60.6%  avg=+2.332%
+2026-12-09T12:50:24.9064821Z          +   AVAX-USD:  47T  WR= 48.9%  avg=+2.304%
+2026-12-09T12:50:24.9065073Z          +   NEAR-USD:  47T  WR= 46.8%  avg=+2.108%
+2026-12-09T12:50:24.9065250Z          +   ATOM-USD:  50T  WR= 54.0%  avg=+2.079%
+2026-12-09T12:50:24.9065417Z          +    BNB-USD:  53T  WR= 47.2%  avg=+1.776%
+2026-12-09T12:50:24.9065584Z          +       NVDA:  30T  WR= 50.0%  avg=+0.666%
+2026-12-09T12:50:24.9065753Z          +       AMZN:  32T  WR= 53.1%  avg=+0.541%
+2026-12-09T12:50:24.9065922Z          +        QQQ:  38T  WR= 52.6%  avg=+0.509%
+2026-12-09T12:50:24.9066086Z          +       MSFT:  34T  WR= 52.9%  avg=+0.453%
+2026-12-09T12:50:24.9066249Z          +       AAPL:  34T  WR= 44.1%  avg=+0.374%
+2026-12-09T12:50:24.9066417Z          +   USDJPY=X:  36T  WR= 52.8%  avg=+0.306%
+2026-12-09T12:50:24.9066590Z          +        IWM:  38T  WR= 52.6%  avg=+0.243%
+2026-12-09T12:50:24.9066756Z          +    ETH-USD:  42T  WR= 40.5%  avg=+0.229%
+2026-12-09T12:50:24.9066932Z          +   GBPUSD=X:  32T  WR= 46.9%  avg=+0.199%
+2026-12-09T12:50:24.9067104Z          +    ADA-USD:  48T  WR= 54.2%  avg=+0.178%
+2026-12-09T12:50:24.9067275Z          +        SPY:  39T  WR= 48.7%  avg=+0.154%
+2026-12-09T12:50:24.9067441Z          +   EURUSD=X:  35T  WR= 45.7%  avg=+0.032%
+2026-12-09T12:50:24.9067609Z          -    BTC-USD:  47T  WR= 38.3%  avg=-0.065%
+2026-12-09T12:50:24.9067776Z          -   LINK-USD:  46T  WR= 45.7%  avg=-0.293%
+2026-12-09T12:50:24.9067953Z          -   AUDUSD=X:  35T  WR= 34.3%  avg=-0.707%
+2026-12-09T12:50:24.9068127Z          -    XRP-USD:  52T  WR= 40.4%  avg=-1.285%
+2026-12-09T12:50:24.9068296Z          -    SOL-USD:  41T  WR= 43.9%  avg=-1.668%
+2026-12-09T12:50:24.9068504Z        Failed checks: win_rate_gt_50, p_value_lt_05, profit_factor_gt_1_2
+2026-12-09T12:50:24.9068730Z 
+2026-12-09T12:50:24.9068799Z   [** ] vwap_mean_reversion -- PROMISING
+2026-12-09T12:50:24.9068966Z        VWAP z-score mean reversion
+2026-12-09T12:50:24.9069149Z        Trades: 716 | WR: 61.9% | Sharpe: 0.18 | PF: 1.11 | p=0.0
+2026-12-09T12:50:24.9069368Z        In-sample: 404T 60.6% WR | OOS: 312T 63.5% WR (avg 0.631%)
+2026-12-09T12:50:24.9069596Z        Multi-asset: 14/23 profitable | Regimes: 2/3 profitable
+2026-12-09T12:50:24.9069807Z        Consistency: 1st half -0.306% | 2nd half 1.094%
+2026-12-09T12:50:24.9069978Z        Per-symbol breakdown:
+2026-12-09T12:50:24.9070128Z          +       NVDA:  22T  WR= 86.4%  avg=+5.785%
+2026-12-09T12:50:24.9070302Z          +       META:  23T  WR= 69.6%  avg=+3.229%
+2026-12-09T12:50:24.9070468Z          +       MSFT:  23T  WR= 78.3%  avg=+3.149%
+2026-12-09T12:50:24.9070636Z          +    XRP-USD:  49T  WR= 67.3%  avg=+2.705%
+2026-12-09T12:50:24.9070803Z          +       AMZN:  28T  WR= 71.4%  avg=+2.457%
+2026-12-09T12:50:24.9070978Z          +       AAPL:  19T  WR= 73.7%  avg=+2.178%
+2026-12-09T12:50:24.9071148Z          +        SPY:  23T  WR= 87.0%  avg=+1.431%
+2026-12-09T12:50:24.9071319Z          +      GOOGL:  24T  WR= 70.8%  avg=+1.194%
+2026-12-09T12:50:24.9071592Z          +        QQQ:  21T  WR= 71.4%  avg=+1.023%
+2026-12-09T12:50:24.9071767Z          +        IWM:  24T  WR= 66.7%  avg=+0.868%
+2026-12-09T12:50:24.9071935Z          +   LINK-USD:  39T  WR= 53.8%  avg=+0.735%
+2026-12-09T12:50:24.9072105Z          +    BTC-USD:  35T  WR= 65.7%  avg=+0.133%
+2026-12-09T12:50:24.9072272Z          +   AUDUSD=X:  30T  WR= 63.3%  avg=+0.083%
+2026-12-09T12:50:24.9072444Z          +    BNB-USD:  37T  WR= 62.2%  avg=+0.035%
+2026-12-09T12:50:24.9072616Z          -   GBPUSD=X:  29T  WR= 58.6%  avg=-0.066%
+2026-12-09T12:50:24.9072783Z          -   EURUSD=X:  29T  WR= 51.7%  avg=-0.222%
+2026-12-09T12:50:24.9072955Z          -    ADA-USD:  42T  WR= 54.8%  avg=-0.436%
+2026-12-09T12:50:24.9073129Z          -   USDJPY=X:  22T  WR= 54.5%  avg=-0.458%
+2026-12-09T12:50:24.9073301Z          -    SOL-USD:  37T  WR= 59.5%  avg=-1.327%
+2026-12-09T12:50:24.9073469Z          -   NEAR-USD:  39T  WR= 46.2%  avg=-1.490%
+2026-12-09T12:50:24.9073639Z          -    ETH-USD:  39T  WR= 56.4%  avg=-1.608%
+2026-12-09T12:50:24.9073820Z          -   ATOM-USD:  41T  WR= 51.2%  avg=-1.961%
+2026-12-09T12:50:24.9074073Z          -   AVAX-USD:  41T  WR= 46.3%  avg=-2.161%
+2026-12-09T12:50:24.9074276Z        Failed checks: profit_factor_gt_1_2, consistent_halves
+2026-12-09T12:50:24.9074417Z 
+2026-12-09T12:50:24.9074477Z   [*  ] dual_momentum -- MARGINAL
+2026-12-09T12:50:24.9074665Z        Dual Momentum: absolute + relative (Antonacci 2014)
+2026-12-09T12:50:24.9074886Z        Trades: 711 | WR: 47.7% | Sharpe: 0.39 | PF: 1.44 | p=0.89888
+2026-12-09T12:50:24.9075117Z        In-sample: 384T 54.2% WR | OOS: 327T 40.1% WR (avg -1.036%)
+2026-12-09T12:50:24.9075346Z        Multi-asset: 17/23 profitable | Regimes: 1/3 profitable
+2026-12-09T12:50:24.9075557Z        Consistency: 1st half 1.527% | 2nd half 1.001%
+2026-12-09T12:50:24.9075796Z        Failed checks: win_rate_gt_50, p_value_lt_05, oos_profitable, regime_2plus
+2026-12-09T12:50:24.9075965Z 
+2026-12-09T12:50:24.9076026Z   [*  ] ema_crossover_trend -- MARGINAL
+2026-12-09T12:50:24.9076211Z        EMA 9/21 crossover with 200 SMA trend filter
+2026-12-09T12:50:24.9076421Z        Trades: 325 | WR: 44.6% | Sharpe: 0.31 | PF: 1.33 | p=0.977166
+2026-12-09T12:50:24.9076648Z        In-sample: 182T 50.5% WR | OOS: 143T 37.1% WR (avg -1.057%)
+2026-12-09T12:50:24.9076865Z        Multi-asset: 15/23 profitable | Regimes: 1/3 profitable
+2026-12-09T12:50:24.9077069Z        Consistency: 1st half 1.85% | 2nd half 0.22%
+2026-12-09T12:50:24.9077293Z        Failed checks: win_rate_gt_50, p_value_lt_05, oos_profitable, regime_2plus
+2026-12-09T12:50:24.9077454Z 
+2026-12-09T12:50:24.9077516Z   [*  ] donchian_adx_breakout -- MARGINAL
+2026-12-09T12:50:24.9077736Z        Donchian Channel breakout + ADX trend filter (Turtle Traders). Claude AI.
+2026-12-09T12:50:24.9077991Z        Trades: 1166 | WR: 40.6% | Sharpe: 0.17 | PF: 1.1 | p=1.0
+2026-12-09T12:50:24.9078208Z        In-sample: 706T 42.4% WR | OOS: 460T 37.8% WR (avg -0.595%)
+2026-12-09T12:50:24.9078425Z        Multi-asset: 10/23 profitable | Regimes: 2/3 profitable
+2026-12-09T12:50:24.9078781Z        Consistency: 1st half 1.144% | 2nd half -0.263%
+2026-12-09T12:50:24.9079088Z        Failed checks: win_rate_gt_50, p_value_lt_05, profit_factor_gt_1_2, oos_profitable, consistent_halves
+2026-12-09T12:50:24.9079293Z 
+2026-12-09T12:50:24.9079357Z   [*  ] kama_adx_trend -- MARGINAL
+2026-12-09T12:50:24.9079560Z        KAMA fast/slow crossover + ADX >= 25 trend filter (Kaufman + Wilder)
+2026-12-09T12:50:24.9079817Z        Trades: 590 | WR: 49.8% | Sharpe: 0.13 | PF: 1.07 | p=0.549141
+2026-12-09T12:50:24.9080050Z        In-sample: 369T 49.3% WR | OOS: 221T 50.7% WR (avg 0.418%)
+2026-12-09T12:50:24.9080275Z        Multi-asset: 14/23 profitable | Regimes: 3/3 profitable
+2026-12-09T12:50:24.9080477Z        Consistency: 1st half 0.639% | 2nd half -0.099%
+2026-12-09T12:50:24.9080728Z        Failed checks: win_rate_gt_50, p_value_lt_05, profit_factor_gt_1_2, consistent_halves
+2026-12-09T12:50:24.9080902Z 
+2026-12-09T12:50:24.9080966Z   [*  ] kama_adaptive_trend -- MARGINAL
+2026-12-09T12:50:24.9081259Z        KAMA single crossover: price vs adaptive MA (Kaufman 1998)
+2026-12-09T12:50:24.9081485Z        Trades: 2566 | WR: 26.3% | Sharpe: -0.03 | PF: 0.99 | p=1.0
+2026-12-09T12:50:24.9081708Z        In-sample: 1499T 28.5% WR | OOS: 1067T 23.3% WR (avg -0.44%)
+2026-12-09T12:50:24.9081927Z        Multi-asset: 10/23 profitable | Regimes: 2/3 profitable
+2026-12-09T12:50:24.9082138Z        Consistency: 1st half 0.109% | 2nd half -0.164%
+2026-12-09T12:50:24.9082412Z        Failed checks: win_rate_gt_50, p_value_lt_05, profit_factor_gt_1_2, oos_profitable, consistent_halves
+2026-12-09T12:50:24.9082618Z 
+2026-12-09T12:50:24.9082679Z   [*  ] kama_mean_reversion -- MARGINAL
+2026-12-09T12:50:24.9082913Z        KAMA z-score mean reversion: buy oversold vs adaptive MA (Kaufman 2013). Mistral AI.
+2026-12-09T12:50:24.9083183Z        Trades: 385 | WR: 71.9% | Sharpe: -0.19 | PF: 0.9 | p=0.0
+2026-12-09T12:50:24.9083404Z        In-sample: 178T 73.6% WR | OOS: 207T 70.5% WR (avg -0.291%)
+2026-12-09T12:50:24.9083625Z        Multi-asset: 12/23 profitable | Regimes: 1/3 profitable
+2026-12-09T12:50:24.9083907Z        Consistency: 1st half -1.206% | 2nd half 0.666%
+2026-12-09T12:50:24.9084165Z        Failed checks: profit_factor_gt_1_2, oos_profitable, regime_2plus, consistent_halves
+2026-12-09T12:50:24.9084355Z 
+2026-12-09T12:50:24.9084423Z   [*  ] autocorr_reversion -- MARGINAL
+2026-12-09T12:50:24.9084702Z        Lag-1 autocorrelation mean reversion: negative ACF + MA20 deviation (Box-Jenkins 2015). GPT-5 Nano.
+2026-12-09T12:50:24.9084998Z        Trades: 1019 | WR: 63.9% | Sharpe: -0.22 | PF: 0.87 | p=0.0
+2026-12-09T12:50:24.9085215Z        In-sample: 562T 63.3% WR | OOS: 457T 64.6% WR (avg -0.406%)
+2026-12-09T12:50:24.9085441Z        Multi-asset: 12/23 profitable | Regimes: 0/3 profitable
+2026-12-09T12:50:24.9085652Z        Consistency: 1st half -0.98% | 2nd half 0.144%
+2026-12-09T12:50:24.9085906Z        Failed checks: profit_factor_gt_1_2, oos_profitable, regime_2plus, consistent_halves
+2026-12-09T12:50:24.9086100Z 
+2026-12-09T12:50:24.9086175Z   [   ] vwap_volume_mean_reversion -- ELIMINATED
+2026-12-09T12:50:24.9086428Z        VWAP volume-weighted mean reversion: z-score vs rolling VWAP. Perplexity AI.
+2026-12-09T12:50:24.9086693Z        Trades: 1337 | WR: 43.2% | Sharpe: -0.42 | PF: 0.8 | p=1.0
+2026-12-09T12:50:24.9086912Z        In-sample: 793T 42.5% WR | OOS: 544T 44.1% WR (avg -0.664%)
+2026-12-09T12:50:24.9087144Z        Multi-asset: 2/19 profitable | Regimes: 1/3 profitable
+2026-12-09T12:50:24.9087357Z        Consistency: 1st half -1.388% | 2nd half -0.584%
+2026-12-09T12:50:24.9087693Z        Failed checks: win_rate_gt_50, p_value_lt_05, profit_factor_gt_1_2, oos_profitable, multi_asset_3plus, regime_2plus, consistent_halves
+2026-12-09T12:50:24.9087966Z 
+2026-12-09T12:50:24.9088039Z   [   ] short_term_return_reversal -- ELIMINATED
+2026-12-09T12:50:24.9088300Z        Short-term return reversal: contrarian z-score (Jegadeesh & Titman 1993). Perplexity AI.
+2026-12-09T12:50:24.9088715Z        Trades: 963 | WR: 44.4% | Sharpe: -0.53 | PF: 0.75 | p=0.999753
+2026-12-09T12:50:24.9088965Z        In-sample: 578T 43.1% WR | OOS: 385T 46.5% WR (avg -0.419%)
+2026-12-09T12:50:24.9089191Z        Multi-asset: 8/23 profitable | Regimes: 0/3 profitable
+2026-12-09T12:50:24.9089399Z        Consistency: 1st half -2.665% | 2nd half 0.317%
+2026-12-09T12:50:24.9089698Z        Failed checks: win_rate_gt_50, p_value_lt_05, profit_factor_gt_1_2, oos_profitable, regime_2plus, consistent_halves
+2026-12-09T12:50:24.9089929Z 
+2026-12-09T12:50:24.9089993Z   [   ] volatility_anchor_fade -- ELIMINATED
+2026-12-09T12:50:24.9090213Z        Mean reversion at 2x ATR extremes + volume spike (Engle 1982 GARCH)
+2026-12-09T12:50:24.9090453Z        Trades: 471 | WR: 46.5% | Sharpe: -0.9 | PF: 0.66 | p=0.941447
+2026-12-09T12:50:24.9090671Z        In-sample: 298T 46.3% WR | OOS: 173T 46.8% WR (avg -0.942%)
+2026-12-09T12:50:24.9090888Z        Multi-asset: 5/19 profitable | Regimes: 1/3 profitable
+2026-12-09T12:50:24.9091195Z        Consistency: 1st half -2.316% | 2nd half -1.626%
+2026-12-09T12:50:24.9091499Z        Failed checks: win_rate_gt_50, p_value_lt_05, profit_factor_gt_1_2, oos_profitable, regime_2plus, consistent_halves
+2026-12-09T12:50:24.9091734Z 
+2026-12-09T12:50:24.9091801Z   [   ] volume_dryup_fade -- INSUFFICIENT
+2026-12-09T12:50:24.9092043Z        Volume dry-up fade: RSI extreme + exhaustion after spike (Elder 1993). Claude AI.
+2026-12-09T12:50:24.9092282Z        Insufficient trades (3)
+2026-12-09T12:50:24.9092373Z 
+2026-12-09T12:50:24.9092457Z ================================================================================
+2026-12-09T12:50:24.9092639Z   FINAL SCORE:
+2026-12-09T12:50:24.9093103Z     SURVIVORS (pass 7+/8 checks):  10 -- connors_rsi2, bollinger_mean_reversion, rsi_extreme_reversal, macd_divergence, supertrend, connors_r3, three_day_low, williams_r_oversold, keltner_mean_reversion, volatility_scaled
+2026-12-09T12:50:24.9093961Z     PROMISING (pass 5-6/8 checks): 8 -- vwap_mean_reversion, double_seven, kama_pullback_continuation, williams_pr_trend_mr, cci_exhaustion_reversal, kama_slope_reversal, donchian_turtle_breakout, triple_ma_trend
+2026-12-09T12:50:24.9094417Z     ELIMINATED:                    10
+2026-12-09T12:50:24.9094637Z   Completed in 4.6s | Saved: alpha_engine/data/survivor_backtest_results.json
+2026-12-09T12:50:24.9094876Z ================================================================================
+2026-12-09T12:50:25.1348096Z ##[group]Run actions/upload-artifact@v6
+2026-12-09T12:50:25.1348278Z with:
+2026-12-09T12:50:25.1348412Z   name: forward-test-results
+2026-12-09T12:50:25.1348901Z   path: results/forward_test_*.json
+alpha_engine/data/survivor_backtest_results.json
+
+2026-12-09T12:50:25.1349176Z   if-no-files-found: warn
+2026-12-09T12:50:25.1349324Z   compression-level: 6
+2026-12-09T12:50:25.1349457Z   overwrite: false
+2026-12-09T12:50:25.1349601Z   include-hidden-files: false
+2026-12-09T12:50:25.1349748Z env:
+2026-12-09T12:50:25.1349907Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:25.1350169Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:50:25.1350425Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:25.1350651Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:25.1350884Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:25.1351141Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:50:25.1351337Z ##[endgroup]
+2026-12-09T12:50:25.2607349Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-09T12:50:25.2608801Z The least common ancestor is /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca. This will be the root directory of the artifact
+2026-12-09T12:50:25.2609387Z With the provided path, there will be 2 files uploaded
+2026-12-09T12:50:25.2629283Z Artifact name is valid!
+2026-12-09T12:50:25.2629565Z Root directory input is valid!
+2026-12-09T12:50:25.5252104Z Beginning upload of artifact content to blob storage
+2026-12-09T12:50:25.6892562Z Uploaded bytes 22640
+2026-12-09T12:50:25.7212345Z Finished uploading artifact content to blob storage!
+2026-12-09T12:50:25.7212965Z SHA256 digest of uploaded artifact zip is 47d23e240ff69529700afe793943583c5c6c05c16e2e98bb971a538b7c71f6f1
+2026-12-09T12:50:25.7213639Z Finalizing artifact upload
+2026-12-09T12:50:26.1022546Z Artifact forward-test-results.zip successfully finalized. Artifact ID 16284589226
+2026-12-09T12:50:26.1023231Z Artifact forward-test-results has been successfully uploaded! Final size is 22640 bytes. Artifact ID is 16284589226
+2026-12-09T12:50:26.1026301Z Artifact download URL: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48305601813/artifacts/16284589226
+2026-12-09T12:50:26.1157978Z ##[group]Run python -c "
+2026-12-09T12:50:26.1158206Z [36;1mpython -c "[0m
+2026-12-09T12:50:26.1158361Z [36;1mimport json, sys, glob[0m
+2026-12-09T12:50:26.1158518Z [36;1m[0m
+2026-12-09T12:50:26.1159359Z [36;1m# Check both possible output locations[0m
+2026-12-09T12:50:26.1159595Z [36;1mfiles = sorted(glob.glob('results/forward_test_*.json'))[0m
+2026-12-09T12:50:26.1159905Z [36;1mif not files and os.path.exists('alpha_engine/data/survivor_backtest_results.json'):[0m
+2026-12-09T12:50:26.1160220Z [36;1m    files = ['alpha_engine/data/survivor_backtest_results.json'][0m
+2026-12-09T12:50:26.1160433Z [36;1m[0m
+2026-12-09T12:50:26.1160562Z [36;1mif not files:[0m
+2026-12-09T12:50:26.1160770Z [36;1m    print('No forward test results found skipping circuit breakers')[0m
+2026-12-09T12:50:26.1161000Z [36;1m    sys.exit(0)[0m
+2026-12-09T12:50:26.1161144Z [36;1m[0m
+2026-12-09T12:50:26.1161268Z [36;1mimport os[0m
+2026-12-09T12:50:26.1161444Z [36;1mwith open(files[-1]) as f:[0m
+2026-12-09T12:50:26.1161615Z [36;1m    results = json.load(f)[0m
+2026-12-09T12:50:26.1161774Z [36;1m[0m
+2026-12-09T12:50:26.1161903Z [36;1m# Check fail conditions[0m
+2026-12-09T12:50:26.1162068Z [36;1mfailed = [][0m
+2026-12-09T12:50:26.1162236Z [36;1mfor strategy, data in results.items():[0m
+2026-12-09T12:50:26.1162430Z [36;1m    if not isinstance(data, dict):[0m
+2026-12-09T12:50:26.1162604Z [36;1m        continue[0m
+2026-12-09T12:50:26.1162767Z [36;1m    if data.get('win_rate', 0) < 0.45:[0m
+2026-12-09T12:50:26.1163015Z [36;1m        failed.append(f'{strategy}: WR {data.get(\"win_rate\", 0):.1%} < 45%')[0m
+2026-12-09T12:50:26.1163281Z [36;1m    if data.get('profit_factor', 999) < 1.0:[0m
+2026-12-09T12:50:26.1163544Z [36;1m        failed.append(f'{strategy}: PF {data.get(\"profit_factor\", 0):.2f} < 1.0')[0m
+2026-12-09T12:50:26.1163795Z [36;1m    if data.get('drawdown', 0) > 0.20:[0m
+2026-12-09T12:50:26.1164031Z [36;1m        failed.append(f'{strategy}: DD {data.get(\"drawdown\", 0):.1%} > 20%')[0m
+2026-12-09T12:50:26.1164252Z [36;1m[0m
+2026-12-09T12:50:26.1164381Z [36;1mif failed:[0m
+2026-12-09T12:50:26.1164540Z [36;1m    print('CIRCUIT BREAKERS TRIGGERED:')[0m
+2026-12-09T12:50:26.1164726Z [36;1m    for f in failed:[0m
+2026-12-09T12:50:26.1164887Z [36;1m        print(f' - {f}')[0m
+2026-12-09T12:50:26.1165111Z [36;1m    # Warn but don't fail the workflow circuit breakers are informational[0m
+2026-12-09T12:50:26.1165406Z [36;1m    print('::warning::Some strategies failed circuit breaker checks')[0m
+2026-12-09T12:50:26.1165623Z [36;1melse:[0m
+2026-12-09T12:50:26.1165771Z [36;1m    print('All circuit breakers passed')[0m
+2026-12-09T12:50:26.1165949Z [36;1m"[0m
+2026-12-09T12:50:26.1196012Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:50:26.1196170Z env:
+2026-12-09T12:50:26.1196344Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:26.1196614Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:50:26.1196881Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:26.1197119Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:26.1197360Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:26.1197611Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:50:26.1197821Z ##[endgroup]
+2026-12-09T12:50:26.1410249Z CIRCUIT BREAKERS TRIGGERED:
+2026-12-09T12:50:26.1410643Z  - results: WR 0.0% < 45%
+2026-12-09T12:50:26.1431218Z ##[warning]Some strategies failed circuit breaker checks
+2026-12-09T12:50:26.1507047Z ##[group]Run git config --local user.email "action@github.com"
+2026-12-09T12:50:26.1508180Z [36;1mgit config --local user.email "action@github.com"[0m
+2026-12-09T12:50:26.1508489Z [36;1mgit config --local user.name "GitHub Action"[0m
+2026-12-09T12:50:26.1508863Z [36;1mgit add results/ 2>/dev/null || true[0m
+2026-12-09T12:50:26.1509153Z [36;1mgit add alpha_engine/data/survivor_backtest_results.json 2>/dev/null || true[0m
+2026-12-09T12:50:26.1509471Z [36;1mgit diff --staged --quiet && echo "No changes to commit" && exit 0[0m
+2026-12-09T12:50:26.1509751Z [36;1mgit commit -m "Forward test results: $(date) [skip ci]" || exit 0[0m
+2026-12-09T12:50:26.1510212Z [36;1mfor i in 1 2 3; do[0m
+2026-12-09T12:50:26.1510402Z [36;1m  bash .github/scripts/safe_push.sh && break[0m
+2026-12-09T12:50:26.1510628Z [36;1m  echo "Push attempt $i failed, retrying in 5s..."[0m
+2026-12-09T12:50:26.1511535Z [36;1m  sleep 5[0m
+2026-12-09T12:50:26.1511720Z [36;1mdone[0m
+2026-12-09T12:50:26.1557163Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:50:26.1557329Z env:
+2026-12-09T12:50:26.1557500Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:26.1557797Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:50:26.1558064Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:26.1558298Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:26.1558540Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:50:26.1558860Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:50:26.1559067Z ##[endgroup]
+2026-12-09T12:50:26.8198302Z [main 067989e6] Forward test results: Wed Dec  9 12:50:26 UTC 2026 [skip ci]
+2026-12-09T12:50:26.8198890Z  2 files changed, 1358 insertions(+), 1618 deletions(-)
+2026-12-09T12:50:26.8599007Z   (shallow repo — deepening history for pull/rebase)
+2026-12-09T12:50:29.4141381Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:50:29.4141715Z  * branch                main       -> FETCH_HEAD
+2026-12-09T12:50:29.4141925Z    f0c25203a..84c01c5c1  main       -> origin/main
+2026-12-09T12:50:29.4220340Z === Push attempt 1/8 (budget 270s) ===
+2026-12-09T12:50:30.7465433Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:50:30.7465821Z  * branch                main       -> FETCH_HEAD
+2026-12-09T12:50:30.7466040Z    84c01c5c1..6d263b94c  main       -> origin/main
+2026-12-09T12:50:30.7466225Z Rebasing (1/1)
+2026-12-09T12:50:30.7466385Z Successfully rebased and updated refs/heads/main.
+2026-12-09T12:50:32.6790741Z remote: 
+2026-12-09T12:50:32.6791544Z remote: GitHub found 164 vulnerabilities on eltonaguiar/findtorontoevents_antigravity.ca's default branch (2 critical, 51 high, 72 moderate, 39 low). To find out more, visit:        
+2026-12-09T12:50:32.6792466Z remote:      https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/security/dependabot        
+2026-12-09T12:50:32.6792972Z remote: 
+2026-12-09T12:50:32.6793184Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:50:32.6793471Z    6d263b94c..82dc42dc6  HEAD -> main
+2026-12-09T12:50:32.6795485Z Pushed successfully on attempt 1
+2026-12-09T12:50:32.6861451Z Post job cleanup.
+2026-12-09T12:50:32.7820007Z Post job cleanup.
+2026-12-09T12:50:32.8403759Z [command]/usr/bin/git version
+2026-12-09T12:50:32.8442794Z git version 2.56.1
+2026-12-09T12:50:32.8466168Z Temporarily overriding HOME='/home/runner/work/_temp/a38f0b82-3dde-4992-9a47-e4ee47f37a68' before making global git config changes
+2026-12-09T12:50:32.8467139Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:50:32.8470411Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:50:32.8502905Z Removing SSH command configuration
+2026-12-09T12:50:32.8555455Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:50:32.8570604Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:50:32.8872520Z Removing HTTP extra header
+2026-12-09T12:50:32.8876683Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:50:32.8913099Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:50:32.9213745Z Removing includeIf entries pointing to credentials config files
+2026-12-09T12:50:32.9219796Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:50:32.9249250Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T12:50:32.9249884Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T12:50:32.9250245Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T12:50:32.9250509Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T12:50:32.9257190Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T12:50:32.9282764Z /home/runner/work/_temp/git-credentials-a15b53dc-2797-4186-81a1-cdd94add9c68.config
+2026-12-09T12:50:32.9291555Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-a15b53dc\-2797\-4186\-81a1\-cdd94add9c68\.config
+2026-12-09T12:50:32.9325650Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T12:50:32.9348384Z /home/runner/work/_temp/git-credentials-a15b53dc-2797-4186-81a1-cdd94add9c68.config
+2026-12-09T12:50:32.9356098Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-a15b53dc\-2797\-4186\-81a1\-cdd94add9c68\.config
+2026-12-09T12:50:32.9393997Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T12:50:32.9416121Z /github/runner_temp/git-credentials-a15b53dc-2797-4186-81a1-cdd94add9c68.config
+2026-12-09T12:50:32.9421961Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-a15b53dc\-2797\-4186\-81a1\-cdd94add9c68\.config
+2026-12-09T12:50:32.9453356Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T12:50:32.9475473Z /github/runner_temp/git-credentials-a15b53dc-2797-4186-81a1-cdd94add9c68.config
+2026-12-09T12:50:32.9483138Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a15b53dc\-2797\-4186\-81a1\-cdd94add9c68\.config
+2026-12-09T12:50:32.9517429Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:50:32.9811141Z Removing credentials config '/home/runner/work/_temp/git-credentials-a15b53dc-2797-4186-81a1-cdd94add9c68.config'
+2026-12-09T12:50:32.9961195Z Cleaning up orphan processes

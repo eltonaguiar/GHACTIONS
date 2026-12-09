@@ -1,0 +1,231 @@
+2026-12-09T03:22:55.1949009Z Current runner version: '2.338.2'
+2026-12-09T03:22:55.1966599Z ##[group]Runner Image Provisioner
+2026-12-09T03:22:55.1967155Z Hosted Compute Agent
+2026-12-09T03:22:55.1967753Z Version: 20261111.635
+2026-12-09T03:22:55.1968188Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T03:22:55.1968757Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T03:22:55.1969420Z Worker ID: {c6de8926-ccb4-4535-954a-94824a922a24}
+2026-12-09T03:22:55.1969853Z Region: westus2
+2026-12-09T03:22:55.1970337Z Cloud: Azure
+2026-12-09T03:22:55.1970708Z ##[endgroup]
+2026-12-09T03:22:55.1971712Z ##[group]Operating System
+2026-12-09T03:22:55.1972127Z Ubuntu
+2026-12-09T03:22:55.1972566Z 26.04.1
+2026-12-09T03:22:55.1972985Z LTS
+2026-12-09T03:22:55.1973348Z ##[endgroup]
+2026-12-09T03:22:55.1973824Z ##[group]Runner Image
+2026-12-09T03:22:55.1974250Z Image: ubuntu-26.04
+2026-12-09T03:22:55.1974705Z Version: 20261129.15.1
+2026-12-09T03:22:55.1975539Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T03:22:55.1976537Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T03:22:55.1977165Z ##[endgroup]
+2026-12-09T03:22:55.1978037Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T03:22:55.1979590Z Contents: read
+2026-12-09T03:22:55.1980058Z Metadata: read
+2026-12-09T03:22:55.1980397Z ##[endgroup]
+2026-12-09T03:22:55.1981934Z Secret source: Actions
+2026-12-09T03:22:55.1983086Z Cache mode: write
+2026-12-09T03:22:55.1983661Z Prepare workflow directory
+2026-12-09T03:22:55.2281202Z Prepare all required actions
+2026-12-09T03:22:55.2328246Z Complete job name: send-reminders
+2026-12-09T03:22:55.2908473Z ##[group]Run # IMPORTANT: Read existing .env first, then merge our keys in.
+2026-12-09T03:22:55.2909351Z [36;1m# IMPORTANT: Read existing .env first, then merge our keys in.[0m
+2026-12-09T03:22:55.2909996Z [36;1m# Previous bug: this step OVERWROTE the entire .env, wiping DB credentials[0m
+2026-12-09T03:22:55.2910802Z [36;1m# and causing "Access denied (using password: NO)" on findtorontoevents.ca.[0m
+2026-12-09T03:22:55.2911389Z [36;1mpython3 - <<'PYEOF'[0m
+2026-12-09T03:22:55.2911834Z [36;1mimport ftplib, os, io[0m
+2026-12-09T03:22:55.2912256Z [36;1m[0m
+2026-12-09T03:22:55.2912653Z [36;1mhost = os.environ.get("FTP_HOST", "")[0m
+2026-12-09T03:22:55.2913161Z [36;1muser = os.environ.get("FTP_USER", "")[0m
+2026-12-09T03:22:55.2913644Z [36;1mpw   = os.environ.get("FTP_PASS", "")[0m
+2026-12-09T03:22:55.2914193Z [36;1mapi_key = os.environ.get("EVENT_NOTIFY_API_KEY", "")[0m
+2026-12-09T03:22:55.2914779Z [36;1mbot_token = os.environ.get("DISCORD_BOT_TOKEN", "")[0m
+2026-12-09T03:22:55.2915344Z [36;1m[0m
+2026-12-09T03:22:55.2915713Z [36;1mif not all([host, user, pw, api_key]):[0m
+2026-12-09T03:22:55.2916292Z [36;1m    print("Missing credentials, skipping .env deploy")[0m
+2026-12-09T03:22:55.2916779Z [36;1m    exit(0)[0m
+2026-12-09T03:22:55.2917144Z [36;1m[0m
+2026-12-09T03:22:55.2917628Z [36;1m# Keys this workflow needs to set[0m
+2026-12-09T03:22:55.2918110Z [36;1mnew_keys = {[0m
+2026-12-09T03:22:55.2918531Z [36;1m    "EVENT_NOTIFY_API_KEY": api_key,[0m
+2026-12-09T03:22:55.2918995Z [36;1m    "ACCOUNTABILITY_REMINDER_KEY": api_key,[0m
+2026-12-09T03:22:55.2919481Z [36;1m}[0m
+2026-12-09T03:22:55.2919831Z [36;1mif bot_token:[0m
+2026-12-09T03:22:55.2920294Z [36;1m    new_keys["DISCORD_BOT_TOKEN"] = bot_token[0m
+2026-12-09T03:22:55.2920770Z [36;1m[0m
+2026-12-09T03:22:55.2921138Z [36;1mftp = ftplib.FTP(host)[0m
+2026-12-09T03:22:55.2921575Z [36;1mftp.login(user, pw)[0m
+2026-12-09T03:22:55.2921995Z [36;1m[0m
+2026-12-09T03:22:55.2922547Z [36;1mfor path in ["findtorontoevents.ca/fc/api", "findtorontoevents.ca/favcreators/api"]:[0m
+2026-12-09T03:22:55.2923143Z [36;1m    ftp.cwd("/")[0m
+2026-12-09T03:22:55.2923560Z [36;1m    for part in path.split("/"):[0m
+2026-12-09T03:22:55.2924035Z [36;1m        try: ftp.cwd(part)[0m
+2026-12-09T03:22:55.2924528Z [36;1m        except: ftp.mkd(part); ftp.cwd(part)[0m
+2026-12-09T03:22:55.2925159Z [36;1m[0m
+2026-12-09T03:22:55.2925533Z [36;1m    # Read existing .env content[0m
+2026-12-09T03:22:55.2925994Z [36;1m    existing_lines = [][0m
+2026-12-09T03:22:55.2926447Z [36;1m    try:[0m
+2026-12-09T03:22:55.2926795Z [36;1m        buf = io.BytesIO()[0m
+2026-12-09T03:22:55.2927271Z [36;1m        ftp.retrbinary("RETR .env", buf.write)[0m
+2026-12-09T03:22:55.2928073Z [36;1m        existing_lines = buf.getvalue().decode("utf-8", errors="replace").splitlines()[0m
+2026-12-09T03:22:55.2928830Z [36;1m        print(f"  Read existing .env from /{path}/ ({len(existing_lines)} lines)")[0m
+2026-12-09T03:22:55.2929412Z [36;1m    except Exception as e:[0m
+2026-12-09T03:22:55.2929917Z [36;1m        print(f"  No existing .env in /{path}/ ({e}), creating new")[0m
+2026-12-09T03:22:55.2930441Z [36;1m[0m
+2026-12-09T03:22:55.2931139Z [36;1m    # Parse existing keys (preserve order, update/add ours)[0m
+2026-12-09T03:22:55.2931730Z [36;1m    existing_keys = {}[0m
+2026-12-09T03:22:55.2932130Z [36;1m    ordered_lines = [][0m
+2026-12-09T03:22:55.2932590Z [36;1m    for line in existing_lines:[0m
+2026-12-09T03:22:55.2933019Z [36;1m        stripped = line.strip()[0m
+2026-12-09T03:22:55.2933571Z [36;1m        if stripped == "" or stripped.startswith("#"):[0m
+2026-12-09T03:22:55.2934058Z [36;1m            ordered_lines.append(line)[0m
+2026-12-09T03:22:55.2934479Z [36;1m            continue[0m
+2026-12-09T03:22:55.2934938Z [36;1m        if "=" in stripped:[0m
+2026-12-09T03:22:55.2935373Z [36;1m            k = stripped.split("=", 1)[0].strip()[0m
+2026-12-09T03:22:55.2936065Z [36;1m            existing_keys[k] = len(ordered_lines)[0m
+2026-12-09T03:22:55.2936531Z [36;1m        ordered_lines.append(line)[0m
+2026-12-09T03:22:55.2937014Z [36;1m[0m
+2026-12-09T03:22:55.2937661Z [36;1m    # Update existing keys or append new ones[0m
+2026-12-09T03:22:55.2938366Z [36;1m    for k, v in new_keys.items():[0m
+2026-12-09T03:22:55.2938802Z [36;1m        new_line = f"{k}={v}"[0m
+2026-12-09T03:22:55.2939235Z [36;1m        if k in existing_keys:[0m
+2026-12-09T03:22:55.2939729Z [36;1m            ordered_lines[existing_keys[k]] = new_line[0m
+2026-12-09T03:22:55.2940179Z [36;1m        else:[0m
+2026-12-09T03:22:55.2940663Z [36;1m            ordered_lines.append(new_line)[0m
+2026-12-09T03:22:55.2941086Z [36;1m[0m
+2026-12-09T03:22:55.2941503Z [36;1m    merged = "\n".join(ordered_lines) + "\n"[0m
+2026-12-09T03:22:55.2942029Z [36;1m    ftp.storbinary("STOR .env", io.BytesIO(merged.encode()))[0m
+2026-12-09T03:22:55.2942693Z [36;1m    print(f"  Merged .env to /{path}/ ({len(ordered_lines)} lines)")[0m
+2026-12-09T03:22:55.2943243Z [36;1m[0m
+2026-12-09T03:22:55.2943604Z [36;1mftp.quit()[0m
+2026-12-09T03:22:55.2944050Z [36;1mprint("Done  existing DB credentials preserved")[0m
+2026-12-09T03:22:55.2944563Z [36;1mPYEOF[0m
+2026-12-09T03:22:55.3243168Z shell: /usr/bin/bash -e {0}
+2026-12-09T03:22:55.3243776Z env:
+2026-12-09T03:22:55.3244276Z   EVENT_NOTIFY_API_KEY: ***
+2026-12-09T03:22:55.3244699Z   FTP_HOST: ***
+2026-12-09T03:22:55.3245131Z   FTP_USER: ***
+2026-12-09T03:22:55.3245517Z   FTP_PASS: ***
+2026-12-09T03:22:55.3246124Z   DISCORD_BOT_TOKEN: ***
+2026-12-09T03:22:55.3246492Z ##[endgroup]
+2026-12-09T03:22:57.0317773Z   Read existing .env from /findtorontoevents.ca/fc/api/ (8 lines)
+2026-12-09T03:22:57.0318330Z   Merged .env to /findtorontoevents.ca/fc/api/ (8 lines)
+2026-12-09T03:22:57.0318827Z   Read existing .env from /findtorontoevents.ca/favcreators/api/ (8 lines)
+2026-12-09T03:22:57.0319358Z   Merged .env to /findtorontoevents.ca/favcreators/api/ (8 lines)
+2026-12-09T03:22:57.0319823Z Done  existing DB credentials preserved
+2026-12-09T03:22:57.0467806Z ##[group]Run set -euo pipefail
+2026-12-09T03:22:57.0468099Z [36;1mset -euo pipefail[0m
+2026-12-09T03:22:57.0468295Z [36;1mDRY_RUN="false"[0m
+2026-12-09T03:22:57.0468582Z [36;1mURL="https://findtorontoevents.ca/fc/api/accountability/send_reminders.php"[0m
+2026-12-09T03:22:57.0468960Z [36;1mUSER_AGENT="Mozilla/5.0 (compatible; FindTorontoEvents-Reminders/1.0)"[0m
+2026-12-09T03:22:57.0469359Z [36;1m[0m
+2026-12-09T03:22:57.0469518Z [36;1mrun_request() {[0m
+2026-12-09T03:22:57.0469706Z [36;1m  method="$1"[0m
+2026-12-09T03:22:57.0469883Z [36;1m  target_url="$2"[0m
+2026-12-09T03:22:57.0470071Z [36;1m  payload="${3:-}"[0m
+2026-12-09T03:22:57.0470257Z [36;1m[0m
+2026-12-09T03:22:57.0470409Z [36;1m  set +e[0m
+2026-12-09T03:22:57.0470590Z [36;1m  if [ "$method" = "POST" ]; then[0m
+2026-12-09T03:22:57.0470794Z [36;1m    response=$(curl -sS \[0m
+2026-12-09T03:22:57.0471021Z [36;1m      --connect-timeout 20 \[0m
+2026-12-09T03:22:57.0471247Z [36;1m      --max-time 120 \[0m
+2026-12-09T03:22:57.0471449Z [36;1m      --retry 2 \[0m
+2026-12-09T03:22:57.0471636Z [36;1m      --retry-delay 5 \[0m
+2026-12-09T03:22:57.0471832Z [36;1m      --retry-all-errors \[0m
+2026-12-09T03:22:57.0472018Z [36;1m      -X POST \[0m
+2026-12-09T03:22:57.0472220Z [36;1m      -H "Content-Type: application/json" \[0m
+2026-12-09T03:22:57.0472463Z [36;1m      -H "X-API-Key: $EVENT_NOTIFY_API_KEY" \[0m
+2026-12-09T03:22:57.0472682Z [36;1m      -A "$USER_AGENT" \[0m
+2026-12-09T03:22:57.0472868Z [36;1m      -d "$payload" \[0m
+2026-12-09T03:22:57.0473068Z [36;1m      -w "\n%{http_code}" \[0m
+2026-12-09T03:22:57.0473275Z [36;1m      "$target_url")[0m
+2026-12-09T03:22:57.0473459Z [36;1m  else[0m
+2026-12-09T03:22:57.0473625Z [36;1m    response=$(curl -sS \[0m
+2026-12-09T03:22:57.0473817Z [36;1m      --connect-timeout 20 \[0m
+2026-12-09T03:22:57.0474013Z [36;1m      --max-time 120 \[0m
+2026-12-09T03:22:57.0474191Z [36;1m      --retry 2 \[0m
+2026-12-09T03:22:57.0474373Z [36;1m      --retry-delay 5 \[0m
+2026-12-09T03:22:57.0474561Z [36;1m      --retry-all-errors \[0m
+2026-12-09T03:22:57.0474771Z [36;1m      -H "X-API-Key: $EVENT_NOTIFY_API_KEY" \[0m
+2026-12-09T03:22:57.0474987Z [36;1m      -A "$USER_AGENT" \[0m
+2026-12-09T03:22:57.0475176Z [36;1m      -w "\n%{http_code}" \[0m
+2026-12-09T03:22:57.0475367Z [36;1m      "$target_url")[0m
+2026-12-09T03:22:57.0475542Z [36;1m  fi[0m
+2026-12-09T03:22:57.0475702Z [36;1m  curl_rc=$?[0m
+2026-12-09T03:22:57.0475870Z [36;1m  set -e[0m
+2026-12-09T03:22:57.0476024Z [36;1m[0m
+2026-12-09T03:22:57.0476205Z [36;1m  http_code=$(echo "$response" | tail -n1)[0m
+2026-12-09T03:22:57.0476430Z [36;1m  body=$(echo "$response" | sed '$d')[0m
+2026-12-09T03:22:57.0476628Z [36;1m}[0m
+2026-12-09T03:22:57.0476777Z [36;1m[0m
+2026-12-09T03:22:57.0476943Z [36;1mif [ "$DRY_RUN" = "true" ]; then[0m
+2026-12-09T03:22:57.0477138Z [36;1m  URL="${URL}?dry_run=1"[0m
+2026-12-09T03:22:57.0477486Z [36;1m  echo "Dry run mode  no DMs will be sent"[0m
+2026-12-09T03:22:57.0477702Z [36;1mfi[0m
+2026-12-09T03:22:57.0477850Z [36;1m[0m
+2026-12-09T03:22:57.0478032Z [36;1mecho "Sending accountability reminders..."[0m
+2026-12-09T03:22:57.0478283Z [36;1mrun_request "POST" "$URL" '{"action":"send_reminders"}'[0m
+2026-12-09T03:22:57.0478512Z [36;1m[0m
+2026-12-09T03:22:57.0478690Z [36;1m# Fallback when POST blocked or transport failed.[0m
+2026-12-09T03:22:57.0478990Z [36;1mif [ "$curl_rc" -ne 0 ] || [ "$http_code" = "412" ] || [ "$http_code" = "403" ]; then[0m
+2026-12-09T03:22:57.0479282Z [36;1m  if [ "$curl_rc" -ne 0 ]; then[0m
+2026-12-09T03:22:57.0479546Z [36;1m    echo "POST transport failed (curl exit $curl_rc), retrying as GET..."[0m
+2026-12-09T03:22:57.0479804Z [36;1m  else[0m
+2026-12-09T03:22:57.0480029Z [36;1m    echo "POST blocked by ModSecurity (HTTP $http_code), retrying as GET..."[0m
+2026-12-09T03:22:57.0480291Z [36;1m  fi[0m
+2026-12-09T03:22:57.0480457Z [36;1m  if echo "$URL" | grep -q '?'; then[0m
+2026-12-09T03:22:57.0480866Z [36;1m    FALLBACK_URL="${URL}&method=post"[0m
+2026-12-09T03:22:57.0481065Z [36;1m  else[0m
+2026-12-09T03:22:57.0481240Z [36;1m    FALLBACK_URL="${URL}?method=post"[0m
+2026-12-09T03:22:57.0481434Z [36;1m  fi[0m
+2026-12-09T03:22:57.0481596Z [36;1m  run_request "GET" "$FALLBACK_URL"[0m
+2026-12-09T03:22:57.0481793Z [36;1mfi[0m
+2026-12-09T03:22:57.0482018Z [36;1m[0m
+2026-12-09T03:22:57.0482176Z [36;1mecho "curl exit: $curl_rc"[0m
+2026-12-09T03:22:57.0482370Z [36;1mecho "HTTP Status: $http_code"[0m
+2026-12-09T03:22:57.0482572Z [36;1mecho "Response: $body"[0m
+2026-12-09T03:22:57.0482745Z [36;1m[0m
+2026-12-09T03:22:57.0482901Z [36;1mif [ "$curl_rc" -ne 0 ]; then[0m
+2026-12-09T03:22:57.0483229Z [36;1m  echo "::warning::Reminder endpoint transport failed after retries (curl exit $curl_rc). Marking non-fatal."[0m
+2026-12-09T03:22:57.0483549Z [36;1m  exit 0[0m
+2026-12-09T03:22:57.0483709Z [36;1mfi[0m
+2026-12-09T03:22:57.0483852Z [36;1m[0m
+2026-12-09T03:22:57.0484019Z [36;1mif [ "$http_code" != "200" ]; then[0m
+2026-12-09T03:22:57.0484316Z [36;1m  echo "::warning::Failed to send reminders (HTTP $http_code)  server may be blocking requests"[0m
+2026-12-09T03:22:57.0484604Z [36;1m  exit 0[0m
+2026-12-09T03:22:57.0484759Z [36;1mfi[0m
+2026-12-09T03:22:57.0484906Z [36;1m[0m
+2026-12-09T03:22:57.0485185Z [36;1mif ! echo "$body" | python3 -m json.tool > /tmp/reminder_response.json 2>/tmp/reminder_response.err; then[0m
+2026-12-09T03:22:57.0485607Z [36;1m  echo "::warning::Reminder endpoint returned non-JSON HTTP 200 payload. Marking non-fatal."[0m
+2026-12-09T03:22:57.0485924Z [36;1m  cat /tmp/reminder_response.err || true[0m
+2026-12-09T03:22:57.0486130Z [36;1m  echo "$body"[0m
+2026-12-09T03:22:57.0486301Z [36;1m  exit 0[0m
+2026-12-09T03:22:57.0486451Z [36;1mfi[0m
+2026-12-09T03:22:57.0486596Z [36;1m[0m
+2026-12-09T03:22:57.0486783Z [36;1mcat /tmp/reminder_response.json | python3 -c "[0m
+2026-12-09T03:22:57.0487008Z [36;1mimport sys, json[0m
+2026-12-09T03:22:57.0487202Z [36;1mdata = json.load(sys.stdin)[0m
+2026-12-09T03:22:57.0487607Z [36;1mprint(f\"Discord DMs sent: {data.get('sent_discord', 0)}\")[0m
+2026-12-09T03:22:57.0487908Z [36;1mprint(f\"Dashboard notifs sent: {data.get('sent_dashboard', 0)}\")[0m
+2026-12-09T03:22:57.0488201Z [36;1mprint(f\"Skipped (wrong hour): {data.get('skipped', 0)}\")[0m
+2026-12-09T03:22:57.0488451Z [36;1mif data.get('dry_run'):[0m
+2026-12-09T03:22:57.0488653Z [36;1m    previews = data.get('previews', [])[0m
+2026-12-09T03:22:57.0488884Z [36;1m    print(f\"Preview count: {len(previews)}\")[0m
+2026-12-09T03:22:57.0489104Z [36;1m    for p in previews[:10]:[0m
+2026-12-09T03:22:57.0489327Z [36;1m        print(f\"  -> {p.get('channel')}: {p.get('task')}\")[0m
+2026-12-09T03:22:57.0489566Z [36;1mif data.get('errors'):[0m
+2026-12-09T03:22:57.0489751Z [36;1m    for e in data['errors']:[0m
+2026-12-09T03:22:57.0489947Z [36;1m        print(f\"Error: {e}\")[0m
+2026-12-09T03:22:57.0490129Z [36;1m"[0m
+2026-12-09T03:22:57.0516744Z shell: /usr/bin/bash -e {0}
+2026-12-09T03:22:57.0516929Z env:
+2026-12-09T03:22:57.0517310Z   EVENT_NOTIFY_API_KEY: ***
+2026-12-09T03:22:57.0517637Z ##[endgroup]
+2026-12-09T03:22:57.0562540Z Sending accountability reminders...
+2026-12-09T03:22:57.4822628Z curl exit: 0
+2026-12-09T03:22:57.4822963Z HTTP Status: 200
+2026-12-09T03:22:57.4823397Z Response: {"success":true,"sent_discord":0,"sent_dashboard":0,"message":"No data yet"}
+2026-12-09T03:22:57.5225120Z Discord DMs sent: 0
+2026-12-09T03:22:57.5225506Z Dashboard notifs sent: 0
+2026-12-09T03:22:57.5225812Z Skipped (wrong hour): 0
+2026-12-09T03:22:57.5307576Z Cleaning up orphan processes

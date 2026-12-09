@@ -1,0 +1,993 @@
+2026-12-09T09:35:52.6355494Z Current runner version: '2.338.2'
+2026-12-09T09:35:52.6383307Z ##[group]Runner Image Provisioner
+2026-12-09T09:35:52.6384301Z Hosted Compute Agent
+2026-12-09T09:35:52.6384946Z Version: 20261111.635
+2026-12-09T09:35:52.6385779Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T09:35:52.6386561Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T09:35:52.6387283Z Worker ID: {dde62ff2-9f12-4400-9006-6de3df8df1ee}
+2026-12-09T09:35:52.6388118Z Region: northcentralus
+2026-12-09T09:35:52.6388754Z Cloud: Azure
+2026-12-09T09:35:52.6389410Z ##[endgroup]
+2026-12-09T09:35:52.6391384Z ##[group]Operating System
+2026-12-09T09:35:52.6392357Z Ubuntu
+2026-12-09T09:35:52.6393216Z 26.04.1
+2026-12-09T09:35:52.6393821Z LTS
+2026-12-09T09:35:52.6394858Z ##[endgroup]
+2026-12-09T09:35:52.6395494Z ##[group]Runner Image
+2026-12-09T09:35:52.6396221Z Image: ubuntu-26.04
+2026-12-09T09:35:52.6396899Z Version: 20261129.15.1
+2026-12-09T09:35:52.6398246Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T09:35:52.6400350Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T09:35:52.6401685Z ##[endgroup]
+2026-12-09T09:35:52.6403013Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T09:35:52.6405373Z Contents: write
+2026-12-09T09:35:52.6406174Z Metadata: read
+2026-12-09T09:35:52.6406796Z ##[endgroup]
+2026-12-09T09:35:52.6409051Z Secret source: Actions
+2026-12-09T09:35:52.6410146Z Cache mode: write
+2026-12-09T09:35:52.6411588Z Prepare workflow directory
+2026-12-09T09:35:52.6766760Z Prepare all required actions
+2026-12-09T09:35:52.6839717Z Getting action download info
+2026-12-09T09:35:52.9969148Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T09:35:53.1994419Z Download action repository 'actions/download-artifact@v8' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+2026-12-09T09:35:53.5895145Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T09:35:53.8718410Z Complete job name: quality-scoring
+2026-12-09T09:35:53.9648851Z ##[group]Run actions/checkout@v7
+2026-12-09T09:35:53.9649710Z with:
+2026-12-09T09:35:53.9650418Z   token: ***
+2026-12-09T09:35:53.9651404Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T09:35:53.9652082Z   ssh-strict: true
+2026-12-09T09:35:53.9652528Z   ssh-user: git
+2026-12-09T09:35:53.9652985Z   persist-credentials: true
+2026-12-09T09:35:53.9653484Z   clean: true
+2026-12-09T09:35:53.9653941Z   sparse-checkout-cone-mode: true
+2026-12-09T09:35:53.9654467Z   fetch-depth: 1
+2026-12-09T09:35:53.9654923Z   fetch-tags: false
+2026-12-09T09:35:53.9655377Z   show-progress: true
+2026-12-09T09:35:53.9655833Z   lfs: false
+2026-12-09T09:35:53.9656251Z   submodules: false
+2026-12-09T09:35:53.9656707Z   set-safe-directory: true
+2026-12-09T09:35:53.9657215Z   allow-unsafe-pr-checkout: false
+2026-12-09T09:35:53.9658002Z ##[endgroup]
+2026-12-09T09:35:54.1846538Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T09:35:54.1849979Z ##[group]Getting Git version info
+2026-12-09T09:35:54.1851977Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T09:35:54.1854317Z [command]/usr/bin/git version
+2026-12-09T09:35:54.1855256Z git version 2.56.1
+2026-12-09T09:35:54.1870071Z ##[endgroup]
+2026-12-09T09:35:54.1882408Z Temporarily overriding HOME='/home/runner/work/_temp/9497a695-3af5-4424-a327-93f1fac0f49f' before making global git config changes
+2026-12-09T09:35:54.1884724Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T09:35:54.1888225Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:35:54.1944304Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T09:35:54.1947349Z ##[group]Determining repository object format
+2026-12-09T09:35:54.1949393Z ##[endgroup]
+2026-12-09T09:35:54.1950885Z ##[group]Initializing the repository
+2026-12-09T09:35:54.1955029Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:35:54.2029745Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T09:35:54.2031341Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T09:35:54.2032371Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T09:35:54.2033195Z hint: call:
+2026-12-09T09:35:54.2033690Z hint:
+2026-12-09T09:35:54.2034292Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T09:35:54.2035343Z hint:
+2026-12-09T09:35:54.2036186Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T09:35:54.2037408Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T09:35:54.2038842Z hint:
+2026-12-09T09:35:54.2039648Z hint: 	git branch -m <name>
+2026-12-09T09:35:54.2040727Z hint:
+2026-12-09T09:35:54.2041842Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T09:35:54.2044044Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T09:35:54.2049177Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T09:35:54.2102895Z ##[endgroup]
+2026-12-09T09:35:54.2103733Z ##[group]Disabling automatic garbage collection
+2026-12-09T09:35:54.2104464Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T09:35:54.2148438Z ##[endgroup]
+2026-12-09T09:35:54.2149634Z ##[group]Setting up auth
+2026-12-09T09:35:54.2150810Z Removing SSH command configuration
+2026-12-09T09:35:54.2154695Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T09:35:54.2190880Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T09:35:54.2573721Z Removing HTTP extra header
+2026-12-09T09:35:54.2579530Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T09:35:54.2616493Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T09:35:54.2912612Z Removing includeIf entries pointing to credentials config files
+2026-12-09T09:35:54.2917940Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T09:35:54.2956707Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T09:35:54.3256019Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-2125e007-fe61-4d58-8f9f-887f1802cb62.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T09:35:54.3298320Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-2125e007-fe61-4d58-8f9f-887f1802cb62.config
+2026-12-09T09:35:54.3333121Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-2125e007-fe61-4d58-8f9f-887f1802cb62.config
+2026-12-09T09:35:54.3370924Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2125e007-fe61-4d58-8f9f-887f1802cb62.config
+2026-12-09T09:35:54.3403994Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2125e007-fe61-4d58-8f9f-887f1802cb62.config
+2026-12-09T09:35:54.3435581Z ##[endgroup]
+2026-12-09T09:35:54.3436393Z ##[group]Fetching the repository
+2026-12-09T09:35:54.3442499Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5a0810c3e777fc50e52d2141c2ccd6e0d83d3317:refs/remotes/origin/main
+2026-12-09T09:36:16.2220310Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T09:36:16.2221690Z  * [new ref]           5a0810c3e777fc50e52d2141c2ccd6e0d83d3317 -> origin/main
+2026-12-09T09:36:16.2230928Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T09:36:16.2261331Z   origin/main
+2026-12-09T09:36:16.2269952Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T09:36:16.2295546Z 5a0810c3e777fc50e52d2141c2ccd6e0d83d3317
+2026-12-09T09:36:16.2384871Z ##[endgroup]
+2026-12-09T09:36:16.2385757Z ##[group]Determining the checkout info
+2026-12-09T09:36:16.2387224Z ##[endgroup]
+2026-12-09T09:36:16.2388284Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T09:36:16.2390304Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T09:36:16.2392333Z ##[group]Checking out the ref
+2026-12-09T09:36:16.2401745Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T09:36:17.3493183Z Updating files:  17% (9102/53247)
+2026-12-09T09:36:17.4315233Z Updating files:  18% (9585/53247)
+2026-12-09T09:36:17.5124580Z Updating files:  19% (10117/53247)
+2026-12-09T09:36:17.5947049Z Updating files:  20% (10650/53247)
+2026-12-09T09:36:17.6681274Z Updating files:  21% (11182/53247)
+2026-12-09T09:36:17.7371507Z Updating files:  22% (11715/53247)
+2026-12-09T09:36:17.8236290Z Updating files:  23% (12247/53247)
+2026-12-09T09:36:17.8864118Z Updating files:  24% (12780/53247)
+2026-12-09T09:36:18.0214100Z Updating files:  25% (13312/53247)
+2026-12-09T09:36:18.1506012Z Updating files:  26% (13845/53247)
+2026-12-09T09:36:18.1846955Z Updating files:  27% (14377/53247)
+2026-12-09T09:36:18.4640183Z Updating files:  28% (14910/53247)
+2026-12-09T09:36:18.4752707Z Updating files:  28% (15398/53247)
+2026-12-09T09:36:18.7994275Z Updating files:  29% (15442/53247)
+2026-12-09T09:36:19.0750039Z Updating files:  30% (15975/53247)
+2026-12-09T09:36:19.1446187Z Updating files:  31% (16507/53247)
+2026-12-09T09:36:19.2520727Z Updating files:  32% (17040/53247)
+2026-12-09T09:36:19.2790317Z Updating files:  33% (17572/53247)
+2026-12-09T09:36:19.2894680Z Updating files:  33% (17838/53247)
+2026-12-09T09:36:19.4747707Z Updating files:  34% (18104/53247)
+2026-12-09T09:36:19.9353783Z Updating files:  35% (18637/53247)
+2026-12-09T09:36:19.9775989Z Updating files:  36% (19169/53247)
+2026-12-09T09:36:20.0182344Z Updating files:  37% (19702/53247)
+2026-12-09T09:36:20.0705884Z Updating files:  38% (20234/53247)
+2026-12-09T09:36:20.1190752Z Updating files:  39% (20767/53247)
+2026-12-09T09:36:20.1741946Z Updating files:  40% (21299/53247)
+2026-12-09T09:36:20.1983420Z Updating files:  41% (21832/53247)
+2026-12-09T09:36:20.2204452Z Updating files:  42% (22364/53247)
+2026-12-09T09:36:20.2789094Z Updating files:  43% (22897/53247)
+2026-12-09T09:36:20.2916695Z Updating files:  43% (23336/53247)
+2026-12-09T09:36:20.3657732Z Updating files:  44% (23429/53247)
+2026-12-09T09:36:20.4208741Z Updating files:  45% (23962/53247)
+2026-12-09T09:36:20.4605663Z Updating files:  46% (24494/53247)
+2026-12-09T09:36:20.5052335Z Updating files:  47% (25027/53247)
+2026-12-09T09:36:20.5490937Z Updating files:  48% (25559/53247)
+2026-12-09T09:36:20.5906685Z Updating files:  49% (26092/53247)
+2026-12-09T09:36:20.6354075Z Updating files:  50% (26624/53247)
+2026-12-09T09:36:20.6782070Z Updating files:  51% (27156/53247)
+2026-12-09T09:36:20.7216324Z Updating files:  52% (27689/53247)
+2026-12-09T09:36:20.7671235Z Updating files:  53% (28221/53247)
+2026-12-09T09:36:20.8112255Z Updating files:  54% (28754/53247)
+2026-12-09T09:36:20.8534626Z Updating files:  55% (29286/53247)
+2026-12-09T09:36:20.8988003Z Updating files:  56% (29819/53247)
+2026-12-09T09:36:20.9435018Z Updating files:  57% (30351/53247)
+2026-12-09T09:36:20.9854040Z Updating files:  58% (30884/53247)
+2026-12-09T09:36:21.0279049Z Updating files:  59% (31416/53247)
+2026-12-09T09:36:21.0680077Z Updating files:  60% (31949/53247)
+2026-12-09T09:36:21.1118983Z Updating files:  61% (32481/53247)
+2026-12-09T09:36:21.1574320Z Updating files:  62% (33014/53247)
+2026-12-09T09:36:21.2006901Z Updating files:  63% (33546/53247)
+2026-12-09T09:36:21.2294906Z Updating files:  64% (34079/53247)
+2026-12-09T09:36:21.2792139Z Updating files:  65% (34611/53247)
+2026-12-09T09:36:21.3675871Z Updating files:  65% (35011/53247)
+2026-12-09T09:36:21.5440850Z Updating files:  66% (35144/53247)
+2026-12-09T09:36:21.6085792Z Updating files:  67% (35676/53247)
+2026-12-09T09:36:21.6585562Z Updating files:  68% (36208/53247)
+2026-12-09T09:36:21.7035794Z Updating files:  69% (36741/53247)
+2026-12-09T09:36:21.7436707Z Updating files:  70% (37273/53247)
+2026-12-09T09:36:21.7694258Z Updating files:  71% (37806/53247)
+2026-12-09T09:36:21.7881659Z Updating files:  72% (38338/53247)
+2026-12-09T09:36:21.8065986Z Updating files:  73% (38871/53247)
+2026-12-09T09:36:21.8257162Z Updating files:  74% (39403/53247)
+2026-12-09T09:36:21.8439092Z Updating files:  75% (39936/53247)
+2026-12-09T09:36:21.8889249Z Updating files:  76% (40468/53247)
+2026-12-09T09:36:21.9460886Z Updating files:  77% (41001/53247)
+2026-12-09T09:36:21.9973911Z Updating files:  78% (41533/53247)
+2026-12-09T09:36:22.0297706Z Updating files:  79% (42066/53247)
+2026-12-09T09:36:22.0675646Z Updating files:  80% (42598/53247)
+2026-12-09T09:36:22.0956254Z Updating files:  81% (43131/53247)
+2026-12-09T09:36:22.1261756Z Updating files:  82% (43663/53247)
+2026-12-09T09:36:22.1570745Z Updating files:  83% (44196/53247)
+2026-12-09T09:36:22.1859173Z Updating files:  84% (44728/53247)
+2026-12-09T09:36:22.2125119Z Updating files:  85% (45260/53247)
+2026-12-09T09:36:22.2780253Z Updating files:  86% (45793/53247)
+2026-12-09T09:36:22.2786762Z Updating files:  87% (46325/53247)
+2026-12-09T09:36:22.2959872Z Updating files:  87% (46347/53247)
+2026-12-09T09:36:22.3415395Z Updating files:  88% (46858/53247)
+2026-12-09T09:36:22.3843544Z Updating files:  89% (47390/53247)
+2026-12-09T09:36:22.4179663Z Updating files:  90% (47923/53247)
+2026-12-09T09:36:22.4505703Z Updating files:  91% (48455/53247)
+2026-12-09T09:36:22.4875545Z Updating files:  92% (48988/53247)
+2026-12-09T09:36:22.5347271Z Updating files:  93% (49520/53247)
+2026-12-09T09:36:22.6292430Z Updating files:  94% (50053/53247)
+2026-12-09T09:36:22.6740047Z Updating files:  95% (50585/53247)
+2026-12-09T09:36:22.7180229Z Updating files:  96% (51118/53247)
+2026-12-09T09:36:22.7556463Z Updating files:  97% (51650/53247)
+2026-12-09T09:36:22.7934236Z Updating files:  98% (52183/53247)
+2026-12-09T09:36:22.8531497Z Updating files:  99% (52715/53247)
+2026-12-09T09:36:22.8531987Z Updating files: 100% (53247/53247)
+2026-12-09T09:36:22.8532380Z Updating files: 100% (53247/53247), done.
+2026-12-09T09:36:22.9042389Z Switched to a new branch 'main'
+2026-12-09T09:36:22.9044586Z branch 'main' set up to track 'origin/main'.
+2026-12-09T09:36:22.9191157Z ##[endgroup]
+2026-12-09T09:36:22.9237979Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T09:36:22.9267101Z 5a0810c3e777fc50e52d2141c2ccd6e0d83d3317
+2026-12-09T09:36:22.9528345Z ##[group]Run actions/download-artifact@v8
+2026-12-09T09:36:22.9528658Z with:
+2026-12-09T09:36:22.9528885Z   name: genome-results
+2026-12-09T09:36:22.9529115Z   path: genome/
+2026-12-09T09:36:22.9529350Z   merge-multiple: false
+2026-12-09T09:36:22.9529654Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T09:36:22.9530004Z   run-id: 48269324991
+2026-12-09T09:36:22.9530237Z   skip-decompress: false
+2026-12-09T09:36:22.9530772Z   digest-mismatch: error
+2026-12-09T09:36:22.9531010Z ##[endgroup]
+2026-12-09T09:36:23.0961812Z Downloading single artifact
+2026-12-09T09:36:23.3176803Z Preparing to download the following artifacts:
+2026-12-09T09:36:23.3177834Z - genome-results (ID: 16266799233, Size: 18731027, Expected Digest: sha256:aa74ff20608f877614b122907ed00bdeb404a09c6d8f76b86bc1bcdc59d7c4ac)
+2026-12-09T09:36:23.6223717Z Redirecting to blob download url: https://productionresultssa2.blob.core.windows.net/actions-results/d8d14cee-4411-8b38-acb3-c51976b43a5e/workflow-job-run-9d930974-dc0f-53b9-a2e1-3b984de80864/artifacts/b8b9db8a88fbfc6ae5ecb465e12dc3fb54f054675c7f50c40c5ce0412a4b044a.zip
+2026-12-09T09:36:23.6226360Z Starting download of artifact to: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/genome
+2026-12-09T09:36:23.8023182Z (node:2417) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-09T09:36:23.8024847Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T09:36:25.2406381Z SHA256 digest of downloaded artifact is aa74ff20608f877614b122907ed00bdeb404a09c6d8f76b86bc1bcdc59d7c4ac
+2026-12-09T09:36:25.2407033Z Artifact download completed successfully.
+2026-12-09T09:36:25.2407389Z Total of 1 artifact(s) downloaded
+2026-12-09T09:36:25.2413510Z Download artifact has finished successfully
+2026-12-09T09:36:25.2748692Z ##[group]Run actions/setup-python@v7
+2026-12-09T09:36:25.2749000Z with:
+2026-12-09T09:36:25.2749224Z   update-environment: true
+2026-12-09T09:36:25.2749489Z   python-version: 3.12
+2026-12-09T09:36:25.2749727Z   cache: pip
+2026-12-09T09:36:25.2749985Z   cache-dependency-path: genome/requirements.txt
+2026-12-09T09:36:25.2750317Z   check-latest: false
+2026-12-09T09:36:25.2752890Z   token: ***
+2026-12-09T09:36:25.2753246Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T09:36:25.2753657Z   allow-prereleases: false
+2026-12-09T09:36:25.2753918Z   freethreaded: false
+2026-12-09T09:36:25.2754157Z ##[endgroup]
+2026-12-09T09:36:25.3924639Z ##[group]Installed versions
+2026-12-09T09:36:25.4015691Z Successfully set up CPython (3.12.16)
+2026-12-09T09:36:25.4016456Z ##[endgroup]
+2026-12-09T09:36:25.4393187Z [command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+2026-12-09T09:36:26.9338640Z /home/runner/.cache/pip
+2026-12-09T09:36:27.0704201Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-f16840147ecb903c4f96dc069080f280028e9dbf7164d63c59cfb412dd907255
+2026-12-09T09:36:28.2430340Z Received 134217728 of 398669531 (33.7%), 124.0 MBs/sec
+2026-12-09T09:36:29.2488886Z Received 306184192 of 398669531 (76.8%), 143.6 MBs/sec
+2026-12-09T09:36:29.8282218Z Received 398669531 of 398669531 (100.0%), 145.3 MBs/sec
+2026-12-09T09:36:29.8283276Z Cache Size: ~380 MB (398669531 B)
+2026-12-09T09:36:29.8394806Z [command]/usr/bin/tar -xf /home/runner/work/_temp/df8b184e-d7c5-4201-b08a-f0c151f49141/cache.tzst -P -C /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca --use-compress-program unzstd
+2026-12-09T09:36:30.4284359Z Cache restored successfully
+2026-12-09T09:36:30.4470176Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-f16840147ecb903c4f96dc069080f280028e9dbf7164d63c59cfb412dd907255
+2026-12-09T09:36:30.4700089Z ##[group]Run pip install -r genome/requirements.txt
+2026-12-09T09:36:30.4700903Z [36;1mpip install -r genome/requirements.txt[0m
+2026-12-09T09:36:30.4745569Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:36:30.4745864Z env:
+2026-12-09T09:36:30.4746171Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:30.4746680Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T09:36:30.4747150Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:30.4747562Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:30.4747956Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:30.4748359Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T09:36:30.4748700Z ##[endgroup]
+2026-12-09T09:36:32.0729403Z Collecting pandas<3.0,>=2.0.0 (from -r genome/requirements.txt (line 4))
+2026-12-09T09:36:32.0744008Z   Using cached pandas-2.3.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (91 kB)
+2026-12-09T09:36:32.2964333Z Collecting numpy<2.5,>=1.24.0 (from -r genome/requirements.txt (line 5))
+2026-12-09T09:36:32.2981631Z   Using cached numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-09T09:36:32.4022809Z Collecting scipy>=1.11.0 (from -r genome/requirements.txt (line 6))
+2026-12-09T09:36:32.4037144Z   Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-09T09:36:32.5542354Z Collecting ccxt>=4.0.0 (from -r genome/requirements.txt (line 7))
+2026-12-09T09:36:32.5556187Z   Using cached ccxt-4.5.96-py3-none-any.whl.metadata (159 kB)
+2026-12-09T09:36:32.5727103Z Collecting ta>=0.11.0 (from -r genome/requirements.txt (line 8))
+2026-12-09T09:36:32.5728067Z   Using cached ta-0.11.0-py3-none-any.whl
+2026-12-09T09:36:32.5962707Z Collecting requests>=2.31.0 (from -r genome/requirements.txt (line 9))
+2026-12-09T09:36:32.5974465Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-09T09:36:32.6070692Z Collecting python-dateutil>=2.8.0 (from -r genome/requirements.txt (line 10))
+2026-12-09T09:36:32.6082030Z   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-09T09:36:32.6391444Z Collecting pytz>=2020.1 (from pandas<3.0,>=2.0.0->-r genome/requirements.txt (line 4))
+2026-12-09T09:36:32.6403514Z   Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+2026-12-09T09:36:32.6515493Z Collecting tzdata>=2022.7 (from pandas<3.0,>=2.0.0->-r genome/requirements.txt (line 4))
+2026-12-09T09:36:32.6527465Z   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-09T09:36:32.6672595Z Collecting certifi>=2026.10.19 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:32.6684138Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T09:36:32.8473443Z Collecting cryptography<51,>=50 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:32.8486836Z   Using cached cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+2026-12-09T09:36:32.8605875Z Collecting typing_extensions==4.16.0 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:32.8617072Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-09T09:36:33.2930291Z Collecting aiohttp<3.15,>=3.14.3 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:33.2943531Z   Using cached aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+2026-12-09T09:36:33.5328789Z Collecting yarl<2,>=1.20 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:33.5342395Z   Using cached yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+2026-12-09T09:36:33.5484249Z Collecting aiohttp-fast-zlib==0.3.0 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:33.5495761Z   Using cached aiohttp_fast_zlib-0.3.0-py3-none-any.whl.metadata (5.7 kB)
+2026-12-09T09:36:33.5765556Z Collecting zlib-ng==1.0.0 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:33.5777913Z   Using cached zlib_ng-1.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.8 kB)
+2026-12-09T09:36:33.6108366Z Collecting uvloop==0.22.1 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:33.6121347Z   Using cached uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+2026-12-09T09:36:33.8151616Z Collecting orjson<4,>=3.11.9 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:33.8165126Z   Using cached orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (42 kB)
+2026-12-09T09:36:33.8544033Z Collecting coincurve==21.0.0 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:33.8556594Z   Using cached coincurve-21.0.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.0 kB)
+2026-12-09T09:36:33.8658139Z Collecting aiohappyeyeballs==2.7.1 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:33.8669598Z   Using cached aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+2026-12-09T09:36:33.8744989Z Collecting aiosignal==1.4.0 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:33.8757820Z   Using cached aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+2026-12-09T09:36:33.8851364Z Collecting attrs==26.1.0 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:33.8862852Z   Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-09T09:36:33.9402931Z Collecting frozenlist==1.8.0 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:33.9417367Z   Using cached frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+2026-12-09T09:36:34.2058870Z Collecting multidict==6.9.1 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:34.2073338Z   Using cached multidict-6.9.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+2026-12-09T09:36:34.2650150Z Collecting propcache==0.5.2 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:34.2663753Z   Using cached propcache-0.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-09T09:36:34.3545787Z Collecting cffi==2.0.0 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:34.3560013Z   Using cached cffi-2.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.6 kB)
+2026-12-09T09:36:34.3643522Z Collecting pycparser==3.0 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:34.3655146Z   Using cached pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+2026-12-09T09:36:34.4763472Z Collecting charset_normalizer==3.4.7 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:34.4778035Z   Using cached charset_normalizer-3.4.7-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+2026-12-09T09:36:34.4900207Z Collecting idna==3.18 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:34.4911823Z   Using cached idna-3.18-py3-none-any.whl.metadata (6.1 kB)
+2026-12-09T09:36:34.5057042Z Collecting urllib3==2.8.0 (from ccxt>=4.0.0->-r genome/requirements.txt (line 7))
+2026-12-09T09:36:34.5068626Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T09:36:34.5292830Z Using cached pandas-2.3.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+2026-12-09T09:36:34.5346607Z Using cached numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2026-12-09T09:36:34.5422055Z Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-09T09:36:34.5567884Z Using cached ccxt-4.5.96-py3-none-any.whl (7.0 MB)
+2026-12-09T09:36:34.5601906Z Using cached aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+2026-12-09T09:36:34.5612987Z Using cached aiohttp_fast_zlib-0.3.0-py3-none-any.whl (8.6 kB)
+2026-12-09T09:36:34.5623710Z Using cached aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+2026-12-09T09:36:34.5634514Z Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-09T09:36:34.5645673Z Using cached cffi-2.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (219 kB)
+2026-12-09T09:36:34.5657666Z Using cached charset_normalizer-3.4.7-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (216 kB)
+2026-12-09T09:36:34.5669421Z Using cached coincurve-21.0.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.6 MB)
+2026-12-09T09:36:34.5685782Z Using cached frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+2026-12-09T09:36:34.5697276Z Using cached idna-3.18-py3-none-any.whl (65 kB)
+2026-12-09T09:36:34.5708699Z Using cached multidict-6.9.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (336 kB)
+2026-12-09T09:36:34.5720955Z Using cached propcache-0.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (61 kB)
+2026-12-09T09:36:34.5731330Z Using cached pycparser-3.0-py3-none-any.whl (48 kB)
+2026-12-09T09:36:34.5742430Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-09T09:36:34.5753201Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T09:36:34.5764849Z Using cached uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.4 MB)
+2026-12-09T09:36:34.5793059Z Using cached zlib_ng-1.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (132 kB)
+2026-12-09T09:36:34.5803872Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-09T09:36:34.5815155Z Using cached aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+2026-12-09T09:36:34.5832664Z Using cached cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+2026-12-09T09:36:34.5858761Z Using cached orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (130 kB)
+2026-12-09T09:36:34.5870075Z Using cached yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+2026-12-09T09:36:34.5880988Z Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-09T09:36:34.5892180Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T09:36:34.5903399Z Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+2026-12-09T09:36:34.5915706Z Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-09T09:36:35.0821300Z Installing collected packages: pytz, zlib-ng, uvloop, urllib3, tzdata, typing_extensions, pycparser, propcache, orjson, numpy, multidict, idna, frozenlist, coincurve, charset_normalizer, certifi, attrs, aiohappyeyeballs, yarl, scipy, requests, python-dateutil, cffi, aiosignal, pandas, cryptography, aiohttp, ta, aiohttp-fast-zlib, ccxt
+2026-12-09T09:36:52.9251473Z 
+2026-12-09T09:36:52.9281909Z Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiohttp-fast-zlib-0.3.0 aiosignal-1.4.0 attrs-26.1.0 ccxt-4.5.96 certifi-2026.11.20 cffi-2.0.0 charset_normalizer-3.4.7 coincurve-21.0.0 cryptography-50.0.2 frozenlist-1.8.0 idna-3.18 multidict-6.9.1 numpy-2.4.6 orjson-3.13.0 pandas-2.3.3 propcache-0.5.2 pycparser-3.0 python-dateutil-4.0.0 pytz-2026.6 requests-2.34.2 scipy-1.18.1 ta-0.11.0 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvloop-0.22.1 yarl-1.25.1 zlib-ng-1.0.0
+2026-12-09T09:36:53.0987403Z ##[group]Run mkdir -p genome/logs genome/results
+2026-12-09T09:36:53.0987851Z [36;1mmkdir -p genome/logs genome/results[0m
+2026-12-09T09:36:53.1025402Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:36:53.1025696Z env:
+2026-12-09T09:36:53.1025996Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:53.1026487Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T09:36:53.1026931Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:53.1027337Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:53.1027752Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:53.1028168Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T09:36:53.1028524Z ##[endgroup]
+2026-12-09T09:36:53.1148365Z ##[group]Run python quality_engine.py --score-all
+2026-12-09T09:36:53.1148787Z [36;1mpython quality_engine.py --score-all[0m
+2026-12-09T09:36:53.1182292Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:36:53.1182570Z env:
+2026-12-09T09:36:53.1182859Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:53.1183323Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T09:36:53.1183766Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:53.1184371Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:53.1184770Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:53.1185180Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T09:36:53.1185526Z ##[endgroup]
+2026-12-09T09:36:53.1719565Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/genome/quality_engine.py:156: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+2026-12-09T09:36:53.1722189Z   timestamp=datetime.utcnow().isoformat() + 'Z'
+2026-12-09T09:36:53.1745768Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/genome/quality_engine.py:519: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+2026-12-09T09:36:53.1748054Z   'scored_at': datetime.utcnow().isoformat(),
+2026-12-09T09:36:53.1793562Z [INFO] Scoring 150 backtest results...
+2026-12-09T09:36:53.1794176Z [OK] Saved 150 quality scores to results/quality_scores.json
+2026-12-09T09:36:53.1794609Z [INFO] Tradeable signals (score >= 70.0): 0
+2026-12-09T09:36:53.1897556Z ##[group]Run python picks_generator.py --min-quality 70 --output active_picks.json
+2026-12-09T09:36:53.1898184Z [36;1mpython picks_generator.py --min-quality 70 --output active_picks.json[0m
+2026-12-09T09:36:53.1934274Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:36:53.1934559Z env:
+2026-12-09T09:36:53.1934853Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:53.1935324Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T09:36:53.1935769Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:53.1936194Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:53.1936592Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:36:53.1936999Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T09:36:53.1937351Z ##[endgroup]
+2026-12-09T09:37:24.7458369Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/genome/picks_generator.py:368: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+2026-12-09T09:37:24.7460274Z   date_str = datetime.utcnow().strftime('%Y%m%d')
+2026-12-09T09:37:24.7461900Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/genome/picks_generator.py:392: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+2026-12-09T09:37:24.7463185Z   timestamp=datetime.utcnow().isoformat() + 'Z'
+2026-12-09T09:37:24.7464468Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/genome/picks_generator.py:166: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+2026-12-09T09:37:24.7465726Z   'generated_at': datetime.utcnow().isoformat() + 'Z',
+2026-12-09T09:37:24.7472826Z [GEN] Generating daily trading picks...
+2026-12-09T09:37:24.7473355Z   [INFO] Loaded 25 DNA combinations
+2026-12-09T09:37:24.7473845Z   [INFO] 10 signals passed quality threshold (70.0)
+2026-12-09T09:37:24.7474375Z   [INFO] 10 signals passed validation
+2026-12-09T09:37:24.7474884Z   [INFO] Selected 10 final picks after diversification
+2026-12-09T09:37:24.7475420Z   [OK] Saved picks to active_picks.json
+2026-12-09T09:37:24.7475696Z 
+2026-12-09T09:37:24.7476168Z ============================================================
+2026-12-09T09:37:24.7476636Z DAILY PICKS GENERATION COMPLETE
+2026-12-09T09:37:24.7477045Z ============================================================
+2026-12-09T09:37:24.7477501Z Generated: 2026-12-09T09:37:24.745885Z
+2026-12-09T09:37:24.7477898Z Total Candidates: 25
+2026-12-09T09:37:24.7478232Z Selected Picks: 10
+2026-12-09T09:37:24.7478574Z Quality Threshold: 70.0
+2026-12-09T09:37:24.7478796Z 
+2026-12-09T09:37:24.7478927Z Top 5 Picks:
+2026-12-09T09:37:24.7479208Z   [1] BTCUSDT LONG
+2026-12-09T09:37:24.7479515Z       Grade: B+ | Score: 83.0
+2026-12-09T09:37:24.7479876Z       Entry: $48,252.33
+2026-12-09T09:37:24.7480228Z       TP: $54,393.54 | SL: $45,839.71
+2026-12-09T09:37:24.7480851Z       R:R = 1:2.55 | Size: 5.0%
+2026-12-09T09:37:24.7481225Z   [2] BTCUSDT SHORT
+2026-12-09T09:37:24.7481545Z       Grade: B+ | Score: 81.5
+2026-12-09T09:37:24.7481908Z       Entry: $48,255.70
+2026-12-09T09:37:24.7482304Z       TP: $41,859.01 | SL: $50,668.49
+2026-12-09T09:37:24.7482693Z       R:R = 1:2.65 | Size: 5.0%
+2026-12-09T09:37:24.7483033Z   [3] ETHUSDT LONG
+2026-12-09T09:37:24.7483352Z       Grade: B+ | Score: 80.5
+2026-12-09T09:37:24.7483700Z       Entry: $1,438.34
+2026-12-09T09:37:24.7484039Z       TP: $1,716.42 | SL: $1,337.66
+2026-12-09T09:37:24.7484424Z       R:R = 1:2.76 | Size: 5.0%
+2026-12-09T09:37:24.7484786Z   [4] ETHUSDT SHORT
+2026-12-09T09:37:24.7485386Z       Grade: B | Score: 79.5
+2026-12-09T09:37:24.7485759Z       Entry: $1,438.32
+2026-12-09T09:37:24.7486089Z       TP: $1,109.78 | SL: $1,539.00
+2026-12-09T09:37:24.7486463Z       R:R = 1:3.26 | Size: 5.0%
+2026-12-09T09:37:24.7486813Z   [5] ETHUSDT LONG
+2026-12-09T09:37:24.7487132Z       Grade: B | Score: 78.5
+2026-12-09T09:37:24.7487490Z       Entry: $1,438.44
+2026-12-09T09:37:24.7487811Z       TP: $1,753.42 | SL: $1,337.75
+2026-12-09T09:37:24.7488204Z       R:R = 1:3.13 | Size: 5.0%
+2026-12-09T09:37:24.7488603Z ============================================================
+2026-12-09T09:37:24.7652490Z ##[group]Run pip install yfinance 2>/dev/null || true
+2026-12-09T09:37:24.7652985Z [36;1mpip install yfinance 2>/dev/null || true[0m
+2026-12-09T09:37:24.7653713Z [36;1mpython genome/dna_winner_mutations.py --interval 1h --output genome/data/dna_winner_picks.json || echo "::warning::DNA winner mutations failed"[0m
+2026-12-09T09:37:24.7690419Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:37:24.7690966Z env:
+2026-12-09T09:37:24.7691263Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:37:24.7691743Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T09:37:24.7692203Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:37:24.7692615Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:37:24.7693019Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:37:24.7693415Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T09:37:24.7693796Z ##[endgroup]
+2026-12-09T09:37:25.6353303Z Collecting yfinance
+2026-12-09T09:37:25.6587928Z   Downloading yfinance-1.8.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-09T09:37:25.6737608Z Collecting beautifulsoup4>=4.11.1 (from yfinance)
+2026-12-09T09:37:25.6768761Z   Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+2026-12-09T09:37:25.7431711Z Collecting curl_cffi>=0.17 (from yfinance)
+2026-12-09T09:37:25.7465640Z   Downloading curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (18 kB)
+2026-12-09T09:37:25.9745088Z Collecting lxml>=4.9.0 (from yfinance)
+2026-12-09T09:37:25.9778932Z   Downloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+2026-12-09T09:37:25.9820742Z Requirement already satisfied: numpy>=1.16.5 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from yfinance) (2.4.6)
+2026-12-09T09:37:25.9826627Z Requirement already satisfied: pandas>=1.3.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from yfinance) (2.3.3)
+2026-12-09T09:37:25.9979334Z Collecting peewee>=3.16.2 (from yfinance)
+2026-12-09T09:37:26.0009960Z   Downloading peewee-4.5.3-py3-none-any.whl.metadata (10 kB)
+2026-12-09T09:37:26.0208637Z Collecting platformdirs>=2.0.0 (from yfinance)
+2026-12-09T09:37:26.0239878Z   Downloading platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+2026-12-09T09:37:26.1489382Z Collecting protobuf>=3.19.0 (from yfinance)
+2026-12-09T09:37:26.1522390Z   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+2026-12-09T09:37:26.1555003Z Requirement already satisfied: pytz>=2022.5 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from yfinance) (2026.6)
+2026-12-09T09:37:26.1559674Z Requirement already satisfied: requests>=2.31 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from yfinance) (2.34.2)
+2026-12-09T09:37:26.2602516Z Collecting websockets>=13.0 (from yfinance)
+2026-12-09T09:37:26.2636363Z   Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-12-09T09:37:26.2791071Z Collecting soupsieve>=1.6.1 (from beautifulsoup4>=4.11.1->yfinance)
+2026-12-09T09:37:26.2820939Z   Downloading soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+2026-12-09T09:37:26.2854132Z Requirement already satisfied: typing-extensions>=4.0.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from beautifulsoup4>=4.11.1->yfinance) (4.16.0)
+2026-12-09T09:37:26.3657933Z Collecting cffi>=2.1.1 (from curl_cffi>=0.17->yfinance)
+2026-12-09T09:37:26.3692960Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-09T09:37:26.3728289Z Requirement already satisfied: certifi>=2026.10.19 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from curl_cffi>=0.17->yfinance) (2026.11.20)
+2026-12-09T09:37:26.3744059Z Requirement already satisfied: pycparser in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from cffi>=2.1.1->curl_cffi>=0.17->yfinance) (3.0)
+2026-12-09T09:37:26.3801537Z Requirement already satisfied: python-dateutil>=2.8.2 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from pandas>=1.3.0->yfinance) (4.0.0)
+2026-12-09T09:37:26.3807146Z Requirement already satisfied: tzdata>=2022.7 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from pandas>=1.3.0->yfinance) (2026.6)
+2026-12-09T09:37:26.3868928Z Requirement already satisfied: charset_normalizer<4,>=2 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from requests>=2.31->yfinance) (3.4.7)
+2026-12-09T09:37:26.3874400Z Requirement already satisfied: idna<4,>=2.5 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from requests>=2.31->yfinance) (3.18)
+2026-12-09T09:37:26.3879596Z Requirement already satisfied: urllib3<3,>=1.26 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from requests>=2.31->yfinance) (2.8.0)
+2026-12-09T09:37:26.3968030Z Downloading yfinance-1.8.0-py3-none-any.whl (158 kB)
+2026-12-09T09:37:26.4036226Z Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+2026-12-09T09:37:26.4083320Z Downloading curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (13.7 MB)
+2026-12-09T09:37:26.4529072Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.7/13.7 MB 347.7 MB/s  0:00:00
+2026-12-09T09:37:26.4563084Z Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2026-12-09T09:37:26.4621968Z Downloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+2026-12-09T09:37:26.4775796Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 370.4 MB/s  0:00:00
+2026-12-09T09:37:26.4808020Z Downloading peewee-4.5.3-py3-none-any.whl (194 kB)
+2026-12-09T09:37:26.4857549Z Downloading platformdirs-4.14.10-py3-none-any.whl (94 kB)
+2026-12-09T09:37:26.4905167Z Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+2026-12-09T09:37:26.4957637Z Downloading soupsieve-4.1.4-py3-none-any.whl (62 kB)
+2026-12-09T09:37:26.5004147Z Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-12-09T09:37:26.6149551Z Installing collected packages: websockets, soupsieve, protobuf, platformdirs, peewee, lxml, cffi, curl_cffi, beautifulsoup4, yfinance
+2026-12-09T09:37:27.2782305Z   Attempting uninstall: cffi
+2026-12-09T09:37:27.2810082Z     Found existing installation: cffi 2.0.0
+2026-12-09T09:37:27.2840993Z     Uninstalling cffi-2.0.0:
+2026-12-09T09:37:27.3377426Z       Successfully uninstalled cffi-2.0.0
+2026-12-09T09:37:27.8556398Z 
+2026-12-09T09:37:27.8591871Z Successfully installed beautifulsoup4-4.15.0 cffi-2.1.1 curl_cffi-0.17.1 lxml-6.2.1 peewee-4.5.3 platformdirs-4.14.10 protobuf-7.36.2 soupsieve-4.1.4 websockets-17.4 yfinance-1.8.0
+2026-12-09T09:38:39.5411473Z 
+2026-12-09T09:38:39.5412140Z ======================================================================
+2026-12-09T09:38:39.5412860Z DNA WINNER MUTATIONS — 18 strategies
+2026-12-09T09:38:39.5413339Z Scanning 26 symbols on 1h
+2026-12-09T09:38:39.5413774Z ======================================================================
+2026-12-09T09:38:39.5414160Z 
+2026-12-09T09:38:39.5414324Z   [OK] ADAUSDT: 300 bars
+2026-12-09T09:38:39.5414722Z   [OK] APTUSDT: 300 bars
+2026-12-09T09:38:39.5415080Z   [OK] ATOMUSDT: 300 bars
+2026-12-09T09:38:39.5415463Z   [OK] AVAXUSDT: 300 bars
+2026-12-09T09:38:39.5415832Z   [OK] BNBUSDT: 300 bars
+2026-12-09T09:38:39.5416187Z   [OK] BTCUSDT: 300 bars
+2026-12-09T09:38:39.5416554Z   [OK] DOGEUSDT: 300 bars
+2026-12-09T09:38:39.5416914Z   [OK] DOTUSDT: 300 bars
+2026-12-09T09:38:39.5417285Z   [OK] ETHUSDT: 300 bars
+2026-12-09T09:38:39.5417639Z   [OK] IMXUSDT: 300 bars
+2026-12-09T09:38:39.5418001Z   [OK] INJUSDT: 300 bars
+2026-12-09T09:38:39.5418352Z   [OK] JUPUSDT: 300 bars
+2026-12-09T09:38:39.5418718Z   [OK] LINKUSDT: 300 bars
+2026-12-09T09:38:39.5419071Z   [OK] LTCUSDT: 300 bars
+2026-12-09T09:38:39.5419755Z   [OK] MATICUSDT: 300 bars
+2026-12-09T09:38:39.5420016Z   [OK] NEARUSDT: 300 bars
+2026-12-09T09:38:39.5420284Z   [OK] OPUSDT: 300 bars
+2026-12-09T09:38:39.5420756Z   [OK] SEIUSDT: 300 bars
+2026-12-09T09:38:39.5421011Z   [OK] SHIBUSDT: 300 bars
+2026-12-09T09:38:39.5421251Z   [OK] SOLUSDT: 300 bars
+2026-12-09T09:38:39.5421489Z   [OK] STXUSDT: 300 bars
+2026-12-09T09:38:39.5421728Z   [OK] SUIUSDT: 300 bars
+2026-12-09T09:38:39.5421965Z   [OK] TIAUSDT: 300 bars
+2026-12-09T09:38:39.5422202Z   [OK] TRXUSDT: 300 bars
+2026-12-09T09:38:39.5422436Z   [OK] WUSDT: 300 bars
+2026-12-09T09:38:39.5422670Z   [OK] XRPUSDT: 300 bars
+2026-12-09T09:38:39.5422850Z 
+2026-12-09T09:38:39.5422961Z Fetched data for 26/26 symbols
+2026-12-09T09:38:39.5423136Z 
+2026-12-09T09:38:39.5423277Z   [quiet] claude_ml_conservative_mut: 0 picks
+2026-12-09T09:38:39.5423625Z   [SIGNAL] claude_ml_moderate_mut: 7 picks
+2026-12-09T09:38:39.5423962Z   [quiet] claude_ml_aggressive_mut: 0 picks
+2026-12-09T09:38:39.5424307Z   [quiet] kimi_funding_arb_relaxed_mut: 0 picks
+2026-12-09T09:38:39.5424656Z   [quiet] kimi_flash_crash_relaxed_mut: 0 picks
+2026-12-09T09:38:39.5424993Z   [quiet] kimi_bollinger_aggressive_mut: 0 picks
+2026-12-09T09:38:39.5425334Z   [quiet] kimi_drought_adaptive_mut: 0 picks
+2026-12-09T09:38:39.5425680Z   [SIGNAL] gainer_compression_relaxed_mut: 1 picks
+2026-12-09T09:38:39.5426026Z   [quiet] gainer_obv_divergence_mut: 0 picks
+2026-12-09T09:38:39.5426352Z   [quiet] gainer_momentum_streak_mut: 0 picks
+2026-12-09T09:38:39.5426683Z   [SIGNAL] battleground_ml_relaxed_mut: 4 picks
+2026-12-09T09:38:39.5427027Z   [quiet] battleground_rsi_no_regime_mut: 0 picks
+2026-12-09T09:38:39.5427361Z   [SIGNAL] battleground_vwap_1h_mut: 2 picks
+2026-12-09T09:38:39.5427698Z   [quiet] battleground_contrarian_sell_mut: 0 picks
+2026-12-09T09:38:39.5428034Z   [quiet] justin_conservative_mut: 0 picks
+2026-12-09T09:38:39.5428350Z   [quiet] justin_moderate_mut: 0 picks
+2026-12-09T09:38:39.5428678Z   [quiet] justin_aggressive_mut: 0 picks
+2026-12-09T09:38:39.5429403Z   [quiet] justin_scalper_mut: 0 picks
+2026-12-09T09:38:39.5429625Z 
+2026-12-09T09:38:39.5429832Z ======================================================================
+2026-12-09T09:38:39.5430584Z RESULTS: 14 picks from 4/18 mutations
+2026-12-09T09:38:39.5431151Z ======================================================================
+2026-12-09T09:38:39.5431486Z 
+2026-12-09T09:38:39.5431689Z Saved 14 picks to genome/data/dna_winner_picks.json
+2026-12-09T09:38:39.5431999Z 
+2026-12-09T09:38:39.5432189Z Top 5 picks by confidence:
+2026-12-09T09:38:39.5432721Z   1. BNBUSDT BUY | conf=0.72 | R:R=1.7 | gainer_compression_relaxed_mut (conservative)
+2026-12-09T09:38:39.5433456Z   2. NEARUSDT BUY | conf=0.70 | R:R=1.3 | battleground_ml_relaxed_mut (conservative)
+2026-12-09T09:38:39.5434198Z   3. ATOMUSDT BUY | conf=0.66 | R:R=1.3 | battleground_ml_relaxed_mut (conservative)
+2026-12-09T09:38:39.5445346Z   4. STXUSDT BUY | conf=0.66 | R:R=1.3 | claude_ml_moderate_mut (moderate)
+2026-12-09T09:38:39.5446095Z   5. NEARUSDT BUY | conf=0.65 | R:R=1.7 | battleground_vwap_1h_mut (aggressive)
+2026-12-09T09:38:39.5950722Z ##[group]Run python genome/dna_signal_engine_mutations.py --interval 1h --output genome/data/signal_engine_mutation_picks.json || echo "::warning::Signal engine mutations failed"
+2026-12-09T09:38:39.5952065Z [36;1mpython genome/dna_signal_engine_mutations.py --interval 1h --output genome/data/signal_engine_mutation_picks.json || echo "::warning::Signal engine mutations failed"[0m
+2026-12-09T09:38:39.5989873Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:38:39.5990150Z env:
+2026-12-09T09:38:39.5990564Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:38:39.5991049Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T09:38:39.5991583Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:38:39.5992010Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:38:39.5992417Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:38:39.5992894Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T09:38:39.5993243Z ##[endgroup]
+2026-12-09T09:39:21.6048357Z 
+2026-12-09T09:39:21.6049011Z ======================================================================
+2026-12-09T09:39:21.6049810Z DNA SIGNAL ENGINE MUTATIONS — 4 strategies
+2026-12-09T09:39:21.6050148Z Scanning 15 symbols on 1h
+2026-12-09T09:39:21.6050681Z ======================================================================
+2026-12-09T09:39:21.6051020Z 
+2026-12-09T09:39:21.6051134Z   [OK] ADAUSDT: 300 bars
+2026-12-09T09:39:21.6051403Z   [OK] APTUSDT: 300 bars
+2026-12-09T09:39:21.6051661Z   [OK] ATOMUSDT: 300 bars
+2026-12-09T09:39:21.6051911Z   [OK] AVAXUSDT: 300 bars
+2026-12-09T09:39:21.6052186Z   [OK] BNBUSDT: 300 bars
+2026-12-09T09:39:21.6052437Z   [OK] BTCUSDT: 300 bars
+2026-12-09T09:39:21.6052684Z   [OK] DOTUSDT: 300 bars
+2026-12-09T09:39:21.6052920Z   [OK] ETHUSDT: 300 bars
+2026-12-09T09:39:21.6053156Z   [OK] INJUSDT: 300 bars
+2026-12-09T09:39:21.6053432Z   [OK] LINKUSDT: 300 bars
+2026-12-09T09:39:21.6053694Z   [OK] NEARUSDT: 300 bars
+2026-12-09T09:39:21.6053942Z   [OK] SEIUSDT: 300 bars
+2026-12-09T09:39:21.6054189Z   [OK] SOLUSDT: 300 bars
+2026-12-09T09:39:21.6054420Z   [OK] SUIUSDT: 300 bars
+2026-12-09T09:39:21.6054662Z   [OK] XRPUSDT: 300 bars
+2026-12-09T09:39:21.6054807Z 
+2026-12-09T09:39:21.6054918Z Fetched data for 15/15 symbols
+2026-12-09T09:39:21.6055092Z 
+2026-12-09T09:39:21.6055231Z   [SIGNAL] signal_engine_relaxed_mut: 2 picks
+2026-12-09T09:39:21.6055577Z   [quiet] signal_engine_wide_net_mut: 0 picks
+2026-12-09T09:39:21.6055912Z   [quiet] signal_engine_no_premium_mut: 0 picks
+2026-12-09T09:39:21.6056261Z   [SIGNAL] signal_engine_momentum_mut: 5 picks
+2026-12-09T09:39:21.6056466Z 
+2026-12-09T09:39:21.6056605Z ======================================================================
+2026-12-09T09:39:21.6056962Z RESULTS: 7 picks from 2/4 mutations
+2026-12-09T09:39:21.6057267Z ======================================================================
+2026-12-09T09:39:21.6057770Z 
+2026-12-09T09:39:21.6057961Z Saved 7 picks to genome/data/signal_engine_mutation_picks.json
+2026-12-09T09:39:21.6058236Z 
+2026-12-09T09:39:21.6058344Z Top 5 picks by confidence:
+2026-12-09T09:39:21.6058725Z   1. BTCUSDT BUY | conf=0.78 | R:R=1.4 | signal_engine_momentum_mut (aggressive)
+2026-12-09T09:39:21.6059211Z   2. INJUSDT BUY | conf=0.78 | R:R=1.4 | signal_engine_momentum_mut (aggressive)
+2026-12-09T09:39:21.6059679Z   3. SOLUSDT BUY | conf=0.75 | R:R=1.4 | signal_engine_momentum_mut (aggressive)
+2026-12-09T09:39:21.6060148Z   4. XRPUSDT BUY | conf=0.72 | R:R=1.4 | signal_engine_momentum_mut (aggressive)
+2026-12-09T09:39:21.6060817Z   5. BNBUSDT BUY | conf=0.71 | R:R=1.4 | signal_engine_momentum_mut (aggressive)
+2026-12-09T09:39:21.6606225Z ##[group]Run python genome/dna_pumpwatch_v2_mutations.py --interval 1h --output genome/data/pumpwatch_v2_picks.json || echo "::warning::Pumpwatch V2 mutations failed"
+2026-12-09T09:39:21.6607411Z [36;1mpython genome/dna_pumpwatch_v2_mutations.py --interval 1h --output genome/data/pumpwatch_v2_picks.json || echo "::warning::Pumpwatch V2 mutations failed"[0m
+2026-12-09T09:39:21.6643958Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:39:21.6644251Z env:
+2026-12-09T09:39:21.6644554Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:39:21.6645036Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T09:39:21.6645484Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:39:21.6645897Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:39:21.6646300Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:39:21.6646743Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T09:39:21.6647103Z ##[endgroup]
+2026-12-09T09:40:32.7737952Z 
+2026-12-09T09:40:32.7738507Z ======================================================================
+2026-12-09T09:40:32.7739479Z DNA PUMPWATCH V2 MUTATIONS — 5 strategies
+2026-12-09T09:40:32.7740011Z Focus: Loss prevention (DOT/NVDAX/COIN pattern fixes)
+2026-12-09T09:40:32.7740374Z Scanning 26 symbols on 1h
+2026-12-09T09:40:32.7740946Z ======================================================================
+2026-12-09T09:40:32.7741180Z 
+2026-12-09T09:40:32.7741292Z   [OK] ADAUSDT: 300 bars
+2026-12-09T09:40:32.7741554Z   [OK] APTUSDT: 300 bars
+2026-12-09T09:40:32.7741790Z   [OK] ARBUSDT: 300 bars
+2026-12-09T09:40:32.7742031Z   [OK] ATOMUSDT: 300 bars
+2026-12-09T09:40:32.7742281Z   [OK] AVAXUSDT: 300 bars
+2026-12-09T09:40:32.7742520Z   [OK] BNBUSDT: 300 bars
+2026-12-09T09:40:32.7742756Z   [OK] BONKUSDT: 300 bars
+2026-12-09T09:40:32.7742995Z   [OK] BTCUSDT: 300 bars
+2026-12-09T09:40:32.7743249Z   [OK] DOGEUSDT: 300 bars
+2026-12-09T09:40:32.7743536Z   [OK] DOTUSDT: 300 bars
+2026-12-09T09:40:32.7743775Z   [OK] ETHUSDT: 300 bars
+2026-12-09T09:40:32.7744020Z   [OK] FLOKIUSDT: 300 bars
+2026-12-09T09:40:32.7744267Z   [OK] INJUSDT: 300 bars
+2026-12-09T09:40:32.7744513Z   [OK] LINKUSDT: 300 bars
+2026-12-09T09:40:32.7744755Z   [OK] LTCUSDT: 300 bars
+2026-12-09T09:40:32.7744996Z   [OK] MATICUSDT: 300 bars
+2026-12-09T09:40:32.7745239Z   [OK] NEARUSDT: 300 bars
+2026-12-09T09:40:32.7745490Z   [OK] OPUSDT: 300 bars
+2026-12-09T09:40:32.7745736Z   [OK] PEPEUSDT: 300 bars
+2026-12-09T09:40:32.7745984Z   [OK] SEIUSDT: 300 bars
+2026-12-09T09:40:32.7746216Z   [OK] SHIBUSDT: 300 bars
+2026-12-09T09:40:32.7746456Z   [OK] SOLUSDT: 300 bars
+2026-12-09T09:40:32.7746688Z   [OK] SUIUSDT: 300 bars
+2026-12-09T09:40:32.7746931Z   [OK] TRXUSDT: 300 bars
+2026-12-09T09:40:32.7747160Z   [OK] WIFUSDT: 300 bars
+2026-12-09T09:40:32.7747535Z   [OK] XRPUSDT: 300 bars
+2026-12-09T09:40:32.7747713Z 
+2026-12-09T09:40:32.7747830Z Fetched data for 26/26 symbols
+2026-12-09T09:40:32.7748013Z 
+2026-12-09T09:40:32.7748123Z   Fear & Greed Index: 5
+2026-12-09T09:40:32.7748398Z   [quiet] pump_trend_confirmed_v2: 0 picks
+2026-12-09T09:40:32.7748724Z   [quiet] pump_btc_correlated_v2: 0 picks
+2026-12-09T09:40:32.7749043Z   [quiet] pump_large_cap_only_v2: 0 picks
+2026-12-09T09:40:32.7749646Z   [quiet] pump_momentum_continuation_v2: 0 picks
+2026-12-09T09:40:32.7750001Z   [quiet] pump_fear_greed_filter_v2: 0 picks
+2026-12-09T09:40:32.7750239Z 
+2026-12-09T09:40:32.7750382Z ======================================================================
+2026-12-09T09:40:32.7750928Z RESULTS: 0 picks from 0/5 mutations
+2026-12-09T09:40:32.7751247Z ======================================================================
+2026-12-09T09:40:32.7751473Z 
+2026-12-09T09:40:32.7751641Z Saved 0 picks to genome/data/pumpwatch_v2_picks.json
+2026-12-09T09:40:32.8289607Z ##[group]Run python genome/dna_rapid_fire_mutations.py --interval 1h --output genome/data/rapid_fire_mutation_picks.json || echo "::warning::Rapid Fire mutations failed"
+2026-12-09T09:40:32.8291904Z [36;1mpython genome/dna_rapid_fire_mutations.py --interval 1h --output genome/data/rapid_fire_mutation_picks.json || echo "::warning::Rapid Fire mutations failed"[0m
+2026-12-09T09:40:32.8338493Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:40:32.8338956Z env:
+2026-12-09T09:40:32.8339402Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:40:32.8340153Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T09:40:32.8341091Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:40:32.8341640Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:40:32.8342051Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:40:32.8342535Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T09:40:32.8342916Z ##[endgroup]
+2026-12-09T09:41:44.7325613Z 
+2026-12-09T09:41:44.7326292Z ======================================================================
+2026-12-09T09:41:44.7327199Z DNA RAPID FIRE MUTATIONS — 5 strategies
+2026-12-09T09:41:44.7327812Z Focus: Noise reduction from PROBATION-tier rapid_fire system
+2026-12-09T09:41:44.7328342Z Scanning 26 symbols on 1h
+2026-12-09T09:41:44.7328736Z ======================================================================
+2026-12-09T09:41:44.7329131Z 
+2026-12-09T09:41:44.7329284Z   [OK] ADAUSDT: 300 bars
+2026-12-09T09:41:44.7329642Z   [OK] APTUSDT: 300 bars
+2026-12-09T09:41:44.7329978Z   [OK] ARBUSDT: 300 bars
+2026-12-09T09:41:44.7330317Z   [OK] ATOMUSDT: 300 bars
+2026-12-09T09:41:44.7330892Z   [OK] AVAXUSDT: 300 bars
+2026-12-09T09:41:44.7331225Z   [OK] BNBUSDT: 300 bars
+2026-12-09T09:41:44.7331570Z   [OK] BONKUSDT: 300 bars
+2026-12-09T09:41:44.7331911Z   [OK] BTCUSDT: 300 bars
+2026-12-09T09:41:44.7332284Z   [OK] DOGEUSDT: 300 bars
+2026-12-09T09:41:44.7332652Z   [OK] DOTUSDT: 300 bars
+2026-12-09T09:41:44.7333018Z   [OK] ETHUSDT: 300 bars
+2026-12-09T09:41:44.7333336Z   [OK] FLOKIUSDT: 300 bars
+2026-12-09T09:41:44.7333581Z   [OK] INJUSDT: 300 bars
+2026-12-09T09:41:44.7333828Z   [OK] LINKUSDT: 300 bars
+2026-12-09T09:41:44.7334076Z   [OK] LTCUSDT: 300 bars
+2026-12-09T09:41:44.7334317Z   [OK] MATICUSDT: 300 bars
+2026-12-09T09:41:44.7334576Z   [OK] NEARUSDT: 300 bars
+2026-12-09T09:41:44.7334851Z   [OK] OPUSDT: 300 bars
+2026-12-09T09:41:44.7335100Z   [OK] PEPEUSDT: 300 bars
+2026-12-09T09:41:44.7335346Z   [OK] SEIUSDT: 300 bars
+2026-12-09T09:41:44.7335588Z   [OK] SHIBUSDT: 300 bars
+2026-12-09T09:41:44.7335828Z   [OK] SOLUSDT: 300 bars
+2026-12-09T09:41:44.7336075Z   [OK] SUIUSDT: 300 bars
+2026-12-09T09:41:44.7336312Z   [OK] TRXUSDT: 300 bars
+2026-12-09T09:41:44.7336536Z   [OK] WIFUSDT: 300 bars
+2026-12-09T09:41:44.7336768Z   [OK] XRPUSDT: 300 bars
+2026-12-09T09:41:44.7336913Z 
+2026-12-09T09:41:44.7337030Z Fetched data for 26/26 symbols
+2026-12-09T09:41:44.7337205Z 
+2026-12-09T09:41:44.7337333Z   [SIGNAL] rapid_trend_only_mut: 1 picks
+2026-12-09T09:41:44.7337665Z   [quiet] rapid_momentum_filter_mut: 0 picks
+2026-12-09T09:41:44.7337980Z   [quiet] rapid_volume_gate_mut: 0 picks
+2026-12-09T09:41:44.7338295Z   [SIGNAL] rapid_top10_only_mut: 1 picks
+2026-12-09T09:41:44.7338589Z   [SIGNAL] rapid_rsi_filter_mut: 1 picks
+2026-12-09T09:41:44.7338774Z 
+2026-12-09T09:41:44.7338907Z ======================================================================
+2026-12-09T09:41:44.7339574Z RESULTS: 3 picks from 3/5 mutations
+2026-12-09T09:41:44.7339891Z ======================================================================
+2026-12-09T09:41:44.7340116Z 
+2026-12-09T09:41:44.7340287Z Saved 3 picks to genome/data/rapid_fire_mutation_picks.json
+2026-12-09T09:41:44.7340796Z 
+2026-12-09T09:41:44.7340933Z Top 5 picks by confidence:
+2026-12-09T09:41:44.7341309Z   1. ADAUSDT SELL | conf=0.50 | R:R=1.3 | rapid_trend_only_mut (trend_filter)
+2026-12-09T09:41:44.7342025Z   2. ADAUSDT SELL | conf=0.48 | R:R=1.3 | rapid_rsi_filter_mut (rsi_filter)
+2026-12-09T09:41:44.7342522Z   3. ADAUSDT SELL | conf=0.48 | R:R=1.3 | rapid_top10_only_mut (top10_filter)
+2026-12-09T09:41:44.7877001Z ##[group]Run python genome/dna_confluence_mutations.py --interval 1h --output genome/data/confluence_mutation_picks.json || echo "::warning::Confluence mutations failed"
+2026-12-09T09:41:44.7878226Z [36;1mpython genome/dna_confluence_mutations.py --interval 1h --output genome/data/confluence_mutation_picks.json || echo "::warning::Confluence mutations failed"[0m
+2026-12-09T09:41:44.7914386Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:41:44.7914677Z env:
+2026-12-09T09:41:44.7914964Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:41:44.7915429Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T09:41:44.7915881Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:41:44.7916294Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:41:44.7916709Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:41:44.7917157Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T09:41:44.7917511Z ##[endgroup]
+2026-12-09T09:42:24.7326444Z 
+2026-12-09T09:42:24.7329157Z ======================================================================
+2026-12-09T09:42:24.7330133Z CONFLUENCE DNA MUTATIONS — 6 strategies
+2026-12-09T09:42:24.7330807Z Baby-Strats + Battleground overlap patterns
+2026-12-09T09:42:24.7331317Z ======================================================================
+2026-12-09T09:42:24.7331682Z 
+2026-12-09T09:42:24.7331844Z   [OK] ADAUSDT (1h): 300 bars
+2026-12-09T09:42:24.7332247Z   [OK] AVAXUSDT (1h): 300 bars
+2026-12-09T09:42:24.7332583Z   [OK] BNBUSDT (1h): 300 bars
+2026-12-09T09:42:24.7332856Z   [OK] BTCUSDT (1h): 300 bars
+2026-12-09T09:42:24.7333113Z   [OK] DOGEUSDT (1h): 300 bars
+2026-12-09T09:42:24.7333383Z   [OK] DOTUSDT (1h): 300 bars
+2026-12-09T09:42:24.7333656Z   [OK] ETHUSDT (1h): 300 bars
+2026-12-09T09:42:24.7333917Z   [OK] LINKUSDT (1h): 300 bars
+2026-12-09T09:42:24.7334181Z   [OK] SOLUSDT (1h): 300 bars
+2026-12-09T09:42:24.7334456Z   [OK] XRPUSDT (1h): 300 bars
+2026-12-09T09:42:24.7334609Z 
+2026-12-09T09:42:24.7334723Z Fetched data for 10/10 symbols
+2026-12-09T09:42:24.7334886Z 
+2026-12-09T09:42:24.7334993Z Fetching funding rates...
+2026-12-09T09:42:24.7335281Z   [--] ADAUSDT: no funding data
+2026-12-09T09:42:24.7335577Z   [--] AVAXUSDT: no funding data
+2026-12-09T09:42:24.7335849Z   [--] BNBUSDT: no funding data
+2026-12-09T09:42:24.7336113Z   [--] BTCUSDT: no funding data
+2026-12-09T09:42:24.7336367Z   [--] DOGEUSDT: no funding data
+2026-12-09T09:42:24.7336641Z   [--] DOTUSDT: no funding data
+2026-12-09T09:42:24.7336897Z   [--] ETHUSDT: no funding data
+2026-12-09T09:42:24.7337175Z   [--] LINKUSDT: no funding data
+2026-12-09T09:42:24.7337441Z   [--] SOLUSDT: no funding data
+2026-12-09T09:42:24.7337702Z   [--] XRPUSDT: no funding data
+2026-12-09T09:42:24.7337966Z Fetched funding for 0/10 symbols
+2026-12-09T09:42:24.7338141Z 
+2026-12-09T09:42:24.7338292Z   [quiet] confluence_keltner_funding_btc: 0 picks
+2026-12-09T09:42:24.7338662Z   [quiet] confluence_vwap_funding_btc: 0 picks
+2026-12-09T09:42:24.7339006Z   [quiet] confluence_rsi_recovery_eth: 0 picks
+2026-12-09T09:42:24.7339340Z   [quiet] confluence_multi_rsi_xrp: 0 picks
+2026-12-09T09:42:24.7339691Z   [quiet] confluence_keltner_vwap_combo_btc: 0 picks
+2026-12-09T09:42:24.7340330Z   [quiet] confluence_funding_gate_multi: 0 picks
+2026-12-09T09:42:24.7340727Z 
+2026-12-09T09:42:24.7340871Z ======================================================================
+2026-12-09T09:42:24.7341232Z RESULTS: 0 picks from 0/6 mutations
+2026-12-09T09:42:24.7341540Z ======================================================================
+2026-12-09T09:42:24.7341759Z 
+2026-12-09T09:42:24.7341943Z Saved 0 picks to genome/data/confluence_mutation_picks.json
+2026-12-09T09:42:24.7860887Z ##[group]Run python ml_battleground/battleground_mutations.py || echo "::warning::Battleground mutations failed"
+2026-12-09T09:42:24.7861728Z [36;1mpython ml_battleground/battleground_mutations.py || echo "::warning::Battleground mutations failed"[0m
+2026-12-09T09:42:24.7898908Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:42:24.7899196Z env:
+2026-12-09T09:42:24.7899595Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:42:24.7900108Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T09:42:24.7900864Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:42:24.7901271Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:42:24.7901810Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:42:24.7902306Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T09:42:24.7902697Z ##[endgroup]
+2026-12-09T09:43:02.5228068Z ======================================================================
+2026-12-09T09:43:02.5230094Z   BATTLEGROUND MUTATIONS — Strategy Variant Scanner
+2026-12-09T09:43:02.5230900Z   2026-12-09 09:42:24 UTC
+2026-12-09T09:43:02.5231306Z   Mutations: 24 | Symbols: 15
+2026-12-09T09:43:02.5231804Z ======================================================================
+2026-12-09T09:43:02.5232302Z   Fear & Greed: 5
+2026-12-09T09:43:02.5232525Z 
+2026-12-09T09:43:02.5232686Z   Scanning BTCUSDT...
+2026-12-09T09:43:02.5233078Z     [skip] insufficient data
+2026-12-09T09:43:02.5233339Z 
+2026-12-09T09:43:02.5233658Z   Scanning ETHUSDT...
+2026-12-09T09:43:02.5234027Z     [skip] insufficient data
+2026-12-09T09:43:02.5234271Z 
+2026-12-09T09:43:02.5234420Z   Scanning SOLUSDT...
+2026-12-09T09:43:02.5234785Z     [skip] insufficient data
+2026-12-09T09:43:02.5235024Z 
+2026-12-09T09:43:02.5235172Z   Scanning BNBUSDT...
+2026-12-09T09:43:02.5235529Z     [skip] insufficient data
+2026-12-09T09:43:02.5235769Z 
+2026-12-09T09:43:02.5235911Z   Scanning XRPUSDT...
+2026-12-09T09:43:02.5236278Z     [skip] insufficient data
+2026-12-09T09:43:02.5236524Z 
+2026-12-09T09:43:02.5236664Z   Scanning DOGEUSDT...
+2026-12-09T09:43:02.5237016Z     [skip] insufficient data
+2026-12-09T09:43:02.5237173Z 
+2026-12-09T09:43:02.5237268Z   Scanning ADAUSDT...
+2026-12-09T09:43:02.5237523Z     [skip] insufficient data
+2026-12-09T09:43:02.5237684Z 
+2026-12-09T09:43:02.5237782Z   Scanning AVAXUSDT...
+2026-12-09T09:43:02.5238032Z     [skip] insufficient data
+2026-12-09T09:43:02.5238200Z 
+2026-12-09T09:43:02.5238300Z   Scanning DOTUSDT...
+2026-12-09T09:43:02.5238553Z     [skip] insufficient data
+2026-12-09T09:43:02.5238715Z 
+2026-12-09T09:43:02.5238816Z   Scanning LINKUSDT...
+2026-12-09T09:43:02.5239058Z     [skip] insufficient data
+2026-12-09T09:43:02.5239222Z 
+2026-12-09T09:43:02.5239327Z   Scanning NEARUSDT...
+2026-12-09T09:43:02.5239568Z     [skip] insufficient data
+2026-12-09T09:43:02.5239735Z 
+2026-12-09T09:43:02.5239839Z   Scanning SUIUSDT...
+2026-12-09T09:43:02.5240092Z     [skip] insufficient data
+2026-12-09T09:43:02.5240257Z 
+2026-12-09T09:43:02.5240359Z   Scanning APTUSDT...
+2026-12-09T09:43:02.5240826Z     [skip] insufficient data
+2026-12-09T09:43:02.5240989Z 
+2026-12-09T09:43:02.5241089Z   Scanning INJUSDT...
+2026-12-09T09:43:02.5241333Z     [skip] insufficient data
+2026-12-09T09:43:02.5241490Z 
+2026-12-09T09:43:02.5241590Z   Scanning FETUSDT...
+2026-12-09T09:43:02.5241822Z     [skip] insufficient data
+2026-12-09T09:43:02.5241971Z 
+2026-12-09T09:43:02.5242114Z ======================================================================
+2026-12-09T09:43:02.5242764Z   RESULTS: 0 picks from 0 raw signals
+2026-12-09T09:43:02.5243432Z   Output: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/genome/data/battleground_mutation_picks.json
+2026-12-09T09:43:02.5244110Z ======================================================================
+2026-12-09T09:43:02.5556410Z ##[group]Run if ! python -m alpha_engine.validation.promotion_gate 2>&1; then
+2026-12-09T09:43:02.5557002Z [36;1mif ! python -m alpha_engine.validation.promotion_gate 2>&1; then[0m
+2026-12-09T09:43:02.5557971Z [36;1m  echo "::error title=promotion_gate::promotion_gate failed — promotion_gate_report.json was NOT regenerated; the commit below re-commits the previous report, so treat promotion decisions as stale."[0m
+2026-12-09T09:43:02.5558821Z [36;1m  exit 1[0m
+2026-12-09T09:43:02.5559053Z [36;1mfi[0m
+2026-12-09T09:43:02.5594722Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:43:02.5595012Z env:
+2026-12-09T09:43:02.5595311Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:43:02.5595825Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T09:43:02.5596292Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:43:02.5596698Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:43:02.5597140Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:43:02.5597558Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T09:43:02.5598120Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:43:02.5598610Z ##[endgroup]
+2026-12-09T09:43:03.7804967Z Promotion gate completed
+2026-12-09T09:43:03.7805586Z Production candidates: 0
+2026-12-09T09:43:03.7806129Z Output: alpha_engine/data/promotion_gate_report.json
+2026-12-09T09:43:03.8968922Z ##[group]Run git config user.name "github-actions"
+2026-12-09T09:43:03.8969377Z [36;1mgit config user.name "github-actions"[0m
+2026-12-09T09:43:03.8969764Z [36;1mgit config user.email "actions@github.com"[0m
+2026-12-09T09:43:03.8970237Z [36;1m# 2026-06-10: promotion_gate_report.json was regenerated every run but never[0m
+2026-12-09T09:43:03.8971074Z [36;1m# staged -> repo copy frozen at 2026-04-02 (TESTING_PROTOCOL trap #4 was a[0m
+2026-12-09T09:43:03.8971633Z [36;1m# persistence gap, not a missing cron). Stage it so the 3-hourly regen lands.[0m
+2026-12-09T09:43:03.8973441Z [36;1mgit add genome/active_picks.json genome/data/ genome/data/dna_winner_picks.json genome/data/macd_mutation_picks.json genome/data/pumpwatch_mutation_picks.json genome/data/signal_engine_mutation_picks.json genome/data/pumpwatch_v2_picks.json genome/data/rapid_fire_mutation_picks.json genome/data/confluence_mutation_picks.json genome/data/battleground_mutation_picks.json alpha_engine/data/promotion_gate_report.json 2>/dev/null || true[0m
+2026-12-09T09:43:03.8975115Z [36;1mif git diff --staged --quiet; then[0m
+2026-12-09T09:43:03.8975448Z [36;1m  echo "No changes"[0m
+2026-12-09T09:43:03.8975723Z [36;1m  exit 0[0m
+2026-12-09T09:43:03.8975951Z [36;1mfi[0m
+2026-12-09T09:43:03.8976219Z [36;1m# issue #141: block conflict-marker commits[0m
+2026-12-09T09:43:03.8976655Z [36;1mbash .github/scripts/assert_no_conflict_markers.sh || exit 1[0m
+2026-12-09T09:43:03.8977158Z [36;1mgit commit -m "Update DNA picks $(date +%Y-%m-%d-%H:%M) [skip ci]"[0m
+2026-12-09T09:43:03.8977561Z [36;1mfor i in 1 2 3; do[0m
+2026-12-09T09:43:03.8977891Z [36;1m  git stash --include-untracked 2>/dev/null || true[0m
+2026-12-09T09:43:03.8978276Z [36;1m  if bash .github/scripts/safe_push.sh; then[0m
+2026-12-09T09:43:03.8978633Z [36;1m    git stash pop 2>/dev/null || true[0m
+2026-12-09T09:43:03.8978959Z [36;1m    echo "Push succeeded on retry $i"[0m
+2026-12-09T09:43:03.8979251Z [36;1m    exit 0[0m
+2026-12-09T09:43:03.8979484Z [36;1m  fi[0m
+2026-12-09T09:43:03.8979748Z [36;1m  git stash pop 2>/dev/null || true[0m
+2026-12-09T09:43:03.8980095Z [36;1m  echo "Push retry $i failed, retrying..."[0m
+2026-12-09T09:43:03.8980802Z [36;1m  sleep $((i * 4))[0m
+2026-12-09T09:43:03.8981080Z [36;1mdone[0m
+2026-12-09T09:43:03.8981384Z [36;1mecho "::error::Failed to push DNA picks after retries"[0m
+2026-12-09T09:43:03.8981740Z [36;1mexit 1[0m
+2026-12-09T09:43:03.9017429Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:43:03.9017717Z env:
+2026-12-09T09:43:03.9018017Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:43:03.9018494Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T09:43:03.9018955Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:43:03.9019358Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:43:03.9019769Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T09:43:03.9020180Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T09:43:03.9020697Z ##[endgroup]
+2026-12-09T09:43:04.8849644Z [main f05017b8] Update DNA picks 2026-12-09-09:43 [skip ci]
+2026-12-09T09:43:04.8850795Z  8 files changed, 875 insertions(+), 606 deletions(-)
+2026-12-09T09:43:07.5862652Z Saved working directory and index state WIP on main: f05017b8 Update DNA picks 2026-12-09-09:43 [skip ci]
+2026-12-09T09:43:07.9458458Z   (shallow repo — deepening history for pull/rebase)
+2026-12-09T09:43:09.8911616Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T09:43:09.8912159Z  * branch                main       -> FETCH_HEAD
+2026-12-09T09:43:09.8912540Z    5a0810c3e..91af33a42  main       -> origin/main
+2026-12-09T09:43:09.9013617Z === Push attempt 1/8 (budget 270s) ===
+2026-12-09T09:43:16.2637118Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T09:43:16.2637911Z  * branch                main       -> FETCH_HEAD
+2026-12-09T09:43:16.2638419Z Rebasing (1/1)
+2026-12-09T09:43:16.2639180Z Successfully rebased and updated refs/heads/main.
+2026-12-09T09:43:18.6543289Z remote: 
+2026-12-09T09:43:18.6544124Z remote: GitHub found 164 vulnerabilities on eltonaguiar/findtorontoevents_antigravity.ca's default branch (2 critical, 51 high, 72 moderate, 39 low). To find out more, visit:        
+2026-12-09T09:43:18.6545183Z remote:      https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/security/dependabot        
+2026-12-09T09:43:18.6545943Z remote: 
+2026-12-09T09:43:18.6546560Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T09:43:18.6547201Z    91af33a42..f6aaf09d2  HEAD -> main
+2026-12-09T09:43:18.6549787Z Pushed successfully on attempt 1
+2026-12-09T09:43:18.7629805Z Already up to date.
+2026-12-09T09:43:19.4022000Z On branch main
+2026-12-09T09:43:19.4022517Z Your branch is up to date with 'origin/main'.
+2026-12-09T09:43:19.4022885Z 
+2026-12-09T09:43:19.4023030Z Untracked files:
+2026-12-09T09:43:19.4023529Z   (use "git add <file>..." to include in what will be committed)
+2026-12-09T09:43:19.4024100Z 	genome/results/backtest_results.json
+2026-12-09T09:43:19.4024564Z 	genome/results/permutations.json
+2026-12-09T09:43:19.4025006Z 	genome/results/quality_scores.json
+2026-12-09T09:43:19.4025287Z 
+2026-12-09T09:43:19.4025621Z nothing added to commit but untracked files present (use "git add" to track)
+2026-12-09T09:43:19.4043785Z Dropped refs/stash@{0} (23c15032b06e224aa9cacaeb9d9f9c9a4d0bda3b)
+2026-12-09T09:43:19.4056436Z Push succeeded on retry 1
+2026-12-09T09:43:19.4144318Z Post job cleanup.
+2026-12-09T09:43:19.5333522Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-f16840147ecb903c4f96dc069080f280028e9dbf7164d63c59cfb412dd907255, not saving cache.
+2026-12-09T09:43:19.5480162Z Post job cleanup.
+2026-12-09T09:43:19.6396492Z [command]/usr/bin/git version
+2026-12-09T09:43:19.6453645Z git version 2.56.1
+2026-12-09T09:43:19.6489683Z Temporarily overriding HOME='/home/runner/work/_temp/4ca1fdf5-531e-44e3-8e61-77b72d2f8a2d' before making global git config changes
+2026-12-09T09:43:19.6491486Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T09:43:19.6497205Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:43:19.6536339Z Removing SSH command configuration
+2026-12-09T09:43:19.6543496Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T09:43:19.6587658Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T09:43:19.6985539Z Removing HTTP extra header
+2026-12-09T09:43:19.6991442Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T09:43:19.7035597Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T09:43:19.7427179Z Removing includeIf entries pointing to credentials config files
+2026-12-09T09:43:19.7434457Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T09:43:19.7466366Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T09:43:19.7467496Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T09:43:19.7468141Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T09:43:19.7468579Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T09:43:19.7475266Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T09:43:19.7501705Z /home/runner/work/_temp/git-credentials-2125e007-fe61-4d58-8f9f-887f1802cb62.config
+2026-12-09T09:43:19.7511276Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-2125e007\-fe61\-4d58\-8f9f\-887f1802cb62\.config
+2026-12-09T09:43:19.7552614Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T09:43:19.7579666Z /home/runner/work/_temp/git-credentials-2125e007-fe61-4d58-8f9f-887f1802cb62.config
+2026-12-09T09:43:19.7589091Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-2125e007\-fe61\-4d58\-8f9f\-887f1802cb62\.config
+2026-12-09T09:43:19.7634291Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T09:43:19.7660296Z /github/runner_temp/git-credentials-2125e007-fe61-4d58-8f9f-887f1802cb62.config
+2026-12-09T09:43:19.7669380Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2125e007\-fe61\-4d58\-8f9f\-887f1802cb62\.config
+2026-12-09T09:43:19.7706156Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T09:43:19.7731687Z /github/runner_temp/git-credentials-2125e007-fe61-4d58-8f9f-887f1802cb62.config
+2026-12-09T09:43:19.7740341Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2125e007\-fe61\-4d58\-8f9f\-887f1802cb62\.config
+2026-12-09T09:43:19.7778519Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T09:43:19.8147441Z Removing credentials config '/home/runner/work/_temp/git-credentials-2125e007-fe61-4d58-8f9f-887f1802cb62.config'
+2026-12-09T09:43:19.8306378Z Cleaning up orphan processes

@@ -1,0 +1,832 @@
+2026-12-09T09:49:59.5284561Z Current runner version: '2.338.2'
+2026-12-09T09:49:59.5303719Z ##[group]Runner Image Provisioner
+2026-12-09T09:49:59.5304331Z Hosted Compute Agent
+2026-12-09T09:49:59.5304724Z Version: 20261111.635
+2026-12-09T09:49:59.5305159Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T09:49:59.5305636Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T09:49:59.5306098Z Worker ID: {03e37553-b95b-4b71-966c-a751a002b827}
+2026-12-09T09:49:59.5306540Z Region: centralus
+2026-12-09T09:49:59.5306970Z Cloud: Azure
+2026-12-09T09:49:59.5307330Z ##[endgroup]
+2026-12-09T09:49:59.5308106Z ##[group]Operating System
+2026-12-09T09:49:59.5308527Z Ubuntu
+2026-12-09T09:49:59.5308913Z 26.04.1
+2026-12-09T09:49:59.5309264Z LTS
+2026-12-09T09:49:59.5309601Z ##[endgroup]
+2026-12-09T09:49:59.5310107Z ##[group]Runner Image
+2026-12-09T09:49:59.5310562Z Image: ubuntu-26.04
+2026-12-09T09:49:59.5310961Z Version: 20261129.15.1
+2026-12-09T09:49:59.5311765Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T09:49:59.5312620Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T09:49:59.5313278Z ##[endgroup]
+2026-12-09T09:49:59.5314016Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T09:49:59.5315420Z Contents: write
+2026-12-09T09:49:59.5315798Z Metadata: read
+2026-12-09T09:49:59.5316202Z ##[endgroup]
+2026-12-09T09:49:59.5317543Z Secret source: Actions
+2026-12-09T09:49:59.5318161Z Cache mode: write
+2026-12-09T09:49:59.5318808Z Prepare workflow directory
+2026-12-09T09:49:59.5659062Z Prepare all required actions
+2026-12-09T09:49:59.5704902Z Getting action download info
+2026-12-09T09:49:59.8796541Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T09:49:59.9580290Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T09:50:00.0771423Z Complete job name: resolve-outcomes
+2026-12-09T09:50:00.1290976Z ##[group]Run actions/checkout@v7
+2026-12-09T09:50:00.1291433Z with:
+2026-12-09T09:50:00.1291679Z   filter: blob:none
+2026-12-09T09:50:00.1292124Z   token: ***
+2026-12-09T09:50:00.1292434Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T09:50:00.1292806Z   ssh-strict: true
+2026-12-09T09:50:00.1293060Z   ssh-user: git
+2026-12-09T09:50:00.1293323Z   persist-credentials: true
+2026-12-09T09:50:00.1293598Z   clean: true
+2026-12-09T09:50:00.1293857Z   sparse-checkout-cone-mode: true
+2026-12-09T09:50:00.1294160Z   fetch-depth: 1
+2026-12-09T09:50:00.1294412Z   fetch-tags: false
+2026-12-09T09:50:00.1294670Z   show-progress: true
+2026-12-09T09:50:00.1294926Z   lfs: false
+2026-12-09T09:50:00.1295169Z   submodules: false
+2026-12-09T09:50:00.1295426Z   set-safe-directory: true
+2026-12-09T09:50:00.1295716Z   allow-unsafe-pr-checkout: false
+2026-12-09T09:50:00.1296067Z env:
+2026-12-09T09:50:00.1296331Z   AUDIT_DB_PASS: ***
+2026-12-09T09:50:00.1296588Z ##[endgroup]
+2026-12-09T09:50:00.3716362Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T09:50:00.3717672Z ##[group]Getting Git version info
+2026-12-09T09:50:00.3718288Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T09:50:00.3719126Z [command]/usr/bin/git version
+2026-12-09T09:50:00.3729902Z git version 2.56.1
+2026-12-09T09:50:00.3742050Z ##[endgroup]
+2026-12-09T09:50:00.3748730Z Temporarily overriding HOME='/home/runner/work/_temp/852c0525-b561-417b-99cc-9f91b86c3d9a' before making global git config changes
+2026-12-09T09:50:00.3749665Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T09:50:00.3752509Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:50:00.3808191Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T09:50:00.3809683Z ##[group]Determining repository object format
+2026-12-09T09:50:00.3810861Z ##[endgroup]
+2026-12-09T09:50:00.3811483Z ##[group]Initializing the repository
+2026-12-09T09:50:00.3813648Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:50:00.3901985Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T09:50:00.3902839Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T09:50:00.3903438Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T09:50:00.3903917Z hint: call:
+2026-12-09T09:50:00.3904196Z hint:
+2026-12-09T09:50:00.3904552Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T09:50:00.3905147Z hint:
+2026-12-09T09:50:00.3905541Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T09:50:00.3906146Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T09:50:00.3906627Z hint:
+2026-12-09T09:50:00.3906912Z hint: 	git branch -m <name>
+2026-12-09T09:50:00.3907224Z hint:
+2026-12-09T09:50:00.3907639Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T09:50:00.3915276Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T09:50:00.3923133Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T09:50:00.3971524Z ##[endgroup]
+2026-12-09T09:50:00.3972417Z ##[group]Disabling automatic garbage collection
+2026-12-09T09:50:00.3973688Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T09:50:00.4000204Z ##[endgroup]
+2026-12-09T09:50:00.4001236Z ##[group]Setting up auth
+2026-12-09T09:50:00.4001711Z Removing SSH command configuration
+2026-12-09T09:50:00.4004112Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T09:50:00.4031064Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T09:50:00.4405964Z Removing HTTP extra header
+2026-12-09T09:50:00.4410864Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T09:50:00.4438656Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T09:50:00.4657635Z Removing includeIf entries pointing to credentials config files
+2026-12-09T09:50:00.4661716Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T09:50:00.4690364Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T09:50:00.4917989Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-f377b054-29da-4254-afeb-8897f5c1a447.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T09:50:00.5127039Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-f377b054-29da-4254-afeb-8897f5c1a447.config
+2026-12-09T09:50:00.5716993Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f377b054-29da-4254-afeb-8897f5c1a447.config
+2026-12-09T09:50:00.5758889Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f377b054-29da-4254-afeb-8897f5c1a447.config
+2026-12-09T09:50:00.5791478Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f377b054-29da-4254-afeb-8897f5c1a447.config
+2026-12-09T09:50:00.5821355Z ##[endgroup]
+2026-12-09T09:50:00.5821860Z ##[group]Fetching the repository
+2026-12-09T09:50:00.5828789Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +247e087a0d33257935284db58417deadd82a21a1:refs/remotes/origin/main
+2026-12-09T09:50:01.1042190Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T09:50:01.1044046Z  * [new ref]         247e087a0d33257935284db58417deadd82a21a1 -> origin/main
+2026-12-09T09:50:01.1049357Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T09:50:01.1074456Z   origin/main
+2026-12-09T09:50:01.1080717Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T09:50:01.1101628Z 247e087a0d33257935284db58417deadd82a21a1
+2026-12-09T09:50:01.1105715Z ##[endgroup]
+2026-12-09T09:50:01.1106932Z ##[group]Determining the checkout info
+2026-12-09T09:50:01.1108437Z ##[endgroup]
+2026-12-09T09:50:01.1109083Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T09:50:01.1156702Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T09:50:01.1187267Z ##[group]Checking out the ref
+2026-12-09T09:50:01.1189020Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T09:50:59.7784445Z Updating files:   0% (1/53252)
+2026-12-09T09:50:59.8047232Z Updating files:   1% (533/53252)
+2026-12-09T09:50:59.8502212Z Updating files:   2% (1066/53252)
+2026-12-09T09:50:59.9023293Z Updating files:   3% (1598/53252)
+2026-12-09T09:50:59.9784956Z Updating files:   4% (2131/53252)
+2026-12-09T09:51:00.0328941Z Updating files:   5% (2663/53252)
+2026-12-09T09:51:00.0874856Z Updating files:   6% (3196/53252)
+2026-12-09T09:51:00.1712246Z Updating files:   7% (3728/53252)
+2026-12-09T09:51:00.1921937Z Updating files:   7% (3860/53252)
+2026-12-09T09:51:00.2207407Z Updating files:   8% (4261/53252)
+2026-12-09T09:51:00.2484538Z Updating files:   9% (4793/53252)
+2026-12-09T09:51:00.2757077Z Updating files:  10% (5326/53252)
+2026-12-09T09:51:00.3033839Z Updating files:  11% (5858/53252)
+2026-12-09T09:51:00.3306165Z Updating files:  12% (6391/53252)
+2026-12-09T09:51:00.3582079Z Updating files:  13% (6923/53252)
+2026-12-09T09:51:00.3867913Z Updating files:  14% (7456/53252)
+2026-12-09T09:51:00.4361065Z Updating files:  15% (7988/53252)
+2026-12-09T09:51:00.4885973Z Updating files:  16% (8521/53252)
+2026-12-09T09:51:00.5440669Z Updating files:  17% (9053/53252)
+2026-12-09T09:51:00.6034090Z Updating files:  18% (9586/53252)
+2026-12-09T09:51:00.6603074Z Updating files:  19% (10118/53252)
+2026-12-09T09:51:00.7181049Z Updating files:  20% (10651/53252)
+2026-12-09T09:51:00.7690202Z Updating files:  21% (11183/53252)
+2026-12-09T09:51:00.8184268Z Updating files:  22% (11716/53252)
+2026-12-09T09:51:00.8793660Z Updating files:  23% (12248/53252)
+2026-12-09T09:51:00.9234832Z Updating files:  24% (12781/53252)
+2026-12-09T09:51:01.0195166Z Updating files:  25% (13313/53252)
+2026-12-09T09:51:01.1140414Z Updating files:  26% (13846/53252)
+2026-12-09T09:51:01.1382635Z Updating files:  27% (14379/53252)
+2026-12-09T09:51:01.1434391Z Updating files:  28% (14911/53252)
+2026-12-09T09:51:01.3489264Z Updating files:  28% (14953/53252)
+2026-12-09T09:51:01.5652577Z Updating files:  29% (15444/53252)
+2026-12-09T09:51:01.7643353Z Updating files:  30% (15976/53252)
+2026-12-09T09:51:01.8147089Z Updating files:  31% (16509/53252)
+2026-12-09T09:51:01.8941674Z Updating files:  32% (17041/53252)
+2026-12-09T09:51:01.9142432Z Updating files:  33% (17574/53252)
+2026-12-09T09:51:02.0466892Z Updating files:  34% (18106/53252)
+2026-12-09T09:51:02.1746501Z Updating files:  35% (18639/53252)
+2026-12-09T09:51:02.4009910Z Updating files:  35% (18655/53252)
+2026-12-09T09:51:02.4288951Z Updating files:  36% (19171/53252)
+2026-12-09T09:51:02.4592081Z Updating files:  37% (19704/53252)
+2026-12-09T09:51:02.4920639Z Updating files:  38% (20236/53252)
+2026-12-09T09:51:02.5272702Z Updating files:  39% (20769/53252)
+2026-12-09T09:51:02.5662904Z Updating files:  40% (21301/53252)
+2026-12-09T09:51:02.5819184Z Updating files:  41% (21834/53252)
+2026-12-09T09:51:02.5977114Z Updating files:  42% (22366/53252)
+2026-12-09T09:51:02.6492224Z Updating files:  43% (22899/53252)
+2026-12-09T09:51:02.7050965Z Updating files:  44% (23431/53252)
+2026-12-09T09:51:02.7450545Z Updating files:  45% (23964/53252)
+2026-12-09T09:51:02.7742814Z Updating files:  46% (24496/53252)
+2026-12-09T09:51:02.8053677Z Updating files:  47% (25029/53252)
+2026-12-09T09:51:02.8377298Z Updating files:  48% (25561/53252)
+2026-12-09T09:51:02.8682949Z Updating files:  49% (26094/53252)
+2026-12-09T09:51:02.9014100Z Updating files:  50% (26626/53252)
+2026-12-09T09:51:02.9327225Z Updating files:  51% (27159/53252)
+2026-12-09T09:51:02.9652263Z Updating files:  52% (27692/53252)
+2026-12-09T09:51:02.9972000Z Updating files:  53% (28224/53252)
+2026-12-09T09:51:03.0295002Z Updating files:  54% (28757/53252)
+2026-12-09T09:51:03.0607807Z Updating files:  55% (29289/53252)
+2026-12-09T09:51:03.0938554Z Updating files:  56% (29822/53252)
+2026-12-09T09:51:03.1266657Z Updating files:  57% (30354/53252)
+2026-12-09T09:51:03.1434169Z Updating files:  58% (30887/53252)
+2026-12-09T09:51:03.1575338Z Updating files:  58% (31174/53252)
+2026-12-09T09:51:03.1891545Z Updating files:  59% (31419/53252)
+2026-12-09T09:51:03.2186812Z Updating files:  60% (31952/53252)
+2026-12-09T09:51:03.2505592Z Updating files:  61% (32484/53252)
+2026-12-09T09:51:03.2835038Z Updating files:  62% (33017/53252)
+2026-12-09T09:51:03.3150093Z Updating files:  63% (33549/53252)
+2026-12-09T09:51:03.3365148Z Updating files:  64% (34082/53252)
+2026-12-09T09:51:03.4356478Z Updating files:  65% (34614/53252)
+2026-12-09T09:51:03.6467380Z Updating files:  66% (35147/53252)
+2026-12-09T09:51:03.6883536Z Updating files:  67% (35679/53252)
+2026-12-09T09:51:03.7241171Z Updating files:  68% (36212/53252)
+2026-12-09T09:51:03.7566341Z Updating files:  69% (36744/53252)
+2026-12-09T09:51:03.7845569Z Updating files:  70% (37277/53252)
+2026-12-09T09:51:03.8030872Z Updating files:  71% (37809/53252)
+2026-12-09T09:51:03.8172234Z Updating files:  72% (38342/53252)
+2026-12-09T09:51:03.8307610Z Updating files:  73% (38874/53252)
+2026-12-09T09:51:03.8452088Z Updating files:  74% (39407/53252)
+2026-12-09T09:51:03.8589184Z Updating files:  75% (39939/53252)
+2026-12-09T09:51:03.8909130Z Updating files:  76% (40472/53252)
+2026-12-09T09:51:03.9311892Z Updating files:  77% (41005/53252)
+2026-12-09T09:51:03.9665823Z Updating files:  78% (41537/53252)
+2026-12-09T09:51:03.9904573Z Updating files:  79% (42070/53252)
+2026-12-09T09:51:04.0180338Z Updating files:  80% (42602/53252)
+2026-12-09T09:51:04.0375314Z Updating files:  81% (43135/53252)
+2026-12-09T09:51:04.0563684Z Updating files:  82% (43667/53252)
+2026-12-09T09:51:04.0751891Z Updating files:  83% (44200/53252)
+2026-12-09T09:51:04.0932196Z Updating files:  84% (44732/53252)
+2026-12-09T09:51:04.1101574Z Updating files:  85% (45265/53252)
+2026-12-09T09:51:04.1678542Z Updating files:  86% (45797/53252)
+2026-12-09T09:51:04.1709975Z Updating files:  86% (46222/53252)
+2026-12-09T09:51:04.1844979Z Updating files:  87% (46330/53252)
+2026-12-09T09:51:04.2179106Z Updating files:  88% (46862/53252)
+2026-12-09T09:51:04.2485144Z Updating files:  89% (47395/53252)
+2026-12-09T09:51:04.2724659Z Updating files:  90% (47927/53252)
+2026-12-09T09:51:04.2958842Z Updating files:  91% (48460/53252)
+2026-12-09T09:51:04.3225082Z Updating files:  92% (48992/53252)
+2026-12-09T09:51:04.3567135Z Updating files:  93% (49525/53252)
+2026-12-09T09:51:04.4215343Z Updating files:  94% (50057/53252)
+2026-12-09T09:51:04.4500856Z Updating files:  95% (50590/53252)
+2026-12-09T09:51:04.4805271Z Updating files:  96% (51122/53252)
+2026-12-09T09:51:04.5069285Z Updating files:  97% (51655/53252)
+2026-12-09T09:51:04.5334094Z Updating files:  98% (52187/53252)
+2026-12-09T09:51:04.5762769Z Updating files:  99% (52720/53252)
+2026-12-09T09:51:04.5763004Z Updating files: 100% (53252/53252)
+2026-12-09T09:51:04.5763200Z Updating files: 100% (53252/53252), done.
+2026-12-09T09:51:04.6729468Z Switched to a new branch 'main'
+2026-12-09T09:51:04.6733809Z branch 'main' set up to track 'origin/main'.
+2026-12-09T09:51:04.6881766Z ##[endgroup]
+2026-12-09T09:51:04.6941022Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T09:51:04.6967847Z 247e087a0d33257935284db58417deadd82a21a1
+2026-12-09T09:51:04.7244276Z ##[group]Run actions/setup-python@v7
+2026-12-09T09:51:04.7244451Z with:
+2026-12-09T09:51:04.7244581Z   update-environment: true
+2026-12-09T09:51:04.7244730Z   python-version: 3.11
+2026-12-09T09:51:04.7244858Z   cache: pip
+2026-12-09T09:51:04.7244981Z   check-latest: false
+2026-12-09T09:51:04.7246396Z   token: ***
+2026-12-09T09:51:04.7246585Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T09:51:04.7246814Z   allow-prereleases: false
+2026-12-09T09:51:04.7246957Z   freethreaded: false
+2026-12-09T09:51:04.7247090Z env:
+2026-12-09T09:51:04.7247224Z   AUDIT_DB_PASS: ***
+2026-12-09T09:51:04.7247355Z ##[endgroup]
+2026-12-09T09:51:04.8043359Z ##[group]Installed versions
+2026-12-09T09:51:04.8180583Z Successfully set up CPython (3.11.18)
+2026-12-09T09:51:04.8181030Z ##[endgroup]
+2026-12-09T09:51:06.5589705Z [command]/opt/hostedtoolcache/Python/3.11.18/x64/bin/pip cache dir
+2026-12-09T09:51:08.0340737Z /home/runner/.cache/pip
+2026-12-09T09:51:08.2040948Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-9dd13e729c5b29af751ece6bc76a03cac23ed6720bf1814e1d4858a6eac75ef5
+2026-12-09T09:51:09.3777396Z Received 121083357 of 121083357 (100.0%), 115.8 MBs/sec
+2026-12-09T09:51:09.3778052Z Cache Size: ~115 MB (121083357 B)
+2026-12-09T09:51:09.3901241Z [command]/usr/bin/tar -xf /home/runner/work/_temp/105fce5a-b113-4679-ae5d-6220941aaacb/cache.tzst -P -C /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca --use-compress-program unzstd
+2026-12-09T09:51:09.5561333Z Cache restored successfully
+2026-12-09T09:51:09.5621131Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-9dd13e729c5b29af751ece6bc76a03cac23ed6720bf1814e1d4858a6eac75ef5
+2026-12-09T09:51:09.6011069Z ##[group]Run pip install yfinance pandas numpy requests pymysql
+2026-12-09T09:51:09.6011480Z [36;1mpip install yfinance pandas numpy requests pymysql[0m
+2026-12-09T09:51:09.6045503Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:51:09.6045676Z env:
+2026-12-09T09:51:09.6046024Z   AUDIT_DB_PASS: ***
+2026-12-09T09:51:09.6046212Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:51:09.6046507Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T09:51:09.6046760Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:51:09.6046989Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:51:09.6047219Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:51:09.6047459Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T09:51:09.6047672Z   PIP_BREAK_SYSTEM_PACKAGES: 1
+2026-12-09T09:51:09.6047830Z ##[endgroup]
+2026-12-09T09:51:11.1438352Z Collecting yfinance
+2026-12-09T09:51:11.1449332Z   Using cached yfinance-1.8.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-09T09:51:11.3609017Z Collecting pandas
+2026-12-09T09:51:11.3621036Z   Using cached pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-09T09:51:11.5114473Z Collecting numpy
+2026-12-09T09:51:11.5131185Z   Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-09T09:51:11.7494828Z Collecting requests
+2026-12-09T09:51:11.7509004Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-09T09:51:11.8749296Z Collecting pymysql
+2026-12-09T09:51:11.8759373Z   Using cached pymysql-1.2.4-py3-none-any.whl.metadata (4.2 kB)
+2026-12-09T09:51:11.9152904Z Collecting beautifulsoup4>=4.11.1 (from yfinance)
+2026-12-09T09:51:11.9161562Z   Using cached beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+2026-12-09T09:51:12.1201303Z Collecting curl_cffi>=0.17 (from yfinance)
+2026-12-09T09:51:12.1978234Z   Downloading curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (18 kB)
+2026-12-09T09:51:12.4780597Z Collecting lxml>=4.9.0 (from yfinance)
+2026-12-09T09:51:12.4795959Z   Using cached lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+2026-12-09T09:51:12.7185883Z Collecting peewee>=3.16.2 (from yfinance)
+2026-12-09T09:51:12.7196429Z   Using cached peewee-4.5.3-py3-none-any.whl.metadata (10 kB)
+2026-12-09T09:51:12.8757760Z Collecting platformdirs>=2.0.0 (from yfinance)
+2026-12-09T09:51:12.8911620Z   Downloading platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+2026-12-09T09:51:13.4926892Z Collecting protobuf>=3.19.0 (from yfinance)
+2026-12-09T09:51:13.4937596Z   Using cached protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+2026-12-09T09:51:13.5714052Z Collecting pytz>=2022.5 (from yfinance)
+2026-12-09T09:51:13.5725309Z   Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+2026-12-09T09:51:13.8158108Z Collecting websockets>=13.0 (from yfinance)
+2026-12-09T09:51:13.8169670Z   Using cached websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-12-09T09:51:13.9512146Z Collecting python-dateutil>=2.9.0 (from pandas)
+2026-12-09T09:51:13.9522584Z   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-09T09:51:14.0427492Z Collecting charset_normalizer<4,>=2 (from requests)
+2026-12-09T09:51:14.0440222Z   Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-09T09:51:14.0722023Z Collecting idna<4,>=2.5 (from requests)
+2026-12-09T09:51:14.0736755Z   Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T09:51:14.1144481Z Collecting urllib3<3,>=1.26 (from requests)
+2026-12-09T09:51:14.1154090Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T09:51:14.1593382Z Collecting certifi>=2023.5.7 (from requests)
+2026-12-09T09:51:14.1615001Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T09:51:14.1935479Z Collecting soupsieve>=1.6.1 (from beautifulsoup4>=4.11.1->yfinance)
+2026-12-09T09:51:14.1947369Z   Using cached soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+2026-12-09T09:51:14.2368611Z Collecting typing-extensions>=4.0.0 (from beautifulsoup4>=4.11.1->yfinance)
+2026-12-09T09:51:14.2378614Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-09T09:51:14.3408162Z Collecting cffi>=2.1.1 (from curl_cffi>=0.17->yfinance)
+2026-12-09T09:51:14.3420011Z   Using cached cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-09T09:51:14.3865644Z Collecting pycparser (from cffi>=2.1.1->curl_cffi>=0.17->yfinance)
+2026-12-09T09:51:14.3875843Z   Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-09T09:51:14.4131885Z Collecting tzdata (from python-dateutil>=2.9.0->pandas)
+2026-12-09T09:51:14.4141634Z   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-09T09:51:14.4168401Z Using cached yfinance-1.8.0-py3-none-any.whl (158 kB)
+2026-12-09T09:51:14.4177739Z Using cached pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+2026-12-09T09:51:14.4222500Z Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-09T09:51:14.4271732Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-09T09:51:14.4280405Z Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-09T09:51:14.4289003Z Using cached idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T09:51:14.4297699Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T09:51:14.4306005Z Using cached pymysql-1.2.4-py3-none-any.whl (46 kB)
+2026-12-09T09:51:14.4314183Z Using cached beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+2026-12-09T09:51:14.4322159Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T09:51:14.4476312Z Downloading curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (13.7 MB)
+2026-12-09T09:51:14.7333177Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.7/13.7 MB 56.3 MB/s  0:00:00
+2026-12-09T09:51:14.7343544Z Using cached cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+2026-12-09T09:51:14.7352471Z Using cached lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+2026-12-09T09:51:14.7374358Z Using cached peewee-4.5.3-py3-none-any.whl (194 kB)
+2026-12-09T09:51:14.7526254Z Downloading platformdirs-4.14.10-py3-none-any.whl (94 kB)
+2026-12-09T09:51:14.8076333Z Using cached protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+2026-12-09T09:51:14.8085023Z Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-09T09:51:14.8093104Z Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+2026-12-09T09:51:14.8102215Z Using cached soupsieve-4.1.4-py3-none-any.whl (62 kB)
+2026-12-09T09:51:14.8109896Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-09T09:51:14.8117851Z Using cached websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-12-09T09:51:14.8125984Z Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-09T09:51:14.8133646Z Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-09T09:51:15.1972133Z Installing collected packages: pytz, websockets, urllib3, tzdata, typing-extensions, soupsieve, pymysql, pycparser, protobuf, platformdirs, peewee, numpy, lxml, idna, charset_normalizer, certifi, requests, python-dateutil, cffi, beautifulsoup4, pandas, curl_cffi, yfinance
+2026-12-09T09:51:20.7186279Z 
+2026-12-09T09:51:20.7198938Z Successfully installed beautifulsoup4-4.15.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 curl_cffi-0.17.1 idna-3.21 lxml-6.2.1 numpy-2.4.6 pandas-3.1.2 peewee-4.5.3 platformdirs-4.14.10 protobuf-7.36.2 pycparser-3.12 pymysql-1.2.4 python-dateutil-4.0.0 pytz-2026.6 requests-2.34.2 soupsieve-4.1.4 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 websockets-17.4 yfinance-1.8.0
+2026-12-09T09:51:20.8275111Z ##[group]Run if [ "0" = "1" ]; then
+2026-12-09T09:51:20.8275335Z [36;1mif [ "0" = "1" ]; then[0m
+2026-12-09T09:51:20.8275552Z [36;1m  python tools/audit_won_picks_auto.py --apply || true[0m
+2026-12-09T09:51:20.8275766Z [36;1melse[0m
+2026-12-09T09:51:20.8275932Z [36;1m  python tools/audit_won_picks_auto.py || true[0m
+2026-12-09T09:51:20.8276124Z [36;1mfi[0m
+2026-12-09T09:51:20.8305948Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:51:20.8306118Z env:
+2026-12-09T09:51:20.8306346Z   AUDIT_DB_PASS: ***
+2026-12-09T09:51:20.8306537Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:51:20.8306805Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T09:51:20.8307070Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:51:20.8307333Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:51:20.8307571Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:51:20.8307842Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T09:51:20.8308164Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:51:20.8308457Z   DB_STOCKS_HOST: mysql.50webs.com
+2026-12-09T09:51:20.8308627Z   DB_STOCKS_USER: ejaguiar1_stocks
+2026-12-09T09:51:20.8308810Z   DB_STOCKS_PASSWORD: ***
+2026-12-09T09:51:20.8308962Z   DB_STOCKS_NAME: ejaguiar1_stocks
+2026-12-09T09:51:20.8309122Z   DB_STOCKS_PORT: 3306
+2026-12-09T09:51:20.8309263Z ##[endgroup]
+2026-12-09T09:51:21.1498191Z WON picks with negative PnL: 0
+2026-12-09T09:51:21.1498766Z Database is clean — no corrections needed.
+2026-12-09T09:51:21.1499219Z Report written to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/reports/won_pnl_contradiction_dryrun_20261209_0951Z.json
+2026-12-09T09:51:21.1628945Z ##[group]Run echo "============================================"
+2026-12-09T09:51:21.1629258Z [36;1mecho "============================================"[0m
+2026-12-09T09:51:21.1629498Z [36;1mecho "  ACTIVE PICKS SYNC — MySQL writer (PR#2)"[0m
+2026-12-09T09:51:21.1629904Z [36;1mecho "  $(date -u '+%Y-%m-%d %H:%M:%S UTC')"[0m
+2026-12-09T09:51:21.1630192Z [36;1mecho "============================================"[0m
+2026-12-09T09:51:21.1630464Z [36;1m# 2026-06-18: each per-class sync is NON-FATAL (matching the BOND line's[0m
+2026-12-09T09:51:21.1630777Z [36;1m# pre-existing `|| true`). Previously a single class's price-fetch outage[0m
+2026-12-09T09:51:21.1631097Z [36;1m# (yfinance IP-blocked from the runner -> 0 prices -> in-script fail-closed[0m
+2026-12-09T09:51:21.1631397Z [36;1m# guard) aborted the whole step under `set -e`, so the downstream[0m
+2026-12-09T09:51:21.1631696Z [36;1m# "Mirror -> at_signal_outcomes" step never ran and the honest intrabar[0m
+2026-12-09T09:51:21.1632031Z [36;1m# ledger FROZE (2026-06-12..06-18). The in-script guard still prevents[0m
+2026-12-09T09:51:21.1632329Z [36;1m# mass-skip WITHIN a class; this only stops one class from freezing all[0m
+2026-12-09T09:51:21.1632623Z [36;1m# the others + the mirror. Pairs with the FMP equity fallback in[0m
+2026-12-09T09:51:21.1632878Z [36;1m# active_picks_sync.fetch_live_prices (same PR).[0m
+2026-12-09T09:51:21.1633103Z [36;1mpython alpha_engine/active_picks_sync.py \[0m
+2026-12-09T09:51:21.1633304Z [36;1m  --asset-class CRYPTO \[0m
+2026-12-09T09:51:21.1633478Z [36;1m  --max-rows 5000 \[0m
+2026-12-09T09:51:21.1633736Z [36;1m  --apply || echo "::warning::active_picks_sync CRYPTO non-fatal (price-fetch outage)"[0m
+2026-12-09T09:51:21.1634028Z [36;1mpython alpha_engine/active_picks_sync.py \[0m
+2026-12-09T09:51:21.1634226Z [36;1m  --asset-class EQUITY \[0m
+2026-12-09T09:51:21.1634390Z [36;1m  --max-rows 5000 \[0m
+2026-12-09T09:51:21.1634635Z [36;1m  --apply || echo "::warning::active_picks_sync EQUITY non-fatal (price-fetch outage)"[0m
+2026-12-09T09:51:21.1634921Z [36;1mpython alpha_engine/active_picks_sync.py \[0m
+2026-12-09T09:51:21.1635117Z [36;1m  --asset-class FOREX \[0m
+2026-12-09T09:51:21.1635276Z [36;1m  --max-rows 5000 \[0m
+2026-12-09T09:51:21.1635516Z [36;1m  --apply || echo "::warning::active_picks_sync FOREX non-fatal (price-fetch outage)"[0m
+2026-12-09T09:51:21.1635789Z [36;1mpython alpha_engine/active_picks_sync.py \[0m
+2026-12-09T09:51:21.1635985Z [36;1m  --asset-class COMMODITY \[0m
+2026-12-09T09:51:21.1636150Z [36;1m  --max-rows 3000 \[0m
+2026-12-09T09:51:21.1636401Z [36;1m  --apply || echo "::warning::active_picks_sync COMMODITY non-fatal (price-fetch outage)"[0m
+2026-12-09T09:51:21.1636683Z [36;1mpython alpha_engine/active_picks_sync.py \[0m
+2026-12-09T09:51:21.1636874Z [36;1m  --asset-class ETF \[0m
+2026-12-09T09:51:21.1637028Z [36;1m  --max-rows 2000 \[0m
+2026-12-09T09:51:21.1637265Z [36;1m  --apply || echo "::warning::active_picks_sync ETF non-fatal (price-fetch outage)"[0m
+2026-12-09T09:51:21.1637538Z [36;1mpython alpha_engine/active_picks_sync.py \[0m
+2026-12-09T09:51:21.1637733Z [36;1m  --asset-class BOND \[0m
+2026-12-09T09:51:21.1637894Z [36;1m  --max-rows 1000 \[0m
+2026-12-09T09:51:21.1638046Z [36;1m  --apply || true[0m
+2026-12-09T09:51:21.1666268Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:51:21.1666420Z env:
+2026-12-09T09:51:21.1666654Z   AUDIT_DB_PASS: ***
+2026-12-09T09:51:21.1666842Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:51:21.1667106Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T09:51:21.1667374Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:51:21.1667614Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:51:21.1667850Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:51:21.1668087Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T09:51:21.1668568Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:51:21.1668960Z   DB_STOCKS_HOST: mysql.50webs.com
+2026-12-09T09:51:21.1669134Z   DB_STOCKS_USER: ejaguiar1_stocks
+2026-12-09T09:51:21.1669313Z   DB_STOCKS_PASSWORD: ***
+2026-12-09T09:51:21.1669472Z   DB_STOCKS_NAME: ejaguiar1_stocks
+2026-12-09T09:51:21.1669631Z   DB_STOCKS_PORT: 3306
+2026-12-09T09:51:21.1669936Z   ACTIVE_PICKS_SYNC_APPLY: 1
+2026-12-09T09:51:21.1670126Z   FMP_API_KEY: ***
+2026-12-09T09:51:21.1670260Z ##[endgroup]
+2026-12-09T09:51:21.1713817Z ============================================
+2026-12-09T09:51:21.1714302Z   ACTIVE PICKS SYNC — MySQL writer (PR#2)
+2026-12-09T09:51:21.1741658Z   2026-12-09 09:51:21 UTC
+2026-12-09T09:51:21.1741904Z ============================================
+2026-12-09T09:51:21.2105702Z # active_picks_sync DRY-RUN — asset_class=CRYPTO win_threshold=0.001 max_hold_hours=48
+2026-12-09T09:51:21.3765704Z # active_rows_fetched=920
+2026-12-09T09:51:21.3766067Z # unique_symbols=68 (capped at 1000)
+2026-12-09T09:51:23.3568210Z Geo-blocked (451) on api.binance.com/api/v3/ticker/price; suppressing repeated warnings for this endpoint
+2026-12-09T09:51:23.9454772Z Geo-blocked (451) on api1.binance.com/api/v3/ticker/price; suppressing repeated warnings for this endpoint
+2026-12-09T09:51:24.5660376Z Geo-blocked (451) on api2.binance.com/api/v3/ticker/price; suppressing repeated warnings for this endpoint
+2026-12-09T09:51:25.1701927Z Geo-blocked (451) on api3.binance.com/api/v3/ticker/price; suppressing repeated warnings for this endpoint
+2026-12-09T09:51:41.0597038Z fetch_price(NOICEUSDT): ALL sources failed
+2026-12-09T09:52:13.3854073Z # prices_fetched=67 of 68
+2026-12-09T09:52:13.3865805Z # APPLY MODE: persisting 3 transitions
+2026-12-09T09:52:13.4496062Z # applied: db_ok=3 db_skipped=0 json_appended=3
+2026-12-09T09:52:13.4498309Z # wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/reports/active_picks_sync_dryrun_CRYPTO_20261209T095213Z.json (2,370 bytes)
+2026-12-09T09:52:13.4498881Z # would_close=3 would_stay_open=916 no_price=1
+2026-12-09T09:52:13.4499061Z #   SL_HIT: 3
+2026-12-09T09:52:13.4992277Z # active_picks_sync DRY-RUN — asset_class=EQUITY win_threshold=0.0005 max_hold_hours=120
+2026-12-09T09:52:13.6066747Z # active_rows_fetched=125
+2026-12-09T09:52:13.6067056Z # unique_symbols=50 (capped at 1000)
+2026-12-09T09:52:16.4506297Z $MKR: possibly delisted; no price data found  (period=1d)
+2026-12-09T09:52:16.6172622Z 
+2026-12-09T09:52:16.6173190Z 2 Failed downloads:
+2026-12-09T09:52:16.6173523Z ['WFC']: OperationalError('database is locked')
+2026-12-09T09:52:16.6173787Z ['MKR']: possibly delisted; no price data found  (period=1d)
+2026-12-09T09:52:16.9841127Z $MKR: possibly delisted; no price data found  (period=1y)
+2026-12-09T09:52:17.0534005Z $MKR: possibly delisted; no price data found  (period=5d)
+2026-12-09T09:52:19.3885124Z # prices_fetched=49 of 50
+2026-12-09T09:52:19.3890987Z # wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/reports/active_picks_sync_dryrun_EQUITY_20261209T095219Z.json (649 bytes)
+2026-12-09T09:52:19.3891601Z # would_close=0 would_stay_open=124 no_price=1
+2026-12-09T09:52:19.5125850Z # active_picks_sync DRY-RUN — asset_class=FOREX win_threshold=0.0005 max_hold_hours=120
+2026-12-09T09:52:19.7368736Z # active_rows_fetched=39
+2026-12-09T09:52:19.7369054Z # unique_symbols=8 (capped at 1000)
+2026-12-09T09:52:20.4832433Z # prices_fetched=8 of 8
+2026-12-09T09:52:20.4836653Z # wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/reports/active_picks_sync_dryrun_FOREX_20261209T095220Z.json (644 bytes)
+2026-12-09T09:52:20.4837339Z # would_close=0 would_stay_open=39 no_price=0
+2026-12-09T09:52:20.6012765Z # active_picks_sync DRY-RUN — asset_class=COMMODITY win_threshold=0.0005 max_hold_hours=336
+2026-12-09T09:52:20.6900291Z # active_rows_fetched=32
+2026-12-09T09:52:20.6900691Z # unique_symbols=16 (capped at 1000)
+2026-12-09T09:52:21.1888828Z $HE=F: possibly delisted; no price data found  (period=1d)
+2026-12-09T09:52:21.5454419Z $KC=F: possibly delisted; no price data found  (period=1d)
+2026-12-09T09:52:21.5903189Z 
+2026-12-09T09:52:21.5903755Z 2 Failed downloads:
+2026-12-09T09:52:21.5904173Z ['HE=F', 'KC=F']: possibly delisted; no price data found  (period=1d)
+2026-12-09T09:52:21.7557178Z # prices_fetched=16 of 16
+2026-12-09T09:52:21.7671941Z # wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/reports/active_picks_sync_dryrun_COMMODITY_20261209T095221Z.json (650 bytes)
+2026-12-09T09:52:21.7672659Z # would_close=0 would_stay_open=32 no_price=0
+2026-12-09T09:52:21.8853020Z # active_picks_sync DRY-RUN — asset_class=ETF win_threshold=0.0005 max_hold_hours=168
+2026-12-09T09:52:22.0951238Z # active_rows_fetched=54
+2026-12-09T09:52:22.0951596Z # unique_symbols=25 (capped at 1000)
+2026-12-09T09:52:23.5266001Z # prices_fetched=25 of 25
+2026-12-09T09:52:23.5270388Z # wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/reports/active_picks_sync_dryrun_ETF_20261209T095223Z.json (644 bytes)
+2026-12-09T09:52:23.5270864Z # would_close=0 would_stay_open=54 no_price=0
+2026-12-09T09:52:23.6495029Z # active_picks_sync DRY-RUN — asset_class=BOND win_threshold=0.0005 max_hold_hours=720
+2026-12-09T09:52:23.8187026Z # active_rows_fetched=20
+2026-12-09T09:52:23.8187377Z # unique_symbols=11 (capped at 1000)
+2026-12-09T09:52:24.5666950Z # prices_fetched=11 of 11
+2026-12-09T09:52:24.5670657Z # wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/reports/active_picks_sync_dryrun_BOND_20261209T095224Z.json (645 bytes)
+2026-12-09T09:52:24.5671322Z # would_close=0 would_stay_open=20 no_price=0
+2026-12-09T09:52:24.6467378Z ##[group]Run if [ "" = "true" ]; then
+2026-12-09T09:52:24.6467594Z [36;1mif [ "" = "true" ]; then[0m
+2026-12-09T09:52:24.6467812Z [36;1m  python alpha_engine/prune_active_picks.py --dry-run[0m
+2026-12-09T09:52:24.6468017Z [36;1melse[0m
+2026-12-09T09:52:24.6468195Z [36;1m  python alpha_engine/prune_active_picks.py[0m
+2026-12-09T09:52:24.6468381Z [36;1mfi[0m
+2026-12-09T09:52:24.6497192Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:52:24.6497352Z env:
+2026-12-09T09:52:24.6497588Z   AUDIT_DB_PASS: ***
+2026-12-09T09:52:24.6497775Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:24.6498038Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T09:52:24.6498297Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:24.6498534Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:24.6498765Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:24.6499030Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T09:52:24.6499346Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:52:24.6499631Z ##[endgroup]
+2026-12-09T09:52:24.6750004Z active_picks.json: 20 total, 0 expired, 20 fresh
+2026-12-09T09:52:24.6750390Z Nothing to prune.
+2026-12-09T09:52:24.6807612Z ##[group]Run echo "::group::stale OPEN+ACTIVE resolver"
+2026-12-09T09:52:24.6807876Z [36;1mecho "::group::stale OPEN+ACTIVE resolver"[0m
+2026-12-09T09:52:24.6808170Z [36;1mpython tools/resolve_stale_open_picks.py --execute --batch-size 500 --max-batches 30[0m
+2026-12-09T09:52:24.6808450Z [36;1mecho "::endgroup::"[0m
+2026-12-09T09:52:24.6833608Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:52:24.6833758Z env:
+2026-12-09T09:52:24.6833984Z   AUDIT_DB_PASS: ***
+2026-12-09T09:52:24.6834172Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:24.6834429Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T09:52:24.6834683Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:24.6834914Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:24.6835144Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:24.6835537Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T09:52:24.6835849Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:52:24.6836141Z   DB_PASS_STOCKS: ***
+2026-12-09T09:52:24.6836284Z ##[endgroup]
+2026-12-09T09:52:24.6876828Z ##[group]stale OPEN+ACTIVE resolver
+2026-12-09T09:52:24.7286202Z 2026-12-09T09:52:24Z [INFO] === Stale Live Picks Resolver (OPEN+ACTIVE) ===
+2026-12-09T09:52:24.7286586Z 2026-12-09T09:52:24Z [INFO] Mode: EXECUTE | table=at_raw_picks | batch_size=500 | max_batches=30
+2026-12-09T09:52:24.7286935Z 2026-12-09T09:52:24Z [INFO] DB: ejaguiar1_stocks@mysql.50webs.com:3306/ejaguiar1_stocks
+2026-12-09T09:52:24.7287239Z 2026-12-09T09:52:24Z [INFO] Hold windows module: tools.pick_hold_windows
+2026-12-09T09:52:24.8288854Z 2026-12-09T09:52:24Z [INFO] Total live picks (at_raw_picks statuses=('OPEN',)): 1329
+2026-12-09T09:52:24.8767090Z 2026-12-09T09:52:24Z [INFO] Batch 1: 500 live picks, 2 stale (>1 categories).
+2026-12-09T09:52:24.9038029Z 2026-12-09T09:52:24Z [INFO] Batch 1: 2 picks resolved via bulk update (cumulative: 2).
+2026-12-09T09:52:24.9289616Z 2026-12-09T09:52:24Z [INFO] Batch 2: 500 live picks checked, 0 stale (offset now 500 / 1329).
+2026-12-09T09:52:24.9535677Z 2026-12-09T09:52:24Z [INFO] Batch 3: 500 live picks checked, 0 stale (offset now 1000 / 1329).
+2026-12-09T09:52:24.9766076Z 2026-12-09T09:52:24Z [INFO] Batch 4: 327 live picks checked, 0 stale (offset now 1327 / 1329).
+2026-12-09T09:52:24.9969643Z 2026-12-09T09:52:24Z [INFO] No more live picks to check in at_raw_picks (offset=1327).
+2026-12-09T09:52:24.9970346Z 2026-12-09T09:52:24Z [INFO] pnl_pct null-writes BEFORE: 2 stale closes queued (cohort)
+2026-12-09T09:52:24.9970946Z 2026-12-09T09:52:24Z [INFO] pnl_pct null-writes AFTER:  2 closed with pnl_pct=NULL of 2 stale closes
+2026-12-09T09:52:24.9971502Z 2026-12-09T09:52:24Z [INFO] ::notice::pnl_pct null-writes: 2 unmeasurable->NULL of 2 stale closes
+2026-12-09T09:52:24.9978781Z 
+2026-12-09T09:52:24.9978996Z ======================================================================
+2026-12-09T09:52:24.9979388Z STALE LIVE PICKS RESOLVER (OPEN+ACTIVE) -- Summary
+2026-12-09T09:52:24.9979666Z ======================================================================
+2026-12-09T09:52:24.9980090Z   Mode:             EXECUTE
+2026-12-09T09:52:24.9980255Z   Started:          2026-12-09T09:52:24Z
+2026-12-09T09:52:24.9980435Z   Completed:        2026-12-09T09:52:24Z
+2026-12-09T09:52:24.9980604Z   Batch size:       500
+2026-12-09T09:52:24.9980756Z   Total live picks: 1329
+2026-12-09T09:52:24.9980906Z   Batches:          4
+2026-12-09T09:52:24.9981049Z   Stale found:      2
+2026-12-09T09:52:24.9981186Z   Resolved:         2
+2026-12-09T09:52:24.9981323Z   Errors:           0
+2026-12-09T09:52:24.9981409Z 
+2026-12-09T09:52:24.9981462Z   By Status:
+2026-12-09T09:52:24.9981614Z     OPEN          stale=       2  resolved=       2
+2026-12-09T09:52:24.9981748Z 
+2026-12-09T09:52:24.9981808Z   By Asset Class:
+2026-12-09T09:52:24.9982394Z     CRYPTO        stale=       2  resolved=       2
+2026-12-09T09:52:24.9982526Z 
+2026-12-09T09:52:24.9982600Z   Top Strategies (by stale picks):
+2026-12-09T09:52:24.9982809Z     unknown                                   stale=       2  resolved=       2
+2026-12-09T09:52:24.9983041Z ======================================================================
+2026-12-09T09:52:25.0076708Z ##[endgroup]
+2026-12-09T09:52:25.0105047Z ##[group]Run echo "============================================"
+2026-12-09T09:52:25.0105330Z [36;1mecho "============================================"[0m
+2026-12-09T09:52:25.0105565Z [36;1mecho "  OUTCOME RESOLVER - Validate Closed Picks"[0m
+2026-12-09T09:52:25.0105797Z [36;1mecho "  $(date -u '+%Y-%m-%d %H:%M:%S UTC')"[0m
+2026-12-09T09:52:25.0106007Z [36;1mecho "============================================"[0m
+2026-12-09T09:52:25.0106203Z [36;1mif [ "" = "true" ]; then[0m
+2026-12-09T09:52:25.0106403Z [36;1m  python alpha_engine/outcome_resolver.py --dry-run[0m
+2026-12-09T09:52:25.0106757Z [36;1melse[0m
+2026-12-09T09:52:25.0106920Z [36;1m  python alpha_engine/outcome_resolver.py --mysql[0m
+2026-12-09T09:52:25.0107112Z [36;1mfi[0m
+2026-12-09T09:52:25.0135044Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:52:25.0135201Z env:
+2026-12-09T09:52:25.0135545Z   AUDIT_DB_PASS: ***
+2026-12-09T09:52:25.0135733Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:25.0136049Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T09:52:25.0136307Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:25.0136547Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:25.0136779Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:25.0137018Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T09:52:25.0137337Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:52:25.0137634Z   DB_PASS_STOCKS: ***
+2026-12-09T09:52:25.0137799Z   PICK_OUTCOMES_MYSQL_ENABLED: 1
+2026-12-09T09:52:25.0137957Z ##[endgroup]
+2026-12-09T09:52:25.0180608Z ============================================
+2026-12-09T09:52:25.0180891Z   OUTCOME RESOLVER - Validate Closed Picks
+2026-12-09T09:52:25.0208177Z   2026-12-09 09:52:25 UTC
+2026-12-09T09:52:25.0208419Z ============================================
+2026-12-09T09:52:25.2369097Z 2026-12-09T09:52:25 [INFO] Loaded 506 picks from closed_picks.json
+2026-12-09T09:52:25.2409562Z 2026-12-09T09:52:25 [INFO] Merged 1746 picks from rapid_fire closed_picks.json
+2026-12-09T09:52:25.2419332Z 2026-12-09T09:52:25 [INFO] Found 1 unresolved picks. Starting resolution...
+2026-12-09T09:52:25.2428249Z 2026-12-09T09:52:25 [INFO] Found 1 unresolved picks out of 2252 total closed.
+2026-12-09T09:52:25.2428932Z 2026-12-09T09:52:25 [INFO] Fetching prices for 1 unique symbols...
+2026-12-09T09:52:26.1444318Z 2026-12-09T09:52:26 [WARNING] Binance Futures ping failed — BINANCE_FUTURES_DISABLED=True for this session
+2026-12-09T09:52:26.1794736Z 2026-12-09T09:52:26 [INFO] Saved 2249 picks to closed_picks.json (1 resolved)
+2026-12-09T09:52:26.1795358Z 2026-12-09T09:52:26 [INFO] Checking quan_engine DB for unresolved closed signals...
+2026-12-09T09:52:26.1795897Z 2026-12-09T09:52:26 [INFO] Checking rapid_fire closed_picks.json for unresolved picks...
+2026-12-09T09:52:26.1829006Z 2026-12-09T09:52:26 [INFO] Loaded 0 unresolved closed picks from rapid_fire
+2026-12-09T09:52:26.1830855Z 2026-12-09T09:52:26 [INFO] Checking rapid_fire now_picks.json for pending outcomes...
+2026-12-09T09:52:26.1841923Z 2026-12-09T09:52:26 [INFO] Loaded 24 pending picks from rapid_fire now_picks.json
+2026-12-09T09:52:32.1394104Z 2026-12-09T09:52:32 [INFO] Updated 5 resolved outcomes in rapid_fire now_picks.json
+2026-12-09T09:52:32.1394461Z 2026-12-09T09:52:32 [INFO] Resolved 5 rapid_fire now picks
+2026-12-09T09:52:32.1394730Z 2026-12-09T09:52:32 [INFO] Checking claude_gainer_ml for zombie ACTIVE picks...
+2026-12-09T09:52:32.3735302Z 2026-12-09T09:52:32 [INFO] at_pick_outcomes: upserted 1 rows
+2026-12-09T09:52:32.3762715Z 2026-12-09T09:52:32 [INFO] Found 27 unique active non-crypto picks to check
+2026-12-09T09:52:33.1740611Z 2026-12-09T09:52:33 [INFO] RESOLVED (v2 bar-replay): AUDUSD=X LONG SL_HIT_REPLAY @2026-12-08 -> FOREX PnL=-0.5000%
+2026-12-09T09:52:34.1335851Z 2026-12-09T09:52:34 [INFO] RESOLVED (v2 bar-replay): ZW=F LONG SL_HIT_REPLAY @2026-12-07 -> COMMODITY PnL=-5.7314%
+2026-12-09T09:52:34.3194269Z 2026-12-09T09:52:34 [INFO] RESOLVED (v2 bar-replay): AUDUSD=X LONG SL_HIT_REPLAY @2026-12-08 -> FOREX PnL=-0.5000%
+2026-12-09T09:52:34.4994931Z 2026-12-09T09:52:34 [INFO] RESOLVED (v2 bar-replay): ZW=F LONG SL_HIT_REPLAY @2026-12-07 -> COMMODITY PnL=-5.7314%
+2026-12-09T09:52:35.6366762Z 2026-12-09T09:52:35 [INFO] EMITTER_DEDUP blocked 1 duplicate re-emission(s) (non-crypto resolved)
+2026-12-09T09:52:35.6567194Z 2026-12-09T09:52:35 [INFO] Added 0 non-crypto resolved picks to closed_picks.json
+2026-12-09T09:52:35.6607637Z   [EMITTER_DEDUP] Blocked 3 duplicate re-emission(s) in closed_picks.json (key=dedup_key)
+2026-12-09T09:52:35.6608170Z 
+2026-12-09T09:52:35.6608257Z ======================================================================
+2026-12-09T09:52:35.6608463Z OUTCOME RESOLVER REPORT
+2026-12-09T09:52:35.6608635Z ======================================================================
+2026-12-09T09:52:35.6608862Z   Total closed picks:    2252
+2026-12-09T09:52:35.6609033Z   Unresolved found:      1
+2026-12-09T09:52:35.6609195Z   Successfully resolved: 1
+2026-12-09T09:52:35.6609350Z   No price available:    0
+2026-12-09T09:52:35.6609491Z   WON:  1
+2026-12-09T09:52:35.6609613Z   LOST: 0
+2026-12-09T09:52:35.6609887Z   FLAT: 0
+2026-12-09T09:52:35.6610032Z   Win Rate (resolved):   100.0%
+2026-12-09T09:52:35.6610133Z 
+2026-12-09T09:52:35.6610204Z   Source-Specific Resolution:
+2026-12-09T09:52:35.6610378Z     rapid_fire now:        5 resolved
+2026-12-09T09:52:35.6610486Z 
+2026-12-09T09:52:35.6610547Z   Per-System Breakdown:
+2026-12-09T09:52:35.6610742Z   System                              Resolved   Won  Lost  Flat      WR
+2026-12-09T09:52:35.6610981Z   -----------------------------------------------------------------
+2026-12-09T09:52:35.6611376Z   ml_strategy_reviver_inverse                1     1     0     0  100.0%
+2026-12-09T09:52:35.6611702Z ======================================================================
+2026-12-09T09:52:35.6611885Z 
+2026-12-09T09:52:35.6611989Z   [NON-CRYPTO] Resolved 4 picks (TP: 0, SL: 4)
+2026-12-09T09:52:35.6612165Z 
+2026-12-09T09:52:35.6612320Z   [HEAL NULL EXIT] Sweeping forex/commodity secondary files...
+2026-12-09T09:52:35.6612898Z   Files scanned: 2 | modified: 0 | picks scanned: 46
+2026-12-09T09:52:35.6613183Z   Healed w/ live price: 0 | breakeven fallback: 0
+2026-12-09T09:52:35.7764289Z ##[group]Run echo "::group::at_signal_outcomes mirror (INC #10)"
+2026-12-09T09:52:35.7764588Z [36;1mecho "::group::at_signal_outcomes mirror (INC #10)"[0m
+2026-12-09T09:52:35.7764827Z [36;1mpython audit_trail/backfill_local_sources.py 2>&1[0m
+2026-12-09T09:52:35.7765039Z [36;1m_mirror_rc=$?[0m
+2026-12-09T09:52:35.7765192Z [36;1mecho "::endgroup::"[0m
+2026-12-09T09:52:35.7765356Z [36;1mif [ $_mirror_rc -ne 0 ]; then[0m
+2026-12-09T09:52:35.7765728Z [36;1m  echo "::error title=at_signal_outcomes_mirror::backfill_local_sources failed (exit=$_mirror_rc) — outcomes NOT mirrored to MySQL this cycle"[0m
+2026-12-09T09:52:35.7766086Z [36;1melse[0m
+2026-12-09T09:52:35.7766236Z [36;1m  echo "at_signal_outcomes mirror: OK"[0m
+2026-12-09T09:52:35.7766410Z [36;1mfi[0m
+2026-12-09T09:52:35.7793929Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:52:35.7794092Z env:
+2026-12-09T09:52:35.7794349Z   AUDIT_DB_PASS: ***
+2026-12-09T09:52:35.7794571Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:35.7794830Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T09:52:35.7795087Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:35.7795319Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:35.7795558Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:52:35.7795791Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T09:52:35.7796104Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:52:35.7796395Z   DB_STOCKS_HOST: mysql.50webs.com
+2026-12-09T09:52:35.7796566Z   DB_STOCKS_USER: ejaguiar1_stocks
+2026-12-09T09:52:35.7796741Z   DB_STOCKS_PASSWORD: ***
+2026-12-09T09:52:35.7796898Z   DB_STOCKS_NAME: ejaguiar1_stocks
+2026-12-09T09:52:35.7797057Z   DB_STOCKS_PORT: 3306
+2026-12-09T09:52:35.7797199Z ##[endgroup]
+2026-12-09T09:52:35.7841807Z ##[group]at_signal_outcomes mirror (INC #10)
+2026-12-09T09:52:35.9148858Z Binance Futures ping failed — BINANCE_FUTURES_DISABLED=True for this session
+2026-12-09T09:52:36.5781256Z THRESHOLD FREEZE ACTIVE until 2026-08-18 — score floors locked. Set THRESHOLD_FREEZE=0 to override (NOT RECOMMENDED).
+2026-12-09T09:52:59.4800274Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/audit_trail/backfill_local_sources.py:655: DeprecationWarning: The 'reconnect' argument is deprecated. Create a new connection if you want to reconnect.
+2026-12-09T09:52:59.4801557Z   conn.ping(reconnect=True)
+2026-12-09T09:53:59.5304387Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/audit_trail/backfill_local_sources.py:673: DeprecationWarning: The 'reconnect' argument is deprecated. Create a new connection if you want to reconnect.
+2026-12-09T09:53:59.5305098Z   conn.ping(reconnect=True)
+2026-12-09T09:53:59.7229632Z Tables at_local_picks and at_signal_outcomes ready.
+2026-12-09T09:53:59.7230138Z   [live_picks_tracker/pick_history] picks=0, outcomes=0
+2026-12-09T09:53:59.7230364Z   [live_picks_tracker/live_picks] picks=0, outcomes=0
+2026-12-09T09:53:59.7230576Z   [kimi_feb17/signals] picks=0, outcomes=0
+2026-12-09T09:53:59.7230788Z   [kimi_signal_tracker/tracked_signals] picks=0, outcomes=0
+2026-12-09T09:53:59.7231028Z   [kimi_riseoftheclaw/picks] picks=0, outcomes=0
+2026-12-09T09:53:59.7231235Z   [signal_recorder/signal_log] picks=0, outcomes=0
+2026-12-09T09:53:59.7231448Z   [signal_recorder/signal_outcomes] picks=0, outcomes=0
+2026-12-09T09:53:59.7231660Z   [opposite_day/opposite_picks] picks=0, outcomes=0
+2026-12-09T09:53:59.7231864Z   [coinglass/signals] picks=141725, outcomes=0
+2026-12-09T09:53:59.7232081Z   [meta_strategy/permutation_signals] picks=0, outcomes=0
+2026-12-09T09:53:59.7232293Z   [bundle_babies/bundle_trades] picks=0, outcomes=0
+2026-12-09T09:53:59.7232493Z   [alpha_engine] active: 2 picks, 0 outcomes
+2026-12-09T09:53:59.7232680Z   [alpha_engine] closed: 1965 picks, 3 outcomes
+2026-12-09T09:53:59.7233276Z   [mercury2] active: 2 picks, 0 outcomes
+2026-12-09T09:53:59.7233449Z   [mercury2] closed: 0 picks, 1 outcomes
+2026-12-09T09:53:59.7233626Z   [battleground] active: 1 picks, 0 outcomes
+2026-12-09T09:53:59.7233810Z   [battleground] closed: 1494 picks, 0 outcomes
+2026-12-09T09:53:59.7234014Z   [crypto_signal_engine] active: 1 picks, 0 outcomes
+2026-12-09T09:53:59.7234219Z   [crypto_signal_engine] closed: 88 picks, 0 outcomes
+2026-12-09T09:53:59.7234455Z   [ml_battleground_system_f_clawsofdoom] active: 10 picks, 0 outcomes
+2026-12-09T09:53:59.7234716Z   [ml_battleground_system_f_clawsofdoom] closed: 692 picks, 0 outcomes
+2026-12-09T09:53:59.7248688Z ##[warning]Post-commit backfill summary query unavailable ((2013, 'Lost connection to MySQL server during query (timed out)')); falling back to the information_schema estimate
+2026-12-09T09:53:59.7254056Z 
+2026-12-09T09:53:59.7254168Z === BACKFILL COMPLETE ===
+2026-12-09T09:53:59.7254346Z New picks inserted: 145980
+2026-12-09T09:53:59.7254560Z New outcomes inserted: 4
+2026-12-09T09:53:59.7254749Z Total at_local_picks: ~76326105 (information_schema estimate)
+2026-12-09T09:53:59.7255003Z Total at_signal_outcomes: ~49316 (information_schema estimate)
+2026-12-09T09:53:59.7443118Z ##[endgroup]
+2026-12-09T09:53:59.7443301Z at_signal_outcomes mirror: OK
+2026-12-09T09:53:59.7478063Z ##[group]Run git config user.name "github-actions[bot]"
+2026-12-09T09:53:59.7478334Z [36;1mgit config user.name "github-actions[bot]"[0m
+2026-12-09T09:53:59.7478591Z [36;1mgit config user.email "github-actions[bot]@users.noreply.github.com"[0m
+2026-12-09T09:53:59.7478892Z [36;1m# outcome_resolver_log.json was added to .gitignore by 94c208b8d (v6) as[0m
+2026-12-09T09:53:59.7479202Z [36;1m# a "live-state JSON" — but downstream dashboard readers need the committed[0m
+2026-12-09T09:53:59.7479487Z [36;1m# log for resolution stats. Use -f to override the ignore.[0m
+2026-12-09T09:53:59.7479911Z [36;1mgit add -f alpha_engine/data/outcome_resolver_log.json[0m
+2026-12-09T09:53:59.7480180Z [36;1m# closed_picks.json gitignored by 8bc9cf075 (1.9 MB live / 21 MB historical[0m
+2026-12-09T09:53:59.7480477Z [36;1m# bloat). Optional add so workflow doesn't fail when file is absent on[0m
+2026-12-09T09:53:59.7480827Z [36;1m# fresh runner checkout. See reports/2026-05-26_forward_validator_freeze_diagnosis.md.[0m
+2026-12-09T09:53:59.7481283Z [36;1mgit add -f alpha_engine/data/closed_picks.json 2>/dev/null || true[0m
+2026-12-09T09:53:59.7481553Z [36;1mgit add -f alpha_engine/data/active_picks.json 2>/dev/null || true[0m
+2026-12-09T09:53:59.7481832Z [36;1mgit add -f alpha_engine/data/expired_picks_archive.json 2>/dev/null || true[0m
+2026-12-09T09:53:59.7482116Z [36;1mgit add -f rapid_fire_data/closed_picks.json 2>/dev/null || true[0m
+2026-12-09T09:53:59.7482376Z [36;1mgit add -f rapid_fire_data/now_picks.json 2>/dev/null || true[0m
+2026-12-09T09:53:59.7482637Z [36;1mgit add -f quan_engine/data/active_signals.json 2>/dev/null || true[0m
+2026-12-09T09:53:59.7482901Z [36;1mgit add -f quan_engine/data/quan_engine.db 2>/dev/null || true[0m
+2026-12-09T09:53:59.7483180Z [36;1mgit add -f claude_gainer_ml/tracker/claude_live_picks.json 2>/dev/null || true[0m
+2026-12-09T09:53:59.7483440Z [36;1mif git diff --cached --quiet; then[0m
+2026-12-09T09:53:59.7483628Z [36;1m  echo "No changes to commit"[0m
+2026-12-09T09:53:59.7483785Z [36;1m  exit 0[0m
+2026-12-09T09:53:59.7483914Z [36;1mfi[0m
+2026-12-09T09:53:59.7484046Z [36;1mRESOLVED=$(python -c "[0m
+2026-12-09T09:53:59.7484198Z [36;1mimport json[0m
+2026-12-09T09:53:59.7484338Z [36;1mtry:[0m
+2026-12-09T09:53:59.7484516Z [36;1m    with open('alpha_engine/data/outcome_resolver_log.json') as f:[0m
+2026-12-09T09:53:59.7484737Z [36;1m        log = json.load(f)[0m
+2026-12-09T09:53:59.7484907Z [36;1m    last = log[-1] if log else {}[0m
+2026-12-09T09:53:59.7485094Z [36;1m    core = last.get('resolved_count', 0)[0m
+2026-12-09T09:53:59.7485290Z [36;1m    qe = last.get('quan_engine_resolved', 0)[0m
+2026-12-09T09:53:59.7485502Z [36;1m    rf = last.get('rapid_fire_closed_resolved', 0)[0m
+2026-12-09T09:53:59.7485719Z [36;1m    rfn = last.get('rapid_fire_now_resolved', 0)[0m
+2026-12-09T09:53:59.7485943Z [36;1m    cgml = last.get('claude_gainer_ml_resolved', 0)[0m
+2026-12-09T09:53:59.7486146Z [36;1m    total = core + qe + rf + rfn + cgml[0m
+2026-12-09T09:53:59.7486367Z [36;1m    print(f\"{total} picks (WR={last.get('win_rate', 0)}%)\")[0m
+2026-12-09T09:53:59.7486582Z [36;1mexcept: print('picks')[0m
+2026-12-09T09:53:59.7486732Z [36;1m")[0m
+2026-12-09T09:53:59.7486928Z [36;1mgit commit -m "auto: outcome resolver - resolved ${RESOLVED} [skip ci]"[0m
+2026-12-09T09:53:59.7487297Z [36;1mgit remote set-url origin "https://x-access-token:${TOKEN_FOR_PUSH}@github.com/${GITHUB_REPOSITORY}.git"[0m
+2026-12-09T09:53:59.7487600Z [36;1mbash .github/scripts/safe_push.sh[0m
+2026-12-09T09:53:59.7514844Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:53:59.7514997Z env:
+2026-12-09T09:53:59.7515232Z   AUDIT_DB_PASS: ***
+2026-12-09T09:53:59.7515416Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:53:59.7515674Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T09:53:59.7515918Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:53:59.7516279Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:53:59.7516506Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:53:59.7516739Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T09:53:59.7517041Z   TOKEN_FOR_PUSH: ***
+2026-12-09T09:53:59.7517187Z ##[endgroup]
+2026-12-09T09:54:00.3191697Z [main f383fabd] auto: outcome resolver - resolved 0 picks (WR=0%) [skip ci]
+2026-12-09T09:54:00.3192030Z  3 files changed, 28039 insertions(+), 69 deletions(-)
+2026-12-09T09:54:00.3412506Z   (remote URL updated with push token)
+2026-12-09T09:54:00.6490484Z   (token auth validated OK)
+2026-12-09T09:54:00.6554380Z   (shallow repo — deepening history for pull/rebase)
+2026-12-09T09:55:30.6651763Z   FATAL: deepen fetch timed out after 90s — shallow repo cannot rebase
+2026-12-09T09:55:30.6652124Z   Falling back to merge strategy (preserves commit, no rebase needed)
+2026-12-09T09:55:30.7035818Z === Push attempt 1/8 (budget 270s) ===
+2026-12-09T09:57:01.3311502Z Rebase failed or timed out, aborting rebase and trying merge strategy...
+2026-12-09T09:58:31.3425979Z WARNING: Merge pull also failed on attempt 1
+2026-12-09T09:58:31.9328376Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T09:58:31.9328736Z  * branch              main       -> FETCH_HEAD
+2026-12-09T09:58:31.9331748Z  + 247e087a...f15f334a main       -> origin/main  (forced update)
+2026-12-09T09:58:31.9359975Z no merge base with origin/main - replaying our commit on top of the remote tip
+2026-12-09T09:58:33.6034073Z   replayed 3 path(s) this job wrote onto the remote tip
+2026-12-09T09:58:33.7365688Z replayed commit on origin/main tip
+2026-12-09T09:58:36.2160570Z remote: 
+2026-12-09T09:58:36.2161237Z remote: GitHub found 164 vulnerabilities on eltonaguiar/findtorontoevents_antigravity.ca's default branch (2 critical, 51 high, 72 moderate, 39 low). To find out more, visit:        
+2026-12-09T09:58:36.2161861Z remote:      https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/security/dependabot        
+2026-12-09T09:58:36.2162153Z remote: 
+2026-12-09T09:58:36.2162363Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca.git
+2026-12-09T09:58:36.2162636Z    f15f334a..d7825bc3  HEAD -> main
+2026-12-09T09:58:36.2165307Z Pushed successfully on attempt 1
+2026-12-09T09:58:36.2201317Z ##[group]Run # CRYPTO per-class is advisory (a single-class drought shouldn't hard-fail the job)
+2026-12-09T09:58:36.2201731Z [36;1m# CRYPTO per-class is advisory (a single-class drought shouldn't hard-fail the job)[0m
+2026-12-09T09:58:36.2202165Z [36;1mpython tools/at_signal_outcomes_volume_check.py --asset-class CRYPTO || echo "::warning::CRYPTO insert-volume degraded (advisory)"[0m
+2026-12-09T09:58:36.2202559Z [36;1m# ALL-scope is the FATAL gate (no `||` — exit 1 turns the job RED)[0m
+2026-12-09T09:58:36.2202820Z [36;1mpython tools/at_signal_outcomes_volume_check.py[0m
+2026-12-09T09:58:36.2230603Z shell: /usr/bin/bash -e {0}
+2026-12-09T09:58:36.2230762Z env:
+2026-12-09T09:58:36.2231016Z   AUDIT_DB_PASS: ***
+2026-12-09T09:58:36.2231200Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:58:36.2231459Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T09:58:36.2231745Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:58:36.2231975Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:58:36.2232207Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T09:58:36.2232438Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T09:58:36.2232748Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:58:36.2233031Z   DB_STOCKS_HOST: mysql.50webs.com
+2026-12-09T09:58:36.2233199Z   DB_STOCKS_USER: ejaguiar1_stocks
+2026-12-09T09:58:36.2233384Z   DB_STOCKS_PASSWORD: ***
+2026-12-09T09:58:36.2233536Z   DB_STOCKS_NAME: ejaguiar1_stocks
+2026-12-09T09:58:36.2233694Z   DB_STOCKS_PORT: 3306
+2026-12-09T09:58:36.2233838Z ##[endgroup]
+2026-12-09T09:58:36.6353975Z # at_signal_outcomes volume check — scope=CRYPTO
+2026-12-09T09:58:36.6354380Z #   today_24h=361  median7d=10  ratio=36.100  -> GREEN
+2026-12-09T09:58:36.6354695Z #   complete-day window=[17, 26, 10, 9, 7, 7, 212]
+2026-12-09T09:58:36.8666186Z # at_signal_outcomes volume check — scope=ALL
+2026-12-09T09:58:36.8666485Z #   today_24h=395  median7d=51  ratio=7.745  -> GREEN
+2026-12-09T09:58:36.8667011Z #   complete-day window=[51, 84, 77, 16, 20, 45, 247]
+2026-12-09T09:58:36.8835325Z Post job cleanup.
+2026-12-09T09:58:36.9662495Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-9dd13e729c5b29af751ece6bc76a03cac23ed6720bf1814e1d4858a6eac75ef5, not saving cache.
+2026-12-09T09:58:36.9780591Z Post job cleanup.
+2026-12-09T09:58:37.0365773Z [command]/usr/bin/git version
+2026-12-09T09:58:37.0397924Z git version 2.56.1
+2026-12-09T09:58:37.0418336Z Temporarily overriding HOME='/home/runner/work/_temp/feb42bfd-4715-42a9-a392-4b5b77ea0c91' before making global git config changes
+2026-12-09T09:58:37.0419235Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T09:58:37.0421911Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T09:58:37.0448620Z Removing SSH command configuration
+2026-12-09T09:58:37.0452876Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T09:58:37.0481601Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T09:58:37.0760065Z Removing HTTP extra header
+2026-12-09T09:58:37.0764969Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T09:58:37.0813420Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T09:58:37.1099082Z Removing includeIf entries pointing to credentials config files
+2026-12-09T09:58:37.1106312Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T09:58:37.1135661Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T09:58:37.1136675Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T09:58:37.1137503Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T09:58:37.1138132Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T09:58:37.1142867Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T09:58:37.1164331Z /home/runner/work/_temp/git-credentials-f377b054-29da-4254-afeb-8897f5c1a447.config
+2026-12-09T09:58:37.1172542Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-f377b054\-29da\-4254\-afeb\-8897f5c1a447\.config
+2026-12-09T09:58:37.1206696Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T09:58:37.1231134Z /home/runner/work/_temp/git-credentials-f377b054-29da-4254-afeb-8897f5c1a447.config
+2026-12-09T09:58:37.1237943Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-f377b054\-29da\-4254\-afeb\-8897f5c1a447\.config
+2026-12-09T09:58:37.1267330Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T09:58:37.1288805Z /github/runner_temp/git-credentials-f377b054-29da-4254-afeb-8897f5c1a447.config
+2026-12-09T09:58:37.1292535Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-f377b054\-29da\-4254\-afeb\-8897f5c1a447\.config
+2026-12-09T09:58:37.1321287Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T09:58:37.1341536Z /github/runner_temp/git-credentials-f377b054-29da-4254-afeb-8897f5c1a447.config
+2026-12-09T09:58:37.1347295Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-f377b054\-29da\-4254\-afeb\-8897f5c1a447\.config
+2026-12-09T09:58:37.1378080Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T09:58:37.1664582Z Removing credentials config '/home/runner/work/_temp/git-credentials-f377b054-29da-4254-afeb-8897f5c1a447.config'
+2026-12-09T09:58:37.1792166Z Cleaning up orphan processes

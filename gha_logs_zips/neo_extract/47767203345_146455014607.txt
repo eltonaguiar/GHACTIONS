@@ -1,0 +1,184 @@
+2026-12-07T06:52:10.3342850Z Current runner version: '2.338.2'
+2026-12-07T06:52:10.3374021Z ##[group]Runner Image Provisioner
+2026-12-07T06:52:10.3375172Z Hosted Compute Agent
+2026-12-07T06:52:10.3375885Z Version: 20261111.635
+2026-12-07T06:52:10.3376730Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T06:52:10.3377823Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T06:52:10.3378601Z Worker ID: {ad0b1272-0de6-4baf-8beb-007085ff2337}
+2026-12-07T06:52:10.3379380Z Region: eastus
+2026-12-07T06:52:10.3379980Z Cloud: Azure
+2026-12-07T06:52:10.3380684Z ##[endgroup]
+2026-12-07T06:52:10.3382763Z ##[group]Operating System
+2026-12-07T06:52:10.3383673Z Ubuntu
+2026-12-07T06:52:10.3384294Z 26.04.1
+2026-12-07T06:52:10.3384956Z LTS
+2026-12-07T06:52:10.3385633Z ##[endgroup]
+2026-12-07T06:52:10.3386295Z ##[group]Runner Image
+2026-12-07T06:52:10.3387306Z Image: ubuntu-26.04
+2026-12-07T06:52:10.3388014Z Version: 20261129.15.1
+2026-12-07T06:52:10.3389858Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T06:52:10.3391827Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T06:52:10.3393025Z ##[endgroup]
+2026-12-07T06:52:10.3394652Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T06:52:10.3397335Z Contents: write
+2026-12-07T06:52:10.3398248Z Metadata: read
+2026-12-07T06:52:10.3398976Z PullRequests: read
+2026-12-07T06:52:10.3399773Z ##[endgroup]
+2026-12-07T06:52:10.3402513Z Secret source: Actions
+2026-12-07T06:52:10.3403702Z Cache mode: write
+2026-12-07T06:52:10.3404931Z Prepare workflow directory
+2026-12-07T06:52:10.3801698Z Prepare all required actions
+2026-12-07T06:52:10.3887408Z Getting action download info
+2026-12-07T06:52:10.5226495Z Download action repository 'actions/github-script@v8' (SHA:ed597411d8f924073f98dfc5c65a23a2325f34cd)
+2026-12-07T06:52:10.8174008Z Complete job name: cleanup
+2026-12-07T06:52:10.8968456Z ##[group]Run actions/github-script@v8
+2026-12-07T06:52:10.8969201Z with:
+2026-12-07T06:52:10.8982899Z   script: const defaultBranch = context.payload.repository.default_branch;
+const ageDaysInput = context.payload.inputs?.age_days || '45';
+const dryRunInput = context.payload.inputs?.dry_run || 'true';
+const ageDays = Number.parseInt(ageDaysInput, 10);
+const dryRun = dryRunInput === 'true';
+const now = Date.now();
+const msPerDay = 24 * 60 * 60 * 1000;
+
+if (!Number.isFinite(ageDays) || ageDays < 1) {
+  core.setFailed(`Invalid age_days input: ${ageDaysInput}`);
+  return;
+}
+
+const protectedNamePatterns = [
+  /^main$/i,
+  /^master$/i,
+  /^develop$/i,
+  /^dev$/i,
+  /^staging$/i,
+  /^production$/i,
+  /^prod$/i,
+  /^release\//i
+];
+
+const branches = await github.paginate(github.rest.repos.listBranches, {
+  owner: context.repo.owner,
+  repo: context.repo.repo,
+  per_page: 100
+});
+
+const skipped = [];
+const candidates = [];
+const deleted = [];
+
+for (const b of branches) {
+  const name = b.name;
+
+  if (name === defaultBranch) {
+    skipped.push(`${name}: default branch`);
+    continue;
+  }
+
+  if (b.protected) {
+    skipped.push(`${name}: protected branch`);
+    continue;
+  }
+
+  if (protectedNamePatterns.some((p) => p.test(name))) {
+    skipped.push(`${name}: reserved branch name`);
+    continue;
+  }
+
+  const openPrs = await github.rest.pulls.list({
+    owner: context.repo.owner,
+    repo: context.repo.repo,
+    state: 'open',
+    head: `${context.repo.owner}:${name}`,
+    per_page: 1
+  });
+
+  if (openPrs.data.length > 0) {
+    skipped.push(`${name}: has open PR`);
+    continue;
+  }
+
+  let cmp;
+  try {
+    cmp = await github.rest.repos.compareCommits({
+      owner: context.repo.owner,
+      repo: context.repo.repo,
+      base: defaultBranch,
+      head: name
+    });
+  } catch (e) {
+    // Unrelated histories (e.g. gh-pages) share no ancestor with
+    // main and can never be "merged"; skip instead of crashing.
+    skipped.push(`${name}: cannot compare to ${defaultBranch} (${e.message})`);
+    continue;
+  }
+
+  if (!(cmp.data.status === 'behind' || cmp.data.status === 'identical')) {
+    skipped.push(`${name}: not merged into ${defaultBranch} (${cmp.data.status})`);
+    continue;
+  }
+
+  const branchInfo = await github.rest.repos.getBranch({
+    owner: context.repo.owner,
+    repo: context.repo.repo,
+    branch: name
+  });
+
+  const commitDate = branchInfo.data.commit?.commit?.author?.date;
+  if (!commitDate) {
+    skipped.push(`${name}: missing commit timestamp`);
+    continue;
+  }
+
+  const age = Math.floor((now - Date.parse(commitDate)) / msPerDay);
+  if (age < ageDays) {
+    skipped.push(`${name}: age ${age}d < threshold ${ageDays}d`);
+    continue;
+  }
+
+  candidates.push({ name, age, commitDate });
+}
+
+for (const c of candidates) {
+  if (dryRun) {
+    continue;
+  }
+  await github.rest.git.deleteRef({
+    owner: context.repo.owner,
+    repo: context.repo.repo,
+    ref: `heads/${c.name}`
+  });
+  deleted.push(c.name);
+}
+
+const candidateLines = candidates
+  .sort((a, b) => b.age - a.age)
+  .map((c) => `- ${c.name} (${c.age}d, last commit ${c.commitDate})`)
+  .join('\n') || '- none';
+
+const deletedLines = deleted.map((n) => `- ${n}`).join('\n') || '- none';
+const skippedPreview = skipped.slice(0, 50).map((s) => `- ${s}`).join('\n') || '- none';
+
+core.summary
+  .addHeading('Stale Branch Cleanup Result')
+  .addRaw(`Mode: ${dryRun ? 'dry-run' : 'delete'}\n`)
+  .addRaw(`Threshold: ${ageDays} days\n\n`)
+  .addHeading('Candidates', 2)
+  .addRaw(`${candidateLines}\n\n`)
+  .addHeading('Deleted', 2)
+  .addRaw(`${deletedLines}\n\n`)
+  .addHeading('Skipped (first 50)', 2)
+  .addRaw(`${skippedPreview}\n`)
+  .write();
+
+core.notice(`stale-branch-cleanup mode=${dryRun ? 'dry-run' : 'delete'} candidates=${candidates.length} deleted=${deleted.length}`);
+
+2026-12-07T06:52:10.9000037Z   github-token: ***
+2026-12-07T06:52:10.9000422Z   debug: false
+2026-12-07T06:52:10.9000796Z   user-agent: actions/github-script
+2026-12-07T06:52:10.9001231Z   result-encoding: json
+2026-12-07T06:52:10.9001616Z   retries: 0
+2026-12-07T06:52:10.9002155Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-07T06:52:10.9002909Z ##[endgroup]
+2026-12-07T07:00:23.0498980Z ##[notice]stale-branch-cleanup mode=dry-run candidates=0 deleted=0
+2026-12-07T07:00:23.0750606Z Cleaning up orphan processes

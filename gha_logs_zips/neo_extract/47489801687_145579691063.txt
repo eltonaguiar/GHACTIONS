@@ -1,0 +1,902 @@
+2026-12-05T06:36:29.4847441Z Current runner version: '2.338.2'
+2026-12-05T06:36:29.4866818Z ##[group]Runner Image Provisioner
+2026-12-05T06:36:29.4867417Z Hosted Compute Agent
+2026-12-05T06:36:29.4867995Z Version: 20261111.635
+2026-12-05T06:36:29.4868385Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T06:36:29.4868814Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T06:36:29.4869308Z Worker ID: {1b875c8b-d04f-4050-b343-6aeab889301a}
+2026-12-05T06:36:29.4869738Z Region: northcentralus
+2026-12-05T06:36:29.4870111Z Cloud: Azure
+2026-12-05T06:36:29.4871473Z ##[endgroup]
+2026-12-05T06:36:29.4872687Z ##[group]Operating System
+2026-12-05T06:36:29.4873369Z Ubuntu
+2026-12-05T06:36:29.4873849Z 26.04.1
+2026-12-05T06:36:29.4874345Z LTS
+2026-12-05T06:36:29.4874821Z ##[endgroup]
+2026-12-05T06:36:29.4875308Z ##[group]Runner Image
+2026-12-05T06:36:29.4875947Z Image: ubuntu-26.04
+2026-12-05T06:36:29.4876529Z Version: 20261129.15.1
+2026-12-05T06:36:29.4877890Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T06:36:29.4879269Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T06:36:29.4880103Z ##[endgroup]
+2026-12-05T06:36:29.4880907Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T06:36:29.4882823Z Contents: write
+2026-12-05T06:36:29.4883296Z Metadata: read
+2026-12-05T06:36:29.4883828Z ##[endgroup]
+2026-12-05T06:36:29.4885501Z Secret source: Actions
+2026-12-05T06:36:29.4886112Z Cache mode: write
+2026-12-05T06:36:29.4886554Z Prepare workflow directory
+2026-12-05T06:36:29.5107944Z Prepare all required actions
+2026-12-05T06:36:29.5154696Z Getting action download info
+2026-12-05T06:36:29.7048379Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-05T06:36:29.7676194Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-05T06:36:29.8355065Z Download action repository 'actions/upload-artifact@v6' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-05T06:36:30.0002972Z Complete job name: research
+2026-12-05T06:36:30.0558708Z ##[group]Run actions/checkout@v6
+2026-12-05T06:36:30.0559223Z with:
+2026-12-05T06:36:30.0559486Z   fetch-depth: 1
+2026-12-05T06:36:30.0562045Z   token: ***
+2026-12-05T06:36:30.0562399Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-05T06:36:30.0562833Z   ssh-strict: true
+2026-12-05T06:36:30.0563114Z   ssh-user: git
+2026-12-05T06:36:30.0563396Z   persist-credentials: true
+2026-12-05T06:36:30.0563709Z   clean: true
+2026-12-05T06:36:30.0563993Z   sparse-checkout-cone-mode: true
+2026-12-05T06:36:30.0564330Z   fetch-tags: false
+2026-12-05T06:36:30.0564613Z   show-progress: true
+2026-12-05T06:36:30.0564902Z   lfs: false
+2026-12-05T06:36:30.0565180Z   submodules: false
+2026-12-05T06:36:30.0565473Z   set-safe-directory: true
+2026-12-05T06:36:30.0565798Z   allow-unsafe-pr-checkout: false
+2026-12-05T06:36:30.0566206Z ##[endgroup]
+2026-12-05T06:36:30.2453678Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-05T06:36:30.2455648Z ##[group]Getting Git version info
+2026-12-05T06:36:30.2456954Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-05T06:36:30.2458439Z [command]/usr/bin/git version
+2026-12-05T06:36:30.2458895Z git version 2.56.1
+2026-12-05T06:36:30.2460144Z ##[endgroup]
+2026-12-05T06:36:30.2463832Z Temporarily overriding HOME='/home/runner/work/_temp/69f7f650-e7de-46f7-bde4-a2b21ce44412' before making global git config changes
+2026-12-05T06:36:30.2465351Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T06:36:30.2466990Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-05T06:36:30.2490561Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-05T06:36:30.2492263Z ##[group]Determining repository object format
+2026-12-05T06:36:30.2494003Z ##[endgroup]
+2026-12-05T06:36:30.2496830Z ##[group]Initializing the repository
+2026-12-05T06:36:30.2498208Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-05T06:36:30.2574418Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T06:36:30.2575794Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T06:36:30.2576949Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T06:36:30.2578032Z hint: call:
+2026-12-05T06:36:30.2578308Z hint:
+2026-12-05T06:36:30.2578736Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T06:36:30.2579422Z hint:
+2026-12-05T06:36:30.2579956Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T06:36:30.2581062Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T06:36:30.2582204Z hint:
+2026-12-05T06:36:30.2582656Z hint: 	git branch -m <name>
+2026-12-05T06:36:30.2583217Z hint:
+2026-12-05T06:36:30.2584090Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T06:36:30.2585863Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-05T06:36:30.2591412Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-05T06:36:30.2632855Z ##[endgroup]
+2026-12-05T06:36:30.2635231Z ##[group]Disabling automatic garbage collection
+2026-12-05T06:36:30.2636088Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T06:36:30.2662252Z ##[endgroup]
+2026-12-05T06:36:30.2663224Z ##[group]Setting up auth
+2026-12-05T06:36:30.2663690Z Removing SSH command configuration
+2026-12-05T06:36:30.2666701Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T06:36:30.2694732Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T06:36:30.3032631Z Removing HTTP extra header
+2026-12-05T06:36:30.3037877Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T06:36:30.3066217Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T06:36:30.3301195Z Removing includeIf entries pointing to credentials config files
+2026-12-05T06:36:30.3305458Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T06:36:30.3338456Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T06:36:30.3636761Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T06:36:30.3686710Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config
+2026-12-05T06:36:30.3721678Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config
+2026-12-05T06:36:30.3749258Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config
+2026-12-05T06:36:30.3775007Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config
+2026-12-05T06:36:30.3799070Z ##[endgroup]
+2026-12-05T06:36:30.3799951Z ##[group]Fetching the repository
+2026-12-05T06:36:30.3804890Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a8c1bcc705a8d4da8870da8e1f123a4ae92c737d:refs/remotes/origin/main
+2026-12-05T06:36:45.9532493Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-05T06:36:45.9532999Z  * [new ref]           a8c1bcc705a8d4da8870da8e1f123a4ae92c737d -> origin/main
+2026-12-05T06:36:45.9540306Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-05T06:36:45.9563667Z   origin/main
+2026-12-05T06:36:45.9569987Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-05T06:36:45.9588782Z a8c1bcc705a8d4da8870da8e1f123a4ae92c737d
+2026-12-05T06:36:45.9592530Z ##[endgroup]
+2026-12-05T06:36:45.9592850Z ##[group]Determining the checkout info
+2026-12-05T06:36:45.9593614Z ##[endgroup]
+2026-12-05T06:36:45.9596402Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T06:36:45.9645444Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T06:36:45.9669104Z ##[group]Checking out the ref
+2026-12-05T06:36:45.9671858Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-05T06:36:46.9920680Z Updating files:  21% (11265/51210)
+2026-12-05T06:36:47.0417037Z Updating files:  22% (11267/51210)
+2026-12-05T06:36:47.0983271Z Updating files:  23% (11779/51210)
+2026-12-05T06:36:47.1465108Z Updating files:  24% (12291/51210)
+2026-12-05T06:36:47.1873150Z Updating files:  25% (12803/51210)
+2026-12-05T06:36:47.2966410Z Updating files:  26% (13315/51210)
+2026-12-05T06:36:47.3715886Z Updating files:  27% (13827/51210)
+2026-12-05T06:36:47.4029531Z Updating files:  28% (14339/51210)
+2026-12-05T06:36:47.6046160Z Updating files:  29% (14851/51210)
+2026-12-05T06:36:47.9870312Z Updating files:  30% (15363/51210)
+2026-12-05T06:36:47.9916520Z Updating files:  31% (15876/51210)
+2026-12-05T06:36:48.0183796Z Updating files:  31% (15960/51210)
+2026-12-05T06:36:48.0697559Z Updating files:  32% (16388/51210)
+2026-12-05T06:36:48.1483917Z Updating files:  33% (16900/51210)
+2026-12-05T06:36:48.1644616Z Updating files:  34% (17412/51210)
+2026-12-05T06:36:48.3798880Z Updating files:  35% (17924/51210)
+2026-12-05T06:36:48.4039742Z Updating files:  36% (18436/51210)
+2026-12-05T06:36:48.4397669Z Updating files:  37% (18948/51210)
+2026-12-05T06:36:48.4699044Z Updating files:  38% (19460/51210)
+2026-12-05T06:36:48.5076625Z Updating files:  39% (19972/51210)
+2026-12-05T06:36:48.5409180Z Updating files:  40% (20484/51210)
+2026-12-05T06:36:48.5662859Z Updating files:  41% (20997/51210)
+2026-12-05T06:36:48.5811321Z Updating files:  42% (21509/51210)
+2026-12-05T06:36:48.6166665Z Updating files:  43% (22021/51210)
+2026-12-05T06:36:48.6661891Z Updating files:  44% (22533/51210)
+2026-12-05T06:36:48.7115035Z Updating files:  45% (23045/51210)
+2026-12-05T06:36:48.7411626Z Updating files:  46% (23557/51210)
+2026-12-05T06:36:48.7679730Z Updating files:  47% (24069/51210)
+2026-12-05T06:36:48.7973644Z Updating files:  48% (24581/51210)
+2026-12-05T06:36:48.8261226Z Updating files:  49% (25093/51210)
+2026-12-05T06:36:48.8550511Z Updating files:  50% (25605/51210)
+2026-12-05T06:36:48.8852794Z Updating files:  51% (26118/51210)
+2026-12-05T06:36:48.9141355Z Updating files:  52% (26630/51210)
+2026-12-05T06:36:48.9450622Z Updating files:  53% (27142/51210)
+2026-12-05T06:36:48.9793394Z Updating files:  54% (27654/51210)
+2026-12-05T06:36:48.9915743Z Updating files:  55% (28166/51210)
+2026-12-05T06:36:49.0121922Z Updating files:  55% (28332/51210)
+2026-12-05T06:36:49.0413224Z Updating files:  56% (28678/51210)
+2026-12-05T06:36:49.0729299Z Updating files:  57% (29190/51210)
+2026-12-05T06:36:49.1048381Z Updating files:  58% (29702/51210)
+2026-12-05T06:36:49.1343040Z Updating files:  59% (30214/51210)
+2026-12-05T06:36:49.1636709Z Updating files:  60% (30726/51210)
+2026-12-05T06:36:49.1909220Z Updating files:  61% (31239/51210)
+2026-12-05T06:36:49.2206080Z Updating files:  62% (31751/51210)
+2026-12-05T06:36:49.2515581Z Updating files:  63% (32263/51210)
+2026-12-05T06:36:49.2791374Z Updating files:  64% (32775/51210)
+2026-12-05T06:36:49.2986392Z Updating files:  65% (33287/51210)
+2026-12-05T06:36:49.4038052Z Updating files:  66% (33799/51210)
+2026-12-05T06:36:49.5195804Z Updating files:  67% (34311/51210)
+2026-12-05T06:36:49.5556122Z Updating files:  68% (34823/51210)
+2026-12-05T06:36:49.5902052Z Updating files:  69% (35335/51210)
+2026-12-05T06:36:49.6182029Z Updating files:  70% (35847/51210)
+2026-12-05T06:36:49.6456026Z Updating files:  71% (36360/51210)
+2026-12-05T06:36:49.6619745Z Updating files:  72% (36872/51210)
+2026-12-05T06:36:49.6755352Z Updating files:  73% (37384/51210)
+2026-12-05T06:36:49.6887612Z Updating files:  74% (37896/51210)
+2026-12-05T06:36:49.7042777Z Updating files:  75% (38408/51210)
+2026-12-05T06:36:49.7173715Z Updating files:  76% (38920/51210)
+2026-12-05T06:36:49.8340031Z Updating files:  77% (39432/51210)
+2026-12-05T06:36:49.8699725Z Updating files:  78% (39944/51210)
+2026-12-05T06:36:49.9097277Z Updating files:  79% (40456/51210)
+2026-12-05T06:36:49.9364726Z Updating files:  80% (40968/51210)
+2026-12-05T06:36:49.9607321Z Updating files:  81% (41481/51210)
+2026-12-05T06:36:49.9788658Z Updating files:  82% (41993/51210)
+2026-12-05T06:36:49.9916281Z Updating files:  83% (42505/51210)
+2026-12-05T06:36:49.9983842Z Updating files:  83% (42854/51210)
+2026-12-05T06:36:50.0161867Z Updating files:  84% (43017/51210)
+2026-12-05T06:36:50.0333641Z Updating files:  85% (43529/51210)
+2026-12-05T06:36:50.0506818Z Updating files:  86% (44041/51210)
+2026-12-05T06:36:50.0739008Z Updating files:  87% (44553/51210)
+2026-12-05T06:36:50.0866616Z Updating files:  88% (45065/51210)
+2026-12-05T06:36:50.1234002Z Updating files:  89% (45577/51210)
+2026-12-05T06:36:50.1520866Z Updating files:  90% (46089/51210)
+2026-12-05T06:36:50.1753283Z Updating files:  91% (46602/51210)
+2026-12-05T06:36:50.1979707Z Updating files:  92% (47114/51210)
+2026-12-05T06:36:50.2331022Z Updating files:  93% (47626/51210)
+2026-12-05T06:36:50.2650086Z Updating files:  94% (48138/51210)
+2026-12-05T06:36:50.2953541Z Updating files:  95% (48650/51210)
+2026-12-05T06:36:50.3254910Z Updating files:  96% (49162/51210)
+2026-12-05T06:36:50.3529930Z Updating files:  97% (49674/51210)
+2026-12-05T06:36:50.3770223Z Updating files:  98% (50186/51210)
+2026-12-05T06:36:50.4190288Z Updating files:  99% (50698/51210)
+2026-12-05T06:36:50.4190597Z Updating files: 100% (51210/51210)
+2026-12-05T06:36:50.4190842Z Updating files: 100% (51210/51210), done.
+2026-12-05T06:36:50.4735897Z Switched to a new branch 'main'
+2026-12-05T06:36:50.4740335Z branch 'main' set up to track 'origin/main'.
+2026-12-05T06:36:50.4854450Z ##[endgroup]
+2026-12-05T06:36:50.4899735Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T06:36:50.4921409Z a8c1bcc705a8d4da8870da8e1f123a4ae92c737d
+2026-12-05T06:36:50.5159670Z ##[group]Run actions/setup-python@v6
+2026-12-05T06:36:50.5159838Z with:
+2026-12-05T06:36:50.5159979Z   python-version: 3.12
+2026-12-05T06:36:50.5160112Z   check-latest: false
+2026-12-05T06:36:50.5161448Z   token: ***
+2026-12-05T06:36:50.5161579Z   update-environment: true
+2026-12-05T06:36:50.5161722Z   allow-prereleases: false
+2026-12-05T06:36:50.5161863Z   freethreaded: false
+2026-12-05T06:36:50.5161993Z ##[endgroup]
+2026-12-05T06:36:50.6079982Z ##[group]Installed versions
+2026-12-05T06:36:50.6158303Z Successfully set up CPython (3.12.16)
+2026-12-05T06:36:50.6158882Z ##[endgroup]
+2026-12-05T06:36:50.6299343Z ##[group]Run python -m pip install --quiet pandas numpy yfinance pyyaml
+2026-12-05T06:36:50.6299687Z [36;1mpython -m pip install --quiet pandas numpy yfinance pyyaml[0m
+2026-12-05T06:36:50.6349936Z shell: /usr/bin/bash -e {0}
+2026-12-05T06:36:50.6350096Z env:
+2026-12-05T06:36:50.6350266Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:36:50.6350533Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T06:36:50.6350774Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:36:50.6351159Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:36:50.6351384Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:36:50.6351607Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T06:36:50.6351797Z ##[endgroup]
+2026-12-05T06:37:00.2198504Z ##[group]Run MISSING=""
+2026-12-05T06:37:00.2198702Z [36;1mMISSING=""[0m
+2026-12-05T06:37:00.2198888Z [36;1m[ -n "${DEEPSEEK_API:-}" ] || MISSING="$MISSING DEEPSEEK_API"[0m
+2026-12-05T06:37:00.2199131Z [36;1m[ -n "${CEREBRAS_API:-}" ] || MISSING="$MISSING CEREBRAS_API"[0m
+2026-12-05T06:37:00.2199379Z [36;1m[ -n "${X_AI_KEY:-}${X_AI_SECONDOP:-}" ] || MISSING="$MISSING X_AI_KEY"[0m
+2026-12-05T06:37:00.2199594Z [36;1mif [ -n "$MISSING" ]; then[0m
+2026-12-05T06:37:00.2199780Z [36;1m  echo "::warning::missing swarm engine keys:$MISSING"[0m
+2026-12-05T06:37:00.2200014Z [36;1m  echo "::warning::workflow will run with reduced engine pool"[0m
+2026-12-05T06:37:00.2200229Z [36;1mfi[0m
+2026-12-05T06:37:00.2228837Z shell: /usr/bin/bash -e {0}
+2026-12-05T06:37:00.2228995Z env:
+2026-12-05T06:37:00.2229152Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:37:00.2229404Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T06:37:00.2229691Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:37:00.2229914Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:37:00.2230135Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:37:00.2230358Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T06:37:00.2230542Z   DEEPSEEK_API: 
+2026-12-05T06:37:00.2230661Z   CEREBRAS_API: 
+2026-12-05T06:37:00.2230780Z   X_AI_KEY: 
+2026-12-05T06:37:00.2230891Z   X_AI_SECONDOP: 
+2026-12-05T06:37:00.2231010Z ##[endgroup]
+2026-12-05T06:37:00.2724516Z ##[warning]missing swarm engine keys: DEEPSEEK_API CEREBRAS_API X_AI_KEY
+2026-12-05T06:37:00.2729837Z ##[warning]workflow will run with reduced engine pool
+2026-12-05T06:37:00.2807524Z ##[group]Run set -e
+2026-12-05T06:37:00.2807916Z [36;1mset -e[0m
+2026-12-05T06:37:00.2808078Z [36;1mCLASS_INPUT="all"[0m
+2026-12-05T06:37:00.2808233Z [36;1mif [ "$CLASS_INPUT" = "all" ]; then[0m
+2026-12-05T06:37:00.2808445Z [36;1m  CLASSES="bond forex equity crypto etf futures commodity"[0m
+2026-12-05T06:37:00.2808642Z [36;1melse[0m
+2026-12-05T06:37:00.2808768Z [36;1m  CLASSES="$CLASS_INPUT"[0m
+2026-12-05T06:37:00.2808908Z [36;1mfi[0m
+2026-12-05T06:37:00.2809028Z [36;1mfor cls in $CLASSES; do[0m
+2026-12-05T06:37:00.2809203Z [36;1m  echo "::group::P1 + P2 + P5 — $cls"[0m
+2026-12-05T06:37:00.2809364Z [36;1m  # P1[0m
+2026-12-05T06:37:00.2809608Z [36;1m  python -m tools.research.fire_class_p1 --class "$cls" || echo "::warning::P1 failed for $cls"[0m
+2026-12-05T06:37:00.2809877Z [36;1m  # Build P2 briefing[0m
+2026-12-05T06:37:00.2810081Z [36;1m  python -m tools.research.build_p2_briefing --class "$cls" || true[0m
+2026-12-05T06:37:00.2810299Z [36;1m  # P2[0m
+2026-12-05T06:37:00.2810560Z [36;1m  python tools/swarm/swarm_run.py --config "tools/swarm/examples/research_${cls}_p2.yaml" || true[0m
+2026-12-05T06:37:00.2810838Z [36;1m  # First orchestrator run (P3+P4)[0m
+2026-12-05T06:37:00.2811082Z [36;1m  python -m tools.research.orchestrator --class "$cls" --enable-swarm || true[0m
+2026-12-05T06:37:00.2811325Z [36;1m  # P5 briefing from latest run[0m
+2026-12-05T06:37:00.2811563Z [36;1m  LATEST=$(ls -td "research/asset_class/${cls}/run_"* 2>/dev/null | head -1 || echo "")[0m
+2026-12-05T06:37:00.2811807Z [36;1m  if [ -n "$LATEST" ]; then[0m
+2026-12-05T06:37:00.2812050Z [36;1m    python -m tools.research.build_p5_briefing --class "$cls" --run "$LATEST" || true[0m
+2026-12-05T06:37:00.2812350Z [36;1m    cp "swarm_runs/briefing_research_${cls}_p5_$(basename "$LATEST").md" \[0m
+2026-12-05T06:37:00.2812624Z [36;1m       "swarm_runs/briefing_research_${cls}_p5_LATEST.md" || true[0m
+2026-12-05T06:37:00.2813104Z [36;1m    python tools/swarm/swarm_run.py --config "tools/swarm/examples/research_${cls}_p5.yaml" || true[0m
+2026-12-05T06:37:00.2813406Z [36;1m    # Re-run orchestrator picking up P5 swarm output[0m
+2026-12-05T06:37:00.2813672Z [36;1m    python -m tools.research.orchestrator --class "$cls" --enable-swarm || true[0m
+2026-12-05T06:37:00.2813898Z [36;1m  fi[0m
+2026-12-05T06:37:00.2814031Z [36;1m  echo "::endgroup::"[0m
+2026-12-05T06:37:00.2814169Z [36;1mdone[0m
+2026-12-05T06:37:00.2814302Z [36;1m# Refresh index after all classes[0m
+2026-12-05T06:37:00.2814487Z [36;1mpython -m tools.research.build_research_index[0m
+2026-12-05T06:37:00.2842537Z shell: /usr/bin/bash -e {0}
+2026-12-05T06:37:00.2842678Z env:
+2026-12-05T06:37:00.2842835Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:37:00.2843073Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T06:37:00.2843313Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:37:00.2843547Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:37:00.2843761Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:37:00.2843978Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T06:37:00.2844163Z   DEEPSEEK_API: 
+2026-12-05T06:37:00.2844282Z   CEREBRAS_API: 
+2026-12-05T06:37:00.2844399Z   X_AI_KEY: 
+2026-12-05T06:37:00.2844510Z   X_AI_SECONDOP: 
+2026-12-05T06:37:00.2844630Z   INCEPTION_AI_KEY: 
+2026-12-05T06:37:00.2844753Z ##[endgroup]
+2026-12-05T06:37:00.2906533Z ##[group]P1 + P2 + P5 — bond
+2026-12-05T06:37:00.3153923Z usage: fire_class_p1.py [-h] --class {commodity,crypto,equity,etf,futures}
+2026-12-05T06:37:00.3154295Z                         [--dry-run]
+2026-12-05T06:37:00.3154595Z fire_class_p1.py: error: argument --class: invalid choice: 'bond' (choose from commodity, crypto, equity, etf, futures)
+2026-12-05T06:37:00.3194375Z ##[warning]P1 failed for bond
+2026-12-05T06:37:06.2313421Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_bond_p2.md (6990 bytes)
+2026-12-05T06:37:06.2314072Z   verified: 9/20
+2026-12-05T06:37:06.2314303Z   weights:  {'deepseek': 0.5, 'inception': 0.0}
+2026-12-05T06:37:06.2912848Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:06.2913376Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:06.2913783Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:06.2914125Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:06.2914550Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:10.4891386Z P1: loaded 20 citations from research_bond_p1_20260511T185517Z (engines: cerebras, deepseek, inception)
+2026-12-05T06:37:10.4892069Z P1 verify: 9/20 URLs reachable (11 hallucinated). Engine weights: {'deepseek': 0.5, 'inception': 0.0}
+2026-12-05T06:37:10.4892693Z P2: loaded 14 candidate specs from research_bond_p2_20260511T185804Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:10.4893152Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:10.4893676Z P5: loaded 14 synthesis rows from research_bond_p5_20260511T192013Z (engines: cerebras, deepseek, xai, run_verdict=NO_EDGE)
+2026-12-05T06:37:10.4894066Z 
+2026-12-05T06:37:10.4894152Z Research run complete: BOND
+2026-12-05T06:37:10.4894366Z   verdict:        NO_EDGE
+2026-12-05T06:37:10.4894570Z   candidates:     14
+2026-12-05T06:37:10.4894837Z   backtested:     14
+2026-12-05T06:37:10.4895019Z   independent:    14
+2026-12-05T06:37:10.4895218Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:10.4895432Z   cost:           $0.00
+2026-12-05T06:37:10.4895614Z   wall:           3.9s
+2026-12-05T06:37:10.4896126Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/bond/run_2026-12-05T06-37-06Z
+2026-12-05T06:37:10.4897248Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/bond/run_2026-12-05T06-37-06Z/index.html
+2026-12-05T06:37:10.6022424Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_bond_p5_run_2026-12-05T06-37-06Z.md (12363 bytes)
+2026-12-05T06:37:10.6022877Z   candidates evidenced: 14
+2026-12-05T06:37:10.6513884Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:10.6514273Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:10.6514540Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:10.6514770Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:10.6518446Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:13.9660735Z P1: loaded 20 citations from research_bond_p1_20260511T185517Z (engines: cerebras, deepseek, inception)
+2026-12-05T06:37:13.9661271Z P1 verify: 9/20 URLs reachable (11 hallucinated). Engine weights: {'deepseek': 0.5, 'inception': 0.0}
+2026-12-05T06:37:13.9661654Z P2: loaded 14 candidate specs from research_bond_p2_20260511T185804Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:13.9661953Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:13.9662289Z P5: loaded 14 synthesis rows from research_bond_p5_20260511T192013Z (engines: cerebras, deepseek, xai, run_verdict=NO_EDGE)
+2026-12-05T06:37:13.9662542Z 
+2026-12-05T06:37:13.9662604Z Research run complete: BOND
+2026-12-05T06:37:13.9662750Z   verdict:        NO_EDGE
+2026-12-05T06:37:13.9662887Z   candidates:     14
+2026-12-05T06:37:13.9663014Z   backtested:     14
+2026-12-05T06:37:13.9663141Z   independent:    14
+2026-12-05T06:37:13.9663279Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:13.9663425Z   cost:           $0.00
+2026-12-05T06:37:13.9663551Z   wall:           3.1s
+2026-12-05T06:37:13.9664155Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/bond/run_2026-12-05T06-37-10Z
+2026-12-05T06:37:13.9664741Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/bond/run_2026-12-05T06-37-10Z/index.html
+2026-12-05T06:37:14.0473854Z ##[endgroup]
+2026-12-05T06:37:14.0474530Z ##[group]P1 + P2 + P5 — forex
+2026-12-05T06:37:14.0701344Z usage: fire_class_p1.py [-h] --class {commodity,crypto,equity,etf,futures}
+2026-12-05T06:37:14.0701670Z                         [--dry-run]
+2026-12-05T06:37:14.0701977Z fire_class_p1.py: error: argument --class: invalid choice: 'forex' (choose from commodity, crypto, equity, etf, futures)
+2026-12-05T06:37:14.0739478Z ##[warning]P1 failed for forex
+2026-12-05T06:37:16.4574383Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_forex_p2.md (6938 bytes)
+2026-12-05T06:37:16.4574815Z   verified: 8/20
+2026-12-05T06:37:16.4574978Z   weights:  {'deepseek': 0.0, 'xai': 0.0}
+2026-12-05T06:37:16.5119094Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:16.5119449Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:16.5119726Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:16.5119947Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:16.5120359Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:19.2324757Z P1: loaded 20 citations from research_forex_p1_20260511T190258Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:19.2325269Z P1 verify: 8/20 URLs reachable (12 hallucinated). Engine weights: {'deepseek': 0.0, 'xai': 0.0}
+2026-12-05T06:37:19.2325600Z P2: loaded 5 candidate specs from research_forex_p2_20260511T190431Z (engines: cerebras)
+2026-12-05T06:37:19.2325878Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:19.2326465Z P5: loaded 5 synthesis rows from research_forex_p5_20260511T193150Z (engines: cerebras, run_verdict=NO_EDGE)
+2026-12-05T06:37:19.2326687Z 
+2026-12-05T06:37:19.2326753Z Research run complete: FOREX
+2026-12-05T06:37:19.2326901Z   verdict:        NO_EDGE
+2026-12-05T06:37:19.2327035Z   candidates:     5
+2026-12-05T06:37:19.2327161Z   backtested:     5
+2026-12-05T06:37:19.2327282Z   independent:    5
+2026-12-05T06:37:19.2327419Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:19.2327563Z   cost:           $0.00
+2026-12-05T06:37:19.2327690Z   wall:           2.5s
+2026-12-05T06:37:19.2328229Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/forex/run_2026-12-05T06-37-16Z
+2026-12-05T06:37:19.2328802Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/forex/run_2026-12-05T06-37-16Z/index.html
+2026-12-05T06:37:19.3365954Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_forex_p5_run_2026-12-05T06-37-16Z.md (5725 bytes)
+2026-12-05T06:37:19.3366668Z   candidates evidenced: 5
+2026-12-05T06:37:19.3851066Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:19.3851544Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:19.3851938Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:19.3852280Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:19.3852842Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:21.5039363Z P1: loaded 20 citations from research_forex_p1_20260511T190258Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:21.5039973Z P1 verify: 8/20 URLs reachable (12 hallucinated). Engine weights: {'deepseek': 0.0, 'xai': 0.0}
+2026-12-05T06:37:21.5040482Z P2: loaded 5 candidate specs from research_forex_p2_20260511T190431Z (engines: cerebras)
+2026-12-05T06:37:21.5041223Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:21.5041689Z P5: loaded 5 synthesis rows from research_forex_p5_20260511T193150Z (engines: cerebras, run_verdict=NO_EDGE)
+2026-12-05T06:37:21.5041936Z 
+2026-12-05T06:37:21.5042006Z Research run complete: FOREX
+2026-12-05T06:37:21.5042156Z   verdict:        NO_EDGE
+2026-12-05T06:37:21.5042293Z   candidates:     5
+2026-12-05T06:37:21.5042419Z   backtested:     5
+2026-12-05T06:37:21.5042541Z   independent:    5
+2026-12-05T06:37:21.5042671Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:21.5042817Z   cost:           $0.00
+2026-12-05T06:37:21.5042942Z   wall:           1.9s
+2026-12-05T06:37:21.5043287Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/forex/run_2026-12-05T06-37-19Z
+2026-12-05T06:37:21.5043880Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/forex/run_2026-12-05T06-37-19Z/index.html
+2026-12-05T06:37:21.5884154Z ##[endgroup]
+2026-12-05T06:37:21.5885023Z ##[group]P1 + P2 + P5 — equity
+2026-12-05T06:37:21.6539371Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:21.6539755Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:21.6540012Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:21.6540230Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:21.6548470Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:21.6597625Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_equity_p1.md
+2026-12-05T06:37:21.6598384Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/tools/swarm/examples/research_equity_p1.yaml
+2026-12-05T06:37:21.6599287Z firing: python tools/swarm/swarm_run.py --config /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/tools/swarm/examples/research_equity_p1.yaml
+2026-12-05T06:37:21.6657125Z ##[warning]P1 failed for equity
+2026-12-05T06:37:25.6860487Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_equity_p2.md (10222 bytes)
+2026-12-05T06:37:25.6860887Z   verified: 14/30
+2026-12-05T06:37:25.6861063Z   weights:  {'cerebras': 1.0, 'deepseek': 0.0, 'xai': 0.0}
+2026-12-05T06:37:25.7397324Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:25.7397649Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:25.7398089Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:25.7398310Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:25.7398587Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:28.8547650Z P1: loaded 30 citations from research_equity_p1_20260511T191540Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:28.8548494Z P1 verify: 14/30 URLs reachable (16 hallucinated). Engine weights: {'cerebras': 1.0, 'deepseek': 0.0, 'xai': 0.0}
+2026-12-05T06:37:28.8549053Z P2: loaded 5 candidate specs from research_equity_p2_20260511T191637Z (engines: cerebras)
+2026-12-05T06:37:28.8549485Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:28.8549972Z P5: loaded 5 synthesis rows from research_equity_p5_20260511T193151Z (engines: cerebras, run_verdict=NO_EDGE)
+2026-12-05T06:37:28.8550315Z 
+2026-12-05T06:37:28.8550406Z Research run complete: EQUITY
+2026-12-05T06:37:28.8550625Z   verdict:        NO_EDGE
+2026-12-05T06:37:28.8550828Z   candidates:     5
+2026-12-05T06:37:28.8551009Z   backtested:     5
+2026-12-05T06:37:28.8551187Z   independent:    5
+2026-12-05T06:37:28.8551373Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:28.8551604Z   cost:           $0.00
+2026-12-05T06:37:28.8552036Z   wall:           2.8s
+2026-12-05T06:37:28.8552582Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/equity/run_2026-12-05T06-37-26Z
+2026-12-05T06:37:28.8553486Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/equity/run_2026-12-05T06-37-26Z/index.html
+2026-12-05T06:37:28.9605983Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_equity_p5_run_2026-12-05T06-37-26Z.md (5503 bytes)
+2026-12-05T06:37:28.9606851Z   candidates evidenced: 5
+2026-12-05T06:37:29.0084831Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:29.0085269Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:29.0085530Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:29.0085802Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:29.0088300Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:31.2488578Z P1: loaded 30 citations from research_equity_p1_20260511T191540Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:31.2489272Z P1 verify: 14/30 URLs reachable (16 hallucinated). Engine weights: {'cerebras': 1.0, 'deepseek': 0.0, 'xai': 0.0}
+2026-12-05T06:37:31.2489834Z P2: loaded 5 candidate specs from research_equity_p2_20260511T191637Z (engines: cerebras)
+2026-12-05T06:37:31.2490253Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:31.2490735Z P5: loaded 5 synthesis rows from research_equity_p5_20260511T193151Z (engines: cerebras, run_verdict=NO_EDGE)
+2026-12-05T06:37:31.2491086Z 
+2026-12-05T06:37:31.2491181Z Research run complete: EQUITY
+2026-12-05T06:37:31.2491399Z   verdict:        NO_EDGE
+2026-12-05T06:37:31.2491598Z   candidates:     5
+2026-12-05T06:37:31.2492123Z   backtested:     5
+2026-12-05T06:37:31.2492315Z   independent:    5
+2026-12-05T06:37:31.2492523Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:31.2492739Z   cost:           $0.00
+2026-12-05T06:37:31.2492929Z   wall:           2.0s
+2026-12-05T06:37:31.2493470Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/equity/run_2026-12-05T06-37-29Z
+2026-12-05T06:37:31.2494389Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/equity/run_2026-12-05T06-37-29Z/index.html
+2026-12-05T06:37:31.3309315Z ##[endgroup]
+2026-12-05T06:37:31.3310281Z ##[group]P1 + P2 + P5 — crypto
+2026-12-05T06:37:31.3958561Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:31.3959044Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:31.3959322Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:31.3959592Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:31.3959858Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:31.4018072Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_crypto_p1.md
+2026-12-05T06:37:31.4018908Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/tools/swarm/examples/research_crypto_p1.yaml
+2026-12-05T06:37:31.4019865Z firing: python tools/swarm/swarm_run.py --config /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/tools/swarm/examples/research_crypto_p1.yaml
+2026-12-05T06:37:31.4069624Z ##[warning]P1 failed for crypto
+2026-12-05T06:37:31.8001121Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_crypto_p2.md (10176 bytes)
+2026-12-05T06:37:31.8001515Z   verified: 15/20
+2026-12-05T06:37:31.8001922Z   weights:  {'deepseek': 1.0, 'xai': 0.5}
+2026-12-05T06:37:31.8570406Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:31.8570910Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:31.8571334Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:31.8571686Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:31.8572096Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:34.1578968Z P1: loaded 20 citations from research_crypto_p1_20260511T191543Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:34.1579623Z P1 verify: 15/20 URLs reachable (5 hallucinated). Engine weights: {'deepseek': 1.0, 'xai': 0.5}
+2026-12-05T06:37:34.1580196Z P2: loaded 16 candidate specs from research_crypto_p2_20260511T191638Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:34.1580681Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:34.1581276Z P5: loaded 16 synthesis rows from research_crypto_p5_20260511T193152Z (engines: cerebras, deepseek, xai, run_verdict=NO_EDGE)
+2026-12-05T06:37:34.1581670Z 
+2026-12-05T06:37:34.1581766Z Research run complete: CRYPTO
+2026-12-05T06:37:34.1581989Z   verdict:        NO_EDGE
+2026-12-05T06:37:34.1582194Z   candidates:     16
+2026-12-05T06:37:34.1582387Z   backtested:     16
+2026-12-05T06:37:34.1582576Z   independent:    16
+2026-12-05T06:37:34.1582786Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:34.1583003Z   cost:           $0.00
+2026-12-05T06:37:34.1583198Z   wall:           2.1s
+2026-12-05T06:37:34.1583761Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/crypto/run_2026-12-05T06-37-32Z
+2026-12-05T06:37:34.1584709Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/crypto/run_2026-12-05T06-37-32Z/index.html
+2026-12-05T06:37:34.2608936Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_crypto_p5_run_2026-12-05T06-37-32Z.md (15513 bytes)
+2026-12-05T06:37:34.2609395Z   candidates evidenced: 16
+2026-12-05T06:37:34.3099256Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:34.3099653Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:34.3099916Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:34.3100139Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:34.3108362Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:35.9898665Z P1: loaded 20 citations from research_crypto_p1_20260511T191543Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:35.9899291Z P1 verify: 15/20 URLs reachable (5 hallucinated). Engine weights: {'deepseek': 1.0, 'xai': 0.5}
+2026-12-05T06:37:35.9899919Z P2: loaded 16 candidate specs from research_crypto_p2_20260511T191638Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:35.9900398Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:35.9900888Z P5: loaded 16 synthesis rows from research_crypto_p5_20260511T193152Z (engines: cerebras, deepseek, xai, run_verdict=NO_EDGE)
+2026-12-05T06:37:35.9901148Z 
+2026-12-05T06:37:35.9901220Z Research run complete: CRYPTO
+2026-12-05T06:37:35.9901373Z   verdict:        NO_EDGE
+2026-12-05T06:37:35.9901508Z   candidates:     16
+2026-12-05T06:37:35.9901637Z   backtested:     16
+2026-12-05T06:37:35.9901767Z   independent:    16
+2026-12-05T06:37:35.9901906Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:35.9902059Z   cost:           $0.00
+2026-12-05T06:37:35.9902191Z   wall:           1.5s
+2026-12-05T06:37:35.9902543Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/crypto/run_2026-12-05T06-37-34Z
+2026-12-05T06:37:35.9903387Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/crypto/run_2026-12-05T06-37-34Z/index.html
+2026-12-05T06:37:36.0725448Z ##[endgroup]
+2026-12-05T06:37:36.0726279Z ##[group]P1 + P2 + P5 — etf
+2026-12-05T06:37:36.1412539Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:36.1412938Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:36.1413207Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:36.1413436Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:36.1418483Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:36.1480845Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_etf_p1.md
+2026-12-05T06:37:36.1481378Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/tools/swarm/examples/research_etf_p1.yaml
+2026-12-05T06:37:36.1482024Z firing: python tools/swarm/swarm_run.py --config /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/tools/swarm/examples/research_etf_p1.yaml
+2026-12-05T06:37:36.1567272Z ##[warning]P1 failed for etf
+2026-12-05T06:37:37.2590639Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_etf_p2.md (5781 bytes)
+2026-12-05T06:37:37.2591260Z   verified: 6/20
+2026-12-05T06:37:37.2591466Z   weights:  {'deepseek': 0.0, 'xai': 0.0}
+2026-12-05T06:37:37.3152114Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:37.3152630Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:37.3153034Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:37.3153385Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:37.3154231Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:39.3515288Z P1: loaded 20 citations from research_etf_p1_20260511T191546Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:39.3515921Z P1 verify: 6/20 URLs reachable (14 hallucinated). Engine weights: {'deepseek': 0.0, 'xai': 0.0}
+2026-12-05T06:37:39.3516441Z P2: loaded 5 candidate specs from research_etf_p2_20260511T191639Z (engines: cerebras)
+2026-12-05T06:37:39.3516870Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:39.3517332Z P5: loaded 5 synthesis rows from research_etf_p5_20260511T193153Z (engines: cerebras, run_verdict=MIXED)
+2026-12-05T06:37:39.3517680Z 
+2026-12-05T06:37:39.3517932Z Research run complete: ETF
+2026-12-05T06:37:39.3518143Z   verdict:        MIXED
+2026-12-05T06:37:39.3518343Z   candidates:     5
+2026-12-05T06:37:39.3518536Z   backtested:     5
+2026-12-05T06:37:39.3518732Z   independent:    5
+2026-12-05T06:37:39.3518939Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:39.3519189Z   cost:           $0.00
+2026-12-05T06:37:39.3519392Z   wall:           1.8s
+2026-12-05T06:37:39.3519937Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/etf/run_2026-12-05T06-37-37Z
+2026-12-05T06:37:39.3520875Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/etf/run_2026-12-05T06-37-37Z/index.html
+2026-12-05T06:37:39.4624118Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_etf_p5_run_2026-12-05T06-37-37Z.md (6782 bytes)
+2026-12-05T06:37:39.4624826Z   candidates evidenced: 5
+2026-12-05T06:37:39.5130559Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:39.5131109Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:39.5131529Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:39.5132295Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:39.5132700Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:41.9166236Z P1: loaded 20 citations from research_etf_p1_20260511T191546Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:41.9166871Z P1 verify: 6/20 URLs reachable (14 hallucinated). Engine weights: {'deepseek': 0.0, 'xai': 0.0}
+2026-12-05T06:37:41.9167381Z P2: loaded 5 candidate specs from research_etf_p2_20260511T191639Z (engines: cerebras)
+2026-12-05T06:37:41.9168006Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:41.9168484Z P5: loaded 5 synthesis rows from research_etf_p5_20260511T193153Z (engines: cerebras, run_verdict=MIXED)
+2026-12-05T06:37:41.9168813Z 
+2026-12-05T06:37:41.9168905Z Research run complete: ETF
+2026-12-05T06:37:41.9169115Z   verdict:        MIXED
+2026-12-05T06:37:41.9169309Z   candidates:     5
+2026-12-05T06:37:41.9169490Z   backtested:     5
+2026-12-05T06:37:41.9169705Z   independent:    5
+2026-12-05T06:37:41.9169906Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:41.9170119Z   cost:           $0.00
+2026-12-05T06:37:41.9170300Z   wall:           2.2s
+2026-12-05T06:37:41.9170851Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/etf/run_2026-12-05T06-37-39Z
+2026-12-05T06:37:41.9171774Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/etf/run_2026-12-05T06-37-39Z/index.html
+2026-12-05T06:37:41.9965770Z ##[endgroup]
+2026-12-05T06:37:41.9966674Z ##[group]P1 + P2 + P5 — futures
+2026-12-05T06:37:42.0621479Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:42.0622044Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:42.0622455Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:42.0623232Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:42.0623654Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:42.0684397Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_futures_p1.md
+2026-12-05T06:37:42.0685008Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/tools/swarm/examples/research_futures_p1.yaml
+2026-12-05T06:37:42.0685615Z firing: python tools/swarm/swarm_run.py --config /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/tools/swarm/examples/research_futures_p1.yaml
+2026-12-05T06:37:42.0736646Z ##[warning]P1 failed for futures
+2026-12-05T06:37:42.8443603Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_futures_p2.md (7011 bytes)
+2026-12-05T06:37:42.8444005Z   verified: 8/20
+2026-12-05T06:37:42.8444154Z   weights:  {'deepseek': 0.0, 'xai': 0.5}
+2026-12-05T06:37:42.8985880Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:42.8986411Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:42.8986840Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:42.8987178Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:42.8987604Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:45.4156705Z P1: loaded 20 citations from research_futures_p1_20260511T191553Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:45.4157352Z P1 verify: 8/20 URLs reachable (12 hallucinated). Engine weights: {'deepseek': 0.0, 'xai': 0.5}
+2026-12-05T06:37:45.4158048Z P2: loaded 10 candidate specs from research_futures_p2_20260511T191640Z (engines: cerebras, xai)
+2026-12-05T06:37:45.4158508Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:45.4159338Z P5: loaded 10 synthesis rows from research_futures_p5_20260511T193154Z (engines: cerebras, xai, run_verdict=NO_EDGE)
+2026-12-05T06:37:45.4159718Z 
+2026-12-05T06:37:45.4159817Z Research run complete: FUTURES
+2026-12-05T06:37:45.4160045Z   verdict:        NO_EDGE
+2026-12-05T06:37:45.4160247Z   candidates:     10
+2026-12-05T06:37:45.4160437Z   backtested:     10
+2026-12-05T06:37:45.4160627Z   independent:    10
+2026-12-05T06:37:45.4160831Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:45.4161058Z   cost:           $0.00
+2026-12-05T06:37:45.4161260Z   wall:           2.3s
+2026-12-05T06:37:45.4161821Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/futures/run_2026-12-05T06-37-43Z
+2026-12-05T06:37:45.4162794Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/futures/run_2026-12-05T06-37-43Z/index.html
+2026-12-05T06:37:45.5222560Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_futures_p5_run_2026-12-05T06-37-43Z.md (10129 bytes)
+2026-12-05T06:37:45.5223308Z   candidates evidenced: 10
+2026-12-05T06:37:45.5721301Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:45.5721698Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:45.5721981Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:45.5722217Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:45.5722501Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:49.3198118Z P1: loaded 20 citations from research_futures_p1_20260511T191553Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:49.3198621Z P1 verify: 8/20 URLs reachable (12 hallucinated). Engine weights: {'deepseek': 0.0, 'xai': 0.5}
+2026-12-05T06:37:49.3198967Z P2: loaded 10 candidate specs from research_futures_p2_20260511T191640Z (engines: cerebras, xai)
+2026-12-05T06:37:49.3199539Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:49.3199864Z P5: loaded 10 synthesis rows from research_futures_p5_20260511T193154Z (engines: cerebras, xai, run_verdict=NO_EDGE)
+2026-12-05T06:37:49.3200099Z 
+2026-12-05T06:37:49.3200165Z Research run complete: FUTURES
+2026-12-05T06:37:49.3200315Z   verdict:        NO_EDGE
+2026-12-05T06:37:49.3200458Z   candidates:     10
+2026-12-05T06:37:49.3200587Z   backtested:     10
+2026-12-05T06:37:49.3200712Z   independent:    10
+2026-12-05T06:37:49.3200847Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:49.3200991Z   cost:           $0.00
+2026-12-05T06:37:49.3201118Z   wall:           3.5s
+2026-12-05T06:37:49.3201470Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/futures/run_2026-12-05T06-37-45Z
+2026-12-05T06:37:49.3202052Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/futures/run_2026-12-05T06-37-45Z/index.html
+2026-12-05T06:37:49.3947896Z ##[endgroup]
+2026-12-05T06:37:49.3948873Z ##[group]P1 + P2 + P5 — commodity
+2026-12-05T06:37:49.4582065Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:49.4582617Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:49.4583307Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:49.4583606Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:49.4583828Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:49.4636585Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_commodity_p1.md
+2026-12-05T06:37:49.4637400Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/tools/swarm/examples/research_commodity_p1.yaml
+2026-12-05T06:37:49.4638862Z firing: python tools/swarm/swarm_run.py --config /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/tools/swarm/examples/research_commodity_p1.yaml
+2026-12-05T06:37:49.4696216Z ##[warning]P1 failed for commodity
+2026-12-05T06:37:51.3738556Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_commodity_p2.md (5476 bytes)
+2026-12-05T06:37:51.3738959Z   verified: 6/20
+2026-12-05T06:37:51.3739104Z   weights:  {'deepseek': 0.5, 'xai': 0.0}
+2026-12-05T06:37:51.4277333Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:51.4278014Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:51.4278430Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:51.4278769Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:51.4279157Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:53.6790456Z P1: loaded 20 citations from research_commodity_p1_20260511T191556Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:53.6790878Z P1 verify: 6/20 URLs reachable (14 hallucinated). Engine weights: {'deepseek': 0.5, 'xai': 0.0}
+2026-12-05T06:37:53.6791247Z P2: loaded 10 candidate specs from research_commodity_p2_20260511T191641Z (engines: cerebras, deepseek)
+2026-12-05T06:37:53.6791548Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:53.6791876Z P5: loaded 10 synthesis rows from research_commodity_p5_20260511T193155Z (engines: cerebras, deepseek, run_verdict=NO_EDGE)
+2026-12-05T06:37:53.6792121Z 
+2026-12-05T06:37:53.6792191Z Research run complete: COMMODITY
+2026-12-05T06:37:53.6792344Z   verdict:        NO_EDGE
+2026-12-05T06:37:53.6792477Z   candidates:     10
+2026-12-05T06:37:53.6792601Z   backtested:     10
+2026-12-05T06:37:53.6792732Z   independent:    10
+2026-12-05T06:37:53.6792864Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:53.6793265Z   cost:           $0.00
+2026-12-05T06:37:53.6793399Z   wall:           2.0s
+2026-12-05T06:37:53.6793752Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/commodity/run_2026-12-05T06-37-51Z
+2026-12-05T06:37:53.6794334Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/commodity/run_2026-12-05T06-37-51Z/index.html
+2026-12-05T06:37:53.7800237Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/swarm_runs/briefing_research_commodity_p5_run_2026-12-05T06-37-51Z.md (8717 bytes)
+2026-12-05T06:37:53.7800706Z   candidates evidenced: 10
+2026-12-05T06:37:53.8269978Z [swarm-run] SKIP cerebras: no API key in env (checked ['CEREBRAS_API_KEY'])
+2026-12-05T06:37:53.8270496Z [swarm-run] SKIP deepseek: no API key in env (checked ['DEEPSEEK_API_KEY'])
+2026-12-05T06:37:53.8270906Z [swarm-run] SKIP xai: no API key in env (checked ['XAI_API_KEY'])
+2026-12-05T06:37:53.8271298Z [swarm-run] all engines skipped; nothing to run.
+2026-12-05T06:37:53.8271693Z [swarm-run] skipped 3 engine(s) due to missing keys: ['cerebras', 'deepseek', 'xai']
+2026-12-05T06:37:56.5345951Z P1: loaded 20 citations from research_commodity_p1_20260511T191556Z (engines: cerebras, deepseek, xai)
+2026-12-05T06:37:56.5346386Z P1 verify: 6/20 URLs reachable (14 hallucinated). Engine weights: {'deepseek': 0.5, 'xai': 0.0}
+2026-12-05T06:37:56.5346750Z P2: loaded 10 candidate specs from research_commodity_p2_20260511T191641Z (engines: cerebras, deepseek)
+2026-12-05T06:37:56.5347048Z v3b: pydantic unavailable; skipping SignalSpec validation
+2026-12-05T06:37:56.5347376Z P5: loaded 10 synthesis rows from research_commodity_p5_20260511T193155Z (engines: cerebras, deepseek, run_verdict=NO_EDGE)
+2026-12-05T06:37:56.5347623Z 
+2026-12-05T06:37:56.5347692Z Research run complete: COMMODITY
+2026-12-05T06:37:56.5348050Z   verdict:        NO_EDGE
+2026-12-05T06:37:56.5348216Z   candidates:     10
+2026-12-05T06:37:56.5348583Z   backtested:     10
+2026-12-05T06:37:56.5348709Z   independent:    10
+2026-12-05T06:37:56.5348846Z   v3b validated:  0 (rejected 0)
+2026-12-05T06:37:56.5348988Z   cost:           $0.00
+2026-12-05T06:37:56.5349110Z   wall:           2.5s
+2026-12-05T06:37:56.5349462Z   artifacts:      /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/commodity/run_2026-12-05T06-37-54Z
+2026-12-05T06:37:56.5350053Z   index.html:     /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/research/asset_class/commodity/run_2026-12-05T06-37-54Z/index.html
+2026-12-05T06:37:56.6152507Z ##[endgroup]
+2026-12-05T06:37:56.6636920Z wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/audit_dashboard/research_index.html — 460 runs across 7 classes
+2026-12-05T06:37:56.6711340Z ##[group]Run set -e
+2026-12-05T06:37:56.6711523Z [36;1mset -e[0m
+2026-12-05T06:37:56.6711685Z [36;1mgit config user.name "github-actions[bot]"[0m
+2026-12-05T06:37:56.6711934Z [36;1mgit config user.email "github-actions[bot]@users.noreply.github.com"[0m
+2026-12-05T06:37:56.6712405Z [36;1mgit add research/ swarm_runs/research_*_p1_* swarm_runs/research_*_p2_* swarm_runs/research_*_p5_* swarm_runs/briefing_research_*.md audit_dashboard/research_index.html 2>/dev/null || true[0m
+2026-12-05T06:37:56.6712824Z [36;1mif git diff --cached --quiet; then[0m
+2026-12-05T06:37:56.6713004Z [36;1m  echo "no research changes to commit"[0m
+2026-12-05T06:37:56.6713165Z [36;1m  exit 0[0m
+2026-12-05T06:37:56.6713280Z [36;1mfi[0m
+2026-12-05T06:37:56.6713499Z [36;1mgit commit -m "chore(research): weekly orchestrator refresh $(date -u +%Y-%m-%d) [skip ci]"[0m
+2026-12-05T06:37:56.6713838Z [36;1m# Was a hand-rolled bare-push / pull --rebase --autostash retry loop. The[0m
+2026-12-05T06:37:56.6714160Z [36;1m# rebase needs history the shallow checkout does not have, so it blocks until[0m
+2026-12-05T06:37:56.6714565Z [36;1m# the job timeout cancels the run. safe_push.sh exists for exactly this case.[0m
+2026-12-05T06:37:56.6714804Z [36;1mbash .github/scripts/safe_push.sh[0m
+2026-12-05T06:37:56.6742090Z shell: /usr/bin/bash -e {0}
+2026-12-05T06:37:56.6742230Z env:
+2026-12-05T06:37:56.6742383Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:37:56.6742624Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T06:37:56.6742858Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:37:56.6743072Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:37:56.6743284Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:37:56.6743501Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T06:37:56.6743682Z ##[endgroup]
+2026-12-05T06:37:57.1191264Z [main ecd64df1] chore(research): weekly orchestrator refresh 2026-12-05 [skip ci]
+2026-12-05T06:37:57.1191718Z  113 files changed, 25026 insertions(+), 65 deletions(-)
+2026-12-05T06:37:57.1192039Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-06Z/_summary.json
+2026-12-05T06:37:57.1192347Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-06Z/index.html
+2026-12-05T06:37:57.1192665Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-06Z/p1_literature.json
+2026-12-05T06:37:57.1192982Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-06Z/p2_candidates.json
+2026-12-05T06:37:57.1193292Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-06Z/p3_backtest.json
+2026-12-05T06:37:57.1193598Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-06Z/p4_cross_test.json
+2026-12-05T06:37:57.1193905Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-06Z/p5_synthesis.md
+2026-12-05T06:37:57.1194208Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-10Z/_summary.json
+2026-12-05T06:37:57.1194498Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-10Z/index.html
+2026-12-05T06:37:57.1194799Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-10Z/p1_literature.json
+2026-12-05T06:37:57.1195106Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-10Z/p2_candidates.json
+2026-12-05T06:37:57.1195409Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-10Z/p3_backtest.json
+2026-12-05T06:37:57.1195713Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-10Z/p4_cross_test.json
+2026-12-05T06:37:57.1196016Z  create mode 100644 research/asset_class/bond/run_2026-12-05T06-37-10Z/p5_synthesis.md
+2026-12-05T06:37:57.1196326Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-51Z/_summary.json
+2026-12-05T06:37:57.1196628Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-51Z/index.html
+2026-12-05T06:37:57.1197196Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-51Z/p1_literature.json
+2026-12-05T06:37:57.1197559Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-51Z/p2_candidates.json
+2026-12-05T06:37:57.1198085Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-51Z/p3_backtest.json
+2026-12-05T06:37:57.1198471Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-51Z/p4_cross_test.json
+2026-12-05T06:37:57.1198858Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-51Z/p5_synthesis.md
+2026-12-05T06:37:57.1199178Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-54Z/_summary.json
+2026-12-05T06:37:57.1199504Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-54Z/index.html
+2026-12-05T06:37:57.1199889Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-54Z/p1_literature.json
+2026-12-05T06:37:57.1200323Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-54Z/p2_candidates.json
+2026-12-05T06:37:57.1200794Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-54Z/p3_backtest.json
+2026-12-05T06:37:57.1201428Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-54Z/p4_cross_test.json
+2026-12-05T06:37:57.1201888Z  create mode 100644 research/asset_class/commodity/run_2026-12-05T06-37-54Z/p5_synthesis.md
+2026-12-05T06:37:57.1202343Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-32Z/_summary.json
+2026-12-05T06:37:57.1202821Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-32Z/index.html
+2026-12-05T06:37:57.1203353Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-32Z/p1_literature.json
+2026-12-05T06:37:57.1203818Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-32Z/p2_candidates.json
+2026-12-05T06:37:57.1204271Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-32Z/p3_backtest.json
+2026-12-05T06:37:57.1204731Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-32Z/p4_cross_test.json
+2026-12-05T06:37:57.1205217Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-32Z/p5_synthesis.md
+2026-12-05T06:37:57.1205662Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-34Z/_summary.json
+2026-12-05T06:37:57.1205959Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-34Z/index.html
+2026-12-05T06:37:57.1206264Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-34Z/p1_literature.json
+2026-12-05T06:37:57.1206585Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-34Z/p2_candidates.json
+2026-12-05T06:37:57.1206899Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-34Z/p3_backtest.json
+2026-12-05T06:37:57.1207240Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-34Z/p4_cross_test.json
+2026-12-05T06:37:57.1207586Z  create mode 100644 research/asset_class/crypto/run_2026-12-05T06-37-34Z/p5_synthesis.md
+2026-12-05T06:37:57.1208183Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-26Z/_summary.json
+2026-12-05T06:37:57.1208532Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-26Z/index.html
+2026-12-05T06:37:57.1208835Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-26Z/p1_literature.json
+2026-12-05T06:37:57.1209154Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-26Z/p2_candidates.json
+2026-12-05T06:37:57.1209465Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-26Z/p3_backtest.json
+2026-12-05T06:37:57.1209780Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-26Z/p4_cross_test.json
+2026-12-05T06:37:57.1210093Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-26Z/p5_synthesis.md
+2026-12-05T06:37:57.1210397Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-29Z/_summary.json
+2026-12-05T06:37:57.1210827Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-29Z/index.html
+2026-12-05T06:37:57.1211130Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-29Z/p1_literature.json
+2026-12-05T06:37:57.1211454Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-29Z/p2_candidates.json
+2026-12-05T06:37:57.1211770Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-29Z/p3_backtest.json
+2026-12-05T06:37:57.1212081Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-29Z/p4_cross_test.json
+2026-12-05T06:37:57.1212395Z  create mode 100644 research/asset_class/equity/run_2026-12-05T06-37-29Z/p5_synthesis.md
+2026-12-05T06:37:57.1212690Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-37Z/_summary.json
+2026-12-05T06:37:57.1212978Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-37Z/index.html
+2026-12-05T06:37:57.1213270Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-37Z/p1_literature.json
+2026-12-05T06:37:57.1213574Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-37Z/p2_candidates.json
+2026-12-05T06:37:57.1213971Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-37Z/p3_backtest.json
+2026-12-05T06:37:57.1214273Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-37Z/p4_cross_test.json
+2026-12-05T06:37:57.1214568Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-37Z/p5_synthesis.md
+2026-12-05T06:37:57.1215036Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-39Z/_summary.json
+2026-12-05T06:37:57.1215352Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-39Z/index.html
+2026-12-05T06:37:57.1215648Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-39Z/p1_literature.json
+2026-12-05T06:37:57.1215946Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-39Z/p2_candidates.json
+2026-12-05T06:37:57.1216247Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-39Z/p3_backtest.json
+2026-12-05T06:37:57.1216555Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-39Z/p4_cross_test.json
+2026-12-05T06:37:57.1216855Z  create mode 100644 research/asset_class/etf/run_2026-12-05T06-37-39Z/p5_synthesis.md
+2026-12-05T06:37:57.1217147Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-16Z/_summary.json
+2026-12-05T06:37:57.1217436Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-16Z/index.html
+2026-12-05T06:37:57.1217909Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-16Z/p1_literature.json
+2026-12-05T06:37:57.1218225Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-16Z/p2_candidates.json
+2026-12-05T06:37:57.1218533Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-16Z/p3_backtest.json
+2026-12-05T06:37:57.1218842Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-16Z/p4_cross_test.json
+2026-12-05T06:37:57.1219148Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-16Z/p5_synthesis.md
+2026-12-05T06:37:57.1219444Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-19Z/_summary.json
+2026-12-05T06:37:57.1219749Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-19Z/index.html
+2026-12-05T06:37:57.1220047Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-19Z/p1_literature.json
+2026-12-05T06:37:57.1220367Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-19Z/p2_candidates.json
+2026-12-05T06:37:57.1220677Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-19Z/p3_backtest.json
+2026-12-05T06:37:57.1220982Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-19Z/p4_cross_test.json
+2026-12-05T06:37:57.1221311Z  create mode 100644 research/asset_class/forex/run_2026-12-05T06-37-19Z/p5_synthesis.md
+2026-12-05T06:37:57.1221615Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-43Z/_summary.json
+2026-12-05T06:37:57.1222031Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-43Z/index.html
+2026-12-05T06:37:57.1222340Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-43Z/p1_literature.json
+2026-12-05T06:37:57.1222664Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-43Z/p2_candidates.json
+2026-12-05T06:37:57.1222980Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-43Z/p3_backtest.json
+2026-12-05T06:37:57.1223297Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-43Z/p4_cross_test.json
+2026-12-05T06:37:57.1223611Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-43Z/p5_synthesis.md
+2026-12-05T06:37:57.1223917Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-45Z/_summary.json
+2026-12-05T06:37:57.1224222Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-45Z/index.html
+2026-12-05T06:37:57.1224530Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-45Z/p1_literature.json
+2026-12-05T06:37:57.1224860Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-45Z/p2_candidates.json
+2026-12-05T06:37:57.1225271Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-45Z/p3_backtest.json
+2026-12-05T06:37:57.1225586Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-45Z/p4_cross_test.json
+2026-12-05T06:37:57.1225900Z  create mode 100644 research/asset_class/futures/run_2026-12-05T06-37-45Z/p5_synthesis.md
+2026-12-05T06:37:57.1226201Z  create mode 100644 swarm_runs/briefing_research_bond_p5_run_2026-12-05T06-37-06Z.md
+2026-12-05T06:37:57.1226508Z  create mode 100644 swarm_runs/briefing_research_commodity_p5_run_2026-12-05T06-37-51Z.md
+2026-12-05T06:37:57.1226818Z  create mode 100644 swarm_runs/briefing_research_crypto_p5_run_2026-12-05T06-37-32Z.md
+2026-12-05T06:37:57.1227117Z  create mode 100644 swarm_runs/briefing_research_equity_p5_run_2026-12-05T06-37-26Z.md
+2026-12-05T06:37:57.1227418Z  create mode 100644 swarm_runs/briefing_research_etf_p5_run_2026-12-05T06-37-37Z.md
+2026-12-05T06:37:57.1227782Z  create mode 100644 swarm_runs/briefing_research_forex_p5_run_2026-12-05T06-37-16Z.md
+2026-12-05T06:37:57.1228213Z  create mode 100644 swarm_runs/briefing_research_futures_p5_run_2026-12-05T06-37-43Z.md
+2026-12-05T06:37:57.1494467Z   (shallow repo — deepening history for pull/rebase)
+2026-12-05T06:37:59.1764574Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-05T06:37:59.1765023Z  * branch                main       -> FETCH_HEAD
+2026-12-05T06:37:59.1765334Z    a8c1bcc70..13c750e6e  main       -> origin/main
+2026-12-05T06:37:59.1845779Z === Push attempt 1/8 (budget 270s) ===
+2026-12-05T06:37:59.5029417Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-05T06:37:59.5029850Z  * branch                main       -> FETCH_HEAD
+2026-12-05T06:37:59.9675664Z Rebasing (1/1)
+2026-12-05T06:37:59.9676011Z Successfully rebased and updated refs/heads/main.
+2026-12-05T06:38:01.7102043Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-05T06:38:01.7102519Z    13c750e6e..fbeabe676  HEAD -> main
+2026-12-05T06:38:01.7106423Z Pushed successfully on attempt 1
+2026-12-05T06:38:01.7159090Z ##[group]Run actions/upload-artifact@v6
+2026-12-05T06:38:01.7159258Z with:
+2026-12-05T06:38:01.7159394Z   name: research-orchestrator-47489801687
+2026-12-05T06:38:01.7159590Z   path: research/
+audit_dashboard/research_index.html
+
+2026-12-05T06:38:01.7159778Z   retention-days: 30
+2026-12-05T06:38:01.7159914Z   if-no-files-found: warn
+2026-12-05T06:38:01.7160049Z   compression-level: 6
+2026-12-05T06:38:01.7160176Z   overwrite: false
+2026-12-05T06:38:01.7160307Z   include-hidden-files: false
+2026-12-05T06:38:01.7160445Z env:
+2026-12-05T06:38:01.7160596Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:38:01.7160843Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T06:38:01.7161080Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:38:01.7161295Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:38:01.7161516Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T06:38:01.7161777Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T06:38:01.7161970Z ##[endgroup]
+2026-12-05T06:38:02.0721505Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-05T06:38:02.0723445Z The least common ancestor is /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca. This will be the root directory of the artifact
+2026-12-05T06:38:02.0724116Z With the provided path, there will be 3285 files uploaded
+2026-12-05T06:38:02.0727393Z Artifact name is valid!
+2026-12-05T06:38:02.0727965Z Root directory input is valid!
+2026-12-05T06:38:02.3314045Z Beginning upload of artifact content to blob storage
+2026-12-05T06:38:03.7482462Z Uploaded bytes 7503277
+2026-12-05T06:38:03.7781026Z Finished uploading artifact content to blob storage!
+2026-12-05T06:38:03.7782278Z SHA256 digest of uploaded artifact zip is a7baa4077f33ea5589902cc880b589302861f4d5a6ece6168bc3540eb2f2d845
+2026-12-05T06:38:03.7784064Z Finalizing artifact upload
+2026-12-05T06:38:04.1630158Z Artifact research-orchestrator-47489801687.zip successfully finalized. Artifact ID 15919903076
+2026-12-05T06:38:04.1630699Z Artifact research-orchestrator-47489801687 has been successfully uploaded! Final size is 7503277 bytes. Artifact ID is 15919903076
+2026-12-05T06:38:04.1635329Z Artifact download URL: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/47489801687/artifacts/15919903076
+2026-12-05T06:38:04.1948446Z Post job cleanup.
+2026-12-05T06:38:04.2867517Z Post job cleanup.
+2026-12-05T06:38:04.3463811Z [command]/usr/bin/git version
+2026-12-05T06:38:04.3495725Z git version 2.56.1
+2026-12-05T06:38:04.3519319Z Temporarily overriding HOME='/home/runner/work/_temp/3813fc6f-8eb6-4a48-bdc9-bc4d9e1827a5' before making global git config changes
+2026-12-05T06:38:04.3519978Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T06:38:04.3522836Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-05T06:38:04.3550539Z Removing SSH command configuration
+2026-12-05T06:38:04.3554262Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T06:38:04.3582537Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T06:38:04.3930384Z Removing HTTP extra header
+2026-12-05T06:38:04.3935765Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T06:38:04.3972233Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T06:38:04.4265499Z Removing includeIf entries pointing to credentials config files
+2026-12-05T06:38:04.4273154Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T06:38:04.4300412Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-05T06:38:04.4301325Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-05T06:38:04.4301988Z includeif.gitdir:/github/workspace/.git.path
+2026-12-05T06:38:04.4302352Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-05T06:38:04.4310275Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-05T06:38:04.4333863Z /home/runner/work/_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config
+2026-12-05T06:38:04.4344298Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config
+2026-12-05T06:38:04.4380236Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-05T06:38:04.4402409Z /home/runner/work/_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config
+2026-12-05T06:38:04.4409603Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config
+2026-12-05T06:38:04.4727188Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-05T06:38:04.4751412Z /github/runner_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config
+2026-12-05T06:38:04.4757408Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config
+2026-12-05T06:38:04.4785931Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-05T06:38:04.4805284Z /github/runner_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config
+2026-12-05T06:38:04.4817908Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config
+2026-12-05T06:38:04.4842495Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T06:38:04.5133012Z Removing credentials config '/home/runner/work/_temp/git-credentials-2cdf4376-13b8-4377-a5e2-a5782cbc8ea6.config'
+2026-12-05T06:38:04.5259649Z Cleaning up orphan processes

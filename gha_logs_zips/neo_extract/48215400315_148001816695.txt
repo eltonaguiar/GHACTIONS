@@ -1,0 +1,191 @@
+2026-12-09T02:43:53.4047642Z Current runner version: '2.338.2'
+2026-12-09T02:43:53.4082716Z ##[group]Runner Image Provisioner
+2026-12-09T02:43:53.4084222Z Hosted Compute Agent
+2026-12-09T02:43:53.4085217Z Version: 20261111.635
+2026-12-09T02:43:53.4086510Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T02:43:53.4088099Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T02:43:53.4089361Z Worker ID: {08e0aff3-15c1-466c-9aa9-d4f69b107a5c}
+2026-12-09T02:43:53.4090661Z Region: eastus
+2026-12-09T02:43:53.4091578Z Cloud: Azure
+2026-12-09T02:43:53.4092714Z ##[endgroup]
+2026-12-09T02:43:53.4095781Z ##[group]Operating System
+2026-12-09T02:43:53.4097003Z Ubuntu
+2026-12-09T02:43:53.4098127Z 26.04.1
+2026-12-09T02:43:53.4099113Z LTS
+2026-12-09T02:43:53.4100050Z ##[endgroup]
+2026-12-09T02:43:53.4100963Z ##[group]Runner Image
+2026-12-09T02:43:53.4102167Z Image: ubuntu-26.04
+2026-12-09T02:43:53.4103165Z Version: 20261129.15.1
+2026-12-09T02:43:53.4105412Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T02:43:53.4108558Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T02:43:53.4110271Z ##[endgroup]
+2026-12-09T02:43:53.4112244Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T02:43:53.4115164Z Contents: read
+2026-12-09T02:43:53.4116266Z Metadata: read
+2026-12-09T02:43:53.4117218Z ##[endgroup]
+2026-12-09T02:43:53.4120533Z Secret source: Actions
+2026-12-09T02:43:53.4122240Z Cache mode: write
+2026-12-09T02:43:53.4123993Z Prepare workflow directory
+2026-12-09T02:43:53.4625904Z Prepare all required actions
+2026-12-09T02:43:53.4794348Z Complete job name: refresh-updates
+2026-12-09T02:43:53.5903092Z ##[group]Run set -euo pipefail
+2026-12-09T02:43:53.5904020Z [36;1mset -euo pipefail[0m
+2026-12-09T02:43:53.5904940Z [36;1mURL="https://findtorontoevents.ca/fc/api/refresh_all_creators.php"[0m
+2026-12-09T02:43:53.5906024Z [36;1mecho "Starting creator content refresh: $URL"[0m
+2026-12-09T02:43:53.5906846Z [36;1m[0m
+2026-12-09T02:43:53.5907656Z [36;1mset +e[0m
+2026-12-09T02:43:53.5908296Z [36;1mRESPONSE=$(curl -sS \[0m
+2026-12-09T02:43:53.5909111Z [36;1m  --connect-timeout 20 \[0m
+2026-12-09T02:43:53.5909758Z [36;1m  --max-time 420 \[0m
+2026-12-09T02:43:53.5910435Z [36;1m  --retry 2 \[0m
+2026-12-09T02:43:53.5911031Z [36;1m  --retry-delay 5 \[0m
+2026-12-09T02:43:53.5911693Z [36;1m  --retry-all-errors \[0m
+2026-12-09T02:43:53.5912426Z [36;1m  -w "\n%{http_code}\n%{content_type}" \[0m
+2026-12-09T02:43:53.5913123Z [36;1m  "$URL")[0m
+2026-12-09T02:43:53.5913720Z [36;1mCURL_RC=$?[0m
+2026-12-09T02:43:53.5914279Z [36;1mset -e[0m
+2026-12-09T02:43:53.5914982Z [36;1m[0m
+2026-12-09T02:43:53.5915671Z [36;1mHTTP_CODE=$(printf '%s\n' "$RESPONSE" | tail -n 2 | head -n 1)[0m
+2026-12-09T02:43:53.5916678Z [36;1mCONTENT_TYPE=$(printf '%s\n' "$RESPONSE" | tail -n 1)[0m
+2026-12-09T02:43:53.5917732Z [36;1mBODY=$(printf '%s\n' "$RESPONSE" | sed '$d' | sed '$d')[0m
+2026-12-09T02:43:53.5918483Z [36;1m[0m
+2026-12-09T02:43:53.5919197Z [36;1mprintf '%s\n' "$BODY" > /tmp/refresh_result.json[0m
+2026-12-09T02:43:53.5920098Z [36;1mprintf '{"curl_rc": %s, "http_code": "%s", "content_type": "%s"}\n' \[0m
+2026-12-09T02:43:53.5921082Z [36;1m  "$CURL_RC" "$HTTP_CODE" "$CONTENT_TYPE" > /tmp/refresh_result_meta.json[0m
+2026-12-09T02:43:53.5921967Z [36;1m[0m
+2026-12-09T02:43:53.5922715Z [36;1mecho "curl_rc=$CURL_RC http_code=$HTTP_CODE content_type=$CONTENT_TYPE"[0m
+2026-12-09T02:43:53.5923719Z [36;1mhead -n 40 /tmp/refresh_result.json || true[0m
+2026-12-09T02:43:53.6275635Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:43:53.6276772Z ##[endgroup]
+2026-12-09T02:43:53.6463191Z Starting creator content refresh: https://findtorontoevents.ca/fc/api/refresh_all_creators.php
+2026-12-09T03:02:04.5325969Z curl_rc=0 http_code=500 content_type=text/html; charset=utf-8
+2026-12-09T03:02:04.5345329Z <?xml version="1.0" encoding="UTF-8"?>
+2026-12-09T03:02:04.5345990Z <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+2026-12-09T03:02:04.5346561Z   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+2026-12-09T03:02:04.5347760Z <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+2026-12-09T03:02:04.5348155Z <head>
+2026-12-09T03:02:04.5348383Z <title>Server error!</title>
+2026-12-09T03:02:04.5348705Z <link rev="made" href="mailto:%5bno%20address%20given%5d" />
+2026-12-09T03:02:04.5349086Z <style type="text/css"><!--/*--><![CDATA[/*><!--*/ 
+2026-12-09T03:02:04.5349454Z     body { color: #000000; background-color: #FFFFFF; }
+2026-12-09T03:02:04.5349778Z     a:link { color: #0000CC; }
+2026-12-09T03:02:04.5350048Z     p, address {margin-left: 3em;}
+2026-12-09T03:02:04.5350405Z     span {font-size: smaller;}
+2026-12-09T03:02:04.5350963Z /*]]>*/--></style>
+2026-12-09T03:02:04.5351502Z </head>
+2026-12-09T03:02:04.5351702Z 
+2026-12-09T03:02:04.5351837Z <body>
+2026-12-09T03:02:04.5352136Z <h1>Server error!</h1>
+2026-12-09T03:02:04.5352358Z <p>
+2026-12-09T03:02:04.5352473Z 
+2026-12-09T03:02:04.5352480Z 
+2026-12-09T03:02:04.5352600Z   
+2026-12-09T03:02:04.5352717Z 
+2026-12-09T03:02:04.5352866Z     The server encountered an internal error and was 
+2026-12-09T03:02:04.5353212Z     unable to complete your request.
+2026-12-09T03:02:04.5353401Z 
+2026-12-09T03:02:04.5353488Z     </p>
+2026-12-09T03:02:04.5353676Z <p>
+2026-12-09T03:02:04.5353784Z 
+2026-12-09T03:02:04.5353833Z 
+2026-12-09T03:02:04.5353935Z     Error message:
+2026-12-09T03:02:04.5354321Z     <br />mod_fcgid: read data timeout in 360 seconds
+2026-12-09T03:02:04.5354707Z 
+2026-12-09T03:02:04.5354840Z   
+2026-12-09T03:02:04.5355018Z 
+2026-12-09T03:02:04.5355189Z </p>
+2026-12-09T03:02:04.5355499Z <p>
+2026-12-09T03:02:04.5356259Z If you think this is a server error, please contact
+2026-12-09T03:02:04.5357008Z the <a href="mailto:%5bno%20address%20given%5d">webmaster</a>.
+2026-12-09T03:02:04.5357714Z 
+2026-12-09T03:02:04.5357863Z </p>
+2026-12-09T03:02:04.5491076Z ##[group]Run python3 - <<'PYEOF'
+2026-12-09T03:02:04.5491475Z [36;1mpython3 - <<'PYEOF'[0m
+2026-12-09T03:02:04.5491720Z [36;1mimport json[0m
+2026-12-09T03:02:04.5491943Z [36;1mimport sys[0m
+2026-12-09T03:02:04.5492162Z [36;1mfrom pathlib import Path[0m
+2026-12-09T03:02:04.5492404Z [36;1m[0m
+2026-12-09T03:02:04.5492784Z [36;1mbody = Path('/tmp/refresh_result.json').read_text(encoding='utf-8', errors='replace')[0m
+2026-12-09T03:02:04.5493402Z [36;1mmeta = json.loads(Path('/tmp/refresh_result_meta.json').read_text(encoding='utf-8'))[0m
+2026-12-09T03:02:04.5493857Z [36;1mcurl_rc = int(meta.get('curl_rc', 1))[0m
+2026-12-09T03:02:04.5494199Z [36;1mhttp_code = str(meta.get('http_code', '000')).strip()[0m
+2026-12-09T03:02:04.5494592Z [36;1mcontent_type = str(meta.get('content_type', '')).strip()[0m
+2026-12-09T03:02:04.5494921Z [36;1m[0m
+2026-12-09T03:02:04.5495106Z [36;1mif curl_rc != 0:[0m
+2026-12-09T03:02:04.5495553Z [36;1m    print(f"::warning::Creator refresh skipped due curl transport failure (exit {curl_rc}).")[0m
+2026-12-09T03:02:04.5496008Z [36;1m    print(body[:1200])[0m
+2026-12-09T03:02:04.5496245Z [36;1m    sys.exit(0)[0m
+2026-12-09T03:02:04.5496456Z [36;1m[0m
+2026-12-09T03:02:04.5496637Z [36;1mif http_code != '200':[0m
+2026-12-09T03:02:04.5496891Z [36;1m    if (http_code.startswith('5')[0m
+2026-12-09T03:02:04.5497173Z [36;1m            or 'mod_fcgid' in body[0m
+2026-12-09T03:02:04.5497720Z [36;1m            or 'Server error' in body[0m
+2026-12-09T03:02:04.5498011Z [36;1m            or 'Error 500' in body):[0m
+2026-12-09T03:02:04.5498489Z [36;1m        print(f"::warning::Creator refresh skipped due upstream shared-host error (HTTP {http_code}).")[0m
+2026-12-09T03:02:04.5499110Z [36;1m        print('50webs shared host returned a server-side error; marking non-fatal.')[0m
+2026-12-09T03:02:04.5499542Z [36;1m        sys.exit(0)[0m
+2026-12-09T03:02:04.5499978Z [36;1m    print(f"Creator content refresh failed: HTTP {http_code}, content-type={content_type}")[0m
+2026-12-09T03:02:04.5500431Z [36;1m    print(body[:2000])[0m
+2026-12-09T03:02:04.5500670Z [36;1m    sys.exit(1)[0m
+2026-12-09T03:02:04.5501070Z [36;1m[0m
+2026-12-09T03:02:04.5501348Z [36;1m# Also check for server error indicators even on HTTP 200.[0m
+2026-12-09T03:02:04.5501802Z [36;1m# The shared host may return HTTP 200 with an HTML error page embedded[0m
+2026-12-09T03:02:04.5502363Z [36;1m# before the actual JSON payload (mod_fcgid timeout), causing JSON[0m
+2026-12-09T03:02:04.5502742Z [36;1m# parse failure below.[0m
+2026-12-09T03:02:04.5502988Z [36;1mif ('mod_fcgid' in body[0m
+2026-12-09T03:02:04.5503315Z [36;1m        or 'Server error' in body[0m
+2026-12-09T03:02:04.5503594Z [36;1m        or 'Error 500' in body):[0m
+2026-12-09T03:02:04.5504068Z [36;1m    print(f"::warning::Creator refresh skipped due upstream shared-host error (HTTP {http_code}).")[0m
+2026-12-09T03:02:04.5504782Z [36;1m    print('50webs shared host returned a server-side error embedded in a 200 response; marking non-fatal.')[0m
+2026-12-09T03:02:04.5505289Z [36;1m    print(body[:2000])[0m
+2026-12-09T03:02:04.5505525Z [36;1m    sys.exit(0)[0m
+2026-12-09T03:02:04.5505744Z [36;1m[0m
+2026-12-09T03:02:04.5505916Z [36;1mtry:[0m
+2026-12-09T03:02:04.5506126Z [36;1m    data = json.loads(body)[0m
+2026-12-09T03:02:04.5506416Z [36;1mexcept json.JSONDecodeError as exc:[0m
+2026-12-09T03:02:04.5506793Z [36;1m    # Last resort: try to extract JSON from the end of the response[0m
+2026-12-09T03:02:04.5507215Z [36;1m    # (PHP may dump HTML error first, then JSON payload).[0m
+2026-12-09T03:02:04.5507878Z [36;1m    # Use rfind with the expected JSON key prefix to avoid picking[0m
+2026-12-09T03:02:04.5508290Z [36;1m    # up stray '{' characters in the HTML error page.[0m
+2026-12-09T03:02:04.5508620Z [36;1m    json_start = body.rfind('{"ok":')[0m
+2026-12-09T03:02:04.5508896Z [36;1m    if json_start >= 0:[0m
+2026-12-09T03:02:04.5509131Z [36;1m        try:[0m
+2026-12-09T03:02:04.5509568Z [36;1m            data = json.loads(body[json_start:])[0m
+2026-12-09T03:02:04.5509891Z [36;1m            if data.get('ok') is True:[0m
+2026-12-09T03:02:04.5510380Z [36;1m                print(f"::warning::Creator refresh partially recovered from non-JSON 200 response ({exc}).")[0m
+2026-12-09T03:02:04.5511063Z [36;1m                print('PHP error HTML prepended to JSON payload (mod_fcgid timeout); marking non-fatal.')[0m
+2026-12-09T03:02:04.5511565Z [36;1m                print(body[json_start:json_start+500])[0m
+2026-12-09T03:02:04.5511868Z [36;1m                sys.exit(0)[0m
+2026-12-09T03:02:04.5512168Z [36;1m        except (json.JSONDecodeError, ValueError):[0m
+2026-12-09T03:02:04.5512483Z [36;1m            pass[0m
+2026-12-09T03:02:04.5512863Z [36;1m    print(f"::warning::Creator content refresh failed: non-JSON 200 response ({exc}).")[0m
+2026-12-09T03:02:04.5513286Z [36;1m    print(body[:2000])[0m
+2026-12-09T03:02:04.5513633Z [36;1m    sys.exit(0)[0m
+2026-12-09T03:02:04.5513996Z [36;1m[0m
+2026-12-09T03:02:04.5514190Z [36;1mif data.get('ok') is True:[0m
+2026-12-09T03:02:04.5514464Z [36;1m    refreshed = data.get('refreshed', 0)[0m
+2026-12-09T03:02:04.5514767Z [36;1m    errors = data.get('errors', 0)[0m
+2026-12-09T03:02:04.5515063Z [36;1m    total = data.get('total_creators', 0)[0m
+2026-12-09T03:02:04.5515396Z [36;1m    print('Creator content refresh successful')[0m
+2026-12-09T03:02:04.5515704Z [36;1m    print('Statistics:')[0m
+2026-12-09T03:02:04.5515979Z [36;1m    print(f'  - Total creators: {total}')[0m
+2026-12-09T03:02:04.5516326Z [36;1m    print(f'  - Successfully refreshed: {refreshed}')[0m
+2026-12-09T03:02:04.5516659Z [36;1m    print(f'  - Errors: {errors}')[0m
+2026-12-09T03:02:04.5516996Z [36;1m    print(json.dumps(data, indent=2, ensure_ascii=True))[0m
+2026-12-09T03:02:04.5517606Z [36;1m    sys.exit(0)[0m
+2026-12-09T03:02:04.5517829Z [36;1m[0m
+2026-12-09T03:02:04.5518078Z [36;1mpayload_text = json.dumps(data, ensure_ascii=True)[0m
+2026-12-09T03:02:04.5518507Z [36;1mif 'Database connection failed: Access denied' in payload_text:[0m
+2026-12-09T03:02:04.5519041Z [36;1m    print('::warning::Creator refresh skipped: remote DB credentials missing on server.')[0m
+2026-12-09T03:02:04.5519679Z [36;1m    print(json.dumps(data, indent=2, ensure_ascii=True))[0m
+2026-12-09T03:02:04.5520027Z [36;1m    sys.exit(0)[0m
+2026-12-09T03:02:04.5520241Z [36;1m[0m
+2026-12-09T03:02:04.5520608Z [36;1mprint('Creator content refresh failed: endpoint returned ok=false or unexpected payload')[0m
+2026-12-09T03:02:04.5521122Z [36;1mprint(json.dumps(data, indent=2, ensure_ascii=True))[0m
+2026-12-09T03:02:04.5521445Z [36;1msys.exit(1)[0m
+2026-12-09T03:02:04.5521651Z [36;1mPYEOF[0m
+2026-12-09T03:02:04.5553911Z shell: /usr/bin/bash -e {0}
+2026-12-09T03:02:04.5554181Z ##[endgroup]
+2026-12-09T03:02:04.5850944Z ##[warning]Creator refresh skipped due upstream shared-host error (HTTP 500).
+2026-12-09T03:02:04.5858500Z 50webs shared host returned a server-side error; marking non-fatal.
+2026-12-09T03:02:04.5964253Z Cleaning up orphan processes

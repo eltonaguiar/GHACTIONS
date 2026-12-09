@@ -1,0 +1,228 @@
+2026-12-07T14:42:02.1002402Z Current runner version: '2.338.2'
+2026-12-07T14:42:02.1028362Z ##[group]Runner Image Provisioner
+2026-12-07T14:42:02.1029350Z Hosted Compute Agent
+2026-12-07T14:42:02.1029976Z Version: 20261111.635
+2026-12-07T14:42:02.1030672Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T14:42:02.1031491Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T14:42:02.1032207Z Worker ID: {17800013-2a14-4a05-a114-7c55adcacf95}
+2026-12-07T14:42:02.1033001Z Region: northcentralus
+2026-12-07T14:42:02.1033611Z Cloud: Azure
+2026-12-07T14:42:02.1034156Z ##[endgroup]
+2026-12-07T14:42:02.1035639Z ##[group]Operating System
+2026-12-07T14:42:02.1036503Z Ubuntu
+2026-12-07T14:42:02.1037138Z 26.04.1
+2026-12-07T14:42:02.1037693Z LTS
+2026-12-07T14:42:02.1038233Z ##[endgroup]
+2026-12-07T14:42:02.1038919Z ##[group]Runner Image
+2026-12-07T14:42:02.1039551Z Image: ubuntu-26.04
+2026-12-07T14:42:02.1040174Z Version: 20261129.15.1
+2026-12-07T14:42:02.1041530Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T14:42:02.1043179Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T14:42:02.1044179Z ##[endgroup]
+2026-12-07T14:42:02.1045467Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T14:42:02.1047740Z Contents: read
+2026-12-07T14:42:02.1048500Z Metadata: read
+2026-12-07T14:42:02.1049180Z Packages: read
+2026-12-07T14:42:02.1049748Z ##[endgroup]
+2026-12-07T14:42:02.1052055Z Secret source: Actions
+2026-12-07T14:42:02.1053043Z Cache mode: write
+2026-12-07T14:42:02.1053827Z Prepare workflow directory
+2026-12-07T14:42:02.1398144Z Prepare all required actions
+2026-12-07T14:42:02.1525649Z Complete job name: verify-deals
+2026-12-07T14:42:02.2651246Z ##[group]Run echo "=== Deals API Health Check ==="
+2026-12-07T14:42:02.2652242Z [36;1mecho "=== Deals API Health Check ==="[0m
+2026-12-07T14:42:02.2653291Z [36;1mecho "Timestamp: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"[0m
+2026-12-07T14:42:02.2654602Z [36;1mRESULT=$(curl -s --max-time 30 "https://findtorontoevents.ca/fc/api/deals.php?action=categories") || true[0m
+2026-12-07T14:42:02.2655772Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-07T14:42:02.2656794Z [36;1mimport sys, json[0m
+2026-12-07T14:42:02.2657447Z [36;1md = json.load(sys.stdin)[0m
+2026-12-07T14:42:02.2658140Z [36;1mif d.get('ok'):[0m
+2026-12-07T14:42:02.2658850Z [36;1m    cats = d.get('categories', [])[0m
+2026-12-07T14:42:02.2659664Z [36;1m    print(f'API OK  {len(cats)} categories available')[0m
+2026-12-07T14:42:02.2660670Z [36;1m    print(f'Last updated: {d.get(\"last_updated\", \"unknown\")}')[0m
+2026-12-07T14:42:02.2661772Z [36;1m    print(f'Data version: {d.get(\"data_version\", \"unknown\")}')[0m
+2026-12-07T14:42:02.2662818Z [36;1m    for c in cats:[0m
+2026-12-07T14:42:02.2663575Z [36;1m        print(f'  {c[\"icon\"]} {c[\"label\"]} ({c[\"key\"]})')[0m
+2026-12-07T14:42:02.2664451Z [36;1melse:[0m
+2026-12-07T14:42:02.2665136Z [36;1m    print(f'ERROR: {d.get(\"error\", \"unknown\")}')[0m
+2026-12-07T14:42:02.2665931Z [36;1m    sys.exit(1)[0m
+2026-12-07T14:42:02.2666790Z [36;1m" || echo "API response: $RESULT"[0m
+2026-12-07T14:42:02.3040389Z shell: /usr/bin/bash -e {0}
+2026-12-07T14:42:02.3041213Z ##[endgroup]
+2026-12-07T14:42:02.3232960Z === Deals API Health Check ===
+2026-12-07T14:42:02.3247578Z Timestamp: 2026-12-07 14:42:02 UTC
+2026-12-07T14:42:02.5105890Z API OK  19 categories available
+2026-12-07T14:42:02.5107566Z Last updated: 2026-02-10T22:00:00-05:00
+2026-12-07T14:42:02.5108676Z Data version: 1.0
+2026-12-07T14:42:02.5216421Z   🍔 Food & Drink (food)
+2026-12-07T14:42:02.5217149Z   ☕ Coffee & Smoothies (coffee)
+2026-12-07T14:42:02.5217825Z   🧋 Bubble Tea (bubble_tea)
+2026-12-07T14:42:02.5218517Z   🍦 Ice Cream & Desserts (dessert)
+2026-12-07T14:42:02.5219180Z   🥐 Bakeries & Bagels (bakery)
+2026-12-07T14:42:02.5219811Z   🌮 Mexican & Latin (mexican)
+2026-12-07T14:42:02.5220456Z   💄 Beauty & Personal Care (beauty)
+2026-12-07T14:42:02.5221168Z   🛍 Retail & Shopping (retail)
+2026-12-07T14:42:02.5222214Z   🎬 Entertainment (entertainment)
+2026-12-07T14:42:02.5222859Z   🧸 Kids & Toys (kids)
+2026-12-07T14:42:02.5223448Z   🐾 Pets (pets)
+2026-12-07T14:42:02.5224076Z   🧖 Wellness & Spa (wellness)
+2026-12-07T14:42:02.5224694Z   🏛 Museums (museum)
+2026-12-07T14:42:02.5225254Z   🌳 Parks & Nature (parks)
+2026-12-07T14:42:02.5225871Z   🖼 Galleries & Art (gallery)
+2026-12-07T14:42:02.5226577Z   🛒 Markets (market)
+2026-12-07T14:42:02.5227117Z   🏃 Fitness (fitness)
+2026-12-07T14:42:02.5227680Z   📦 Free Samples (samples)
+2026-12-07T14:42:02.5228276Z   💻 Digital & Online (digital)
+2026-12-07T14:42:02.5348497Z ##[group]Run echo "=== Birthday Freebies Check ==="
+2026-12-07T14:42:02.5349334Z [36;1mecho "=== Birthday Freebies Check ==="[0m
+2026-12-07T14:42:02.5350457Z [36;1mRESULT=$(curl -s --max-time 30 "https://findtorontoevents.ca/fc/api/deals.php?action=birthday") || true[0m
+2026-12-07T14:42:02.5351534Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-07T14:42:02.5352153Z [36;1mimport sys, json[0m
+2026-12-07T14:42:02.5352740Z [36;1md = json.load(sys.stdin)[0m
+2026-12-07T14:42:02.5353333Z [36;1mif d.get('ok'):[0m
+2026-12-07T14:42:02.5353924Z [36;1m    count = d.get('birthday_count', 0)[0m
+2026-12-07T14:42:02.5354646Z [36;1m    deals = d.get('birthday_freebies', [])[0m
+2026-12-07T14:42:02.5355384Z [36;1m    print(f'{count} birthday freebies loaded')[0m
+2026-12-07T14:42:02.5356259Z [36;1m    cats = {}[0m
+2026-12-07T14:42:02.5356800Z [36;1m    for deal in deals:[0m
+2026-12-07T14:42:02.5357419Z [36;1m        cat = deal.get('category', 'other')[0m
+2026-12-07T14:42:02.5358147Z [36;1m        cats[cat] = cats.get(cat, 0) + 1[0m
+2026-12-07T14:42:02.5358937Z [36;1m    for cat, n in sorted(cats.items(), key=lambda x: -x[1]):[0m
+2026-12-07T14:42:02.5359706Z [36;1m        print(f'  {cat}: {n} deals')[0m
+2026-12-07T14:42:02.5360340Z [36;1m    # Top 5 by value[0m
+2026-12-07T14:42:02.5361067Z [36;1m    by_val = sorted(deals, key=lambda x: -x.get('value_est', 0))[:5][0m
+2026-12-07T14:42:02.5361865Z [36;1m    print('Top 5 by value:')[0m
+2026-12-07T14:42:02.5362471Z [36;1m    for d2 in by_val:[0m
+2026-12-07T14:42:02.5363245Z [36;1m        print(f'  \${d2[\"value_est\"]}  {d2[\"name\"]}: {d2.get(\"freebie\",\"\")}')[0m
+2026-12-07T14:42:02.5364037Z [36;1melse:[0m
+2026-12-07T14:42:02.5364614Z [36;1m    print(f'Error: {d.get(\"error\", \"unknown\")}')[0m
+2026-12-07T14:42:02.5365337Z [36;1m" || echo "Birthday: $RESULT"[0m
+2026-12-07T14:42:02.5401399Z shell: /usr/bin/bash -e {0}
+2026-12-07T14:42:02.5401976Z ##[endgroup]
+2026-12-07T14:42:02.5463172Z === Birthday Freebies Check ===
+2026-12-07T14:42:02.6329046Z 78 birthday freebies loaded
+2026-12-07T14:42:02.6330204Z   food: 29 deals
+2026-12-07T14:42:02.6331020Z   dessert: 11 deals
+2026-12-07T14:42:02.6331894Z   beauty: 8 deals
+2026-12-07T14:42:02.6332716Z   coffee: 6 deals
+2026-12-07T14:42:02.6333558Z   bubble_tea: 5 deals
+2026-12-07T14:42:02.6334461Z   bakery: 5 deals
+2026-12-07T14:42:02.6335347Z   entertainment: 3 deals
+2026-12-07T14:42:02.6336466Z   retail: 3 deals
+2026-12-07T14:42:02.6337274Z   kids: 3 deals
+2026-12-07T14:42:02.6337996Z   mexican: 2 deals
+2026-12-07T14:42:02.6338800Z   pets: 2 deals
+2026-12-07T14:42:02.6339644Z   wellness: 1 deals
+2026-12-07T14:42:02.6340492Z Top 5 by value:
+2026-12-07T14:42:02.6341467Z   $80  Medieval Times: Free dinner and show (~$80 value)
+2026-12-07T14:42:02.6342934Z   $50  Elmwood Spa: Complimentary 3-course lunch at Terrace Restaurant
+2026-12-07T14:42:02.6344575Z   $35  Mandarin Restaurant: Free buffet meal during birthday week
+2026-12-07T14:42:02.6346005Z   $35  Copa Cabana: Complimentary birthday rodizio meal
+2026-12-07T14:42:02.6347617Z   $30  Sephora: Free prestige birthday gift set (~$30 value)
+2026-12-07T14:42:02.6421188Z ##[group]Run echo "=== Free Today Check ==="
+2026-12-07T14:42:02.6421917Z [36;1mecho "=== Free Today Check ==="[0m
+2026-12-07T14:42:02.6422996Z [36;1mRESULT=$(curl -s --max-time 30 "https://findtorontoevents.ca/fc/api/deals.php?action=free_today") || true[0m
+2026-12-07T14:42:02.6424303Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-07T14:42:02.6424918Z [36;1mimport sys, json[0m
+2026-12-07T14:42:02.6425461Z [36;1md = json.load(sys.stdin)[0m
+2026-12-07T14:42:02.6426279Z [36;1mif d.get('ok'):[0m
+2026-12-07T14:42:02.6426904Z [36;1m    today = d.get('today_day', '?')[0m
+2026-12-07T14:42:02.6427584Z [36;1m    count = d.get('free_today_count', 0)[0m
+2026-12-07T14:42:02.6428253Z [36;1m    items = d.get('free_today', [])[0m
+2026-12-07T14:42:02.6429061Z [36;1m    print(f'{today.title()}: {count} free things available today')[0m
+2026-12-07T14:42:02.6429850Z [36;1m    for item in items[:8]:[0m
+2026-12-07T14:42:02.6430460Z [36;1m        name = item.get('name', '?')[0m
+2026-12-07T14:42:02.6431292Z [36;1m        desc = item.get('description', item.get('freebie', ''))[:60][0m
+2026-12-07T14:42:02.6432104Z [36;1m        print(f'  {name}  {desc}')[0m
+2026-12-07T14:42:02.6432721Z [36;1melse:[0m
+2026-12-07T14:42:02.6433299Z [36;1m    print(f'Error: {d.get(\"error\", \"unknown\")}')[0m
+2026-12-07T14:42:02.6434059Z [36;1m" || echo "Free today: $RESULT"[0m
+2026-12-07T14:42:02.6471109Z shell: /usr/bin/bash -e {0}
+2026-12-07T14:42:02.6471711Z ##[endgroup]
+2026-12-07T14:42:02.6534659Z === Free Today Check ===
+2026-12-07T14:42:02.7100623Z Monday: 13 free things available today
+2026-12-07T14:42:02.7101794Z   Allan Gardens Conservatory  Victorian glass greenhouse with tropical plants, orchids, se
+2026-12-07T14:42:02.7103035Z   High Park + Free Zoo  400 acres, hiking trails, free zoo with capybaras, bison, ll
+2026-12-07T14:42:02.7104391Z   Riverdale Farm  Working farm with cows, pigs, goats, chickens, horses — comp
+2026-12-07T14:42:02.7105629Z   The Power Plant Gallery  Canada's leading contemporary art gallery — always free
+2026-12-07T14:42:02.7107009Z   MOCA (Museum of Contemporary Art)  Pay-what-you-can contemporary art museum
+2026-12-07T14:42:02.7108228Z   Rouge National Urban Park  Canada's first national urban park — 40+ sq km of forest, we
+2026-12-07T14:42:02.7109274Z   Graffiti Alley  1 km of street art murals, constantly evolving
+2026-12-07T14:42:02.7110265Z   Nathan Phillips Square  TORONTO sign, reflecting pool, skating in winter
+2026-12-07T14:42:02.7181993Z ##[group]Run echo "=== Canadian Deals Check ==="
+2026-12-07T14:42:02.7182778Z [36;1mecho "=== Canadian Deals Check ==="[0m
+2026-12-07T14:42:02.7183909Z [36;1mRESULT=$(curl -s --max-time 30 "https://findtorontoevents.ca/fc/api/deals.php?action=canadian_deals") || true[0m
+2026-12-07T14:42:02.7184990Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-07T14:42:02.7185599Z [36;1mimport sys, json[0m
+2026-12-07T14:42:02.7186283Z [36;1md = json.load(sys.stdin)[0m
+2026-12-07T14:42:02.7186875Z [36;1mif d.get('ok'):[0m
+2026-12-07T14:42:02.7187441Z [36;1m    cd = d.get('canadian_deals', {})[0m
+2026-12-07T14:42:02.7188139Z [36;1m    active = len(cd.get('active_today', []))[0m
+2026-12-07T14:42:02.7188848Z [36;1m    upcoming = len(cd.get('upcoming', []))[0m
+2026-12-07T14:42:02.7189569Z [36;1m    samples = len(cd.get('samples_by_mail', []))[0m
+2026-12-07T14:42:02.7190308Z [36;1m    sites = len(cd.get('deal_sites', []))[0m
+2026-12-07T14:42:02.7191095Z [36;1m    print(f'Active today: {active}')[0m
+2026-12-07T14:42:02.7191779Z [36;1m    print(f'Upcoming: {upcoming}')[0m
+2026-12-07T14:42:02.7192456Z [36;1m    print(f'Samples by mail: {samples}')[0m
+2026-12-07T14:42:02.7193137Z [36;1m    print(f'Deal sites: {sites}')[0m
+2026-12-07T14:42:02.7193843Z [36;1m    # Check for expired deals[0m
+2026-12-07T14:42:02.7194473Z [36;1m    from datetime import datetime[0m
+2026-12-07T14:42:02.7195164Z [36;1m    today = datetime.now().strftime('%Y-%m-%d')[0m
+2026-12-07T14:42:02.7195830Z [36;1m    expired = 0[0m
+2026-12-07T14:42:02.7196678Z [36;1m    for deal in cd.get('active_today', []):[0m
+2026-12-07T14:42:02.7197406Z [36;1m        exp = deal.get('expiry', 'permanent')[0m
+2026-12-07T14:42:02.7198121Z [36;1m        if exp != 'permanent' and exp < today:[0m
+2026-12-07T14:42:02.7198784Z [36;1m            expired += 1[0m
+2026-12-07T14:42:02.7199719Z [36;1m            print(f'  EXPIRED: {deal[\"name\"]} (expired {exp})')[0m
+2026-12-07T14:42:02.7200470Z [36;1m    if expired:[0m
+2026-12-07T14:42:02.7201145Z [36;1m        print(f'WARNING: {expired} deal(s) may have expired!')[0m
+2026-12-07T14:42:02.7201872Z [36;1m    else:[0m
+2026-12-07T14:42:02.7202428Z [36;1m        print('All active deals are current.')[0m
+2026-12-07T14:42:02.7203087Z [36;1melse:[0m
+2026-12-07T14:42:02.7203655Z [36;1m    print(f'Error: {d.get(\"error\", \"unknown\")}')[0m
+2026-12-07T14:42:02.7204384Z [36;1m" || echo "Canadian deals: $RESULT"[0m
+2026-12-07T14:42:02.7240461Z shell: /usr/bin/bash -e {0}
+2026-12-07T14:42:02.7241042Z ##[endgroup]
+2026-12-07T14:42:02.7299950Z === Canadian Deals Check ===
+2026-12-07T14:42:02.8282176Z Active today: 6
+2026-12-07T14:42:02.8282923Z Upcoming: 4
+2026-12-07T14:42:02.8283608Z Samples by mail: 5
+2026-12-07T14:42:02.8284314Z Deal sites: 10
+2026-12-07T14:42:02.8285227Z   EXPIRED: FREE Ghirardelli Chocolockets (expired 2026-02-10)
+2026-12-07T14:42:02.8286820Z   EXPIRED: Roy Thomson Hall Free Concert (expired 2026-02-10)
+2026-12-07T14:42:02.8288270Z   EXPIRED: Chick-fil-A Free Iced Coffee (Students) (expired 2026-02-28)
+2026-12-07T14:42:02.8289855Z   EXPIRED: FREE CeraVe Full-Size Moisturizer (expired 2026-02-27)
+2026-12-07T14:42:02.8291107Z   EXPIRED: McCain FryDay Free Meal (expired 2026-03-01)
+2026-12-07T14:42:02.8292069Z WARNING: 5 deal(s) may have expired!
+2026-12-07T14:42:02.8383269Z ##[group]Run echo "=== Deals Page Check ==="
+2026-12-07T14:42:02.8384466Z [36;1mecho "=== Deals Page Check ==="[0m
+2026-12-07T14:42:02.8386325Z [36;1mSTATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "https://findtorontoevents.ca/deals/") || true[0m
+2026-12-07T14:42:02.8388026Z [36;1mif [ "$STATUS" = "200" ]; then[0m
+2026-12-07T14:42:02.8389137Z [36;1m  echo "Deals page: HTTP 200 OK"[0m
+2026-12-07T14:42:02.8390203Z [36;1melse[0m
+2026-12-07T14:42:02.8391245Z [36;1m  echo "WARNING: Deals page returned HTTP $STATUS"[0m
+2026-12-07T14:42:02.8392455Z [36;1mfi[0m
+2026-12-07T14:42:02.8429469Z shell: /usr/bin/bash -e {0}
+2026-12-07T14:42:02.8430456Z ##[endgroup]
+2026-12-07T14:42:02.8495161Z === Deals Page Check ===
+2026-12-07T14:42:02.8840507Z Deals page: HTTP 200 OK
+2026-12-07T14:42:02.8917612Z ##[group]Run echo "=== Search Test ==="
+2026-12-07T14:42:02.8918909Z [36;1mecho "=== Search Test ==="[0m
+2026-12-07T14:42:02.8921427Z [36;1mRESULT=$(curl -s --max-time 15 "https://findtorontoevents.ca/fc/api/deals.php?action=search&q=starbucks") || true[0m
+2026-12-07T14:42:02.8924003Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-07T14:42:02.8925200Z [36;1mimport sys, json[0m
+2026-12-07T14:42:02.8926389Z [36;1md = json.load(sys.stdin)[0m
+2026-12-07T14:42:02.8927500Z [36;1mif d.get('ok'):[0m
+2026-12-07T14:42:02.8928666Z [36;1m    bday = len(d.get('birthday_freebies', []))[0m
+2026-12-07T14:42:02.8930433Z [36;1m    print(f'Search \"starbucks\": {bday} birthday freebie matches')[0m
+2026-12-07T14:42:02.8932059Z [36;1m    if bday > 0:[0m
+2026-12-07T14:42:02.8933234Z [36;1m        print('  Search is working correctly.')[0m
+2026-12-07T14:42:02.8934547Z [36;1m    else:[0m
+2026-12-07T14:42:02.8935803Z [36;1m        print('  WARNING: Expected at least 1 Starbucks result')[0m
+2026-12-07T14:42:02.8937510Z [36;1m" || echo "Search: $RESULT"[0m
+2026-12-07T14:42:02.8973033Z shell: /usr/bin/bash -e {0}
+2026-12-07T14:42:02.8974032Z ##[endgroup]
+2026-12-07T14:42:02.9039949Z === Search Test ===
+2026-12-07T14:42:03.0333018Z Search "starbucks": 1 birthday freebie matches
+2026-12-07T14:42:03.0334558Z   Search is working correctly.
+2026-12-07T14:42:03.0477173Z Cleaning up orphan processes

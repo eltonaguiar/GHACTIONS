@@ -1,0 +1,69 @@
+2026-12-09T10:39:40.7003075Z Current runner version: '2.338.2'
+2026-12-09T10:39:40.7038776Z ##[group]Runner Image Provisioner
+2026-12-09T10:39:40.7040126Z Hosted Compute Agent
+2026-12-09T10:39:40.7041108Z Version: 20261111.635
+2026-12-09T10:39:40.7042055Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T10:39:40.7043295Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T10:39:40.7044358Z Worker ID: {382c4400-f04e-4961-9ec8-7f83da95a66f}
+2026-12-09T10:39:40.7045928Z Region: eastus2
+2026-12-09T10:39:40.7046791Z Cloud: Azure
+2026-12-09T10:39:40.7047726Z ##[endgroup]
+2026-12-09T10:39:40.7050374Z ##[group]Operating System
+2026-12-09T10:39:40.7051412Z Ubuntu
+2026-12-09T10:39:40.7052288Z 26.04.1
+2026-12-09T10:39:40.7053074Z LTS
+2026-12-09T10:39:40.7053900Z ##[endgroup]
+2026-12-09T10:39:40.7054739Z ##[group]Runner Image
+2026-12-09T10:39:40.7055955Z Image: ubuntu-26.04
+2026-12-09T10:39:40.7056982Z Version: 20261129.15.1
+2026-12-09T10:39:40.7059009Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T10:39:40.7061487Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T10:39:40.7063176Z ##[endgroup]
+2026-12-09T10:39:40.7064948Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T10:39:40.7068332Z Contents: read
+2026-12-09T10:39:40.7069303Z Metadata: read
+2026-12-09T10:39:40.7070145Z ##[endgroup]
+2026-12-09T10:39:40.7073390Z Secret source: Actions
+2026-12-09T10:39:40.7074911Z Cache mode: write
+2026-12-09T10:39:40.7076780Z Prepare workflow directory
+2026-12-09T10:39:40.7566556Z Prepare all required actions
+2026-12-09T10:39:40.7741323Z Complete job name: update-news
+2026-12-09T10:39:40.8809524Z ##[group]Run for attempt in 1 2 3; do
+2026-12-09T10:39:40.8810412Z [36;1mfor attempt in 1 2 3; do[0m
+2026-12-09T10:39:40.8811749Z [36;1m  if curl -s --max-time 30 --retry 2 "https://findtorontoevents.ca/fc/api/aggregate_creator_news.php" > /tmp/result.json 2>/dev/null; then[0m
+2026-12-09T10:39:40.8813328Z [36;1m    echo "Curl succeeded on attempt $attempt"[0m
+2026-12-09T10:39:40.8814204Z [36;1m    cat /tmp/result.json[0m
+2026-12-09T10:39:40.8814942Z [36;1m    break[0m
+2026-12-09T10:39:40.8815728Z [36;1m  else[0m
+2026-12-09T10:39:40.8816433Z [36;1m    echo "Curl failed on attempt $attempt (exit $?)"[0m
+2026-12-09T10:39:40.8817328Z [36;1m    if [ "$attempt" -eq 3 ]; then[0m
+2026-12-09T10:39:40.8818304Z [36;1m      echo '{"error":"curl failed after 3 attempts","success":false}' > /tmp/result.json[0m
+2026-12-09T10:39:40.8819260Z [36;1m    fi[0m
+2026-12-09T10:39:40.8819898Z [36;1m    sleep 5[0m
+2026-12-09T10:39:40.8820501Z [36;1m  fi[0m
+2026-12-09T10:39:40.8821318Z [36;1mdone[0m
+2026-12-09T10:39:40.9102556Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:39:40.9103600Z ##[endgroup]
+2026-12-09T10:41:13.9983600Z Curl failed on attempt 1 (exit 28)
+2026-12-09T10:42:52.0228170Z Curl failed on attempt 2 (exit 28)
+2026-12-09T10:44:30.0488900Z Curl failed on attempt 3 (exit 28)
+2026-12-09T10:44:35.0643054Z ##[group]Run if grep -q '"success":true' /tmp/result.json; then
+2026-12-09T10:44:35.0643603Z [36;1mif grep -q '"success":true' /tmp/result.json; then[0m
+2026-12-09T10:44:35.0643965Z [36;1m  echo " News aggregation successful"[0m
+2026-12-09T10:44:35.0644305Z [36;1m  cat /tmp/result.json | python3 -m json.tool[0m
+2026-12-09T10:44:35.0644768Z [36;1melif grep -q "Database connection failed: Access denied" /tmp/result.json; then[0m
+2026-12-09T10:44:35.0645655Z [36;1m  echo " News aggregation skipped: remote DB credentials missing on server"[0m
+2026-12-09T10:44:35.0646203Z [36;1m  cat /tmp/result.json | python3 -m json.tool || cat /tmp/result.json[0m
+2026-12-09T10:44:35.0646576Z [36;1m  exit 0[0m
+2026-12-09T10:44:35.0646871Z [36;1melif grep -q '"error":"curl failed' /tmp/result.json; then[0m
+2026-12-09T10:44:35.0647300Z [36;1m  echo " News aggregation skipped: server unreachable"[0m
+2026-12-09T10:44:35.0647621Z [36;1m  exit 0[0m
+2026-12-09T10:44:35.0647867Z [36;1melse[0m
+2026-12-09T10:44:35.0648129Z [36;1m  echo " News aggregation failed"[0m
+2026-12-09T10:44:35.0648734Z [36;1m  cat /tmp/result.json[0m
+2026-12-09T10:44:35.0649016Z [36;1m  exit 1[0m
+2026-12-09T10:44:35.0649212Z [36;1mfi[0m
+2026-12-09T10:44:35.0684696Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:44:35.0684962Z ##[endgroup]
+2026-12-09T10:44:35.0784859Z  News aggregation skipped: server unreachable
+2026-12-09T10:44:35.0879518Z Cleaning up orphan processes

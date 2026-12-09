@@ -1,0 +1,595 @@
+2026-12-09T10:20:56.7167958Z Current runner version: '2.338.2'
+2026-12-09T10:20:56.7204852Z ##[group]Runner Image Provisioner
+2026-12-09T10:20:56.7206318Z Hosted Compute Agent
+2026-12-09T10:20:56.7207333Z Version: 20261111.635
+2026-12-09T10:20:56.7208516Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T10:20:56.7209826Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T10:20:56.7211182Z Worker ID: {eb1863e7-bea5-4283-8b6f-1d7b3ceeb25f}
+2026-12-09T10:20:56.7212466Z Region: eastus
+2026-12-09T10:20:56.7213624Z Cloud: Azure
+2026-12-09T10:20:56.7214679Z ##[endgroup]
+2026-12-09T10:20:56.7217099Z ##[group]Operating System
+2026-12-09T10:20:56.7218380Z Ubuntu
+2026-12-09T10:20:56.7219637Z 26.04.1
+2026-12-09T10:20:56.7220585Z LTS
+2026-12-09T10:20:56.7221980Z ##[endgroup]
+2026-12-09T10:20:56.7223074Z ##[group]Runner Image
+2026-12-09T10:20:56.7224380Z Image: ubuntu-26.04
+2026-12-09T10:20:56.7225538Z Version: 20261129.15.1
+2026-12-09T10:20:56.7227822Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T10:20:56.7230588Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T10:20:56.7232505Z ##[endgroup]
+2026-12-09T10:20:56.7235046Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T10:20:56.7238159Z Contents: write
+2026-12-09T10:20:56.7239310Z Metadata: read
+2026-12-09T10:20:56.7240423Z ##[endgroup]
+2026-12-09T10:20:56.7243839Z Secret source: Actions
+2026-12-09T10:20:56.7245520Z Cache mode: write
+2026-12-09T10:20:56.7246990Z Prepare workflow directory
+2026-12-09T10:20:56.7758859Z Prepare all required actions
+2026-12-09T10:20:56.7869677Z Getting action download info
+2026-12-09T10:20:57.0470220Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T10:20:57.1372267Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T10:20:57.3435790Z Complete job name: prediction-market-scan
+2026-12-09T10:20:57.4323015Z ##[group]Run actions/checkout@v7
+2026-12-09T10:20:57.4324180Z with:
+2026-12-09T10:20:57.4324851Z   token: ***
+2026-12-09T10:20:57.4325357Z   fetch-depth: 1
+2026-12-09T10:20:57.4326179Z   sparse-checkout: .github
+prediction_market_agents
+shared
+alpha_engine
+copy_trader_intel
+tools
+
+2026-12-09T10:20:57.4327187Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:20:57.4327853Z   ssh-strict: true
+2026-12-09T10:20:57.4328291Z   ssh-user: git
+2026-12-09T10:20:57.4328747Z   persist-credentials: true
+2026-12-09T10:20:57.4329240Z   clean: true
+2026-12-09T10:20:57.4329709Z   sparse-checkout-cone-mode: true
+2026-12-09T10:20:57.4330267Z   fetch-tags: false
+2026-12-09T10:20:57.4330727Z   show-progress: true
+2026-12-09T10:20:57.4331188Z   lfs: false
+2026-12-09T10:20:57.4331609Z   submodules: false
+2026-12-09T10:20:57.4332067Z   set-safe-directory: true
+2026-12-09T10:20:57.4332584Z   allow-unsafe-pr-checkout: false
+2026-12-09T10:20:57.4333337Z ##[endgroup]
+2026-12-09T10:20:57.7361365Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:20:57.7366150Z ##[group]Getting Git version info
+2026-12-09T10:20:57.7368262Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T10:20:57.7371024Z [command]/usr/bin/git version
+2026-12-09T10:20:57.7372070Z git version 2.56.1
+2026-12-09T10:20:57.7377617Z ##[endgroup]
+2026-12-09T10:20:57.7385896Z Temporarily overriding HOME='/home/runner/work/_temp/279b8ef8-8910-40ba-bff7-47eb167f9328' before making global git config changes
+2026-12-09T10:20:57.7389375Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T10:20:57.7396692Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:20:57.7461960Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T10:20:57.7465470Z ##[group]Determining repository object format
+2026-12-09T10:20:57.7468185Z ##[endgroup]
+2026-12-09T10:20:57.7470082Z ##[group]Initializing the repository
+2026-12-09T10:20:57.7472823Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:20:57.7600451Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T10:20:57.7602403Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T10:20:57.7604515Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T10:20:57.7606599Z hint: call:
+2026-12-09T10:20:57.7607213Z hint:
+2026-12-09T10:20:57.7607975Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T10:20:57.7609353Z hint:
+2026-12-09T10:20:57.7610998Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T10:20:57.7613056Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T10:20:57.7614935Z hint:
+2026-12-09T10:20:57.7615807Z hint: 	git branch -m <name>
+2026-12-09T10:20:57.7616832Z hint:
+2026-12-09T10:20:57.7617691Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T10:20:57.7619553Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T10:20:57.7628334Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:20:57.7683787Z ##[endgroup]
+2026-12-09T10:20:57.7685606Z ##[group]Disabling automatic garbage collection
+2026-12-09T10:20:57.7687590Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T10:20:57.7720974Z ##[endgroup]
+2026-12-09T10:20:57.7722922Z ##[group]Setting up auth
+2026-12-09T10:20:57.7724549Z Removing SSH command configuration
+2026-12-09T10:20:57.7727642Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T10:20:57.7762051Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T10:20:57.8200360Z Removing HTTP extra header
+2026-12-09T10:20:57.8208433Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T10:20:57.8246492Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T10:20:57.8510945Z Removing includeIf entries pointing to credentials config files
+2026-12-09T10:20:57.8515986Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T10:20:57.8549450Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T10:20:57.8828714Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d8666d21-ff20-47a0-a17c-bee701bdece1.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T10:20:57.8868484Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-d8666d21-ff20-47a0-a17c-bee701bdece1.config
+2026-12-09T10:20:57.8903031Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d8666d21-ff20-47a0-a17c-bee701bdece1.config
+2026-12-09T10:20:57.8939471Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d8666d21-ff20-47a0-a17c-bee701bdece1.config
+2026-12-09T10:20:57.8974368Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d8666d21-ff20-47a0-a17c-bee701bdece1.config
+2026-12-09T10:20:57.9005098Z ##[endgroup]
+2026-12-09T10:20:57.9006785Z ##[group]Fetching the repository
+2026-12-09T10:20:57.9013581Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +77a558b8b4a9d089b1fbd16c3be44850afffd5d8:refs/remotes/origin/main
+2026-12-09T10:20:58.1872739Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:20:58.1875208Z  * [new ref]         77a558b8b4a9d089b1fbd16c3be44850afffd5d8 -> origin/main
+2026-12-09T10:20:58.1881512Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T10:20:58.1909067Z   origin/main
+2026-12-09T10:20:58.1918763Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T10:20:58.1943217Z 77a558b8b4a9d089b1fbd16c3be44850afffd5d8
+2026-12-09T10:20:58.1949158Z ##[endgroup]
+2026-12-09T10:20:58.1950460Z ##[group]Determining the checkout info
+2026-12-09T10:20:58.1952665Z ##[endgroup]
+2026-12-09T10:20:58.1954583Z ##[group]Setting up sparse checkout
+2026-12-09T10:20:58.1956545Z [command]/usr/bin/git sparse-checkout set .github prediction_market_agents shared alpha_engine copy_trader_intel tools
+2026-12-09T10:20:58.2012843Z ##[endgroup]
+2026-12-09T10:20:58.2014760Z ##[group]Checking out the ref
+2026-12-09T10:20:58.2016945Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T10:21:07.3092397Z Updating files:   0% (1/14090)
+2026-12-09T10:21:07.3182899Z Updating files:   1% (141/14090)
+2026-12-09T10:21:07.3272496Z Updating files:   2% (282/14090)
+2026-12-09T10:21:07.3409237Z Updating files:   3% (423/14090)
+2026-12-09T10:21:07.3552667Z Updating files:   4% (564/14090)
+2026-12-09T10:21:07.3705931Z Updating files:   5% (705/14090)
+2026-12-09T10:21:07.3833180Z Updating files:   6% (846/14090)
+2026-12-09T10:21:07.3986623Z Updating files:   7% (987/14090)
+2026-12-09T10:21:07.4143654Z Updating files:   8% (1128/14090)
+2026-12-09T10:21:07.4469279Z Updating files:   9% (1269/14090)
+2026-12-09T10:21:07.5372149Z Updating files:  10% (1409/14090)
+2026-12-09T10:21:07.5467542Z Updating files:  11% (1550/14090)
+2026-12-09T10:21:07.5562138Z Updating files:  12% (1691/14090)
+2026-12-09T10:21:07.5660057Z Updating files:  13% (1832/14090)
+2026-12-09T10:21:07.5760198Z Updating files:  14% (1973/14090)
+2026-12-09T10:21:07.5861165Z Updating files:  15% (2114/14090)
+2026-12-09T10:21:07.5958022Z Updating files:  16% (2255/14090)
+2026-12-09T10:21:07.6058252Z Updating files:  17% (2396/14090)
+2026-12-09T10:21:07.6199940Z Updating files:  18% (2537/14090)
+2026-12-09T10:21:07.6351758Z Updating files:  19% (2678/14090)
+2026-12-09T10:21:07.6464424Z Updating files:  20% (2818/14090)
+2026-12-09T10:21:07.6564189Z Updating files:  21% (2959/14090)
+2026-12-09T10:21:07.6664830Z Updating files:  22% (3100/14090)
+2026-12-09T10:21:07.6766436Z Updating files:  23% (3241/14090)
+2026-12-09T10:21:07.6868205Z Updating files:  24% (3382/14090)
+2026-12-09T10:21:07.6970848Z Updating files:  25% (3523/14090)
+2026-12-09T10:21:07.7073193Z Updating files:  26% (3664/14090)
+2026-12-09T10:21:07.7172096Z Updating files:  27% (3805/14090)
+2026-12-09T10:21:07.7273099Z Updating files:  28% (3946/14090)
+2026-12-09T10:21:07.7375111Z Updating files:  29% (4087/14090)
+2026-12-09T10:21:07.7474665Z Updating files:  30% (4227/14090)
+2026-12-09T10:21:07.7576852Z Updating files:  31% (4368/14090)
+2026-12-09T10:21:07.7676580Z Updating files:  32% (4509/14090)
+2026-12-09T10:21:07.7776702Z Updating files:  33% (4650/14090)
+2026-12-09T10:21:07.7874801Z Updating files:  34% (4791/14090)
+2026-12-09T10:21:07.7973984Z Updating files:  35% (4932/14090)
+2026-12-09T10:21:07.8074488Z Updating files:  36% (5073/14090)
+2026-12-09T10:21:07.8174454Z Updating files:  37% (5214/14090)
+2026-12-09T10:21:07.8275191Z Updating files:  38% (5355/14090)
+2026-12-09T10:21:07.8374266Z Updating files:  39% (5496/14090)
+2026-12-09T10:21:07.8548857Z Updating files:  40% (5636/14090)
+2026-12-09T10:21:07.8743654Z Updating files:  41% (5777/14090)
+2026-12-09T10:21:07.8928944Z Updating files:  42% (5918/14090)
+2026-12-09T10:21:07.9105676Z Updating files:  43% (6059/14090)
+2026-12-09T10:21:07.9282611Z Updating files:  44% (6200/14090)
+2026-12-09T10:21:07.9473181Z Updating files:  45% (6341/14090)
+2026-12-09T10:21:07.9661699Z Updating files:  46% (6482/14090)
+2026-12-09T10:21:07.9852148Z Updating files:  47% (6623/14090)
+2026-12-09T10:21:08.0048964Z Updating files:  48% (6764/14090)
+2026-12-09T10:21:08.0245705Z Updating files:  49% (6905/14090)
+2026-12-09T10:21:08.0460281Z Updating files:  50% (7045/14090)
+2026-12-09T10:21:08.0671712Z Updating files:  51% (7186/14090)
+2026-12-09T10:21:08.0894666Z Updating files:  52% (7327/14090)
+2026-12-09T10:21:08.1098264Z Updating files:  53% (7468/14090)
+2026-12-09T10:21:08.1307963Z Updating files:  54% (7609/14090)
+2026-12-09T10:21:08.1506948Z Updating files:  55% (7750/14090)
+2026-12-09T10:21:08.1700262Z Updating files:  56% (7891/14090)
+2026-12-09T10:21:08.1910011Z Updating files:  57% (8032/14090)
+2026-12-09T10:21:08.2116290Z Updating files:  58% (8173/14090)
+2026-12-09T10:21:08.2328788Z Updating files:  59% (8314/14090)
+2026-12-09T10:21:08.2376261Z Updating files:  60% (8454/14090)
+2026-12-09T10:21:08.2543332Z Updating files:  60% (8483/14090)
+2026-12-09T10:21:08.2750409Z Updating files:  61% (8595/14090)
+2026-12-09T10:21:08.2948177Z Updating files:  62% (8736/14090)
+2026-12-09T10:21:08.3150008Z Updating files:  63% (8877/14090)
+2026-12-09T10:21:08.3333876Z Updating files:  64% (9018/14090)
+2026-12-09T10:21:08.3524784Z Updating files:  65% (9159/14090)
+2026-12-09T10:21:08.3716953Z Updating files:  66% (9300/14090)
+2026-12-09T10:21:08.3891402Z Updating files:  67% (9441/14090)
+2026-12-09T10:21:08.4067036Z Updating files:  68% (9582/14090)
+2026-12-09T10:21:08.4243071Z Updating files:  69% (9723/14090)
+2026-12-09T10:21:08.5057721Z Updating files:  70% (9863/14090)
+2026-12-09T10:21:08.5307272Z Updating files:  71% (10004/14090)
+2026-12-09T10:21:08.5511845Z Updating files:  72% (10145/14090)
+2026-12-09T10:21:08.5658919Z Updating files:  73% (10286/14090)
+2026-12-09T10:21:08.5828307Z Updating files:  74% (10427/14090)
+2026-12-09T10:21:08.5982587Z Updating files:  75% (10568/14090)
+2026-12-09T10:21:08.6132671Z Updating files:  76% (10709/14090)
+2026-12-09T10:21:08.6272135Z Updating files:  77% (10850/14090)
+2026-12-09T10:21:08.6468905Z Updating files:  78% (10991/14090)
+2026-12-09T10:21:08.6608032Z Updating files:  79% (11132/14090)
+2026-12-09T10:21:08.6782907Z Updating files:  80% (11272/14090)
+2026-12-09T10:21:08.7662571Z Updating files:  81% (11413/14090)
+2026-12-09T10:21:08.7947990Z Updating files:  82% (11554/14090)
+2026-12-09T10:21:08.8087258Z Updating files:  83% (11695/14090)
+2026-12-09T10:21:08.8175703Z Updating files:  84% (11836/14090)
+2026-12-09T10:21:08.8285045Z Updating files:  85% (11977/14090)
+2026-12-09T10:21:08.8387243Z Updating files:  86% (12118/14090)
+2026-12-09T10:21:08.8508128Z Updating files:  87% (12259/14090)
+2026-12-09T10:21:08.8624951Z Updating files:  88% (12400/14090)
+2026-12-09T10:21:08.8774161Z Updating files:  89% (12541/14090)
+2026-12-09T10:21:08.9202161Z Updating files:  90% (12681/14090)
+2026-12-09T10:21:08.9391749Z Updating files:  91% (12822/14090)
+2026-12-09T10:21:08.9549742Z Updating files:  92% (12963/14090)
+2026-12-09T10:21:08.9674653Z Updating files:  93% (13104/14090)
+2026-12-09T10:21:08.9783683Z Updating files:  94% (13245/14090)
+2026-12-09T10:21:08.9924782Z Updating files:  95% (13386/14090)
+2026-12-09T10:21:09.0002366Z Updating files:  96% (13527/14090)
+2026-12-09T10:21:09.0096319Z Updating files:  97% (13668/14090)
+2026-12-09T10:21:09.0200218Z Updating files:  98% (13809/14090)
+2026-12-09T10:21:09.0311266Z Updating files:  99% (13950/14090)
+2026-12-09T10:21:09.0311728Z Updating files: 100% (14090/14090)
+2026-12-09T10:21:09.0312138Z Updating files: 100% (14090/14090), done.
+2026-12-09T10:21:09.0766209Z Switched to a new branch 'main'
+2026-12-09T10:21:09.0771551Z branch 'main' set up to track 'origin/main'.
+2026-12-09T10:21:09.0887995Z ##[endgroup]
+2026-12-09T10:21:09.0941190Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T10:21:09.0968525Z 77a558b8b4a9d089b1fbd16c3be44850afffd5d8
+2026-12-09T10:21:09.1322886Z ##[group]Run actions/setup-python@v7
+2026-12-09T10:21:09.1323197Z with:
+2026-12-09T10:21:09.1323638Z   update-environment: true
+2026-12-09T10:21:09.1323897Z   python-version: 3.11
+2026-12-09T10:21:09.1324117Z   cache: pip
+2026-12-09T10:21:09.1324312Z   check-latest: false
+2026-12-09T10:21:09.1326701Z   token: ***
+2026-12-09T10:21:09.1327050Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T10:21:09.1327459Z   allow-prereleases: false
+2026-12-09T10:21:09.1327701Z   freethreaded: false
+2026-12-09T10:21:09.1327928Z ##[endgroup]
+2026-12-09T10:21:09.2499220Z ##[group]Installed versions
+2026-12-09T10:21:09.2601041Z Successfully set up CPython (3.11.18)
+2026-12-09T10:21:09.2601748Z ##[endgroup]
+2026-12-09T10:21:10.1076025Z [command]/opt/hostedtoolcache/Python/3.11.18/x64/bin/pip cache dir
+2026-12-09T10:21:10.3970982Z /home/runner/.cache/pip
+2026-12-09T10:21:10.5083931Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-fc0bdf719adaf6d1c9b56479750b40d9f99592f417c10c6c00c039223328f2d2
+2026-12-09T10:21:11.2166112Z Received 121061948 of 121061948 (100.0%), 178.7 MBs/sec
+2026-12-09T10:21:11.2167462Z Cache Size: ~115 MB (121061948 B)
+2026-12-09T10:21:11.2235174Z [command]/usr/bin/tar -xf /home/runner/work/_temp/25e66102-f965-49fa-b0cc-637de337b416/cache.tzst -P -C /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca --use-compress-program unzstd
+2026-12-09T10:21:11.4424423Z Cache restored successfully
+2026-12-09T10:21:11.4484125Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-fc0bdf719adaf6d1c9b56479750b40d9f99592f417c10c6c00c039223328f2d2
+2026-12-09T10:21:11.4882387Z ##[group]Run pip install requests pandas numpy
+2026-12-09T10:21:11.4882859Z [36;1mpip install requests pandas numpy[0m
+2026-12-09T10:21:11.4921451Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:21:11.4921725Z env:
+2026-12-09T10:21:11.4922019Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:21:11.4922524Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:21:11.4922991Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:21:11.4923637Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:21:11.4924096Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:21:11.4924502Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:21:11.4924836Z ##[endgroup]
+2026-12-09T10:21:12.4282198Z Collecting requests
+2026-12-09T10:21:12.4298853Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-09T10:21:12.5498420Z Collecting pandas
+2026-12-09T10:21:12.5516783Z   Using cached pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-09T10:21:12.7436664Z Collecting numpy
+2026-12-09T10:21:12.7456716Z   Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-09T10:21:12.8532728Z Collecting charset_normalizer<4,>=2 (from requests)
+2026-12-09T10:21:12.8550455Z   Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-09T10:21:12.8685651Z Collecting idna<4,>=2.5 (from requests)
+2026-12-09T10:21:12.8700618Z   Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T10:21:12.8969122Z Collecting urllib3<3,>=1.26 (from requests)
+2026-12-09T10:21:12.8984257Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T10:21:12.9124651Z Collecting certifi>=2023.5.7 (from requests)
+2026-12-09T10:21:12.9139806Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T10:21:12.9256345Z Collecting python-dateutil>=2.9.0 (from pandas)
+2026-12-09T10:21:12.9270631Z   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-09T10:21:12.9389438Z Collecting tzdata (from python-dateutil>=2.9.0->pandas)
+2026-12-09T10:21:12.9403708Z   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-09T10:21:12.9430680Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-09T10:21:12.9446410Z Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-09T10:21:12.9469981Z Using cached idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T10:21:12.9484229Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T10:21:12.9495035Z Using cached pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+2026-12-09T10:21:12.9550367Z Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-09T10:21:12.9621705Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T10:21:12.9636314Z Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-09T10:21:12.9649917Z Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-09T10:21:13.0960814Z Installing collected packages: urllib3, tzdata, numpy, idna, charset_normalizer, certifi, requests, python-dateutil, pandas
+2026-12-09T10:21:19.6342769Z 
+2026-12-09T10:21:19.6354472Z Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 idna-3.21 numpy-2.4.6 pandas-3.1.2 python-dateutil-4.0.0 requests-2.34.2 tzdata-2026.6 urllib3-2.8.0
+2026-12-09T10:21:19.6993217Z ##[group]Run echo "============================================"
+2026-12-09T10:21:19.6993973Z [36;1mecho "============================================"[0m
+2026-12-09T10:21:19.6994319Z [36;1mecho "  PREDICTION MARKET AGENTS"[0m
+2026-12-09T10:21:19.6994663Z [36;1mecho "  $(date -u '+%Y-%m-%d %H:%M:%S UTC')"[0m
+2026-12-09T10:21:19.6995026Z [36;1mecho "============================================"[0m
+2026-12-09T10:21:19.6995415Z [36;1mpython -m prediction_market_agents.orchestrator[0m
+2026-12-09T10:21:19.7029322Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:21:19.7029598Z env:
+2026-12-09T10:21:19.7029882Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:21:19.7030363Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:21:19.7030812Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:21:19.7031241Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:21:19.7031695Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:21:19.7032299Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:21:19.7033194Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:21:19.7034076Z ##[endgroup]
+2026-12-09T10:21:19.7090424Z ============================================
+2026-12-09T10:21:19.7090950Z   PREDICTION MARKET AGENTS
+2026-12-09T10:21:19.7121034Z   2026-12-09 10:21:19 UTC
+2026-12-09T10:21:19.7121460Z ============================================
+2026-12-09T10:21:19.7480787Z 2026-12-09 10:21:19,747 INFO ======================================================================
+2026-12-09T10:21:19.7481808Z 2026-12-09 10:21:19,747 INFO   PREDICTION MARKET AGENT ORCHESTRATOR
+2026-12-09T10:21:19.7482358Z 2026-12-09 10:21:19,748 INFO   2026-12-09 10:21:19 UTC
+2026-12-09T10:21:19.7482892Z 2026-12-09 10:21:19,748 INFO ======================================================================
+2026-12-09T10:21:19.7483644Z 2026-12-09 10:21:19,748 INFO 
+2026-12-09T10:21:19.7484002Z [1/4] Running Polymarket Whale Tracker...
+2026-12-09T10:21:19.7963040Z 2026-12-09 10:21:19,796 INFO ============================================================
+2026-12-09T10:21:19.7964106Z 2026-12-09 10:21:19,796 INFO   Polymarket Whale Tracker
+2026-12-09T10:21:19.7964645Z 2026-12-09 10:21:19,796 INFO ============================================================
+2026-12-09T10:21:50.0775012Z 2026-12-09 10:21:50,077 INFO Fetching direct positions for wallets not already represented in vetted picks...
+2026-12-09T10:21:50.0950168Z 2026-12-09 10:21:50,094 WARNING HTTP 410 for https://data-api.polymarket.com/positions?user=0xab155a20ff29debee4128e9dd1ea6ab8541c46e5&sizeThreshold=100&sortBy=CURRENT&limit=50
+2026-12-09T10:21:50.0952850Z 2026-12-09 10:21:50,094 WARNING   Wallet 0xab15...46e5: no positions returned
+2026-12-09T10:21:50.1097050Z 2026-12-09 10:21:50,109 WARNING HTTP 410 for https://data-api.polymarket.com/positions?user=0xfdba4dcf3a71ae684630454550a382526835c038&sizeThreshold=100&sortBy=CURRENT&limit=50
+2026-12-09T10:21:50.1099077Z 2026-12-09 10:21:50,109 WARNING   Wallet 0xfdba...c038: no positions returned
+2026-12-09T10:21:50.1248849Z 2026-12-09 10:21:50,124 WARNING HTTP 410 for https://data-api.polymarket.com/positions?user=0x1330f8dc80fb9cf3f87c73d67d9072171232b4b5&sizeThreshold=100&sortBy=CURRENT&limit=50
+2026-12-09T10:21:50.1250577Z 2026-12-09 10:21:50,124 WARNING   Wallet 0x1330...b4b5: no positions returned
+2026-12-09T10:21:50.1370795Z 2026-12-09 10:21:50,136 WARNING HTTP 410 for https://data-api.polymarket.com/positions?user=0x6332d3594bdc70fe73196997e9e0c638473b4378&sizeThreshold=100&sortBy=CURRENT&limit=50
+2026-12-09T10:21:50.1372670Z 2026-12-09 10:21:50,136 WARNING   Wallet 0x6332...4378: no positions returned
+2026-12-09T10:21:50.1527412Z 2026-12-09 10:21:50,152 WARNING HTTP 410 for https://data-api.polymarket.com/positions?user=0x79d251b9505a2b707b21bbe4e1417ba495ba61ce&sizeThreshold=100&sortBy=CURRENT&limit=50
+2026-12-09T10:21:50.1530005Z 2026-12-09 10:21:50,152 WARNING   Wallet 0x79d2...61ce: no positions returned
+2026-12-09T10:21:50.1714472Z 2026-12-09 10:21:50,171 WARNING HTTP 410 for https://data-api.polymarket.com/positions?user=0xf705fa045201391d9632b7f3cde06a5e24453ca7&sizeThreshold=100&sortBy=CURRENT&limit=50
+2026-12-09T10:21:50.1716238Z 2026-12-09 10:21:50,171 WARNING   Wallet 0xf705...3ca7: no positions returned
+2026-12-09T10:21:50.1831743Z 2026-12-09 10:21:50,182 WARNING HTTP 410 for https://data-api.polymarket.com/positions?user=0x6916cc00aa1c3e75ecf4081df7cae7d2f3592fd4&sizeThreshold=100&sortBy=CURRENT&limit=50
+2026-12-09T10:21:50.1833705Z 2026-12-09 10:21:50,183 WARNING   Wallet 0x6916...2fd4: no positions returned
+2026-12-09T10:21:50.1834927Z 2026-12-09 10:21:50,183 INFO Shared scanner produced 10 vetted signals; direct fetch added 0 inferred signals; conflict-resolved total 10 -> 10
+2026-12-09T10:21:50.1872672Z 2026-12-09 10:21:50,187 INFO Saved 10 whale signals to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/prediction_market_agents/data/whale_signals.json
+2026-12-09T10:21:50.1874249Z 2026-12-09 10:21:50,187 INFO 
+2026-12-09T10:21:50.1874758Z [2/4] Running Polymarket Momentum Detector...
+2026-12-09T10:21:50.3938075Z 2026-12-09 10:21:50,393 WARNING Binance Futures ping failed — BINANCE_FUTURES_DISABLED=True for this session
+2026-12-09T10:21:50.3950383Z 2026-12-09 10:21:50,394 INFO ============================================================
+2026-12-09T10:21:50.3951173Z 2026-12-09 10:21:50,394 INFO   Polymarket Momentum Detector
+2026-12-09T10:21:50.3951867Z 2026-12-09 10:21:50,394 INFO ============================================================
+2026-12-09T10:21:51.8347341Z 2026-12-09 10:21:51,834 INFO Polymarket strict filter kept 29/500 markets
+2026-12-09T10:21:56.0356817Z 2026-12-09 10:21:56,035 INFO Generated 0 Polymarket momentum signals
+2026-12-09T10:21:56.0380511Z ##[warning]pm_momentum legitimately emitted 0 rows: 29 qualifying markets analyzed, none crossed the momentum threshold. Feed is FEEDING-BUT-QUIET, not broken — do not treat as data.
+2026-12-09T10:21:56.0389579Z 2026-12-09 10:21:56,035 WARNING pm_momentum legitimately emitted 0 rows: 29 qualifying markets analyzed, none crossed the momentum threshold. Feed is FEEDING-BUT-QUIET, not broken — do not treat as data.
+2026-12-09T10:21:56.0390956Z 2026-12-09 10:21:56,035 INFO Saved 0 momentum signals to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/prediction_market_agents/data/momentum_signals.json
+2026-12-09T10:21:56.0391764Z 2026-12-09 10:21:56,036 INFO 
+2026-12-09T10:21:56.0392058Z [3/4] Running Kalshi Multi-Timeframe Agent...
+2026-12-09T10:21:56.0459569Z 2026-12-09 10:21:56,045 INFO ============================================================
+2026-12-09T10:21:56.0460745Z 2026-12-09 10:21:56,045 INFO   Kalshi Multi-Timeframe Signal Agent — Scanning crypto markets
+2026-12-09T10:21:56.0461712Z 2026-12-09 10:21:56,045 INFO ============================================================
+2026-12-09T10:22:33.6193147Z 2026-12-09 10:22:33,619 INFO Found 36 crypto events on Kalshi
+2026-12-09T10:22:34.6503877Z 2026-12-09 10:22:34,650 INFO   BTCUSDT hourly: SHORT (bullish: 5%, markets: 188)
+2026-12-09T10:22:35.8741701Z 2026-12-09 10:22:35,873 INFO   BTCUSDT hourly: SHORT (bullish: 4%, markets: 80)
+2026-12-09T10:22:37.0953690Z 2026-12-09 10:22:37,095 INFO   BTCUSDT hourly: SHORT (bullish: 20%, markets: 50)
+2026-12-09T10:22:38.3246978Z 2026-12-09 10:22:38,324 INFO   BTCUSDT daily: LONG (bullish: 84%, markets: 188)
+2026-12-09T10:22:39.5499678Z 2026-12-09 10:22:39,549 INFO   BTCUSDT daily: LONG (bullish: 65%, markets: 80)
+2026-12-09T10:22:40.7712850Z 2026-12-09 10:22:40,771 INFO   BTCUSDT daily: LONG (bullish: 63%, markets: 50)
+2026-12-09T10:22:42.0082710Z 2026-12-09 10:22:42,008 INFO   BTCUSDT 15min: LONG (bullish: 99%, markets: 1)
+2026-12-09T10:22:43.2299065Z 2026-12-09 10:22:43,229 INFO   BTCUSDT annual: SHORT (bullish: 1%, markets: 7)
+2026-12-09T10:22:44.4649319Z 2026-12-09 10:22:44,464 INFO   BTCUSDT annual: SHORT (bullish: 19%, markets: 10)
+2026-12-09T10:22:45.6944267Z 2026-12-09 10:22:45,694 INFO   ETHUSDT hourly: SHORT (bullish: 11%, markets: 300)
+2026-12-09T10:22:46.9362029Z 2026-12-09 10:22:46,935 INFO   ETHUSDT hourly: SHORT (bullish: 27%, markets: 40)
+2026-12-09T10:22:48.1585395Z 2026-12-09 10:22:48,158 INFO   ETHUSDT hourly: SHORT (bullish: 14%, markets: 50)
+2026-12-09T10:22:49.3912483Z 2026-12-09 10:22:49,391 INFO   ETHUSDT daily: LONG (bullish: 64%, markets: 300)
+2026-12-09T10:22:50.6132480Z 2026-12-09 10:22:50,613 INFO   ETHUSDT daily: LONG (bullish: 65%, markets: 40)
+2026-12-09T10:22:51.8344092Z 2026-12-09 10:22:51,834 INFO   ETHUSDT daily: NEUTRAL (bullish: 51%, markets: 60)
+2026-12-09T10:22:53.0555738Z 2026-12-09 10:22:53,055 INFO   ETHUSDT 15min: LONG (bullish: 99%, markets: 1)
+2026-12-09T10:22:54.2870112Z 2026-12-09 10:22:54,286 INFO   SOLUSDT daily: LONG (bullish: 80%, markets: 300)
+2026-12-09T10:22:55.5475341Z 2026-12-09 10:22:55,547 INFO   SOLUSDT daily: LONG (bullish: 68%, markets: 75)
+2026-12-09T10:22:56.8521208Z 2026-12-09 10:22:56,851 INFO   SOLUSDT daily: SHORT (bullish: 25%, markets: 50)
+2026-12-09T10:22:58.0735942Z 2026-12-09 10:22:58,073 INFO   SOLUSDT 15min: LONG (bullish: 99%, markets: 1)
+2026-12-09T10:22:59.2989029Z 2026-12-09 10:22:59,298 INFO   DOGEUSDT hourly: LONG (bullish: 81%, markets: 45)
+2026-12-09T10:23:00.5228167Z 2026-12-09 10:23:00,522 INFO   DOGEUSDT hourly: LONG (bullish: 72%, markets: 27)
+2026-12-09T10:23:01.7458275Z 2026-12-09 10:23:01,745 INFO   DOGEUSDT hourly: SHORT (bullish: 36%, markets: 34)
+2026-12-09T10:23:02.9944132Z 2026-12-09 10:23:02,994 INFO   DOGEUSDT daily: SHORT (bullish: 6%, markets: 45)
+2026-12-09T10:23:04.2325295Z 2026-12-09 10:23:04,232 INFO   DOGEUSDT daily: SHORT (bullish: 35%, markets: 27)
+2026-12-09T10:23:05.4696621Z 2026-12-09 10:23:05,469 INFO   DOGEUSDT daily: NEUTRAL (bullish: 48%, markets: 34)
+2026-12-09T10:23:06.7052085Z 2026-12-09 10:23:06,704 INFO   DOGEUSDT 15min: LONG (bullish: 100%, markets: 1)
+2026-12-09T10:23:07.9352508Z 2026-12-09 10:23:07,935 INFO   XRPUSDT hourly: SHORT (bullish: 24%, markets: 72)
+2026-12-09T10:23:09.1681522Z 2026-12-09 10:23:09,167 INFO   XRPUSDT hourly: SHORT (bullish: 17%, markets: 40)
+2026-12-09T10:23:10.3951711Z 2026-12-09 10:23:10,394 INFO   XRPUSDT hourly: LONG (bullish: 63%, markets: 50)
+2026-12-09T10:23:11.6195592Z 2026-12-09 10:23:11,619 INFO   XRPUSDT daily: LONG (bullish: 57%, markets: 72)
+2026-12-09T10:23:12.8592555Z 2026-12-09 10:23:12,859 INFO   XRPUSDT daily: NEUTRAL (bullish: 45%, markets: 40)
+2026-12-09T10:23:14.1014139Z 2026-12-09 10:23:14,101 INFO   XRPUSDT daily: NEUTRAL (bullish: 52%, markets: 50)
+2026-12-09T10:23:15.3211827Z 2026-12-09 10:23:15,320 INFO   XRPUSDT 15min: LONG (bullish: 99%, markets: 1)
+2026-12-09T10:23:16.5591938Z 2026-12-09 10:23:16,558 INFO   BNBUSDT 15min: LONG (bullish: 100%, markets: 1)
+2026-12-09T10:23:17.8015835Z 2026-12-09 10:23:17,801 INFO   BTCUSDT unknown: SHORT (bullish: 2%, markets: 2)
+2026-12-09T10:23:18.0018968Z 2026-12-09 10:23:18,001 INFO Event analysis complete: 36 analyzed, 0 zero-market skipped
+2026-12-09T10:23:18.0028937Z 2026-12-09 10:23:18,002 INFO Saved 4 Kalshi signals to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/prediction_market_agents/data/kalshi_signals.json
+2026-12-09T10:23:18.0030207Z 2026-12-09 10:23:18,002 INFO 
+2026-12-09T10:23:18.0030843Z [4/4] Running Cross-Market Consensus Engine...
+2026-12-09T10:23:18.0063649Z 2026-12-09 10:23:18,006 INFO ============================================================
+2026-12-09T10:23:18.0065210Z 2026-12-09 10:23:18,006 INFO   Cross-Market Consensus Engine — Aggregating signals
+2026-12-09T10:23:18.0066148Z 2026-12-09 10:23:18,006 INFO ============================================================
+2026-12-09T10:23:18.0073191Z 2026-12-09 10:23:18,007 INFO Signal sources loaded:
+2026-12-09T10:23:18.0074103Z 2026-12-09 10:23:18,007 INFO   polymarket_whale_tracker: 10 signals
+2026-12-09T10:23:18.0074857Z 2026-12-09 10:23:18,007 INFO   kalshi_signal_agent: 4 signals
+2026-12-09T10:23:18.0076385Z 2026-12-09 10:23:18,007 INFO   CONSENSUS: SHORT ETHUSDT — 1 sources, score=1.13, conf=95% ★ HIGH CONVICTION
+2026-12-09T10:23:18.0079607Z 2026-12-09 10:23:18,007 INFO   CONSENSUS: LONG SOLUSDT — 1 sources, score=0.28, conf=78% 
+2026-12-09T10:23:18.0080896Z 2026-12-09 10:23:18,007 INFO   CONSENSUS: SHORT BTCUSDT — 2 sources, score=1.58, conf=95% ★ HIGH CONVICTION
+2026-12-09T10:23:18.0084697Z 2026-12-09 10:23:18,007 INFO   CONSENSUS: LONG XRPUSDT — 1 sources, score=0.16, conf=68% 
+2026-12-09T10:23:18.0085561Z 2026-12-09 10:23:18,007 INFO   CONSENSUS: LONG BNBUSDT — 1 sources, score=0.19, conf=70% 
+2026-12-09T10:23:18.0086110Z 2026-12-09 10:23:18,008 INFO Consensus: 5 signals (2 high conviction)
+2026-12-09T10:23:18.0088565Z 2026-12-09 10:23:18,008 INFO 
+2026-12-09T10:23:18.0089073Z [MERGE] Merging signals into alpha_engine pipeline...
+2026-12-09T10:23:21.4685242Z 2026-12-09 10:23:21,468 INFO [MERGE] 5 picks merged into active_picks.json (removed: 0 raw PM picks, 0 conflicting PM picks; skipped: 0 low-conf, 0 lower-conf conflicts, 0 dupes; total now: 37)
+2026-12-09T10:23:22.3108959Z 2026-12-09 10:23:22,310 INFO [feed_hygiene] prediction_market: 33 valid, 4 rejected (no_entry=0, closed=0, has_exit=0, no_symbol=0, dead_symbol=0, duplicate=1, future_ts=0, other=3)
+2026-12-09T10:23:22.3143021Z 2026-12-09 10:23:22,314 INFO [MERGE] Saved 33 total picks to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/alpha_engine/data/active_picks.json
+2026-12-09T10:23:22.3147118Z 2026-12-09 10:23:22,314 INFO 
+2026-12-09T10:23:22.3147698Z ======================================================================
+2026-12-09T10:23:22.3148719Z 2026-12-09 10:23:22,314 INFO   ORCHESTRATOR COMPLETE — 122.6s
+2026-12-09T10:23:22.3149531Z 2026-12-09 10:23:22,314 INFO   Raw signals: 14 | Consensus: 5 | Merged to pipeline: 5
+2026-12-09T10:23:22.3150517Z 2026-12-09 10:23:22,314 INFO ======================================================================
+2026-12-09T10:23:22.3151609Z   [PM] #01 cornboy -> 196 crypto decisions, WR 100.0%, adj 96.5%, 30d 34d/173,791, hft_micro, lat 0.42/hft_micro, PnL $825,241
+2026-12-09T10:23:22.3152999Z   [PM] #02 x6916Cc00AA1c3e75ECf4081DF7caE7D2f3592fd4 -> 170 crypto decisions, WR 100.0%, adj 96.0%, 30d 21d/58,594, high_prob_bond, lat 0.00/ok, PnL $436,682
+2026-12-09T10:23:22.3154559Z   [PM] #03 coinfilippe -> 152 crypto decisions, WR 100.0%, adj 95.6%, 30d 25d/23,616, high_prob_bond, lat 0.16/ok, PnL $140,510
+2026-12-09T10:23:22.3155767Z   [PM] #04 justdance -> 170 crypto decisions, WR 100.0%, adj 96.0%, 30d 16d/554,801, high_prob_bond, lat 0.05/ok, PnL $3,958,837
+2026-12-09T10:23:22.3156919Z   [PM] #05 Eager47259 -> 174 crypto decisions, WR 100.0%, adj 96.1%, 30d 138d/388,079, high_prob_bond, lat 0.03/ok, PnL $503,331
+2026-12-09T10:23:22.3158334Z   [PM] #06 ComTruise -> 191 crypto decisions, WR 100.0%, adj 96.4%, 30d 21d/94,007, high_prob_bond, lat 0.01/ok, PnL $963,005
+2026-12-09T10:23:22.3159437Z   [PM] #07 snoopdoge -> 200 crypto decisions, WR 100.0%, adj 96.5%, 30d 16d/75,190, hft_micro, lat 0.48/hft_micro, PnL $622,929
+2026-12-09T10:23:22.3160526Z   [PM] #08 NotJump -> 18 crypto decisions, WR 100.0%, adj 80.0%, 30d 17d/68,506, high_prob_bond, lat 0.01/ok, PnL $72,350
+2026-12-09T10:23:22.3161596Z   [PM] #11 monohydrate -> 69 crypto decisions, WR 56.5%, adj 57.8%, 30d 54d/89,781, milestone_fade, lat 0.06/ok, PnL $86,381
+2026-12-09T10:23:22.3162840Z   [PM] #12 DXMfE1CTkJ8fRps6yiEuTbeMyWzJ8 -> 122 crypto decisions, WR 100.0%, adj 94.7%, 30d 28d/22,289, high_prob_bond, lat 0.00/ok, PnL $118,883
+2026-12-09T10:23:22.3164508Z   [PM] #16 0x8B4bcA1D794779E66e023D44391B2A86C5ab541B-1769764313952 -> 35 crypto decisions, WR 100.0%, adj 86.2%, 30d 1d/2,607, high_prob_bond, lat 0.02/ok, PnL $127,364
+2026-12-09T10:23:22.3165924Z   [PM] #19 CleanCoinFlip -> 192 crypto decisions, WR 100.0%, adj 96.4%, 30d 153d/201,754, high_prob_bond, lat 0.01/ok, PnL $237,811
+2026-12-09T10:23:22.3167313Z   [PM] #21 easyclap -> 192 crypto decisions, WR 100.0%, adj 96.4%, 30d 2d/12,026, directional_generalist, lat 0.14/ok, PnL $1,725,534
+2026-12-09T10:23:22.3168438Z   [PM] #23 TwinPath -> 164 crypto decisions, WR 100.0%, adj 95.9%, 30d 23d/389, high_prob_bond, lat 0.00/ok, PnL $1,106
+2026-12-09T10:23:22.3169490Z   [PM] #24 UPbet -> 194 crypto decisions, WR 100.0%, adj 96.5%, 30d 14d/921, high_prob_bond, lat 0.04/ok, PnL $18,239
+2026-12-09T10:23:22.3170541Z   [PM] #26 averagerandomman -> 62 crypto decisions, WR 100.0%, adj 90.7%, 30d 0d/0, high_prob_bond, lat 0.02/ok, PnL $464,702
+2026-12-09T10:23:22.3171886Z   [PM] #27 0xf705fa045201391d9632b7f3cde06a5e24453ca7 -> 194 crypto decisions, WR 100.0%, adj 96.5%, 30d 23d/635,734, directional_generalist, lat 0.02/ok, PnL $4,574,026
+2026-12-09T10:23:22.3173196Z   [PM] #28 PmDerek -> 200 crypto decisions, WR 100.0%, adj 96.5%, 30d 4d/189, high_prob_bond, lat 0.12/ok, PnL $11,404
+2026-12-09T10:23:22.3174888Z   [PM] #29 0xb55fa1296E6ec55D0cE53d93B9237389f11764d4-1777575277609 -> 200 crypto decisions, WR 100.0%, adj 96.5%, 30d 21d/121,439, hft_micro, lat 0.51/hft_micro, PnL $985,961
+2026-12-09T10:23:22.3176487Z   [PM] #30 getbipped -> 165 crypto decisions, WR 100.0%, adj 95.9%, 30d 14d/270,674, high_prob_bond, lat 0.02/ok, PnL $2,086,193
+2026-12-09T10:23:22.3177743Z   [PM] #32 EgoVolae -> 12 crypto decisions, WR 100.0%, adj 76.2%, 30d 3d/1,953, milestone_fade, lat 0.12/ok, PnL $9,809
+2026-12-09T10:23:22.3178957Z   [PM] #33 gt197 -> 191 crypto decisions, WR 100.0%, adj 96.4%, 30d 31d/38,921, high_prob_bond, lat 0.01/ok, PnL $230,999
+2026-12-09T10:23:22.3180276Z   [PM] #34 Sharky6999 -> 155 crypto decisions, WR 100.0%, adj 95.7%, 30d 22d/50,629, high_prob_bond, lat 0.13/ok, PnL $581,230
+2026-12-09T10:23:22.3181516Z   [PM] #35 5f5a -> 114 crypto decisions, WR 100.0%, adj 94.3%, 30d 2d/2,027, high_prob_bond, lat 0.14/ok, PnL $199,199
+2026-12-09T10:23:22.3182652Z   [PM] #38 lara.i -> 21 crypto decisions, WR 57.1%, adj 59.5%, 30d 6d/1,746, milestone_fade, lat 0.04/ok, PnL $1,755
+2026-12-09T10:23:22.3184264Z   [PM] #40 0x1330F8dc80fB9cf3f87C73D67d9072171232B4B5-1782254236451 -> 44 crypto decisions, WR 100.0%, adj 88.1%, 30d 34d/47,512, milestone_fade, lat 0.03/ok, PnL $51,341
+2026-12-09T10:23:22.3185702Z   [PM] #41 LucasMeow -> 179 crypto decisions, WR 100.0%, adj 96.2%, 30d 0d/0, high_prob_bond, lat 0.00/ok, PnL $284,972
+2026-12-09T10:23:22.3186721Z   [PM] #42 spaceskeleton -> 28 crypto decisions, WR 100.0%, adj 84.2%, 30d 28d/217, high_prob_bond, lat 0.00/ok, PnL $406
+2026-12-09T10:23:22.3187858Z   [PM] #44 go1000 -> 158 crypto decisions, WR 100.0%, adj 95.7%, 30d 158d/63,903, high_prob_bond, lat 0.17/ok, PnL $63,903
+2026-12-09T10:23:22.3189079Z   [PM] #48 daima -> 179 crypto decisions, WR 100.0%, adj 96.2%, 30d 124d/28,847, directional_generalist, lat 0.17/ok, PnL $30,613
+2026-12-09T10:23:22.3190202Z   [PM] Conflict-resolved raw picks: 19 -> 13
+2026-12-09T10:23:22.3191565Z   [PM] Saved 20 trader profiles -> /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/copy_trader_intel/data/polymarket_trader_profiles.json
+2026-12-09T10:23:22.3193817Z   [PM] Saved 13 live picks      -> /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/copy_trader_intel/data/polymarket_picks.json
+2026-12-09T10:23:22.3195040Z {
+2026-12-09T10:23:22.3195438Z   "generated_at": "2026-12-09T10:23:22.314255+00:00",
+2026-12-09T10:23:22.3195977Z   "duration_seconds": 122.6,
+2026-12-09T10:23:22.3196410Z   "agent_results": {
+2026-12-09T10:23:22.3196782Z     "whale_tracker": {
+2026-12-09T10:23:22.3197156Z       "traders": 15,
+2026-12-09T10:23:22.3197519Z       "signals": 10,
+2026-12-09T10:23:22.3197870Z       "error": null
+2026-12-09T10:23:22.3198213Z     },
+2026-12-09T10:23:22.3198551Z     "momentum_detector": {
+2026-12-09T10:23:22.3198964Z       "markets_analyzed": 29,
+2026-12-09T10:23:22.3199370Z       "signals": 0,
+2026-12-09T10:23:22.3199710Z       "error": null
+2026-12-09T10:23:22.3200027Z     },
+2026-12-09T10:23:22.3200335Z     "kalshi_agent": {
+2026-12-09T10:23:22.3226350Z       "events": 36,
+2026-12-09T10:23:22.3226757Z       "signals": 4,
+2026-12-09T10:23:22.3227300Z       "error": null
+2026-12-09T10:23:22.3227635Z     },
+2026-12-09T10:23:22.3227930Z     "consensus": {
+2026-12-09T10:23:22.3228289Z       "signals_aggregated": 14,
+2026-12-09T10:23:22.3228701Z       "consensus_signals": 5,
+2026-12-09T10:23:22.3229102Z       "high_conviction": 2,
+2026-12-09T10:23:22.3229487Z       "error": null
+2026-12-09T10:23:22.3229818Z     }
+2026-12-09T10:23:22.3230127Z   },
+2026-12-09T10:23:22.3230481Z   "total_raw_signals": 14,
+2026-12-09T10:23:22.3230887Z   "consensus_signals": 5,
+2026-12-09T10:23:22.3231268Z   "merged_to_pipeline": 5
+2026-12-09T10:23:22.3231628Z }
+2026-12-09T10:23:22.3374877Z ##[group]Run python tools/pm_macro_expansion.py || {
+2026-12-09T10:23:22.3375342Z [36;1mpython tools/pm_macro_expansion.py || {[0m
+2026-12-09T10:23:22.3375971Z [36;1m  echo "::warning::pm_macro_expansion emitter failed — alpha_engine/data/pm_macro_expansion_picks.json may be stale"[0m
+2026-12-09T10:23:22.3376535Z [36;1m  exit 0[0m
+2026-12-09T10:23:22.3376745Z [36;1m}[0m
+2026-12-09T10:23:22.3408954Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:23:22.3409223Z env:
+2026-12-09T10:23:22.3409511Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:23:22.3409987Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:23:22.3410448Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:23:22.3410869Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:23:22.3411274Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:23:22.3411724Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:23:22.3412288Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:23:22.3412776Z ##[endgroup]
+2026-12-09T10:23:22.4538101Z 2026-12-09 10:23:22,453 [pm_macro_exp] Kalshi KXFEDDECISION-26DEC -> Will the Federal Reserve Hike rates by 25bps at th 98.0%
+2026-12-09T10:23:22.4902470Z 2026-12-09 10:23:22,490 [pm_macro_exp] Kalshi KXGDP-27JAN28 -> Will **real GDP** increase by more than 0.0% in Q4 98.0%
+2026-12-09T10:23:22.5334840Z 2026-12-09 10:23:22,533 [pm_macro_exp] Kalshi KXCPI-27MAY -> Will CPI rise more than -0.5% in May 2027? 98.0%
+2026-12-09T10:23:22.5688431Z 2026-12-09 10:23:22,568 [pm_macro_exp] Kalshi KXDJIA/KXDJIA-26DEC31: no leg >= 65%
+2026-12-09T10:23:22.6127598Z 2026-12-09 10:23:22,612 [pm_macro_exp] Kalshi KXNASDAQ100/KXNASDAQ100-26DEC09H1600: no leg >= 65%
+2026-12-09T10:23:22.9018674Z 2026-12-09 10:23:22,901 [pm_macro_exp] Polymarket Fed rate cut: no market >= 65% in window
+2026-12-09T10:23:23.0977130Z 2026-12-09 10:23:23,097 [pm_macro_exp] Polymarket Fed rate hike: no market >= 65% in window
+2026-12-09T10:23:23.3415807Z 2026-12-09 10:23:23,341 [pm_macro_exp] Polymarket Unemployment rate: no market >= 65% in window
+2026-12-09T10:23:23.5835122Z 2026-12-09 10:23:23,583 [pm_macro_exp] Polymarket GDP growth -> Will Eurozone annual GDP growth in 2026 be between 86.0%
+2026-12-09T10:23:23.7933662Z 2026-12-09 10:23:23,793 [pm_macro_exp] Polymarket S&P 500 level: no market >= 65% in window
+2026-12-09T10:23:24.1188585Z 2026-12-09 10:23:24,118 [pm_macro_exp] Polymarket Treasury yield: no market >= 65% in window
+2026-12-09T10:23:24.1197002Z 2026-12-09 10:23:24,119 [pm_macro_exp] Wrote 4 picks -> pm_macro_expansion_signals.json (+ mirror pm_macro_expansion_picks.json)
+2026-12-09T10:23:24.1198716Z   kalshi     RATES   98.0%  Fed FOMC decision: Will the Federal Reserve Hike rates by 25bps at the
+2026-12-09T10:23:24.1199997Z   kalshi     MACRO   98.0%  US GDP growth: Will **real GDP** increase by more than 0.0% in Q4 2026
+2026-12-09T10:23:24.1200988Z   kalshi     MACRO   98.0%  US CPI inflation: Will CPI rise more than -0.5% in May 2027?
+2026-12-09T10:23:24.1201676Z   polymarket MACRO   86.0%  GDP growth: Will Eurozone annual GDP growth in 2026 be between 1.0% an
+2026-12-09T10:23:24.1345460Z ##[group]Run git config user.name "github-actions[bot]"
+2026-12-09T10:23:24.1345918Z [36;1mgit config user.name "github-actions[bot]"[0m
+2026-12-09T10:23:24.1346386Z [36;1mgit config user.email "41898282+github-actions[bot]@users.noreply.github.com"[0m
+2026-12-09T10:23:24.1346809Z [36;1m[0m
+2026-12-09T10:23:24.1347109Z [36;1mgit add prediction_market_agents/data/*.json 2>/dev/null || true[0m
+2026-12-09T10:23:24.1347590Z [36;1mgit add alpha_engine/data/active_picks.json 2>/dev/null || true[0m
+2026-12-09T10:23:24.1348091Z [36;1mgit add alpha_engine/data/pm_macro_expansion_picks.json 2>/dev/null || true[0m
+2026-12-09T10:23:24.1348675Z [36;1mgit add copy_trader_intel/data/polymarket_trader_profiles.json 2>/dev/null || true[0m
+2026-12-09T10:23:24.1349244Z [36;1mgit add copy_trader_intel/data/polymarket_picks.json 2>/dev/null || true[0m
+2026-12-09T10:23:24.1349646Z [36;1m[0m
+2026-12-09T10:23:24.1349872Z [36;1mif git diff --cached --quiet; then[0m
+2026-12-09T10:23:24.1350210Z [36;1m  echo "No changes to commit"[0m
+2026-12-09T10:23:24.1350482Z [36;1melse[0m
+2026-12-09T10:23:24.1350880Z [36;1m  git commit -m "Prediction market agents scan $(date -u '+%Y-%m-%d %H:%M UTC') [skip ci]"[0m
+2026-12-09T10:23:24.1351343Z [36;1m[0m
+2026-12-09T10:23:24.1351536Z [36;1m  for i in 1 2 3; do[0m
+2026-12-09T10:23:24.1351835Z [36;1m    bash .github/scripts/safe_push.sh && break[0m
+2026-12-09T10:23:24.1352196Z [36;1m    echo "Push attempt $i failed, retrying..."[0m
+2026-12-09T10:23:24.1352517Z [36;1m    sleep 5[0m
+2026-12-09T10:23:24.1352736Z [36;1m  done[0m
+2026-12-09T10:23:24.1352937Z [36;1mfi[0m
+2026-12-09T10:23:24.1385278Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:23:24.1385547Z env:
+2026-12-09T10:23:24.1385821Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:23:24.1386279Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:23:24.1386718Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:23:24.1387110Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:23:24.1387529Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:23:24.1387935Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:23:24.1388273Z ##[endgroup]
+2026-12-09T10:23:24.4938585Z [main 8d0f1d82] Prediction market agents scan 2026-12-09 10:23 UTC [skip ci]
+2026-12-09T10:23:24.4939248Z  6 files changed, 1328 insertions(+), 1680 deletions(-)
+2026-12-09T10:23:24.5317202Z   (shallow repo — deepening history for pull/rebase)
+2026-12-09T10:23:26.2494612Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:23:26.2495214Z  * branch              main       -> FETCH_HEAD
+2026-12-09T10:23:26.2495591Z    77a558b8..2f83699a  main       -> origin/main
+2026-12-09T10:23:26.2589568Z === Push attempt 1/8 (budget 270s) ===
+2026-12-09T10:23:26.9081299Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:23:26.9081898Z  * branch              main       -> FETCH_HEAD
+2026-12-09T10:23:26.9082229Z Rebasing (1/1)
+2026-12-09T10:23:26.9082516Z Successfully rebased and updated refs/heads/main.
+2026-12-09T10:23:29.1827130Z remote: 
+2026-12-09T10:23:29.1828189Z remote: GitHub found 164 vulnerabilities on eltonaguiar/findtorontoevents_antigravity.ca's default branch (2 critical, 51 high, 72 moderate, 39 low). To find out more, visit:        
+2026-12-09T10:23:29.1829226Z remote:      https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/security/dependabot        
+2026-12-09T10:23:29.1829968Z remote: 
+2026-12-09T10:23:29.1830478Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:23:29.1831154Z    2f83699a..a8a62a98  HEAD -> main
+2026-12-09T10:23:29.1833214Z Pushed successfully on attempt 1
+2026-12-09T10:23:29.1938328Z Post job cleanup.
+2026-12-09T10:23:29.3053127Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-fc0bdf719adaf6d1c9b56479750b40d9f99592f417c10c6c00c039223328f2d2, not saving cache.
+2026-12-09T10:23:29.3210749Z Post job cleanup.
+2026-12-09T10:23:29.4062343Z [command]/usr/bin/git version
+2026-12-09T10:23:29.4111466Z git version 2.56.1
+2026-12-09T10:23:29.4146991Z Temporarily overriding HOME='/home/runner/work/_temp/96577d2f-f621-4b6d-89a1-3e0cd1514828' before making global git config changes
+2026-12-09T10:23:29.4147964Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T10:23:29.4152553Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:23:29.4185039Z Removing SSH command configuration
+2026-12-09T10:23:29.4191159Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T10:23:29.4228121Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T10:23:29.4573695Z Removing HTTP extra header
+2026-12-09T10:23:29.4579266Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T10:23:29.4615012Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T10:23:29.4959750Z Removing includeIf entries pointing to credentials config files
+2026-12-09T10:23:29.4968305Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T10:23:29.5001461Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T10:23:29.5002627Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T10:23:29.5003750Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T10:23:29.5004613Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T10:23:29.5013080Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T10:23:29.5041375Z /home/runner/work/_temp/git-credentials-d8666d21-ff20-47a0-a17c-bee701bdece1.config
+2026-12-09T10:23:29.5055410Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-d8666d21\-ff20\-47a0\-a17c\-bee701bdece1\.config
+2026-12-09T10:23:29.5096320Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T10:23:29.5132234Z /home/runner/work/_temp/git-credentials-d8666d21-ff20-47a0-a17c-bee701bdece1.config
+2026-12-09T10:23:29.5144410Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-d8666d21\-ff20\-47a0\-a17c\-bee701bdece1\.config
+2026-12-09T10:23:29.5192403Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T10:23:29.5218455Z /github/runner_temp/git-credentials-d8666d21-ff20-47a0-a17c-bee701bdece1.config
+2026-12-09T10:23:29.5228658Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d8666d21\-ff20\-47a0\-a17c\-bee701bdece1\.config
+2026-12-09T10:23:29.5282108Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T10:23:29.5308373Z /github/runner_temp/git-credentials-d8666d21-ff20-47a0-a17c-bee701bdece1.config
+2026-12-09T10:23:29.5318153Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d8666d21\-ff20\-47a0\-a17c\-bee701bdece1\.config
+2026-12-09T10:23:29.5358970Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T10:23:29.5719399Z Removing credentials config '/home/runner/work/_temp/git-credentials-d8666d21-ff20-47a0-a17c-bee701bdece1.config'
+2026-12-09T10:23:29.5894802Z Cleaning up orphan processes

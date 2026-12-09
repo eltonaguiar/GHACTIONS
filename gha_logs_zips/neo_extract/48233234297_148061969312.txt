@@ -1,0 +1,83 @@
+2026-12-09T05:04:39.3551980Z Current runner version: '2.338.2'
+2026-12-09T05:04:39.3592900Z ##[group]Runner Image Provisioner
+2026-12-09T05:04:39.3594498Z Hosted Compute Agent
+2026-12-09T05:04:39.3595539Z Version: 20261111.635
+2026-12-09T05:04:39.3596651Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T05:04:39.3597990Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T05:04:39.3599653Z Worker ID: {dc8f56a6-6275-4ae6-b98c-1b5cc3694fcc}
+2026-12-09T05:04:39.3600995Z Region: eastus
+2026-12-09T05:04:39.3602287Z Cloud: Azure
+2026-12-09T05:04:39.3603831Z ##[endgroup]
+2026-12-09T05:04:39.3606783Z ##[group]Operating System
+2026-12-09T05:04:39.3608058Z Ubuntu
+2026-12-09T05:04:39.3608940Z 26.04.1
+2026-12-09T05:04:39.3609700Z LTS
+2026-12-09T05:04:39.3610426Z ##[endgroup]
+2026-12-09T05:04:39.3611365Z ##[group]Runner Image
+2026-12-09T05:04:39.3612242Z Image: ubuntu-26.04
+2026-12-09T05:04:39.3613311Z Version: 20261129.15.1
+2026-12-09T05:04:39.3615234Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T05:04:39.3617768Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T05:04:39.3619271Z ##[endgroup]
+2026-12-09T05:04:39.3621300Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T05:04:39.3624397Z Actions: read
+2026-12-09T05:04:39.3625566Z Contents: write
+2026-12-09T05:04:39.3626554Z Metadata: read
+2026-12-09T05:04:39.3627628Z ##[endgroup]
+2026-12-09T05:04:39.3630954Z Secret source: Actions
+2026-12-09T05:04:39.3633519Z Cache mode: write
+2026-12-09T05:04:39.3635272Z Prepare workflow directory
+2026-12-09T05:04:39.3978234Z Prepare all required actions
+2026-12-09T05:04:39.4095963Z Complete job name: gate
+2026-12-09T05:04:39.5343338Z ##[group]Run python3 <<'PY'
+2026-12-09T05:04:39.5344301Z [36;1mpython3 <<'PY'[0m
+2026-12-09T05:04:39.5345067Z [36;1mimport json[0m
+2026-12-09T05:04:39.5345729Z [36;1mimport os[0m
+2026-12-09T05:04:39.5346395Z [36;1mimport subprocess[0m
+2026-12-09T05:04:39.5347177Z [36;1mfrom datetime import datetime, timedelta, timezone[0m
+2026-12-09T05:04:39.5348031Z [36;1mfrom zoneinfo import ZoneInfo[0m
+2026-12-09T05:04:39.5348696Z [36;1m[0m
+2026-12-09T05:04:39.5349335Z [36;1mevent = os.environ["GITHUB_EVENT_NAME"][0m
+2026-12-09T05:04:39.5350118Z [36;1mif event == "workflow_dispatch":[0m
+2026-12-09T05:04:39.5350782Z [36;1m    run = True[0m
+2026-12-09T05:04:39.5351567Z [36;1m    reason = "manual dispatch"[0m
+2026-12-09T05:04:39.5352268Z [36;1melif event == "schedule":[0m
+2026-12-09T05:04:39.5353422Z [36;1m    with open(os.environ["GITHUB_EVENT_PATH"]) as f:[0m
+2026-12-09T05:04:39.5354342Z [36;1m        cron = json.load(f)["schedule"][0m
+2026-12-09T05:04:39.5355288Z [36;1m    slots = {"58 4 * * *": (4, 58), "58 3 * * *": (3, 58)}[0m
+2026-12-09T05:04:39.5356081Z [36;1m    if cron not in slots:[0m
+2026-12-09T05:04:39.5356873Z [36;1m        raise SystemExit(f"Unexpected scrape schedule: {cron!r}")[0m
+2026-12-09T05:04:39.5357854Z [36;1m    created_at = subprocess.check_output([0m
+2026-12-09T05:04:39.5358579Z [36;1m        ["gh", "api",[0m
+2026-12-09T05:04:39.5359553Z [36;1m         f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",[0m
+2026-12-09T05:04:39.5360560Z [36;1m         "--jq", ".created_at"],[0m
+2026-12-09T05:04:39.5361265Z [36;1m        text=True, timeout=30,[0m
+2026-12-09T05:04:39.5362021Z [36;1m    ).strip()[0m
+2026-12-09T05:04:39.5362811Z [36;1m    created = datetime.fromisoformat(created_at.replace("Z", "+00:00"))[0m
+2026-12-09T05:04:39.5364120Z [36;1m    if created.tzinfo is None:[0m
+2026-12-09T05:04:39.5365027Z [36;1m        raise ValueError("Run creation timestamp must include a timezone")[0m
+2026-12-09T05:04:39.5365971Z [36;1m    created = created.astimezone(timezone.utc)[0m
+2026-12-09T05:04:39.5366804Z [36;1m    hour, minute = slots[cron][0m
+2026-12-09T05:04:39.5367668Z [36;1m    # Anchor the cron occurrence to run creation, never runner start[0m
+2026-12-09T05:04:39.5368615Z [36;1m    # or rerun time, which can be more than a day later.[0m
+2026-12-09T05:04:39.5369916Z [36;1m    occurrence = created.replace(hour=hour, minute=minute, second=0, microsecond=0)[0m
+2026-12-09T05:04:39.5370867Z [36;1m    if occurrence > created:[0m
+2026-12-09T05:04:39.5371654Z [36;1m        occurrence -= timedelta(days=1)[0m
+2026-12-09T05:04:39.5372553Z [36;1m    local = occurrence.astimezone(ZoneInfo("America/Toronto"))[0m
+2026-12-09T05:04:39.5373610Z [36;1m    run = local.hour == 23[0m
+2026-12-09T05:04:39.5374587Z [36;1m    reason = f"cron {cron!r}, occurrence {local:%Y-%m-%d %H:%M %Z}"[0m
+2026-12-09T05:04:39.5375429Z [36;1melse:[0m
+2026-12-09T05:04:39.5458088Z [36;1m    raise SystemExit(f"Unexpected scrape event: {event!r}")[0m
+2026-12-09T05:04:39.5458870Z [36;1m[0m
+2026-12-09T05:04:39.5459435Z [36;1mwith open(os.environ["GITHUB_OUTPUT"], "a") as f:[0m
+2026-12-09T05:04:39.5460181Z [36;1m    f.write(f"run={'yes' if run else 'no'}\n")[0m
+2026-12-09T05:04:39.5461094Z [36;1mprint(f"{'Proceeding' if run else 'Skipping inactive seasonal cron'}: {reason}")[0m
+2026-12-09T05:04:39.5461987Z [36;1mPY[0m
+2026-12-09T05:04:39.5798558Z shell: /usr/bin/bash -e {0}
+2026-12-09T05:04:39.5799407Z env:
+2026-12-09T05:04:39.5803921Z   GH_TOKEN: ***
+2026-12-09T05:04:39.5804404Z ##[endgroup]
+2026-12-09T05:04:40.0689305Z Proceeding: cron '58 4 * * *', occurrence 2026-12-08 23:58 EST
+2026-12-09T05:04:40.0915878Z Evaluate and set job outputs
+2026-12-09T05:04:40.0925867Z Set output 'run'
+2026-12-09T05:04:40.0928864Z Cleaning up orphan processes

@@ -1,0 +1,1237 @@
+2026-12-09T12:46:43.6220405Z Current runner version: '2.338.2'
+2026-12-09T12:46:43.6257812Z ##[group]Runner Image Provisioner
+2026-12-09T12:46:43.6259376Z Hosted Compute Agent
+2026-12-09T12:46:43.6260492Z Version: 20261111.635
+2026-12-09T12:46:43.6261621Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T12:46:43.6263075Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T12:46:43.6264445Z Worker ID: {b2909d57-a1e7-4e00-8147-914ebae2225d}
+2026-12-09T12:46:43.6265909Z Region: westcentralus
+2026-12-09T12:46:43.6267404Z Cloud: Azure
+2026-12-09T12:46:43.6268409Z ##[endgroup]
+2026-12-09T12:46:43.6270787Z ##[group]Operating System
+2026-12-09T12:46:43.6271941Z Ubuntu
+2026-12-09T12:46:43.6273009Z 26.04.1
+2026-12-09T12:46:43.6274036Z LTS
+2026-12-09T12:46:43.6274995Z ##[endgroup]
+2026-12-09T12:46:43.6276249Z ##[group]Runner Image
+2026-12-09T12:46:43.6277613Z Image: ubuntu-26.04
+2026-12-09T12:46:43.6278733Z Version: 20261129.15.1
+2026-12-09T12:46:43.6280953Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T12:46:43.6283928Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T12:46:43.6285812Z ##[endgroup]
+2026-12-09T12:46:43.6288924Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T12:46:43.6291877Z Actions: read
+2026-12-09T12:46:43.6292960Z Contents: write
+2026-12-09T12:46:43.6293861Z Metadata: read
+2026-12-09T12:46:43.6294704Z ##[endgroup]
+2026-12-09T12:46:43.6298521Z Secret source: Actions
+2026-12-09T12:46:43.6299986Z Cache mode: write
+2026-12-09T12:46:43.6301619Z Prepare workflow directory
+2026-12-09T12:46:43.6678238Z Prepare all required actions
+2026-12-09T12:46:43.6754771Z Getting action download info
+2026-12-09T12:46:44.0525772Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T12:46:44.1429304Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T12:46:44.2419998Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-09T12:46:44.3184681Z Download action repository 'actions/upload-artifact@v6' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-09T12:46:44.5924683Z Complete job name: track-and-validate
+2026-12-09T12:46:44.6943879Z ##[group]Run actions/checkout@v7
+2026-12-09T12:46:44.6945018Z with:
+2026-12-09T12:46:44.6945557Z   fetch-depth: 0
+2026-12-09T12:46:44.6946140Z   filter: blob:none
+2026-12-09T12:46:44.6954393Z   token: ***
+2026-12-09T12:46:44.6955185Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:46:44.6956195Z   ssh-strict: true
+2026-12-09T12:46:44.6956768Z   ssh-user: git
+2026-12-09T12:46:44.6957454Z   persist-credentials: true
+2026-12-09T12:46:44.6958131Z   clean: true
+2026-12-09T12:46:44.6958732Z   sparse-checkout-cone-mode: true
+2026-12-09T12:46:44.6959474Z   fetch-tags: false
+2026-12-09T12:46:44.6960053Z   show-progress: true
+2026-12-09T12:46:44.6960638Z   lfs: false
+2026-12-09T12:46:44.6961168Z   submodules: false
+2026-12-09T12:46:44.6961796Z   set-safe-directory: true
+2026-12-09T12:46:44.6962499Z   allow-unsafe-pr-checkout: false
+2026-12-09T12:46:44.6963535Z ##[endgroup]
+2026-12-09T12:46:44.9830658Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:46:44.9833500Z ##[group]Getting Git version info
+2026-12-09T12:46:44.9835172Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:46:44.9837728Z [command]/usr/bin/git version
+2026-12-09T12:46:44.9838444Z git version 2.56.1
+2026-12-09T12:46:44.9851925Z ##[endgroup]
+2026-12-09T12:46:44.9863776Z Temporarily overriding HOME='/home/runner/work/_temp/ee65962d-3240-44a6-9ba7-4ff2f8e1f310' before making global git config changes
+2026-12-09T12:46:44.9869280Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:46:44.9872629Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:46:44.9950521Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:46:44.9953275Z ##[group]Determining repository object format
+2026-12-09T12:46:44.9955109Z ##[endgroup]
+2026-12-09T12:46:44.9956105Z ##[group]Initializing the repository
+2026-12-09T12:46:44.9958086Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:46:45.0066098Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T12:46:45.0068312Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T12:46:45.0069923Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T12:46:45.0071113Z hint: call:
+2026-12-09T12:46:45.0071616Z hint:
+2026-12-09T12:46:45.0072305Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T12:46:45.0073240Z hint:
+2026-12-09T12:46:45.0074130Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T12:46:45.0075868Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T12:46:45.0077957Z hint:
+2026-12-09T12:46:45.0078784Z hint: 	git branch -m <name>
+2026-12-09T12:46:45.0079992Z hint:
+2026-12-09T12:46:45.0081788Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T12:46:45.0085988Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T12:46:45.0093014Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:46:45.0150751Z ##[endgroup]
+2026-12-09T12:46:45.0152604Z ##[group]Disabling automatic garbage collection
+2026-12-09T12:46:45.0154621Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T12:46:45.0191052Z ##[endgroup]
+2026-12-09T12:46:45.0193147Z ##[group]Setting up auth
+2026-12-09T12:46:45.0194513Z Removing SSH command configuration
+2026-12-09T12:46:45.0197961Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:46:45.0236306Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:46:45.0696391Z Removing HTTP extra header
+2026-12-09T12:46:45.0702483Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:46:45.0741469Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:46:45.1017372Z Removing includeIf entries pointing to credentials config files
+2026-12-09T12:46:45.1022165Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:46:45.1062627Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:46:45.1354816Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9aecce5b-1dda-433d-89cd-1bfa6a5cd4b4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T12:46:45.1402104Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-9aecce5b-1dda-433d-89cd-1bfa6a5cd4b4.config
+2026-12-09T12:46:45.1440350Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9aecce5b-1dda-433d-89cd-1bfa6a5cd4b4.config
+2026-12-09T12:46:45.1483347Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9aecce5b-1dda-433d-89cd-1bfa6a5cd4b4.config
+2026-12-09T12:46:45.1520417Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9aecce5b-1dda-433d-89cd-1bfa6a5cd4b4.config
+2026-12-09T12:46:45.1553310Z ##[endgroup]
+2026-12-09T12:46:45.1554336Z ##[group]Fetching the repository
+2026-12-09T12:46:45.1561671Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-09T12:48:05.8408752Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:48:05.8409996Z  * [new branch]              add-kilo-additional-skills -> origin/add-kilo-additional-skills
+2026-12-09T12:48:05.8411426Z  * [new branch]              add-kilo-todays-servicenow-salesforce-jobs -> origin/add-kilo-todays-servicenow-salesforce-jobs
+2026-12-09T12:48:05.8412323Z  * [new branch]              archive/oct3-branch-june-commits -> origin/archive/oct3-branch-june-commits
+2026-12-09T12:48:05.8413374Z  * [new branch]              audit-copy-trader-stale-check -> origin/audit-copy-trader-stale-check
+2026-12-09T12:48:05.8414362Z  * [new branch]              audit-dig-deeper-2026-06-12 -> origin/audit-dig-deeper-2026-06-12
+2026-12-09T12:48:05.8415070Z  * [new branch]              audit-probation-label-20261120 -> origin/audit-probation-label-20261120
+2026-12-09T12:48:05.8416000Z  * [new branch]              audit-stale-data-and-accuracy-across-asset-classes -> origin/audit-stale-data-and-accuracy-across-asset-classes
+2026-12-09T12:48:05.8416969Z  * [new branch]              audit/hilarious-seer-plan-2026-11-15 -> origin/audit/hilarious-seer-plan-2026-11-15
+2026-12-09T12:48:05.8418248Z  * [new branch]              audit/live-audit-2026-11-14 -> origin/audit/live-audit-2026-11-14
+2026-12-09T12:48:05.8419345Z  * [new branch]              audit/stk19-dividend-carry-pit -> origin/audit/stk19-dividend-carry-pit
+2026-12-09T12:48:05.8420717Z  * [new branch]              audit/variant-screen-pbo-inversion -> origin/audit/variant-screen-pbo-inversion
+2026-12-09T12:48:05.8422593Z  * [new branch]              audit3-backfill-ci-and-equity-coverage -> origin/audit3-backfill-ci-and-equity-coverage
+2026-12-09T12:48:05.8424088Z  * [new branch]              audit3-forward-unmatched-visibility -> origin/audit3-forward-unmatched-visibility
+2026-12-09T12:48:05.8425868Z  * [new branch]              backup/repo-clean-unbacked-2026-11-24 -> origin/backup/repo-clean-unbacked-2026-11-24
+2026-12-09T12:48:05.8426977Z  * [new branch]              bestiejobharvest        -> origin/bestiejobharvest
+2026-12-09T12:48:05.8427959Z  * [new branch]              bestiejobs-v3           -> origin/bestiejobs-v3
+2026-12-09T12:48:05.8429008Z  * [new branch]              block-d-session-record-2026-11-22 -> origin/block-d-session-record-2026-11-22
+2026-12-09T12:48:05.8430202Z  * [new branch]              buffy/alpha-sweep-audjpy-2026-11-23 -> origin/buffy/alpha-sweep-audjpy-2026-11-23
+2026-12-09T12:48:05.8431016Z  * [new branch]              buffy/batch-close-rootcause -> origin/buffy/batch-close-rootcause
+2026-12-09T12:48:05.8431732Z  * [new branch]              buffy/gha-digest-live-filter-20261204 -> origin/buffy/gha-digest-live-filter-20261204
+2026-12-09T12:48:05.8432560Z  * [new branch]              buffy/gha-index-empty-body-20261204 -> origin/buffy/gha-index-empty-body-20261204
+2026-12-09T12:48:05.8433876Z  * [new branch]              buffy/gha-silent-mask-critical-20261204 -> origin/buffy/gha-silent-mask-critical-20261204
+2026-12-09T12:48:05.8434809Z  * [new branch]              buffy/hourly-edge-lab-20261202 -> origin/buffy/hourly-edge-lab-20261202
+2026-12-09T12:48:05.8435487Z  * [new branch]              buffy/hub-grounding-review-20261206 -> origin/buffy/hub-grounding-review-20261206
+2026-12-09T12:48:05.8436176Z  * [new branch]              buffy/hub-headline-source-20261206 -> origin/buffy/hub-headline-source-20261206
+2026-12-09T12:48:05.8436833Z  * [new branch]              buffy/rescue-tmp-gha-20261202 -> origin/buffy/rescue-tmp-gha-20261202
+2026-12-09T12:48:05.8437862Z  * [new branch]              chore/action-versions   -> origin/chore/action-versions
+2026-12-09T12:48:05.8438532Z  * [new branch]              ci-verify2              -> origin/ci-verify2
+2026-12-09T12:48:05.8439157Z  * [new branch]              ci/2026-11-25-gha-digest -> origin/ci/2026-11-25-gha-digest
+2026-12-09T12:48:05.8440146Z  * [new branch]              ci/concurrency-writers-61 -> origin/ci/concurrency-writers-61
+2026-12-09T12:48:05.8440855Z  * [new branch]              ci/gha-daily-audit-2026-12-02 -> origin/ci/gha-daily-audit-2026-12-02
+2026-12-09T12:48:05.8441449Z  * [new branch]              ci/gha-runtime-qa-20261207 -> origin/ci/gha-runtime-qa-20261207
+2026-12-09T12:48:05.8442049Z  * [new branch]              ci/gha-runtime-qa-main-20261207 -> origin/ci/gha-runtime-qa-main-20261207
+2026-12-09T12:48:05.8442603Z  * [new branch]              ci/job-timeouts         -> origin/ci/job-timeouts
+2026-12-09T12:48:05.8443087Z  * [new branch]              ci/job-timeouts-v2      -> origin/ci/job-timeouts-v2
+2026-12-09T12:48:05.8443607Z  * [new branch]              ci/python-syntax-coverage -> origin/ci/python-syntax-coverage
+2026-12-09T12:48:05.8444136Z  * [new branch]              ci/stagger-cron-v2      -> origin/ci/stagger-cron-v2
+2026-12-09T12:48:05.8444631Z  * [new branch]              ci/stagger-cron-v3      -> origin/ci/stagger-cron-v3
+2026-12-09T12:48:05.8445177Z  * [new branch]              claude/fervent-knuth-09ksmm -> origin/claude/fervent-knuth-09ksmm
+2026-12-09T12:48:05.8445757Z  * [new branch]              claude/fervent-knuth-1592y3 -> origin/claude/fervent-knuth-1592y3
+2026-12-09T12:48:05.8446365Z  * [new branch]              claude/fervent-knuth-2btf1h -> origin/claude/fervent-knuth-2btf1h
+2026-12-09T12:48:05.8447408Z  * [new branch]              claude/fervent-knuth-38x24j -> origin/claude/fervent-knuth-38x24j
+2026-12-09T12:48:05.8448057Z  * [new branch]              claude/fervent-knuth-399tw8 -> origin/claude/fervent-knuth-399tw8
+2026-12-09T12:48:05.8448661Z  * [new branch]              claude/fervent-knuth-39np3d -> origin/claude/fervent-knuth-39np3d
+2026-12-09T12:48:05.8449446Z  * [new branch]              claude/fervent-knuth-3l5z53 -> origin/claude/fervent-knuth-3l5z53
+2026-12-09T12:48:05.8450068Z  * [new branch]              claude/fervent-knuth-3tcsz1 -> origin/claude/fervent-knuth-3tcsz1
+2026-12-09T12:48:05.8450679Z  * [new branch]              claude/fervent-knuth-3zrben -> origin/claude/fervent-knuth-3zrben
+2026-12-09T12:48:05.8451275Z  * [new branch]              claude/fervent-knuth-4UwMB -> origin/claude/fervent-knuth-4UwMB
+2026-12-09T12:48:05.8451873Z  * [new branch]              claude/fervent-knuth-4q3uhv -> origin/claude/fervent-knuth-4q3uhv
+2026-12-09T12:48:05.8452467Z  * [new branch]              claude/fervent-knuth-59zj8v -> origin/claude/fervent-knuth-59zj8v
+2026-12-09T12:48:05.8453062Z  * [new branch]              claude/fervent-knuth-5kxwb1 -> origin/claude/fervent-knuth-5kxwb1
+2026-12-09T12:48:05.8453658Z  * [new branch]              claude/fervent-knuth-5y1wbi -> origin/claude/fervent-knuth-5y1wbi
+2026-12-09T12:48:05.8454253Z  * [new branch]              claude/fervent-knuth-75ihjc -> origin/claude/fervent-knuth-75ihjc
+2026-12-09T12:48:05.8454852Z  * [new branch]              claude/fervent-knuth-79c7wp -> origin/claude/fervent-knuth-79c7wp
+2026-12-09T12:48:05.8455443Z  * [new branch]              claude/fervent-knuth-7j4yob -> origin/claude/fervent-knuth-7j4yob
+2026-12-09T12:48:05.8456043Z  * [new branch]              claude/fervent-knuth-7klyn2 -> origin/claude/fervent-knuth-7klyn2
+2026-12-09T12:48:05.8456637Z  * [new branch]              claude/fervent-knuth-7p9xg1 -> origin/claude/fervent-knuth-7p9xg1
+2026-12-09T12:48:05.8457423Z  * [new branch]              claude/fervent-knuth-7qzmii -> origin/claude/fervent-knuth-7qzmii
+2026-12-09T12:48:05.8458021Z  * [new branch]              claude/fervent-knuth-87rlob -> origin/claude/fervent-knuth-87rlob
+2026-12-09T12:48:05.8458757Z  * [new branch]              claude/fervent-knuth-8e3jl9 -> origin/claude/fervent-knuth-8e3jl9
+2026-12-09T12:48:05.8459359Z  * [new branch]              claude/fervent-knuth-95tc02 -> origin/claude/fervent-knuth-95tc02
+2026-12-09T12:48:05.8459955Z  * [new branch]              claude/fervent-knuth-99yi29 -> origin/claude/fervent-knuth-99yi29
+2026-12-09T12:48:05.8460550Z  * [new branch]              claude/fervent-knuth-9u9pn2 -> origin/claude/fervent-knuth-9u9pn2
+2026-12-09T12:48:05.8461145Z  * [new branch]              claude/fervent-knuth-H9Y1h -> origin/claude/fervent-knuth-H9Y1h
+2026-12-09T12:48:05.8461770Z  * [new branch]              claude/fervent-knuth-WLuQF -> origin/claude/fervent-knuth-WLuQF
+2026-12-09T12:48:05.8462415Z  * [new branch]              claude/fervent-knuth-a8uzpo -> origin/claude/fervent-knuth-a8uzpo
+2026-12-09T12:48:05.8463011Z  * [new branch]              claude/fervent-knuth-bh8gl0 -> origin/claude/fervent-knuth-bh8gl0
+2026-12-09T12:48:05.8463612Z  * [new branch]              claude/fervent-knuth-bljdqd -> origin/claude/fervent-knuth-bljdqd
+2026-12-09T12:48:05.8464215Z  * [new branch]              claude/fervent-knuth-c6ikua -> origin/claude/fervent-knuth-c6ikua
+2026-12-09T12:48:05.8464819Z  * [new branch]              claude/fervent-knuth-c7bmp3 -> origin/claude/fervent-knuth-c7bmp3
+2026-12-09T12:48:05.8465415Z  * [new branch]              claude/fervent-knuth-ckmllj -> origin/claude/fervent-knuth-ckmllj
+2026-12-09T12:48:05.8466007Z  * [new branch]              claude/fervent-knuth-dsnt58 -> origin/claude/fervent-knuth-dsnt58
+2026-12-09T12:48:05.8466607Z  * [new branch]              claude/fervent-knuth-dvvugm -> origin/claude/fervent-knuth-dvvugm
+2026-12-09T12:48:05.8467504Z  * [new branch]              claude/fervent-knuth-e3fjeg -> origin/claude/fervent-knuth-e3fjeg
+2026-12-09T12:48:05.8468135Z  * [new branch]              claude/fervent-knuth-epa4ax -> origin/claude/fervent-knuth-epa4ax
+2026-12-09T12:48:05.8468733Z  * [new branch]              claude/fervent-knuth-fbprpg -> origin/claude/fervent-knuth-fbprpg
+2026-12-09T12:48:05.8469336Z  * [new branch]              claude/fervent-knuth-g8updq -> origin/claude/fervent-knuth-g8updq
+2026-12-09T12:48:05.8470081Z  * [new branch]              claude/fervent-knuth-gfrsfu -> origin/claude/fervent-knuth-gfrsfu
+2026-12-09T12:48:05.8470695Z  * [new branch]              claude/fervent-knuth-gh052f -> origin/claude/fervent-knuth-gh052f
+2026-12-09T12:48:05.8471303Z  * [new branch]              claude/fervent-knuth-h1stb1 -> origin/claude/fervent-knuth-h1stb1
+2026-12-09T12:48:05.8471895Z  * [new branch]              claude/fervent-knuth-hjy05d -> origin/claude/fervent-knuth-hjy05d
+2026-12-09T12:48:05.8472515Z  * [new branch]              claude/fervent-knuth-i8dt3i -> origin/claude/fervent-knuth-i8dt3i
+2026-12-09T12:48:05.8473108Z  * [new branch]              claude/fervent-knuth-imkyjt -> origin/claude/fervent-knuth-imkyjt
+2026-12-09T12:48:05.8473700Z  * [new branch]              claude/fervent-knuth-ioke06 -> origin/claude/fervent-knuth-ioke06
+2026-12-09T12:48:05.8474290Z  * [new branch]              claude/fervent-knuth-jjkm7s -> origin/claude/fervent-knuth-jjkm7s
+2026-12-09T12:48:05.8474877Z  * [new branch]              claude/fervent-knuth-k53aew -> origin/claude/fervent-knuth-k53aew
+2026-12-09T12:48:05.8475462Z  * [new branch]              claude/fervent-knuth-l3xlbt -> origin/claude/fervent-knuth-l3xlbt
+2026-12-09T12:48:05.8476045Z  * [new branch]              claude/fervent-knuth-lqkyis -> origin/claude/fervent-knuth-lqkyis
+2026-12-09T12:48:05.8476629Z  * [new branch]              claude/fervent-knuth-ls50is -> origin/claude/fervent-knuth-ls50is
+2026-12-09T12:48:05.8477462Z  * [new branch]              claude/fervent-knuth-lxbwaw -> origin/claude/fervent-knuth-lxbwaw
+2026-12-09T12:48:05.8478054Z  * [new branch]              claude/fervent-knuth-mmxcs4 -> origin/claude/fervent-knuth-mmxcs4
+2026-12-09T12:48:05.8478634Z  * [new branch]              claude/fervent-knuth-mmz36h -> origin/claude/fervent-knuth-mmz36h
+2026-12-09T12:48:05.8479406Z  * [new branch]              claude/fervent-knuth-mnohgd -> origin/claude/fervent-knuth-mnohgd
+2026-12-09T12:48:05.8480012Z  * [new branch]              claude/fervent-knuth-mw2ltw -> origin/claude/fervent-knuth-mw2ltw
+2026-12-09T12:48:05.8480601Z  * [new branch]              claude/fervent-knuth-mxsjrh -> origin/claude/fervent-knuth-mxsjrh
+2026-12-09T12:48:05.8481184Z  * [new branch]              claude/fervent-knuth-n5k02t -> origin/claude/fervent-knuth-n5k02t
+2026-12-09T12:48:05.8481761Z  * [new branch]              claude/fervent-knuth-necqto -> origin/claude/fervent-knuth-necqto
+2026-12-09T12:48:05.8482342Z  * [new branch]              claude/fervent-knuth-nfmuu8 -> origin/claude/fervent-knuth-nfmuu8
+2026-12-09T12:48:05.8482947Z  * [new branch]              claude/fervent-knuth-ond5g8 -> origin/claude/fervent-knuth-ond5g8
+2026-12-09T12:48:05.8483548Z  * [new branch]              claude/fervent-knuth-orqsob -> origin/claude/fervent-knuth-orqsob
+2026-12-09T12:48:05.8484136Z  * [new branch]              claude/fervent-knuth-oypopu -> origin/claude/fervent-knuth-oypopu
+2026-12-09T12:48:05.8484734Z  * [new branch]              claude/fervent-knuth-pkxvkr -> origin/claude/fervent-knuth-pkxvkr
+2026-12-09T12:48:05.8485328Z  * [new branch]              claude/fervent-knuth-poflc -> origin/claude/fervent-knuth-poflc
+2026-12-09T12:48:05.8485925Z  * [new branch]              claude/fervent-knuth-q2s8cz -> origin/claude/fervent-knuth-q2s8cz
+2026-12-09T12:48:05.8486510Z  * [new branch]              claude/fervent-knuth-q4werl -> origin/claude/fervent-knuth-q4werl
+2026-12-09T12:48:05.8487417Z  * [new branch]              claude/fervent-knuth-qew7r8 -> origin/claude/fervent-knuth-qew7r8
+2026-12-09T12:48:05.8488057Z  * [new branch]              claude/fervent-knuth-qn0vvu -> origin/claude/fervent-knuth-qn0vvu
+2026-12-09T12:48:05.8488646Z  * [new branch]              claude/fervent-knuth-qotsce -> origin/claude/fervent-knuth-qotsce
+2026-12-09T12:48:05.8489238Z  * [new branch]              claude/fervent-knuth-r35f1w -> origin/claude/fervent-knuth-r35f1w
+2026-12-09T12:48:05.8489828Z  * [new branch]              claude/fervent-knuth-ryogfy -> origin/claude/fervent-knuth-ryogfy
+2026-12-09T12:48:05.8490563Z  * [new branch]              claude/fervent-knuth-sjk0mr -> origin/claude/fervent-knuth-sjk0mr
+2026-12-09T12:48:05.8491156Z  * [new branch]              claude/fervent-knuth-t0ik8w -> origin/claude/fervent-knuth-t0ik8w
+2026-12-09T12:48:05.8491741Z  * [new branch]              claude/fervent-knuth-t12dpy -> origin/claude/fervent-knuth-t12dpy
+2026-12-09T12:48:05.8492352Z  * [new branch]              claude/fervent-knuth-thfae6 -> origin/claude/fervent-knuth-thfae6
+2026-12-09T12:48:05.8492957Z  * [new branch]              claude/fervent-knuth-tmhhyc -> origin/claude/fervent-knuth-tmhhyc
+2026-12-09T12:48:05.8493570Z  * [new branch]              claude/fervent-knuth-tpuzbf -> origin/claude/fervent-knuth-tpuzbf
+2026-12-09T12:48:05.8494168Z  * [new branch]              claude/fervent-knuth-tuerc1 -> origin/claude/fervent-knuth-tuerc1
+2026-12-09T12:48:05.8494762Z  * [new branch]              claude/fervent-knuth-u6llzg -> origin/claude/fervent-knuth-u6llzg
+2026-12-09T12:48:05.8495337Z  * [new branch]              claude/fervent-knuth-ulc8y1 -> origin/claude/fervent-knuth-ulc8y1
+2026-12-09T12:48:05.8495917Z  * [new branch]              claude/fervent-knuth-un3vkv -> origin/claude/fervent-knuth-un3vkv
+2026-12-09T12:48:05.8496499Z  * [new branch]              claude/fervent-knuth-urhvcu -> origin/claude/fervent-knuth-urhvcu
+2026-12-09T12:48:05.8497289Z  * [new branch]              claude/fervent-knuth-v9c5jy -> origin/claude/fervent-knuth-v9c5jy
+2026-12-09T12:48:05.8497892Z  * [new branch]              claude/fervent-knuth-visk09 -> origin/claude/fervent-knuth-visk09
+2026-12-09T12:48:05.8498472Z  * [new branch]              claude/fervent-knuth-w4qlzh -> origin/claude/fervent-knuth-w4qlzh
+2026-12-09T12:48:05.8499050Z  * [new branch]              claude/fervent-knuth-w65q8q -> origin/claude/fervent-knuth-w65q8q
+2026-12-09T12:48:05.8499765Z  * [new branch]              claude/fervent-knuth-wedfl4 -> origin/claude/fervent-knuth-wedfl4
+2026-12-09T12:48:05.8500345Z  * [new branch]              claude/fervent-knuth-whmjot -> origin/claude/fervent-knuth-whmjot
+2026-12-09T12:48:05.8500931Z  * [new branch]              claude/fervent-knuth-x4svrk -> origin/claude/fervent-knuth-x4svrk
+2026-12-09T12:48:05.8501506Z  * [new branch]              claude/fervent-knuth-y983ez -> origin/claude/fervent-knuth-y983ez
+2026-12-09T12:48:05.8502083Z  * [new branch]              claude/fervent-knuth-ynspx9 -> origin/claude/fervent-knuth-ynspx9
+2026-12-09T12:48:05.8502662Z  * [new branch]              claude/fervent-knuth-yqwoqx -> origin/claude/fervent-knuth-yqwoqx
+2026-12-09T12:48:05.8503243Z  * [new branch]              claude/fervent-knuth-yzdu4n -> origin/claude/fervent-knuth-yzdu4n
+2026-12-09T12:48:05.8503829Z  * [new branch]              claude/fervent-knuth-zcfosw -> origin/claude/fervent-knuth-zcfosw
+2026-12-09T12:48:05.8504408Z  * [new branch]              claude/fervent-knuth-zq9h6m -> origin/claude/fervent-knuth-zq9h6m
+2026-12-09T12:48:05.8505066Z  * [new branch]              closing-edge-programme-2026-11-22 -> origin/closing-edge-programme-2026-11-22
+2026-12-09T12:48:05.8505752Z  * [new branch]              comms/status-update-2026-11-23 -> origin/comms/status-update-2026-11-23
+2026-12-09T12:48:05.8506390Z  * [new branch]              copilot/weather-tv-2026-11-01 -> origin/copilot/weather-tv-2026-11-01
+2026-12-09T12:48:05.8506992Z  * [new branch]              cost/new-classes-2026-11-23 -> origin/cost/new-classes-2026-11-23
+2026-12-09T12:48:05.8507801Z  * [new branch]              coverage-and-verdict-tooling-2026-11-24 -> origin/coverage-and-verdict-tooling-2026-11-24
+2026-12-09T12:48:05.8508460Z  * [new branch]              cycle14-restore-fwd     -> origin/cycle14-restore-fwd
+2026-12-09T12:48:05.8508965Z  * [new branch]              cycle35-side-labels     -> origin/cycle35-side-labels
+2026-12-09T12:48:05.8509617Z  * [new branch]              docs/audit-findings-grokweb-oct22 -> origin/docs/audit-findings-grokweb-oct22
+2026-12-09T12:48:05.8510306Z  * [new branch]              docs/audit2-3-review-corrected -> origin/docs/audit2-3-review-corrected
+2026-12-09T12:48:05.8511081Z  * [new branch]              docs/auto-retire-q11-decision -> origin/docs/auto-retire-q11-decision
+2026-12-09T12:48:05.8511877Z  * [new branch]              docs/corrections-2026-11-22-push-and-hml -> origin/docs/corrections-2026-11-22-push-and-hml
+2026-12-09T12:48:05.8513172Z  * [new branch]              docs/freebuff-handoff-2026-11-13 -> origin/docs/freebuff-handoff-2026-11-13
+2026-12-09T12:48:05.8513879Z  * [new branch]              docs/fx-chain-blocker-2026-11-23 -> origin/docs/fx-chain-blocker-2026-11-23
+2026-12-09T12:48:05.8514592Z  * [new branch]              docs/hml-collateral-record-2026-11-23 -> origin/docs/hml-collateral-record-2026-11-23
+2026-12-09T12:48:05.8515362Z  * [new branch]              docs/hub-board-reconciliation-2026-12-03 -> origin/docs/hub-board-reconciliation-2026-12-03
+2026-12-09T12:48:05.8516427Z  * [new branch]              docs/hub-code-links-404-2026-12-03 -> origin/docs/hub-code-links-404-2026-12-03
+2026-12-09T12:48:05.8517515Z  * [new branch]              docs/post-cost-reconciliation-2026-11-23 -> origin/docs/post-cost-reconciliation-2026-11-23
+2026-12-09T12:48:05.8518366Z  * [new branch]              docs/scratch-hippodraco-audit-2026-11-14 -> origin/docs/scratch-hippodraco-audit-2026-11-14
+2026-12-09T12:48:05.8519094Z  * [new branch]              docs/tally-reconcile-2026-11-23 -> origin/docs/tally-reconcile-2026-11-23
+2026-12-09T12:48:05.8520000Z  * [new branch]              docs/working-tree-lesson-2026-11-23 -> origin/docs/working-tree-lesson-2026-11-23
+2026-12-09T12:48:05.8521128Z  * [new branch]              docs/zoo-audit-consolidation-log -> origin/docs/zoo-audit-consolidation-log
+2026-12-09T12:48:05.8522014Z  * [new branch]              draft/ranked-list-2026-11-23 -> origin/draft/ranked-list-2026-11-23
+2026-12-09T12:48:05.8522589Z  * [new branch]              edge-program-2026-11-27 -> origin/edge-program-2026-11-27
+2026-12-09T12:48:05.8523709Z  * [new branch]              fc-opportunity-frequency-2026-11-22 -> origin/fc-opportunity-frequency-2026-11-22
+2026-12-09T12:48:05.8524386Z  * [new branch]              feat/artifact-detector-ci -> origin/feat/artifact-detector-ci
+2026-12-09T12:48:05.8525052Z  * [new branch]              feat/ast-reviewer-codemod-2026-11-12 -> origin/feat/ast-reviewer-codemod-2026-11-12
+2026-12-09T12:48:05.8525785Z  * [new branch]              feat/audit-edge-hunt-session-docs -> origin/feat/audit-edge-hunt-session-docs
+2026-12-09T12:48:05.8526551Z  * [new branch]              feat/audit-review-organization-2026-11-19 -> origin/feat/audit-review-organization-2026-11-19
+2026-12-09T12:48:05.8527571Z  * [new branch]              feat/audit3-p0-p1-correctness -> origin/feat/audit3-p0-p1-correctness
+2026-12-09T12:48:05.8528351Z  * [new branch]              feat/b1-backfill-price-guard-2026-06-24-150302 -> origin/feat/b1-backfill-price-guard-2026-06-24-150302
+2026-12-09T12:48:05.8529277Z  * [new branch]              feat/b5-forward-track-tool-20260624-151517 -> origin/feat/b5-forward-track-tool-20260624-151517
+2026-12-09T12:48:05.8530156Z  * [new branch]              feat/coms-cycle-watch-tooling -> origin/feat/coms-cycle-watch-tooling
+2026-12-09T12:48:05.8530733Z  * [new branch]              feat/coms-final-notes   -> origin/feat/coms-final-notes
+2026-12-09T12:48:05.8531338Z  * [new branch]              feat/coms-final-notes-2026-11-20 -> origin/feat/coms-final-notes-2026-11-20
+2026-12-09T12:48:05.8532068Z  * [new branch]              feat/contract-test-cold-merge-2026-06-22 -> origin/feat/contract-test-cold-merge-2026-06-22
+2026-12-09T12:48:05.8532876Z  * [new branch]              feat/crypto-null-pnl-backfill-2026-06-09 -> origin/feat/crypto-null-pnl-backfill-2026-06-09
+2026-12-09T12:48:05.8533668Z  * [new branch]              feat/crypto-onchain-fundamental-gates -> origin/feat/crypto-onchain-fundamental-gates
+2026-12-09T12:48:05.8534383Z  * [new branch]              feat/enable-rsi5070-shadow-lane -> origin/feat/enable-rsi5070-shadow-lane
+2026-12-09T12:48:05.8535239Z  * [new branch]              feat/forex-consensus-winner-2026-06-13 -> origin/feat/forex-consensus-winner-2026-06-13
+2026-12-09T12:48:05.8535978Z  * [new branch]              feat/forex-pilot-tracker-2026-06-13 -> origin/feat/forex-pilot-tracker-2026-06-13
+2026-12-09T12:48:05.8536695Z  * [new branch]              feat/fund-deep-dive-fixes-2026-11-23 -> origin/feat/fund-deep-dive-fixes-2026-11-23
+2026-12-09T12:48:05.8537710Z  * [new branch]              feat/fund-report-cad-verified-2026-11-24 -> origin/feat/fund-report-cad-verified-2026-11-24
+2026-12-09T12:48:05.8538380Z  * [new branch]              feat/gha-actions-health -> origin/feat/gha-actions-health
+2026-12-09T12:48:05.8539035Z  * [new branch]              feat/ghcopilot-fund-strategy-profile -> origin/feat/ghcopilot-fund-strategy-profile
+2026-12-09T12:48:05.8539726Z  * [new branch]              feat/ghcopilot-grok-scorecard -> origin/feat/ghcopilot-grok-scorecard
+2026-12-09T12:48:05.8540425Z  * [new branch]              feat/hermes-web-menu-entry-2026-11-12 -> origin/feat/hermes-web-menu-entry-2026-11-12
+2026-12-09T12:48:05.8541219Z  * [new branch]              feat/intrabar-replay-noncrypto-2026-06-13 -> origin/feat/intrabar-replay-noncrypto-2026-06-13
+2026-12-09T12:48:05.8541940Z  * [new branch]              feat/kilo-todo-sweep-clean -> origin/feat/kilo-todo-sweep-clean
+2026-12-09T12:48:05.8542524Z  * [new branch]              feat/library-252-2026-12-05 -> origin/feat/library-252-2026-12-05
+2026-12-09T12:48:05.8543130Z  * [new branch]              feat/library-canon-2026-12-04 -> origin/feat/library-canon-2026-12-04
+2026-12-09T12:48:05.8543734Z  * [new branch]              feat/library-regen-2026-12-05 -> origin/feat/library-regen-2026-12-05
+2026-12-09T12:48:05.8544343Z  * [new branch]              feat/minimax-next-steps-batch -> origin/feat/minimax-next-steps-batch
+2026-12-09T12:48:05.8544992Z  * [new branch]              feat/p0-m036b-long-block-luxalgo -> origin/feat/p0-m036b-long-block-luxalgo
+2026-12-09T12:48:05.8545734Z  * [new branch]              feat/p0-next-steps-batch -> origin/feat/p0-next-steps-batch
+2026-12-09T12:48:05.8546474Z  * [new branch]              feat/p1-next-batch-2026-06-12 -> origin/feat/p1-next-batch-2026-06-12
+2026-12-09T12:48:05.8547714Z  * [new branch]              feat/pead-earnings-cache-wiring -> origin/feat/pead-earnings-cache-wiring
+2026-12-09T12:48:05.8548352Z  * [new branch]              feat/pead-equity-probation -> origin/feat/pead-equity-probation
+2026-12-09T12:48:05.8549051Z  * [new branch]              feat/pm-odds-history-leadlag-2026-06-12 -> origin/feat/pm-odds-history-leadlag-2026-06-12
+2026-12-09T12:48:05.8549790Z  * [new branch]              feat/pro-level-batch-2026-06-13 -> origin/feat/pro-level-batch-2026-06-13
+2026-12-09T12:48:05.8550758Z  * [new branch]              feat/retired-provider-guard-2026-11-12 -> origin/feat/retired-provider-guard-2026-11-12
+2026-12-09T12:48:05.8551512Z  * [new branch]              feat/safe-patch-helper-2026-11-12 -> origin/feat/safe-patch-helper-2026-11-12
+2026-12-09T12:48:05.8552305Z  * [new branch]              feat/step-outcome-report -> origin/feat/step-outcome-report
+2026-12-09T12:48:05.8552933Z  * [new branch]              feat/walkforward-strategy-eval -> origin/feat/walkforward-strategy-eval
+2026-12-09T12:48:05.8553574Z  * [new branch]              feature/strategy-hub-on-main -> origin/feature/strategy-hub-on-main
+2026-12-09T12:48:05.8554178Z  * [new branch]              final/ranked-list-2026-11-23 -> origin/final/ranked-list-2026-11-23
+2026-12-09T12:48:05.8554721Z  * [new branch]              fix-alpha-picks         -> origin/fix-alpha-picks
+2026-12-09T12:48:05.8555464Z  * [new branch]              fix-cluster-count-t_dd6473f4 -> origin/fix-cluster-count-t_dd6473f4
+2026-12-09T12:48:05.8556293Z  * [new branch]              fix-flat-export-t_76878b4a -> origin/fix-flat-export-t_76878b4a
+2026-12-09T12:48:05.8557227Z  * [new branch]              fix/actionlint-queue-exemptions -> origin/fix/actionlint-queue-exemptions
+2026-12-09T12:48:05.8558030Z  * [new branch]              fix/assetclass-cache-live-core-stats -> origin/fix/assetclass-cache-live-core-stats
+2026-12-09T12:48:05.8558877Z  * [new branch]              fix/audit-dashboard-20261209 -> origin/fix/audit-dashboard-20261209
+2026-12-09T12:48:05.8559666Z  * [new branch]              fix/audit-dashboard-registry-tribunal-20261125 -> origin/fix/audit-dashboard-registry-tribunal-20261125
+2026-12-09T12:48:05.8560462Z  * [new branch]              fix/audit-deploy-condition-test -> origin/fix/audit-deploy-condition-test
+2026-12-09T12:48:05.8561171Z  * [new branch]              fix/audit-js-syntax-and-deploy-guard -> origin/fix/audit-js-syntax-and-deploy-guard
+2026-12-09T12:48:05.8561792Z  * [new branch]              fix/audit-p0-truth      -> origin/fix/audit-p0-truth
+2026-12-09T12:48:05.8562393Z  * [new branch]              fix/audit-scan-tolerant-workflows -> origin/fix/audit-scan-tolerant-workflows
+2026-12-09T12:48:05.8563058Z  * [new branch]              fix/audit2-3-p0-p1      -> origin/fix/audit2-3-p0-p1
+2026-12-09T12:48:05.8563719Z  * [new branch]              fix/audit3-alpha-scope  -> origin/fix/audit3-alpha-scope
+2026-12-09T12:48:05.8564336Z  * [new branch]              fix/blacklist-save-active-picks -> origin/fix/blacklist-save-active-picks
+2026-12-09T12:48:05.8565156Z  * [new branch]              fix/blob-guard-per-branch-concurrency-2026-11-15 -> origin/fix/blob-guard-per-branch-concurrency-2026-11-15
+2026-12-09T12:48:05.8565879Z  * [new branch]              fix/bt-import-maxid     -> origin/fix/bt-import-maxid
+2026-12-09T12:48:05.8566491Z  * [new branch]              fix/bt-import-producer-auth-dedupe -> origin/fix/bt-import-producer-auth-dedupe
+2026-12-09T12:48:05.8567324Z  * [new branch]              fix/bt-import-summary   -> origin/fix/bt-import-summary
+2026-12-09T12:48:05.8567961Z  * [new branch]              fix/ci-backup-verify-and-dupguard -> origin/fix/ci-backup-verify-and-dupguard
+2026-12-09T12:48:05.8568760Z  * [new branch]              fix/ci-cost-reader-horizon-2 -> origin/fix/ci-cost-reader-horizon-2
+2026-12-09T12:48:05.8569341Z  * [new branch]              fix/ci-prod-hardening   -> origin/fix/ci-prod-hardening
+2026-12-09T12:48:05.8569938Z  * [new branch]              fix/ci-tests-discovery-20261204 -> origin/fix/ci-tests-discovery-20261204
+2026-12-09T12:48:05.8570612Z  * [new branch]              fix/ci-tests-drift-reconciliation -> origin/fix/ci-tests-drift-reconciliation
+2026-12-09T12:48:05.8571351Z  * [new branch]              fix/ci-tests-fixtures-horizon-and-gate -> origin/fix/ci-tests-fixtures-horizon-and-gate
+2026-12-09T12:48:05.8572208Z  * [new branch]              fix/ci-tests-red-dsr-window-20261208 -> origin/fix/ci-tests-red-dsr-window-20261208
+2026-12-09T12:48:05.8573337Z  * [new branch]              fix/clear-channel-pin-floor -> origin/fix/clear-channel-pin-floor
+2026-12-09T12:48:05.8574399Z  * [new branch]              fix/commit-push-timeout-headroom -> origin/fix/commit-push-timeout-headroom
+2026-12-09T12:48:05.8575428Z  * [new branch]              fix/concurrency-single-block-writers -> origin/fix/concurrency-single-block-writers
+2026-12-09T12:48:05.8576132Z  * [new branch]              fix/consult-multi-key-repair -> origin/fix/consult-multi-key-repair
+2026-12-09T12:48:05.8576822Z  * [new branch]              fix/cross-aggregator-audit-db-pass -> origin/fix/cross-aggregator-audit-db-pass
+2026-12-09T12:48:05.8577982Z  * [new branch]              fix/crypto-sim-net-grading-2026-11-19 -> origin/fix/crypto-sim-net-grading-2026-11-19
+2026-12-09T12:48:05.8578631Z  * [new branch]              fix/ct-index-only-push  -> origin/fix/ct-index-only-push
+2026-12-09T12:48:05.8579236Z  * [new branch]              fix/dashboard-cse-new-picks-int -> origin/fix/dashboard-cse-new-picks-int
+2026-12-09T12:48:05.8579838Z  * [new branch]              fix/db-freshness-publish -> origin/fix/db-freshness-publish
+2026-12-09T12:48:05.8580485Z  * [new branch]              fix/dbsync-ftp-credential-diagnostic -> origin/fix/dbsync-ftp-credential-diagnostic
+2026-12-09T12:48:05.8581129Z  * [new branch]              fix/deploy-auth-sched   -> origin/fix/deploy-auth-sched
+2026-12-09T12:48:05.8581980Z  * [new branch]              fix/deploy-rise-artifact-rate-limit -> origin/fix/deploy-rise-artifact-rate-limit
+2026-12-09T12:48:05.8582730Z  * [new branch]              fix/discord-webhook-secret-rotation -> origin/fix/discord-webhook-secret-rotation
+2026-12-09T12:48:05.8583421Z  * [new branch]              fix/dna-generate-picks-timeout -> origin/fix/dna-generate-picks-timeout
+2026-12-09T12:48:05.8584105Z  * [new branch]              fix/dna-timeout-and-salvaged-docs -> origin/fix/dna-timeout-and-salvaged-docs
+2026-12-09T12:48:05.8584780Z  * [new branch]              fix/dossier-citation-resolution -> origin/fix/dossier-citation-resolution
+2026-12-09T12:48:05.8585535Z  * [new branch]              fix/dsr-baselines-h146-key-scrub-2026-11-21 -> origin/fix/dsr-baselines-h146-key-scrub-2026-11-21
+2026-12-09T12:48:05.8586285Z  * [new branch]              fix/duplicate-cron-fire-20261209 -> origin/fix/duplicate-cron-fire-20261209
+2026-12-09T12:48:05.8587195Z  * [new branch]              fix/etf-short-gate-vix-combos-2026-11-15 -> origin/fix/etf-short-gate-vix-combos-2026-11-15
+2026-12-09T12:48:05.8587958Z  * [new branch]              fix/f821-np-htf-logger-2026-12-08 -> origin/fix/f821-np-htf-logger-2026-12-08
+2026-12-09T12:48:05.8588646Z  * [new branch]              fix/f821-np-htf-logger-fix-2026-12-08 -> origin/fix/f821-np-htf-logger-fix-2026-12-08
+2026-12-09T12:48:05.8589282Z  * [new branch]              fix/family-trials-binding -> origin/fix/family-trials-binding
+2026-12-09T12:48:05.8589997Z  * [new branch]              fix/fc-category-persist-weather-reset-look -> origin/fix/fc-category-persist-weather-reset-look
+2026-12-09T12:48:05.8590898Z  * [new branch]              fix/feature-signals-safe-push-followup-2026-11-15 -> origin/fix/feature-signals-safe-push-followup-2026-11-15
+2026-12-09T12:48:05.8591788Z  * [new branch]              fix/forward-clock-import -> origin/fix/forward-clock-import
+2026-12-09T12:48:05.8592430Z  * [new branch]              fix/forward-tracker-regression-gate -> origin/fix/forward-tracker-regression-gate
+2026-12-09T12:48:05.8593112Z  * [new branch]              fix/forward-trackers-20261209 -> origin/fix/forward-trackers-20261209
+2026-12-09T12:48:05.8593691Z  * [new branch]              fix/frozen-exit-resolver -> origin/fix/frozen-exit-resolver
+2026-12-09T12:48:05.8594343Z  * [new branch]              fix/gha-451-delist-push-race-20261202 -> origin/fix/gha-451-delist-push-race-20261202
+2026-12-09T12:48:05.8595020Z  * [new branch]              fix/gha-audit-quota-abort -> origin/fix/gha-audit-quota-abort
+2026-12-09T12:48:05.8595706Z  * [new branch]              fix/gha-backup-verify-dedup-2026-11-15 -> origin/fix/gha-backup-verify-dedup-2026-11-15
+2026-12-09T12:48:05.8596344Z  * [new branch]              fix/gha-batch-20261208  -> origin/fix/gha-batch-20261208
+2026-12-09T12:48:05.8596914Z  * [new branch]              fix/gha-cache-artifacts-6509 -> origin/fix/gha-cache-artifacts-6509
+2026-12-09T12:48:05.8597759Z  * [new branch]              fix/gha-census-unbound-arg -> origin/fix/gha-census-unbound-arg
+2026-12-09T12:48:05.8598393Z  * [new branch]              fix/gha-cron-and-index-20261209 -> origin/fix/gha-cron-and-index-20261209
+2026-12-09T12:48:05.8599171Z  * [new branch]              fix/gha-cron-fixes-and-index-rebuild-20261209 -> origin/fix/gha-cron-fixes-and-index-rebuild-20261209
+2026-12-09T12:48:05.8599973Z  * [new branch]              fix/gha-dead-workflows-and-residue -> origin/fix/gha-dead-workflows-and-residue
+2026-12-09T12:48:05.8600676Z  * [new branch]              fix/gha-failed-workflows-20261202 -> origin/fix/gha-failed-workflows-20261202
+2026-12-09T12:48:05.8601294Z  * [new branch]              fix/gha-pin-floor-6509  -> origin/fix/gha-pin-floor-6509
+2026-12-09T12:48:05.8601885Z  * [new branch]              fix/gha-q7-silent-failure-gates -> origin/fix/gha-q7-silent-failure-gates
+2026-12-09T12:48:05.8602562Z  * [new branch]              fix/gha-quality-backfill-20261209 -> origin/fix/gha-quality-backfill-20261209
+2026-12-09T12:48:05.8603398Z  * [new branch]              fix/gha-ratchet-ml-retrain-20261209 -> origin/fix/gha-ratchet-ml-retrain-20261209
+2026-12-09T12:48:05.8604284Z  * [new branch]              fix/gha-silent-green-deploy-stockpicks -> origin/fix/gha-silent-green-deploy-stockpicks
+2026-12-09T12:48:05.8605099Z  * [new branch]              fix/gha-static-hardening -> origin/fix/gha-static-hardening
+2026-12-09T12:48:05.8605634Z  * [new branch]              fix/gha-tier2-20261209  -> origin/fix/gha-tier2-20261209
+2026-12-09T12:48:05.8606189Z  * [new branch]              fix/gha-tracker-log-capture -> origin/fix/gha-tracker-log-capture
+2026-12-09T12:48:05.8606796Z  * [new branch]              fix/gha-whitelist-2026-12-08 -> origin/fix/gha-whitelist-2026-12-08
+2026-12-09T12:48:05.8607660Z  * [new branch]              fix/gha-workflow-audit  -> origin/fix/gha-workflow-audit
+2026-12-09T12:48:05.8608514Z  * [new branch]              fix/gha-workflow-auth-2026-12-02 -> origin/fix/gha-workflow-auth-2026-12-02
+2026-12-09T12:48:05.8609571Z  * [new branch]              fix/gha-workflow-auth-v2-2026-12-02 -> origin/fix/gha-workflow-auth-v2-2026-12-02
+2026-12-09T12:48:05.8610282Z  * [new branch]              fix/ghcopilot-btc-mtm-guard -> origin/fix/ghcopilot-btc-mtm-guard
+2026-12-09T12:48:05.8610996Z  * [new branch]              fix/ghcopilot-ftp-credential-loading -> origin/fix/ghcopilot-ftp-credential-loading
+2026-12-09T12:48:05.8611678Z  * [new branch]              fix/gitleaks-action-config -> origin/fix/gitleaks-action-config
+2026-12-09T12:48:05.8612313Z  * [new branch]              fix/grok-quickfixes-dsr-resolver -> origin/fix/grok-quickfixes-dsr-resolver
+2026-12-09T12:48:05.8612985Z  * [new branch]              fix/headline-coverage-client-mix -> origin/fix/headline-coverage-client-mix
+2026-12-09T12:48:05.8613845Z  * [new branch]              fix/hub-forward-missing-hurdle-unknown-20261209 -> origin/fix/hub-forward-missing-hurdle-unknown-20261209
+2026-12-09T12:48:05.8614772Z  * [new branch]              fix/ingest-412-cohort-cache -> origin/fix/ingest-412-cohort-cache
+2026-12-09T12:48:05.8615400Z  * [new branch]              fix/ingest-classify-restore -> origin/fix/ingest-classify-restore
+2026-12-09T12:48:05.8616161Z  * [new branch]              fix/insufficient-vs-blocked -> origin/fix/insufficient-vs-blocked
+2026-12-09T12:48:05.8616793Z  * [new branch]              fix/js-reference-accuracy-audit -> origin/fix/js-reference-accuracy-audit
+2026-12-09T12:48:05.8617695Z  * [new branch]              fix/kalshi-snapshot-freshness -> origin/fix/kalshi-snapshot-freshness
+2026-12-09T12:48:05.8618359Z  * [new branch]              fix/kilo-ci-tests-backup-verify -> origin/fix/kilo-ci-tests-backup-verify
+2026-12-09T12:48:05.8619021Z  * [new branch]              fix/litellm-free-first-20261127 -> origin/fix/litellm-free-first-20261127
+2026-12-09T12:48:05.8619598Z  * [new branch]              fix/main-green-20261208 -> origin/fix/main-green-20261208
+2026-12-09T12:48:05.8620111Z  * [new branch]              fix/main-green-v2       -> origin/fix/main-green-v2
+2026-12-09T12:48:05.8620634Z  * [new branch]              fix/masked-failures-audit -> origin/fix/masked-failures-audit
+2026-12-09T12:48:05.8621341Z  * [new branch]              fix/master-picks-health-none-pnl-20261208 -> origin/fix/master-picks-health-none-pnl-20261208
+2026-12-09T12:48:05.8622074Z  * [new branch]              fix/ml-battleground-retrain -> origin/fix/ml-battleground-retrain
+2026-12-09T12:48:05.8622710Z  * [new branch]              fix/ml-retrain-requirements-pin -> origin/fix/ml-retrain-requirements-pin
+2026-12-09T12:48:05.8623392Z  * [new branch]              fix/oct10-thumbnail-crop-age-gate -> origin/fix/oct10-thumbnail-crop-age-gate
+2026-12-09T12:48:05.8624443Z  * [new branch]              fix/oct3-llm-discord-loud-failure -> origin/fix/oct3-llm-discord-loud-failure
+2026-12-09T12:48:05.8625541Z  * [new branch]              fix/p0-retrain-audit-pipcache -> origin/fix/p0-retrain-audit-pipcache
+2026-12-09T12:48:05.8626155Z  * [new branch]              fix/p1-scheduled-reds   -> origin/fix/p1-scheduled-reds
+2026-12-09T12:48:05.8626874Z  * [new branch]              fix/pages-artifact-wait -> origin/fix/pages-artifact-wait
+2026-12-09T12:48:05.8627695Z  * [new branch]              fix/pick-reason-audit-push -> origin/fix/pick-reason-audit-push
+2026-12-09T12:48:05.8628450Z  * [new branch]              fix/portfolio-trackers-push-budget-20261209 -> origin/fix/portfolio-trackers-push-budget-20261209
+2026-12-09T12:48:05.8629202Z  * [new branch]              fix/pr-ref-and-silent-failures -> origin/fix/pr-ref-and-silent-failures
+2026-12-09T12:48:05.8629943Z  * [new branch]              fix/prereg-check-family-trials-2026-12-08 -> origin/fix/prereg-check-family-trials-2026-12-08
+2026-12-09T12:48:05.8630615Z  * [new branch]              fix/pythonpath-fixture  -> origin/fix/pythonpath-fixture
+2026-12-09T12:48:05.8631298Z  * [new branch]              fix/pythonpath-guard-zero-violations -> origin/fix/pythonpath-guard-zero-violations
+2026-12-09T12:48:05.8632081Z  * [new branch]              fix/qa-ledger-population-and-freshness -> origin/fix/qa-ledger-population-and-freshness
+2026-12-09T12:48:05.8632845Z  * [new branch]              fix/realtime-challenge-push-timeout -> origin/fix/realtime-challenge-push-timeout
+2026-12-09T12:48:05.8633525Z  * [new branch]              fix/runner-smoke-test-labels -> origin/fix/runner-smoke-test-labels
+2026-12-09T12:48:05.8634113Z  * [new branch]              fix/scrub-hardcoded-keys -> origin/fix/scrub-hardcoded-keys
+2026-12-09T12:48:05.8634636Z  * [new branch]              fix/scrub-keys-v2       -> origin/fix/scrub-keys-v2
+2026-12-09T12:48:05.8635178Z  * [new branch]              fix/silent-failures-20261209 -> origin/fix/silent-failures-20261209
+2026-12-09T12:48:05.8635863Z  * [new branch]              fix/sleeve-implausible-pf-2026-11-19 -> origin/fix/sleeve-implausible-pf-2026-11-19
+2026-12-09T12:48:05.8636629Z  * [new branch]              fix/stale-tag-defects   -> origin/fix/stale-tag-defects
+2026-12-09T12:48:05.8637416Z  * [new branch]              fix/symbol-hygiene      -> origin/fix/symbol-hygiene
+2026-12-09T12:48:05.8637960Z  * [new branch]              fix/syspath-anchored-4  -> origin/fix/syspath-anchored-4
+2026-12-09T12:48:05.8638560Z  * [new branch]              fix/unblock-rules-panel-paths -> origin/fix/unblock-rules-panel-paths
+2026-12-09T12:48:05.8639208Z  * [new branch]              forex-carry-amplify-2026-06-12 -> origin/forex-carry-amplify-2026-06-12
+2026-12-09T12:48:05.8639944Z  * [new branch]              freebuff/localmodelbench-handoff-20261206 -> origin/freebuff/localmodelbench-handoff-20261206
+2026-12-09T12:48:05.8640578Z  * [new branch]              gh-pages                -> origin/gh-pages
+2026-12-09T12:48:05.8641039Z  * [new branch]              gha-fix-clean           -> origin/gha-fix-clean
+2026-12-09T12:48:05.8641740Z  * [new branch]              grok-audit-framework    -> origin/grok-audit-framework
+2026-12-09T12:48:05.8642305Z  * [new branch]              harvest-top-achievements -> origin/harvest-top-achievements
+2026-12-09T12:48:05.8642842Z  * [new branch]              hermes-fixes-20261205   -> origin/hermes-fixes-20261205
+2026-12-09T12:48:05.8643382Z  * [new branch]              hermes-nextgen-2026-12-05 -> origin/hermes-nextgen-2026-12-05
+2026-12-09T12:48:05.8644021Z  * [new branch]              hermes-strategy-search-2026-12-05 -> origin/hermes-strategy-search-2026-12-05
+2026-12-09T12:48:05.8644757Z  * [new branch]              hermes/copy-trader-freshness-watchdog -> origin/hermes/copy-trader-freshness-watchdog
+2026-12-09T12:48:05.8645925Z  * [new branch]              hermes/forex-session-window-fix -> origin/hermes/forex-session-window-fix
+2026-12-09T12:48:05.8646552Z  * [new branch]              hilarious-seer-to-main  -> origin/hilarious-seer-to-main
+2026-12-09T12:48:05.8647368Z  * [new branch]              hotfix/required-n-power -> origin/hotfix/required-n-power
+2026-12-09T12:48:05.8647918Z  * [new branch]              hub-deploy-2026-12-05   -> origin/hub-deploy-2026-12-05
+2026-12-09T12:48:05.8648624Z  * [new branch]              hub/buffy-prereg-trendvol -> origin/hub/buffy-prereg-trendvol
+2026-12-09T12:48:05.8649178Z  * [new branch]              huggle-agent-2026-10-30 -> origin/huggle-agent-2026-10-30
+2026-12-09T12:48:05.8649803Z  * [new branch]              investigate-litellm-port-conflict -> origin/investigate-litellm-port-conflict
+2026-12-09T12:48:05.8650466Z  * [new branch]              job-hunting-skills-catalog -> origin/job-hunting-skills-catalog
+2026-12-09T12:48:05.8651011Z  * [new branch]              job-search-2026-11-03   -> origin/job-search-2026-11-03
+2026-12-09T12:48:05.8651583Z  * [new branch]              job-search-2026-11-03-fresh-48h -> origin/job-search-2026-11-03-fresh-48h
+2026-12-09T12:48:05.8652225Z  * [new branch]              job-search-2026-11-03-jd-scoring -> origin/job-search-2026-11-03-jd-scoring
+2026-12-09T12:48:05.8653027Z  * [new branch]              job-search-2026-11-03-ledger -> origin/job-search-2026-11-03-ledger
+2026-12-09T12:48:05.8653718Z  * [new branch]              job-search-2026-11-03-rounds21-27 -> origin/job-search-2026-11-03-rounds21-27
+2026-12-09T12:48:05.8654367Z  * [new branch]              kilo-strategy-kill-2026-06-12 -> origin/kilo-strategy-kill-2026-06-12
+2026-12-09T12:48:05.8654969Z  * [new branch]              kilo/coms-update-2026-11-20 -> origin/kilo/coms-update-2026-11-20
+2026-12-09T12:48:05.8655575Z  * [new branch]              kilo/gha-1389-relands-20261204 -> origin/kilo/gha-1389-relands-20261204
+2026-12-09T12:48:05.8656175Z  * [new branch]              kilo/gha-ct-structural-fix -> origin/kilo/gha-ct-structural-fix
+2026-12-09T12:48:05.8656740Z  * [new branch]              kilo/gha-silent-mask-fix -> origin/kilo/gha-silent-mask-fix
+2026-12-09T12:48:05.8657633Z  * [new branch]              kilo/independent-review-2026-11-20 -> origin/kilo/independent-review-2026-11-20
+2026-12-09T12:48:05.8658431Z  * [new branch]              m1-equity-cost-measurement -> origin/m1-equity-cost-measurement
+2026-12-09T12:48:05.8659105Z  * [new branch]              m2-residual/fx-cost-overlap-scheduler -> origin/m2-residual/fx-cost-overlap-scheduler
+2026-12-09T12:48:05.8659762Z  * [new branch]              m3-cost-triage-2026-11-22 -> origin/m3-cost-triage-2026-11-22
+2026-12-09T12:48:05.8660241Z  * [new branch]              main                    -> origin/main
+2026-12-09T12:48:05.8660787Z  * [new branch]              money-ready-picks-now-2026-06-06 -> origin/money-ready-picks-now-2026-06-06
+2026-12-09T12:48:05.8661345Z  * [new branch]              multi4-v3               -> origin/multi4-v3
+2026-12-09T12:48:05.8661811Z  * [new branch]              nemotron/money-ready    -> origin/nemotron/money-ready
+2026-12-09T12:48:05.8662314Z  * [new branch]              oc-winning-candidate    -> origin/oc-winning-candidate
+2026-12-09T12:48:05.8662909Z  * [new branch]              oc/fund-walkforward-review-fixes -> origin/oc/fund-walkforward-review-fixes
+2026-12-09T12:48:05.8663481Z  * [new branch]              ollama-checks           -> origin/ollama-checks
+2026-12-09T12:48:05.8663952Z  * [new branch]              ollama-checks-v3        -> origin/ollama-checks-v3
+2026-12-09T12:48:05.8664440Z  * [new branch]              oos-fanout-2026-12-05   -> origin/oos-fanout-2026-12-05
+2026-12-09T12:48:05.8664931Z  * [new branch]              oos-hunt-2026-12-05     -> origin/oos-hunt-2026-12-05
+2026-12-09T12:48:05.8665466Z  * [new branch]              opencode/audit-empty-state -> origin/opencode/audit-empty-state
+2026-12-09T12:48:05.8666068Z  * [new branch]              opencode/audit-empty-state-v2 -> origin/opencode/audit-empty-state-v2
+2026-12-09T12:48:05.8666638Z  * [new branch]              opencode/kpi-page-spec  -> origin/opencode/kpi-page-spec
+2026-12-09T12:48:05.8667363Z  * [new branch]              opencode/money-ready    -> origin/opencode/money-ready
+2026-12-09T12:48:05.8667989Z  * [new branch]              perf/gha-longrun-pip-cache-20261209 -> origin/perf/gha-longrun-pip-cache-20261209
+2026-12-09T12:48:05.8668674Z  * [new branch]              perf/gha-pip-cache-longrun-v2 -> origin/perf/gha-pip-cache-longrun-v2
+2026-12-09T12:48:05.8669507Z  * [new branch]              pilot/closer-investigation-2026-11-23 -> origin/pilot/closer-investigation-2026-11-23
+2026-12-09T12:48:05.8670168Z  * [new branch]              plan/execution-2026-11-23 -> origin/plan/execution-2026-11-23
+2026-12-09T12:48:05.8670775Z  * [new branch]              plan/forex-long-pilot-2026-06-13 -> origin/plan/forex-long-pilot-2026-06-13
+2026-12-09T12:48:05.8671324Z  * [new branch]              pr/1580                 -> origin/pr/1580
+2026-12-09T12:48:05.8671735Z  * [new branch]              pr/1582                 -> origin/pr/1582
+2026-12-09T12:48:05.8672136Z  * [new branch]              pr/1618                 -> origin/pr/1618
+2026-12-09T12:48:05.8672536Z  * [new branch]              pr/1620                 -> origin/pr/1620
+2026-12-09T12:48:05.8672941Z  * [new branch]              pr/1634                 -> origin/pr/1634
+2026-12-09T12:48:05.8673441Z  * [new branch]              pr/money-ready-bridge-truth -> origin/pr/money-ready-bridge-truth
+2026-12-09T12:48:05.8674166Z  * [new branch]              preserve/auditcopytrader-copytrader-work -> origin/preserve/auditcopytrader-copytrader-work
+2026-12-09T12:48:05.8675007Z  * [new branch]              preserve/auditcopytrader-handoffs-2026-11-19 -> origin/preserve/auditcopytrader-handoffs-2026-11-19
+2026-12-09T12:48:05.8675844Z  * [new branch]              publish/buffy-crosscheck-debate-2026-11-19 -> origin/publish/buffy-crosscheck-debate-2026-11-19
+2026-12-09T12:48:05.8676613Z  * [new branch]              publish/buffy-final-notes-2026-11-20 -> origin/publish/buffy-final-notes-2026-11-20
+2026-12-09T12:48:05.8677473Z  * [new branch]              publish/buffy-review-final-2026-11-19 -> origin/publish/buffy-review-final-2026-11-19
+2026-12-09T12:48:05.8678217Z  * [new branch]              publish/buffy-review-packet-2026-11-19 -> origin/publish/buffy-review-packet-2026-11-19
+2026-12-09T12:48:05.8679115Z  * [new branch]              publish/buffy-review-packet-v2-2026-11-19 -> origin/publish/buffy-review-packet-v2-2026-11-19
+2026-12-09T12:48:05.8679859Z  * [new branch]              push-readiness/handoff-2026-11-22 -> origin/push-readiness/handoff-2026-11-22
+2026-12-09T12:48:05.8680458Z  * [new branch]              push/edge-research-p0   -> origin/push/edge-research-p0
+2026-12-09T12:48:05.8680991Z  * [new branch]              push/h119-nonpromotable -> origin/push/h119-nonpromotable
+2026-12-09T12:48:05.8681561Z  * [new branch]              push/m2-forex-cost-2026-11-22 -> origin/push/m2-forex-cost-2026-11-22
+2026-12-09T12:48:05.8682176Z  * [new branch]              push/n1-n8-research-integrity -> origin/push/n1-n8-research-integrity
+2026-12-09T12:48:05.8682781Z  * [new branch]              push/phase2-round-2026-11-22 -> origin/push/phase2-round-2026-11-22
+2026-12-09T12:48:05.8683371Z  * [new branch]              push/push-record-2026-11-22 -> origin/push/push-record-2026-11-22
+2026-12-09T12:48:05.8683952Z  * [new branch]              qwen/challenge-2026-12-05 -> origin/qwen/challenge-2026-12-05
+2026-12-09T12:48:05.8684527Z  * [new branch]              reconcile/tally-enumeration -> origin/reconcile/tally-enumeration
+2026-12-09T12:48:05.8685218Z  * [new branch]              refute/crypto-short-rsi5070-regime-0622 -> origin/refute/crypto-short-rsi5070-regime-0622
+2026-12-09T12:48:05.8685839Z  * [new branch]              rescue/7345f18400       -> origin/rescue/7345f18400
+2026-12-09T12:48:05.8686301Z  * [new branch]              rescue/9f2aee475b       -> origin/rescue/9f2aee475b
+2026-12-09T12:48:05.8686862Z  * [new branch]              rescue/buffy-20260624-6d8c6e5305 -> origin/rescue/buffy-20260624-6d8c6e5305
+2026-12-09T12:48:05.8687768Z  * [new branch]              rescue/buffy-20261006-4d9de84d8e -> origin/rescue/buffy-20261006-4d9de84d8e
+2026-12-09T12:48:05.8688411Z  * [new branch]              rescue/buffy-20261106-2d1db14e73 -> origin/rescue/buffy-20261106-2d1db14e73
+2026-12-09T12:48:05.8689044Z  * [new branch]              rescue/buffy-20261106-32260af663 -> origin/rescue/buffy-20261106-32260af663
+2026-12-09T12:48:05.8689815Z  * [new branch]              rescue/buffy-20261107-ca17c12252 -> origin/rescue/buffy-20261107-ca17c12252
+2026-12-09T12:48:05.8690451Z  * [new branch]              rescue/buffy-20261107-f88063dd9e -> origin/rescue/buffy-20261107-f88063dd9e
+2026-12-09T12:48:05.8691078Z  * [new branch]              rescue/buffy-20261111-0175c11348 -> origin/rescue/buffy-20261111-0175c11348
+2026-12-09T12:48:05.8691710Z  * [new branch]              rescue/buffy-20261111-1e9ccb727d -> origin/rescue/buffy-20261111-1e9ccb727d
+2026-12-09T12:48:05.8692332Z  * [new branch]              rescue/buffy-20261111-35dc87444a -> origin/rescue/buffy-20261111-35dc87444a
+2026-12-09T12:48:05.8692961Z  * [new branch]              rescue/buffy-20261111-b3943ba78e -> origin/rescue/buffy-20261111-b3943ba78e
+2026-12-09T12:48:05.8693593Z  * [new branch]              rescue/buffy-20261111-ce048cd901 -> origin/rescue/buffy-20261111-ce048cd901
+2026-12-09T12:48:05.8694228Z  * [new branch]              rescue/buffy-20261119-2b5335d1da -> origin/rescue/buffy-20261119-2b5335d1da
+2026-12-09T12:48:05.8694858Z  * [new branch]              rescue/buffy-20261119-6aabc0f288 -> origin/rescue/buffy-20261119-6aabc0f288
+2026-12-09T12:48:05.8695487Z  * [new branch]              rescue/buffy-20261119-7ead8ebbb5 -> origin/rescue/buffy-20261119-7ead8ebbb5
+2026-12-09T12:48:05.8696121Z  * [new branch]              rescue/buffy-20261119-af36c596ab -> origin/rescue/buffy-20261119-af36c596ab
+2026-12-09T12:48:05.8696746Z  * [new branch]              rescue/buffy-20261119-dca650aa7e -> origin/rescue/buffy-20261119-dca650aa7e
+2026-12-09T12:48:05.8697698Z  * [new branch]              rescue/buffy-20261119-f1643e2cea -> origin/rescue/buffy-20261119-f1643e2cea
+2026-12-09T12:48:05.8698330Z  * [new branch]              rescue/buffy-20261119-f981dc3218 -> origin/rescue/buffy-20261119-f981dc3218
+2026-12-09T12:48:05.8699099Z  * [new branch]              rescue/buffy-20261120-08549654c8 -> origin/rescue/buffy-20261120-08549654c8
+2026-12-09T12:48:05.8699740Z  * [new branch]              rescue/buffy-20261120-0a4d9f4a73 -> origin/rescue/buffy-20261120-0a4d9f4a73
+2026-12-09T12:48:05.8700365Z  * [new branch]              rescue/buffy-20261120-14329ab534 -> origin/rescue/buffy-20261120-14329ab534
+2026-12-09T12:48:05.8700990Z  * [new branch]              rescue/buffy-20261120-184fe2db70 -> origin/rescue/buffy-20261120-184fe2db70
+2026-12-09T12:48:05.8701619Z  * [new branch]              rescue/buffy-20261120-26d31fca44 -> origin/rescue/buffy-20261120-26d31fca44
+2026-12-09T12:48:05.8702249Z  * [new branch]              rescue/buffy-20261120-2a01ee6156 -> origin/rescue/buffy-20261120-2a01ee6156
+2026-12-09T12:48:05.8702875Z  * [new branch]              rescue/buffy-20261120-2c91c64b96 -> origin/rescue/buffy-20261120-2c91c64b96
+2026-12-09T12:48:05.8703504Z  * [new branch]              rescue/buffy-20261120-4687e7c737 -> origin/rescue/buffy-20261120-4687e7c737
+2026-12-09T12:48:05.8704135Z  * [new branch]              rescue/buffy-20261120-5e4fb0c7f6 -> origin/rescue/buffy-20261120-5e4fb0c7f6
+2026-12-09T12:48:05.8704765Z  * [new branch]              rescue/buffy-20261120-66da943d27 -> origin/rescue/buffy-20261120-66da943d27
+2026-12-09T12:48:05.8705398Z  * [new branch]              rescue/buffy-20261120-88ceacb3e3 -> origin/rescue/buffy-20261120-88ceacb3e3
+2026-12-09T12:48:05.8706028Z  * [new branch]              rescue/buffy-20261120-9dfae56d43 -> origin/rescue/buffy-20261120-9dfae56d43
+2026-12-09T12:48:05.8706657Z  * [new branch]              rescue/buffy-20261120-a8b12a38a6 -> origin/rescue/buffy-20261120-a8b12a38a6
+2026-12-09T12:48:05.8707534Z  * [new branch]              rescue/buffy-20261120-ccc5eea7c4 -> origin/rescue/buffy-20261120-ccc5eea7c4
+2026-12-09T12:48:05.8708182Z  * [new branch]              rescue/buffy-20261120-cdca0ee364 -> origin/rescue/buffy-20261120-cdca0ee364
+2026-12-09T12:48:05.8708826Z  * [new branch]              rescue/buffy-20261120-ceea860935 -> origin/rescue/buffy-20261120-ceea860935
+2026-12-09T12:48:05.8709488Z  * [new branch]              rescue/buffy-20261120-da6a293034 -> origin/rescue/buffy-20261120-da6a293034
+2026-12-09T12:48:05.8710272Z  * [new branch]              rescue/buffy-20261122-0c990dc11e -> origin/rescue/buffy-20261122-0c990dc11e
+2026-12-09T12:48:05.8710911Z  * [new branch]              rescue/buffy-20261122-154f59b0f4 -> origin/rescue/buffy-20261122-154f59b0f4
+2026-12-09T12:48:05.8711534Z  * [new branch]              rescue/buffy-20261122-3191d2ac37 -> origin/rescue/buffy-20261122-3191d2ac37
+2026-12-09T12:48:05.8712164Z  * [new branch]              rescue/buffy-20261122-4e250d2ee5 -> origin/rescue/buffy-20261122-4e250d2ee5
+2026-12-09T12:48:05.8712787Z  * [new branch]              rescue/buffy-20261122-516d7d7821 -> origin/rescue/buffy-20261122-516d7d7821
+2026-12-09T12:48:05.8713405Z  * [new branch]              rescue/buffy-20261122-55670d8d37 -> origin/rescue/buffy-20261122-55670d8d37
+2026-12-09T12:48:05.8714034Z  * [new branch]              rescue/buffy-20261122-90f702ef88 -> origin/rescue/buffy-20261122-90f702ef88
+2026-12-09T12:48:05.8714668Z  * [new branch]              rescue/buffy-20261122-be715564dc -> origin/rescue/buffy-20261122-be715564dc
+2026-12-09T12:48:05.8715293Z  * [new branch]              rescue/buffy-20261122-c996e5d6e5 -> origin/rescue/buffy-20261122-c996e5d6e5
+2026-12-09T12:48:05.8715914Z  * [new branch]              rescue/buffy-20261122-df85773373 -> origin/rescue/buffy-20261122-df85773373
+2026-12-09T12:48:05.8716541Z  * [new branch]              rescue/buffy-20261122-f9db395aea -> origin/rescue/buffy-20261122-f9db395aea
+2026-12-09T12:48:05.8717379Z  * [new branch]              rescue/buffy-20261122-ffd4bfd636 -> origin/rescue/buffy-20261122-ffd4bfd636
+2026-12-09T12:48:05.8718025Z  * [new branch]              rescue/buffy-20261123-63e129c96f -> origin/rescue/buffy-20261123-63e129c96f
+2026-12-09T12:48:05.8718647Z  * [new branch]              rescue/buffy-20261123-98d9e77fe9 -> origin/rescue/buffy-20261123-98d9e77fe9
+2026-12-09T12:48:05.8719410Z  * [new branch]              rescue/buffy-20261123-bc9f9181bb -> origin/rescue/buffy-20261123-bc9f9181bb
+2026-12-09T12:48:05.8720040Z  * [new branch]              rescue/buffy-20261126-d38b3f5a8e -> origin/rescue/buffy-20261126-d38b3f5a8e
+2026-12-09T12:48:05.8720669Z  * [new branch]              rescue/buffy-20261126-ef139abded -> origin/rescue/buffy-20261126-ef139abded
+2026-12-09T12:48:05.8721313Z  * [new branch]              rescue/buffy-20261126-faf5d15c12 -> origin/rescue/buffy-20261126-faf5d15c12
+2026-12-09T12:48:05.8722016Z  * [new branch]              research/cell-BTCUSDT-trend_pullback-1h -> origin/research/cell-BTCUSDT-trend_pullback-1h
+2026-12-09T12:48:05.8722737Z  * [new branch]              research/cells-copilot-2026-11-24 -> origin/research/cells-copilot-2026-11-24
+2026-12-09T12:48:05.8723531Z  * [new branch]              research/cost-artifact-reconciliation-2026-11-23 -> origin/research/cost-artifact-reconciliation-2026-11-23
+2026-12-09T12:48:05.8724352Z  * [new branch]              research/edge-candidates-2026-11-22 -> origin/research/edge-candidates-2026-11-22
+2026-12-09T12:48:05.8725096Z  * [new branch]              research/fx-cron-preflight-2026-11-23 -> origin/research/fx-cron-preflight-2026-11-23
+2026-12-09T12:48:05.8725836Z  * [new branch]              research/ghcopilot-symbol-durability -> origin/research/ghcopilot-symbol-durability
+2026-12-09T12:48:05.8726534Z  * [new branch]              research/honest-read-2026-11-23 -> origin/research/honest-read-2026-11-23
+2026-12-09T12:48:05.8727395Z  * [new branch]              research/m1-provenance-repair -> origin/research/m1-provenance-repair
+2026-12-09T12:48:05.8728111Z  * [new branch]              research/nbbo-measurability-2026-11-23 -> origin/research/nbbo-measurability-2026-11-23
+2026-12-09T12:48:05.8728862Z  * [new branch]              research/pilot-reachability-2026-11-23 -> origin/research/pilot-reachability-2026-11-23
+2026-12-09T12:48:05.8729502Z  * [new branch]              research/sweep-genfix   -> origin/research/sweep-genfix
+2026-12-09T12:48:05.8730122Z  * [new branch]              research/us-vs-cad-wrapper-2026-11-24 -> origin/research/us-vs-cad-wrapper-2026-11-24
+2026-12-09T12:48:05.8731022Z  * [new branch]              review/buffy-money-maker-plan-2026-11-19 -> origin/review/buffy-money-maker-plan-2026-11-19
+2026-12-09T12:48:05.8731818Z  * [new branch]              review/freebuff-2026-12-05-hub-normalize -> origin/review/freebuff-2026-12-05-hub-normalize
+2026-12-09T12:48:05.8732481Z  * [new branch]              review/hermes-2026-11-19 -> origin/review/hermes-2026-11-19
+2026-12-09T12:48:05.8733006Z  * [new branch]              review/kilo-todo-sweep  -> origin/review/kilo-todo-sweep
+2026-12-09T12:48:05.8733522Z  * [new branch]              salesforceagain-v3      -> origin/salesforceagain-v3
+2026-12-09T12:48:05.8734003Z  * [new branch]              samagain-v4             -> origin/samagain-v4
+2026-12-09T12:48:05.8734587Z  * [new branch]              scrub/inception-mercury-2026-11-12 -> origin/scrub/inception-mercury-2026-11-12
+2026-12-09T12:48:05.8735436Z  * [new branch]              selfhosted-batch/20261126-053437-db-freshness-guardian -> origin/selfhosted-batch/20261126-053437-db-freshness-guardian
+2026-12-09T12:48:05.8736422Z  * [new branch]              selfhosted-batch/20261126-071722-strategy-health-report -> origin/selfhosted-batch/20261126-071722-strategy-health-report
+2026-12-09T12:48:05.8737667Z  * [new branch]              selfhosted-batch/20261126-071856-test-portfolios -> origin/selfhosted-batch/20261126-071856-test-portfolios
+2026-12-09T12:48:05.8738443Z  * [new branch]              strategy-exploration-round2 -> origin/strategy-exploration-round2
+2026-12-09T12:48:05.8739013Z  * [new branch]              subq/ml-scan-2026-12-03 -> origin/subq/ml-scan-2026-12-03
+2026-12-09T12:48:05.8739530Z  * [new branch]              swarmmethodquality-v2   -> origin/swarmmethodquality-v2
+2026-12-09T12:48:05.8740046Z  * [new branch]              swarmmethodquality-v4   -> origin/swarmmethodquality-v4
+2026-12-09T12:48:05.8740670Z  * [new branch]              sweep-temp              -> origin/sweep-temp
+2026-12-09T12:48:05.8741201Z  * [new branch]              tally-drift-fix-2026-11-22 -> origin/tally-drift-fix-2026-11-22
+2026-12-09T12:48:05.8741752Z  * [new branch]              techfinds-page-oct12    -> origin/techfinds-page-oct12
+2026-12-09T12:48:05.8742362Z  * [new branch]              theorylab/gha-alpha-softgreen-vet -> origin/theorylab/gha-alpha-softgreen-vet
+2026-12-09T12:48:05.8743036Z  * [new branch]              theorylab/gha-crypto-sim-harden -> origin/theorylab/gha-crypto-sim-harden
+2026-12-09T12:48:05.8743769Z  * [new branch]              theorylab/gha-digest-live-failures-clean -> origin/theorylab/gha-digest-live-failures-clean
+2026-12-09T12:48:05.8744516Z  * [new branch]              theorylab/gha-digest-run-view-log -> origin/theorylab/gha-digest-run-view-log
+2026-12-09T12:48:05.8745218Z  * [new branch]              theorylab/gha-index-empty-body-clean -> origin/theorylab/gha-index-empty-body-clean
+2026-12-09T12:48:05.8745955Z  * [new branch]              theorylab/gha-silent-mask-rise-clean -> origin/theorylab/gha-silent-mask-rise-clean
+2026-12-09T12:48:05.8746705Z  * [new branch]              theorylab/gha-vet-ai-portfolios-atexit -> origin/theorylab/gha-vet-ai-portfolios-atexit
+2026-12-09T12:48:05.8747651Z  * [new branch]              tools/gha-health-verify-20261208 -> origin/tools/gha-health-verify-20261208
+2026-12-09T12:48:05.8748298Z  * [new branch]              tools/gha-web-census-2026-11-25 -> origin/tools/gha-web-census-2026-11-25
+2026-12-09T12:48:05.8748925Z  * [new branch]              tracker-classify-provenance -> origin/tracker-classify-provenance
+2026-12-09T12:48:05.8749499Z  * [new branch]              verify/py-path-20261208 -> origin/verify/py-path-20261208
+2026-12-09T12:48:05.8750002Z  * [new branch]              videos-pipeline         -> origin/videos-pipeline
+2026-12-09T12:48:05.8750527Z  * [new branch]              wired-in/buffy-2026-11-15 -> origin/wired-in/buffy-2026-11-15
+2026-12-09T12:48:05.8751202Z  * [new branch]              wired-in/buffy-gh-actions-fix-2026-11-15 -> origin/wired-in/buffy-gh-actions-fix-2026-11-15
+2026-12-09T12:48:05.8751978Z  * [new branch]              wiring                  -> origin/wiring
+2026-12-09T12:48:05.8752623Z  * [new branch]              worktree-equity-reachability-tp-2026-06-13 -> origin/worktree-equity-reachability-tp-2026-06-13
+2026-12-09T12:48:05.8753258Z  * [new branch]              wt/t_87762ba5           -> origin/wt/t_87762ba5
+2026-12-09T12:48:05.8754493Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T12:48:05.8754826Z   origin/main
+2026-12-09T12:48:05.8755415Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T12:48:05.8755770Z 956cbc53de961bb18052e757990c254a88b70338
+2026-12-09T12:48:05.8756522Z ##[endgroup]
+2026-12-09T12:48:05.8756938Z ##[group]Determining the checkout info
+2026-12-09T12:48:05.8757505Z ##[endgroup]
+2026-12-09T12:48:05.8757764Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T12:48:05.8758494Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T12:48:05.8759351Z ##[group]Checking out the ref
+2026-12-09T12:48:05.8759778Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T12:48:33.7771364Z Updating files:   0% (1/53276)
+2026-12-09T12:48:33.8123076Z Updating files:   1% (533/53276)
+2026-12-09T12:48:33.8715889Z Updating files:   2% (1066/53276)
+2026-12-09T12:48:33.9033630Z Updating files:   3% (1599/53276)
+2026-12-09T12:48:33.9418968Z Updating files:   3% (1813/53276)
+2026-12-09T12:48:34.0441034Z Updating files:   4% (2132/53276)
+2026-12-09T12:48:34.1131261Z Updating files:   5% (2664/53276)
+2026-12-09T12:48:34.1834375Z Updating files:   6% (3197/53276)
+2026-12-09T12:48:34.3199974Z Updating files:   7% (3730/53276)
+2026-12-09T12:48:34.3561577Z Updating files:   8% (4263/53276)
+2026-12-09T12:48:34.3942886Z Updating files:   9% (4795/53276)
+2026-12-09T12:48:34.4317180Z Updating files:  10% (5328/53276)
+2026-12-09T12:48:34.4692925Z Updating files:  11% (5861/53276)
+2026-12-09T12:48:34.5077901Z Updating files:  12% (6394/53276)
+2026-12-09T12:48:34.5454445Z Updating files:  13% (6926/53276)
+2026-12-09T12:48:34.5840274Z Updating files:  14% (7459/53276)
+2026-12-09T12:48:34.6481720Z Updating files:  15% (7992/53276)
+2026-12-09T12:48:34.7179750Z Updating files:  16% (8525/53276)
+2026-12-09T12:48:34.7934547Z Updating files:  17% (9057/53276)
+2026-12-09T12:48:34.8739121Z Updating files:  18% (9590/53276)
+2026-12-09T12:48:34.9027899Z Updating files:  19% (10123/53276)
+2026-12-09T12:48:34.9521286Z Updating files:  19% (10315/53276)
+2026-12-09T12:48:35.0309910Z Updating files:  20% (10656/53276)
+2026-12-09T12:48:35.1036288Z Updating files:  21% (11188/53276)
+2026-12-09T12:48:35.1720264Z Updating files:  22% (11721/53276)
+2026-12-09T12:48:35.2537908Z Updating files:  23% (12254/53276)
+2026-12-09T12:48:35.3130704Z Updating files:  24% (12787/53276)
+2026-12-09T12:48:35.4393236Z Updating files:  25% (13319/53276)
+2026-12-09T12:48:35.5616241Z Updating files:  26% (13852/53276)
+2026-12-09T12:48:35.6013808Z Updating files:  27% (14385/53276)
+2026-12-09T12:48:35.8758558Z Updating files:  28% (14918/53276)
+2026-12-09T12:48:35.9027854Z Updating files:  29% (15451/53276)
+2026-12-09T12:48:36.1435497Z Updating files:  29% (15691/53276)
+2026-12-09T12:48:36.4018622Z Updating files:  30% (15983/53276)
+2026-12-09T12:48:36.4722735Z Updating files:  31% (16516/53276)
+2026-12-09T12:48:36.5715438Z Updating files:  32% (17049/53276)
+2026-12-09T12:48:36.6082918Z Updating files:  33% (17582/53276)
+2026-12-09T12:48:36.7826153Z Updating files:  34% (18114/53276)
+2026-12-09T12:48:36.9029881Z Updating files:  35% (18647/53276)
+2026-12-09T12:48:37.1150839Z Updating files:  35% (18685/53276)
+2026-12-09T12:48:37.1518703Z Updating files:  36% (19180/53276)
+2026-12-09T12:48:37.1922524Z Updating files:  37% (19713/53276)
+2026-12-09T12:48:37.2343651Z Updating files:  38% (20245/53276)
+2026-12-09T12:48:37.2807300Z Updating files:  39% (20778/53276)
+2026-12-09T12:48:37.3323571Z Updating files:  40% (21311/53276)
+2026-12-09T12:48:37.3549063Z Updating files:  41% (21844/53276)
+2026-12-09T12:48:37.3773271Z Updating files:  42% (22376/53276)
+2026-12-09T12:48:37.4490087Z Updating files:  43% (22909/53276)
+2026-12-09T12:48:37.5230066Z Updating files:  44% (23442/53276)
+2026-12-09T12:48:37.5782413Z Updating files:  45% (23975/53276)
+2026-12-09T12:48:37.6192938Z Updating files:  46% (24507/53276)
+2026-12-09T12:48:37.6623945Z Updating files:  47% (25040/53276)
+2026-12-09T12:48:37.7087270Z Updating files:  48% (25573/53276)
+2026-12-09T12:48:37.7506597Z Updating files:  49% (26106/53276)
+2026-12-09T12:48:37.7964184Z Updating files:  50% (26638/53276)
+2026-12-09T12:48:37.8395621Z Updating files:  51% (27171/53276)
+2026-12-09T12:48:37.8840621Z Updating files:  52% (27704/53276)
+2026-12-09T12:48:37.9028150Z Updating files:  53% (28237/53276)
+2026-12-09T12:48:37.9288219Z Updating files:  53% (28449/53276)
+2026-12-09T12:48:37.9733450Z Updating files:  54% (28770/53276)
+2026-12-09T12:48:38.0168678Z Updating files:  55% (29302/53276)
+2026-12-09T12:48:38.0645127Z Updating files:  56% (29835/53276)
+2026-12-09T12:48:38.1101988Z Updating files:  57% (30368/53276)
+2026-12-09T12:48:38.1530098Z Updating files:  58% (30901/53276)
+2026-12-09T12:48:38.1970321Z Updating files:  59% (31433/53276)
+2026-12-09T12:48:38.2378632Z Updating files:  60% (31966/53276)
+2026-12-09T12:48:38.2817370Z Updating files:  61% (32499/53276)
+2026-12-09T12:48:38.3279538Z Updating files:  62% (33032/53276)
+2026-12-09T12:48:38.3704208Z Updating files:  63% (33564/53276)
+2026-12-09T12:48:38.4005952Z Updating files:  64% (34097/53276)
+2026-12-09T12:48:38.5269966Z Updating files:  65% (34630/53276)
+2026-12-09T12:48:38.6855837Z Updating files:  66% (35163/53276)
+2026-12-09T12:48:38.7421410Z Updating files:  67% (35695/53276)
+2026-12-09T12:48:38.7894771Z Updating files:  68% (36228/53276)
+2026-12-09T12:48:38.8341209Z Updating files:  69% (36761/53276)
+2026-12-09T12:48:38.8736973Z Updating files:  70% (37294/53276)
+2026-12-09T12:48:38.8987407Z Updating files:  71% (37826/53276)
+2026-12-09T12:48:38.9025710Z Updating files:  72% (38359/53276)
+2026-12-09T12:48:38.9210650Z Updating files:  72% (38433/53276)
+2026-12-09T12:48:38.9440638Z Updating files:  73% (38892/53276)
+2026-12-09T12:48:38.9645464Z Updating files:  74% (39425/53276)
+2026-12-09T12:48:38.9835065Z Updating files:  75% (39957/53276)
+2026-12-09T12:48:39.0298635Z Updating files:  76% (40490/53276)
+2026-12-09T12:48:39.0849115Z Updating files:  77% (41023/53276)
+2026-12-09T12:48:39.1339972Z Updating files:  78% (41556/53276)
+2026-12-09T12:48:39.1671745Z Updating files:  79% (42089/53276)
+2026-12-09T12:48:39.2061241Z Updating files:  80% (42621/53276)
+2026-12-09T12:48:39.2363684Z Updating files:  81% (43154/53276)
+2026-12-09T12:48:39.2654562Z Updating files:  82% (43687/53276)
+2026-12-09T12:48:39.2948952Z Updating files:  83% (44220/53276)
+2026-12-09T12:48:39.3219710Z Updating files:  84% (44752/53276)
+2026-12-09T12:48:39.3480607Z Updating files:  85% (45285/53276)
+2026-12-09T12:48:39.4071376Z Updating files:  86% (45818/53276)
+2026-12-09T12:48:39.4307998Z Updating files:  87% (46351/53276)
+2026-12-09T12:48:39.4834756Z Updating files:  88% (46883/53276)
+2026-12-09T12:48:39.5326893Z Updating files:  89% (47416/53276)
+2026-12-09T12:48:39.5657572Z Updating files:  90% (47949/53276)
+2026-12-09T12:48:39.5979354Z Updating files:  91% (48482/53276)
+2026-12-09T12:48:39.6349521Z Updating files:  92% (49014/53276)
+2026-12-09T12:48:39.6814710Z Updating files:  93% (49547/53276)
+2026-12-09T12:48:39.7681097Z Updating files:  94% (50080/53276)
+2026-12-09T12:48:39.8072415Z Updating files:  95% (50613/53276)
+2026-12-09T12:48:39.8484115Z Updating files:  96% (51145/53276)
+2026-12-09T12:48:39.8845087Z Updating files:  97% (51678/53276)
+2026-12-09T12:48:39.9025297Z Updating files:  98% (52211/53276)
+2026-12-09T12:48:39.9207735Z Updating files:  98% (52482/53276)
+2026-12-09T12:48:39.9779767Z Updating files:  99% (52744/53276)
+2026-12-09T12:48:39.9780585Z Updating files: 100% (53276/53276)
+2026-12-09T12:48:39.9781310Z Updating files: 100% (53276/53276), done.
+2026-12-09T12:48:40.0411168Z Switched to a new branch 'main'
+2026-12-09T12:48:40.0415902Z branch 'main' set up to track 'origin/main'.
+2026-12-09T12:48:40.0585799Z ##[endgroup]
+2026-12-09T12:48:40.0645734Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T12:48:40.0677308Z 956cbc53de961bb18052e757990c254a88b70338
+2026-12-09T12:48:40.0973466Z ##[group]Run actions/setup-python@v7
+2026-12-09T12:48:40.0973785Z with:
+2026-12-09T12:48:40.0974005Z   update-environment: true
+2026-12-09T12:48:40.0974254Z   python-version: 3.11
+2026-12-09T12:48:40.0974482Z   cache: pip
+2026-12-09T12:48:40.0974712Z   cache-dependency-path: requirements.txt
+2026-12-09T12:48:40.0975005Z   check-latest: false
+2026-12-09T12:48:40.0977561Z   token: ***
+2026-12-09T12:48:40.0977914Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T12:48:40.0978329Z   allow-prereleases: false
+2026-12-09T12:48:40.0978590Z   freethreaded: false
+2026-12-09T12:48:40.0978812Z ##[endgroup]
+2026-12-09T12:48:40.2174257Z ##[group]Installed versions
+2026-12-09T12:48:40.2276652Z Successfully set up CPython (3.11.18)
+2026-12-09T12:48:40.2277559Z ##[endgroup]
+2026-12-09T12:48:40.2680873Z [command]/opt/hostedtoolcache/Python/3.11.18/x64/bin/pip cache dir
+2026-12-09T12:48:41.9863605Z /home/runner/.cache/pip
+2026-12-09T12:48:42.2187266Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-0f46d5e3a47b058e7d849853bd53772a6567ff650faee270ad304d7f2dbf21dd
+2026-12-09T12:48:43.4265266Z Received 55676084 of 72453300 (76.8%), 53.2 MBs/sec
+2026-12-09T12:48:43.5120195Z Received 72453300 of 72453300 (100.0%), 63.7 MBs/sec
+2026-12-09T12:48:43.5121254Z Cache Size: ~69 MB (72453300 B)
+2026-12-09T12:48:43.5218880Z [command]/usr/bin/tar -xf /home/runner/work/_temp/6167d427-9341-4db3-9cab-b453b2097568/cache.tzst -P -C /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca --use-compress-program unzstd
+2026-12-09T12:48:43.6705105Z Cache restored successfully
+2026-12-09T12:48:43.7070334Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-0f46d5e3a47b058e7d849853bd53772a6567ff650faee270ad304d7f2dbf21dd
+2026-12-09T12:48:46.9308343Z ##[group]Run actions/cache@v6
+2026-12-09T12:48:46.9308671Z with:
+2026-12-09T12:48:46.9308905Z   path: ~/.cache/pip
+2026-12-09T12:48:46.9309341Z   key: Linux-pip-9dd13e729c5b29af751ece6bc76a03cac23ed6720bf1814e1d4858a6eac75ef5
+2026-12-09T12:48:46.9309854Z   restore-keys: Linux-pip-
+
+2026-12-09T12:48:46.9310160Z   enableCrossOsArchive: false
+2026-12-09T12:48:46.9310452Z   fail-on-cache-miss: false
+2026-12-09T12:48:46.9310722Z   lookup-only: false
+2026-12-09T12:48:46.9310973Z   save-always: false
+2026-12-09T12:48:46.9311209Z env:
+2026-12-09T12:48:46.9311507Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:48:46.9312017Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:48:46.9312531Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:48:46.9312969Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:48:46.9313407Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:48:46.9313907Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:48:46.9314292Z ##[endgroup]
+2026-12-09T12:48:47.2469684Z Cache hit for: Linux-pip-9dd13e729c5b29af751ece6bc76a03cac23ed6720bf1814e1d4858a6eac75ef5
+2026-12-09T12:48:48.4762548Z Received 58720256 of 251570598 (23.3%), 55.8 MBs/sec
+2026-12-09T12:48:49.4808784Z Received 230686720 of 251570598 (91.7%), 109.7 MBs/sec
+2026-12-09T12:48:49.5665270Z Received 251570598 of 251570598 (100.0%), 114.6 MBs/sec
+2026-12-09T12:48:49.5668738Z Cache Size: ~240 MB (251570598 B)
+2026-12-09T12:48:49.5735240Z [command]/usr/bin/tar -xf /home/runner/work/_temp/e3bb480a-a065-4867-a685-755f245eb97c/cache.tzst -P -C /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca --use-compress-program unzstd
+2026-12-09T12:48:49.9625244Z Cache restored successfully
+2026-12-09T12:48:49.9913453Z Cache restored from key: Linux-pip-9dd13e729c5b29af751ece6bc76a03cac23ed6720bf1814e1d4858a6eac75ef5
+2026-12-09T12:48:50.0146802Z ##[group]Run python -m pip install --upgrade pip
+2026-12-09T12:48:50.0147586Z [36;1mpython -m pip install --upgrade pip[0m
+2026-12-09T12:48:50.0147955Z [36;1mpip install -r requirements.txt[0m
+2026-12-09T12:48:50.0185763Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:48:50.0186061Z env:
+2026-12-09T12:48:50.0186376Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:48:50.0186863Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:48:50.0187636Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:48:50.0188046Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:48:50.0188457Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:48:50.0188877Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:48:50.0189226Z ##[endgroup]
+2026-12-09T12:48:51.4985177Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+2026-12-09T12:48:52.8890385Z Collecting pandas==2.1.4 (from -r requirements.txt (line 2))
+2026-12-09T12:48:52.8908216Z   Using cached pandas-2.1.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+2026-12-09T12:48:53.0994478Z Collecting numpy==1.26.2 (from -r requirements.txt (line 3))
+2026-12-09T12:48:53.1011057Z   Using cached numpy-1.26.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+2026-12-09T12:48:53.1416722Z Collecting requests==2.31.0 (from -r requirements.txt (line 4))
+2026-12-09T12:48:53.1431638Z   Using cached requests-2.31.0-py3-none-any.whl.metadata (4.6 kB)
+2026-12-09T12:48:53.1776817Z Collecting python-dotenv==1.0.0 (from -r requirements.txt (line 5))
+2026-12-09T12:48:53.1792073Z   Using cached python_dotenv-1.0.0-py3-none-any.whl.metadata (21 kB)
+2026-12-09T12:48:53.2699044Z Collecting pyarrow>=14 (from -r requirements.txt (line 6))
+2026-12-09T12:48:53.2715129Z   Using cached pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+2026-12-09T12:48:53.3719055Z Collecting scikit-learn>=1.9.1 (from -r requirements.txt (line 7))
+2026-12-09T12:48:53.3735081Z   Using cached scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+2026-12-09T12:48:53.4993081Z Collecting scipy>=1.10.0 (from -r requirements.txt (line 8))
+2026-12-09T12:48:53.5009430Z   Using cached scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-09T12:48:53.5697937Z Collecting arch>=7.0.0 (from -r requirements.txt (line 12))
+2026-12-09T12:48:53.5713111Z   Using cached arch-9.0.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (12 kB)
+2026-12-09T12:48:53.5966664Z Collecting fredapi>=0.5.2 (from -r requirements.txt (line 15))
+2026-12-09T12:48:53.5980814Z   Using cached fredapi-0.5.2-py3-none-any.whl.metadata (5.0 kB)
+2026-12-09T12:48:53.6231958Z Collecting pandas-datareader>=0.10.0 (from -r requirements.txt (line 16))
+2026-12-09T12:48:53.6247559Z   Using cached pandas_datareader-0.11.1-py3-none-any.whl.metadata (3.8 kB)
+2026-12-09T12:48:53.6600565Z Collecting yfinance>=0.2.50 (from -r requirements.txt (line 22))
+2026-12-09T12:48:53.6616053Z   Using cached yfinance-1.8.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-09T12:48:53.6903120Z Collecting pymysql>=1.1.0 (from -r requirements.txt (line 28))
+2026-12-09T12:48:53.6919499Z   Using cached pymysql-1.2.4-py3-none-any.whl.metadata (4.2 kB)
+2026-12-09T12:48:53.7438307Z Collecting mysql-connector-python>=8.0.0 (from -r requirements.txt (line 29))
+2026-12-09T12:48:53.7455289Z   Using cached mysql_connector_python-26.10.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (11 kB)
+2026-12-09T12:48:53.7828189Z Collecting redis>=5.0.0 (from -r requirements.txt (line 30))
+2026-12-09T12:48:53.7844523Z   Using cached redis-8.2.0-py3-none-any.whl.metadata (18 kB)
+2026-12-09T12:48:53.8143702Z Collecting beautifulsoup4>=4.12.0 (from -r requirements.txt (line 31))
+2026-12-09T12:48:53.8160036Z   Using cached beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+2026-12-09T12:48:53.8679459Z Collecting PyYAML>=6.0 (from -r requirements.txt (line 32))
+2026-12-09T12:48:53.8696320Z   Using cached pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-09T12:48:53.8980343Z Collecting python-dateutil>=2.8.2 (from pandas==2.1.4->-r requirements.txt (line 2))
+2026-12-09T12:48:53.8998252Z   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-09T12:48:53.9478239Z Collecting pytz>=2020.1 (from pandas==2.1.4->-r requirements.txt (line 2))
+2026-12-09T12:48:53.9494283Z   Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+2026-12-09T12:48:53.9777958Z Collecting tzdata>=2022.1 (from pandas==2.1.4->-r requirements.txt (line 2))
+2026-12-09T12:48:53.9792825Z   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-09T12:48:54.1459329Z Collecting charset-normalizer<4,>=2 (from requests==2.31.0->-r requirements.txt (line 4))
+2026-12-09T12:48:54.1478123Z   Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-09T12:48:54.1786969Z Collecting idna<4,>=2.5 (from requests==2.31.0->-r requirements.txt (line 4))
+2026-12-09T12:48:54.1804023Z   Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T12:48:54.2161352Z Collecting urllib3<3,>=1.21.1 (from requests==2.31.0->-r requirements.txt (line 4))
+2026-12-09T12:48:54.2177714Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T12:48:54.2496544Z Collecting certifi>=2017.4.17 (from requests==2.31.0->-r requirements.txt (line 4))
+2026-12-09T12:48:54.2511804Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T12:48:54.2840481Z Collecting joblib>=1.4.0 (from scikit-learn>=1.9.1->-r requirements.txt (line 7))
+2026-12-09T12:48:54.2854676Z   Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+2026-12-09T12:48:54.3313600Z Collecting narwhals>=2.0.1 (from scikit-learn>=1.9.1->-r requirements.txt (line 7))
+2026-12-09T12:48:54.3331577Z   Using cached narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+2026-12-09T12:48:54.3603831Z Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.9.1->-r requirements.txt (line 7))
+2026-12-09T12:48:54.3618505Z   Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+2026-12-09T12:48:54.3658156Z Collecting scipy>=1.10.0 (from -r requirements.txt (line 8))
+2026-12-09T12:48:54.3672419Z   Using cached scipy-1.17.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-09T12:48:54.3779064Z INFO: pip is looking at multiple versions of scipy to determine which version is compatible with other requirements. This could take a while.
+2026-12-09T12:48:54.3796815Z   Using cached scipy-1.16.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (62 kB)
+2026-12-09T12:48:54.4527365Z Collecting statsmodels>=0.13.1 (from arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:48:54.4544037Z   Using cached statsmodels-0.15.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.6 kB)
+2026-12-09T12:48:54.4865378Z Collecting packaging (from arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:48:54.4879718Z   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-09T12:48:54.7190808Z Collecting lxml (from pandas-datareader>=0.10.0->-r requirements.txt (line 16))
+2026-12-09T12:48:54.7207933Z   Using cached lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+2026-12-09T12:48:54.7240493Z Requirement already satisfied: setuptools in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas-datareader>=0.10.0->-r requirements.txt (line 16)) (79.0.1)
+2026-12-09T12:48:54.8214374Z Collecting curl_cffi>=0.17 (from yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:48:54.8230123Z   Using cached curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (18 kB)
+2026-12-09T12:48:54.8603906Z Collecting peewee>=3.16.2 (from yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:48:54.8617904Z   Using cached peewee-4.5.3-py3-none-any.whl.metadata (10 kB)
+2026-12-09T12:48:54.8965380Z Collecting platformdirs>=2.0.0 (from yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:48:54.8979732Z   Using cached platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+2026-12-09T12:48:55.0382300Z Collecting protobuf>=3.19.0 (from yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:48:55.0397413Z   Using cached protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+2026-12-09T12:48:55.1641800Z Collecting websockets>=13.0 (from yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:48:55.1659296Z   Using cached websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-12-09T12:48:55.1982178Z Collecting soupsieve>=1.6.1 (from beautifulsoup4>=4.12.0->-r requirements.txt (line 31))
+2026-12-09T12:48:55.1997485Z   Using cached soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+2026-12-09T12:48:55.2290115Z Collecting typing-extensions>=4.0.0 (from beautifulsoup4>=4.12.0->-r requirements.txt (line 31))
+2026-12-09T12:48:55.2307782Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-09T12:48:55.3712203Z Collecting cffi>=2.1.1 (from curl_cffi>=0.17->yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:48:55.3727170Z   Using cached cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-09T12:48:55.3979865Z Collecting pycparser (from cffi>=2.1.1->curl_cffi>=0.17->yfinance>=0.2.50->-r requirements.txt (line 22))
+2026-12-09T12:48:55.3993845Z   Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-09T12:48:55.4256866Z Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=1.9.1->-r requirements.txt (line 7))
+2026-12-09T12:48:55.4270448Z   Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-12-09T12:48:55.4599873Z Collecting patsy>=0.5.6 (from statsmodels>=0.13.1->arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:48:55.4612953Z   Using cached patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+2026-12-09T12:48:55.4883621Z Collecting formulaic>=1.1.0 (from statsmodels>=0.13.1->arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:48:55.4896665Z   Using cached formulaic-1.2.2-py3-none-any.whl.metadata (7.0 kB)
+2026-12-09T12:48:55.5147857Z Collecting interface-meta>=1.2.0 (from formulaic>=1.1.0->statsmodels>=0.13.1->arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:48:55.5161478Z   Using cached interface_meta-2.0.1-py3-none-any.whl.metadata (6.4 kB)
+2026-12-09T12:48:55.8541299Z Collecting wrapt>=1.0 (from formulaic>=1.1.0->statsmodels>=0.13.1->arch>=7.0.0->-r requirements.txt (line 12))
+2026-12-09T12:48:55.8557942Z   Using cached wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+2026-12-09T12:48:55.8669080Z Using cached pandas-2.1.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.2 MB)
+2026-12-09T12:48:55.8729532Z Using cached numpy-1.26.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+2026-12-09T12:48:55.8804632Z Using cached requests-2.31.0-py3-none-any.whl (62 kB)
+2026-12-09T12:48:55.8818879Z Using cached python_dotenv-1.0.0-py3-none-any.whl (19 kB)
+2026-12-09T12:48:55.8833181Z Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-09T12:48:55.8847681Z Using cached idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T12:48:55.8861522Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T12:48:55.8875638Z Using cached pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+2026-12-09T12:48:55.9082759Z Using cached scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+2026-12-09T12:48:55.9132795Z Using cached scipy-1.16.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (35.9 MB)
+2026-12-09T12:48:55.9268874Z Using cached arch-9.0.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.5 MB)
+2026-12-09T12:48:55.9287712Z Using cached fredapi-0.5.2-py3-none-any.whl (11 kB)
+2026-12-09T12:48:55.9301676Z Using cached pandas_datareader-0.11.1-py3-none-any.whl (65 kB)
+2026-12-09T12:48:55.9315674Z Using cached yfinance-1.8.0-py3-none-any.whl (158 kB)
+2026-12-09T12:48:55.9329965Z Using cached pymysql-1.2.4-py3-none-any.whl (46 kB)
+2026-12-09T12:48:55.9343937Z Using cached mysql_connector_python-26.10.0-cp311-cp311-manylinux_2_28_x86_64.whl (21.5 MB)
+2026-12-09T12:48:55.9434890Z Using cached redis-8.2.0-py3-none-any.whl (732 kB)
+2026-12-09T12:48:55.9451351Z Using cached beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+2026-12-09T12:48:55.9465602Z Using cached pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+2026-12-09T12:48:55.9482217Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T12:48:55.9496647Z Using cached curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (13.7 MB)
+2026-12-09T12:48:55.9557330Z Using cached cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+2026-12-09T12:48:55.9571497Z Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+2026-12-09T12:48:55.9586178Z Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-12-09T12:48:55.9600244Z Using cached lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+2026-12-09T12:48:55.9632446Z Using cached narwhals-2.31.0-py3-none-any.whl (510 kB)
+2026-12-09T12:48:55.9647699Z Using cached peewee-4.5.3-py3-none-any.whl (194 kB)
+2026-12-09T12:48:55.9724128Z Using cached platformdirs-4.14.10-py3-none-any.whl (94 kB)
+2026-12-09T12:48:55.9725072Z Using cached protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+2026-12-09T12:48:55.9725955Z Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-09T12:48:55.9726770Z Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+2026-12-09T12:48:55.9741487Z Using cached soupsieve-4.1.4-py3-none-any.whl (62 kB)
+2026-12-09T12:48:55.9755716Z Using cached statsmodels-0.15.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (12.1 MB)
+2026-12-09T12:48:55.9810502Z Using cached formulaic-1.2.2-py3-none-any.whl (118 kB)
+2026-12-09T12:48:55.9824592Z Using cached interface_meta-2.0.1-py3-none-any.whl (15 kB)
+2026-12-09T12:48:55.9838349Z Using cached packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-09T12:48:55.9852425Z Using cached patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+2026-12-09T12:48:55.9866747Z Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+2026-12-09T12:48:55.9880811Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-09T12:48:55.9894700Z Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-09T12:48:55.9910124Z Using cached websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-12-09T12:48:55.9924602Z Using cached wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (240 kB)
+2026-12-09T12:48:55.9938998Z Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-09T12:48:56.4422642Z Installing collected packages: pytz, wrapt, websockets, urllib3, tzdata, typing-extensions, threadpoolctl, soupsieve, redis, PyYAML, python-dotenv, pymysql, pycparser, pyarrow, protobuf, platformdirs, peewee, packaging, numpy, narwhals, mysql-connector-python, lxml, interface-meta, idna, cloudpickle, charset-normalizer, certifi, scipy, requests, python-dateutil, patsy, joblib, cffi, beautifulsoup4, scikit-learn, pandas, curl_cffi, yfinance, pandas-datareader, fredapi, formulaic, statsmodels, arch
+2026-12-09T12:49:15.2525221Z 
+2026-12-09T12:49:15.2550398Z Successfully installed PyYAML-6.0.4 arch-9.0.0 beautifulsoup4-4.15.0 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 cloudpickle-3.1.3 curl_cffi-0.17.1 formulaic-1.2.2 fredapi-0.5.2 idna-3.21 interface-meta-2.0.1 joblib-1.6.0 lxml-6.2.1 mysql-connector-python-26.10.0 narwhals-2.31.0 numpy-1.26.2 packaging-26.4 pandas-2.1.4 pandas-datareader-0.11.1 patsy-1.0.3 peewee-4.5.3 platformdirs-4.14.10 protobuf-7.36.2 pyarrow-26.0.1 pycparser-3.12 pymysql-1.2.4 python-dateutil-4.0.0 python-dotenv-1.0.0 pytz-2026.6 redis-8.2.0 requests-2.31.0 scikit-learn-1.9.1 scipy-1.16.3 soupsieve-4.1.4 statsmodels-0.15.0 threadpoolctl-3.8.0 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 websockets-17.4 wrapt-2.5.2 yfinance-1.8.0
+2026-12-09T12:49:15.4350904Z ##[group]Run echo " Signal Tracking & Validation System"
+2026-12-09T12:49:15.4351358Z [36;1mecho " Signal Tracking & Validation System"[0m
+2026-12-09T12:49:15.4351716Z [36;1mecho "======================================"[0m
+2026-12-09T12:49:15.4352094Z [36;1mecho " Tracking: Crypto (priority) + Forex"[0m
+2026-12-09T12:49:15.4352437Z [36;1mecho " Validating: Every 2 hours"[0m
+2026-12-09T12:49:15.4352784Z [36;1mecho " Auto-tweaking: Until beating the market"[0m
+2026-12-09T12:49:15.4353109Z [36;1mecho ""[0m
+2026-12-09T12:49:15.4353349Z [36;1mpython signal_tracker.py[0m
+2026-12-09T12:49:15.4385823Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:49:15.4386108Z env:
+2026-12-09T12:49:15.4386400Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:15.4386871Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:49:15.4387564Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:15.4388027Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:15.4388481Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:15.4388893Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:49:15.4389474Z   PRIMARY_EXCHANGE: FREE_DATA
+2026-12-09T12:49:15.4389747Z   COINGECKO_API_KEY: 
+2026-12-09T12:49:15.4389996Z   CRYPTOCOMPARE_API_KEY: 
+2026-12-09T12:49:15.4390248Z ##[endgroup]
+2026-12-09T12:49:15.4445949Z  Signal Tracking & Validation System
+2026-12-09T12:49:15.4446459Z ======================================
+2026-12-09T12:49:15.4446867Z  Tracking: Crypto (priority) + Forex
+2026-12-09T12:49:15.4447436Z  Validating: Every 2 hours
+2026-12-09T12:49:15.4447724Z  Auto-tweaking: Until beating the market
+2026-12-09T12:49:15.4447937Z 
+2026-12-09T12:49:15.9100556Z 2026-12-09 12:49:15,909 - __main__ - INFO - 📊 Loaded 409 historical signals
+2026-12-09T12:49:15.9101658Z 2026-12-09 12:49:15,909 - __main__ - INFO - ✅ Loaded 0 validation results
+2026-12-09T12:49:15.9102586Z 2026-12-09 12:49:15,909 - __main__ - INFO - ======================================================================
+2026-12-09T12:49:15.9103660Z 2026-12-09 12:49:15,910 - __main__ - INFO - 🔍 SIGNAL VALIDATION CYCLE STARTING
+2026-12-09T12:49:15.9104543Z 2026-12-09 12:49:15,910 - __main__ - INFO - ======================================================================
+2026-12-09T12:49:15.9105425Z 2026-12-09 12:49:15,910 - __main__ - INFO - Running validations for 3 signals...
+2026-12-09T12:49:17.0079545Z 2026-12-09 12:49:17,007 - __main__ - INFO - Validated 0 signals, closed 0
+2026-12-09T12:49:17.0084163Z 2026-12-09 12:49:17,008 - __main__ - WARNING - 🚫 Disabling BTC-USD: accuracy 50.0% too low
+2026-12-09T12:49:17.0087574Z 2026-12-09 12:49:17,008 - __main__ - INFO - 🎯 Optimizing ETH-USD: focus on 48h timeframe
+2026-12-09T12:49:17.0090259Z 2026-12-09 12:49:17,008 - __main__ - WARNING - 🚫 Disabling SOL-USD: accuracy 47.1% too low
+2026-12-09T12:49:17.0094267Z 2026-12-09 12:49:17,009 - __main__ - INFO - 🎯 Optimizing DOT-USD: focus on 8h timeframe
+2026-12-09T12:49:17.0097734Z 2026-12-09 12:49:17,009 - __main__ - WARNING - 🚫 Disabling DOGE-USD: accuracy 33.3% too low
+2026-12-09T12:49:17.0103324Z 2026-12-09 12:49:17,010 - __main__ - INFO - 🎯 Optimizing EUR-USD: focus on 48h timeframe
+2026-12-09T12:49:17.0105254Z 2026-12-09 12:49:17,010 - __main__ - WARNING - 🚫 Disabling GBP-USD: accuracy 54.2% too low
+2026-12-09T12:49:17.0107378Z 2026-12-09 12:49:17,010 - __main__ - INFO - 🎯 Optimizing USD-JPY: focus on 48h timeframe
+2026-12-09T12:49:17.0109290Z 2026-12-09 12:49:17,010 - __main__ - WARNING - 🚫 Disabling USD-CHF: accuracy 53.8% too low
+2026-12-09T12:49:17.0111140Z 2026-12-09 12:49:17,010 - __main__ - WARNING - 🚫 Disabling AUD-USD: accuracy 46.7% too low
+2026-12-09T12:49:17.6595646Z 2026-12-09 12:49:17,659 - __main__ - INFO - ======================================================================
+2026-12-09T12:49:17.6596980Z 2026-12-09 12:49:17,659 - __main__ - INFO - ✅ VALIDATION CYCLE COMPLETE
+2026-12-09T12:49:17.6598532Z 2026-12-09 12:49:17,659 - __main__ - INFO -    Validated: 0 signals
+2026-12-09T12:49:17.6599367Z 2026-12-09 12:49:17,659 - __main__ - INFO -    Tweaks: 10 applied
+2026-12-09T12:49:17.6600175Z 2026-12-09 12:49:17,659 - __main__ - INFO -    Report: OPTIMIZATION_REPORT.md
+2026-12-09T12:49:17.6601152Z 2026-12-09 12:49:17,659 - __main__ - INFO - ======================================================================
+2026-12-09T12:49:17.6616477Z 
+2026-12-09T12:49:17.6616802Z ======================================================================
+2026-12-09T12:49:17.6617687Z 📊 SIGNAL TRACKING SUMMARY
+2026-12-09T12:49:17.6618137Z ======================================================================
+2026-12-09T12:49:17.6618725Z 📈 Total Signals Tracked: 409
+2026-12-09T12:49:17.6619186Z ✅ Total Validated: 406
+2026-12-09T12:49:17.6619611Z 🎯 Overall Accuracy: 58.3%
+2026-12-09T12:49:17.6620046Z 🔧 Tweaks Applied: 10
+2026-12-09T12:49:17.6620282Z 
+2026-12-09T12:49:17.6620527Z 📈 Crypto Performance (Priority):
+2026-12-09T12:49:17.6620955Z    BTC-USD: 50.0% (48 signals)
+2026-12-09T12:49:17.6621356Z    ETH-USD: 64.0% (55 signals)
+2026-12-09T12:49:17.6621745Z    SOL-USD: 47.1% (33 signals)
+2026-12-09T12:49:17.6622121Z    ADA-USD: 66.7% (32 signals)
+2026-12-09T12:49:17.6623176Z    DOT-USD: 60.0% (37 signals)
+2026-12-09T12:49:17.6623606Z ======================================================================
+2026-12-09T12:49:17.7419410Z ##[group]Run if [ -f OPTIMIZATION_REPORT.md ]; then
+2026-12-09T12:49:17.7419860Z [36;1mif [ -f OPTIMIZATION_REPORT.md ]; then[0m
+2026-12-09T12:49:17.7420208Z [36;1m  echo " Report generated successfully"[0m
+2026-12-09T12:49:17.7420537Z [36;1m  cat OPTIMIZATION_REPORT.md[0m
+2026-12-09T12:49:17.7420812Z [36;1melse[0m
+2026-12-09T12:49:17.7421097Z [36;1m  echo " No report generated yet (need more signals)"[0m
+2026-12-09T12:49:17.7421431Z [36;1mfi[0m
+2026-12-09T12:49:17.7453352Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:49:17.7453626Z env:
+2026-12-09T12:49:17.7453913Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:17.7454378Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:49:17.7454825Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:17.7455244Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:17.7455690Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:17.7456096Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:49:17.7456441Z ##[endgroup]
+2026-12-09T12:49:17.7519850Z  Report generated successfully
+2026-12-09T12:49:17.7549200Z # 🎛️ Optimization Report
+2026-12-09T12:49:17.7549552Z 
+2026-12-09T12:49:17.7549755Z **Generated:** 2026-12-09T12:49:17.654349
+2026-12-09T12:49:17.7550111Z 
+2026-12-09T12:49:17.7550352Z ## 📊 Overall Accuracy
+2026-12-09T12:49:17.7550794Z - **Total Signals:** 406
+2026-12-09T12:49:17.7551229Z - **Accuracy:** 58.3%
+2026-12-09T12:49:17.7551651Z - **Target:** 65.0%
+2026-12-09T12:49:17.7551915Z 
+2026-12-09T12:49:17.7552173Z ## 📈 Accuracy by Asset Class
+2026-12-09T12:49:17.7552454Z 
+2026-12-09T12:49:17.7552601Z ### Crypto
+2026-12-09T12:49:17.7553015Z - ❌ **BTC-USD**: 50.0% (48 signals)
+2026-12-09T12:49:17.7553372Z - ⚠️ **ETH-USD**: 64.0% (55 signals)
+2026-12-09T12:49:17.7553739Z - ❌ **SOL-USD**: 47.1% (33 signals)
+2026-12-09T12:49:17.7554073Z - ✅ **ADA-USD**: 66.7% (32 signals)
+2026-12-09T12:49:17.7554423Z - ⚠️ **DOT-USD**: 60.0% (37 signals)
+2026-12-09T12:49:17.7554611Z 
+2026-12-09T12:49:17.7554712Z ### Forex
+2026-12-09T12:49:17.7554983Z - ⚠️ **EUR-USD**: 61.9% (22 signals)
+2026-12-09T12:49:17.7555428Z - ❌ **GBP-USD**: 54.2% (25 signals)
+2026-12-09T12:49:17.7556015Z - ⚠️ **USD-JPY**: 58.8% (17 signals)
+2026-12-09T12:49:17.7556348Z 
+2026-12-09T12:49:17.7556544Z ## 🔧 Recent Tweaks
+2026-12-09T12:49:17.7556770Z 
+2026-12-09T12:49:17.7556929Z **2026-12-09T12:49:17**
+2026-12-09T12:49:17.7557525Z - SYMBOL_DISABLE: BTC-USD
+2026-12-09T12:49:17.7557947Z   - Reason: Accuracy 50.0% below minimum 55.0%
+2026-12-09T12:49:17.7558364Z   - Change: enabled → disabled
+2026-12-09T12:49:17.7558679Z - TIMEFRAME_OPTIMIZATION: ETH-USD
+2026-12-09T12:49:17.7559033Z   - Reason: Accuracy 64.0% below target, best at 48h
+2026-12-09T12:49:17.7559406Z   - Change: default → 48h
+2026-12-09T12:49:17.7559668Z - SYMBOL_DISABLE: SOL-USD
+2026-12-09T12:49:17.7559940Z   - Reason: Accuracy 47.1% below minimum 55.0%
+2026-12-09T12:49:17.7560294Z   - Change: enabled → disabled
+2026-12-09T12:49:17.7560577Z - TIMEFRAME_OPTIMIZATION: DOT-USD
+2026-12-09T12:49:17.7560883Z   - Reason: Accuracy 60.0% below target, best at 8h
+2026-12-09T12:49:17.7561231Z   - Change: default → 8h
+2026-12-09T12:49:17.7561482Z - SYMBOL_DISABLE: DOGE-USD
+2026-12-09T12:49:17.7561763Z   - Reason: Accuracy 33.3% below minimum 55.0%
+2026-12-09T12:49:17.7562097Z   - Change: enabled → disabled
+2026-12-09T12:49:17.7562367Z - TIMEFRAME_OPTIMIZATION: EUR-USD
+2026-12-09T12:49:17.7562683Z   - Reason: Accuracy 61.9% below target, best at 48h
+2026-12-09T12:49:17.7563029Z   - Change: default → 48h
+2026-12-09T12:49:17.7563284Z - SYMBOL_DISABLE: GBP-USD
+2026-12-09T12:49:17.7563554Z   - Reason: Accuracy 54.2% below minimum 55.0%
+2026-12-09T12:49:17.7563888Z   - Change: enabled → disabled
+2026-12-09T12:49:17.7564392Z - TIMEFRAME_OPTIMIZATION: USD-JPY
+2026-12-09T12:49:17.7564709Z   - Reason: Accuracy 58.8% below target, best at 48h
+2026-12-09T12:49:17.7565263Z   - Change: default → 48h
+2026-12-09T12:49:17.7565516Z - SYMBOL_DISABLE: USD-CHF
+2026-12-09T12:49:17.7565789Z   - Reason: Accuracy 53.8% below minimum 55.0%
+2026-12-09T12:49:17.7566128Z   - Change: enabled → disabled
+2026-12-09T12:49:17.7566396Z - SYMBOL_DISABLE: AUD-USD
+2026-12-09T12:49:17.7566672Z   - Reason: Accuracy 46.7% below minimum 55.0%
+2026-12-09T12:49:17.7567231Z   - Change: enabled → disabled
+2026-12-09T12:49:17.7567460Z 
+2026-12-09T12:49:17.7567552Z ---
+2026-12-09T12:49:17.7567662Z 
+2026-12-09T12:49:17.7567904Z *🤖 Auto-generated by Signal Tracking & Validation System*
+2026-12-09T12:49:17.7618931Z ##[group]Run actions/upload-artifact@v6
+2026-12-09T12:49:17.7619256Z with:
+2026-12-09T12:49:17.7619479Z   name: signal-tracking-2405
+2026-12-09T12:49:17.7619946Z   path: signals_database.json
+validation_results.json
+tweak_history.json
+OPTIMIZATION_REPORT.md
+
+2026-12-09T12:49:17.7620443Z   retention-days: 90
+2026-12-09T12:49:17.7620686Z   if-no-files-found: warn
+2026-12-09T12:49:17.7620934Z   compression-level: 6
+2026-12-09T12:49:17.7621190Z   overwrite: false
+2026-12-09T12:49:17.7621426Z   include-hidden-files: false
+2026-12-09T12:49:17.7621681Z env:
+2026-12-09T12:49:17.7621955Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:17.7622397Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:49:17.7622839Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:17.7623233Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:17.7623672Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:17.7624072Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:49:17.7624411Z ##[endgroup]
+2026-12-09T12:49:17.9289924Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-09T12:49:17.9298782Z The least common ancestor is /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca. This will be the root directory of the artifact
+2026-12-09T12:49:17.9299800Z With the provided path, there will be 4 files uploaded
+2026-12-09T12:49:17.9300754Z Artifact name is valid!
+2026-12-09T12:49:17.9301310Z Root directory input is valid!
+2026-12-09T12:49:18.2432687Z Beginning upload of artifact content to blob storage
+2026-12-09T12:49:18.5831785Z Uploaded bytes 62236
+2026-12-09T12:49:18.6435129Z Finished uploading artifact content to blob storage!
+2026-12-09T12:49:18.6435914Z SHA256 digest of uploaded artifact zip is 625519118351187d1c9bd49d5c3c46b7a026a762988cd080f4e121e439807097
+2026-12-09T12:49:18.6437254Z Finalizing artifact upload
+2026-12-09T12:49:19.1235142Z Artifact signal-tracking-2405.zip successfully finalized. Artifact ID 16285781215
+2026-12-09T12:49:19.1236403Z Artifact signal-tracking-2405 has been successfully uploaded! Final size is 62236 bytes. Artifact ID is 16285781215
+2026-12-09T12:49:19.1241536Z Artifact download URL: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48305122083/artifacts/16285781215
+2026-12-09T12:49:19.1379564Z ##[group]Run git config --local user.email "tracker@signal-validation.ai"
+2026-12-09T12:49:19.1380143Z [36;1mgit config --local user.email "tracker@signal-validation.ai"[0m
+2026-12-09T12:49:19.1380598Z [36;1mgit config --local user.name " Signal Tracker"[0m
+2026-12-09T12:49:19.1380928Z [36;1m[0m
+2026-12-09T12:49:19.1381178Z [36;1mgit add signals_database.json || true[0m
+2026-12-09T12:49:19.1381527Z [36;1mgit add validation_results.json || true[0m
+2026-12-09T12:49:19.1381857Z [36;1mgit add tweak_history.json || true[0m
+2026-12-09T12:49:19.1382197Z [36;1mgit add OPTIMIZATION_REPORT.md || true[0m
+2026-12-09T12:49:19.1382497Z [36;1m[0m
+2026-12-09T12:49:19.1382751Z [36;1mTIMESTAMP=$(date -u '+%Y-%m-%d %H:%M UTC')[0m
+2026-12-09T12:49:19.1383261Z [36;1mgit diff --cached --quiet || git commit -m " Auto: Signal tracking & validation - $TIMESTAMP[0m
+2026-12-09T12:49:19.1383907Z [36;1m[0m
+2026-12-09T12:49:19.1384205Z [36;1m Validating predictions against market outcomes[0m
+2026-12-09T12:49:19.1384594Z [36;1m Tracking accuracy per strategy per asset[0m
+2026-12-09T12:49:19.1384944Z [36;1m Auto-tweaking until beating the market[0m
+2026-12-09T12:49:19.1385254Z [36;1m[0m
+2026-12-09T12:49:19.1385502Z [36;1mRun #2405 [skip ci]" || echo "No changes"[0m
+2026-12-09T12:49:19.1385798Z [36;1m[0m
+2026-12-09T12:49:19.1386032Z [36;1mbash .github/scripts/safe_push.sh[0m
+2026-12-09T12:49:19.1417963Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:49:19.1418242Z env:
+2026-12-09T12:49:19.1418537Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:19.1419011Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:49:19.1419461Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:19.1419869Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:19.1420288Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:19.1420707Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:49:19.1421485Z   TOKEN_FOR_PUSH: ***
+2026-12-09T12:49:19.1421751Z ##[endgroup]
+2026-12-09T12:49:19.3806880Z [main 1ff715b34eb]  Auto: Signal tracking & validation - 2026-12-09 12:49 UTC
+2026-12-09T12:49:19.3807965Z  2 files changed, 3 insertions(+), 3 deletions(-)
+2026-12-09T12:49:19.4055967Z   (remote URL updated with push token)
+2026-12-09T12:49:20.0457648Z   (token auth validated OK)
+2026-12-09T12:49:20.0603970Z === Push attempt 1/8 (budget 270s) ===
+2026-12-09T12:49:21.9779551Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:21.9780360Z  * branch                    main       -> FETCH_HEAD
+2026-12-09T12:49:21.9780983Z    956cbc53de9..daf463a85b7  main       -> origin/main
+2026-12-09T12:49:21.9781530Z Rebasing (1/1)
+2026-12-09T12:49:21.9782184Z Successfully rebased and updated refs/heads/main.
+2026-12-09T12:49:22.4777567Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca.git
+2026-12-09T12:49:22.4778241Z  ! [rejected]                HEAD -> main (fetch first)
+2026-12-09T12:49:22.4778872Z error: failed to push some refs to 'https://github.com/eltonaguiar/findtorontoevents_antigravity.ca.git'
+2026-12-09T12:49:22.4779608Z hint: Updates were rejected because the remote contains work that you do not
+2026-12-09T12:49:22.4780588Z hint: have locally. This is usually caused by another repository pushing to
+2026-12-09T12:49:22.4781532Z hint: the same ref. If you want to integrate the remote changes, use
+2026-12-09T12:49:22.4782539Z hint: 'git pull' before pushing again.
+2026-12-09T12:49:22.4783346Z hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+2026-12-09T12:49:22.4868803Z Push failed on attempt 1, backing off 4s...
+2026-12-09T12:49:26.4932794Z === Push attempt 2/8 (budget 270s) ===
+2026-12-09T12:49:27.8492825Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:27.8493831Z  * branch                    main       -> FETCH_HEAD
+2026-12-09T12:49:27.8495198Z    daf463a85b7..f0c25203a55  main       -> origin/main
+2026-12-09T12:49:27.8496189Z Rebasing (1/1)
+2026-12-09T12:49:27.8496603Z Successfully rebased and updated refs/heads/main.
+2026-12-09T12:49:30.7180484Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca.git
+2026-12-09T12:49:30.7181614Z  ! [remote rejected]         HEAD -> main (cannot lock ref 'refs/heads/main': is at 6123c0af20972c85efe51cee3da7e2b19ee71413 but expected f0c25203a55d915832a3bb2e6327539b2eb0cbf2)
+2026-12-09T12:49:30.7182651Z error: failed to push some refs to 'https://github.com/eltonaguiar/findtorontoevents_antigravity.ca.git'
+2026-12-09T12:49:30.7204292Z Push failed on attempt 2 (ref-lock race), extended backoff 18s...
+2026-12-09T12:49:48.7279836Z === Push attempt 3/8 (budget 270s) ===
+2026-12-09T12:49:50.0667362Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:50.0668193Z  * branch                    main       -> FETCH_HEAD
+2026-12-09T12:49:50.0668601Z    f0c25203a55..a4748d0c155  main       -> origin/main
+2026-12-09T12:49:50.0668933Z Rebasing (1/1)
+2026-12-09T12:49:50.0669263Z Successfully rebased and updated refs/heads/main.
+2026-12-09T12:49:52.6340763Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca.git
+2026-12-09T12:49:52.6341606Z    a4748d0c155..903c29f63b3  HEAD -> main
+2026-12-09T12:49:52.6344494Z Pushed successfully on attempt 3
+2026-12-09T12:49:52.6383268Z ##[group]Run echo ""
+2026-12-09T12:49:52.6383837Z [36;1mecho ""[0m
+2026-12-09T12:49:52.6384077Z [36;1mecho ""[0m
+2026-12-09T12:49:52.6384430Z [36;1mecho "      SIGNAL TRACKING & VALIDATION - CYCLE COMPLETE            "[0m
+2026-12-09T12:49:52.6384837Z [36;1mecho ""[0m
+2026-12-09T12:49:52.6385173Z [36;1mecho "   Signals Validated                                            "[0m
+2026-12-09T12:49:52.6385656Z [36;1mecho "   Accuracy Calculated                                          "[0m
+2026-12-09T12:49:52.6386144Z [36;1mecho "   Tweaks Applied                                               "[0m
+2026-12-09T12:49:52.6386621Z [36;1mecho "   Progress Toward Beating Market                               "[0m
+2026-12-09T12:49:52.6387267Z [36;1mecho ""[0m
+2026-12-09T12:49:52.6387508Z [36;1mecho ""[0m
+2026-12-09T12:49:52.6387769Z [36;1mif [ -f signals_database.json ]; then[0m
+2026-12-09T12:49:52.6388099Z [36;1m  echo " Database Status:"[0m
+2026-12-09T12:49:52.6388795Z [36;1m  python3 -c "import json; d=json.load(open('signals_database.json')); print(f'   Total signals: {len(d)}')" 2>/dev/null || echo "   Database building..."[0m
+2026-12-09T12:49:52.6389426Z [36;1mfi[0m
+2026-12-09T12:49:52.6420937Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:49:52.6421226Z env:
+2026-12-09T12:49:52.6421515Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:52.6421989Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:49:52.6422459Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:52.6422865Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:52.6423276Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:52.6423688Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:49:52.6424044Z ##[endgroup]
+2026-12-09T12:49:52.6475238Z 
+2026-12-09T12:49:52.6475294Z 
+2026-12-09T12:49:52.6475785Z       SIGNAL TRACKING & VALIDATION - CYCLE COMPLETE            
+2026-12-09T12:49:52.6476280Z 
+2026-12-09T12:49:52.6476566Z    Signals Validated                                            
+2026-12-09T12:49:52.6477467Z    Accuracy Calculated                                          
+2026-12-09T12:49:52.6478186Z    Tweaks Applied                                               
+2026-12-09T12:49:52.6478896Z    Progress Toward Beating Market                               
+2026-12-09T12:49:52.6479335Z 
+2026-12-09T12:49:52.6479342Z 
+2026-12-09T12:49:52.6479524Z  Database Status:
+2026-12-09T12:49:52.6698413Z    Total signals: 409
+2026-12-09T12:49:55.7029498Z Post job cleanup.
+2026-12-09T12:49:55.8343334Z Cache hit occurred on the primary key Linux-pip-9dd13e729c5b29af751ece6bc76a03cac23ed6720bf1814e1d4858a6eac75ef5, not saving cache.
+2026-12-09T12:49:55.8470871Z Post job cleanup.
+2026-12-09T12:49:55.9660649Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-0f46d5e3a47b058e7d849853bd53772a6567ff650faee270ad304d7f2dbf21dd, not saving cache.
+2026-12-09T12:49:55.9786685Z Post job cleanup.
+2026-12-09T12:49:56.0658534Z [command]/usr/bin/git version
+2026-12-09T12:49:56.0702488Z git version 2.56.1
+2026-12-09T12:49:56.0738652Z Temporarily overriding HOME='/home/runner/work/_temp/a2ef4bd9-0d0f-4c4b-b070-51282cdca53d' before making global git config changes
+2026-12-09T12:49:56.0739746Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:49:56.0743367Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:49:56.0778780Z Removing SSH command configuration
+2026-12-09T12:49:56.0784462Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:49:56.0824754Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:49:56.1170994Z Removing HTTP extra header
+2026-12-09T12:49:56.1175890Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:49:56.1212225Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:49:56.1552193Z Removing includeIf entries pointing to credentials config files
+2026-12-09T12:49:56.1558573Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:49:56.1587795Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T12:49:56.1588993Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T12:49:56.1589649Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T12:49:56.1590074Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T12:49:56.1596321Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T12:49:56.1620762Z /home/runner/work/_temp/git-credentials-9aecce5b-1dda-433d-89cd-1bfa6a5cd4b4.config
+2026-12-09T12:49:56.1630921Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-9aecce5b\-1dda\-433d\-89cd\-1bfa6a5cd4b4\.config
+2026-12-09T12:49:56.1667746Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T12:49:56.1692744Z /home/runner/work/_temp/git-credentials-9aecce5b-1dda-433d-89cd-1bfa6a5cd4b4.config
+2026-12-09T12:49:56.1701763Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-9aecce5b\-1dda\-433d\-89cd\-1bfa6a5cd4b4\.config
+2026-12-09T12:49:56.1735084Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T12:49:56.1758070Z /github/runner_temp/git-credentials-9aecce5b-1dda-433d-89cd-1bfa6a5cd4b4.config
+2026-12-09T12:49:56.1766286Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-9aecce5b\-1dda\-433d\-89cd\-1bfa6a5cd4b4\.config
+2026-12-09T12:49:56.1798963Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T12:49:56.1821467Z /github/runner_temp/git-credentials-9aecce5b-1dda-433d-89cd-1bfa6a5cd4b4.config
+2026-12-09T12:49:56.1829206Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-9aecce5b\-1dda\-433d\-89cd\-1bfa6a5cd4b4\.config
+2026-12-09T12:49:56.1863170Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:49:56.2207536Z Removing credentials config '/home/runner/work/_temp/git-credentials-9aecce5b-1dda-433d-89cd-1bfa6a5cd4b4.config'
+2026-12-09T12:49:56.2358701Z Cleaning up orphan processes

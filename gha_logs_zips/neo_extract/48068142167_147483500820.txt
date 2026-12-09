@@ -1,0 +1,119 @@
+2026-12-08T13:15:20.3590107Z Current runner version: '2.338.2'
+2026-12-08T13:15:20.3611718Z ##[group]Runner Image Provisioner
+2026-12-08T13:15:20.3612328Z Hosted Compute Agent
+2026-12-08T13:15:20.3612731Z Version: 20261111.635
+2026-12-08T13:15:20.3613147Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T13:15:20.3613708Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T13:15:20.3614129Z Worker ID: {fb484dab-0371-47c5-b6e1-2d81b025511d}
+2026-12-08T13:15:20.3614544Z Region: centralus
+2026-12-08T13:15:20.3614905Z Cloud: Azure
+2026-12-08T13:15:20.3615426Z ##[endgroup]
+2026-12-08T13:15:20.3616316Z ##[group]Operating System
+2026-12-08T13:15:20.3616775Z Ubuntu
+2026-12-08T13:15:20.3617087Z 26.04.1
+2026-12-08T13:15:20.3617419Z LTS
+2026-12-08T13:15:20.3617742Z ##[endgroup]
+2026-12-08T13:15:20.3618075Z ##[group]Runner Image
+2026-12-08T13:15:20.3618538Z Image: ubuntu-26.04
+2026-12-08T13:15:20.3618876Z Version: 20261129.15.1
+2026-12-08T13:15:20.3619693Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-08T13:15:20.3620579Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-08T13:15:20.3621175Z ##[endgroup]
+2026-12-08T13:15:20.3621878Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T13:15:20.3623420Z Contents: read
+2026-12-08T13:15:20.3623767Z Metadata: read
+2026-12-08T13:15:20.3624176Z Packages: read
+2026-12-08T13:15:20.3624519Z ##[endgroup]
+2026-12-08T13:15:20.3626090Z Secret source: Actions
+2026-12-08T13:15:20.3626689Z Cache mode: write
+2026-12-08T13:15:20.3627164Z Prepare workflow directory
+2026-12-08T13:15:20.3854747Z Prepare all required actions
+2026-12-08T13:15:20.3941402Z Complete job name: sec-fetch
+2026-12-08T13:15:20.4682041Z ##[group]Run curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/goldmine_tracker.php?action=schema" > /dev/null 2>&1
+2026-12-08T13:15:20.4683264Z [36;1mcurl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/goldmine_tracker.php?action=schema" > /dev/null 2>&1[0m
+2026-12-08T13:15:20.4684198Z [36;1mecho "Schema ensured"[0m
+2026-12-08T13:15:20.5006441Z shell: /usr/bin/bash -e {0}
+2026-12-08T13:15:20.5007158Z ##[endgroup]
+2026-12-08T13:15:20.8321153Z Schema ensured
+2026-12-08T13:15:20.8420826Z ##[group]Run echo "=== SEC EDGAR Form 4  Batch 1 (tickers 1-5) ==="
+2026-12-08T13:15:20.8421693Z [36;1mecho "=== SEC EDGAR Form 4  Batch 1 (tickers 1-5) ==="[0m
+2026-12-08T13:15:20.8423052Z [36;1mRESULT=$(curl -s --max-time 60 "https://findtorontoevents.ca/live-monitor/api/sec_edgar.php?action=fetch_form4&key=livetrader2026&batch=0") || true[0m
+2026-12-08T13:15:20.8424290Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T13:15:20.8424832Z [36;1mimport sys, json[0m
+2026-12-08T13:15:20.8425510Z [36;1md = json.load(sys.stdin)[0m
+2026-12-08T13:15:20.8425993Z [36;1mif d.get('ok'):[0m
+2026-12-08T13:15:20.8426635Z [36;1m    print(f'  Tickers processed: {d.get(\"tickers_processed\", 0)}')[0m
+2026-12-08T13:15:20.8427494Z [36;1m    print(f'  Filings parsed: {d.get(\"filings_parsed\", 0)}')[0m
+2026-12-08T13:15:20.8428338Z [36;1m    print(f'  Trades inserted: {d.get(\"trades_inserted\", 0)}')[0m
+2026-12-08T13:15:20.8429024Z [36;1melse:[0m
+2026-12-08T13:15:20.8429590Z [36;1m    print(f'Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-08T13:15:20.8430239Z [36;1m" || echo "Form4 B1: $RESULT"[0m
+2026-12-08T13:15:20.8469409Z shell: /usr/bin/bash -e {0}
+2026-12-08T13:15:20.8469944Z ##[endgroup]
+2026-12-08T13:15:20.8534097Z === SEC EDGAR Form 4  Batch 1 (tickers 1-5) ===
+2026-12-08T13:15:28.6580130Z   Tickers processed: 0
+2026-12-08T13:15:28.6580619Z   Filings parsed: 0
+2026-12-08T13:15:28.6580926Z   Trades inserted: 0
+2026-12-08T13:15:28.6635881Z ##[group]Run echo "=== SEC EDGAR Form 4  Batch 2 (tickers 6-10) ==="
+2026-12-08T13:15:28.6636234Z [36;1mecho "=== SEC EDGAR Form 4  Batch 2 (tickers 6-10) ==="[0m
+2026-12-08T13:15:28.6636800Z [36;1mRESULT=$(curl -s --max-time 60 "https://findtorontoevents.ca/live-monitor/api/sec_edgar.php?action=fetch_form4&key=livetrader2026&batch=1") || true[0m
+2026-12-08T13:15:28.6637374Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T13:15:28.6637560Z [36;1mimport sys, json[0m
+2026-12-08T13:15:28.6637732Z [36;1md = json.load(sys.stdin)[0m
+2026-12-08T13:15:28.6637910Z [36;1mif d.get('ok'):[0m
+2026-12-08T13:15:28.6638188Z [36;1m    print(f'  Tickers: {d.get(\"tickers_processed\", 0)}, Trades: {d.get(\"trades_inserted\", 0)}')[0m
+2026-12-08T13:15:28.6638461Z [36;1melse:[0m
+2026-12-08T13:15:28.6638681Z [36;1m    print(f'Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-08T13:15:28.6638931Z [36;1m" || echo "Form4 B2: $RESULT"[0m
+2026-12-08T13:15:28.6666466Z shell: /usr/bin/bash -e {0}
+2026-12-08T13:15:28.6666680Z ##[endgroup]
+2026-12-08T13:15:28.6712261Z === SEC EDGAR Form 4  Batch 2 (tickers 6-10) ===
+2026-12-08T13:15:38.1376833Z   Tickers: 0, Trades: 0
+2026-12-08T13:15:38.1429639Z ##[group]Run echo "=== SEC EDGAR Form 4  Batch 3 (tickers 11-15) ==="
+2026-12-08T13:15:38.1429944Z [36;1mecho "=== SEC EDGAR Form 4  Batch 3 (tickers 11-15) ==="[0m
+2026-12-08T13:15:38.1430407Z [36;1mRESULT=$(curl -s --max-time 60 "https://findtorontoevents.ca/live-monitor/api/sec_edgar.php?action=fetch_form4&key=livetrader2026&batch=2") || true[0m
+2026-12-08T13:15:38.1430778Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T13:15:38.1430943Z [36;1mimport sys, json[0m
+2026-12-08T13:15:38.1431087Z [36;1md = json.load(sys.stdin)[0m
+2026-12-08T13:15:38.1431237Z [36;1mif d.get('ok'):[0m
+2026-12-08T13:15:38.1431479Z [36;1m    print(f'  Tickers: {d.get(\"tickers_processed\", 0)}, Trades: {d.get(\"trades_inserted\", 0)}')[0m
+2026-12-08T13:15:38.1431731Z [36;1melse:[0m
+2026-12-08T13:15:38.1431879Z [36;1m    print(f'Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-08T13:15:38.1432068Z [36;1m" || echo "Form4 B3: $RESULT"[0m
+2026-12-08T13:15:38.1458739Z shell: /usr/bin/bash -e {0}
+2026-12-08T13:15:38.1458890Z ##[endgroup]
+2026-12-08T13:15:38.1500116Z === SEC EDGAR Form 4  Batch 3 (tickers 11-15) ===
+2026-12-08T13:15:43.9710502Z   Tickers: 0, Trades: 0
+2026-12-08T13:15:43.9760963Z ##[group]Run echo "=== Insider Clusters ==="
+2026-12-08T13:15:43.9761212Z [36;1mecho "=== Insider Clusters ==="[0m
+2026-12-08T13:15:43.9761558Z [36;1mRESULT=$(curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/sec_edgar.php?action=insider_clusters") || true[0m
+2026-12-08T13:15:43.9761905Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T13:15:43.9762064Z [36;1mimport sys, json[0m
+2026-12-08T13:15:43.9762204Z [36;1md = json.load(sys.stdin)[0m
+2026-12-08T13:15:43.9762357Z [36;1mif d.get('ok'):[0m
+2026-12-08T13:15:43.9762503Z [36;1m    clusters = d.get('clusters', [])[0m
+2026-12-08T13:15:43.9762689Z [36;1m    print(f'  Cluster alerts: {len(clusters)}')[0m
+2026-12-08T13:15:43.9762868Z [36;1m    for c in clusters:[0m
+2026-12-08T13:15:43.9763113Z [36;1m        print(f'    {c[\"ticker\"]}: {c[\"insiders\"]} insiders bought \${c.get(\"total_bought\",0):,.0f}')[0m
+2026-12-08T13:15:43.9763369Z [36;1m" || echo "Clusters: $RESULT"[0m
+2026-12-08T13:15:43.9790187Z shell: /usr/bin/bash -e {0}
+2026-12-08T13:15:43.9790363Z ##[endgroup]
+2026-12-08T13:15:43.9830668Z === Insider Clusters ===
+2026-12-08T13:15:44.0991975Z   Cluster alerts: 0
+2026-12-08T13:15:44.1078399Z ##[group]Run echo "=== Conviction Picks ==="
+2026-12-08T13:15:44.1078641Z [36;1mecho "=== Conviction Picks ==="[0m
+2026-12-08T13:15:44.1078978Z [36;1mRESULT=$(curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/sec_edgar.php?action=conviction_picks") || true[0m
+2026-12-08T13:15:44.1079304Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T13:15:44.1079462Z [36;1mimport sys, json[0m
+2026-12-08T13:15:44.1079599Z [36;1md = json.load(sys.stdin)[0m
+2026-12-08T13:15:44.1079746Z [36;1mif d.get('ok'):[0m
+2026-12-08T13:15:44.1079887Z [36;1m    picks = d.get('picks', [])[0m
+2026-12-08T13:15:44.1080073Z [36;1m    print(f'  Multi-fund overlap stocks: {len(picks)}')[0m
+2026-12-08T13:15:44.1080260Z [36;1m    for p in picks[:5]:[0m
+2026-12-08T13:15:44.1080495Z [36;1m        print(f'    {p[\"ticker\"]}: {p[\"fund_count\"]} funds, sentiment={p.get(\"sentiment\",\"?\")}')[0m
+2026-12-08T13:15:44.1080889Z [36;1m" || echo "Conviction: $RESULT"[0m
+2026-12-08T13:15:44.1107443Z shell: /usr/bin/bash -e {0}
+2026-12-08T13:15:44.1107599Z ##[endgroup]
+2026-12-08T13:15:44.1151203Z === Conviction Picks ===
+2026-12-08T13:15:44.4017176Z   Multi-fund overlap stocks: 0
+2026-12-08T13:15:44.4105013Z Cleaning up orphan processes

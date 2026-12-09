@@ -16,6 +16,7 @@ anything that does not run JS. So the literals are now generated from the same J
 Elements are addressed by their id, so the bake touches text only and cannot restructure the page.
 """
 import argparse, json, os, re, sys
+import subprocess
 
 DEFAULT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -31,18 +32,6 @@ def _existing_literal(root, elem_id):
         return m.group(1).strip() if m else "0"
     except Exception:
         return "0"
-
-
-def _pr_folder_count(root):
-    """Count PR-*reference* folders the corpus repo publishes (not open PRs - the page says "references only").
-
-    Targets the corpus repository explicitly. A helper that walks eltonaguiar/* and returns the first PRS/ it meets
-    answers about `antigravity_review_Nov192026` (1 entry) instead of the corpus (41), which is worse than no helper.
-    """
-    p = os.path.join(root, "eltonaguiar", "findtorontoevents_antigravity.ca", "PRS")
-    if not os.path.isdir(p):
-        return 0
-    return len([x for x in os.listdir(p) if not x.startswith(".")])
 
 
 def expected(root):
@@ -209,7 +198,10 @@ def expected(root):
         "c-guard-rows": fmt(len(rows)),
         "c-guard-sched": fmt(sum(1 for r in rows if (r.get("event_type") or "") == "schedule")),
         "c-guard-schedpct": "%.1f" % (100.0 * sum(1 for r in rows if (r.get("event_type") or "") == "schedule") / max(1, len(rows))),
-        "c-guard-pr": fmt(_pr_folder_count(root)),
+                # Not recomputed from PRS/ on disk: a working copy had 41 entries of which 40 were never committed, so the
+        # page published a number that existed on one machine. data/artifacts.json is built from tracked files by
+        # tools/count_artifacts.py and says 1, which is what a fresh checkout sees.
+        "c-guard-pr": fmt(art["pr_folders"]),
         # "scheduled" is THREE numbers depending on the field: category==scheduled 341, triggers contains schedule
         # 346, event_type==schedule 349. Eight rows carry a schedule trigger AND another primary event (ci-tests is
         # push), so category picks one and event_type picks another. Each is now published with its definition.

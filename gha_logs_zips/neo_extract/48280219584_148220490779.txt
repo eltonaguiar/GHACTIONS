@@ -1,0 +1,573 @@
+2026-12-09T10:21:12.5488903Z Current runner version: '2.338.2'
+2026-12-09T10:21:12.5523467Z ##[group]Runner Image Provisioner
+2026-12-09T10:21:12.5524453Z Hosted Compute Agent
+2026-12-09T10:21:12.5525047Z Version: 20261111.635
+2026-12-09T10:21:12.5525772Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T10:21:12.5526576Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T10:21:12.5527284Z Worker ID: {27bb5404-50d2-4914-8010-1e776d9bd092}
+2026-12-09T10:21:12.5528052Z Region: northcentralus
+2026-12-09T10:21:12.5528670Z Cloud: Azure
+2026-12-09T10:21:12.5529248Z ##[endgroup]
+2026-12-09T10:21:12.5530992Z ##[group]Operating System
+2026-12-09T10:21:12.5531664Z Ubuntu
+2026-12-09T10:21:12.5532314Z 26.04.1
+2026-12-09T10:21:12.5532839Z LTS
+2026-12-09T10:21:12.5533389Z ##[endgroup]
+2026-12-09T10:21:12.5534012Z ##[group]Runner Image
+2026-12-09T10:21:12.5534646Z Image: ubuntu-26.04
+2026-12-09T10:21:12.5535297Z Version: 20261129.15.1
+2026-12-09T10:21:12.5536546Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T10:21:12.5538661Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T10:21:12.5539631Z ##[endgroup]
+2026-12-09T10:21:12.5541089Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T10:21:12.5543431Z Contents: write
+2026-12-09T10:21:12.5544090Z Metadata: read
+2026-12-09T10:21:12.5544659Z ##[endgroup]
+2026-12-09T10:21:12.5546991Z Secret source: Actions
+2026-12-09T10:21:12.5548006Z Cache mode: write
+2026-12-09T10:21:12.5549102Z Prepare workflow directory
+2026-12-09T10:21:12.6029292Z Prepare all required actions
+2026-12-09T10:21:12.6099814Z Getting action download info
+2026-12-09T10:21:12.8956850Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T10:21:12.9817366Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T10:21:13.0480078Z Download action repository 'actions/upload-artifact@v6' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-09T10:21:13.3066970Z Complete job name: monitor-quality
+2026-12-09T10:21:13.4037858Z ##[group]Run actions/checkout@v7
+2026-12-09T10:21:13.4038846Z with:
+2026-12-09T10:21:13.4039333Z   filter: blob:none
+2026-12-09T10:21:13.4040061Z   token: ***
+2026-12-09T10:21:13.4040880Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:21:13.4041618Z   ssh-strict: true
+2026-12-09T10:21:13.4042110Z   ssh-user: git
+2026-12-09T10:21:13.4042610Z   persist-credentials: true
+2026-12-09T10:21:13.4043158Z   clean: true
+2026-12-09T10:21:13.4043666Z   sparse-checkout-cone-mode: true
+2026-12-09T10:21:13.4044255Z   fetch-depth: 1
+2026-12-09T10:21:13.4044748Z   fetch-tags: false
+2026-12-09T10:21:13.4045256Z   show-progress: true
+2026-12-09T10:21:13.4045763Z   lfs: false
+2026-12-09T10:21:13.4046233Z   submodules: false
+2026-12-09T10:21:13.4046735Z   set-safe-directory: true
+2026-12-09T10:21:13.4047316Z   allow-unsafe-pr-checkout: false
+2026-12-09T10:21:13.4048164Z env:
+2026-12-09T10:21:13.4048667Z   PYTHONUNBUFFERED: 1
+2026-12-09T10:21:13.4049192Z ##[endgroup]
+2026-12-09T10:21:13.6619340Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:21:13.6622455Z ##[group]Getting Git version info
+2026-12-09T10:21:13.6623619Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T10:21:13.6625119Z [command]/usr/bin/git version
+2026-12-09T10:21:13.6638619Z git version 2.56.1
+2026-12-09T10:21:13.6661778Z ##[endgroup]
+2026-12-09T10:21:13.6674007Z Temporarily overriding HOME='/home/runner/work/_temp/15f2f763-5296-49dd-ae26-e46f72858ee7' before making global git config changes
+2026-12-09T10:21:13.6679698Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T10:21:13.6683053Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:21:13.6742965Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T10:21:13.6746859Z ##[group]Determining repository object format
+2026-12-09T10:21:13.6748904Z ##[endgroup]
+2026-12-09T10:21:13.6750738Z ##[group]Initializing the repository
+2026-12-09T10:21:13.6754601Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:21:13.6863662Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T10:21:13.6864996Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T10:21:13.6866449Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T10:21:13.6867532Z hint: call:
+2026-12-09T10:21:13.6868005Z hint:
+2026-12-09T10:21:13.6868856Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T10:21:13.6869613Z hint:
+2026-12-09T10:21:13.6870279Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T10:21:13.6872731Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T10:21:13.6874260Z hint:
+2026-12-09T10:21:13.6875068Z hint: 	git branch -m <name>
+2026-12-09T10:21:13.6876050Z hint:
+2026-12-09T10:21:13.6876866Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T10:21:13.6878463Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T10:21:13.6887940Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:21:13.6945252Z ##[endgroup]
+2026-12-09T10:21:13.6946156Z ##[group]Disabling automatic garbage collection
+2026-12-09T10:21:13.6949164Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T10:21:13.6987063Z ##[endgroup]
+2026-12-09T10:21:13.6989095Z ##[group]Setting up auth
+2026-12-09T10:21:13.6990292Z Removing SSH command configuration
+2026-12-09T10:21:13.6995035Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T10:21:13.7032822Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T10:21:13.7465430Z Removing HTTP extra header
+2026-12-09T10:21:13.7471965Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T10:21:13.7509964Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T10:21:13.7797701Z Removing includeIf entries pointing to credentials config files
+2026-12-09T10:21:13.7803115Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T10:21:13.7852653Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T10:21:13.8149465Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a91f9819-f536-40f9-877d-d8f02d20ce54.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T10:21:13.8196450Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-a91f9819-f536-40f9-877d-d8f02d20ce54.config
+2026-12-09T10:21:13.8235225Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a91f9819-f536-40f9-877d-d8f02d20ce54.config
+2026-12-09T10:21:13.8273909Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a91f9819-f536-40f9-877d-d8f02d20ce54.config
+2026-12-09T10:21:13.8312051Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a91f9819-f536-40f9-877d-d8f02d20ce54.config
+2026-12-09T10:21:13.8342415Z ##[endgroup]
+2026-12-09T10:21:13.8343339Z ##[group]Fetching the repository
+2026-12-09T10:21:13.8351987Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +a2a3b0cc72d666d4b5a43c6bf30c3d99bc72a8d8:refs/remotes/origin/main
+2026-12-09T10:21:14.2400968Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:21:14.2402748Z  * [new ref]         a2a3b0cc72d666d4b5a43c6bf30c3d99bc72a8d8 -> origin/main
+2026-12-09T10:21:14.2410723Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T10:21:14.2438942Z   origin/main
+2026-12-09T10:21:14.2448187Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T10:21:14.2473192Z a2a3b0cc72d666d4b5a43c6bf30c3d99bc72a8d8
+2026-12-09T10:21:14.2478825Z ##[endgroup]
+2026-12-09T10:21:14.2481013Z ##[group]Determining the checkout info
+2026-12-09T10:21:14.2483346Z ##[endgroup]
+2026-12-09T10:21:14.2484268Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T10:21:14.2536750Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T10:21:14.2571395Z ##[group]Checking out the ref
+2026-12-09T10:21:14.2574386Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T10:22:11.4299625Z Updating files:   0% (1/53256)
+2026-12-09T10:22:11.4669782Z Updating files:   1% (533/53256)
+2026-12-09T10:22:11.5298884Z Updating files:   2% (1066/53256)
+2026-12-09T10:22:11.6015664Z Updating files:   3% (1598/53256)
+2026-12-09T10:22:11.7042581Z Updating files:   4% (2131/53256)
+2026-12-09T10:22:11.7781133Z Updating files:   5% (2663/53256)
+2026-12-09T10:22:11.8498202Z Updating files:   6% (3196/53256)
+2026-12-09T10:22:11.9867417Z Updating files:   7% (3728/53256)
+2026-12-09T10:22:12.0233954Z Updating files:   8% (4261/53256)
+2026-12-09T10:22:12.0624477Z Updating files:   9% (4794/53256)
+2026-12-09T10:22:12.1018198Z Updating files:  10% (5326/53256)
+2026-12-09T10:22:12.1405382Z Updating files:  11% (5859/53256)
+2026-12-09T10:22:12.1789703Z Updating files:  12% (6391/53256)
+2026-12-09T10:22:12.2181824Z Updating files:  13% (6924/53256)
+2026-12-09T10:22:12.2569802Z Updating files:  14% (7456/53256)
+2026-12-09T10:22:12.2931844Z Updating files:  15% (7989/53256)
+2026-12-09T10:22:12.3279871Z Updating files:  15% (8269/53256)
+2026-12-09T10:22:12.4032737Z Updating files:  16% (8521/53256)
+2026-12-09T10:22:12.4789022Z Updating files:  17% (9054/53256)
+2026-12-09T10:22:12.5604280Z Updating files:  18% (9587/53256)
+2026-12-09T10:22:12.6376443Z Updating files:  19% (10119/53256)
+2026-12-09T10:22:12.7167603Z Updating files:  20% (10652/53256)
+2026-12-09T10:22:12.7861781Z Updating files:  21% (11184/53256)
+2026-12-09T10:22:12.8537233Z Updating files:  22% (11717/53256)
+2026-12-09T10:22:12.9348953Z Updating files:  23% (12249/53256)
+2026-12-09T10:22:12.9941731Z Updating files:  24% (12782/53256)
+2026-12-09T10:22:13.1207979Z Updating files:  25% (13314/53256)
+2026-12-09T10:22:13.2455475Z Updating files:  26% (13847/53256)
+2026-12-09T10:22:13.2784589Z Updating files:  27% (14380/53256)
+2026-12-09T10:22:13.2930680Z Updating files:  28% (14912/53256)
+2026-12-09T10:22:13.5488024Z Updating files:  28% (15038/53256)
+2026-12-09T10:22:13.8261223Z Updating files:  29% (15445/53256)
+2026-12-09T10:22:14.0814194Z Updating files:  30% (15977/53256)
+2026-12-09T10:22:14.1549752Z Updating files:  31% (16510/53256)
+2026-12-09T10:22:14.2504771Z Updating files:  32% (17042/53256)
+2026-12-09T10:22:14.2875942Z Updating files:  33% (17575/53256)
+2026-12-09T10:22:14.2929407Z Updating files:  34% (18108/53256)
+2026-12-09T10:22:14.4621761Z Updating files:  34% (18231/53256)
+2026-12-09T10:22:14.9122683Z Updating files:  35% (18640/53256)
+2026-12-09T10:22:14.9506500Z Updating files:  36% (19173/53256)
+2026-12-09T10:22:14.9917120Z Updating files:  37% (19705/53256)
+2026-12-09T10:22:15.0359357Z Updating files:  38% (20238/53256)
+2026-12-09T10:22:15.0847775Z Updating files:  39% (20770/53256)
+2026-12-09T10:22:15.1399256Z Updating files:  40% (21303/53256)
+2026-12-09T10:22:15.1620163Z Updating files:  41% (21835/53256)
+2026-12-09T10:22:15.1896872Z Updating files:  42% (22368/53256)
+2026-12-09T10:22:15.2604910Z Updating files:  43% (22901/53256)
+2026-12-09T10:22:15.2931817Z Updating files:  44% (23433/53256)
+2026-12-09T10:22:15.3430685Z Updating files:  44% (23625/53256)
+2026-12-09T10:22:15.3968771Z Updating files:  45% (23966/53256)
+2026-12-09T10:22:15.4375304Z Updating files:  46% (24498/53256)
+2026-12-09T10:22:15.4826162Z Updating files:  47% (25031/53256)
+2026-12-09T10:22:15.5276330Z Updating files:  48% (25563/53256)
+2026-12-09T10:22:15.5699905Z Updating files:  49% (26096/53256)
+2026-12-09T10:22:15.6193769Z Updating files:  50% (26628/53256)
+2026-12-09T10:22:15.6624616Z Updating files:  51% (27161/53256)
+2026-12-09T10:22:15.7068616Z Updating files:  52% (27694/53256)
+2026-12-09T10:22:15.7523168Z Updating files:  53% (28226/53256)
+2026-12-09T10:22:15.7972655Z Updating files:  54% (28759/53256)
+2026-12-09T10:22:15.8402889Z Updating files:  55% (29291/53256)
+2026-12-09T10:22:15.8863960Z Updating files:  56% (29824/53256)
+2026-12-09T10:22:15.9319242Z Updating files:  57% (30356/53256)
+2026-12-09T10:22:15.9746387Z Updating files:  58% (30889/53256)
+2026-12-09T10:22:16.0182665Z Updating files:  59% (31422/53256)
+2026-12-09T10:22:16.0602507Z Updating files:  60% (31954/53256)
+2026-12-09T10:22:16.1059381Z Updating files:  61% (32487/53256)
+2026-12-09T10:22:16.1517919Z Updating files:  62% (33019/53256)
+2026-12-09T10:22:16.1942489Z Updating files:  63% (33552/53256)
+2026-12-09T10:22:16.2239411Z Updating files:  64% (34084/53256)
+2026-12-09T10:22:16.3399394Z Updating files:  65% (34617/53256)
+2026-12-09T10:22:16.3507201Z Updating files:  65% (35016/53256)
+2026-12-09T10:22:16.5107972Z Updating files:  66% (35149/53256)
+2026-12-09T10:22:16.5703427Z Updating files:  67% (35682/53256)
+2026-12-09T10:22:16.6187963Z Updating files:  68% (36215/53256)
+2026-12-09T10:22:16.6632102Z Updating files:  69% (36747/53256)
+2026-12-09T10:22:16.7024132Z Updating files:  70% (37280/53256)
+2026-12-09T10:22:16.7281877Z Updating files:  71% (37812/53256)
+2026-12-09T10:22:16.7478207Z Updating files:  72% (38345/53256)
+2026-12-09T10:22:16.7672588Z Updating files:  73% (38877/53256)
+2026-12-09T10:22:16.7872438Z Updating files:  74% (39410/53256)
+2026-12-09T10:22:16.8064869Z Updating files:  75% (39942/53256)
+2026-12-09T10:22:16.8501899Z Updating files:  76% (40475/53256)
+2026-12-09T10:22:16.9053381Z Updating files:  77% (41008/53256)
+2026-12-09T10:22:16.9533606Z Updating files:  78% (41540/53256)
+2026-12-09T10:22:16.9859024Z Updating files:  79% (42073/53256)
+2026-12-09T10:22:17.0250388Z Updating files:  80% (42605/53256)
+2026-12-09T10:22:17.0561143Z Updating files:  81% (43138/53256)
+2026-12-09T10:22:17.0856289Z Updating files:  82% (43670/53256)
+2026-12-09T10:22:17.1151426Z Updating files:  83% (44203/53256)
+2026-12-09T10:22:17.1420986Z Updating files:  84% (44736/53256)
+2026-12-09T10:22:17.1721940Z Updating files:  85% (45268/53256)
+2026-12-09T10:22:17.2565331Z Updating files:  86% (45801/53256)
+2026-12-09T10:22:17.2756879Z Updating files:  87% (46333/53256)
+2026-12-09T10:22:17.3028883Z Updating files:  88% (46866/53256)
+2026-12-09T10:22:17.3225446Z Updating files:  88% (47223/53256)
+2026-12-09T10:22:17.3653467Z Updating files:  89% (47398/53256)
+2026-12-09T10:22:17.3987077Z Updating files:  90% (47931/53256)
+2026-12-09T10:22:17.4316386Z Updating files:  91% (48463/53256)
+2026-12-09T10:22:17.4689675Z Updating files:  92% (48996/53256)
+2026-12-09T10:22:17.5155927Z Updating files:  93% (49529/53256)
+2026-12-09T10:22:17.6082252Z Updating files:  94% (50061/53256)
+2026-12-09T10:22:17.6477708Z Updating files:  95% (50594/53256)
+2026-12-09T10:22:17.6895646Z Updating files:  96% (51126/53256)
+2026-12-09T10:22:17.7263372Z Updating files:  97% (51659/53256)
+2026-12-09T10:22:17.7627580Z Updating files:  98% (52191/53256)
+2026-12-09T10:22:17.8201552Z Updating files:  99% (52724/53256)
+2026-12-09T10:22:17.8202578Z Updating files: 100% (53256/53256)
+2026-12-09T10:22:17.8203082Z Updating files: 100% (53256/53256), done.
+2026-12-09T10:22:17.8769846Z Switched to a new branch 'main'
+2026-12-09T10:22:17.8775001Z branch 'main' set up to track 'origin/main'.
+2026-12-09T10:22:17.8953778Z ##[endgroup]
+2026-12-09T10:22:17.9003568Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T10:22:17.9030922Z a2a3b0cc72d666d4b5a43c6bf30c3d99bc72a8d8
+2026-12-09T10:22:17.9309039Z ##[group]Run actions/setup-python@v7
+2026-12-09T10:22:17.9309350Z with:
+2026-12-09T10:22:17.9309571Z   update-environment: true
+2026-12-09T10:22:17.9309839Z   python-version: 3.11
+2026-12-09T10:22:17.9310076Z   check-latest: false
+2026-12-09T10:22:17.9312687Z   token: ***
+2026-12-09T10:22:17.9313053Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T10:22:17.9313478Z   allow-prereleases: false
+2026-12-09T10:22:17.9313734Z   freethreaded: false
+2026-12-09T10:22:17.9313971Z env:
+2026-12-09T10:22:17.9314172Z   PYTHONUNBUFFERED: 1
+2026-12-09T10:22:17.9314395Z ##[endgroup]
+2026-12-09T10:22:18.0470359Z ##[group]Installed versions
+2026-12-09T10:22:18.0576458Z Successfully set up CPython (3.11.18)
+2026-12-09T10:22:18.0577469Z ##[endgroup]
+2026-12-09T10:22:18.0702779Z ##[group]Run pip install pandas numpy scikit-learn joblib requests
+2026-12-09T10:22:18.0703338Z [36;1mpip install pandas numpy scikit-learn joblib requests[0m
+2026-12-09T10:22:18.0846153Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:22:18.0846440Z env:
+2026-12-09T10:22:18.0846661Z   PYTHONUNBUFFERED: 1
+2026-12-09T10:22:18.0846987Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:18.0847445Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:22:18.0847896Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:18.0848326Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:18.0848766Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:18.0849200Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:22:18.0849545Z ##[endgroup]
+2026-12-09T10:22:21.0748427Z Collecting pandas
+2026-12-09T10:22:21.0981498Z   Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-09T10:22:21.2847718Z Collecting numpy
+2026-12-09T10:22:21.2885544Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-09T10:22:21.3620850Z Collecting scikit-learn
+2026-12-09T10:22:21.3658139Z   Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+2026-12-09T10:22:21.3848178Z Collecting joblib
+2026-12-09T10:22:21.3883935Z   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+2026-12-09T10:22:21.4111330Z Collecting requests
+2026-12-09T10:22:21.4146140Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-09T10:22:21.4285944Z Collecting python-dateutil>=2.9.0 (from pandas)
+2026-12-09T10:22:21.4319132Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-09T10:22:21.5598867Z Collecting scipy>=1.10.0 (from scikit-learn)
+2026-12-09T10:22:21.5637170Z   Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-09T10:22:21.6072345Z Collecting narwhals>=2.0.1 (from scikit-learn)
+2026-12-09T10:22:21.6109090Z   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+2026-12-09T10:22:21.6231246Z Collecting threadpoolctl>=3.5.0 (from scikit-learn)
+2026-12-09T10:22:21.6266771Z   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+2026-12-09T10:22:21.6401358Z Collecting cloudpickle>=3.0 (from joblib)
+2026-12-09T10:22:21.6435308Z   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-12-09T10:22:21.7617504Z Collecting charset_normalizer<4,>=2 (from requests)
+2026-12-09T10:22:21.7655647Z   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-09T10:22:21.7811321Z Collecting idna<4,>=2.5 (from requests)
+2026-12-09T10:22:21.7844078Z   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T10:22:21.8032436Z Collecting urllib3<3,>=1.26 (from requests)
+2026-12-09T10:22:21.8068119Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T10:22:21.8224375Z Collecting certifi>=2023.5.7 (from requests)
+2026-12-09T10:22:21.8257495Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T10:22:21.8412560Z Collecting tzdata (from python-dateutil>=2.9.0->pandas)
+2026-12-09T10:22:21.8445217Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-09T10:22:21.8531882Z Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+2026-12-09T10:22:21.9008764Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 359.3 MB/s  0:00:00
+2026-12-09T10:22:21.9045536Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-09T10:22:21.9537728Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 363.8 MB/s  0:00:00
+2026-12-09T10:22:21.9575044Z Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+2026-12-09T10:22:21.9877846Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 326.8 MB/s  0:00:00
+2026-12-09T10:22:21.9913688Z Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+2026-12-09T10:22:22.0023795Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-09T10:22:22.0098423Z Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-09T10:22:22.0178514Z Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T10:22:22.0246430Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T10:22:22.0316947Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T10:22:22.1094509Z Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-12-09T10:22:22.1730688Z Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+2026-12-09T10:22:22.2230633Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-09T10:22:22.2706134Z Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-09T10:22:22.5727682Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 117.4 MB/s  0:00:00
+2026-12-09T10:22:22.5765821Z Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+2026-12-09T10:22:22.6151784Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-09T10:22:24.0745222Z Installing collected packages: urllib3, tzdata, threadpoolctl, numpy, narwhals, idna, cloudpickle, charset_normalizer, certifi, scipy, requests, python-dateutil, joblib, scikit-learn, pandas
+2026-12-09T10:22:37.5245439Z 
+2026-12-09T10:22:37.5259207Z Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 idna-3.21 joblib-1.6.0 narwhals-2.31.0 numpy-2.4.6 pandas-3.1.2 python-dateutil-4.0.0 requests-2.34.2 scikit-learn-1.9.1 scipy-1.17.1 threadpoolctl-3.8.0 tzdata-2026.6 urllib3-2.8.0
+2026-12-09T10:22:37.6085173Z ##[group]Run # Download from artifacts if not in repo
+2026-12-09T10:22:37.6085623Z [36;1m# Download from artifacts if not in repo[0m
+2026-12-09T10:22:37.6085990Z [36;1mecho "Loading forward tracking database..."[0m
+2026-12-09T10:22:37.6086435Z [36;1mls -la forward_tracking.db 2>/dev/null || echo "Database not in repo"[0m
+2026-12-09T10:22:37.6119577Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:22:37.6119852Z env:
+2026-12-09T10:22:37.6120085Z   PYTHONUNBUFFERED: 1
+2026-12-09T10:22:37.6120405Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.6121107Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:22:37.6121573Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.6121977Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.6122603Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.6123052Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:22:37.6123395Z ##[endgroup]
+2026-12-09T10:22:37.6176102Z Loading forward tracking database...
+2026-12-09T10:22:37.6207956Z Database not in repo
+2026-12-09T10:22:37.6238325Z ##[group]Run python3 << 'PYEOF'
+2026-12-09T10:22:37.6238715Z [36;1mpython3 << 'PYEOF'[0m
+2026-12-09T10:22:37.6238966Z [36;1mimport sqlite3[0m
+2026-12-09T10:22:37.6239195Z [36;1mimport json[0m
+2026-12-09T10:22:37.6239416Z [36;1mimport os[0m
+2026-12-09T10:22:37.6239674Z [36;1mfrom datetime import datetime, timedelta[0m
+2026-12-09T10:22:37.6239993Z [36;1m[0m
+2026-12-09T10:22:37.6240264Z [36;1mif not os.path.exists('forward_tracking.db'):[0m
+2026-12-09T10:22:37.6240807Z [36;1m    print("No forward tracking database found")[0m
+2026-12-09T10:22:37.6241121Z [36;1m    exit(0)[0m
+2026-12-09T10:22:37.6241342Z [36;1m[0m
+2026-12-09T10:22:37.6241600Z [36;1mconn = sqlite3.connect('forward_tracking.db')[0m
+2026-12-09T10:22:37.6241916Z [36;1mcursor = conn.cursor()[0m
+2026-12-09T10:22:37.6242163Z [36;1m[0m
+2026-12-09T10:22:37.6242363Z [36;1m# Get quality metrics[0m
+2026-12-09T10:22:37.6242615Z [36;1mcursor.execute("""[0m
+2026-12-09T10:22:37.6242887Z [36;1m    SELECT [0m
+2026-12-09T10:22:37.6243120Z [36;1m        status,[0m
+2026-12-09T10:22:37.6243369Z [36;1m        COUNT(*) as count,[0m
+2026-12-09T10:22:37.6243663Z [36;1m        AVG(pnl_pct) as avg_pnl,[0m
+2026-12-09T10:22:37.6243996Z [36;1m        AVG(CASE WHEN resolved_at IS NOT NULL [0m
+2026-12-09T10:22:37.6244389Z [36;1m            THEN julianday(resolved_at) - julianday(timestamp) [0m
+2026-12-09T10:22:37.6244770Z [36;1m            END) as avg_duration_days[0m
+2026-12-09T10:22:37.6245064Z [36;1m    FROM signals[0m
+2026-12-09T10:22:37.6245359Z [36;1m    WHERE status IN ('tp_hit', 'sl_hit', 'expired')[0m
+2026-12-09T10:22:37.6245726Z [36;1m    AND timestamp >= datetime('now', '-7 days')[0m
+2026-12-09T10:22:37.6246054Z [36;1m    GROUP BY status[0m
+2026-12-09T10:22:37.6246298Z [36;1m""")[0m
+2026-12-09T10:22:37.6246497Z [36;1m[0m
+2026-12-09T10:22:37.6246717Z [36;1mresults = cursor.fetchall()[0m
+2026-12-09T10:22:37.6246977Z [36;1m[0m
+2026-12-09T10:22:37.6247168Z [36;1mstats = {[0m
+2026-12-09T10:22:37.6247437Z [36;1m    'generated_at': datetime.now().isoformat(),[0m
+2026-12-09T10:22:37.6247752Z [36;1m    'period': '7d',[0m
+2026-12-09T10:22:37.6247997Z [36;1m    'by_status': {}[0m
+2026-12-09T10:22:37.6248233Z [36;1m}[0m
+2026-12-09T10:22:37.6248429Z [36;1m[0m
+2026-12-09T10:22:37.6248624Z [36;1mtotal = 0[0m
+2026-12-09T10:22:37.6248846Z [36;1mwins = 0[0m
+2026-12-09T10:22:37.6249064Z [36;1mlosses = 0[0m
+2026-12-09T10:22:37.6249289Z [36;1mexpired = 0[0m
+2026-12-09T10:22:37.6249506Z [36;1m[0m
+2026-12-09T10:22:37.6249791Z [36;1mfor status, count, avg_pnl, avg_duration in results:[0m
+2026-12-09T10:22:37.6250167Z [36;1m    stats['by_status'][status] = {[0m
+2026-12-09T10:22:37.6250682Z [36;1m        'count': count,[0m
+2026-12-09T10:22:37.6251060Z [36;1m        'avg_pnl': round(avg_pnl, 4) if avg_pnl else 0,[0m
+2026-12-09T10:22:37.6251519Z [36;1m        'avg_duration_days': round(avg_duration, 2) if avg_duration else None[0m
+2026-12-09T10:22:37.6251921Z [36;1m    }[0m
+2026-12-09T10:22:37.6252146Z [36;1m    total += count[0m
+2026-12-09T10:22:37.6252465Z [36;1m    if status == 'tp_hit':[0m
+2026-12-09T10:22:37.6252768Z [36;1m        wins += count[0m
+2026-12-09T10:22:37.6253024Z [36;1m    elif status == 'sl_hit':[0m
+2026-12-09T10:22:37.6253292Z [36;1m        losses += count[0m
+2026-12-09T10:22:37.6253560Z [36;1m    elif status == 'expired':[0m
+2026-12-09T10:22:37.6253836Z [36;1m        expired += count[0m
+2026-12-09T10:22:37.6254085Z [36;1m[0m
+2026-12-09T10:22:37.6254293Z [36;1m# Calculate key metrics[0m
+2026-12-09T10:22:37.6254556Z [36;1mstats['total'] = total[0m
+2026-12-09T10:22:37.6254952Z [36;1mstats['win_rate'] = round(wins / (wins + losses), 4) if (wins + losses) > 0 else 0[0m
+2026-12-09T10:22:37.6255683Z [36;1mstats['expiration_rate'] = round(expired / total, 4) if total > 0 else 0[0m
+2026-12-09T10:22:37.6256232Z [36;1mstats['resolution_rate'] = round((wins + losses) / total, 4) if total > 0 else 0[0m
+2026-12-09T10:22:37.6256650Z [36;1m[0m
+2026-12-09T10:22:37.6257024Z [36;1m# Check for concerning trends[0m
+2026-12-09T10:22:37.6257306Z [36;1malerts = [][0m
+2026-12-09T10:22:37.6257535Z [36;1m[0m
+2026-12-09T10:22:37.6257744Z [36;1mif stats['win_rate'] < 0.45:[0m
+2026-12-09T10:22:37.6258130Z [36;1m    alerts.append(f"LOW_WIN_RATE: {stats['win_rate']:.1%} (target >45%)")[0m
+2026-12-09T10:22:37.6258516Z [36;1m[0m
+2026-12-09T10:22:37.6258743Z [36;1mif stats['expiration_rate'] > 0.50:[0m
+2026-12-09T10:22:37.6259182Z [36;1m    alerts.append(f"HIGH_EXPIRATION: {stats['expiration_rate']:.1%} (target <40%)")[0m
+2026-12-09T10:22:37.6259599Z [36;1m[0m
+2026-12-09T10:22:37.6259820Z [36;1mif stats['resolution_rate'] < 0.50:[0m
+2026-12-09T10:22:37.6260283Z [36;1m    alerts.append(f"LOW_RESOLUTION: {stats['resolution_rate']:.1%} signals unresolved")[0m
+2026-12-09T10:22:37.6260846Z [36;1m[0m
+2026-12-09T10:22:37.6261062Z [36;1mstats['alerts'] = alerts[0m
+2026-12-09T10:22:37.6261312Z [36;1m[0m
+2026-12-09T10:22:37.6261518Z [36;1m# System breakdown[0m
+2026-12-09T10:22:37.6261775Z [36;1mcursor.execute("""[0m
+2026-12-09T10:22:37.6262027Z [36;1m    SELECT [0m
+2026-12-09T10:22:37.6262248Z [36;1m        system,[0m
+2026-12-09T10:22:37.6262480Z [36;1m        status,[0m
+2026-12-09T10:22:37.6262724Z [36;1m        COUNT(*) as count[0m
+2026-12-09T10:22:37.6262994Z [36;1m    FROM signals[0m
+2026-12-09T10:22:37.6263292Z [36;1m    WHERE timestamp >= datetime('now', '-7 days')[0m
+2026-12-09T10:22:37.6283043Z [36;1m    GROUP BY system, status[0m
+2026-12-09T10:22:37.6283398Z [36;1m""")[0m
+2026-12-09T10:22:37.6283618Z [36;1m[0m
+2026-12-09T10:22:37.6283830Z [36;1msystem_stats = {}[0m
+2026-12-09T10:22:37.6284150Z [36;1mfor system, status, count in cursor.fetchall():[0m
+2026-12-09T10:22:37.6284532Z [36;1m    if system not in system_stats:[0m
+2026-12-09T10:22:37.6284854Z [36;1m        system_stats[system] = {}[0m
+2026-12-09T10:22:37.6285170Z [36;1m    system_stats[system][status] = count[0m
+2026-12-09T10:22:37.6285470Z [36;1m[0m
+2026-12-09T10:22:37.6285688Z [36;1mstats['by_system'] = system_stats[0m
+2026-12-09T10:22:37.6285959Z [36;1m[0m
+2026-12-09T10:22:37.6286161Z [36;1mconn.close()[0m
+2026-12-09T10:22:37.6286385Z [36;1m[0m
+2026-12-09T10:22:37.6286580Z [36;1m# Save report[0m
+2026-12-09T10:22:37.6286866Z [36;1mos.makedirs('reports/quality', exist_ok=True)[0m
+2026-12-09T10:22:37.6287396Z [36;1mreport_path = f"reports/quality/quality_report_{datetime.now().strftime('%Y%m%d_%H%M')}.json"[0m
+2026-12-09T10:22:37.6287897Z [36;1mwith open(report_path, 'w') as f:[0m
+2026-12-09T10:22:37.6288200Z [36;1m    json.dump(stats, f, indent=2)[0m
+2026-12-09T10:22:37.6288471Z [36;1m[0m
+2026-12-09T10:22:37.6288681Z [36;1m# Also save as latest[0m
+2026-12-09T10:22:37.6289008Z [36;1mwith open('reports/quality/latest.json', 'w') as f:[0m
+2026-12-09T10:22:37.6289363Z [36;1m    json.dump(stats, f, indent=2)[0m
+2026-12-09T10:22:37.6289634Z [36;1m[0m
+2026-12-09T10:22:37.6289873Z [36;1mprint("\n=== Signal Quality Report ===")[0m
+2026-12-09T10:22:37.6290205Z [36;1mprint(json.dumps(stats, indent=2))[0m
+2026-12-09T10:22:37.6290713Z [36;1m[0m
+2026-12-09T10:22:37.6290983Z [36;1m# Set output for alerts[0m
+2026-12-09T10:22:37.6291326Z [36;1mwith open(os.environ.get('GITHUB_OUTPUT'), 'a') as f:[0m
+2026-12-09T10:22:37.6291747Z [36;1m    f.write(f"has_alerts={str(len(alerts) > 0).lower()}\n")[0m
+2026-12-09T10:22:37.6292138Z [36;1m    f.write(f"alert_count={len(alerts)}\n")[0m
+2026-12-09T10:22:37.6292491Z [36;1m    f.write(f"win_rate={stats['win_rate']}\n")[0m
+2026-12-09T10:22:37.6292898Z [36;1m    f.write(f"expiration_rate={stats['expiration_rate']}\n")[0m
+2026-12-09T10:22:37.6293257Z [36;1mPYEOF[0m
+2026-12-09T10:22:37.6323614Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:22:37.6323889Z env:
+2026-12-09T10:22:37.6324101Z   PYTHONUNBUFFERED: 1
+2026-12-09T10:22:37.6324421Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.6324870Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:22:37.6325567Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.6325985Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.6326381Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.6326770Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:22:37.6327114Z   GITHUB_OUTPUT: $GITHUB_OUTPUT
+2026-12-09T10:22:37.6327369Z ##[endgroup]
+2026-12-09T10:22:37.7001935Z No forward tracking database found
+2026-12-09T10:22:37.7077778Z ##[group]Run python3 << 'PYEOF'
+2026-12-09T10:22:37.7078168Z [36;1mpython3 << 'PYEOF'[0m
+2026-12-09T10:22:37.7078430Z [36;1mimport sys[0m
+2026-12-09T10:22:37.7078691Z [36;1msys.path.insert(0, '.')[0m
+2026-12-09T10:22:37.7078956Z [36;1mimport json[0m
+2026-12-09T10:22:37.7079183Z [36;1mimport os[0m
+2026-12-09T10:22:37.7079398Z [36;1m[0m
+2026-12-09T10:22:37.7079620Z [36;1m# Check if quality models exist[0m
+2026-12-09T10:22:37.7080034Z [36;1mif not os.path.exists('forward_testing/models/tp_hit_model.pkl'):[0m
+2026-12-09T10:22:37.7080673Z [36;1m    print("No quality models found yet")[0m
+2026-12-09T10:22:37.7081047Z [36;1m    exit(0)[0m
+2026-12-09T10:22:37.7081280Z [36;1m[0m
+2026-12-09T10:22:37.7081474Z [36;1mtry:[0m
+2026-12-09T10:22:37.7081822Z [36;1m    from forward_testing.signal_quality_ml import SignalQualityPredictor[0m
+2026-12-09T10:22:37.7082236Z [36;1m    [0m
+2026-12-09T10:22:37.7082494Z [36;1m    predictor = SignalQualityPredictor()[0m
+2026-12-09T10:22:37.7082866Z [36;1m    if not predictor.load_models():[0m
+2026-12-09T10:22:37.7083210Z [36;1m        print("Could not load quality models")[0m
+2026-12-09T10:22:37.7083533Z [36;1m        exit(0)[0m
+2026-12-09T10:22:37.7083765Z [36;1m    [0m
+2026-12-09T10:22:37.7083977Z [36;1m    # Get model stats[0m
+2026-12-09T10:22:37.7084276Z [36;1m    report = predictor.get_quality_report()[0m
+2026-12-09T10:22:37.7084583Z [36;1m    [0m
+2026-12-09T10:22:37.7084825Z [36;1m    print("\n=== Quality Model Status ===")[0m
+2026-12-09T10:22:37.7085195Z [36;1m    print(json.dumps(report, indent=2, default=str))[0m
+2026-12-09T10:22:37.7085528Z [36;1m    [0m
+2026-12-09T10:22:37.7085780Z [36;1m    # Check if model performance is degrading[0m
+2026-12-09T10:22:37.7086170Z [36;1m    if 'tp_hit_roc_auc' in report.get('training_stats', {}):[0m
+2026-12-09T10:22:37.7086589Z [36;1m        auc = report['training_stats']['tp_hit_roc_auc'][0m
+2026-12-09T10:22:37.7086931Z [36;1m        if auc < 0.6:[0m
+2026-12-09T10:22:37.7087284Z [36;1m            print(f" WARNING: Model AUC {auc:.3f} below threshold (0.6)")[0m
+2026-12-09T10:22:37.7087696Z [36;1mexcept Exception as e:[0m
+2026-12-09T10:22:37.7088014Z [36;1m    print(f"Error checking quality models: {e}")[0m
+2026-12-09T10:22:37.7088332Z [36;1mPYEOF[0m
+2026-12-09T10:22:37.7120942Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:22:37.7121220Z env:
+2026-12-09T10:22:37.7121432Z   PYTHONUNBUFFERED: 1
+2026-12-09T10:22:37.7121772Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.7122259Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:22:37.7122726Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.7123142Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.7123543Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.7123970Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:22:37.7124330Z ##[endgroup]
+2026-12-09T10:22:37.7364233Z No quality models found yet
+2026-12-09T10:22:37.7449290Z ##[group]Run git config --local user.email "quality-bot@github.com"
+2026-12-09T10:22:37.7450011Z [36;1mgit config --local user.email "quality-bot@github.com"[0m
+2026-12-09T10:22:37.7450734Z [36;1mgit config --local user.name "Quality Monitor Bot"[0m
+2026-12-09T10:22:37.7451297Z [36;1m[0m
+2026-12-09T10:22:37.7451559Z [36;1mgit add reports/quality/ 2>/dev/null || true[0m
+2026-12-09T10:22:37.7451927Z [36;1mif ! git diff --cached --quiet; then[0m
+2026-12-09T10:22:37.7452297Z [36;1m  git commit -m " Signal quality report [skip ci]"[0m
+2026-12-09T10:22:37.7452656Z [36;1m  bash .github/scripts/safe_push.sh[0m
+2026-12-09T10:22:37.7452957Z [36;1mfi[0m
+2026-12-09T10:22:37.7484002Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:22:37.7484275Z env:
+2026-12-09T10:22:37.7484489Z   PYTHONUNBUFFERED: 1
+2026-12-09T10:22:37.7484843Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.7485358Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:22:37.7485832Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.7486254Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.7486652Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.7487069Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:22:37.7487888Z   TOKEN_FOR_PUSH: ***
+2026-12-09T10:22:37.7488136Z ##[endgroup]
+2026-12-09T10:22:37.7942203Z ##[group]Run actions/upload-artifact@v6
+2026-12-09T10:22:37.7942535Z with:
+2026-12-09T10:22:37.7942764Z   name: quality-reports-4348
+2026-12-09T10:22:37.7943039Z   path: reports/quality/
+2026-12-09T10:22:37.7943284Z   retention-days: 7
+2026-12-09T10:22:37.7943520Z   if-no-files-found: ignore
+2026-12-09T10:22:37.7943772Z   compression-level: 6
+2026-12-09T10:22:37.7944003Z   overwrite: false
+2026-12-09T10:22:37.7944234Z   include-hidden-files: false
+2026-12-09T10:22:37.7944485Z env:
+2026-12-09T10:22:37.7944684Z   PYTHONUNBUFFERED: 1
+2026-12-09T10:22:37.7944981Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.7945449Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:22:37.7945888Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.7946292Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.7946692Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:22:37.7947129Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:22:37.7947473Z ##[endgroup]
+2026-12-09T10:22:37.9674566Z No files were found with the provided path: reports/quality/. No artifacts will be uploaded.
+2026-12-09T10:22:37.9892934Z Post job cleanup.
+2026-12-09T10:22:38.1224942Z Post job cleanup.
+2026-12-09T10:22:38.2130983Z [command]/usr/bin/git version
+2026-12-09T10:22:38.2172661Z git version 2.56.1
+2026-12-09T10:22:38.2209373Z Temporarily overriding HOME='/home/runner/work/_temp/d4a4a9cd-f9d5-4248-a21a-d8c925bf8dc2' before making global git config changes
+2026-12-09T10:22:38.2211285Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T10:22:38.2215203Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:22:38.2250211Z Removing SSH command configuration
+2026-12-09T10:22:38.2257163Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T10:22:38.2295157Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T10:22:38.2652422Z Removing HTTP extra header
+2026-12-09T10:22:38.2657851Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T10:22:38.2698893Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T10:22:38.3058203Z Removing includeIf entries pointing to credentials config files
+2026-12-09T10:22:38.3065241Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T10:22:38.3096347Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T10:22:38.3097509Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T10:22:38.3098163Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T10:22:38.3098583Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T10:22:38.3105679Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T10:22:38.3130750Z /home/runner/work/_temp/git-credentials-a91f9819-f536-40f9-877d-d8f02d20ce54.config
+2026-12-09T10:22:38.3141064Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-a91f9819\-f536\-40f9\-877d\-d8f02d20ce54\.config
+2026-12-09T10:22:38.3181434Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T10:22:38.3210055Z /home/runner/work/_temp/git-credentials-a91f9819-f536-40f9-877d-d8f02d20ce54.config
+2026-12-09T10:22:38.3221267Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-a91f9819\-f536\-40f9\-877d\-d8f02d20ce54\.config
+2026-12-09T10:22:38.3255906Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T10:22:38.3280290Z /github/runner_temp/git-credentials-a91f9819-f536-40f9-877d-d8f02d20ce54.config
+2026-12-09T10:22:38.3288235Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-a91f9819\-f536\-40f9\-877d\-d8f02d20ce54\.config
+2026-12-09T10:22:38.3322501Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T10:22:38.3345441Z /github/runner_temp/git-credentials-a91f9819-f536-40f9-877d-d8f02d20ce54.config
+2026-12-09T10:22:38.3353712Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a91f9819\-f536\-40f9\-877d\-d8f02d20ce54\.config
+2026-12-09T10:22:38.3391663Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T10:22:38.3745584Z Removing credentials config '/home/runner/work/_temp/git-credentials-a91f9819-f536-40f9-877d-d8f02d20ce54.config'
+2026-12-09T10:22:38.3902627Z Cleaning up orphan processes

@@ -1,0 +1,896 @@
+2026-12-09T10:15:20.8629372Z Current runner version: '2.338.2'
+2026-12-09T10:15:20.8658364Z ##[group]Runner Image Provisioner
+2026-12-09T10:15:20.8659373Z Hosted Compute Agent
+2026-12-09T10:15:20.8660214Z Version: 20261111.635
+2026-12-09T10:15:20.8661050Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T10:15:20.8662015Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T10:15:20.8662885Z Worker ID: {f1f46135-8dbb-4872-89e5-83477d7a59ba}
+2026-12-09T10:15:20.8663773Z Region: eastus2
+2026-12-09T10:15:20.8664565Z Cloud: Azure
+2026-12-09T10:15:20.8665272Z ##[endgroup]
+2026-12-09T10:15:20.8666810Z ##[group]Operating System
+2026-12-09T10:15:20.8667571Z Ubuntu
+2026-12-09T10:15:20.8668378Z 26.04.1
+2026-12-09T10:15:20.8669053Z LTS
+2026-12-09T10:15:20.8669729Z ##[endgroup]
+2026-12-09T10:15:20.8670482Z ##[group]Runner Image
+2026-12-09T10:15:20.8671261Z Image: ubuntu-26.04
+2026-12-09T10:15:20.8671949Z Version: 20261129.15.1
+2026-12-09T10:15:20.8673597Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T10:15:20.8675662Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T10:15:20.8677353Z ##[endgroup]
+2026-12-09T10:15:20.8678968Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T10:15:20.8681258Z Contents: write
+2026-12-09T10:15:20.8682089Z Metadata: read
+2026-12-09T10:15:20.8682777Z ##[endgroup]
+2026-12-09T10:15:20.8685287Z Secret source: Actions
+2026-12-09T10:15:20.8686459Z Cache mode: write
+2026-12-09T10:15:20.8687706Z Prepare workflow directory
+2026-12-09T10:15:20.9055404Z Prepare all required actions
+2026-12-09T10:15:20.9135219Z Getting action download info
+2026-12-09T10:15:21.2254235Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T10:15:21.3333464Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T10:15:21.4327724Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-09T10:15:21.6668418Z Complete job name: scan
+2026-12-09T10:15:21.7436088Z ##[group]Run actions/checkout@v7
+2026-12-09T10:15:21.7436837Z with:
+2026-12-09T10:15:21.7437429Z   token: ***
+2026-12-09T10:15:21.7437838Z   fetch-depth: 1
+2026-12-09T10:15:21.7438566Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:15:21.7439172Z   ssh-strict: true
+2026-12-09T10:15:21.7439570Z   ssh-user: git
+2026-12-09T10:15:21.7439983Z   persist-credentials: true
+2026-12-09T10:15:21.7440426Z   clean: true
+2026-12-09T10:15:21.7440840Z   sparse-checkout-cone-mode: true
+2026-12-09T10:15:21.7441313Z   fetch-tags: false
+2026-12-09T10:15:21.7441718Z   show-progress: true
+2026-12-09T10:15:21.7442128Z   lfs: false
+2026-12-09T10:15:21.7442516Z   submodules: false
+2026-12-09T10:15:21.7442933Z   set-safe-directory: true
+2026-12-09T10:15:21.7443554Z   allow-unsafe-pr-checkout: false
+2026-12-09T10:15:21.7444293Z ##[endgroup]
+2026-12-09T10:15:22.0339827Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:15:22.0341658Z ##[group]Getting Git version info
+2026-12-09T10:15:22.0342539Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T10:15:22.0343675Z [command]/usr/bin/git version
+2026-12-09T10:15:22.0355417Z git version 2.56.1
+2026-12-09T10:15:22.0370823Z ##[endgroup]
+2026-12-09T10:15:22.0378985Z Temporarily overriding HOME='/home/runner/work/_temp/34a8d743-eb17-4b03-9f05-39719323a1f7' before making global git config changes
+2026-12-09T10:15:22.0382205Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T10:15:22.0383881Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:15:22.0439508Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T10:15:22.0441470Z ##[group]Determining repository object format
+2026-12-09T10:15:22.0442913Z ##[endgroup]
+2026-12-09T10:15:22.0443970Z ##[group]Initializing the repository
+2026-12-09T10:15:22.0446082Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:15:22.0535695Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T10:15:22.0536926Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T10:15:22.0538170Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T10:15:22.0539057Z hint: call:
+2026-12-09T10:15:22.0539644Z hint:
+2026-12-09T10:15:22.0540402Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T10:15:22.0541160Z hint:
+2026-12-09T10:15:22.0541936Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T10:15:22.0543008Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T10:15:22.0543853Z hint:
+2026-12-09T10:15:22.0544495Z hint: 	git branch -m <name>
+2026-12-09T10:15:22.0545216Z hint:
+2026-12-09T10:15:22.0545977Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T10:15:22.0554099Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T10:15:22.0561562Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:15:22.0671665Z ##[endgroup]
+2026-12-09T10:15:22.0672372Z ##[group]Disabling automatic garbage collection
+2026-12-09T10:15:22.0675712Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T10:15:22.0712256Z ##[endgroup]
+2026-12-09T10:15:22.0713827Z ##[group]Setting up auth
+2026-12-09T10:15:22.0714801Z Removing SSH command configuration
+2026-12-09T10:15:22.0716712Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T10:15:22.0744858Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T10:15:22.1367266Z Removing HTTP extra header
+2026-12-09T10:15:22.1372180Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T10:15:22.1399421Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T10:15:22.1622096Z Removing includeIf entries pointing to credentials config files
+2026-12-09T10:15:22.1625895Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T10:15:22.1653660Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T10:15:22.1889699Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5cf070b8-347c-49bb-bd59-758b16a2e7b4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T10:15:22.1923982Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-5cf070b8-347c-49bb-bd59-758b16a2e7b4.config
+2026-12-09T10:15:22.1952779Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5cf070b8-347c-49bb-bd59-758b16a2e7b4.config
+2026-12-09T10:15:22.2172724Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5cf070b8-347c-49bb-bd59-758b16a2e7b4.config
+2026-12-09T10:15:22.2200947Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5cf070b8-347c-49bb-bd59-758b16a2e7b4.config
+2026-12-09T10:15:22.2227388Z ##[endgroup]
+2026-12-09T10:15:22.2228660Z ##[group]Fetching the repository
+2026-12-09T10:15:22.2232562Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +bee6fd4586fdc77c82ad8c11d8cc2010d45a458b:refs/remotes/origin/main
+2026-12-09T10:15:42.7094028Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:15:42.7094874Z  * [new ref]           bee6fd4586fdc77c82ad8c11d8cc2010d45a458b -> origin/main
+2026-12-09T10:15:42.7102075Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T10:15:42.7125842Z   origin/main
+2026-12-09T10:15:42.7132452Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T10:15:42.7151991Z bee6fd4586fdc77c82ad8c11d8cc2010d45a458b
+2026-12-09T10:15:42.7155293Z ##[endgroup]
+2026-12-09T10:15:42.7155808Z ##[group]Determining the checkout info
+2026-12-09T10:15:42.7156436Z ##[endgroup]
+2026-12-09T10:15:42.7159241Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T10:15:42.7207764Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T10:15:42.7233213Z ##[group]Checking out the ref
+2026-12-09T10:15:42.7235716Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T10:15:43.7782806Z Updating files:  20% (10979/53256)
+2026-12-09T10:15:43.8344318Z Updating files:  21% (11184/53256)
+2026-12-09T10:15:43.8874432Z Updating files:  22% (11717/53256)
+2026-12-09T10:15:43.9519135Z Updating files:  23% (12249/53256)
+2026-12-09T10:15:43.9993033Z Updating files:  24% (12782/53256)
+2026-12-09T10:15:44.1038382Z Updating files:  25% (13314/53256)
+2026-12-09T10:15:44.2047689Z Updating files:  26% (13847/53256)
+2026-12-09T10:15:44.2329422Z Updating files:  27% (14380/53256)
+2026-12-09T10:15:44.4594136Z Updating files:  28% (14912/53256)
+2026-12-09T10:15:44.7082080Z Updating files:  29% (15445/53256)
+2026-12-09T10:15:44.7544108Z Updating files:  30% (15977/53256)
+2026-12-09T10:15:44.9092831Z Updating files:  30% (16005/53256)
+2026-12-09T10:15:44.9668665Z Updating files:  31% (16510/53256)
+2026-12-09T10:15:45.0473812Z Updating files:  32% (17042/53256)
+2026-12-09T10:15:45.0775940Z Updating files:  33% (17575/53256)
+2026-12-09T10:15:45.2227750Z Updating files:  34% (18108/53256)
+2026-12-09T10:15:45.5886333Z Updating files:  35% (18640/53256)
+2026-12-09T10:15:45.6215468Z Updating files:  36% (19173/53256)
+2026-12-09T10:15:45.6540705Z Updating files:  37% (19705/53256)
+2026-12-09T10:15:45.6951054Z Updating files:  38% (20238/53256)
+2026-12-09T10:15:45.7321694Z Updating files:  39% (20770/53256)
+2026-12-09T10:15:45.7543059Z Updating files:  40% (21303/53256)
+2026-12-09T10:15:45.7730938Z Updating files:  40% (21627/53256)
+2026-12-09T10:15:45.7890482Z Updating files:  41% (21835/53256)
+2026-12-09T10:15:45.8050424Z Updating files:  42% (22368/53256)
+2026-12-09T10:15:45.8601276Z Updating files:  43% (22901/53256)
+2026-12-09T10:15:45.9173717Z Updating files:  44% (23433/53256)
+2026-12-09T10:15:45.9596854Z Updating files:  45% (23966/53256)
+2026-12-09T10:15:45.9900591Z Updating files:  46% (24498/53256)
+2026-12-09T10:15:46.0248803Z Updating files:  47% (25031/53256)
+2026-12-09T10:15:46.0585123Z Updating files:  48% (25563/53256)
+2026-12-09T10:15:46.0906448Z Updating files:  49% (26096/53256)
+2026-12-09T10:15:46.1267421Z Updating files:  50% (26628/53256)
+2026-12-09T10:15:46.1595524Z Updating files:  51% (27161/53256)
+2026-12-09T10:15:46.1931391Z Updating files:  52% (27694/53256)
+2026-12-09T10:15:46.2266280Z Updating files:  53% (28226/53256)
+2026-12-09T10:15:46.2606724Z Updating files:  54% (28759/53256)
+2026-12-09T10:15:46.2948552Z Updating files:  55% (29291/53256)
+2026-12-09T10:15:46.3296545Z Updating files:  56% (29824/53256)
+2026-12-09T10:15:46.3644979Z Updating files:  57% (30356/53256)
+2026-12-09T10:15:46.3971758Z Updating files:  58% (30889/53256)
+2026-12-09T10:15:46.4301547Z Updating files:  59% (31422/53256)
+2026-12-09T10:15:46.4613414Z Updating files:  60% (31954/53256)
+2026-12-09T10:15:46.4946257Z Updating files:  61% (32487/53256)
+2026-12-09T10:15:46.5293011Z Updating files:  62% (33019/53256)
+2026-12-09T10:15:46.5619033Z Updating files:  63% (33552/53256)
+2026-12-09T10:15:46.5842159Z Updating files:  64% (34084/53256)
+2026-12-09T10:15:46.6903995Z Updating files:  65% (34617/53256)
+2026-12-09T10:15:46.7940675Z Updating files:  66% (35149/53256)
+2026-12-09T10:15:46.8929016Z Updating files:  66% (35396/53256)
+2026-12-09T10:15:46.9440995Z Updating files:  67% (35682/53256)
+2026-12-09T10:15:46.9777767Z Updating files:  68% (36215/53256)
+2026-12-09T10:15:47.0136707Z Updating files:  69% (36747/53256)
+2026-12-09T10:15:47.0443831Z Updating files:  70% (37280/53256)
+2026-12-09T10:15:47.0646999Z Updating files:  71% (37812/53256)
+2026-12-09T10:15:47.0801014Z Updating files:  72% (38345/53256)
+2026-12-09T10:15:47.0947414Z Updating files:  73% (38877/53256)
+2026-12-09T10:15:47.1094300Z Updating files:  74% (39410/53256)
+2026-12-09T10:15:47.1236269Z Updating files:  75% (39942/53256)
+2026-12-09T10:15:47.1590984Z Updating files:  76% (40475/53256)
+2026-12-09T10:15:47.2034096Z Updating files:  77% (41008/53256)
+2026-12-09T10:15:47.2436728Z Updating files:  78% (41540/53256)
+2026-12-09T10:15:47.2694818Z Updating files:  79% (42073/53256)
+2026-12-09T10:15:47.2998274Z Updating files:  80% (42605/53256)
+2026-12-09T10:15:47.3218539Z Updating files:  81% (43138/53256)
+2026-12-09T10:15:47.3432949Z Updating files:  82% (43670/53256)
+2026-12-09T10:15:47.3649281Z Updating files:  83% (44203/53256)
+2026-12-09T10:15:47.3849271Z Updating files:  84% (44736/53256)
+2026-12-09T10:15:47.4040586Z Updating files:  85% (45268/53256)
+2026-12-09T10:15:47.4554146Z Updating files:  86% (45801/53256)
+2026-12-09T10:15:47.4695466Z Updating files:  87% (46333/53256)
+2026-12-09T10:15:47.5057448Z Updating files:  88% (46866/53256)
+2026-12-09T10:15:47.5392192Z Updating files:  89% (47398/53256)
+2026-12-09T10:15:47.5648937Z Updating files:  90% (47931/53256)
+2026-12-09T10:15:47.5902684Z Updating files:  91% (48463/53256)
+2026-12-09T10:15:47.6195028Z Updating files:  92% (48996/53256)
+2026-12-09T10:15:47.6567619Z Updating files:  93% (49529/53256)
+2026-12-09T10:15:47.7288163Z Updating files:  94% (50061/53256)
+2026-12-09T10:15:47.7542736Z Updating files:  95% (50594/53256)
+2026-12-09T10:15:47.7600873Z Updating files:  95% (50989/53256)
+2026-12-09T10:15:47.7932874Z Updating files:  96% (51126/53256)
+2026-12-09T10:15:47.8220913Z Updating files:  97% (51659/53256)
+2026-12-09T10:15:47.8505342Z Updating files:  98% (52191/53256)
+2026-12-09T10:15:47.8970213Z Updating files:  99% (52724/53256)
+2026-12-09T10:15:47.8970493Z Updating files: 100% (53256/53256)
+2026-12-09T10:15:47.8970732Z Updating files: 100% (53256/53256), done.
+2026-12-09T10:15:48.0121876Z Switched to a new branch 'main'
+2026-12-09T10:15:48.1218695Z branch 'main' set up to track 'origin/main'.
+2026-12-09T10:15:48.1322330Z ##[endgroup]
+2026-12-09T10:15:48.1370150Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T10:15:48.1393223Z bee6fd4586fdc77c82ad8c11d8cc2010d45a458b
+2026-12-09T10:15:48.1721770Z ##[group]Run actions/setup-python@v7
+2026-12-09T10:15:48.1722018Z with:
+2026-12-09T10:15:48.1722208Z   update-environment: true
+2026-12-09T10:15:48.1722414Z   python-version: 3.12
+2026-12-09T10:15:48.1722610Z   check-latest: false
+2026-12-09T10:15:48.1724772Z   token: ***
+2026-12-09T10:15:48.1725046Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T10:15:48.1725376Z   allow-prereleases: false
+2026-12-09T10:15:48.1725579Z   freethreaded: false
+2026-12-09T10:15:48.1725779Z ##[endgroup]
+2026-12-09T10:15:48.2697910Z ##[group]Installed versions
+2026-12-09T10:15:48.2779193Z Successfully set up CPython (3.12.16)
+2026-12-09T10:15:48.2779809Z ##[endgroup]
+2026-12-09T10:15:48.3117320Z ##[group]Run actions/cache@v6
+2026-12-09T10:15:48.3117537Z with:
+2026-12-09T10:15:48.3117703Z   path: ~/.cache/pip
+2026-12-09T10:15:48.3117923Z   key: Linux-pip-gainer-predictor-py312-v1
+2026-12-09T10:15:48.3118346Z   restore-keys: Linux-pip-gainer-predictor-py312-
+
+2026-12-09T10:15:48.3118616Z   enableCrossOsArchive: false
+2026-12-09T10:15:48.3118971Z   fail-on-cache-miss: false
+2026-12-09T10:15:48.3119174Z   lookup-only: false
+2026-12-09T10:15:48.3119350Z   save-always: false
+2026-12-09T10:15:48.3119518Z env:
+2026-12-09T10:15:48.3119731Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:15:48.3120096Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T10:15:48.3120433Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:15:48.3120736Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:15:48.3121038Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:15:48.3121367Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T10:15:48.3121641Z ##[endgroup]
+2026-12-09T10:15:48.4991255Z Cache not found for input keys: Linux-pip-gainer-predictor-py312-v1, Linux-pip-gainer-predictor-py312-
+2026-12-09T10:15:48.5095123Z ##[group]Run pip install requests numpy pandas
+2026-12-09T10:15:48.5095491Z [36;1mpip install requests numpy pandas[0m
+2026-12-09T10:15:48.5134323Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:15:48.5134553Z env:
+2026-12-09T10:15:48.5134793Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:15:48.5135160Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T10:15:48.5135507Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:15:48.5135826Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:15:48.5136126Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:15:48.5136427Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T10:15:48.5136696Z ##[endgroup]
+2026-12-09T10:15:49.4550476Z Collecting requests
+2026-12-09T10:15:49.4903886Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-09T10:15:49.6569469Z Collecting numpy
+2026-12-09T10:15:49.6636256Z   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-09T10:15:49.7635149Z Collecting pandas
+2026-12-09T10:15:49.7702251Z   Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-09T10:15:49.8770782Z Collecting charset_normalizer<4,>=2 (from requests)
+2026-12-09T10:15:49.8845433Z   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-09T10:15:49.9054638Z Collecting idna<4,>=2.5 (from requests)
+2026-12-09T10:15:49.9119056Z   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T10:15:49.9307219Z Collecting urllib3<3,>=1.26 (from requests)
+2026-12-09T10:15:49.9371561Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T10:15:49.9537743Z Collecting certifi>=2023.5.7 (from requests)
+2026-12-09T10:15:49.9603454Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T10:15:49.9871997Z Collecting python-dateutil>=2.9.0 (from pandas)
+2026-12-09T10:15:49.9936295Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-09T10:15:50.0088607Z Collecting tzdata (from python-dateutil>=2.9.0->pandas)
+2026-12-09T10:15:50.0152636Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-09T10:15:50.0243364Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-09T10:15:50.0339320Z Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-09T10:15:50.0577231Z Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T10:15:50.0665087Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T10:15:50.0749646Z Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+2026-12-09T10:15:50.2247225Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 106.8 MB/s  0:00:00
+2026-12-09T10:15:50.2315465Z Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+2026-12-09T10:15:50.3336587Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 117.7 MB/s  0:00:00
+2026-12-09T10:15:50.3406710Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T10:15:50.3499346Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-09T10:15:50.3582246Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-09T10:15:50.5106579Z Installing collected packages: urllib3, tzdata, numpy, idna, charset_normalizer, certifi, requests, python-dateutil, pandas
+2026-12-09T10:15:57.4824647Z 
+2026-12-09T10:15:57.4840595Z Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 idna-3.21 numpy-2.5.5 pandas-3.1.2 python-dateutil-4.0.0 requests-2.34.2 tzdata-2026.6 urllib3-2.8.0
+2026-12-09T10:15:57.5534587Z ##[group]Run python incubator/agents/claude_code_01/gainer_scoring_service.py --top 20 --save
+2026-12-09T10:15:57.5535191Z [36;1mpython incubator/agents/claude_code_01/gainer_scoring_service.py --top 20 --save[0m
+2026-12-09T10:15:57.5564885Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:15:57.5565098Z env:
+2026-12-09T10:15:57.5565328Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:15:57.5565682Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T10:15:57.5566030Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:15:57.5566341Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:15:57.5566652Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:15:57.5566963Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T10:15:57.5567225Z ##[endgroup]
+2026-12-09T10:19:45.3031089Z ======================================================================
+2026-12-09T10:19:45.3032030Z   GAINER SCORING SERVICE — Velocity-Based Pump Predictor
+2026-12-09T10:19:45.3032447Z   2026-12-09 10:15:57 UTC
+2026-12-09T10:19:45.3032747Z ======================================================================
+2026-12-09T10:19:45.3033023Z 
+2026-12-09T10:19:45.3033152Z [1/3] Fetching Binance USDT tickers...
+2026-12-09T10:19:45.3033721Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/ticker/24hr - HTTP Error 451: 
+2026-12-09T10:19:45.3034511Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/ticker/24hr - HTTP Error 451: 
+2026-12-09T10:19:45.3035239Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/ticker/24hr - HTTP Error 451: 
+2026-12-09T10:19:45.3036032Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/ticker/24hr - HTTP Error 451: 
+2026-12-09T10:19:45.3036819Z   [WARN] Fetch failed after 3 attempts: https://api4.binance.com/api/v3/ticker/24hr - HTTP Error 451: 
+2026-12-09T10:19:45.3037400Z   Found 50 high-volume USDT pairs.
+2026-12-09T10:19:45.3037635Z 
+2026-12-09T10:19:45.3037790Z [2/3] Fetching 1h klines and scoring 50 pairs...
+2026-12-09T10:19:45.3038629Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=USDCUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3039512Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=USDCUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3040197Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=USDCUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3040840Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=USDCUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3041480Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3042120Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3042807Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3043871Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3044504Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3045180Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3061894Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3062935Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3063623Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3064289Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3064926Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3065563Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3066638Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=USD1USDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3067565Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=USD1USDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3068456Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=USD1USDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3069110Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=USD1USDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3069758Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3070386Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3071016Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3071634Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3072269Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=ZECUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3072901Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=ZECUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3073531Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=ZECUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3074154Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=ZECUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3074789Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=NVDABUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3075427Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=NVDABUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3076064Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=NVDABUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3076706Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=NVDABUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3077532Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=XRPUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3078317Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=XRPUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3078955Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=XRPUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3079589Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=XRPUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3080340Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=NEARUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3080988Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=NEARUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3081639Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=NEARUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3082268Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=NEARUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3082897Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=BNBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3083526Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=BNBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3084154Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=BNBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3084773Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=BNBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3085395Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=EDENUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3086020Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=EDENUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3086645Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=EDENUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3087284Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=EDENUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3087919Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=STRKUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3088794Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=STRKUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3089429Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=STRKUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3090071Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=STRKUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3090688Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=UUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:19:45.3091380Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=UUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1580285Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=UUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1581456Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=UUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1582432Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=RWUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1583928Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=RWUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1584933Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=RWUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1586025Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=RWUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1587027Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=SOXLBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1588266Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=SOXLBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1589090Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=SOXLBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1589823Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=SOXLBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1590585Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=PEPEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1591311Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=PEPEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1592070Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=PEPEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1592833Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=PEPEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1593579Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=HYPEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1594368Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=HYPEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1595126Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=HYPEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1595858Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=HYPEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1596573Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=XAUTUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1597313Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=XAUTUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1598172Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=XAUTUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1598886Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=XAUTUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1599635Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=DOGEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1600369Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=DOGEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1601094Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=DOGEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1601870Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=DOGEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1602628Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=RLUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1603360Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=RLUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1604258Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=RLUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1605002Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=RLUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1605735Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=TRXUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1606463Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=TRXUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1607715Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=TRXUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1609053Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=TRXUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1609741Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=FFUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1610478Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=FFUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1611216Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=FFUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1611954Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=FFUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1612686Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=UNIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1613411Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=UNIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1614136Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=UNIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1614887Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=UNIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1615682Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=INITUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1616431Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=INITUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1617200Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=INITUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1618095Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=INITUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1618811Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=PORTALUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1619564Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=PORTALUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1620335Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=PORTALUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1621097Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=PORTALUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1621845Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=ANTBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1622590Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=ANTBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1623324Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=ANTBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1624229Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=ANTBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1624977Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=WINUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1625734Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=WINUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1626465Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=WINUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1627209Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=WINUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1627927Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=LTCUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1628742Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=LTCUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:23:35.1629393Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=LTCUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2624229Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=LTCUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2625357Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=AAVEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2626490Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=AAVEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2627604Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=AAVEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2628847Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=AAVEUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2629916Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=SUIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2630716Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=SUIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2631377Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=SUIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2632049Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=SUIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2632746Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=SPCXBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2633399Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=SPCXBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2634037Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=SPCXBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2634662Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=SPCXBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2635296Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=LINKUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2635928Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=LINKUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2636551Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=LINKUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2637181Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=LINKUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2639665Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2640336Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2640986Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2641616Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2642532Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=MSTRBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2643183Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=MSTRBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2643863Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=MSTRBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2644498Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=MSTRBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2645126Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=FETUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2645759Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=FETUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2646389Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=FETUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2647025Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=FETUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2647674Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=TAOUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2648549Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=TAOUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2649200Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=TAOUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2649831Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=TAOUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2650457Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=ALGOUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2651081Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=ALGOUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2651721Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=ALGOUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2652348Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=ALGOUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2652973Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=ADAUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2653594Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=ADAUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2654227Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=ADAUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2654844Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=ADAUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2655457Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=HEIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2656219Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=HEIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2656839Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=HEIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2657473Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=HEIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2658266Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=SOXSBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2659008Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=SOXSBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2659689Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=SOXSBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2660383Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=SOXSBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2661043Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=SNDKBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2661683Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=SNDKBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2662324Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=SNDKBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2662962Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=SNDKBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2663597Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=GOOGLBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2664236Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=GOOGLBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2664883Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=GOOGLBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2665520Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=GOOGLBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2666198Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=PUMPUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2666879Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=PUMPUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2667558Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=PUMPUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:27:25.2668351Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=PUMPUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2911154Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=BFUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2912363Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=BFUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2913475Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=BFUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2914598Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=BFUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2915587Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=FDUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2916517Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=FDUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2917163Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=FDUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2917849Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=FDUSDUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2918735Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=NMRUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2919557Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=NMRUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2920199Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=NMRUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2920826Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=NMRUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2921458Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=MUBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2922082Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=MUBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2922695Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=MUBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2923309Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=MUBUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2923938Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=AVAXUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2924565Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=AVAXUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2925208Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=AVAXUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2925834Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=AVAXUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2926455Z   [WARN] Fetch failed after 3 attempts: https://api.binance.com/api/v3/klines?symbol=SOMIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2927080Z   [WARN] Fetch failed after 3 attempts: https://api1.binance.com/api/v3/klines?symbol=SOMIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2927707Z   [WARN] Fetch failed after 3 attempts: https://api2.binance.com/api/v3/klines?symbol=SOMIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2928554Z   [WARN] Fetch failed after 3 attempts: https://api3.binance.com/api/v3/klines?symbol=SOMIUSDT&interval=1h&limit=100 - HTTP Error 451: 
+2026-12-09T10:28:54.2929009Z   Scored 50 pairs successfully.
+2026-12-09T10:28:54.2929161Z 
+2026-12-09T10:28:54.2929524Z [3/3] TOP 20 — About to Pump Predictions
+2026-12-09T10:28:54.2929827Z ----------------------------------------------------------------------
+2026-12-09T10:28:54.2930202Z  #  Symbol        Score   Conf   Vel1h   Accel  RSI14 Sigs  Status  Signals
+2026-12-09T10:28:54.2930531Z ----------------------------------------------------------------------
+2026-12-09T10:28:54.2930981Z  1  AVAXUSDT      1.000  1.000   +1.04%  +0.587   56.8   10  BUY    RSI14>50, RSI7>50, VolRatio=1.58, Vel=1.04%, VolAccel=0.60 +5
+2026-12-09T10:28:54.2931524Z  2  BTCUSDT       0.760  0.931   +0.70%  +0.225   62.1    8  BUY    RSI14>50, RSI7>50, Vel=0.70%, RSI14_rising, HMA9_up +3
+2026-12-09T10:28:54.2931987Z  3  SOLUSDT       0.760  0.779   +0.42%  +0.025   56.0    8  BUY    RSI14>50, RSI7>50, Vel=0.42%, RSI14_rising, HMA9_up +3
+2026-12-09T10:28:54.2932434Z  4  EDENUSDT      0.760  0.988   +3.27%  +0.712   72.0    8  BUY    RSI14>50, RSI7>50, Vel=3.27%, RSI14_rising, HMA9_up +3
+2026-12-09T10:28:54.2933037Z  5  MSTRBUSDT     0.760  0.988   +2.10%  +1.069   63.0    8  BUY    RSI14>50, RSI7>50, Vel=2.10%, RSI14_rising, HMA9_up +3
+2026-12-09T10:28:54.2933510Z  6  INITUSDT      0.740  0.962   +6.03%  +5.174   54.8    7  BUY    RSI14>50, RSI7>50, Vel=6.03%, VolAccel=0.51, RSI14_rising +2
+2026-12-09T10:28:54.2933976Z  7  FFUSDT        0.680  0.884   +3.83%  +2.332   70.8    7  BUY    RSI14>50, RSI7>50, Vel=3.83%, RSI14_rising, HMA9_up +2
+2026-12-09T10:28:54.2934427Z  8  LTCUSDT       0.680  0.884   +1.28%  +0.559   61.5    7  BUY    RSI14>50, RSI7>50, Vel=1.28%, RSI14_rising, HMA9_up +2
+2026-12-09T10:28:54.2934968Z  9  SUIUSDT       0.680  0.884   +1.37%  +0.925   55.7    7  BUY    RSI14>50, RSI7>50, Vel=1.37%, RSI14_rising, HMA9_up +2
+2026-12-09T10:28:54.2935419Z 10  LINKUSDT      0.680  0.884   +1.43%  +0.731   54.5    7  BUY    RSI14>50, RSI7>50, Vel=1.43%, RSI14_rising, HMA9_up +2
+2026-12-09T10:28:54.2935880Z 11  ADAUSDT       0.680  0.884   +0.94%  +0.585   54.5    7  BUY    RSI14>50, RSI7>50, Vel=0.94%, RSI14_rising, HMA9_up +2
+2026-12-09T10:28:54.2936328Z 12  BFUSDUSDT     0.680  0.682   +0.01%  +0.003   55.9    7  BUY    RSI14>50, RSI7>50, Vel=0.01%, RSI14_rising, HMA9_up +2
+2026-12-09T10:28:54.2936773Z 13  UNIUSDT       0.620  0.806   +2.10%  +1.419   53.5    6  BUY    RSI14>50, RSI7>50, Vel=2.10%, RSI14_rising, HMA9_up +1
+2026-12-09T10:28:54.2937231Z 14  PORTALUSDT    0.620  0.802   +0.39%  +0.294   75.8    6  BUY    RSI14>50, RSI7>50, Vel=0.39%, HMA9_up, OBV_up +1
+2026-12-09T10:28:54.2937693Z 15  XRPUSDT       0.610  0.610   +0.35%  -0.084   57.6    7  BUY    RSI14>50, RSI7>50, RSI14_rising, HMA9_up, MACD+ +2
+2026-12-09T10:28:54.2938342Z 16  HYPEUSDT      0.610  0.610   +0.45%  -0.230   60.4    7  BUY    RSI14>50, RSI7>50, RSI14_rising, HMA9_up, MACD+ +2
+2026-12-09T10:28:54.2938797Z 17  XAUTUSDT      0.610  0.610   -0.09%  -0.255   55.2    7  BUY    RSI14>50, RSI7>50, RSI14_rising, HMA9_up, MACD+ +2
+2026-12-09T10:28:54.2939251Z 18  TRXUSDT       0.610  0.610   +0.11%  -0.047   70.3    7  BUY    RSI14>50, RSI7>50, RSI14_rising, HMA9_up, MACD+ +2
+2026-12-09T10:28:54.2939687Z 19  SOXSBUSDT     0.610  0.610   -0.12%  -0.110   65.8    7  BUY    RSI14>50, RSI7>50, RSI14_rising, HMA9_up, MACD+ +2
+2026-12-09T10:28:54.2940130Z 20  FDUSDUSDT     0.610  0.610   -0.01%  -0.035   64.3    7  BUY    RSI14>50, RSI7>50, RSI14_rising, HMA9_up, MACD+ +2
+2026-12-09T10:28:54.2940388Z 
+2026-12-09T10:28:54.2940474Z   ACTIVE BUY SIGNALS: 20
+2026-12-09T10:28:54.2940768Z     AVAXUSDT: entry=5.731 TP=5.9032954 SL=5.6739504 R:R=3.0 | Narrative: recovering
+2026-12-09T10:28:54.2941156Z     BTCUSDT: entry=48515.92 TP=49992.899 SL=47997.292 R:R=2.9 | Narrative: recovering
+2026-12-09T10:28:54.2941535Z     SOLUSDT: entry=60.43 TP=62.221641 SL=59.768319 R:R=2.7 | Narrative: recovering
+2026-12-09T10:28:54.2941921Z     EDENUSDT: entry=0.10699 TP=0.14015012 SL=0.0981473 R:R=3.8 | Narrative: recovering
+2026-12-09T10:28:54.2942297Z     MSTRBUSDT: entry=66.57 TP=70.458028 SL=65.47497 R:R=3.5 | Narrative: recovering
+2026-12-09T10:28:54.2942639Z     INITUSDT: entry=0.14076 TP=0.16303595 SL=0.13481975 R:R=3.8
+2026-12-09T10:28:54.2942983Z     FFUSDT: entry=0.06319 TP=0.07390957 SL=0.06033145 R:R=3.8 | Narrative: recovering
+2026-12-09T10:28:54.2943343Z     LTCUSDT: entry=35.52 TP=36.667189 SL=35.154836 R:R=3.1 | Narrative: recovering
+2026-12-09T10:28:54.2943705Z     SUIUSDT: entry=0.5935 TP=0.61464272 SL=0.58685798 R:R=3.2 | Narrative: recovering
+2026-12-09T10:28:54.2944071Z     LINKUSDT: entry=7.36 TP=7.6258688 SL=7.277346 R:R=3.2 | Narrative: recovering
+2026-12-09T10:28:54.2944443Z     ADAUSDT: entry=0.1291 TP=0.13312261 SL=0.12774518 R:R=3.0 | Narrative: recovering
+2026-12-09T10:28:54.2944789Z     BFUSDUSDT: entry=0.9997 TP=1.0002398 SL=0.99948453 R:R=2.5
+2026-12-09T10:28:54.2945120Z     UNIUSDT: entry=3.891 TP=4.0573592 SL=3.8441329 R:R=3.5 | Narrative: recovering
+2026-12-09T10:28:54.2945497Z     PORTALUSDT: entry=0.01795 TP=0.02017983 SL=0.01712284 R:R=2.7 | Narrative: recovering
+2026-12-09T10:28:54.2946024Z     XRPUSDT: entry=0.7993 TP=0.81966662 SL=0.7916885 R:R=2.7 | Narrative: recovering
+2026-12-09T10:28:54.2946405Z     HYPEUSDT: entry=60.84 TP=63.055058 SL=60.026503 R:R=2.7 | Narrative: recovering
+2026-12-09T10:28:54.2946781Z     XAUTUSDT: entry=3762.44 TP=3800.8165 SL=3747.3554 R:R=2.5 | Narrative: recovering
+2026-12-09T10:28:54.2947161Z     TRXUSDT: entry=0.2702 TP=0.27189319 SL=0.26953745 R:R=2.6 | Narrative: recovering
+2026-12-09T10:28:54.2947565Z     SOXSBUSDT: entry=56.74 TP=59.797657 SL=55.546353 R:R=2.6 | Narrative: recovering
+2026-12-09T10:28:54.2947959Z     FDUSDUSDT: entry=0.9962 TP=0.99727065 SL=0.9957726 R:R=2.5 | Narrative: recovering
+2026-12-09T10:28:54.2948393Z 
+2026-12-09T10:28:54.2948900Z   Saved to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/incubator/agents/claude_code_01/data/gainer_scores_latest.json
+2026-12-09T10:28:54.3034455Z ##[group]Run python incubator/agents/claude_code_01/gainer_data_pipeline.py
+2026-12-09T10:28:54.3034902Z [36;1mpython incubator/agents/claude_code_01/gainer_data_pipeline.py[0m
+2026-12-09T10:28:54.3064395Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:28:54.3064600Z env:
+2026-12-09T10:28:54.3064824Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:28:54.3065183Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T10:28:54.3065526Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:28:54.3065834Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:28:54.3066132Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:28:54.3066443Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T10:28:54.3066711Z ##[endgroup]
+2026-12-09T10:29:40.8846968Z 
+2026-12-09T10:29:40.8847503Z ============================================================
+2026-12-09T10:29:40.8848549Z GAINER DATA PIPELINE — 2026-12-09 10:28 UTC
+2026-12-09T10:29:40.8848936Z ============================================================
+2026-12-09T10:29:40.8849214Z 
+2026-12-09T10:29:40.8849328Z [1] Top 24h Gainers from Binance...
+2026-12-09T10:29:40.8849800Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/ticker/24hr
+2026-12-09T10:29:40.8850386Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/ticker/24hr
+2026-12-09T10:29:40.8850904Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/ticker/24hr
+2026-12-09T10:29:40.8851507Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/ticker/24hr
+2026-12-09T10:29:40.8852093Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/ticker/24hr
+2026-12-09T10:29:40.8852552Z    Found 30 gainers
+2026-12-09T10:29:40.8852809Z    EDENUSDT: +69.0%
+2026-12-09T10:29:40.8853154Z    CREAMUSDT: +65.4%
+2026-12-09T10:29:40.8853424Z    PORTALUSDT: +37.9%
+2026-12-09T10:29:40.8853686Z    KATUSDT: +37.3%
+2026-12-09T10:29:40.8853941Z    FFUSDT: +30.4%
+2026-12-09T10:29:40.8854074Z 
+2026-12-09T10:29:40.8854180Z [2] Screening for early-warning signals...
+2026-12-09T10:29:40.8854576Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=EDENUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8855096Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=EDENUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8855635Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=EDENUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8856176Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=EDENUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8856675Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=EDENUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8857277Z    HIGH SCORE EDENUSDT: 0.75 — RSI14=70>50, RSI7=77>50, RSI2=100>50, RSI14_rising, Above_SMA20
+2026-12-09T10:29:40.8857816Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=CREAMUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8858914Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=CREAMUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8859443Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=CREAMUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8859942Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=CREAMUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8860461Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=CREAMUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8861051Z    HIGH SCORE CREAMUSDT: 0.92 — RSI14=78>50, RSI7=88>50, VolRatio=1.9, RSI2=100>50, RSI14_rising, Above_SMA20
+2026-12-09T10:29:40.8861549Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=PORTALUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8862355Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=PORTALUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8862901Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=PORTALUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8863435Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=PORTALUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8863956Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=PORTALUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8864499Z    HIGH SCORE PORTALUSDT: 0.75 — RSI14=79>50, RSI7=61>50, RSI2=100>50, RSI14_rising, Above_SMA20
+2026-12-09T10:29:40.8864982Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=KATUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8865489Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=KATUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8865993Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=KATUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8866496Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=KATUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8866987Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=KATUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8867507Z    HIGH SCORE KATUSDT: 0.75 — RSI14=80>50, RSI7=79>50, RSI2=100>50, RSI14_rising, Above_SMA20
+2026-12-09T10:29:40.8867970Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=FFUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8869058Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=FFUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8869839Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=FFUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8870657Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=FFUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8871484Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=FFUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8872331Z    HIGH SCORE FFUSDT: 0.75 — RSI14=84>50, RSI7=74>50, RSI2=100>50, RSI14_rising, Above_SMA20
+2026-12-09T10:29:40.8872946Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=FRHCBUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8873593Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=FRHCBUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8874362Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=FRHCBUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8874968Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=FRHCBUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8875612Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=FRHCBUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8876253Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=INITUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8876910Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=INITUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8887113Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=INITUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8888392Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=INITUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8889162Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=INITUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8889752Z    HIGH SCORE INITUSDT: 0.75 — RSI14=54>50, RSI7=54>50, RSI2=84>50, RSI14_rising, Above_SMA20
+2026-12-09T10:29:40.8890282Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=KDAUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8890810Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=KDAUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8891343Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=KDAUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8892060Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=KDAUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8892592Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=KDAUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8893093Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=OPGUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8893609Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=OPGUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8894113Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=OPGUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8894600Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=OPGUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8895084Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=OPGUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8895599Z    HIGH SCORE OPGUSDT: 0.65 — RSI14=71>50, RSI7=59>50, RSI2=100>50, Above_SMA20
+2026-12-09T10:29:40.8896054Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8896560Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8897052Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8897548Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8898195Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8898695Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=TREEUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8899205Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=TREEUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8899711Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=TREEUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8900213Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=TREEUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8900706Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=TREEUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8901247Z    HIGH SCORE TREEUSDT: 0.78 — RSI14=76>50, RSI7=76>50, VolRatio=2.2, VolSpike=2.2x, Above_SMA20
+2026-12-09T10:29:40.8901729Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=SYRUPUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8902236Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=SYRUPUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8902743Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=SYRUPUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8903243Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=SYRUPUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8903740Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=SYRUPUSDT&interval=1h&limit=50
+2026-12-09T10:29:40.8904390Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=CLVUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5847284Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=CLVUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5848477Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=CLVUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5849315Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=CLVUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5850193Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=CLVUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5851094Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=SOXSBUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5852322Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=SOXSBUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5853210Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=SOXSBUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5854052Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=SOXSBUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5854560Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=SOXSBUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5855322Z    HIGH SCORE SOXSBUSDT: 0.75 — RSI14=71>50, RSI7=63>50, RSI2=97>50, RSI14_rising, Above_SMA20
+2026-12-09T10:30:27.5855856Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=SAPIENUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5856400Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=SAPIENUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5856967Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=SAPIENUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5857483Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=SAPIENUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5858161Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=SAPIENUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5858696Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=HOOKUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5859213Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=HOOKUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5859713Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=HOOKUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5860213Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=HOOKUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5860718Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=HOOKUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5861218Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=BTTCUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5861727Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=BTTCUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5862217Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=BTTCUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5862705Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=BTTCUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5863196Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=BTTCUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5863829Z    HIGH SCORE BTTCUSDT: 1.00 — RSI14=100>50, RSI7=100>50, VolRatio=6.4, RSI2=100>50, RSI14_rising, VolSpike=6.4x, Above_SMA20
+2026-12-09T10:30:27.5864388Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=FIDAUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5864939Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=FIDAUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5865618Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=FIDAUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5866119Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=FIDAUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5866623Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=FIDAUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5867131Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=ELFUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5867639Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=ELFUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5868477Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=ELFUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5869232Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=ELFUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5869816Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=ELFUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5870411Z    HIGH SCORE ELFUSDT: 0.75 — RSI14=64>50, RSI7=89>50, RSI2=96>50, RSI14_rising, Above_SMA20
+2026-12-09T10:30:27.5870895Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=AUCTIONUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5871418Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=AUCTIONUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5871953Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=AUCTIONUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5872460Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=AUCTIONUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5872977Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=AUCTIONUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5873510Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=ALLOUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5874028Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=ALLOUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5874523Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=ALLOUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5875019Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=ALLOUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5875514Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=ALLOUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5876034Z    HIGH SCORE ALLOUSDT: 0.75 — RSI14=90>50, RSI7=84>50, RSI2=100>50, RSI14_rising, Above_SMA20
+2026-12-09T10:30:27.5876501Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=RENUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5877020Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=RENUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5877524Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=RENUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5878175Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=RENUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5878736Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=RENUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5879243Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=FLMUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5879733Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=FLMUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5880222Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=FLMUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5880719Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=FLMUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5881214Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=FLMUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5881894Z    HIGH SCORE FLMUSDT: 0.65 — RSI7=57>50, VolRatio=2.8, RSI2=100>50, RSI14_rising, VolSpike=2.8x
+2026-12-09T10:30:27.5882391Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=APPBUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5882906Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=APPBUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5883405Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=APPBUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5883900Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=APPBUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5884401Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=APPBUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5884993Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=RIFUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5885503Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=RIFUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5886013Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=RIFUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5886498Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=RIFUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5886987Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=RIFUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5887488Z    HIGH SCORE RIFUSDT: 0.70 — RSI14=66>50, RSI7=67>50, VolRatio=1.6, Above_SMA20
+2026-12-09T10:30:27.5887925Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=CATIUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5888621Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=CATIUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5889129Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=CATIUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5889638Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=CATIUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5890132Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=CATIUSDT&interval=1h&limit=50
+2026-12-09T10:30:27.5890615Z    HIGH SCORE CATIUSDT: 0.65 — RSI14=74>50, RSI7=76>50, RSI2=100>50, Above_SMA20
+2026-12-09T10:30:41.0622224Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=BANANAS31USDT&interval=1h&limit=50
+2026-12-09T10:30:41.0623237Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=BANANAS31USDT&interval=1h&limit=50
+2026-12-09T10:30:41.0624155Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=BANANAS31USDT&interval=1h&limit=50
+2026-12-09T10:30:41.0625075Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=BANANAS31USDT&interval=1h&limit=50
+2026-12-09T10:30:41.0625955Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=BANANAS31USDT&interval=1h&limit=50
+2026-12-09T10:30:41.0626606Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=MINIMAXBUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0627210Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=MINIMAXBUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0627755Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=MINIMAXBUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0628499Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=MINIMAXBUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0629026Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=MINIMAXBUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0629904Z    HIGH SCORE MINIMAXBUSDT: 0.75 — RSI14=66>50, RSI7=70>50, RSI2=100>50, RSI14_rising, Above_SMA20
+2026-12-09T10:30:41.0630441Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=LAUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0631197Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=LAUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0631734Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=LAUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0632237Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=LAUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0632724Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=LAUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0633330Z    HIGH SCORE LAUSDT: 1.00 — RSI14=72>50, RSI7=95>50, VolRatio=2.4, RSI2=100>50, RSI14_rising, VolSpike=2.4x, Above_SMA20
+2026-12-09T10:30:41.0633854Z   [WARN] Geo-blocked (HTTP 451): https://api.binance.com/api/v3/klines?symbol=BMTUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0634482Z   [WARN] Geo-blocked (HTTP 451): https://api1.binance.com/api/v3/klines?symbol=BMTUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0634986Z   [WARN] Geo-blocked (HTTP 451): https://api2.binance.com/api/v3/klines?symbol=BMTUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0635494Z   [WARN] Geo-blocked (HTTP 451): https://api3.binance.com/api/v3/klines?symbol=BMTUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0635982Z   [WARN] Geo-blocked (HTTP 451): https://api4.binance.com/api/v3/klines?symbol=BMTUSDT&interval=1h&limit=50
+2026-12-09T10:30:41.0636268Z 
+2026-12-09T10:30:41.0636358Z [3] Top scored symbols (score >= 0.5):
+2026-12-09T10:30:41.0636674Z    BTTCUSDT     Score:1.00  RSI14:100.0  RSI7:100.0  Vol:  6.4x  24h:  +9.7%
+2026-12-09T10:30:41.0637023Z    LAUSDT       Score:1.00  RSI14: 72.2  RSI7: 95.5  Vol:  2.4x  24h:  +7.3%
+2026-12-09T10:30:41.0637355Z    CREAMUSDT    Score:0.92  RSI14: 78.3  RSI7: 88.5  Vol:  1.9x  24h: +65.4%
+2026-12-09T10:30:41.0637680Z    TREEUSDT     Score:0.78  RSI14: 76.3  RSI7: 75.6  Vol:  2.2x  24h: +14.4%
+2026-12-09T10:30:41.0638115Z    EDENUSDT     Score:0.75  RSI14: 69.8  RSI7: 77.1  Vol:  0.6x  24h: +69.0%
+2026-12-09T10:30:41.0638477Z    PORTALUSDT   Score:0.75  RSI14: 79.1  RSI7: 60.7  Vol:  0.1x  24h: +37.9%
+2026-12-09T10:30:41.0638807Z    KATUSDT      Score:0.75  RSI14: 80.0  RSI7: 78.9  Vol:  0.5x  24h: +37.3%
+2026-12-09T10:30:41.0639135Z    FFUSDT       Score:0.75  RSI14: 84.5  RSI7: 73.9  Vol:  0.5x  24h: +30.4%
+2026-12-09T10:30:41.0639546Z    INITUSDT     Score:0.75  RSI14: 54.3  RSI7: 54.3  Vol:  1.1x  24h: +18.1%
+2026-12-09T10:30:41.0639886Z    SOXSBUSDT    Score:0.75  RSI14: 71.1  RSI7: 63.5  Vol:  0.3x  24h: +13.7%
+2026-12-09T10:30:41.0640216Z    ELFUSDT      Score:0.75  RSI14: 64.3  RSI7: 89.1  Vol:  0.5x  24h:  +8.8%
+2026-12-09T10:30:41.0640543Z    ALLOUSDT     Score:0.75  RSI14: 89.7  RSI7: 84.3  Vol:  0.8x  24h:  +8.6%
+2026-12-09T10:30:41.0640909Z    MINIMAXBUSDT Score:0.75  RSI14: 65.8  RSI7: 70.3  Vol:  0.2x  24h:  +7.4%
+2026-12-09T10:30:41.0641244Z    RIFUSDT      Score:0.70  RSI14: 66.2  RSI7: 66.7  Vol:  1.6x  24h:  +8.0%
+2026-12-09T10:30:41.0641579Z    OPGUSDT      Score:0.65  RSI14: 71.1  RSI7: 59.2  Vol:  0.5x  24h: +15.3%
+2026-12-09T10:30:41.0641918Z    FLMUSDT      Score:0.65  RSI14: 38.2  RSI7: 57.1  Vol:  2.8x  24h:  +8.4%
+2026-12-09T10:30:41.0642241Z    CATIUSDT     Score:0.65  RSI14: 74.5  RSI7: 75.6  Vol:  0.8x  24h:  +7.9%
+2026-12-09T10:30:41.0642573Z    AUCTIONUSDT  Score:0.57  RSI14: 66.6  RSI7: 33.6  Vol:  0.1x  24h:  +8.7%
+2026-12-09T10:30:41.0642907Z    SYRUPUSDT    Score:0.53  RSI14: 81.3  RSI7: 67.2  Vol:  0.7x  24h: +14.2%
+2026-12-09T10:30:41.0643243Z    FIDAUSDT     Score:0.53  RSI14: 63.7  RSI7: 66.2  Vol:  1.4x  24h:  +9.4%
+2026-12-09T10:30:41.0643590Z    BANANAS31USDT Score:0.53  RSI14: 76.6  RSI7: 77.9  Vol:  0.6x  24h:  +7.7%
+2026-12-09T10:30:41.0643810Z 
+2026-12-09T10:30:41.0644215Z    Saved to: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/incubator/agents/claude_code_01/data/gainer_pipeline_latest.json
+2026-12-09T10:30:41.0645085Z    History: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/incubator/agents/claude_code_01/data/gainer_scan_20261209_1030.json
+2026-12-09T10:30:41.0645761Z    High-score candidates: 17
+2026-12-09T10:30:41.0645901Z 
+2026-12-09T10:30:41.0645987Z ============================================================
+2026-12-09T10:30:41.0646235Z PIPELINE COMPLETE
+2026-12-09T10:30:41.0646433Z ============================================================
+2026-12-09T10:30:41.0757236Z ##[group]Run python3 << 'PYEOF'
+2026-12-09T10:30:41.0757652Z [36;1mpython3 << 'PYEOF'[0m
+2026-12-09T10:30:41.0758168Z [36;1mimport json, sys[0m
+2026-12-09T10:30:41.0758464Z [36;1mtry:[0m
+2026-12-09T10:30:41.0758998Z [36;1m    picks = json.load(open('incubator/agents/claude_code_01/data/gainer_scores_latest.json'))[0m
+2026-12-09T10:30:41.0759581Z [36;1mexcept Exception as e:[0m
+2026-12-09T10:30:41.0760042Z [36;1m    print(f"::warning::Cannot read gainer_scores_latest.json: {e}")[0m
+2026-12-09T10:30:41.0760529Z [36;1m    sys.exit(0)[0m
+2026-12-09T10:30:41.0760924Z [36;1mrequired_keys = ['pf', 'sharpe', 'n', 'wr', 'oos_pf'][0m
+2026-12-09T10:30:41.0761365Z [36;1mmissing_any = False[0m
+2026-12-09T10:30:41.0761704Z [36;1mfor i, p in enumerate(picks):[0m
+2026-12-09T10:30:41.0762134Z [36;1m    missing = [k for k in required_keys if k not in p][0m
+2026-12-09T10:30:41.0762562Z [36;1m    if missing:[0m
+2026-12-09T10:30:41.0762922Z [36;1m        missing_any = True[0m
+2026-12-09T10:30:41.0763444Z [36;1m        print(f"::warning::Gainer pick {i} missing proof-protocol keys: {missing}")[0m
+2026-12-09T10:30:41.0763980Z [36;1mif missing_any:[0m
+2026-12-09T10:30:41.0764507Z [36;1m    print("::warning::Proof-protocol metadata incomplete — candidates not money-ready")[0m
+2026-12-09T10:30:41.0765264Z [36;1melse:[0m
+2026-12-09T10:30:41.0765639Z [36;1m    print("Proof-protocol metadata present on all picks")[0m
+2026-12-09T10:30:41.0766078Z [36;1mPYEOF[0m
+2026-12-09T10:30:41.0807709Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:30:41.0808213Z env:
+2026-12-09T10:30:41.0808564Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:30:41.0809158Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T10:30:41.0809734Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:30:41.0810262Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:30:41.0810763Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:30:41.0811254Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T10:30:41.0811700Z ##[endgroup]
+2026-12-09T10:30:41.1048577Z ##[warning]Gainer pick 0 missing proof-protocol keys: ['pf', 'sharpe', 'wr', 'oos_pf']
+2026-12-09T10:30:41.1054976Z ##[warning]Gainer pick 1 missing proof-protocol keys: ['pf', 'sharpe', 'n', 'wr', 'oos_pf']
+2026-12-09T10:30:41.1056199Z ##[warning]Gainer pick 2 missing proof-protocol keys: ['pf', 'sharpe', 'wr', 'oos_pf']
+2026-12-09T10:30:41.1057330Z ##[warning]Gainer pick 3 missing proof-protocol keys: ['pf', 'sharpe', 'wr', 'oos_pf']
+2026-12-09T10:30:41.1058680Z ##[warning]Gainer pick 4 missing proof-protocol keys: ['pf', 'sharpe', 'n', 'wr', 'oos_pf']
+2026-12-09T10:30:41.1059891Z ##[warning]Gainer pick 5 missing proof-protocol keys: ['pf', 'sharpe', 'n', 'wr', 'oos_pf']
+2026-12-09T10:30:41.1061158Z ##[warning]Proof-protocol metadata incomplete — candidates not money-ready
+2026-12-09T10:30:41.1096828Z ##[group]Run git config user.name "Gainer Predictor"
+2026-12-09T10:30:41.1097148Z [36;1mgit config user.name "Gainer Predictor"[0m
+2026-12-09T10:30:41.1097417Z [36;1mgit config user.email "predictor@bot"[0m
+2026-12-09T10:30:41.1097692Z [36;1mgit add incubator/agents/claude_code_01/data/[0m
+2026-12-09T10:30:41.1098336Z [36;1mgit diff --cached --quiet || git commit -m "Gainer scan $(date -u '+%Y-%m-%d %H:%M UTC') [skip ci]"[0m
+2026-12-09T10:30:41.1098723Z [36;1mfor i in 1 2 3; do[0m
+2026-12-09T10:30:41.1098962Z [36;1m  bash .github/scripts/safe_push.sh && break[0m
+2026-12-09T10:30:41.1099242Z [36;1m  echo "Push attempt $i failed, retrying..."[0m
+2026-12-09T10:30:41.1099498Z [36;1m  sleep 5[0m
+2026-12-09T10:30:41.1099834Z [36;1mdone[0m
+2026-12-09T10:30:41.1125635Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:30:41.1125845Z env:
+2026-12-09T10:30:41.1126075Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:30:41.1126460Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T10:30:41.1126805Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:30:41.1127106Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:30:41.1127412Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T10:30:41.1127722Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T10:30:41.1128108Z ##[endgroup]
+2026-12-09T10:30:41.8405782Z [main 7dfc9ab4] Gainer scan 2026-12-09 10:30 UTC [skip ci]
+2026-12-09T10:30:41.8406192Z  3 files changed, 3247 insertions(+), 2035 deletions(-)
+2026-12-09T10:30:41.8406731Z  create mode 100644 incubator/agents/claude_code_01/data/gainer_scan_20261209_1030.json
+2026-12-09T10:30:41.8717237Z   (shallow repo — deepening history for pull/rebase)
+2026-12-09T10:30:45.7813692Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:30:45.7814281Z  * branch                main       -> FETCH_HEAD
+2026-12-09T10:30:45.7814756Z    bee6fd458..7b112dd40  main       -> origin/main
+2026-12-09T10:30:45.7894700Z === Push attempt 1/8 (budget 270s) ===
+2026-12-09T10:30:48.3733780Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:30:48.3734297Z  * branch                main       -> FETCH_HEAD
+2026-12-09T10:30:48.3734551Z Rebasing (1/1)
+2026-12-09T10:30:48.3734784Z Successfully rebased and updated refs/heads/main.
+2026-12-09T10:30:50.6846898Z remote: 
+2026-12-09T10:30:50.6847757Z remote: GitHub found 164 vulnerabilities on eltonaguiar/findtorontoevents_antigravity.ca's default branch (2 critical, 51 high, 72 moderate, 39 low). To find out more, visit:        
+2026-12-09T10:30:50.6848716Z remote:      https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/security/dependabot        
+2026-12-09T10:30:50.6849221Z remote: 
+2026-12-09T10:30:50.6849650Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:30:50.6850223Z    7b112dd40..2a8339ff2  HEAD -> main
+2026-12-09T10:30:50.6852310Z Pushed successfully on attempt 1
+2026-12-09T10:30:50.6930914Z Post job cleanup.
+2026-12-09T10:30:50.7982998Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca --files-from manifest.txt --use-compress-program zstdmt
+2026-12-09T10:30:51.6584212Z Sent 29691921 of 29691921 (100.0%), 39.9 MBs/sec
+2026-12-09T10:30:51.8049472Z Cache saved with key: Linux-pip-gainer-predictor-py312-v1
+2026-12-09T10:30:51.8196598Z Post job cleanup.
+2026-12-09T10:30:51.9225777Z Post job cleanup.
+2026-12-09T10:30:51.9916327Z [command]/usr/bin/git version
+2026-12-09T10:30:51.9956191Z git version 2.56.1
+2026-12-09T10:30:51.9983968Z Temporarily overriding HOME='/home/runner/work/_temp/93e02779-18ab-4efc-85b9-c8c6b3822404' before making global git config changes
+2026-12-09T10:30:51.9984994Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T10:30:51.9987849Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:30:52.0015926Z Removing SSH command configuration
+2026-12-09T10:30:52.0020739Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T10:30:52.0050843Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T10:30:52.0350124Z Removing HTTP extra header
+2026-12-09T10:30:52.0354888Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T10:30:52.0385784Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T10:30:52.0678386Z Removing includeIf entries pointing to credentials config files
+2026-12-09T10:30:52.0683895Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T10:30:52.0707406Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T10:30:52.0708407Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T10:30:52.0708923Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T10:30:52.0709276Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T10:30:52.0714122Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T10:30:52.0734099Z /home/runner/work/_temp/git-credentials-5cf070b8-347c-49bb-bd59-758b16a2e7b4.config
+2026-12-09T10:30:52.0742262Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-5cf070b8\-347c\-49bb\-bd59\-758b16a2e7b4\.config
+2026-12-09T10:30:52.0770914Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T10:30:52.0791623Z /home/runner/work/_temp/git-credentials-5cf070b8-347c-49bb-bd59-758b16a2e7b4.config
+2026-12-09T10:30:52.0797843Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-5cf070b8\-347c\-49bb\-bd59\-758b16a2e7b4\.config
+2026-12-09T10:30:52.0825720Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T10:30:52.0845278Z /github/runner_temp/git-credentials-5cf070b8-347c-49bb-bd59-758b16a2e7b4.config
+2026-12-09T10:30:52.0851829Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-5cf070b8\-347c\-49bb\-bd59\-758b16a2e7b4\.config
+2026-12-09T10:30:52.0880555Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T10:30:52.0899760Z /github/runner_temp/git-credentials-5cf070b8-347c-49bb-bd59-758b16a2e7b4.config
+2026-12-09T10:30:52.0906513Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5cf070b8\-347c\-49bb\-bd59\-758b16a2e7b4\.config
+2026-12-09T10:30:52.0935135Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T10:30:52.1228337Z Removing credentials config '/home/runner/work/_temp/git-credentials-5cf070b8-347c-49bb-bd59-758b16a2e7b4.config'
+2026-12-09T10:30:52.1370649Z Cleaning up orphan processes

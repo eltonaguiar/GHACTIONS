@@ -1,0 +1,708 @@
+2026-12-09T12:47:42.6440830Z Current runner version: '2.338.2'
+2026-12-09T12:47:42.6468266Z ##[group]Runner Image Provisioner
+2026-12-09T12:47:42.6469058Z Hosted Compute Agent
+2026-12-09T12:47:42.6469627Z Version: 20261111.635
+2026-12-09T12:47:42.6470160Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T12:47:42.6470874Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T12:47:42.6471452Z Worker ID: {e2288f3b-37b8-4818-8c51-ee55956c509b}
+2026-12-09T12:47:42.6472130Z Region: westus3
+2026-12-09T12:47:42.6472619Z Cloud: Azure
+2026-12-09T12:47:42.6473077Z ##[endgroup]
+2026-12-09T12:47:42.6474319Z ##[group]Operating System
+2026-12-09T12:47:42.6474868Z Ubuntu
+2026-12-09T12:47:42.6475385Z 26.04.1
+2026-12-09T12:47:42.6475879Z LTS
+2026-12-09T12:47:42.6476653Z ##[endgroup]
+2026-12-09T12:47:42.6477168Z ##[group]Runner Image
+2026-12-09T12:47:42.6477902Z Image: ubuntu-26.04
+2026-12-09T12:47:42.6478543Z Version: 20261129.15.1
+2026-12-09T12:47:42.6479684Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T12:47:42.6480999Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T12:47:42.6481815Z ##[endgroup]
+2026-12-09T12:47:42.6482828Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T12:47:42.6485123Z Contents: write
+2026-12-09T12:47:42.6485665Z Metadata: read
+2026-12-09T12:47:42.6486469Z ##[endgroup]
+2026-12-09T12:47:42.6488396Z Secret source: Actions
+2026-12-09T12:47:42.6489443Z Cache mode: write
+2026-12-09T12:47:42.6490051Z Prepare workflow directory
+2026-12-09T12:47:42.6937004Z Prepare all required actions
+2026-12-09T12:47:42.6994783Z Getting action download info
+2026-12-09T12:47:43.0763541Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T12:47:43.1434663Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T12:47:43.3100446Z Complete job name: signal-engine
+2026-12-09T12:47:43.3846195Z ##[group]Run actions/checkout@v7
+2026-12-09T12:47:43.3847162Z with:
+2026-12-09T12:47:43.3847800Z   token: ***
+2026-12-09T12:47:43.3848205Z   fetch-depth: 1
+2026-12-09T12:47:43.3848711Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:47:43.3849321Z   ssh-strict: true
+2026-12-09T12:47:43.3849723Z   ssh-user: git
+2026-12-09T12:47:43.3850144Z   persist-credentials: true
+2026-12-09T12:47:43.3850594Z   clean: true
+2026-12-09T12:47:43.3851017Z   sparse-checkout-cone-mode: true
+2026-12-09T12:47:43.3851516Z   fetch-tags: false
+2026-12-09T12:47:43.3851936Z   show-progress: true
+2026-12-09T12:47:43.3852373Z   lfs: false
+2026-12-09T12:47:43.3852768Z   submodules: false
+2026-12-09T12:47:43.3853199Z   set-safe-directory: true
+2026-12-09T12:47:43.3853675Z   allow-unsafe-pr-checkout: false
+2026-12-09T12:47:43.3854302Z env:
+2026-12-09T12:47:43.3854723Z   AUDIT_DB_PASS: ***
+2026-12-09T12:47:43.3855136Z ##[endgroup]
+2026-12-09T12:47:43.5841409Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:47:43.5844166Z ##[group]Getting Git version info
+2026-12-09T12:47:43.5845725Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:47:43.5848176Z [command]/usr/bin/git version
+2026-12-09T12:47:43.5849000Z git version 2.56.1
+2026-12-09T12:47:43.5856525Z ##[endgroup]
+2026-12-09T12:47:43.5865625Z Temporarily overriding HOME='/home/runner/work/_temp/c728f6aa-6eac-4a29-9a56-ef4868249097' before making global git config changes
+2026-12-09T12:47:43.5867981Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:47:43.5870500Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:47:43.5949243Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:47:43.5951154Z ##[group]Determining repository object format
+2026-12-09T12:47:43.5952447Z ##[endgroup]
+2026-12-09T12:47:43.5953396Z ##[group]Initializing the repository
+2026-12-09T12:47:43.5956633Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:47:43.6060644Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T12:47:43.6062348Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T12:47:43.6063901Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T12:47:43.6065123Z hint: call:
+2026-12-09T12:47:43.6065868Z hint:
+2026-12-09T12:47:43.6067038Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T12:47:43.6068054Z hint:
+2026-12-09T12:47:43.6069047Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T12:47:43.6070598Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T12:47:43.6071918Z hint:
+2026-12-09T12:47:43.6072709Z hint: 	git branch -m <name>
+2026-12-09T12:47:43.6073581Z hint:
+2026-12-09T12:47:43.6074668Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T12:47:43.6077006Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T12:47:43.6080466Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:47:43.6121529Z ##[endgroup]
+2026-12-09T12:47:43.6122784Z ##[group]Disabling automatic garbage collection
+2026-12-09T12:47:43.6124176Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T12:47:43.6154691Z ##[endgroup]
+2026-12-09T12:47:43.6155423Z ##[group]Setting up auth
+2026-12-09T12:47:43.6155943Z Removing SSH command configuration
+2026-12-09T12:47:43.6159544Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:47:43.6186814Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:47:43.6510140Z Removing HTTP extra header
+2026-12-09T12:47:43.6515149Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:47:43.6543890Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:47:43.6780959Z Removing includeIf entries pointing to credentials config files
+2026-12-09T12:47:43.6787484Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:47:43.6828637Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:47:43.7079552Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-38e2afac-99c8-4fe6-9f15-373281a9852a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T12:47:43.7118578Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-38e2afac-99c8-4fe6-9f15-373281a9852a.config
+2026-12-09T12:47:43.7149317Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-38e2afac-99c8-4fe6-9f15-373281a9852a.config
+2026-12-09T12:47:43.7181773Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-38e2afac-99c8-4fe6-9f15-373281a9852a.config
+2026-12-09T12:47:43.7225326Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-38e2afac-99c8-4fe6-9f15-373281a9852a.config
+2026-12-09T12:47:43.7244768Z ##[endgroup]
+2026-12-09T12:47:43.7246439Z ##[group]Fetching the repository
+2026-12-09T12:47:43.7250334Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fe706f441365de262093a24645d4370cbc384299:refs/remotes/origin/main
+2026-12-09T12:48:07.5806099Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:48:07.5807092Z  * [new ref]           fe706f441365de262093a24645d4370cbc384299 -> origin/main
+2026-12-09T12:48:07.5813331Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T12:48:07.5837792Z   origin/main
+2026-12-09T12:48:07.5844086Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T12:48:07.5864152Z fe706f441365de262093a24645d4370cbc384299
+2026-12-09T12:48:07.5867621Z ##[endgroup]
+2026-12-09T12:48:07.5868187Z ##[group]Determining the checkout info
+2026-12-09T12:48:07.5868827Z ##[endgroup]
+2026-12-09T12:48:07.5871435Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T12:48:07.5912539Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T12:48:07.5937219Z ##[group]Checking out the ref
+2026-12-09T12:48:07.5940811Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T12:48:08.6496839Z Updating files:  20% (10975/53276)
+2026-12-09T12:48:08.7056947Z Updating files:  21% (11188/53276)
+2026-12-09T12:48:08.7589455Z Updating files:  22% (11721/53276)
+2026-12-09T12:48:08.8237130Z Updating files:  23% (12254/53276)
+2026-12-09T12:48:08.8711155Z Updating files:  24% (12787/53276)
+2026-12-09T12:48:08.9761484Z Updating files:  25% (13319/53276)
+2026-12-09T12:48:09.0817769Z Updating files:  26% (13852/53276)
+2026-12-09T12:48:09.1082879Z Updating files:  27% (14385/53276)
+2026-12-09T12:48:09.3349420Z Updating files:  28% (14918/53276)
+2026-12-09T12:48:09.5956525Z Updating files:  29% (15451/53276)
+2026-12-09T12:48:09.6259373Z Updating files:  30% (15983/53276)
+2026-12-09T12:48:09.8045366Z Updating files:  30% (15996/53276)
+2026-12-09T12:48:09.8596817Z Updating files:  31% (16516/53276)
+2026-12-09T12:48:09.9404481Z Updating files:  32% (17049/53276)
+2026-12-09T12:48:09.9691301Z Updating files:  33% (17582/53276)
+2026-12-09T12:48:10.1143070Z Updating files:  34% (18114/53276)
+2026-12-09T12:48:10.3967221Z Updating files:  35% (18647/53276)
+2026-12-09T12:48:10.4290593Z Updating files:  36% (19180/53276)
+2026-12-09T12:48:10.4604016Z Updating files:  37% (19713/53276)
+2026-12-09T12:48:10.4998183Z Updating files:  38% (20245/53276)
+2026-12-09T12:48:10.5368236Z Updating files:  39% (20778/53276)
+2026-12-09T12:48:10.5783152Z Updating files:  40% (21311/53276)
+2026-12-09T12:48:10.5943893Z Updating files:  41% (21844/53276)
+2026-12-09T12:48:10.6105062Z Updating files:  42% (22376/53276)
+2026-12-09T12:48:10.6246165Z Updating files:  43% (22909/53276)
+2026-12-09T12:48:10.6714444Z Updating files:  43% (23055/53276)
+2026-12-09T12:48:10.7292727Z Updating files:  44% (23442/53276)
+2026-12-09T12:48:10.7712999Z Updating files:  45% (23975/53276)
+2026-12-09T12:48:10.8017428Z Updating files:  46% (24507/53276)
+2026-12-09T12:48:10.8345186Z Updating files:  47% (25040/53276)
+2026-12-09T12:48:10.8683418Z Updating files:  48% (25573/53276)
+2026-12-09T12:48:10.9004729Z Updating files:  49% (26106/53276)
+2026-12-09T12:48:10.9349510Z Updating files:  50% (26638/53276)
+2026-12-09T12:48:10.9675452Z Updating files:  51% (27171/53276)
+2026-12-09T12:48:11.0009364Z Updating files:  52% (27704/53276)
+2026-12-09T12:48:11.0344016Z Updating files:  53% (28237/53276)
+2026-12-09T12:48:11.0682090Z Updating files:  54% (28770/53276)
+2026-12-09T12:48:11.1027593Z Updating files:  55% (29302/53276)
+2026-12-09T12:48:11.1373520Z Updating files:  56% (29835/53276)
+2026-12-09T12:48:11.1718926Z Updating files:  57% (30368/53276)
+2026-12-09T12:48:11.2045114Z Updating files:  58% (30901/53276)
+2026-12-09T12:48:11.2376378Z Updating files:  59% (31433/53276)
+2026-12-09T12:48:11.2684124Z Updating files:  60% (31966/53276)
+2026-12-09T12:48:11.3025953Z Updating files:  61% (32499/53276)
+2026-12-09T12:48:11.3370045Z Updating files:  62% (33032/53276)
+2026-12-09T12:48:11.3691751Z Updating files:  63% (33564/53276)
+2026-12-09T12:48:11.3917591Z Updating files:  64% (34097/53276)
+2026-12-09T12:48:11.4964225Z Updating files:  65% (34630/53276)
+2026-12-09T12:48:11.7137336Z Updating files:  66% (35163/53276)
+2026-12-09T12:48:11.7502484Z Updating files:  66% (35410/53276)
+2026-12-09T12:48:11.7964805Z Updating files:  67% (35695/53276)
+2026-12-09T12:48:11.8363126Z Updating files:  68% (36228/53276)
+2026-12-09T12:48:11.8721717Z Updating files:  69% (36761/53276)
+2026-12-09T12:48:11.9038468Z Updating files:  70% (37294/53276)
+2026-12-09T12:48:11.9235866Z Updating files:  71% (37826/53276)
+2026-12-09T12:48:11.9387358Z Updating files:  72% (38359/53276)
+2026-12-09T12:48:11.9534910Z Updating files:  73% (38892/53276)
+2026-12-09T12:48:11.9683297Z Updating files:  74% (39425/53276)
+2026-12-09T12:48:11.9825327Z Updating files:  75% (39957/53276)
+2026-12-09T12:48:12.0183501Z Updating files:  76% (40490/53276)
+2026-12-09T12:48:12.0627049Z Updating files:  77% (41023/53276)
+2026-12-09T12:48:12.1030533Z Updating files:  78% (41556/53276)
+2026-12-09T12:48:12.1287336Z Updating files:  79% (42089/53276)
+2026-12-09T12:48:12.1584389Z Updating files:  80% (42621/53276)
+2026-12-09T12:48:12.1808077Z Updating files:  81% (43154/53276)
+2026-12-09T12:48:12.2018609Z Updating files:  82% (43687/53276)
+2026-12-09T12:48:12.2225634Z Updating files:  83% (44220/53276)
+2026-12-09T12:48:12.2419704Z Updating files:  84% (44752/53276)
+2026-12-09T12:48:12.2609495Z Updating files:  85% (45285/53276)
+2026-12-09T12:48:12.3121351Z Updating files:  86% (45818/53276)
+2026-12-09T12:48:12.3260209Z Updating files:  87% (46351/53276)
+2026-12-09T12:48:12.3612953Z Updating files:  88% (46883/53276)
+2026-12-09T12:48:12.3943902Z Updating files:  89% (47416/53276)
+2026-12-09T12:48:12.4207642Z Updating files:  90% (47949/53276)
+2026-12-09T12:48:12.4460927Z Updating files:  91% (48482/53276)
+2026-12-09T12:48:12.4749813Z Updating files:  92% (49014/53276)
+2026-12-09T12:48:12.5114650Z Updating files:  93% (49547/53276)
+2026-12-09T12:48:12.5827361Z Updating files:  94% (50080/53276)
+2026-12-09T12:48:12.6135473Z Updating files:  95% (50613/53276)
+2026-12-09T12:48:12.6245071Z Updating files:  96% (51145/53276)
+2026-12-09T12:48:12.6466674Z Updating files:  96% (51331/53276)
+2026-12-09T12:48:12.6755878Z Updating files:  97% (51678/53276)
+2026-12-09T12:48:12.7042323Z Updating files:  98% (52211/53276)
+2026-12-09T12:48:12.8183038Z Updating files:  99% (52744/53276)
+2026-12-09T12:48:12.8183502Z Updating files: 100% (53276/53276)
+2026-12-09T12:48:12.8183921Z Updating files: 100% (53276/53276), done.
+2026-12-09T12:48:12.8579039Z Switched to a new branch 'main'
+2026-12-09T12:48:12.8579501Z branch 'main' set up to track 'origin/main'.
+2026-12-09T12:48:12.8705359Z ##[endgroup]
+2026-12-09T12:48:12.8742911Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T12:48:12.8766535Z fe706f441365de262093a24645d4370cbc384299
+2026-12-09T12:48:12.9183139Z ##[group]Run actions/setup-python@v7
+2026-12-09T12:48:12.9183414Z with:
+2026-12-09T12:48:12.9183613Z   update-environment: true
+2026-12-09T12:48:12.9183838Z   python-version: 3.12
+2026-12-09T12:48:12.9184038Z   cache: pip
+2026-12-09T12:48:12.9184291Z   cache-dependency-path: crypto_signal_engine/requirements.txt
+2026-12-09T12:48:12.9184586Z   check-latest: false
+2026-12-09T12:48:12.9186728Z   token: ***
+2026-12-09T12:48:12.9187013Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T12:48:12.9187362Z   allow-prereleases: false
+2026-12-09T12:48:12.9187582Z   freethreaded: false
+2026-12-09T12:48:12.9187779Z env:
+2026-12-09T12:48:12.9187975Z   AUDIT_DB_PASS: ***
+2026-12-09T12:48:12.9188171Z ##[endgroup]
+2026-12-09T12:48:13.0156844Z ##[group]Installed versions
+2026-12-09T12:48:13.0228070Z Successfully set up CPython (3.12.16)
+2026-12-09T12:48:13.0228694Z ##[endgroup]
+2026-12-09T12:48:13.0760938Z [command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+2026-12-09T12:48:13.3430928Z /home/runner/.cache/pip
+2026-12-09T12:48:13.5781129Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-d46ac5ce51545a3464a6a05860f6578f70970680dadfc9c149853361fa09d503
+2026-12-09T12:48:14.8173208Z Received 41943040 of 369552763 (11.3%), 40.0 MBs/sec
+2026-12-09T12:48:15.8176865Z Received 213909504 of 369552763 (57.9%), 102.0 MBs/sec
+2026-12-09T12:48:16.7470986Z Received 369552763 of 369552763 (100.0%), 120.3 MBs/sec
+2026-12-09T12:48:16.7471751Z Cache Size: ~352 MB (369552763 B)
+2026-12-09T12:48:16.7529884Z [command]/usr/bin/tar -xf /home/runner/work/_temp/38d4399e-7334-4775-a9a7-a599e7c64954/cache.tzst -P -C /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca --use-compress-program unzstd
+2026-12-09T12:48:17.1542497Z Cache restored successfully
+2026-12-09T12:48:17.1687500Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-d46ac5ce51545a3464a6a05860f6578f70970680dadfc9c149853361fa09d503
+2026-12-09T12:48:17.2021665Z ##[group]Run pip install -r crypto_signal_engine/requirements.txt
+2026-12-09T12:48:17.2022153Z [36;1mpip install -r crypto_signal_engine/requirements.txt[0m
+2026-12-09T12:48:17.2059042Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:48:17.2059290Z env:
+2026-12-09T12:48:17.2059684Z   AUDIT_DB_PASS: ***
+2026-12-09T12:48:17.2059959Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:48:17.2060339Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:48:17.2060709Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:48:17.2061034Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:48:17.2061356Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:48:17.2061675Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:48:17.2061961Z ##[endgroup]
+2026-12-09T12:48:17.9575617Z Collecting pandas>=2.0 (from -r crypto_signal_engine/requirements.txt (line 1))
+2026-12-09T12:48:17.9588746Z   Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-09T12:48:18.2187286Z Collecting numpy>=1.24 (from -r crypto_signal_engine/requirements.txt (line 2))
+2026-12-09T12:48:18.2198762Z   Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-09T12:48:18.4216614Z Collecting scikit-learn>=1.9.1 (from -r crypto_signal_engine/requirements.txt (line 3))
+2026-12-09T12:48:18.4227607Z   Using cached scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+2026-12-09T12:48:18.4632149Z Collecting xgboost>=2.0 (from -r crypto_signal_engine/requirements.txt (line 4))
+2026-12-09T12:48:18.4642779Z   Using cached xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl.metadata (2.0 kB)
+2026-12-09T12:48:18.6653225Z Collecting lightgbm>=4.7.0 (from -r crypto_signal_engine/requirements.txt (line 5))
+2026-12-09T12:48:18.6664218Z   Using cached lightgbm-4.7.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+2026-12-09T12:48:18.8694598Z Collecting scipy>=1.11 (from -r crypto_signal_engine/requirements.txt (line 6))
+2026-12-09T12:48:18.8706087Z   Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-09T12:48:19.0327805Z Collecting requests>=2.31 (from -r crypto_signal_engine/requirements.txt (line 7))
+2026-12-09T12:48:19.0338682Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-09T12:48:19.1733367Z Collecting python-dateutil>=2.9.0 (from pandas>=2.0->-r crypto_signal_engine/requirements.txt (line 1))
+2026-12-09T12:48:19.1743755Z   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-09T12:48:19.1980460Z Collecting joblib>=1.4.0 (from scikit-learn>=1.9.1->-r crypto_signal_engine/requirements.txt (line 3))
+2026-12-09T12:48:19.1990348Z   Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+2026-12-09T12:48:19.2291639Z Collecting narwhals>=2.0.1 (from scikit-learn>=1.9.1->-r crypto_signal_engine/requirements.txt (line 3))
+2026-12-09T12:48:19.2303163Z   Using cached narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+2026-12-09T12:48:19.2416667Z Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.9.1->-r crypto_signal_engine/requirements.txt (line 3))
+2026-12-09T12:48:19.2425710Z   Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+2026-12-09T12:48:19.2783544Z Collecting nvidia-nccl-cu13 (from xgboost>=2.0->-r crypto_signal_engine/requirements.txt (line 4))
+2026-12-09T12:48:19.2793560Z   Using cached nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl.metadata (2.1 kB)
+2026-12-09T12:48:19.3840012Z Collecting charset_normalizer<4,>=2 (from requests>=2.31->-r crypto_signal_engine/requirements.txt (line 7))
+2026-12-09T12:48:19.3853402Z   Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-09T12:48:19.4100533Z Collecting idna<4,>=2.5 (from requests>=2.31->-r crypto_signal_engine/requirements.txt (line 7))
+2026-12-09T12:48:19.4110514Z   Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T12:48:19.4399659Z Collecting urllib3<3,>=1.26 (from requests>=2.31->-r crypto_signal_engine/requirements.txt (line 7))
+2026-12-09T12:48:19.4410149Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T12:48:19.4615285Z Collecting certifi>=2023.5.7 (from requests>=2.31->-r crypto_signal_engine/requirements.txt (line 7))
+2026-12-09T12:48:19.4625110Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T12:48:19.4861881Z Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=1.9.1->-r crypto_signal_engine/requirements.txt (line 3))
+2026-12-09T12:48:19.4871879Z   Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-12-09T12:48:19.5340994Z Collecting tzdata (from python-dateutil>=2.9.0->pandas>=2.0->-r crypto_signal_engine/requirements.txt (line 1))
+2026-12-09T12:48:19.5351299Z   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-09T12:48:19.5380452Z Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+2026-12-09T12:48:19.5425378Z Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+2026-12-09T12:48:19.5479532Z Using cached scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.2 MB)
+2026-12-09T12:48:19.5514832Z Using cached xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl (57.6 MB)
+2026-12-09T12:48:19.5687396Z Using cached lightgbm-4.7.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.5 MB)
+2026-12-09T12:48:19.5706040Z Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-09T12:48:19.5811514Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-09T12:48:19.5819545Z Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-09T12:48:19.5828034Z Using cached idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T12:48:19.5835955Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T12:48:19.5844181Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T12:48:19.5852496Z Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+2026-12-09T12:48:19.5861263Z Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-12-09T12:48:19.5869106Z Using cached narwhals-2.31.0-py3-none-any.whl (510 kB)
+2026-12-09T12:48:19.5878357Z Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-09T12:48:19.5886327Z Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+2026-12-09T12:48:19.5894413Z Using cached nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl (206.6 MB)
+2026-12-09T12:48:19.6456680Z Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-09T12:48:20.0361705Z Installing collected packages: urllib3, tzdata, threadpoolctl, nvidia-nccl-cu13, numpy, narwhals, idna, cloudpickle, charset_normalizer, certifi, scipy, requests, python-dateutil, joblib, xgboost, scikit-learn, pandas, lightgbm
+2026-12-09T12:48:33.7398246Z 
+2026-12-09T12:48:33.7417165Z Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 idna-3.21 joblib-1.6.0 lightgbm-4.7.0 narwhals-2.31.0 numpy-2.5.5 nvidia-nccl-cu13-2.32.7 pandas-3.1.2 python-dateutil-4.0.0 requests-2.34.2 scikit-learn-1.9.1 scipy-1.18.1 threadpoolctl-3.8.0 tzdata-2026.6 urllib3-2.8.0 xgboost-3.4.1
+2026-12-09T12:48:33.8759509Z ##[group]Run if [ "schedule" = "workflow_dispatch" ]; then
+2026-12-09T12:48:33.8760052Z [36;1mif [ "schedule" = "workflow_dispatch" ]; then[0m
+2026-12-09T12:48:33.8760442Z [36;1m  echo "mode=" >> $GITHUB_OUTPUT[0m
+2026-12-09T12:48:33.8760831Z [36;1melif [ "$(date -u +%H)" = "02" ] && [ "$(date -u +%M)" -ge "40" ] && [ "$(date -u +%M)" -lt "45" ]; then[0m
+2026-12-09T12:48:33.8761227Z [36;1m  echo "mode=retrain" >> $GITHUB_OUTPUT[0m
+2026-12-09T12:48:33.8761492Z [36;1melse[0m
+2026-12-09T12:48:33.8761699Z [36;1m  echo "mode=scan" >> $GITHUB_OUTPUT[0m
+2026-12-09T12:48:33.8761966Z [36;1mfi[0m
+2026-12-09T12:48:33.8792408Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:48:33.8792752Z env:
+2026-12-09T12:48:33.8793338Z   AUDIT_DB_PASS: ***
+2026-12-09T12:48:33.8793661Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:48:33.8794044Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:48:33.8794470Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:48:33.8794798Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:48:33.8795125Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:48:33.8795453Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:48:33.8795735Z ##[endgroup]
+2026-12-09T12:48:33.9396436Z ##[group]Run python -m crypto_signal_engine --mode scan
+2026-12-09T12:48:33.9396867Z [36;1mpython -m crypto_signal_engine --mode scan[0m
+2026-12-09T12:48:33.9426302Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:48:33.9426570Z env:
+2026-12-09T12:48:33.9426923Z   AUDIT_DB_PASS: ***
+2026-12-09T12:48:33.9427204Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:48:33.9427592Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:48:33.9427955Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:48:33.9428288Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:48:33.9428614Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:48:33.9428937Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:48:33.9429213Z ##[endgroup]
+2026-12-09T12:48:36.4508456Z 2026-12-09 12:48:36,450 [INFO] ============================================================
+2026-12-09T12:48:36.4509456Z 2026-12-09 12:48:36,450 [INFO] CRYPTO SIGNAL ENGINE — SCAN MODE
+2026-12-09T12:48:36.4509931Z 2026-12-09 12:48:36,450 [INFO] Timestamp: 2026-12-09 07:48:36 EST
+2026-12-09T12:48:36.4510394Z 2026-12-09 12:48:36,450 [INFO] ============================================================
+2026-12-09T12:48:38.0976679Z 2026-12-09 12:48:38,097 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:38.9116823Z 2026-12-09 12:48:38,911 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:39.3881515Z 2026-12-09 12:48:39,387 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:39.8902893Z 2026-12-09 12:48:39,889 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:40.3524415Z 2026-12-09 12:48:40,352 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:41.0141855Z 2026-12-09 12:48:41,013 [INFO] fetch_klines(BTCUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:48:41.0513767Z 2026-12-09 12:48:41,051 [INFO] Source binance_fapi_funding:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:41.7946663Z 2026-12-09 12:48:41,794 [INFO] Source bybit_funding is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:41.9506359Z 2026-12-09 12:48:41,950 [INFO] fetch_funding_rate(BTCUSDT) = -0.000015 from okx_funding
+2026-12-09T12:48:41.9637437Z 2026-12-09 12:48:41,962 [INFO]   BTCUSDT: no signal (prob=30.72%, guards not met)
+2026-12-09T12:48:41.9777385Z 2026-12-09 12:48:41,977 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:42.7443192Z 2026-12-09 12:48:42,744 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:43.1907484Z 2026-12-09 12:48:43,190 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:43.7505128Z 2026-12-09 12:48:43,750 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:44.2125159Z 2026-12-09 12:48:44,212 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:44.8869901Z 2026-12-09 12:48:44,886 [INFO] fetch_klines(ETHUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:48:44.9030298Z 2026-12-09 12:48:44,902 [INFO] Source binance_fapi_funding:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:44.9149675Z 2026-12-09 12:48:44,914 [INFO] Source bybit_funding is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:45.0667144Z 2026-12-09 12:48:45,066 [INFO] fetch_funding_rate(ETHUSDT) = -0.000018 from okx_funding
+2026-12-09T12:48:45.0777168Z 2026-12-09 12:48:45,077 [INFO] PICK: LONG ETHUSDT @ $1465.73 (conf=46.2%, TP=$1530.84, SL=$1441.31)
+2026-12-09T12:48:45.0913259Z 2026-12-09 12:48:45,091 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:45.8590841Z 2026-12-09 12:48:45,858 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:46.3194486Z 2026-12-09 12:48:46,319 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:46.7685874Z 2026-12-09 12:48:46,768 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:47.2328292Z 2026-12-09 12:48:47,232 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:47.7889714Z 2026-12-09 12:48:47,788 [INFO] fetch_klines(BNBUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:48:47.8045944Z 2026-12-09 12:48:47,804 [INFO] Source binance_fapi_funding:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:47.8381736Z 2026-12-09 12:48:47,837 [INFO] Source bybit_funding is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:47.9854533Z 2026-12-09 12:48:47,984 [INFO] fetch_funding_rate(BNBUSDT) = -0.000036 from okx_funding
+2026-12-09T12:48:48.0036889Z 2026-12-09 12:48:48,002 [INFO]   BNBUSDT: no signal (prob=37.77%, guards not met)
+2026-12-09T12:48:48.4422033Z 2026-12-09 12:48:48,441 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:48.4539244Z 2026-12-09 12:48:48,453 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:48.8975646Z 2026-12-09 12:48:48,897 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:49.3497971Z 2026-12-09 12:48:49,349 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:49.8087477Z 2026-12-09 12:48:49,808 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:50.4733707Z 2026-12-09 12:48:50,473 [INFO] fetch_klines(BTCUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:48:50.7120977Z 2026-12-09 12:48:50,711 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:50.7431168Z 2026-12-09 12:48:50,742 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:51.1932134Z 2026-12-09 12:48:51,192 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:51.6598955Z 2026-12-09 12:48:51,659 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:52.1210040Z 2026-12-09 12:48:52,120 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:52.7865145Z 2026-12-09 12:48:52,786 [INFO] fetch_klines(ETHUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:48:53.0105563Z 2026-12-09 12:48:53,010 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:53.0461957Z 2026-12-09 12:48:53,045 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:53.5048500Z 2026-12-09 12:48:53,504 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:53.9690502Z 2026-12-09 12:48:53,968 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:54.4127882Z 2026-12-09 12:48:54,412 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:54.9740078Z 2026-12-09 12:48:54,973 [INFO] fetch_klines(SOLUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:48:55.1959842Z 2026-12-09 12:48:55,195 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:55.2287042Z 2026-12-09 12:48:55,228 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:55.6714716Z 2026-12-09 12:48:55,671 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:56.1121279Z 2026-12-09 12:48:56,111 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:56.5535483Z 2026-12-09 12:48:56,553 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:57.1249927Z 2026-12-09 12:48:57,124 [INFO] fetch_klines(BNBUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:48:57.3547098Z 2026-12-09 12:48:57,354 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:57.3669692Z 2026-12-09 12:48:57,366 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:57.8097103Z 2026-12-09 12:48:57,809 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:58.2759207Z 2026-12-09 12:48:58,275 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:58.7275937Z 2026-12-09 12:48:58,727 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:59.2810671Z 2026-12-09 12:48:59,280 [INFO] fetch_klines(XRPUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:48:59.5064226Z 2026-12-09 12:48:59,506 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:59.5163192Z 2026-12-09 12:48:59,516 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:48:59.9741027Z 2026-12-09 12:48:59,973 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:00.4371331Z 2026-12-09 12:49:00,436 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:00.8783632Z 2026-12-09 12:49:00,878 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:01.4425050Z 2026-12-09 12:49:01,442 [INFO] fetch_klines(DOGEUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:01.6702518Z 2026-12-09 12:49:01,669 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:01.6869862Z 2026-12-09 12:49:01,686 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:02.1300176Z 2026-12-09 12:49:02,129 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:02.5766746Z 2026-12-09 12:49:02,576 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:03.0177524Z 2026-12-09 12:49:03,017 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:03.5712336Z 2026-12-09 12:49:03,570 [INFO] fetch_klines(ADAUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:03.7943362Z 2026-12-09 12:49:03,794 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:03.8042898Z 2026-12-09 12:49:03,804 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:04.2474034Z 2026-12-09 12:49:04,247 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:04.7156630Z 2026-12-09 12:49:04,715 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:05.1754621Z 2026-12-09 12:49:05,175 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:05.7313936Z 2026-12-09 12:49:05,731 [INFO] fetch_klines(AVAXUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:05.9554921Z 2026-12-09 12:49:05,955 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:05.9657009Z 2026-12-09 12:49:05,965 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:06.4261872Z 2026-12-09 12:49:06,425 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:06.8768239Z 2026-12-09 12:49:06,876 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:07.3221634Z 2026-12-09 12:49:07,321 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:07.8945268Z 2026-12-09 12:49:07,894 [INFO] fetch_klines(TRXUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:08.1439842Z 2026-12-09 12:49:08,143 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:08.1893216Z 2026-12-09 12:49:08,189 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:08.6609110Z 2026-12-09 12:49:08,660 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:09.1431984Z 2026-12-09 12:49:09,142 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:09.6213149Z 2026-12-09 12:49:09,620 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:10.1765034Z 2026-12-09 12:49:10,176 [INFO] fetch_klines(TAOUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:10.3986389Z 2026-12-09 12:49:10,398 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:10.4107640Z 2026-12-09 12:49:10,410 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:10.8540913Z 2026-12-09 12:49:10,853 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:11.3468123Z 2026-12-09 12:49:11,346 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:11.8051028Z 2026-12-09 12:49:11,804 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:12.3579952Z 2026-12-09 12:49:12,357 [INFO] fetch_klines(LINKUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:12.5843896Z 2026-12-09 12:49:12,584 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:12.5984380Z 2026-12-09 12:49:12,598 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:13.0422479Z 2026-12-09 12:49:13,041 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:13.4853661Z 2026-12-09 12:49:13,485 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:13.9360298Z 2026-12-09 12:49:13,935 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:14.4900056Z 2026-12-09 12:49:14,489 [INFO] fetch_klines(RENDERUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:14.7113782Z 2026-12-09 12:49:14,711 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:14.7212554Z 2026-12-09 12:49:14,721 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:15.2107014Z 2026-12-09 12:49:15,210 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:15.6581099Z 2026-12-09 12:49:15,657 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:16.1027348Z 2026-12-09 12:49:16,102 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:16.6642035Z 2026-12-09 12:49:16,663 [INFO] fetch_klines(NEARUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:16.8902346Z 2026-12-09 12:49:16,889 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:16.8996643Z 2026-12-09 12:49:16,899 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:17.3407811Z 2026-12-09 12:49:17,340 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:17.7831984Z 2026-12-09 12:49:17,782 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:18.2251589Z 2026-12-09 12:49:18,224 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:18.7805819Z 2026-12-09 12:49:18,780 [INFO] fetch_klines(SHIBUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:19.0204426Z 2026-12-09 12:49:19,020 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:19.0302572Z 2026-12-09 12:49:19,030 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:19.4710242Z 2026-12-09 12:49:19,470 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:19.9215653Z 2026-12-09 12:49:19,921 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:20.3632657Z 2026-12-09 12:49:20,362 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:20.9173415Z 2026-12-09 12:49:20,917 [INFO] fetch_klines(INJUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:21.1391703Z 2026-12-09 12:49:21,138 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:21.1481183Z 2026-12-09 12:49:21,147 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:21.6154958Z 2026-12-09 12:49:21,615 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:22.0661719Z 2026-12-09 12:49:22,065 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:22.5457032Z 2026-12-09 12:49:22,545 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:23.1101740Z 2026-12-09 12:49:23,109 [INFO] fetch_klines(SUIUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:23.3317684Z 2026-12-09 12:49:23,331 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:23.3419590Z 2026-12-09 12:49:23,341 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:23.8204006Z 2026-12-09 12:49:23,820 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:24.2615299Z 2026-12-09 12:49:24,261 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:24.7209875Z 2026-12-09 12:49:24,720 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:25.2735865Z 2026-12-09 12:49:25,273 [INFO] fetch_klines(ARBUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:25.5003979Z 2026-12-09 12:49:25,500 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:25.5176009Z 2026-12-09 12:49:25,517 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:25.9614199Z 2026-12-09 12:49:25,961 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:26.4256054Z 2026-12-09 12:49:26,425 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:26.8947596Z 2026-12-09 12:49:26,894 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:27.4509663Z 2026-12-09 12:49:27,450 [INFO] fetch_klines(OPUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:27.6788888Z 2026-12-09 12:49:27,678 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:27.6921337Z 2026-12-09 12:49:27,691 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:28.1677238Z 2026-12-09 12:49:28,167 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:28.6127655Z 2026-12-09 12:49:28,612 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:29.0755983Z 2026-12-09 12:49:29,075 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:29.6303289Z 2026-12-09 12:49:29,630 [INFO] fetch_klines(SEIUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:29.8533689Z 2026-12-09 12:49:29,853 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:29.8878242Z 2026-12-09 12:49:29,887 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:30.3459131Z 2026-12-09 12:49:30,345 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:30.8125300Z 2026-12-09 12:49:30,812 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:31.2563222Z 2026-12-09 12:49:31,255 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:31.8175963Z 2026-12-09 12:49:31,817 [INFO] fetch_klines(DYDXUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:32.0397165Z 2026-12-09 12:49:32,039 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:32.0732744Z 2026-12-09 12:49:32,073 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:32.5448287Z 2026-12-09 12:49:32,544 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:32.9909607Z 2026-12-09 12:49:32,990 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:33.4508737Z 2026-12-09 12:49:33,450 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:34.0320993Z 2026-12-09 12:49:34,031 [INFO] fetch_klines(APEUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:34.2543616Z 2026-12-09 12:49:34,254 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:34.2650006Z 2026-12-09 12:49:34,264 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:34.7242945Z 2026-12-09 12:49:34,724 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:35.1717741Z 2026-12-09 12:49:35,171 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:35.6513146Z 2026-12-09 12:49:35,651 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:36.2271147Z 2026-12-09 12:49:36,226 [INFO] fetch_klines(ALGOUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:36.4490397Z 2026-12-09 12:49:36,448 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:36.4646544Z 2026-12-09 12:49:36,464 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:36.9105302Z 2026-12-09 12:49:36,910 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:37.3537079Z 2026-12-09 12:49:37,353 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:37.8003693Z 2026-12-09 12:49:37,800 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:38.3571857Z 2026-12-09 12:49:38,356 [INFO] fetch_klines(HBARUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:38.5791602Z 2026-12-09 12:49:38,578 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:38.6087502Z 2026-12-09 12:49:38,608 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:39.0549999Z 2026-12-09 12:49:39,054 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:39.5136668Z 2026-12-09 12:49:39,513 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:39.9580162Z 2026-12-09 12:49:39,957 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:40.5713162Z 2026-12-09 12:49:40,571 [INFO] fetch_klines(WLDUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:40.8138112Z 2026-12-09 12:49:40,813 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:40.8292781Z 2026-12-09 12:49:40,829 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:41.2899896Z 2026-12-09 12:49:41,289 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:41.7548202Z 2026-12-09 12:49:41,754 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:42.2129375Z 2026-12-09 12:49:42,212 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:42.7745542Z 2026-12-09 12:49:42,774 [INFO] fetch_klines(STRKUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:43.0177235Z 2026-12-09 12:49:43,017 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:43.0674544Z 2026-12-09 12:49:43,067 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:43.5276020Z 2026-12-09 12:49:43,527 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:43.9896672Z 2026-12-09 12:49:43,989 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:44.4341329Z 2026-12-09 12:49:44,433 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:44.9984310Z 2026-12-09 12:49:44,998 [INFO] fetch_klines(ZROUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:45.2216067Z 2026-12-09 12:49:45,221 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:45.2344900Z 2026-12-09 12:49:45,234 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:45.7166572Z 2026-12-09 12:49:45,716 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:46.1569532Z 2026-12-09 12:49:46,156 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:46.6143695Z 2026-12-09 12:49:46,614 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:47.1713365Z 2026-12-09 12:49:47,171 [INFO] fetch_klines(ZKUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:47.3928345Z 2026-12-09 12:49:47,392 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:47.4230077Z 2026-12-09 12:49:47,422 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:47.8675779Z 2026-12-09 12:49:47,867 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:48.3148246Z 2026-12-09 12:49:48,314 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:48.7738260Z 2026-12-09 12:49:48,773 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:49.3271118Z 2026-12-09 12:49:49,326 [INFO] fetch_klines(AAVEUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:49.5495950Z 2026-12-09 12:49:49,549 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:49.5723266Z 2026-12-09 12:49:49,572 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:50.0159164Z 2026-12-09 12:49:50,015 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:50.4583631Z 2026-12-09 12:49:50,458 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:50.9108149Z 2026-12-09 12:49:50,910 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:51.4889641Z 2026-12-09 12:49:51,488 [INFO] fetch_klines(CHZUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:51.7148620Z 2026-12-09 12:49:51,714 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:51.7241922Z 2026-12-09 12:49:51,723 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:52.1817352Z 2026-12-09 12:49:52,181 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:52.6394679Z 2026-12-09 12:49:52,639 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:53.0987765Z 2026-12-09 12:49:53,098 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:53.6515373Z 2026-12-09 12:49:53,651 [INFO] fetch_klines(ETCUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:53.8757583Z 2026-12-09 12:49:53,875 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:53.8858571Z 2026-12-09 12:49:53,885 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:54.3298805Z 2026-12-09 12:49:54,329 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:54.7757138Z 2026-12-09 12:49:54,775 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:55.2238696Z 2026-12-09 12:49:55,223 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:55.7821148Z 2026-12-09 12:49:55,781 [INFO] fetch_klines(WUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:56.0039121Z 2026-12-09 12:49:56,003 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:56.0322690Z 2026-12-09 12:49:56,032 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:56.4752966Z 2026-12-09 12:49:56,474 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:56.9222214Z 2026-12-09 12:49:56,921 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:57.3642643Z 2026-12-09 12:49:57,363 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:57.9177633Z 2026-12-09 12:49:57,917 [INFO] fetch_klines(JTOUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:49:58.1391592Z 2026-12-09 12:49:58,138 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:58.1712051Z 2026-12-09 12:49:58,170 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:58.6126532Z 2026-12-09 12:49:58,612 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:59.0623628Z 2026-12-09 12:49:59,062 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:49:59.5101704Z 2026-12-09 12:49:59,509 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:00.0669263Z 2026-12-09 12:50:00,066 [INFO] fetch_klines(FETUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:50:00.2881482Z 2026-12-09 12:50:00,287 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:00.2975349Z 2026-12-09 12:50:00,297 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:00.7580420Z 2026-12-09 12:50:00,757 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:01.2037204Z 2026-12-09 12:50:01,203 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:01.6495055Z 2026-12-09 12:50:01,649 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:02.6307147Z 2026-12-09 12:50:02,630 [INFO] fetch_klines(TIAUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:50:02.8525677Z 2026-12-09 12:50:02,852 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:02.8615147Z 2026-12-09 12:50:02,861 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:03.3025858Z 2026-12-09 12:50:03,302 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:03.7755309Z 2026-12-09 12:50:03,775 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:04.2210972Z 2026-12-09 12:50:04,220 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:04.7895256Z 2026-12-09 12:50:04,788 [INFO] fetch_klines(HYPEUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:50:05.0187131Z 2026-12-09 12:50:05,018 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:05.0333601Z 2026-12-09 12:50:05,033 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:06.6058377Z 2026-12-09 12:50:06,605 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:07.0479924Z 2026-12-09 12:50:07,047 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:07.4896073Z 2026-12-09 12:50:07,489 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:08.0430145Z 2026-12-09 12:50:08,042 [INFO] fetch_klines(XLMUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:50:08.2716733Z 2026-12-09 12:50:08,271 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:08.2811696Z 2026-12-09 12:50:08,280 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:08.7222296Z 2026-12-09 12:50:08,721 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:09.1660281Z 2026-12-09 12:50:09,165 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:09.6079268Z 2026-12-09 12:50:09,607 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:10.7098380Z 2026-12-09 12:50:10,709 [INFO] fetch_klines(KASUSDT,1h,250): 250 bars from kucoin_klines
+2026-12-09T12:50:10.9316425Z 2026-12-09 12:50:10,931 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:10.9405619Z 2026-12-09 12:50:10,940 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:11.3828485Z 2026-12-09 12:50:11,382 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:11.8504192Z 2026-12-09 12:50:11,850 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:12.3121696Z 2026-12-09 12:50:12,311 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:12.8749848Z 2026-12-09 12:50:12,874 [INFO] fetch_klines(ONDOUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:50:13.0972147Z 2026-12-09 12:50:13,096 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:13.1080024Z 2026-12-09 12:50:13,107 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:13.5542077Z 2026-12-09 12:50:13,553 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:13.9994164Z 2026-12-09 12:50:13,999 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:14.4432896Z 2026-12-09 12:50:14,442 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:14.9979613Z 2026-12-09 12:50:14,997 [INFO] fetch_klines(ICPUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:50:15.2236111Z 2026-12-09 12:50:15,223 [INFO] Source binance_fapi_klines:fapi is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:15.2697583Z 2026-12-09 12:50:15,269 [INFO] Source binance_spot_klines:api is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:15.7125303Z 2026-12-09 12:50:15,712 [INFO] Source binance_spot_klines:api1 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:16.1526476Z 2026-12-09 12:50:16,152 [INFO] Source binance_spot_klines:api2 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:16.5943439Z 2026-12-09 12:50:16,594 [INFO] Source binance_spot_klines:api3 is geo-blocked — skipping (no breaker record)
+2026-12-09T12:50:17.1508538Z 2026-12-09 12:50:17,150 [INFO] fetch_klines(LTCUSDT,1h,250): 250 bars from binance_spot_klines:data-api
+2026-12-09T12:50:17.3823437Z 2026-12-09 12:50:17,382 [INFO] Scan complete: 1 new picks, 1 total active
+2026-12-09T12:50:17.6058294Z ##[group]Run python crypto_signal_engine/audit_push.py 2>&1 || echo "Signal Engine audit push failed (non-fatal)"
+2026-12-09T12:50:17.6058936Z [36;1mpython crypto_signal_engine/audit_push.py 2>&1 || echo "Signal Engine audit push failed (non-fatal)"[0m
+2026-12-09T12:50:17.6087805Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:50:17.6088071Z env:
+2026-12-09T12:50:17.6088410Z   AUDIT_DB_PASS: ***
+2026-12-09T12:50:17.6088674Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:50:17.6089048Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:50:17.6089404Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:50:17.6089732Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:50:17.6090046Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:50:17.6090537Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:50:17.6091015Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:50:17.6091408Z ##[endgroup]
+2026-12-09T12:50:18.8977189Z 2026-12-09 12:50:18,897 [INFO] SignalEngine: 0/1 picks pushed to audit trail
+2026-12-09T12:50:18.9143964Z ##[group]Run git config user.name "Signal Engine Bot"
+2026-12-09T12:50:18.9144337Z [36;1mgit config user.name "Signal Engine Bot"[0m
+2026-12-09T12:50:18.9144651Z [36;1mgit config user.email "bot@findtorontoevents.ca"[0m
+2026-12-09T12:50:18.9145010Z [36;1mgit add -f crypto_signal_engine/data/*.json 2>/dev/null || true[0m
+2026-12-09T12:50:18.9145358Z [36;1mgit add data/audit_trail.db 2>/dev/null || true[0m
+2026-12-09T12:50:18.9145723Z [36;1mgit add -f crypto_signal_engine/data/models/*.json 2>/dev/null || true[0m
+2026-12-09T12:50:18.9146132Z [36;1mgit add -f crypto_signal_engine/data/models/*.txt 2>/dev/null || true[0m
+2026-12-09T12:50:18.9146693Z [36;1mif git diff --staged --quiet; then[0m
+2026-12-09T12:50:18.9146955Z [36;1m  echo "No changes to commit"[0m
+2026-12-09T12:50:18.9147188Z [36;1melse[0m
+2026-12-09T12:50:18.9147403Z [36;1m  ACTIVE=$(python3 -c "[0m
+2026-12-09T12:50:18.9147657Z [36;1mimport json, os[0m
+2026-12-09T12:50:18.9147958Z [36;1mp = 'crypto_signal_engine/data/active_picks.json'[0m
+2026-12-09T12:50:18.9148286Z [36;1md = json.load(open(p)) if os.path.exists(p) else [][0m
+2026-12-09T12:50:18.9148572Z [36;1mprint(len(d))[0m
+2026-12-09T12:50:18.9148787Z [36;1m" 2>/dev/null || echo "0")[0m
+2026-12-09T12:50:18.9149178Z [36;1m  git commit -m "Signal Engine scan [$(date -u '+%Y-%m-%d %H:%M UTC')] ${ACTIVE} active picks [skip ci]"[0m
+2026-12-09T12:50:18.9149552Z [36;1m  for i in 1 2 3; do[0m
+2026-12-09T12:50:18.9149810Z [36;1m    bash .github/scripts/safe_push.sh && break[0m
+2026-12-09T12:50:18.9150111Z [36;1m    echo "Push attempt $i failed, retrying in 5s..."[0m
+2026-12-09T12:50:18.9150393Z [36;1m    sleep 5[0m
+2026-12-09T12:50:18.9150588Z [36;1m  done[0m
+2026-12-09T12:50:18.9150777Z [36;1mfi[0m
+2026-12-09T12:50:18.9180274Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:50:18.9180521Z env:
+2026-12-09T12:50:18.9180805Z   AUDIT_DB_PASS: ***
+2026-12-09T12:50:18.9181083Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:50:18.9181468Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-09T12:50:18.9181827Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:50:18.9182153Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:50:18.9182495Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-09T12:50:18.9182820Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-09T12:50:18.9183096Z ##[endgroup]
+2026-12-09T12:50:19.6123169Z [main 9f571df3] Signal Engine scan [2026-12-09 12:50 UTC] 1 active picks [skip ci]
+2026-12-09T12:50:19.6124091Z  4 files changed, 46 insertions(+), 46 deletions(-)
+2026-12-09T12:50:19.6453145Z   (shallow repo — deepening history for pull/rebase)
+2026-12-09T12:50:22.4703863Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:50:22.4704279Z  * branch                main       -> FETCH_HEAD
+2026-12-09T12:50:22.4704596Z    fe706f441..84c01c5c1  main       -> origin/main
+2026-12-09T12:50:22.4786587Z === Push attempt 1/8 (budget 270s) ===
+2026-12-09T12:50:24.8617756Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:50:24.8618279Z  * branch                main       -> FETCH_HEAD
+2026-12-09T12:50:24.8618641Z Rebasing (1/1)
+2026-12-09T12:50:24.8618948Z Successfully rebased and updated refs/heads/main.
+2026-12-09T12:50:27.3720786Z remote: 
+2026-12-09T12:50:27.3721503Z remote: GitHub found 164 vulnerabilities on eltonaguiar/findtorontoevents_antigravity.ca's default branch (2 critical, 51 high, 72 moderate, 39 low). To find out more, visit:        
+2026-12-09T12:50:27.3722318Z remote:      https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/security/dependabot        
+2026-12-09T12:50:27.3723402Z remote: 
+2026-12-09T12:50:27.3723814Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:50:27.3724358Z    84c01c5c1..6d263b94c  HEAD -> main
+2026-12-09T12:50:27.3726006Z Pushed successfully on attempt 1
+2026-12-09T12:50:27.3831728Z Post job cleanup.
+2026-12-09T12:50:27.4791616Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-d46ac5ce51545a3464a6a05860f6578f70970680dadfc9c149853361fa09d503, not saving cache.
+2026-12-09T12:50:27.4920916Z Post job cleanup.
+2026-12-09T12:50:27.5645730Z [command]/usr/bin/git version
+2026-12-09T12:50:27.5689169Z git version 2.56.1
+2026-12-09T12:50:27.5717345Z Temporarily overriding HOME='/home/runner/work/_temp/da273789-f81c-4688-a7bc-17ee859841eb' before making global git config changes
+2026-12-09T12:50:27.5718485Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:50:27.5721887Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:50:27.5753546Z Removing SSH command configuration
+2026-12-09T12:50:27.5758772Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:50:27.5789883Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:50:27.6097479Z Removing HTTP extra header
+2026-12-09T12:50:27.6101555Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:50:27.6136873Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:50:27.6451620Z Removing includeIf entries pointing to credentials config files
+2026-12-09T12:50:27.6455161Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:50:27.6482818Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T12:50:27.6483923Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T12:50:27.6484685Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T12:50:27.6485203Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T12:50:27.6491601Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T12:50:27.6515921Z /home/runner/work/_temp/git-credentials-38e2afac-99c8-4fe6-9f15-373281a9852a.config
+2026-12-09T12:50:27.6525087Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-38e2afac\-99c8\-4fe6\-9f15\-373281a9852a\.config
+2026-12-09T12:50:27.6561666Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T12:50:27.6585749Z /home/runner/work/_temp/git-credentials-38e2afac-99c8-4fe6-9f15-373281a9852a.config
+2026-12-09T12:50:27.6593784Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-38e2afac\-99c8\-4fe6\-9f15\-373281a9852a\.config
+2026-12-09T12:50:27.6633276Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T12:50:27.6655338Z /github/runner_temp/git-credentials-38e2afac-99c8-4fe6-9f15-373281a9852a.config
+2026-12-09T12:50:27.6662783Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-38e2afac\-99c8\-4fe6\-9f15\-373281a9852a\.config
+2026-12-09T12:50:27.6695018Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T12:50:27.6717674Z /github/runner_temp/git-credentials-38e2afac-99c8-4fe6-9f15-373281a9852a.config
+2026-12-09T12:50:27.6725714Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-38e2afac\-99c8\-4fe6\-9f15\-373281a9852a\.config
+2026-12-09T12:50:27.6759554Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:50:27.7084861Z Removing credentials config '/home/runner/work/_temp/git-credentials-38e2afac-99c8-4fe6-9f15-373281a9852a.config'
+2026-12-09T12:50:27.7233760Z Cleaning up orphan processes

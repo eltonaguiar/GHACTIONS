@@ -1,0 +1,110 @@
+2026-12-08T11:22:57.1889981Z Current runner version: '2.338.2'
+2026-12-08T11:22:57.1915901Z ##[group]Runner Image Provisioner
+2026-12-08T11:22:57.1916912Z Hosted Compute Agent
+2026-12-08T11:22:57.1917625Z Version: 20261111.635
+2026-12-08T11:22:57.1918349Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T11:22:57.1919187Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T11:22:57.1919916Z Worker ID: {4b8f502c-fbbe-407a-bc83-1deb1319d363}
+2026-12-08T11:22:57.1920633Z Region: westus3
+2026-12-08T11:22:57.1921231Z Cloud: Azure
+2026-12-08T11:22:57.1922022Z ##[endgroup]
+2026-12-08T11:22:57.1923524Z ##[group]Operating System
+2026-12-08T11:22:57.1924273Z Ubuntu
+2026-12-08T11:22:57.1924806Z 26.04.1
+2026-12-08T11:22:57.1925355Z LTS
+2026-12-08T11:22:57.1925934Z ##[endgroup]
+2026-12-08T11:22:57.1926510Z ##[group]Runner Image
+2026-12-08T11:22:57.1927213Z Image: ubuntu-26.04
+2026-12-08T11:22:57.1927802Z Version: 20261129.15.1
+2026-12-08T11:22:57.1929123Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-08T11:22:57.1930737Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-08T11:22:57.1931940Z ##[endgroup]
+2026-12-08T11:22:57.1933315Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T11:22:57.1935412Z Contents: read
+2026-12-08T11:22:57.1936045Z Metadata: read
+2026-12-08T11:22:57.1936699Z Packages: read
+2026-12-08T11:22:57.1937295Z ##[endgroup]
+2026-12-08T11:22:57.1939468Z Secret source: Actions
+2026-12-08T11:22:57.1940567Z Cache mode: write
+2026-12-08T11:22:57.1941285Z Prepare workflow directory
+2026-12-08T11:22:57.2290746Z Prepare all required actions
+2026-12-08T11:22:57.2463576Z Complete job name: finnhub-data
+2026-12-08T11:22:57.3613152Z ##[group]Run curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/smart_money.php?action=schema" | python3 -c "
+2026-12-08T11:22:57.3615040Z [36;1mcurl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/smart_money.php?action=schema" | python3 -c "[0m
+2026-12-08T11:22:57.3616387Z [36;1mimport sys, json[0m
+2026-12-08T11:22:57.3617111Z [36;1mtry:[0m
+2026-12-08T11:22:57.3617698Z [36;1m    d = json.load(sys.stdin)[0m
+2026-12-08T11:22:57.3618538Z [36;1m    print('Schema:', 'OK' if d.get('ok') else d.get('error','unknown'))[0m
+2026-12-08T11:22:57.3619547Z [36;1mexcept: print('Schema: response parse error')[0m
+2026-12-08T11:22:57.3620393Z [36;1m" || echo "Schema: request failed (may already exist)"[0m
+2026-12-08T11:22:57.4067483Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:22:57.4068601Z ##[endgroup]
+2026-12-08T11:22:57.8409851Z Schema: OK
+2026-12-08T11:22:57.8547414Z ##[group]Run echo "Fetching Finnhub analyst ratings for 12 stocks..."
+2026-12-08T11:22:57.8548422Z [36;1mecho "Fetching Finnhub analyst ratings for 12 stocks..."[0m
+2026-12-08T11:22:57.8550107Z [36;1mRESULT=$(curl -s --retry 3 --retry-all-errors --connect-timeout 10 --max-time 120 "https://findtorontoevents.ca/live-monitor/api/smart_money.php?action=fetch_analyst&key=livetrader2026" || true)[0m
+2026-12-08T11:22:57.8551940Z [36;1mif [ -z "$RESULT" ]; then[0m
+2026-12-08T11:22:57.8552823Z [36;1m  echo "  WARN: Finnhub analyst fetch returned empty/transport failure (degraded mode)"[0m
+2026-12-08T11:22:57.8553771Z [36;1m  echo "FINNHUB_DEGRADED=1" >> "$GITHUB_ENV"[0m
+2026-12-08T11:22:57.8554406Z [36;1m  exit 0[0m
+2026-12-08T11:22:57.8554866Z [36;1mfi[0m
+2026-12-08T11:22:57.8555349Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T11:22:57.8555950Z [36;1mimport sys, json[0m
+2026-12-08T11:22:57.8556455Z [36;1mtry:[0m
+2026-12-08T11:22:57.8556968Z [36;1m    d = json.load(sys.stdin)[0m
+2026-12-08T11:22:57.8557552Z [36;1m    if d.get('ok'):[0m
+2026-12-08T11:22:57.8558249Z [36;1m        print(f'  Ratings fetched: {d.get(\"ratings_fetched\", 0)}')[0m
+2026-12-08T11:22:57.8559130Z [36;1m        print(f'  Targets fetched: {d.get(\"targets_fetched\", 0)}')[0m
+2026-12-08T11:22:57.8559849Z [36;1m    else:[0m
+2026-12-08T11:22:57.8560419Z [36;1m        print(f'  Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-08T11:22:57.8561711Z [36;1m        print('  WARN: keeping pipeline alive in degraded mode')[0m
+2026-12-08T11:22:57.8562510Z [36;1mexcept: print('  Parse error')[0m
+2026-12-08T11:22:57.8563142Z [36;1m" || echo "  Analyst fetch: $RESULT"[0m
+2026-12-08T11:22:57.8595899Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:22:57.8596460Z ##[endgroup]
+2026-12-08T11:22:57.8656315Z Fetching Finnhub analyst ratings for 12 stocks...
+2026-12-08T11:23:26.0065693Z   Ratings fetched: 48
+2026-12-08T11:23:26.0066440Z   Targets fetched: 0
+2026-12-08T11:23:26.0146087Z ##[group]Run echo "Fetching Finnhub insider sentiment for 12 stocks..."
+2026-12-08T11:23:26.0146725Z [36;1mecho "Fetching Finnhub insider sentiment for 12 stocks..."[0m
+2026-12-08T11:23:26.0147756Z [36;1mRESULT=$(curl -s --retry 3 --retry-all-errors --connect-timeout 10 --max-time 90 "https://findtorontoevents.ca/live-monitor/api/smart_money.php?action=fetch_sentiment&key=livetrader2026" || true)[0m
+2026-12-08T11:23:26.0148679Z [36;1mif [ -z "$RESULT" ]; then[0m
+2026-12-08T11:23:26.0149203Z [36;1m  echo "  WARN: Finnhub sentiment fetch returned empty/transport failure (degraded mode)"[0m
+2026-12-08T11:23:26.0149765Z [36;1m  echo "FINNHUB_DEGRADED=1" >> "$GITHUB_ENV"[0m
+2026-12-08T11:23:26.0150119Z [36;1m  exit 0[0m
+2026-12-08T11:23:26.0150372Z [36;1mfi[0m
+2026-12-08T11:23:26.0150643Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T11:23:26.0150977Z [36;1mimport sys, json[0m
+2026-12-08T11:23:26.0151262Z [36;1mtry:[0m
+2026-12-08T11:23:26.0151844Z [36;1m    d = json.load(sys.stdin)[0m
+2026-12-08T11:23:26.0152197Z [36;1m    if d.get('ok'):[0m
+2026-12-08T11:23:26.0152620Z [36;1m        print(f'  Tickers processed: {d.get(\"tickers_processed\", 0)}')[0m
+2026-12-08T11:23:26.0153144Z [36;1m        print(f'  Sentiment rows: {d.get(\"sentiment_rows\", 0)}')[0m
+2026-12-08T11:23:26.0153565Z [36;1m    else:[0m
+2026-12-08T11:23:26.0153888Z [36;1m        print(f'  Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-08T11:23:26.0154291Z [36;1mexcept: print('  Parse error')[0m
+2026-12-08T11:23:26.0154647Z [36;1m" || echo "  Sentiment fetch: $RESULT"[0m
+2026-12-08T11:23:26.0188552Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:23:26.0188895Z ##[endgroup]
+2026-12-08T11:23:26.0242592Z Fetching Finnhub insider sentiment for 12 stocks...
+2026-12-08T11:23:40.5554779Z   Tickers processed: 12
+2026-12-08T11:23:40.5555490Z   Sentiment rows: 0
+2026-12-08T11:23:40.5632326Z ##[group]Run echo "Verifying analyst data..."
+2026-12-08T11:23:40.5632823Z [36;1mecho "Verifying analyst data..."[0m
+2026-12-08T11:23:40.5633543Z [36;1mcurl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/smart_money.php?action=analyst&ticker=AAPL" | python3 -c "[0m
+2026-12-08T11:23:40.5634233Z [36;1mimport sys, json[0m
+2026-12-08T11:23:40.5634544Z [36;1mtry:[0m
+2026-12-08T11:23:40.5634809Z [36;1m    d = json.load(sys.stdin)[0m
+2026-12-08T11:23:40.5635129Z [36;1m    if d.get('ok'):[0m
+2026-12-08T11:23:40.5635449Z [36;1m        ratings = d.get('ratings', [])[0m
+2026-12-08T11:23:40.5635851Z [36;1m        target = d.get('price_target', {})[0m
+2026-12-08T11:23:40.5636447Z [36;1m        print(f'  AAPL: {len(ratings)} rating periods, target_mean=\${target.get(\"target_mean\", \"N/A\")}')[0m
+2026-12-08T11:23:40.5636987Z [36;1m    else:[0m
+2026-12-08T11:23:40.5637343Z [36;1m        print(f'  Verify error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-08T11:23:40.5637815Z [36;1mexcept: print('  Verify: parse error')[0m
+2026-12-08T11:23:40.5638176Z [36;1m"[0m
+2026-12-08T11:23:40.5672193Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:23:40.5672516Z ##[endgroup]
+2026-12-08T11:23:40.5727285Z Verifying analyst data...
+2026-12-08T11:23:40.8137603Z   AAPL: 0 rating periods, target_mean=$N/A
+2026-12-08T11:23:40.8278568Z Cleaning up orphan processes

@@ -1,0 +1,677 @@
+2026-12-09T12:48:59.9540613Z Current runner version: '2.338.2'
+2026-12-09T12:48:59.9560827Z ##[group]Runner Image Provisioner
+2026-12-09T12:48:59.9561450Z Hosted Compute Agent
+2026-12-09T12:48:59.9561913Z Version: 20261111.635
+2026-12-09T12:48:59.9562386Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T12:48:59.9562913Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T12:48:59.9563386Z Worker ID: {e3adc669-85e9-4538-a5b3-3b0f84a85e15}
+2026-12-09T12:48:59.9563903Z Region: westus3
+2026-12-09T12:48:59.9564323Z Cloud: Azure
+2026-12-09T12:48:59.9564721Z ##[endgroup]
+2026-12-09T12:48:59.9565606Z ##[group]Operating System
+2026-12-09T12:48:59.9566047Z Ubuntu
+2026-12-09T12:48:59.9566472Z 26.04.1
+2026-12-09T12:48:59.9566826Z LTS
+2026-12-09T12:48:59.9567248Z ##[endgroup]
+2026-12-09T12:48:59.9567667Z ##[group]Runner Image
+2026-12-09T12:48:59.9568103Z Image: ubuntu-26.04
+2026-12-09T12:48:59.9568675Z Version: 20261129.15.1
+2026-12-09T12:48:59.9569580Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T12:48:59.9570554Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T12:48:59.9571213Z ##[endgroup]
+2026-12-09T12:48:59.9571962Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T12:48:59.9573460Z Contents: write
+2026-12-09T12:48:59.9573840Z Metadata: read
+2026-12-09T12:48:59.9574291Z ##[endgroup]
+2026-12-09T12:48:59.9575688Z Secret source: Actions
+2026-12-09T12:48:59.9576407Z Cache mode: write
+2026-12-09T12:48:59.9576874Z Prepare workflow directory
+2026-12-09T12:48:59.9892775Z Prepare all required actions
+2026-12-09T12:48:59.9939129Z Getting action download info
+2026-12-09T12:49:00.4125840Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T12:49:00.7087199Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T12:49:00.8808533Z Complete job name: ingest
+2026-12-09T12:49:00.9400630Z ##[group]Run actions/checkout@v7
+2026-12-09T12:49:00.9401172Z with:
+2026-12-09T12:49:00.9401461Z   ref: main
+2026-12-09T12:49:00.9401766Z   fetch-depth: 1
+2026-12-09T12:49:00.9402152Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:00.9404659Z   token: ***
+2026-12-09T12:49:00.9404966Z   ssh-strict: true
+2026-12-09T12:49:00.9405276Z   ssh-user: git
+2026-12-09T12:49:00.9405591Z   persist-credentials: true
+2026-12-09T12:49:00.9405931Z   clean: true
+2026-12-09T12:49:00.9406252Z   sparse-checkout-cone-mode: true
+2026-12-09T12:49:00.9406618Z   fetch-tags: false
+2026-12-09T12:49:00.9406945Z   show-progress: true
+2026-12-09T12:49:00.9407266Z   lfs: false
+2026-12-09T12:49:00.9407568Z   submodules: false
+2026-12-09T12:49:00.9407896Z   set-safe-directory: true
+2026-12-09T12:49:00.9408454Z   allow-unsafe-pr-checkout: false
+2026-12-09T12:49:00.9408925Z env:
+2026-12-09T12:49:00.9409244Z   DB_PASS_STOCKS: ***
+2026-12-09T12:49:00.9410469Z   DB_PASSWORDS_JSON: ***
+2026-12-09T12:49:00.9410938Z   FORWARD_READ_URL: https://findtorontoevents.ca/_fwd_read_tmp.php
+2026-12-09T12:49:00.9411438Z   FORWARD_READ_TOKEN: ***
+2026-12-09T12:49:00.9411774Z ##[endgroup]
+2026-12-09T12:49:02.8056396Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:02.8058743Z ##[group]Getting Git version info
+2026-12-09T12:49:02.8060175Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:49:02.8062296Z [command]/usr/bin/git version
+2026-12-09T12:49:02.8092324Z git version 2.56.1
+2026-12-09T12:49:02.8106406Z ##[endgroup]
+2026-12-09T12:49:02.8113935Z Temporarily overriding HOME='/home/runner/work/_temp/7f3c20df-ee73-48d0-a76f-28a47c0822dc' before making global git config changes
+2026-12-09T12:49:02.8117139Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:49:02.8120617Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:49:02.8411174Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T12:49:02.8413863Z ##[group]Determining repository object format
+2026-12-09T12:49:03.3179361Z ##[endgroup]
+2026-12-09T12:49:03.3180087Z ##[group]Initializing the repository
+2026-12-09T12:49:03.3197710Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:49:03.3488493Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T12:49:03.3489074Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T12:49:03.3603193Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T12:49:03.3603639Z hint: call:
+2026-12-09T12:49:03.3603858Z hint:
+2026-12-09T12:49:03.3604156Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T12:49:03.3604536Z hint:
+2026-12-09T12:49:03.3604838Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T12:49:03.3605281Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T12:49:03.3605652Z hint:
+2026-12-09T12:49:03.3605808Z hint: 	git branch -m <name>
+2026-12-09T12:49:03.3605968Z hint:
+2026-12-09T12:49:03.3606205Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T12:49:03.3606690Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T12:49:03.3614370Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:03.3805546Z ##[endgroup]
+2026-12-09T12:49:03.3805888Z ##[group]Disabling automatic garbage collection
+2026-12-09T12:49:03.3808505Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T12:49:03.3840372Z ##[endgroup]
+2026-12-09T12:49:03.3841005Z ##[group]Setting up auth
+2026-12-09T12:49:03.3841686Z Removing SSH command configuration
+2026-12-09T12:49:03.3845427Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:49:03.3877742Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:49:03.5449225Z Removing HTTP extra header
+2026-12-09T12:49:03.5453804Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:49:03.5487409Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:49:03.5713929Z Removing includeIf entries pointing to credentials config files
+2026-12-09T12:49:03.5719806Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:49:03.5753508Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:49:03.5991563Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-36595a35-091c-448f-9147-602e2ead44fa.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T12:49:03.6032085Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-36595a35-091c-448f-9147-602e2ead44fa.config
+2026-12-09T12:49:03.6070951Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-36595a35-091c-448f-9147-602e2ead44fa.config
+2026-12-09T12:49:03.6141377Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-36595a35-091c-448f-9147-602e2ead44fa.config
+2026-12-09T12:49:03.6174233Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-36595a35-091c-448f-9147-602e2ead44fa.config
+2026-12-09T12:49:03.6202575Z ##[endgroup]
+2026-12-09T12:49:03.6202955Z ##[group]Fetching the repository
+2026-12-09T12:49:03.6207228Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main*
+2026-12-09T12:49:29.1070975Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T12:49:29.1073591Z  * [new branch]        main       -> origin/main
+2026-12-09T12:49:29.1075473Z ##[endgroup]
+2026-12-09T12:49:29.1075863Z ##[group]Determining the checkout info
+2026-12-09T12:49:29.1080852Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T12:49:29.1111556Z   origin/main
+2026-12-09T12:49:29.1116799Z ##[endgroup]
+2026-12-09T12:49:29.1119113Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T12:49:29.1278673Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T12:49:29.1316731Z ##[group]Checking out the ref
+2026-12-09T12:49:29.1320791Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T12:49:30.1693315Z Updating files:  21% (11662/53277)
+2026-12-09T12:49:30.2196308Z Updating files:  22% (11721/53277)
+2026-12-09T12:49:30.2824459Z Updating files:  23% (12254/53277)
+2026-12-09T12:49:30.3287690Z Updating files:  24% (12787/53277)
+2026-12-09T12:49:30.4278753Z Updating files:  25% (13320/53277)
+2026-12-09T12:49:30.5219965Z Updating files:  26% (13853/53277)
+2026-12-09T12:49:30.5464068Z Updating files:  27% (14385/53277)
+2026-12-09T12:49:30.7592422Z Updating files:  28% (14918/53277)
+2026-12-09T12:49:30.9976767Z Updating files:  29% (15451/53277)
+2026-12-09T12:49:31.1638923Z Updating files:  30% (15984/53277)
+2026-12-09T12:49:31.1832671Z Updating files:  30% (16362/53277)
+2026-12-09T12:49:31.2366950Z Updating files:  31% (16516/53277)
+2026-12-09T12:49:31.3122130Z Updating files:  32% (17049/53277)
+2026-12-09T12:49:31.3402165Z Updating files:  33% (17582/53277)
+2026-12-09T12:49:31.4778977Z Updating files:  34% (18115/53277)
+2026-12-09T12:49:31.7392067Z Updating files:  35% (18647/53277)
+2026-12-09T12:49:31.7697047Z Updating files:  36% (19180/53277)
+2026-12-09T12:49:31.7996430Z Updating files:  37% (19713/53277)
+2026-12-09T12:49:31.8376629Z Updating files:  38% (20246/53277)
+2026-12-09T12:49:31.8725436Z Updating files:  39% (20779/53277)
+2026-12-09T12:49:31.9111208Z Updating files:  40% (21311/53277)
+2026-12-09T12:49:31.9269011Z Updating files:  41% (21844/53277)
+2026-12-09T12:49:31.9426934Z Updating files:  42% (22377/53277)
+2026-12-09T12:49:31.9945432Z Updating files:  43% (22910/53277)
+2026-12-09T12:49:32.0478438Z Updating files:  44% (23442/53277)
+2026-12-09T12:49:32.0879566Z Updating files:  45% (23975/53277)
+2026-12-09T12:49:32.1168434Z Updating files:  46% (24508/53277)
+2026-12-09T12:49:32.1474517Z Updating files:  47% (25041/53277)
+2026-12-09T12:49:32.1634385Z Updating files:  48% (25573/53277)
+2026-12-09T12:49:32.1790963Z Updating files:  48% (25839/53277)
+2026-12-09T12:49:32.2089464Z Updating files:  49% (26106/53277)
+2026-12-09T12:49:32.2415358Z Updating files:  50% (26639/53277)
+2026-12-09T12:49:32.2723337Z Updating files:  51% (27172/53277)
+2026-12-09T12:49:32.3040286Z Updating files:  52% (27705/53277)
+2026-12-09T12:49:32.3361532Z Updating files:  53% (28237/53277)
+2026-12-09T12:49:32.3687577Z Updating files:  54% (28770/53277)
+2026-12-09T12:49:32.4000523Z Updating files:  55% (29303/53277)
+2026-12-09T12:49:32.4332097Z Updating files:  56% (29836/53277)
+2026-12-09T12:49:32.4659877Z Updating files:  57% (30368/53277)
+2026-12-09T12:49:32.4967493Z Updating files:  58% (30901/53277)
+2026-12-09T12:49:32.5280552Z Updating files:  59% (31434/53277)
+2026-12-09T12:49:32.5570088Z Updating files:  60% (31967/53277)
+2026-12-09T12:49:32.5880531Z Updating files:  61% (32499/53277)
+2026-12-09T12:49:32.6204996Z Updating files:  62% (33032/53277)
+2026-12-09T12:49:32.6512374Z Updating files:  63% (33565/53277)
+2026-12-09T12:49:32.6729608Z Updating files:  64% (34098/53277)
+2026-12-09T12:49:32.7710925Z Updating files:  65% (34631/53277)
+2026-12-09T12:49:32.9799220Z Updating files:  66% (35163/53277)
+2026-12-09T12:49:33.0224943Z Updating files:  67% (35696/53277)
+2026-12-09T12:49:33.0592255Z Updating files:  68% (36229/53277)
+2026-12-09T12:49:33.0928107Z Updating files:  69% (36762/53277)
+2026-12-09T12:49:33.1244367Z Updating files:  70% (37294/53277)
+2026-12-09T12:49:33.1434554Z Updating files:  71% (37827/53277)
+2026-12-09T12:49:33.1581971Z Updating files:  72% (38360/53277)
+2026-12-09T12:49:33.1633194Z Updating files:  73% (38893/53277)
+2026-12-09T12:49:33.1723763Z Updating files:  73% (39089/53277)
+2026-12-09T12:49:33.1870876Z Updating files:  74% (39425/53277)
+2026-12-09T12:49:33.2012666Z Updating files:  75% (39958/53277)
+2026-12-09T12:49:33.2345032Z Updating files:  76% (40491/53277)
+2026-12-09T12:49:33.2764624Z Updating files:  77% (41024/53277)
+2026-12-09T12:49:33.3144484Z Updating files:  78% (41557/53277)
+2026-12-09T12:49:33.3387032Z Updating files:  79% (42089/53277)
+2026-12-09T12:49:33.3664545Z Updating files:  80% (42622/53277)
+2026-12-09T12:49:33.3870763Z Updating files:  81% (43155/53277)
+2026-12-09T12:49:33.4066914Z Updating files:  82% (43688/53277)
+2026-12-09T12:49:33.4259826Z Updating files:  83% (44220/53277)
+2026-12-09T12:49:33.4439250Z Updating files:  84% (44753/53277)
+2026-12-09T12:49:33.4614489Z Updating files:  85% (45286/53277)
+2026-12-09T12:49:33.5082390Z Updating files:  86% (45819/53277)
+2026-12-09T12:49:33.5214842Z Updating files:  87% (46351/53277)
+2026-12-09T12:49:33.5544434Z Updating files:  88% (46884/53277)
+2026-12-09T12:49:33.5855317Z Updating files:  89% (47417/53277)
+2026-12-09T12:49:33.6095178Z Updating files:  90% (47950/53277)
+2026-12-09T12:49:33.6333566Z Updating files:  91% (48483/53277)
+2026-12-09T12:49:33.6604491Z Updating files:  92% (49015/53277)
+2026-12-09T12:49:33.6949698Z Updating files:  93% (49548/53277)
+2026-12-09T12:49:33.7616873Z Updating files:  94% (50081/53277)
+2026-12-09T12:49:33.7906313Z Updating files:  95% (50614/53277)
+2026-12-09T12:49:33.8223236Z Updating files:  96% (51146/53277)
+2026-12-09T12:49:33.8500161Z Updating files:  97% (51679/53277)
+2026-12-09T12:49:33.8773013Z Updating files:  98% (52212/53277)
+2026-12-09T12:49:33.9800415Z Updating files:  99% (52745/53277)
+2026-12-09T12:49:33.9800802Z Updating files: 100% (53277/53277)
+2026-12-09T12:49:33.9801080Z Updating files: 100% (53277/53277), done.
+2026-12-09T12:49:34.0139597Z Switched to a new branch 'main'
+2026-12-09T12:49:34.0180323Z branch 'main' set up to track 'origin/main'.
+2026-12-09T12:49:34.0343597Z ##[endgroup]
+2026-12-09T12:49:34.0382363Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T12:49:34.0409631Z cc5dd43b0c76304cbdd6e28ce18230e6cd9a11bb
+2026-12-09T12:49:34.0658366Z ##[group]Run actions/setup-python@v7
+2026-12-09T12:49:34.0658564Z with:
+2026-12-09T12:49:34.0658732Z   python-version: 3.11
+2026-12-09T12:49:34.0658889Z   check-latest: false
+2026-12-09T12:49:34.0660239Z   token: ***
+2026-12-09T12:49:34.0660453Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T12:49:34.0660701Z   update-environment: true
+2026-12-09T12:49:34.0660873Z   allow-prereleases: false
+2026-12-09T12:49:34.0661038Z   freethreaded: false
+2026-12-09T12:49:34.0661183Z env:
+2026-12-09T12:49:34.0661340Z   DB_PASS_STOCKS: ***
+2026-12-09T12:49:34.0662008Z   DB_PASSWORDS_JSON: ***
+2026-12-09T12:49:34.0662221Z   FORWARD_READ_URL: https://findtorontoevents.ca/_fwd_read_tmp.php
+2026-12-09T12:49:34.0662475Z   FORWARD_READ_TOKEN: ***
+2026-12-09T12:49:34.0662631Z ##[endgroup]
+2026-12-09T12:49:34.1542271Z ##[group]Installed versions
+2026-12-09T12:49:34.2259496Z Successfully set up CPython (3.11.18)
+2026-12-09T12:49:34.2260024Z ##[endgroup]
+2026-12-09T12:49:34.2439458Z ##[group]Run python3 -m pip install --quiet 'pymysql>=1.1'
+2026-12-09T12:49:34.2439795Z [36;1mpython3 -m pip install --quiet 'pymysql>=1.1'[0m
+2026-12-09T12:49:34.2521893Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:49:34.2522072Z env:
+2026-12-09T12:49:34.2522348Z   DB_PASS_STOCKS: ***
+2026-12-09T12:49:34.2523018Z   DB_PASSWORDS_JSON: ***
+2026-12-09T12:49:34.2523259Z   FORWARD_READ_URL: https://findtorontoevents.ca/_fwd_read_tmp.php
+2026-12-09T12:49:34.2523510Z   FORWARD_READ_TOKEN: ***
+2026-12-09T12:49:34.2523707Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:34.2523982Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:49:34.2524245Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:34.2524484Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:34.2524726Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:34.2525001Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:49:34.2525210Z ##[endgroup]
+2026-12-09T12:49:37.0251020Z ##[group]Run set -euo pipefail
+2026-12-09T12:49:37.0251307Z [36;1mset -euo pipefail[0m
+2026-12-09T12:49:37.0251515Z [36;1mif [ -z "$FTP_HOST" ] || [ -z "$DB_SCRIPT_TOKEN" ]; then[0m
+2026-12-09T12:49:37.0251879Z [36;1m  echo "::warning title=forward-observations::FTP or token secret missing — cannot deploy read endpoint"[0m
+2026-12-09T12:49:37.0252184Z [36;1m  exit 0[0m
+2026-12-09T12:49:37.0252322Z [36;1mfi[0m
+2026-12-09T12:49:37.0252503Z [36;1msudo apt-get install -y lftp >/dev/null 2>&1 || true[0m
+2026-12-09T12:49:37.0252708Z [36;1m[0m
+2026-12-09T12:49:37.0252935Z [36;1m# Inject the token and the password at deploy time. The committed file[0m
+2026-12-09T12:49:37.0253250Z [36;1m# holds placeholders only; if injection fails the script refuses to run[0m
+2026-12-09T12:49:37.0253556Z [36;1m# (it checks for the placeholder prefix), so a bad deploy fails closed.[0m
+2026-12-09T12:49:37.0253800Z [36;1mpython3 - <<'PY'[0m
+2026-12-09T12:49:37.0253997Z [36;1mimport os, pathlib[0m
+2026-12-09T12:49:37.0254217Z [36;1msrc = pathlib.Path('scripts/db_read_runner.php').read_text()[0m
+2026-12-09T12:49:37.0254542Z [36;1mout = (src.replace('FORWARD_READ_TOKEN_PLACEHOLDER', os.environ['DB_SCRIPT_TOKEN'])[0m
+2026-12-09T12:49:37.0254845Z [36;1m          .replace("$db_pass = ''; // FORWARD_DB_PASS",[0m
+2026-12-09T12:49:37.0255120Z [36;1m                   "$db_pass = '" + os.environ['DB_PASS_STOCKS'].replace("'", "\\'") + "';"))[0m
+2026-12-09T12:49:37.0255447Z [36;1massert 'FORWARD_READ_TOKEN_PLACEHOLDER' not in out, 'token injection failed'[0m
+2026-12-09T12:49:37.0255757Z [36;1mpathlib.Path('/tmp/fwd_read_injected.php').write_text(out)[0m
+2026-12-09T12:49:37.0255990Z [36;1mprint('injected endpoint script')[0m
+2026-12-09T12:49:37.0256170Z [36;1mPY[0m
+2026-12-09T12:49:37.0256298Z [36;1m[0m
+2026-12-09T12:49:37.0256452Z [36;1mcat > /tmp/lftp_fwd.script << LFTPEOF[0m
+2026-12-09T12:49:37.0256653Z [36;1mset ftp:ssl-force true[0m
+2026-12-09T12:49:37.0256829Z [36;1mset ssl:verify-certificate no[0m
+2026-12-09T12:49:37.0257039Z [36;1mopen -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"[0m
+2026-12-09T12:49:37.0257292Z [36;1m# 2026-12-01: the FTP login directory is NOT the web root. Uploading[0m
+2026-12-09T12:49:37.0257589Z [36;1m# there returned HTTP 404 from the site. audit-dashboard.yml uses[0m
+2026-12-09T12:49:37.0257869Z [36;1m# SITE_ROOT = "findtorontoevents.ca", so cd into it first.[0m
+2026-12-09T12:49:37.0258102Z [36;1mcd findtorontoevents.ca[0m
+2026-12-09T12:49:37.0258490Z [36;1mput /tmp/fwd_read_injected.php -o _fwd_read_tmp.php[0m
+2026-12-09T12:49:37.0258703Z [36;1mLFTPEOF[0m
+2026-12-09T12:49:37.0258856Z [36;1mlftp -f /tmp/lftp_fwd.script[0m
+2026-12-09T12:49:37.0259117Z [36;1m[0m
+2026-12-09T12:49:37.0259339Z [36;1m# No ?token= in the URL: the token travels in the POST body, so it stays[0m
+2026-12-09T12:49:37.0259597Z [36;1m# out of FTP-side and proxy access logs.[0m
+2026-12-09T12:49:37.0259838Z [36;1mcode=$(curl -s -o /tmp/fwd_ping.json -w '%{http_code}' \[0m
+2026-12-09T12:49:37.0260077Z [36;1m  -H 'Content-Type: application/json' \[0m
+2026-12-09T12:49:37.0260453Z [36;1m  --max-time 30 -X POST "$FORWARD_READ_URL" \[0m
+2026-12-09T12:49:37.0260687Z [36;1m  -d "{\"op\":\"ping\",\"token\":\"$DB_SCRIPT_TOKEN\"}")[0m
+2026-12-09T12:49:37.0260965Z [36;1mecho "read endpoint ping: HTTP $code"; cat /tmp/fwd_ping.json || true[0m
+2026-12-09T12:49:37.0261285Z [36;1m[ "$code" = "200" ] || { echo "::error::read endpoint unreachable (HTTP $code)"; exit 1; }[0m
+2026-12-09T12:49:37.0288846Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:49:37.0289012Z env:
+2026-12-09T12:49:37.0289191Z   DB_PASS_STOCKS: ***
+2026-12-09T12:49:37.0289852Z   DB_PASSWORDS_JSON: ***
+2026-12-09T12:49:37.0290077Z   FORWARD_READ_URL: https://findtorontoevents.ca/_fwd_read_tmp.php
+2026-12-09T12:49:37.0290324Z   FORWARD_READ_TOKEN: ***
+2026-12-09T12:49:37.0290529Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:37.0290928Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:49:37.0291202Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:37.0291446Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:37.0291691Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:37.0291938Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:49:37.0292159Z   FTP_HOST: ***
+2026-12-09T12:49:37.0292310Z   FTP_USER: ***
+2026-12-09T12:49:37.0292462Z   FTP_PASS: ***
+2026-12-09T12:49:37.0292609Z   DB_SCRIPT_TOKEN: ***
+2026-12-09T12:49:37.0292762Z ##[endgroup]
+2026-12-09T12:49:47.0923901Z injected endpoint script
+2026-12-09T12:49:48.9819245Z read endpoint ping: HTTP 200
+2026-12-09T12:49:48.9875917Z {"status":"ok","ping":true,"db":"***_stocks","connected_as":"***_stocks","timestamp":"2026-12-09T12:49:48+00:00"}
+2026-12-09T12:49:48.9935196Z ##[group]Run python3 - <<'PY'
+2026-12-09T12:49:48.9935442Z [36;1mpython3 - <<'PY'[0m
+2026-12-09T12:49:48.9936267Z [36;1mimport json, os[0m
+2026-12-09T12:49:48.9936529Z [36;1mfrom tools.db_http_reader import HttpReader[0m
+2026-12-09T12:49:48.9936807Z [36;1m[0m
+2026-12-09T12:49:48.9937659Z [36;1mr = HttpReader(os.environ["FORWARD_READ_URL"], os.environ.get("FORWARD_READ_TOKEN", ""))[0m
+2026-12-09T12:49:48.9938228Z [36;1mprint("before:", json.dumps(r.cohort_status()))[0m
+2026-12-09T12:49:48.9938827Z [36;1mtry:[0m
+2026-12-09T12:49:48.9939681Z [36;1m    print("refresh:", json.dumps(r.refresh_cohort()))[0m
+2026-12-09T12:49:48.9940010Z [36;1mexcept Exception as e:[0m
+2026-12-09T12:49:48.9940309Z [36;1m    print(f"::warning title=forward-observations::cohort cache refresh failed: {e}")[0m
+2026-12-09T12:49:48.9940585Z [36;1mst = r.cohort_status()[0m
+2026-12-09T12:49:48.9940765Z [36;1mprint("after:", json.dumps(st))[0m
+2026-12-09T12:49:48.9940988Z [36;1mif not st.get("ok"):[0m
+2026-12-09T12:49:48.9941227Z [36;1m    print("::warning title=forward-observations::cohort cache is COLD - the "[0m
+2026-12-09T12:49:48.9941561Z [36;1m          "ingest will fall back to the live query, which is the call the WAF kills")[0m
+2026-12-09T12:49:48.9941812Z [36;1mPY[0m
+2026-12-09T12:49:48.9990972Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:49:48.9991141Z env:
+2026-12-09T12:49:48.9991322Z   DB_PASS_STOCKS: ***
+2026-12-09T12:49:48.9992025Z   DB_PASSWORDS_JSON: ***
+2026-12-09T12:49:48.9992255Z   FORWARD_READ_URL: https://findtorontoevents.ca/_fwd_read_tmp.php
+2026-12-09T12:49:48.9992570Z   FORWARD_READ_TOKEN: ***
+2026-12-09T12:49:48.9992769Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:48.9993039Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:49:48.9993305Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:48.9993546Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:48.9993804Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:48.9994055Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:49:48.9994264Z ##[endgroup]
+2026-12-09T12:49:50.1099214Z before: {"ok": true, "cache": "present", "age_s": 21239, "rows_cached": 4111, "generated_at": "2026-12-09T06:55:50+00:00", "build_ms": 84, "days": 0}
+2026-12-09T12:49:50.1099733Z refresh: {"ok": true, "rows_built": 4120, "took_ms": 81, "days": 0, "cache": "written", "generated_at": "2026-12-09T12:49:49+00:00"}
+2026-12-09T12:49:50.1100183Z after: {"ok": true, "cache": "present", "age_s": 1, "rows_cached": 4120, "generated_at": "2026-12-09T12:49:49+00:00", "build_ms": 81, "days": 0}
+2026-12-09T12:49:50.1230702Z ##[group]Run set -euo pipefail
+2026-12-09T12:49:50.1230947Z [36;1mset -euo pipefail[0m
+2026-12-09T12:49:50.1231166Z [36;1mif [ -z "$DB_PASS_STOCKS" ] && [ -z "$DB_PASSWORDS_JSON" ]; then[0m
+2026-12-09T12:49:50.1231496Z [36;1m  echo "::warning title=forward-observations::no DB secret — ledger not accruing"[0m
+2026-12-09T12:49:50.1231760Z [36;1m  exit 0[0m
+2026-12-09T12:49:50.1231898Z [36;1mfi[0m
+2026-12-09T12:49:50.1232089Z [36;1m# 2026-12-01: DEFAULT_LIMIT is 4000, and the endpoint is behind the[0m
+2026-12-09T12:49:50.1232396Z [36;1m# 50webs modsecurity WAF, which answered a 4000-row response with[0m
+2026-12-09T12:49:50.1232694Z [36;1m# "HTTP 412: denied by modsecurity". Ping (tiny body) passed, so this[0m
+2026-12-09T12:49:50.1232991Z [36;1m# is response size, not the request shape. 50 rows stays below it; the[0m
+2026-12-09T12:49:50.1233276Z [36;1m# ledger still accrues every 6h. A proper fix is server-side[0m
+2026-12-09T12:49:50.1233562Z [36;1m# paging, which the PHP endpoint does not offer yet.[0m
+2026-12-09T12:49:50.1233818Z [36;1mpython3 -m alpha_engine.forward_observations_ingest \[0m
+2026-12-09T12:49:50.1234105Z [36;1m  --apply --json --limit 50 --ledger reports/forward_observations.jsonl \[0m
+2026-12-09T12:49:50.1234369Z [36;1m  --source-url "$FORWARD_READ_URL" \[0m
+2026-12-09T12:49:50.1234648Z [36;1m  --source-token "***" \[0m
+2026-12-09T12:49:50.1234830Z [36;1m  | tee /tmp/forward_ingest.json[0m
+2026-12-09T12:49:50.1261474Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:49:50.1261641Z env:
+2026-12-09T12:49:50.1261805Z   DB_PASS_STOCKS: ***
+2026-12-09T12:49:50.1262450Z   DB_PASSWORDS_JSON: ***
+2026-12-09T12:49:50.1262677Z   FORWARD_READ_URL: https://findtorontoevents.ca/_fwd_read_tmp.php
+2026-12-09T12:49:50.1262925Z   FORWARD_READ_TOKEN: ***
+2026-12-09T12:49:50.1263115Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:50.1263386Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:49:50.1263657Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:50.1263893Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:50.1264132Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:50.1264369Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:49:50.1264576Z ##[endgroup]
+2026-12-09T12:49:51.9612833Z {
+2026-12-09T12:49:51.9613212Z   "schema": "forward_observations.ingest.v1",
+2026-12-09T12:49:51.9613603Z   "generated_at": "2026-12-09T12:49:51.774354+00:00",
+2026-12-09T12:49:51.9613974Z   "read_only_source": "at_signal_outcomes intrabar first-touch (non-ambiguous)",
+2026-12-09T12:49:51.9614445Z   "read_via": "http:https://findtorontoevents.ca/_fwd_read_tmp.php",
+2026-12-09T12:49:51.9614823Z   "ledger": "reports/forward_observations.jsonl",
+2026-12-09T12:49:51.9615024Z   "applied": true,
+2026-12-09T12:49:51.9615180Z   "n_admissible": 3,
+2026-12-09T12:49:51.9615336Z   "n_by_hypothesis": {
+2026-12-09T12:49:51.9615495Z     "H-119": 3
+2026-12-09T12:49:51.9615629Z   },
+2026-12-09T12:49:51.9615758Z   "cohort_n": 50,
+2026-12-09T12:49:51.9615903Z   "chunk_size": 400,
+2026-12-09T12:49:51.9616051Z   "unmatched_top": [
+2026-12-09T12:49:51.9616189Z     {
+2026-12-09T12:49:51.9616330Z       "asset_class": "CRYPTO",
+2026-12-09T12:49:51.9616497Z       "strategy": "ensemble",
+2026-12-09T12:49:51.9616655Z       "n": 7
+2026-12-09T12:49:51.9616783Z     },
+2026-12-09T12:49:51.9616910Z     {
+2026-12-09T12:49:51.9617273Z       "asset_class": "CRYPTO",
+2026-12-09T12:49:51.9617433Z       "strategy": "(none)",
+2026-12-09T12:49:51.9617659Z       "n": 6
+2026-12-09T12:49:51.9617845Z     },
+2026-12-09T12:49:51.9618038Z     {
+2026-12-09T12:49:51.9618388Z       "asset_class": "CRYPTO",
+2026-12-09T12:49:51.9618656Z       "strategy": "vt_csv_edge_luxalgo_alts",
+2026-12-09T12:49:51.9618932Z       "n": 5
+2026-12-09T12:49:51.9619126Z     },
+2026-12-09T12:49:51.9619317Z     {
+2026-12-09T12:49:51.9619516Z       "asset_class": "EQUITY",
+2026-12-09T12:49:51.9619985Z       "strategy": "regime_mild_bear",
+2026-12-09T12:49:51.9620282Z       "n": 4
+2026-12-09T12:49:51.9620480Z     },
+2026-12-09T12:49:51.9620663Z     {
+2026-12-09T12:49:51.9620865Z       "asset_class": "EQUITY",
+2026-12-09T12:49:51.9621144Z       "strategy": "vt_equity_two_day_rsi_reversal",
+2026-12-09T12:49:51.9621426Z       "n": 4
+2026-12-09T12:49:51.9621628Z     },
+2026-12-09T12:49:51.9621811Z     {
+2026-12-09T12:49:51.9622013Z       "asset_class": "CRYPTO",
+2026-12-09T12:49:51.9622278Z       "strategy": "volume_spike_breakout",
+2026-12-09T12:49:51.9622542Z       "n": 3
+2026-12-09T12:49:51.9622737Z     },
+2026-12-09T12:49:51.9622921Z     {
+2026-12-09T12:49:51.9623126Z       "asset_class": "COMMODITY",
+2026-12-09T12:49:51.9623396Z       "strategy": "commodity_rsi_divergence",
+2026-12-09T12:49:51.9623668Z       "n": 2
+2026-12-09T12:49:51.9623860Z     },
+2026-12-09T12:49:51.9624040Z     {
+2026-12-09T12:49:51.9624247Z       "asset_class": "FUTURES",
+2026-12-09T12:49:51.9624516Z       "strategy": "commodity_rsi_divergence",
+2026-12-09T12:49:51.9624799Z       "n": 2
+2026-12-09T12:49:51.9624994Z     },
+2026-12-09T12:49:51.9625175Z     {
+2026-12-09T12:49:51.9625376Z       "asset_class": "FOREX",
+2026-12-09T12:49:51.9625632Z       "strategy": "fx_overnight_reversal",
+2026-12-09T12:49:51.9625901Z       "n": 2
+2026-12-09T12:49:51.9626093Z     },
+2026-12-09T12:49:51.9626227Z     {
+2026-12-09T12:49:51.9626364Z       "asset_class": "CRYPTO",
+2026-12-09T12:49:51.9626529Z       "strategy": "copy_hl_lb_None",
+2026-12-09T12:49:51.9626697Z       "n": 2
+2026-12-09T12:49:51.9626823Z     },
+2026-12-09T12:49:51.9626943Z     {
+2026-12-09T12:49:51.9627153Z       "asset_class": "FOREX",
+2026-12-09T12:49:51.9627326Z       "strategy": "fx_cot_extremes",
+2026-12-09T12:49:51.9627491Z       "n": 1
+2026-12-09T12:49:51.9627619Z     },
+2026-12-09T12:49:51.9627739Z     {
+2026-12-09T12:49:51.9627873Z       "asset_class": "EQUITY",
+2026-12-09T12:49:51.9628035Z       "strategy": "regime_mild_bull",
+2026-12-09T12:49:51.9628207Z       "n": 1
+2026-12-09T12:49:51.9628509Z     },
+2026-12-09T12:49:51.9628654Z     {
+2026-12-09T12:49:51.9628791Z       "asset_class": "COMMODITY",
+2026-12-09T12:49:51.9628980Z       "strategy": "commodity_cross_momentum_winner",
+2026-12-09T12:49:51.9629169Z       "n": 1
+2026-12-09T12:49:51.9629292Z     },
+2026-12-09T12:49:51.9629416Z     {
+2026-12-09T12:49:51.9629549Z       "asset_class": "COMMODITY",
+2026-12-09T12:49:51.9629723Z       "strategy": "combined_confidence",
+2026-12-09T12:49:51.9629894Z       "n": 1
+2026-12-09T12:49:51.9630022Z     },
+2026-12-09T12:49:51.9630147Z     {
+2026-12-09T12:49:51.9630281Z       "asset_class": "EQUITY",
+2026-12-09T12:49:51.9630448Z       "strategy": "regime_strong_bull",
+2026-12-09T12:49:51.9630618Z       "n": 1
+2026-12-09T12:49:51.9630742Z     },
+2026-12-09T12:49:51.9630862Z     {
+2026-12-09T12:49:51.9630991Z       "asset_class": "CRYPTO",
+2026-12-09T12:49:51.9631172Z       "strategy": "multi_divergence_confluence",
+2026-12-09T12:49:51.9631357Z       "n": 1
+2026-12-09T12:49:51.9631486Z     },
+2026-12-09T12:49:51.9631610Z     {
+2026-12-09T12:49:51.9631740Z       "asset_class": "COMMODITY",
+2026-12-09T12:49:51.9631917Z       "strategy": "agricultural_spread",
+2026-12-09T12:49:51.9632089Z       "n": 1
+2026-12-09T12:49:51.9632214Z     },
+2026-12-09T12:49:51.9632337Z     {
+2026-12-09T12:49:51.9632470Z       "asset_class": "UNKNOWN",
+2026-12-09T12:49:51.9632641Z       "strategy": "regime_strong_bear",
+2026-12-09T12:49:51.9632810Z       "n": 1
+2026-12-09T12:49:51.9632937Z     },
+2026-12-09T12:49:51.9633196Z     {
+2026-12-09T12:49:51.9633328Z       "asset_class": "UNKNOWN",
+2026-12-09T12:49:51.9633497Z       "strategy": "regime_mild_bull",
+2026-12-09T12:49:51.9633657Z       "n": 1
+2026-12-09T12:49:51.9633786Z     },
+2026-12-09T12:49:51.9633908Z     {
+2026-12-09T12:49:51.9634039Z       "asset_class": "MEMECOIN",
+2026-12-09T12:49:51.9634213Z       "strategy": "(none)",
+2026-12-09T12:49:51.9634364Z       "n": 1
+2026-12-09T12:49:51.9634489Z     }
+2026-12-09T12:49:51.9634610Z   ],
+2026-12-09T12:49:51.9634855Z   "stamped_rows_by_chunk": [
+2026-12-09T12:49:51.9635010Z     38
+2026-12-09T12:49:51.9635129Z   ],
+2026-12-09T12:49:51.9635264Z   "stamper_skips": {
+2026-12-09T12:49:51.9635421Z     "CRYPTO:entry_scale_mismatch": 7,
+2026-12-09T12:49:51.9635605Z     "EQUITY:insufficient_pre_bars": 3,
+2026-12-09T12:49:51.9635791Z     "EQUITY:entry_scale_mismatch": 1,
+2026-12-09T12:49:51.9635969Z     "COMMODITY:entry_scale_mismatch": 1
+2026-12-09T12:49:51.9636135Z   },
+2026-12-09T12:49:51.9636259Z   "skipped": {
+2026-12-09T12:49:51.9636414Z     "not_in_any_condition": 47
+2026-12-09T12:49:51.9636568Z   },
+2026-12-09T12:49:51.9636701Z   "rejected_sample": [],
+2026-12-09T12:49:51.9636882Z   "n_rejected": 0,
+2026-12-09T12:49:51.9637022Z   "write": {
+2026-12-09T12:49:51.9637160Z     "added": 0,
+2026-12-09T12:49:51.9637304Z     "duplicates": 3,
+2026-12-09T12:49:51.9637449Z     "rejected": 0
+2026-12-09T12:49:51.9637585Z   },
+2026-12-09T12:49:51.9637711Z   "ledger_verify": {
+2026-12-09T12:49:51.9637882Z     "schema": "forward_observations.v1",
+2026-12-09T12:49:51.9638079Z     "path": "reports/forward_observations.jsonl",
+2026-12-09T12:49:51.9638402Z     "n_rows": 482,
+2026-12-09T12:49:51.9638550Z     "read_errors": [],
+2026-12-09T12:49:51.9638698Z     "violations": [],
+2026-12-09T12:49:51.9638853Z     "duplicate_ids": [],
+2026-12-09T12:49:51.9639009Z     "duplicate_rows": 0,
+2026-12-09T12:49:51.9639168Z     "n_by_hypothesis": {
+2026-12-09T12:49:51.9639323Z       "H-119": 439,
+2026-12-09T12:49:51.9639466Z       "H-2026-11-19-01": 2,
+2026-12-09T12:49:51.9639632Z       "H-2026-11-19-02": 8,
+2026-12-09T12:49:51.9639788Z       "H-2026-11-19-03": 18,
+2026-12-09T12:49:51.9639947Z       "H-2026-11-19-05": 2,
+2026-12-09T12:49:51.9640101Z       "H-2026-11-19-06": 1,
+2026-12-09T12:49:51.9640249Z       "H-2026-11-19-07": 12
+2026-12-09T12:49:51.9640393Z     },
+2026-12-09T12:49:51.9640533Z     "registry_hypotheses": 263,
+2026-12-09T12:49:51.9640692Z     "ok": true
+2026-12-09T12:49:51.9640826Z   },
+2026-12-09T12:49:51.9640956Z   "promotion": {
+2026-12-09T12:49:51.9641098Z     "H-119": {
+2026-12-09T12:49:51.9641237Z       "n_forward": 439,
+2026-12-09T12:49:51.9641388Z       "min_n": 100,
+2026-12-09T12:49:51.9641531Z       "eligible": false,
+2026-12-09T12:49:51.9641682Z       "reasons": [
+2026-12-09T12:49:51.9641885Z         "net PF CI-LB 0.9554 <= 1.0 and IR 0.056 < 0.5",
+2026-12-09T12:49:51.9642110Z         "benchmark_leg_ret coverage 80% < 90%"
+2026-12-09T12:49:51.9642315Z       ],
+2026-12-09T12:49:51.9642467Z       "net_mean_pct": 0.1772,
+2026-12-09T12:49:51.9642657Z       "net_pf": 1.1519816587942464,
+2026-12-09T12:49:51.9642836Z       "pf_ci_lb": 0.9554,
+2026-12-09T12:49:51.9642998Z       "ir": 0.0562,
+2026-12-09T12:49:51.9643161Z       "intrabar_first_touch_all": true,
+2026-12-09T12:49:51.9643351Z       "benchmark_coverage": 0.797,
+2026-12-09T12:49:51.9643537Z       "excess_vs_benchmark_pct": 1.1804,
+2026-12-09T12:49:51.9643781Z       "note": "descriptor only: excess vs benchmark is reported, not gated"
+2026-12-09T12:49:51.9644005Z     }
+2026-12-09T12:49:51.9644133Z   }
+2026-12-09T12:49:51.9644254Z }
+2026-12-09T12:49:51.9779675Z ##[group]Run set -euo pipefail
+2026-12-09T12:49:51.9779912Z [36;1mset -euo pipefail[0m
+2026-12-09T12:49:51.9780103Z [36;1mbash .github/scripts/safe_commit_push.sh \[0m
+2026-12-09T12:49:51.9780390Z [36;1m  "chore(forward): accrue forward observations from honest cohort [skip ci]" \[0m
+2026-12-09T12:49:51.9780664Z [36;1m  reports/forward_observations.jsonl[0m
+2026-12-09T12:49:51.9809800Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T12:49:51.9810141Z env:
+2026-12-09T12:49:51.9810322Z   DB_PASS_STOCKS: ***
+2026-12-09T12:49:51.9810964Z   DB_PASSWORDS_JSON: ***
+2026-12-09T12:49:51.9811188Z   FORWARD_READ_URL: https://findtorontoevents.ca/_fwd_read_tmp.php
+2026-12-09T12:49:51.9811436Z   FORWARD_READ_TOKEN: ***
+2026-12-09T12:49:51.9811638Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:51.9811901Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:49:51.9812191Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:51.9812430Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:51.9812670Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:51.9812916Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:49:51.9813133Z   SAFE_COMMIT_INDEX_ONLY: 1
+2026-12-09T12:49:51.9813304Z   SAFE_COMMIT_MAX_RETRIES: 4
+2026-12-09T12:49:51.9813518Z   SAFE_COMMIT_INITIAL_JITTER_MAX: 0
+2026-12-09T12:49:51.9813691Z   MAX_TOTAL_SECONDS: 120
+2026-12-09T12:49:51.9813848Z   GIT_NET_TIMEOUT: 45
+2026-12-09T12:49:51.9814103Z   GH_PAT: ***
+2026-12-09T12:49:51.9814245Z ##[endgroup]
+2026-12-09T12:49:52.0115604Z === Index-only push attempt 1/4 (budget 120s) ===
+2026-12-09T12:49:54.2784529Z fetched origin/main in 2s (blobless)
+2026-12-09T12:49:54.9901888Z origin/main already holds these file contents — nothing to push
+2026-12-09T12:49:55.0177524Z ##[group]Run # Silent non-accrual is the failure mode this job exists to catch:
+2026-12-09T12:49:55.0177894Z [36;1m# Silent non-accrual is the failure mode this job exists to catch:[0m
+2026-12-09T12:49:55.0178195Z [36;1m# eligible rows exist, the writer exits 0, and the ledger does not grow.[0m
+2026-12-09T12:49:55.0178719Z [36;1mpython3 tools/forward_growth_watchdog.py \[0m
+2026-12-09T12:49:55.0178962Z [36;1m  --ledger reports/forward_observations.jsonl \[0m
+2026-12-09T12:49:55.0179193Z [36;1m  --ingest-report /tmp/forward_ingest.json \[0m
+2026-12-09T12:49:55.0179441Z [36;1m  --manifest reports/audit3_confirmatory.json \[0m
+2026-12-09T12:49:55.0179658Z [36;1m  --max-age-days 7 --grace-days 7[0m
+2026-12-09T12:49:55.0206496Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:49:55.0206655Z env:
+2026-12-09T12:49:55.0206835Z   DB_PASS_STOCKS: ***
+2026-12-09T12:49:55.0207487Z   DB_PASSWORDS_JSON: ***
+2026-12-09T12:49:55.0207836Z   FORWARD_READ_URL: https://findtorontoevents.ca/_fwd_read_tmp.php
+2026-12-09T12:49:55.0208334Z   FORWARD_READ_TOKEN: ***
+2026-12-09T12:49:55.0208632Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:55.0209027Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:49:55.0209417Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:55.0209798Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:55.0210177Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:55.0210562Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:49:55.0210894Z ##[endgroup]
+2026-12-09T12:49:55.0496357Z no_eligible_rows: no admissible cohort rows this run (ledger rows=482)
+2026-12-09T12:49:55.0496777Z   note: 3 of 3 admissible rows were already in the ledger - 0 new row(s) could have been written this run
+2026-12-09T12:49:55.0497520Z   WARN POD-EQUITY-BREAKOUT has 0 forward rows 20.5d after pre-registration (grace 7.0d) — inside grace/observe
+2026-12-09T12:49:55.0498027Z   WARN POD-LUXALGO-SHORT has 0 forward rows 20.5d after pre-registration (grace 7.0d) — inside grace/observe
+2026-12-09T12:49:55.0498678Z   WARN POD-FOREX-USDJPY-MOMENTUM has 0 forward rows 20.5d after pre-registration (grace 7.0d) — inside grace/observe
+2026-12-09T12:49:55.0499148Z   WARN POD-CRYPTO-POSITION has 0 forward rows 20.5d after pre-registration (grace 7.0d) — inside grace/observe
+2026-12-09T12:49:55.0571290Z ##[group]Run python3 - <<'PY'
+2026-12-09T12:49:55.0571522Z [36;1mpython3 - <<'PY'[0m
+2026-12-09T12:49:55.0571815Z [36;1mimport json[0m
+2026-12-09T12:49:55.0571977Z [36;1mfrom collections import Counter[0m
+2026-12-09T12:49:55.0572251Z [36;1mrows = [json.loads(l) for l in open("reports/forward_observations.jsonl") if l.strip()][0m
+2026-12-09T12:49:55.0572558Z [36;1mby_h = Counter(r.get("hypothesis_id") for r in rows)[0m
+2026-12-09T12:49:55.0572807Z [36;1mrep = json.load(open("/tmp/forward_ingest.json"))[0m
+2026-12-09T12:49:55.0573064Z [36;1mprint(f"ledger rows={len(rows)} by_hypothesis={dict(by_h)}")[0m
+2026-12-09T12:49:55.0573336Z [36;1mprint(f"this run: admissible={rep.get('n_admissible')} "[0m
+2026-12-09T12:49:55.0573581Z [36;1m      f"added={rep.get('write',{}).get('added')} "[0m
+2026-12-09T12:49:55.0573822Z [36;1m      f"duplicates={rep.get('write',{}).get('duplicates')}")[0m
+2026-12-09T12:49:55.0574139Z [36;1m# Every registered pod with no forward rows is a coverage hole the page[0m
+2026-12-09T12:49:55.0574436Z [36;1m# must show; fail only when the ledger is empty (writer is broken).[0m
+2026-12-09T12:49:55.0574720Z [36;1massert rows, "forward ledger is empty after an --apply run"[0m
+2026-12-09T12:49:55.0574961Z [36;1massert rep.get("n_admissible", 0) > 0, ([0m
+2026-12-09T12:49:55.0575217Z [36;1m    "no admissible rows this run - the forward writer is not accruing "[0m
+2026-12-09T12:49:55.0575498Z [36;1m    "(added==0 with n_admissible>0 is fine: duplicates only)")[0m
+2026-12-09T12:49:55.0575785Z [36;1m# A verdict-bearing PROVEN/CANDIDATE cell with no forward instrument can[0m
+2026-12-09T12:49:55.0576100Z [36;1m# never be confirmed. Say so loudly instead of letting the ledger look[0m
+2026-12-09T12:49:55.0576354Z [36;1m# complete because it is non-empty.[0m
+2026-12-09T12:49:55.0576529Z [36;1mtry:[0m
+2026-12-09T12:49:55.0576730Z [36;1m    led = json.load(open("audit_dashboard/data/audit3_ledger.json"))[0m
+2026-12-09T12:49:55.0576969Z [36;1mexcept Exception:[0m
+2026-12-09T12:49:55.0577126Z [36;1m    led = {}[0m
+2026-12-09T12:49:55.0577301Z [36;1mcells = [c for c in (led.get("cells") or [])[0m
+2026-12-09T12:49:55.0577534Z [36;1m         if c.get("verdict") in ("PROVEN_T2", "CANDIDATE")][0m
+2026-12-09T12:49:55.0577743Z [36;1mif cells:[0m
+2026-12-09T12:49:55.0577971Z [36;1m    print(f"promotion-eligible cells needing forward evidence: {len(cells)}")[0m
+2026-12-09T12:49:55.0578226Z [36;1m    for c in cells[:20]:[0m
+2026-12-09T12:49:55.0578633Z [36;1m        print(f"  {c.get('verdict')} {c.get('asset_class')}/{c.get('strategy')}/"[0m
+2026-12-09T12:49:55.0578894Z [36;1m              f"{c.get('direction')} n={c.get('n')}")[0m
+2026-12-09T12:49:55.0579096Z [36;1mregistered = set(by_h)[0m
+2026-12-09T12:49:55.0579266Z [36;1mif not registered:[0m
+2026-12-09T12:49:55.0579507Z [36;1m    print("::warning title=forward-observations::no hypothesis has forward rows")[0m
+2026-12-09T12:49:55.0579765Z [36;1mPY[0m
+2026-12-09T12:49:55.0606875Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:49:55.0607043Z env:
+2026-12-09T12:49:55.0607222Z   DB_PASS_STOCKS: ***
+2026-12-09T12:49:55.0607885Z   DB_PASSWORDS_JSON: ***
+2026-12-09T12:49:55.0608111Z   FORWARD_READ_URL: https://findtorontoevents.ca/_fwd_read_tmp.php
+2026-12-09T12:49:55.0608509Z   FORWARD_READ_TOKEN: ***
+2026-12-09T12:49:55.0608709Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:55.0608976Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T12:49:55.0609235Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:55.0609477Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:55.0609721Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T12:49:55.0609964Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T12:49:55.0610175Z ##[endgroup]
+2026-12-09T12:49:55.0839860Z ledger rows=482 by_hypothesis={'H-119': 439, 'H-2026-11-19-03': 18, 'H-2026-11-19-06': 1, 'H-2026-11-19-02': 8, 'H-2026-11-19-01': 2, 'H-2026-11-19-07': 12, 'H-2026-11-19-05': 2}
+2026-12-09T12:49:55.0840678Z this run: admissible=3 added=0 duplicates=3
+2026-12-09T12:49:55.0947109Z Post job cleanup.
+2026-12-09T12:49:55.1847691Z Post job cleanup.
+2026-12-09T12:49:55.2436714Z [command]/usr/bin/git version
+2026-12-09T12:49:55.2471737Z git version 2.56.1
+2026-12-09T12:49:55.2494640Z Temporarily overriding HOME='/home/runner/work/_temp/0140d73f-49f5-4127-b213-68e917290503' before making global git config changes
+2026-12-09T12:49:55.2495081Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:49:55.2498716Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T12:49:55.2528133Z Removing SSH command configuration
+2026-12-09T12:49:55.2532952Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:49:55.2563273Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:49:55.2845648Z Removing HTTP extra header
+2026-12-09T12:49:55.2849982Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:49:55.2882138Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:49:55.3166188Z Removing includeIf entries pointing to credentials config files
+2026-12-09T12:49:55.3171808Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:49:55.3199176Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T12:49:55.3199972Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T12:49:55.3200610Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T12:49:55.3201020Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T12:49:55.3206331Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T12:49:55.3229423Z /home/runner/work/_temp/git-credentials-36595a35-091c-448f-9147-602e2ead44fa.config
+2026-12-09T12:49:55.3236935Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-36595a35\-091c\-448f\-9147\-602e2ead44fa\.config
+2026-12-09T12:49:55.3274740Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T12:49:55.3296061Z /home/runner/work/_temp/git-credentials-36595a35-091c-448f-9147-602e2ead44fa.config
+2026-12-09T12:49:55.3302582Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-36595a35\-091c\-448f\-9147\-602e2ead44fa\.config
+2026-12-09T12:49:55.3332114Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T12:49:55.3352552Z /github/runner_temp/git-credentials-36595a35-091c-448f-9147-602e2ead44fa.config
+2026-12-09T12:49:55.3358916Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-36595a35\-091c\-448f\-9147\-602e2ead44fa\.config
+2026-12-09T12:49:55.3387176Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T12:49:55.3406158Z /github/runner_temp/git-credentials-36595a35-091c-448f-9147-602e2ead44fa.config
+2026-12-09T12:49:55.3411383Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-36595a35\-091c\-448f\-9147\-602e2ead44fa\.config
+2026-12-09T12:49:55.3439838Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:49:55.3713814Z Removing credentials config '/home/runner/work/_temp/git-credentials-36595a35-091c-448f-9147-602e2ead44fa.config'
+2026-12-09T12:49:55.3847050Z Cleaning up orphan processes

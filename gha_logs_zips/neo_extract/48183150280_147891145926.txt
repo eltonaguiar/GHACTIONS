@@ -1,0 +1,91 @@
+2026-12-08T23:05:23.6326237Z Current runner version: '2.338.2'
+2026-12-08T23:05:23.6352017Z ##[group]Runner Image Provisioner
+2026-12-08T23:05:23.6352797Z Hosted Compute Agent
+2026-12-08T23:05:23.6353216Z Version: 20261111.635
+2026-12-08T23:05:23.6353712Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T23:05:23.6354248Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T23:05:23.6354752Z Worker ID: {a6dc82f8-0672-471b-9f40-d7fecd56f1c1}
+2026-12-08T23:05:23.6355282Z Region: us-west-2
+2026-12-08T23:05:23.6355685Z Cloud: AWS
+2026-12-08T23:05:23.6356391Z ##[endgroup]
+2026-12-08T23:05:23.6357482Z ##[group]Operating System
+2026-12-08T23:05:23.6357921Z Ubuntu
+2026-12-08T23:05:23.6358322Z 26.04.1
+2026-12-08T23:05:23.6358694Z LTS
+2026-12-08T23:05:23.6359081Z ##[endgroup]
+2026-12-08T23:05:23.6359491Z ##[group]Runner Image
+2026-12-08T23:05:23.6359929Z Image: ubuntu-26.04
+2026-12-08T23:05:23.6360331Z Version: 20261129.15.1
+2026-12-08T23:05:23.6361326Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-08T23:05:23.6362536Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-08T23:05:23.6363239Z ##[endgroup]
+2026-12-08T23:05:23.6364088Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T23:05:23.6365814Z Contents: read
+2026-12-08T23:05:23.6366501Z Metadata: read
+2026-12-08T23:05:23.6366920Z Packages: read
+2026-12-08T23:05:23.6367336Z ##[endgroup]
+2026-12-08T23:05:23.6368968Z Secret source: Actions
+2026-12-08T23:05:23.6369629Z Cache mode: write
+2026-12-08T23:05:23.6370137Z Prepare workflow directory
+2026-12-08T23:05:23.6601502Z Prepare all required actions
+2026-12-08T23:05:23.6711366Z Complete job name: miracle-scan
+2026-12-08T23:05:23.7412204Z ##[group]Run echo "=== Miracle DayTrades Daily Scan ==="
+2026-12-08T23:05:23.7412970Z [36;1mecho "=== Miracle DayTrades Daily Scan ==="[0m
+2026-12-08T23:05:23.7413655Z [36;1mecho "Time: $(date -u)"[0m
+2026-12-08T23:05:23.7414101Z [36;1m[0m
+2026-12-08T23:05:23.7414560Z [36;1mRESULT=$(curl -s --max-time 120 \[0m
+2026-12-08T23:05:23.7415357Z [36;1m  "https://findtorontoevents.ca/findstocks2_global/api/daily_scan2.php?key=miracle2026") || true[0m
+2026-12-08T23:05:23.7416432Z [36;1m[0m
+2026-12-08T23:05:23.7416839Z [36;1mecho "$RESULT" | head -c 5000[0m
+2026-12-08T23:05:23.7417300Z [36;1m[0m
+2026-12-08T23:05:23.7417931Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T23:05:23.7418456Z [36;1mimport sys, json[0m
+2026-12-08T23:05:23.7418974Z [36;1md = json.load(sys.stdin)[0m
+2026-12-08T23:05:23.7419595Z [36;1mif d.get('ok'):[0m
+2026-12-08T23:05:23.7420133Z [36;1m    print()[0m
+2026-12-08T23:05:23.7420853Z [36;1m    print('=== Scan completed successfully ===')[0m
+2026-12-08T23:05:23.7421543Z [36;1m    steps = d.get('steps', d.get('results', {}))[0m
+2026-12-08T23:05:23.7422267Z [36;1m    if isinstance(steps, dict):[0m
+2026-12-08T23:05:23.7422934Z [36;1m        for k, v in steps.items():[0m
+2026-12-08T23:05:23.7423606Z [36;1m            print(f'  {k}: {v}')[0m
+2026-12-08T23:05:23.7424334Z [36;1m    elif isinstance(steps, list):[0m
+2026-12-08T23:05:23.7425179Z [36;1m        for s in steps:[0m
+2026-12-08T23:05:23.7425817Z [36;1m            print(f'  {s}')[0m
+2026-12-08T23:05:23.7426877Z [36;1m    picks = d.get('new_picks', d.get('picks_count', d.get('picks', 'N/A')))[0m
+2026-12-08T23:05:23.7427830Z [36;1m    resolved = d.get('resolved', d.get('resolved_count', 'N/A'))[0m
+2026-12-08T23:05:23.7428558Z [36;1m    print(f'New picks: {picks}')[0m
+2026-12-08T23:05:23.7429132Z [36;1m    print(f'Resolved: {resolved}')[0m
+2026-12-08T23:05:23.7429929Z [36;1m    elapsed = d.get('elapsed', d.get('elapsed_seconds', 'N/A'))[0m
+2026-12-08T23:05:23.7430660Z [36;1m    print(f'Elapsed: {elapsed}s')[0m
+2026-12-08T23:05:23.7431224Z [36;1melse:[0m
+2026-12-08T23:05:23.7431796Z [36;1m    print(f'Error: {d.get(\"error\", \"unknown\")}')[0m
+2026-12-08T23:05:23.7432567Z [36;1m" 2>/dev/null || echo "(Could not parse JSON response)"[0m
+2026-12-08T23:05:25.3139390Z shell: /usr/bin/bash -e {0}
+2026-12-08T23:05:25.3140941Z ##[endgroup]
+2026-12-08T23:05:25.3293232Z === Miracle DayTrades Daily Scan ===
+2026-12-08T23:05:25.3296257Z Time: Tue Dec  8 23:05:25 UTC 2026
+2026-12-08T23:05:25.6889858Z {"ok":true,"elapsed":"0.06s","steps":["Schema: FAILED","Resolve: FAILED","Learning: FAILED","Scanner: FAILED","Dashboard: FAILED"]}
+2026-12-08T23:05:25.7022272Z 
+2026-12-08T23:05:25.7022921Z === Scan completed successfully ===
+2026-12-08T23:05:25.7023553Z   Schema: FAILED
+2026-12-08T23:05:25.7023849Z   Resolve: FAILED
+2026-12-08T23:05:25.7024112Z   Learning: FAILED
+2026-12-08T23:05:25.7024543Z   Scanner: FAILED
+2026-12-08T23:05:25.7024838Z   Dashboard: FAILED
+2026-12-08T23:05:25.7025252Z New picks: N/A
+2026-12-08T23:05:25.7025539Z Resolved: N/A
+2026-12-08T23:05:25.7025815Z Elapsed: 0.06ss
+2026-12-08T23:05:25.7144992Z ##[group]Run echo "=== Verifying miracle.html ==="
+2026-12-08T23:05:25.7145450Z [36;1mecho "=== Verifying miracle.html ==="[0m
+2026-12-08T23:05:25.7145841Z [36;1mSTATUS=$(curl -sS -o /dev/null -w "%{http_code}" \[0m
+2026-12-08T23:05:25.7146708Z [36;1m  "https://findtorontoevents.ca/findstocks2_global/miracle.html" \[0m
+2026-12-08T23:05:25.7147121Z [36;1m  2>&1) || true[0m
+2026-12-08T23:05:25.7147455Z [36;1mecho "miracle.html: HTTP $STATUS"[0m
+2026-12-08T23:05:25.7147793Z [36;1mif [ "$STATUS" != "200" ]; then[0m
+2026-12-08T23:05:25.7148153Z [36;1m  echo "WARNING: miracle.html returned $STATUS"[0m
+2026-12-08T23:05:25.7148505Z [36;1mfi[0m
+2026-12-08T23:05:25.7167311Z shell: /usr/bin/bash -e {0}
+2026-12-08T23:05:25.7167660Z ##[endgroup]
+2026-12-08T23:05:25.7203528Z === Verifying miracle.html ===
+2026-12-08T23:05:25.9561482Z miracle.html: HTTP 200
+2026-12-08T23:05:25.9644260Z Cleaning up orphan processes

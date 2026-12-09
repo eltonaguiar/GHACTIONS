@@ -1,0 +1,748 @@
+2026-12-09T10:18:09.6566570Z Current runner version: '2.338.2'
+2026-12-09T10:18:09.6585594Z ##[group]Runner Image Provisioner
+2026-12-09T10:18:09.6586304Z Hosted Compute Agent
+2026-12-09T10:18:09.6586750Z Version: 20261111.635
+2026-12-09T10:18:09.6587226Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T10:18:09.6587752Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T10:18:09.6588230Z Worker ID: {8ab13014-0be8-406a-b7dd-7eb205e1afdf}
+2026-12-09T10:18:09.6588795Z Region: us-east-1
+2026-12-09T10:18:09.6589210Z Cloud: AWS
+2026-12-09T10:18:09.6589603Z ##[endgroup]
+2026-12-09T10:18:09.6590645Z ##[group]Operating System
+2026-12-09T10:18:09.6591068Z Ubuntu
+2026-12-09T10:18:09.6591800Z 26.04.1
+2026-12-09T10:18:09.6592218Z LTS
+2026-12-09T10:18:09.6592606Z ##[endgroup]
+2026-12-09T10:18:09.6593002Z ##[group]Runner Image
+2026-12-09T10:18:09.6593433Z Image: ubuntu-26.04
+2026-12-09T10:18:09.6593867Z Version: 20261129.15.1
+2026-12-09T10:18:09.6594826Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T10:18:09.6595936Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T10:18:09.6596839Z ##[endgroup]
+2026-12-09T10:18:09.6597686Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T10:18:09.6599435Z Contents: write
+2026-12-09T10:18:09.6599862Z Metadata: read
+2026-12-09T10:18:09.6600257Z ##[endgroup]
+2026-12-09T10:18:09.6602379Z Secret source: Actions
+2026-12-09T10:18:09.6603055Z Cache mode: write
+2026-12-09T10:18:09.6603698Z Prepare workflow directory
+2026-12-09T10:18:09.6945483Z Prepare all required actions
+2026-12-09T10:18:09.6997585Z Getting action download info
+2026-12-09T10:18:09.9247208Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T10:18:11.7220679Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-09T10:18:11.8358921Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-09T10:18:12.1228745Z Complete job name: spike-trading
+2026-12-09T10:18:12.1954536Z ##[group]Run actions/checkout@v7
+2026-12-09T10:18:12.1955641Z with:
+2026-12-09T10:18:12.1956675Z   token: ***
+2026-12-09T10:18:12.1957606Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:18:12.1958748Z   ssh-strict: true
+2026-12-09T10:18:12.1959529Z   ssh-user: git
+2026-12-09T10:18:12.1960300Z   persist-credentials: true
+2026-12-09T10:18:12.1961171Z   clean: true
+2026-12-09T10:18:12.1962181Z   sparse-checkout-cone-mode: true
+2026-12-09T10:18:12.1963098Z   fetch-depth: 1
+2026-12-09T10:18:12.1963818Z   fetch-tags: false
+2026-12-09T10:18:12.1964621Z   show-progress: true
+2026-12-09T10:18:12.1965558Z   lfs: false
+2026-12-09T10:18:12.1966315Z   submodules: false
+2026-12-09T10:18:12.1967143Z   set-safe-directory: true
+2026-12-09T10:18:12.1968007Z   allow-unsafe-pr-checkout: false
+2026-12-09T10:18:12.1969083Z env:
+2026-12-09T10:18:12.1970350Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:18:12.1972237Z ##[endgroup]
+2026-12-09T10:18:15.2807347Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:18:15.2808731Z ##[group]Getting Git version info
+2026-12-09T10:18:15.2809274Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T10:18:15.2810147Z [command]/usr/bin/git version
+2026-12-09T10:18:15.2810507Z git version 2.56.1
+2026-12-09T10:18:15.2812057Z ##[endgroup]
+2026-12-09T10:18:15.2816360Z Temporarily overriding HOME='/home/runner/work/_temp/bc56fa32-1691-40c8-8542-b8493d32c04d' before making global git config changes
+2026-12-09T10:18:15.2817042Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T10:18:15.2817964Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:18:15.3451918Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T10:18:15.3454102Z ##[group]Determining repository object format
+2026-12-09T10:18:15.3456322Z ##[endgroup]
+2026-12-09T10:18:15.3457317Z ##[group]Initializing the repository
+2026-12-09T10:18:15.3458831Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:18:15.3921787Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T10:18:15.3922530Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T10:18:15.3923051Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T10:18:15.3923459Z hint: call:
+2026-12-09T10:18:15.3923734Z hint:
+2026-12-09T10:18:15.3924184Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T10:18:15.3924512Z hint:
+2026-12-09T10:18:15.3925306Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T10:18:15.3925875Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T10:18:15.3926251Z hint:
+2026-12-09T10:18:15.3926543Z hint: 	git branch -m <name>
+2026-12-09T10:18:15.3926836Z hint:
+2026-12-09T10:18:15.3927298Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T10:18:15.3942633Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T10:18:15.3950234Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:18:15.4011037Z ##[endgroup]
+2026-12-09T10:18:15.4011761Z ##[group]Disabling automatic garbage collection
+2026-12-09T10:18:15.4013386Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T10:18:15.4035752Z ##[endgroup]
+2026-12-09T10:18:15.4036575Z ##[group]Setting up auth
+2026-12-09T10:18:15.4037170Z Removing SSH command configuration
+2026-12-09T10:18:15.4040428Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T10:18:15.4064020Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T10:18:15.7485959Z Removing HTTP extra header
+2026-12-09T10:18:15.7491547Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T10:18:15.7516833Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T10:18:15.7689680Z Removing includeIf entries pointing to credentials config files
+2026-12-09T10:18:15.7694294Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T10:18:15.7726309Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T10:18:15.7894455Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-7f052578-d825-4c05-bb98-24d4ddf89db9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T10:18:15.7920308Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-7f052578-d825-4c05-bb98-24d4ddf89db9.config
+2026-12-09T10:18:15.7939363Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-7f052578-d825-4c05-bb98-24d4ddf89db9.config
+2026-12-09T10:18:15.7963746Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7f052578-d825-4c05-bb98-24d4ddf89db9.config
+2026-12-09T10:18:15.7982856Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7f052578-d825-4c05-bb98-24d4ddf89db9.config
+2026-12-09T10:18:15.7999859Z ##[endgroup]
+2026-12-09T10:18:15.8000246Z ##[group]Fetching the repository
+2026-12-09T10:18:15.8004702Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c49cc9b25fa8ca3e4b62a2fa0f70703845e50ddf:refs/remotes/origin/main
+2026-12-09T10:18:35.8955785Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:18:35.8956602Z  * [new ref]           c49cc9b25fa8ca3e4b62a2fa0f70703845e50ddf -> origin/main
+2026-12-09T10:18:35.8963852Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T10:18:35.8984674Z   origin/main
+2026-12-09T10:18:35.8990563Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T10:18:35.9008822Z c49cc9b25fa8ca3e4b62a2fa0f70703845e50ddf
+2026-12-09T10:18:35.9012353Z ##[endgroup]
+2026-12-09T10:18:35.9012888Z ##[group]Determining the checkout info
+2026-12-09T10:18:35.9013305Z ##[endgroup]
+2026-12-09T10:18:35.9013887Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T10:18:35.9063162Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T10:18:35.9087453Z ##[group]Checking out the ref
+2026-12-09T10:18:35.9087889Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T10:18:36.9842519Z Updating files:  23% (12390/53256)
+2026-12-09T10:18:37.0267138Z Updating files:  24% (12782/53256)
+2026-12-09T10:18:37.1257597Z Updating files:  25% (13314/53256)
+2026-12-09T10:18:37.2252179Z Updating files:  26% (13847/53256)
+2026-12-09T10:18:37.2439256Z Updating files:  27% (14380/53256)
+2026-12-09T10:18:37.4769908Z Updating files:  28% (14912/53256)
+2026-12-09T10:18:37.7495572Z Updating files:  29% (15445/53256)
+2026-12-09T10:18:37.9393036Z Updating files:  30% (15977/53256)
+2026-12-09T10:18:37.9675635Z Updating files:  30% (16076/53256)
+2026-12-09T10:18:38.0072142Z Updating files:  31% (16510/53256)
+2026-12-09T10:18:38.0826109Z Updating files:  32% (17042/53256)
+2026-12-09T10:18:38.1041377Z Updating files:  33% (17575/53256)
+2026-12-09T10:18:38.2466599Z Updating files:  34% (18108/53256)
+2026-12-09T10:18:38.6397449Z Updating files:  35% (18640/53256)
+2026-12-09T10:18:38.6659841Z Updating files:  36% (19173/53256)
+2026-12-09T10:18:38.6901125Z Updating files:  37% (19705/53256)
+2026-12-09T10:18:38.7240630Z Updating files:  38% (20238/53256)
+2026-12-09T10:18:38.7537652Z Updating files:  39% (20770/53256)
+2026-12-09T10:18:38.7859552Z Updating files:  40% (21303/53256)
+2026-12-09T10:18:38.7937030Z Updating files:  41% (21835/53256)
+2026-12-09T10:18:38.8012712Z Updating files:  42% (22368/53256)
+2026-12-09T10:18:38.8539056Z Updating files:  43% (22901/53256)
+2026-12-09T10:18:38.9092869Z Updating files:  44% (23433/53256)
+2026-12-09T10:18:38.9390669Z Updating files:  45% (23966/53256)
+2026-12-09T10:18:38.9461950Z Updating files:  45% (24360/53256)
+2026-12-09T10:18:38.9705454Z Updating files:  46% (24498/53256)
+2026-12-09T10:18:38.9986892Z Updating files:  47% (25031/53256)
+2026-12-09T10:18:39.0269432Z Updating files:  48% (25563/53256)
+2026-12-09T10:18:39.0530717Z Updating files:  49% (26096/53256)
+2026-12-09T10:18:39.0815535Z Updating files:  50% (26628/53256)
+2026-12-09T10:18:39.1083198Z Updating files:  51% (27161/53256)
+2026-12-09T10:18:39.1361549Z Updating files:  52% (27694/53256)
+2026-12-09T10:18:39.1636107Z Updating files:  53% (28226/53256)
+2026-12-09T10:18:39.1922899Z Updating files:  54% (28759/53256)
+2026-12-09T10:18:39.2191120Z Updating files:  55% (29291/53256)
+2026-12-09T10:18:39.2486234Z Updating files:  56% (29824/53256)
+2026-12-09T10:18:39.2773374Z Updating files:  57% (30356/53256)
+2026-12-09T10:18:39.3032972Z Updating files:  58% (30889/53256)
+2026-12-09T10:18:39.3300880Z Updating files:  59% (31422/53256)
+2026-12-09T10:18:39.3554465Z Updating files:  60% (31954/53256)
+2026-12-09T10:18:39.3831797Z Updating files:  61% (32487/53256)
+2026-12-09T10:18:39.4128179Z Updating files:  62% (33019/53256)
+2026-12-09T10:18:39.4398497Z Updating files:  63% (33552/53256)
+2026-12-09T10:18:39.4555632Z Updating files:  64% (34084/53256)
+2026-12-09T10:18:39.5746900Z Updating files:  65% (34617/53256)
+2026-12-09T10:18:39.7114936Z Updating files:  66% (35149/53256)
+2026-12-09T10:18:39.7498995Z Updating files:  67% (35682/53256)
+2026-12-09T10:18:39.7825880Z Updating files:  68% (36215/53256)
+2026-12-09T10:18:39.8116291Z Updating files:  69% (36747/53256)
+2026-12-09T10:18:39.8355485Z Updating files:  70% (37280/53256)
+2026-12-09T10:18:39.8479213Z Updating files:  71% (37812/53256)
+2026-12-09T10:18:39.8540756Z Updating files:  72% (38345/53256)
+2026-12-09T10:18:39.8605722Z Updating files:  73% (38877/53256)
+2026-12-09T10:18:39.8668635Z Updating files:  74% (39410/53256)
+2026-12-09T10:18:39.8731824Z Updating files:  75% (39942/53256)
+2026-12-09T10:18:39.9028410Z Updating files:  76% (40475/53256)
+2026-12-09T10:18:39.9391734Z Updating files:  77% (41008/53256)
+2026-12-09T10:18:39.9406864Z Updating files:  77% (41503/53256)
+2026-12-09T10:18:39.9741663Z Updating files:  78% (41540/53256)
+2026-12-09T10:18:39.9926447Z Updating files:  79% (42073/53256)
+2026-12-09T10:18:40.0164663Z Updating files:  80% (42605/53256)
+2026-12-09T10:18:40.0342078Z Updating files:  81% (43138/53256)
+2026-12-09T10:18:40.0504534Z Updating files:  82% (43670/53256)
+2026-12-09T10:18:40.0671637Z Updating files:  83% (44203/53256)
+2026-12-09T10:18:40.0830568Z Updating files:  84% (44736/53256)
+2026-12-09T10:18:40.0974454Z Updating files:  85% (45268/53256)
+2026-12-09T10:18:40.1456562Z Updating files:  86% (45801/53256)
+2026-12-09T10:18:40.1519506Z Updating files:  87% (46333/53256)
+2026-12-09T10:18:40.1804358Z Updating files:  88% (46866/53256)
+2026-12-09T10:18:40.2074963Z Updating files:  89% (47398/53256)
+2026-12-09T10:18:40.2264002Z Updating files:  90% (47931/53256)
+2026-12-09T10:18:40.2446661Z Updating files:  91% (48463/53256)
+2026-12-09T10:18:40.2667359Z Updating files:  92% (48996/53256)
+2026-12-09T10:18:40.2968467Z Updating files:  93% (49529/53256)
+2026-12-09T10:18:40.3644108Z Updating files:  94% (50061/53256)
+2026-12-09T10:18:40.3891652Z Updating files:  95% (50594/53256)
+2026-12-09T10:18:40.4154385Z Updating files:  96% (51126/53256)
+2026-12-09T10:18:40.4378617Z Updating files:  97% (51659/53256)
+2026-12-09T10:18:40.4599483Z Updating files:  98% (52191/53256)
+2026-12-09T10:18:40.5009130Z Updating files:  99% (52724/53256)
+2026-12-09T10:18:40.5009809Z Updating files: 100% (53256/53256)
+2026-12-09T10:18:40.5010506Z Updating files: 100% (53256/53256), done.
+2026-12-09T10:18:40.5391738Z Switched to a new branch 'main'
+2026-12-09T10:18:40.5400231Z branch 'main' set up to track 'origin/main'.
+2026-12-09T10:18:40.5456930Z ##[endgroup]
+2026-12-09T10:18:40.5507636Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T10:18:40.5526145Z c49cc9b25fa8ca3e4b62a2fa0f70703845e50ddf
+2026-12-09T10:18:40.5752836Z ##[group]Run actions/setup-python@v7
+2026-12-09T10:18:40.5753132Z with:
+2026-12-09T10:18:40.5753368Z   update-environment: true
+2026-12-09T10:18:40.5753621Z   python-version: 3.11
+2026-12-09T10:18:40.5753865Z   check-latest: false
+2026-12-09T10:18:40.5755570Z   token: ***
+2026-12-09T10:18:40.5755865Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-09T10:18:40.5756241Z   allow-prereleases: false
+2026-12-09T10:18:40.5756491Z   freethreaded: false
+2026-12-09T10:18:40.5756697Z env:
+2026-12-09T10:18:40.5757100Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:18:40.5757495Z ##[endgroup]
+2026-12-09T10:18:40.6644760Z ##[group]Installed versions
+2026-12-09T10:18:41.0663291Z Successfully set up CPython (3.11.18)
+2026-12-09T10:18:41.0664021Z ##[endgroup]
+2026-12-09T10:18:41.0785947Z ##[group]Run actions/cache@v6
+2026-12-09T10:18:41.0786218Z with:
+2026-12-09T10:18:41.0786486Z   path: ~/.cache/pip
+2026-12-09T10:18:41.0786749Z   key: Linux-pip-live-spike-trading-py311-v1
+2026-12-09T10:18:41.0787086Z   restore-keys: Linux-pip-live-spike-trading-py311-
+
+2026-12-09T10:18:41.0787518Z   enableCrossOsArchive: false
+2026-12-09T10:18:41.0787804Z   fail-on-cache-miss: false
+2026-12-09T10:18:41.0788060Z   lookup-only: false
+2026-12-09T10:18:41.0788284Z   save-always: false
+2026-12-09T10:18:41.0788508Z env:
+2026-12-09T10:18:41.0788912Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:18:41.0789348Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:18:41.0789729Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:18:41.0790093Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:18:41.0790522Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:18:41.0790864Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:18:41.0791366Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:18:41.0791681Z ##[endgroup]
+2026-12-09T10:18:41.3330307Z Cache not found for input keys: Linux-pip-live-spike-trading-py311-v1, Linux-pip-live-spike-trading-py311-
+2026-12-09T10:18:41.3405650Z ##[group]Run python -m pip install --upgrade pip
+2026-12-09T10:18:41.3406065Z [36;1mpython -m pip install --upgrade pip[0m
+2026-12-09T10:18:41.3406447Z [36;1mpip install pandas numpy aiohttp[0m
+2026-12-09T10:18:41.3428056Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:18:41.3428340Z env:
+2026-12-09T10:18:41.3428766Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:18:41.3429221Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:18:41.3429584Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:18:41.3429986Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:18:41.3430339Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:18:41.3430675Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:18:41.3431041Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:18:41.3431617Z ##[endgroup]
+2026-12-09T10:18:46.0894234Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+2026-12-09T10:18:47.4354311Z Collecting pandas
+2026-12-09T10:18:47.4533786Z   Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-09T10:18:47.6566293Z Collecting numpy
+2026-12-09T10:18:47.6597043Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-09T10:18:48.0148183Z Collecting aiohttp
+2026-12-09T10:18:48.0182789Z   Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+2026-12-09T10:18:48.0624764Z Collecting python-dateutil>=2.9.0 (from pandas)
+2026-12-09T10:18:48.0651693Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-09T10:18:48.1198863Z Collecting aiohappyeyeballs>=2.5.0 (from aiohttp)
+2026-12-09T10:18:48.1225407Z   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+2026-12-09T10:18:48.1673702Z Collecting aiosignal>=1.4.0 (from aiohttp)
+2026-12-09T10:18:48.1700824Z   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+2026-12-09T10:18:48.2163080Z Collecting attrs>=17.3.0 (from aiohttp)
+2026-12-09T10:18:48.2188512Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-09T10:18:48.3073186Z Collecting frozenlist>=1.1.1 (from aiohttp)
+2026-12-09T10:18:48.3103598Z   Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+2026-12-09T10:18:48.5032457Z Collecting multidict<8.0,>=4.5 (from aiohttp)
+2026-12-09T10:18:48.5061787Z   Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+2026-12-09T10:18:48.5830222Z Collecting propcache>=0.2.0 (from aiohttp)
+2026-12-09T10:18:48.5861942Z   Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+2026-12-09T10:18:48.6316644Z Collecting typing_extensions>=4.4 (from aiohttp)
+2026-12-09T10:18:48.6345871Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-09T10:18:48.8432708Z Collecting yarl<2.0,>=1.25.1 (from aiohttp)
+2026-12-09T10:18:48.8463880Z   Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+2026-12-09T10:18:48.9772768Z Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp)
+2026-12-09T10:18:48.9797246Z   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T10:18:48.9946859Z Collecting tzdata (from python-dateutil>=2.9.0->pandas)
+2026-12-09T10:18:48.9972367Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-09T10:18:49.0019742Z Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+2026-12-09T10:18:49.0410658Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 371.4 MB/s  0:00:00
+2026-12-09T10:18:49.0437146Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-09T10:18:49.1009297Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 304.4 MB/s  0:00:00
+2026-12-09T10:18:49.1040810Z Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+2026-12-09T10:18:49.1114776Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 292.7 MB/s  0:00:00
+2026-12-09T10:18:49.1141990Z Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (510 kB)
+2026-12-09T10:18:49.1188339Z Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+2026-12-09T10:18:49.1233572Z Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+2026-12-09T10:18:49.1267593Z Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+2026-12-09T10:18:49.1301333Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-09T10:18:49.1337730Z Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+2026-12-09T10:18:49.1376644Z Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T10:18:49.1413571Z Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
+2026-12-09T10:18:49.1456793Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-09T10:18:49.1493681Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-09T10:18:49.1532377Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-09T10:18:49.2898605Z Installing collected packages: tzdata, typing_extensions, propcache, numpy, multidict, idna, frozenlist, attrs, aiohappyeyeballs, yarl, python-dateutil, aiosignal, pandas, aiohttp
+2026-12-09T10:18:53.7240315Z 
+2026-12-09T10:18:53.7251412Z Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 frozenlist-1.8.0 idna-3.21 multidict-7.2.1 numpy-2.4.6 pandas-3.1.2 propcache-0.5.4 python-dateutil-4.0.0 typing_extensions-4.16.0 tzdata-2026.6 yarl-1.25.1
+2026-12-09T10:18:53.8124896Z ##[group]Run echo ""
+2026-12-09T10:18:53.8125357Z [36;1mecho ""[0m
+2026-12-09T10:18:53.8125695Z [36;1mecho " LIVE SPIKE TRADING - AUTONOMOUS CRYPTO MONITOR "[0m
+2026-12-09T10:18:53.8126131Z [36;1mecho ""[0m
+2026-12-09T10:18:53.8126414Z [36;1mecho " Predicting volatility spikes before they happen "[0m
+2026-12-09T10:18:53.8126804Z [36;1mecho " Assets: BTC, ETH, SOL, XRP, DOGE "[0m
+2026-12-09T10:18:53.8127160Z [36;1mecho " Strategy: Multi-factor spike prediction "[0m
+2026-12-09T10:18:53.8127464Z [36;1mecho ""[0m
+2026-12-09T10:18:53.8127679Z [36;1mecho ""[0m
+2026-12-09T10:18:53.8127920Z [36;1m[0m
+2026-12-09T10:18:53.8128219Z [36;1m# Run for 14 minutes (GitHub Actions limit is ~6 hours, but we run frequently).[0m
+2026-12-09T10:18:53.8128813Z [36;1m# The trader loops until killed, so exit 124 from `timeout` is the expected stop.[0m
+2026-12-09T10:18:53.8129288Z [36;1m# Anything else (import error, crash, traceback) must fail the job: the previous[0m
+2026-12-09T10:18:53.8129779Z [36;1m# `|| true` masked those, so a broken run still reported success.[0m
+2026-12-09T10:18:53.8130094Z [36;1mrc=0[0m
+2026-12-09T10:18:53.8130383Z [36;1mtimeout 840 python live_spike_trader.py || rc=$?[0m
+2026-12-09T10:18:53.8130707Z [36;1mif [ "$rc" -ne 0 ] && [ "$rc" -ne 124 ]; then[0m
+2026-12-09T10:18:53.8131112Z [36;1m  echo "::error::live_spike_trader.py exited $rc (expected 0 or 124 = 14-minute cap)"[0m
+2026-12-09T10:18:53.8131644Z [36;1m  exit "$rc"[0m
+2026-12-09T10:18:53.8131869Z [36;1mfi[0m
+2026-12-09T10:18:53.8132195Z [36;1mecho "live_spike_trader stopped (rc=$rc; 124 = expected timeout cap)"[0m
+2026-12-09T10:18:53.8150156Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:18:53.8150421Z env:
+2026-12-09T10:18:53.8150777Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:18:53.8151473Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:18:53.8151856Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:18:53.8152252Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:18:53.8152624Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:18:53.8153035Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:18:53.8153384Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:18:53.8153698Z ##[endgroup]
+2026-12-09T10:18:53.8190043Z 
+2026-12-09T10:18:53.8190275Z  LIVE SPIKE TRADING - AUTONOMOUS CRYPTO MONITOR 
+2026-12-09T10:18:53.8190702Z 
+2026-12-09T10:18:53.8190871Z  Predicting volatility spikes before they happen 
+2026-12-09T10:18:53.8191384Z  Assets: BTC, ETH, SOL, XRP, DOGE 
+2026-12-09T10:18:53.8191743Z  Strategy: Multi-factor spike prediction 
+2026-12-09T10:18:53.8191915Z 
+2026-12-09T10:18:53.8191919Z 
+2026-12-09T10:18:55.1517086Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:18:55.1518303Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:18:55.1518723Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:18:56.7010838Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:18:57.6302768Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:18:58.3785348Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:18:58.3786561Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:18:58.3787037Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:19:00.8246495Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:19:01.5785615Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:19:01.5786788Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:19:01.5787216Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:19:04.0180248Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:19:04.7812660Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:19:04.7814484Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:19:04.7815402Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:19:07.2569737Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:19:07.9952228Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:19:07.9953649Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:19:07.9954078Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:19:10.4891860Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:20:11.3005454Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:20:11.3007532Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:20:11.3008087Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:20:13.7836733Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:20:14.5143107Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:20:14.5144435Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:20:14.5144856Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:20:17.0002801Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:20:17.7540027Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:20:17.7541077Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:20:17.7541671Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:20:20.2634817Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:20:21.0145549Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:20:21.0146499Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:20:21.0147237Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:20:23.5128346Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:20:24.2873163Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:20:24.2874143Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:20:24.2874798Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:20:26.7712272Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:21:27.5643136Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:21:27.5644373Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:21:27.5645105Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:21:30.0771678Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:21:30.8417934Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:21:30.8419172Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:21:30.8420093Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:21:33.3040221Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:21:34.0431534Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:21:34.0432667Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:21:34.0433299Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:21:36.4808431Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:21:37.2458197Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:21:37.2459458Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:21:37.2459889Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:21:39.7267179Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:21:40.4918073Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:21:40.4919247Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:21:40.4920063Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:21:42.9649413Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:22:43.7885131Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:22:43.7886535Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:22:43.7887098Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:22:46.2701769Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:22:47.0159376Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:22:47.0160645Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:22:47.0161554Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:22:49.4817256Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:22:50.2191530Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:22:50.2192481Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:22:50.2193174Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:22:52.6683126Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:22:53.4028619Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:22:53.4030526Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:22:53.4030998Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:22:55.8900469Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:22:56.6736347Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:22:56.6737668Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:22:56.6738257Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:22:59.1282596Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:23:59.9478804Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:23:59.9480080Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:23:59.9480549Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:24:02.4699769Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:24:03.2020808Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:24:03.2022311Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:24:03.2022818Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:24:05.6599979Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:24:06.3929169Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:24:06.3930071Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:24:06.3930474Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:24:08.8874846Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:24:09.6565148Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:24:09.6566684Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:24:09.6567590Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:24:12.1203369Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:24:12.8768416Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:24:12.8769395Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:24:12.8770139Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:24:15.3414781Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:25:16.1624661Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:25:16.1625660Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:25:16.1626536Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:25:18.6444267Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:25:19.3743626Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:25:19.3744533Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:25:19.3745226Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:25:21.8357724Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:25:22.5915209Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:25:22.5916657Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:25:22.5917089Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:25:25.0310124Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:25:25.7819054Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:25:25.7820266Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:25:25.7820700Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:25:28.2336255Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:25:28.9736451Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:25:28.9737722Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:25:28.9738610Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:25:31.4144567Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:26:32.1821169Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:26:32.1822560Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:26:32.1822985Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:26:34.6735107Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:26:35.4260624Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:26:35.4262221Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:26:35.4262812Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:26:37.8920731Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:26:38.6545028Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:26:38.6546334Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:26:38.6546787Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:26:41.1349538Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:26:41.8812163Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:26:41.8813374Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:26:41.8813813Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:26:44.3714647Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:26:45.1109166Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:26:45.1110385Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:26:45.1110931Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:26:47.5943395Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:27:48.3884320Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:27:48.3886194Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:27:48.3886732Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:27:50.8657266Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:27:51.6108224Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:27:51.6109411Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:27:51.6110224Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:27:54.0979719Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:27:54.8585790Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:27:54.8586825Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:27:54.8587574Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:27:57.3192097Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:27:58.0842359Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:27:58.0843748Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:27:58.0844242Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:28:00.5533568Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:28:01.3275487Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:28:01.3276645Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:28:01.3277055Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:28:03.8028080Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:29:04.5843394Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:29:04.5845322Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:29:04.5845845Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:29:07.0602794Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:29:07.8240329Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:29:07.8241611Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:29:07.8242039Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:29:10.2516426Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:29:11.0108533Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:29:11.0109555Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:29:11.0110297Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:29:13.4760173Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:29:14.2445012Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:29:14.2446284Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:29:14.2446793Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:29:16.7332921Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:29:17.4908835Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:29:17.4910160Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:29:17.4910669Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:29:20.0295815Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:30:20.8452682Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:30:20.8454080Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:30:20.8454656Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:30:23.3505805Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:30:24.1003660Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:30:24.1005817Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:30:24.1006727Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:30:26.5992805Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:30:27.3702426Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:30:27.3703786Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:30:27.3704657Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:30:29.8712929Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:30:30.6203101Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:30:30.6204624Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:30:30.6205270Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:30:33.0588335Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:30:33.8164603Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:30:33.8165834Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:30:33.8166299Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:30:36.3130003Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:31:37.1244261Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:31:37.1245304Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:31:37.1246046Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:31:39.6354672Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:31:40.3667577Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:31:40.3669148Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:31:40.3669779Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:31:42.8253505Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:31:43.5992641Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:31:43.5993589Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:31:43.5994013Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:31:46.0898347Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:31:46.8360665Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:31:46.8361861Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:31:46.8362590Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:31:49.3424906Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:31:50.1144729Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:31:50.1145976Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:31:50.1146409Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:31:52.5953015Z Binance https://fapi.binance.com returned HTTP 451 (geo-blocked)
+2026-12-09T10:32:53.3862923Z /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/live_spike_trader.py:63: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+2026-12-09T10:32:53.3864497Z See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+2026-12-09T10:32:53.3864923Z   df.set_index('timestamp', inplace=True)
+2026-12-09T10:32:53.8261817Z live_spike_trader stopped (rc=124; 124 = expected timeout cap)
+2026-12-09T10:32:53.8291589Z ##[group]Run # Create results summary
+2026-12-09T10:32:53.8292304Z [36;1m# Create results summary[0m
+2026-12-09T10:32:53.8292603Z [36;1mcat > LIVE_TRADING_RESULTS.md << 'RESULTS'[0m
+2026-12-09T10:32:53.8292970Z [36;1m# LIVE SPIKE TRADING RESULTS[0m
+2026-12-09T10:32:53.8293260Z [36;1m[0m
+2026-12-09T10:32:53.8293543Z [36;1m**Last Updated:** $(date -u '+%Y-%m-%d %H:%M UTC')[0m
+2026-12-09T10:32:53.8293853Z [36;1m[0m
+2026-12-09T10:32:53.8294052Z [36;1m## Current Status[0m
+2026-12-09T10:32:53.8294340Z [36;1m[0m
+2026-12-09T10:32:53.8294552Z [36;1m| Metric | Value |[0m
+2026-12-09T10:32:53.8294813Z [36;1m|--------|-------|[0m
+2026-12-09T10:32:53.8295070Z [36;1m| Status | ACTIVE |[0m
+2026-12-09T10:32:53.8295369Z [36;1m| Assets Monitored | BTC, ETH, SOL, XRP, DOGE |[0m
+2026-12-09T10:32:53.8295680Z [36;1m| Check Interval | 15 minutes |[0m
+2026-12-09T10:32:53.8295944Z [36;1m| Capital | $10,000 |[0m
+2026-12-09T10:32:53.8296226Z [36;1m| Risk per Trade | 2% |[0m
+2026-12-09T10:32:53.8296546Z [36;1m[0m
+2026-12-09T10:32:53.8296776Z [36;1m## Strategy Overview[0m
+2026-12-09T10:32:53.8297053Z [36;1m[0m
+2026-12-09T10:32:53.8297269Z [36;1m### Spike Prediction Factors[0m
+2026-12-09T10:32:53.8297793Z [36;1m1. **Volume Surge Detection** - >2x average volume[0m
+2026-12-09T10:32:53.8298136Z [36;1m2. **Funding Rate Anomalies** - Extreme funding = reversal risk[0m
+2026-12-09T10:32:53.8298526Z [36;1m3. **Volatility Regime** - High vol = more opportunities[0m
+2026-12-09T10:32:53.8298888Z [36;1m4. **Time-of-Day Patterns** - US market hours = higher activity[0m
+2026-12-09T10:32:53.8299272Z [36;1m5. **Order Book Imbalance** - Buy/sell pressure[0m
+2026-12-09T10:32:53.8299558Z [36;1m[0m
+2026-12-09T10:32:53.8299754Z [36;1m### Signal Criteria[0m
+2026-12-09T10:32:53.8300024Z [36;1m- Minimum 2 confirming factors[0m
+2026-12-09T10:32:53.8300311Z [36;1m- Confidence > 60%[0m
+2026-12-09T10:32:53.8300565Z [36;1m- 2:1 risk-reward minimum[0m
+2026-12-09T10:32:53.8300838Z [36;1m- 30-minute max hold time[0m
+2026-12-09T10:32:53.8301063Z [36;1m[0m
+2026-12-09T10:32:53.8301488Z [36;1m## Performance Tracking[0m
+2026-12-09T10:32:53.8301736Z [36;1m[0m
+2026-12-09T10:32:53.8302015Z [36;1mResults are saved to: `spike_trading_results.json`[0m
+2026-12-09T10:32:53.8302296Z [36;1m[0m
+2026-12-09T10:32:53.8302533Z [36;1m## Active Signals[0m
+2026-12-09T10:32:53.8302771Z [36;1m[0m
+2026-12-09T10:32:53.8303011Z [36;1mCheck the latest run logs for current signals.[0m
+2026-12-09T10:32:53.8303307Z [36;1m[0m
+2026-12-09T10:32:53.8303537Z [36;1m## Methodology[0m
+2026-12-09T10:32:53.8303765Z [36;1m[0m
+2026-12-09T10:32:53.8304049Z [36;1mThis is a **true forward test** - no backtesting, no curve fitting.[0m
+2026-12-09T10:32:53.8304442Z [36;1mEvery signal is generated in real-time and tracked to completion.[0m
+2026-12-09T10:32:53.8304808Z [36;1m[0m
+2026-12-09T10:32:53.8305068Z [36;1m**Goal:** Collect 1,000+ signals for statistical validation[0m
+2026-12-09T10:32:53.8305367Z [36;1m[0m
+2026-12-09T10:32:53.8305599Z [36;1mRESULTS[0m
+2026-12-09T10:32:53.8324162Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:32:53.8324425Z env:
+2026-12-09T10:32:53.8324845Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:32:53.8325390Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:32:53.8325779Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:32:53.8326169Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:32:53.8326542Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:32:53.8327069Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:32:53.8327729Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:32:53.8328034Z ##[endgroup]
+2026-12-09T10:32:53.8417827Z ##[group]Run mkdir -p data
+2026-12-09T10:32:53.8418255Z [36;1mmkdir -p data[0m
+2026-12-09T10:32:53.8418660Z [36;1mpython3 -c "[0m
+2026-12-09T10:32:53.8418965Z [36;1mimport json, os, datetime[0m
+2026-12-09T10:32:53.8419324Z [36;1m[0m
+2026-12-09T10:32:53.8419595Z [36;1mpicks = [][0m
+2026-12-09T10:32:53.8420070Z [36;1mtry:[0m
+2026-12-09T10:32:53.8420463Z [36;1m    if os.path.exists('spike_trading_results.json'):[0m
+2026-12-09T10:32:53.8420938Z [36;1m        with open('spike_trading_results.json') as f:[0m
+2026-12-09T10:32:53.8421658Z [36;1m            data = json.load(f)[0m
+2026-12-09T10:32:53.8422042Z [36;1m        for s in data.get('active_signals', []):[0m
+2026-12-09T10:32:53.8422468Z [36;1m            asset = s.get('asset', '').upper()[0m
+2026-12-09T10:32:53.8422954Z [36;1m            if not asset.endswith('USDT'):[0m
+2026-12-09T10:32:53.8423367Z [36;1m                asset = asset.replace('USD', '') + 'USDT'[0m
+2026-12-09T10:32:53.8423897Z [36;1m            picks.append({[0m
+2026-12-09T10:32:53.8424217Z [36;1m                'symbol': asset,[0m
+2026-12-09T10:32:53.8424680Z [36;1m                'direction': s.get('direction', 'LONG').upper(),[0m
+2026-12-09T10:32:53.8425191Z [36;1m                'confidence': float(s.get('confidence', 50)) / 100.0,[0m
+2026-12-09T10:32:53.8425807Z [36;1m                'entry_price': float(s.get('entry_price', 0)),[0m
+2026-12-09T10:32:53.8426266Z [36;1m                'take_profit': float(s.get('take_profit', 0)),[0m
+2026-12-09T10:32:53.8426783Z [36;1m                'stop_loss': float(s.get('stop_loss', 0)),[0m
+2026-12-09T10:32:53.8427218Z [36;1m                'strategy': 'spike_prediction',[0m
+2026-12-09T10:32:53.8427631Z [36;1m                'source_system': 'live_spike_trader',[0m
+2026-12-09T10:32:53.8428194Z [36;1m                'timestamp': s.get('entry_time', datetime.datetime.utcnow().isoformat()),[0m
+2026-12-09T10:32:53.8428732Z [36;1m            })[0m
+2026-12-09T10:32:53.8429289Z [36;1mexcept Exception as e:[0m
+2026-12-09T10:32:53.8429702Z [36;1m    print(f'Failed to convert spike results: {e}')[0m
+2026-12-09T10:32:53.8430107Z [36;1m[0m
+2026-12-09T10:32:53.8430668Z [36;1moutput = {'picks': picks, 'updated_at': datetime.datetime.utcnow().isoformat(), 'source': 'live_spike_trader'}[0m
+2026-12-09T10:32:53.8431561Z [36;1mwith open('data/spike_trader_active.json', 'w') as f:[0m
+2026-12-09T10:32:53.8432044Z [36;1m    json.dump(output, f, indent=2)[0m
+2026-12-09T10:32:53.8432591Z [36;1mprint(f'Exported {len(picks)} spike trader picks to data/spike_trader_active.json')[0m
+2026-12-09T10:32:53.8433058Z [36;1m"[0m
+2026-12-09T10:32:53.8452223Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:32:53.8452724Z env:
+2026-12-09T10:32:53.8453223Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:32:53.8453919Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:32:53.8454506Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:32:53.8455046Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:32:53.8455557Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:32:53.8456034Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:32:53.8456568Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:32:53.8456991Z ##[endgroup]
+2026-12-09T10:32:53.8657116Z Exported 0 spike trader picks to data/spike_trader_active.json
+2026-12-09T10:32:53.8705424Z ##[group]Run git config --local user.email "trader@spike.ai"
+2026-12-09T10:32:53.8705799Z [36;1mgit config --local user.email "trader@spike.ai"[0m
+2026-12-09T10:32:53.8706177Z [36;1mgit config --local user.name "Live Spike Trader"[0m
+2026-12-09T10:32:53.8706525Z [36;1m[0m
+2026-12-09T10:32:53.8706762Z [36;1mgit add spike_trading_results.json || true[0m
+2026-12-09T10:32:53.8707050Z [36;1mgit add LIVE_TRADING_RESULTS.md || true[0m
+2026-12-09T10:32:53.8707389Z [36;1mgit add data/spike_trader_active.json || true[0m
+2026-12-09T10:32:53.8707651Z [36;1m[0m
+2026-12-09T10:32:53.8708050Z [36;1mgit diff --cached --quiet || git commit -m "Live spike trading update - $(date -u '+%Y-%m-%d %H:%M UTC') [skip ci]" || echo "No changes"[0m
+2026-12-09T10:32:53.8708478Z [36;1m[0m
+2026-12-09T10:32:53.8708708Z [36;1mbash .github/scripts/safe_push.sh[0m
+2026-12-09T10:32:53.8721397Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:32:53.8721641Z env:
+2026-12-09T10:32:53.8722137Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:32:53.8722621Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:32:53.8722992Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T10:32:53.8723353Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:32:53.8723720Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:32:53.8724058Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T10:32:53.8724607Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T10:32:53.8725519Z   TOKEN_FOR_PUSH: ***
+2026-12-09T10:32:53.8725737Z ##[endgroup]
+2026-12-09T10:32:53.8860043Z fatal: pathspec 'spike_trading_results.json' did not match any files
+2026-12-09T10:32:54.3128689Z [main eadfb4fd] Live spike trading update - 2026-12-09 10:32 UTC [skip ci]
+2026-12-09T10:32:54.3129120Z  1 file changed, 1 insertion(+), 1 deletion(-)
+2026-12-09T10:32:54.3298712Z   (remote URL updated with push token)
+2026-12-09T10:32:54.4650956Z ##[warning]Token preflight bypassed (HTTP 403: API rate limit exceeded for user ID 38769710. If you reach out to GitHub Support for help, please include the request ID F420:CBCED:285163:744D0A:6B192E56 and timestamp 2026-12-09 10:32:54 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)) — proceeding with git push.
+2026-12-09T10:32:54.4680004Z   (shallow repo — deepening history for pull/rebase)
+2026-12-09T10:32:57.5660028Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:32:57.5660478Z  * branch                main       -> FETCH_HEAD
+2026-12-09T10:32:57.5660915Z    c49cc9b25..20f92d7bc  main       -> origin/main
+2026-12-09T10:32:57.5721094Z === Push attempt 1/8 (budget 270s) ===
+2026-12-09T10:33:01.6489784Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T10:33:01.6490202Z  * branch                main       -> FETCH_HEAD
+2026-12-09T10:33:01.6490621Z Rebasing (1/1)
+2026-12-09T10:33:01.6490978Z Successfully rebased and updated refs/heads/main.
+2026-12-09T10:33:03.8070775Z remote: 
+2026-12-09T10:33:03.8071672Z remote: GitHub found 164 vulnerabilities on eltonaguiar/findtorontoevents_antigravity.ca's default branch (2 critical, 51 high, 72 moderate, 39 low). To find out more, visit:        
+2026-12-09T10:33:03.8072509Z remote:      https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/security/dependabot        
+2026-12-09T10:33:03.8072903Z remote: 
+2026-12-09T10:33:03.8073226Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca.git
+2026-12-09T10:33:03.8073588Z    20f92d7bc..927f44853  HEAD -> main
+2026-12-09T10:33:03.8075918Z Pushed successfully on attempt 1
+2026-12-09T10:33:03.8150230Z Post job cleanup.
+2026-12-09T10:33:03.9138343Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca --files-from manifest.txt --use-compress-program zstdmt
+2026-12-09T10:33:04.5656059Z Sent 36112614 of 36112614 (100.0%), 68.5 MBs/sec
+2026-12-09T10:33:04.7081995Z Cache saved with key: Linux-pip-live-spike-trading-py311-v1
+2026-12-09T10:33:04.7200385Z Post job cleanup.
+2026-12-09T10:33:04.8299318Z Post job cleanup.
+2026-12-09T10:33:04.8942279Z [command]/usr/bin/git version
+2026-12-09T10:33:04.8972036Z git version 2.56.1
+2026-12-09T10:33:04.8994402Z Temporarily overriding HOME='/home/runner/work/_temp/c4a323c9-cb38-4a23-84fc-157fe615f9d9' before making global git config changes
+2026-12-09T10:33:04.8995156Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T10:33:04.8997925Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T10:33:04.9022594Z Removing SSH command configuration
+2026-12-09T10:33:04.9027660Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T10:33:04.9051407Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T10:33:04.9290287Z Removing HTTP extra header
+2026-12-09T10:33:04.9293501Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T10:33:04.9317591Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T10:33:04.9545907Z Removing includeIf entries pointing to credentials config files
+2026-12-09T10:33:04.9550202Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T10:33:04.9568831Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T10:33:04.9569693Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T10:33:04.9570266Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T10:33:04.9570686Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T10:33:04.9574516Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T10:33:04.9589976Z /home/runner/work/_temp/git-credentials-7f052578-d825-4c05-bb98-24d4ddf89db9.config
+2026-12-09T10:33:04.9596822Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-7f052578\-d825\-4c05\-bb98\-24d4ddf89db9\.config
+2026-12-09T10:33:04.9619827Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T10:33:04.9637515Z /home/runner/work/_temp/git-credentials-7f052578-d825-4c05-bb98-24d4ddf89db9.config
+2026-12-09T10:33:04.9644174Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-7f052578\-d825\-4c05\-bb98\-24d4ddf89db9\.config
+2026-12-09T10:33:04.9667154Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T10:33:04.9683112Z /github/runner_temp/git-credentials-7f052578-d825-4c05-bb98-24d4ddf89db9.config
+2026-12-09T10:33:04.9687806Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-7f052578\-d825\-4c05\-bb98\-24d4ddf89db9\.config
+2026-12-09T10:33:04.9709017Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T10:33:04.9724426Z /github/runner_temp/git-credentials-7f052578-d825-4c05-bb98-24d4ddf89db9.config
+2026-12-09T10:33:04.9729176Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-7f052578\-d825\-4c05\-bb98\-24d4ddf89db9\.config
+2026-12-09T10:33:04.9750819Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T10:33:04.9980103Z Removing credentials config '/home/runner/work/_temp/git-credentials-7f052578-d825-4c05-bb98-24d4ddf89db9.config'
+2026-12-09T10:33:05.0085846Z Cleaning up orphan processes

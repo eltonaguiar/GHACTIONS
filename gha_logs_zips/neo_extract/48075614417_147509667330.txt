@@ -1,0 +1,479 @@
+2026-12-08T13:56:24.0049750Z Current runner version: '2.338.2'
+2026-12-08T13:56:24.0067133Z ##[group]Runner Image Provisioner
+2026-12-08T13:56:24.0067816Z Hosted Compute Agent
+2026-12-08T13:56:24.0068298Z Version: 20261111.635
+2026-12-08T13:56:24.0069011Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T13:56:24.0069566Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T13:56:24.0070080Z Worker ID: {f580cb8b-d0fa-4fd9-b6af-6f0e98b396e6}
+2026-12-08T13:56:24.0070620Z Region: us-west-2
+2026-12-08T13:56:24.0071041Z Cloud: AWS
+2026-12-08T13:56:24.0071429Z ##[endgroup]
+2026-12-08T13:56:24.0072387Z ##[group]Operating System
+2026-12-08T13:56:24.0072846Z Ubuntu
+2026-12-08T13:56:24.0073218Z 26.04.1
+2026-12-08T13:56:24.0073595Z LTS
+2026-12-08T13:56:24.0073991Z ##[endgroup]
+2026-12-08T13:56:24.0074431Z ##[group]Runner Image
+2026-12-08T13:56:24.0074868Z Image: ubuntu-26.04
+2026-12-08T13:56:24.0075445Z Version: 20261129.15.1
+2026-12-08T13:56:24.0076392Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-08T13:56:24.0077526Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-08T13:56:24.0078261Z ##[endgroup]
+2026-12-08T13:56:24.0079263Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T13:56:24.0080894Z Contents: write
+2026-12-08T13:56:24.0081313Z Metadata: read
+2026-12-08T13:56:24.0081694Z ##[endgroup]
+2026-12-08T13:56:24.0083456Z Secret source: Actions
+2026-12-08T13:56:24.0084144Z Cache mode: write
+2026-12-08T13:56:24.0084716Z Prepare workflow directory
+2026-12-08T13:56:24.0311055Z Prepare all required actions
+2026-12-08T13:56:24.0362386Z Getting action download info
+2026-12-08T13:56:24.3503610Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-08T13:56:26.4793482Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-08T13:56:26.6115319Z Download action repository 'actions/upload-artifact@v6' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-08T13:56:26.9558225Z Complete job name: Fetch DXY and write state
+2026-12-08T13:56:27.0138387Z ##[group]Run actions/checkout@v6
+2026-12-08T13:56:27.0139209Z with:
+2026-12-08T13:56:27.0139490Z   fetch-depth: 5
+2026-12-08T13:56:27.0139823Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-08T13:56:27.0141924Z   token: ***
+2026-12-08T13:56:27.0142192Z   ssh-strict: true
+2026-12-08T13:56:27.0142471Z   ssh-user: git
+2026-12-08T13:56:27.0142757Z   persist-credentials: true
+2026-12-08T13:56:27.0143035Z   clean: true
+2026-12-08T13:56:27.0143353Z   sparse-checkout-cone-mode: true
+2026-12-08T13:56:27.0143665Z   fetch-tags: false
+2026-12-08T13:56:27.0143983Z   show-progress: true
+2026-12-08T13:56:27.0144272Z   lfs: false
+2026-12-08T13:56:27.0144530Z   submodules: false
+2026-12-08T13:56:27.0144847Z   set-safe-directory: true
+2026-12-08T13:56:27.0145154Z   allow-unsafe-pr-checkout: false
+2026-12-08T13:56:27.0145587Z ##[endgroup]
+2026-12-08T13:56:31.1485348Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-08T13:56:31.1487533Z ##[group]Getting Git version info
+2026-12-08T13:56:31.1488372Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-08T13:56:31.1489696Z [command]/usr/bin/git version
+2026-12-08T13:56:31.1490249Z git version 2.56.1
+2026-12-08T13:56:31.1504835Z ##[endgroup]
+2026-12-08T13:56:31.1515664Z Temporarily overriding HOME='/home/runner/work/_temp/6430d0f1-2abd-46c0-8bda-87a9d1e0fdad' before making global git config changes
+2026-12-08T13:56:31.1517005Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T13:56:31.1519948Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-08T13:56:31.1870868Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-08T13:56:31.1873830Z ##[group]Determining repository object format
+2026-12-08T13:56:31.1875285Z ##[endgroup]
+2026-12-08T13:56:31.1875782Z ##[group]Initializing the repository
+2026-12-08T13:56:31.1879158Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-08T13:56:31.2296831Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T13:56:31.2297412Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T13:56:31.2297981Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T13:56:31.2298362Z hint: call:
+2026-12-08T13:56:31.2298630Z hint:
+2026-12-08T13:56:31.2299200Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T13:56:31.2299561Z hint:
+2026-12-08T13:56:31.2299937Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T13:56:31.2300429Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T13:56:31.2301056Z hint:
+2026-12-08T13:56:31.2301418Z hint: 	git branch -m <name>
+2026-12-08T13:56:31.2301715Z hint:
+2026-12-08T13:56:31.2302395Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T13:56:31.2315622Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-08T13:56:31.2322431Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-08T13:56:31.2374813Z ##[endgroup]
+2026-12-08T13:56:31.2375468Z ##[group]Disabling automatic garbage collection
+2026-12-08T13:56:31.2377056Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T13:56:31.2396954Z ##[endgroup]
+2026-12-08T13:56:31.2397585Z ##[group]Setting up auth
+2026-12-08T13:56:31.2398014Z Removing SSH command configuration
+2026-12-08T13:56:31.2401959Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T13:56:31.2426149Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T13:56:31.7005914Z Removing HTTP extra header
+2026-12-08T13:56:31.7011901Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T13:56:31.7038169Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T13:56:31.7207119Z Removing includeIf entries pointing to credentials config files
+2026-12-08T13:56:31.7212213Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T13:56:31.7234069Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T13:56:31.7411507Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T13:56:31.7436643Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config
+2026-12-08T13:56:31.7457094Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config
+2026-12-08T13:56:31.7479725Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config
+2026-12-08T13:56:31.7501098Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config
+2026-12-08T13:56:31.7524976Z ##[endgroup]
+2026-12-08T13:56:31.7530758Z ##[group]Fetching the repository
+2026-12-08T13:56:31.7531800Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=5 origin +5d57c72a064028cba11e674a094919d7c41692c8:refs/remotes/origin/main
+2026-12-08T13:56:50.5520730Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-08T13:56:50.5521502Z  * [new ref]           5d57c72a064028cba11e674a094919d7c41692c8 -> origin/main
+2026-12-08T13:56:50.5549993Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-08T13:56:50.5550491Z   origin/main
+2026-12-08T13:56:50.5556356Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-08T13:56:50.5575028Z 5d57c72a064028cba11e674a094919d7c41692c8
+2026-12-08T13:56:50.5577448Z ##[endgroup]
+2026-12-08T13:56:50.5577936Z ##[group]Determining the checkout info
+2026-12-08T13:56:50.5578470Z ##[endgroup]
+2026-12-08T13:56:50.5583277Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T13:56:50.5627837Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T13:56:50.5647327Z ##[group]Checking out the ref
+2026-12-08T13:56:50.5650712Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-08T13:56:51.6350551Z Updating files:  23% (12346/52894)
+2026-12-08T13:56:51.6762473Z Updating files:  24% (12695/52894)
+2026-12-08T13:56:51.7789156Z Updating files:  25% (13224/52894)
+2026-12-08T13:56:51.8793831Z Updating files:  26% (13753/52894)
+2026-12-08T13:56:51.8991432Z Updating files:  27% (14282/52894)
+2026-12-08T13:56:51.9468294Z Updating files:  28% (14811/52894)
+2026-12-08T13:56:52.2700925Z Updating files:  29% (15340/52894)
+2026-12-08T13:56:52.5956733Z Updating files:  30% (15869/52894)
+2026-12-08T13:56:52.6249188Z Updating files:  30% (16016/52894)
+2026-12-08T13:56:52.6562740Z Updating files:  31% (16398/52894)
+2026-12-08T13:56:52.6965827Z Updating files:  32% (16927/52894)
+2026-12-08T13:56:52.7643127Z Updating files:  33% (17456/52894)
+2026-12-08T13:56:52.9080730Z Updating files:  34% (17984/52894)
+2026-12-08T13:56:53.2335339Z Updating files:  35% (18513/52894)
+2026-12-08T13:56:53.2556587Z Updating files:  36% (19042/52894)
+2026-12-08T13:56:53.2834251Z Updating files:  37% (19571/52894)
+2026-12-08T13:56:53.3132793Z Updating files:  38% (20100/52894)
+2026-12-08T13:56:53.3485001Z Updating files:  39% (20629/52894)
+2026-12-08T13:56:53.3780708Z Updating files:  40% (21158/52894)
+2026-12-08T13:56:53.3908950Z Updating files:  41% (21687/52894)
+2026-12-08T13:56:53.3989198Z Updating files:  42% (22216/52894)
+2026-12-08T13:56:53.4456069Z Updating files:  43% (22745/52894)
+2026-12-08T13:56:53.5012033Z Updating files:  44% (23274/52894)
+2026-12-08T13:56:53.5430585Z Updating files:  45% (23803/52894)
+2026-12-08T13:56:53.5677208Z Updating files:  46% (24332/52894)
+2026-12-08T13:56:53.5942325Z Updating files:  47% (24861/52894)
+2026-12-08T13:56:53.5946512Z Updating files:  48% (25390/52894)
+2026-12-08T13:56:53.6227433Z Updating files:  48% (25399/52894)
+2026-12-08T13:56:53.6489406Z Updating files:  49% (25919/52894)
+2026-12-08T13:56:53.6774584Z Updating files:  50% (26447/52894)
+2026-12-08T13:56:53.7042382Z Updating files:  51% (26976/52894)
+2026-12-08T13:56:53.7314928Z Updating files:  52% (27505/52894)
+2026-12-08T13:56:53.7595463Z Updating files:  53% (28034/52894)
+2026-12-08T13:56:53.7875609Z Updating files:  54% (28563/52894)
+2026-12-08T13:56:53.8153160Z Updating files:  55% (29092/52894)
+2026-12-08T13:56:53.8443160Z Updating files:  56% (29621/52894)
+2026-12-08T13:56:53.8740560Z Updating files:  57% (30150/52894)
+2026-12-08T13:56:53.9001474Z Updating files:  58% (30679/52894)
+2026-12-08T13:56:53.9272814Z Updating files:  59% (31208/52894)
+2026-12-08T13:56:53.9532280Z Updating files:  60% (31737/52894)
+2026-12-08T13:56:53.9802406Z Updating files:  61% (32266/52894)
+2026-12-08T13:56:54.0091128Z Updating files:  62% (32795/52894)
+2026-12-08T13:56:54.0393020Z Updating files:  63% (33324/52894)
+2026-12-08T13:56:54.0566002Z Updating files:  64% (33853/52894)
+2026-12-08T13:56:54.1721822Z Updating files:  65% (34382/52894)
+2026-12-08T13:56:54.2809311Z Updating files:  66% (34911/52894)
+2026-12-08T13:56:54.3426387Z Updating files:  67% (35439/52894)
+2026-12-08T13:56:54.3749283Z Updating files:  68% (35968/52894)
+2026-12-08T13:56:54.4094547Z Updating files:  69% (36497/52894)
+2026-12-08T13:56:54.4272570Z Updating files:  70% (37026/52894)
+2026-12-08T13:56:54.4452683Z Updating files:  71% (37555/52894)
+2026-12-08T13:56:54.4517132Z Updating files:  72% (38084/52894)
+2026-12-08T13:56:54.4580378Z Updating files:  73% (38613/52894)
+2026-12-08T13:56:54.4645269Z Updating files:  74% (39142/52894)
+2026-12-08T13:56:54.4709689Z Updating files:  75% (39671/52894)
+2026-12-08T13:56:54.4775254Z Updating files:  76% (40200/52894)
+2026-12-08T13:56:54.5354692Z Updating files:  77% (40729/52894)
+2026-12-08T13:56:54.5720933Z Updating files:  78% (41258/52894)
+2026-12-08T13:56:54.5895899Z Updating files:  79% (41787/52894)
+2026-12-08T13:56:54.5949441Z Updating files:  80% (42316/52894)
+2026-12-08T13:56:54.6140873Z Updating files:  80% (42486/52894)
+2026-12-08T13:56:54.6344894Z Updating files:  81% (42845/52894)
+2026-12-08T13:56:54.6516821Z Updating files:  82% (43374/52894)
+2026-12-08T13:56:54.6713317Z Updating files:  83% (43903/52894)
+2026-12-08T13:56:54.6876190Z Updating files:  84% (44431/52894)
+2026-12-08T13:56:54.7038466Z Updating files:  85% (44960/52894)
+2026-12-08T13:56:54.7471970Z Updating files:  86% (45489/52894)
+2026-12-08T13:56:54.7861689Z Updating files:  87% (46018/52894)
+2026-12-08T13:56:54.8104033Z Updating files:  88% (46547/52894)
+2026-12-08T13:56:54.8361655Z Updating files:  89% (47076/52894)
+2026-12-08T13:56:54.8594654Z Updating files:  90% (47605/52894)
+2026-12-08T13:56:54.8773203Z Updating files:  91% (48134/52894)
+2026-12-08T13:56:54.8985069Z Updating files:  92% (48663/52894)
+2026-12-08T13:56:54.9253089Z Updating files:  93% (49192/52894)
+2026-12-08T13:56:54.9961135Z Updating files:  94% (49721/52894)
+2026-12-08T13:56:55.0219351Z Updating files:  95% (50250/52894)
+2026-12-08T13:56:55.0480899Z Updating files:  96% (50779/52894)
+2026-12-08T13:56:55.0714905Z Updating files:  97% (51308/52894)
+2026-12-08T13:56:55.0920981Z Updating files:  98% (51837/52894)
+2026-12-08T13:56:55.1342475Z Updating files:  99% (52366/52894)
+2026-12-08T13:56:55.1344241Z Updating files: 100% (52894/52894)
+2026-12-08T13:56:55.1344671Z Updating files: 100% (52894/52894), done.
+2026-12-08T13:56:55.1704366Z Switched to a new branch 'main'
+2026-12-08T13:56:55.1749440Z branch 'main' set up to track 'origin/main'.
+2026-12-08T13:56:55.1772751Z ##[endgroup]
+2026-12-08T13:56:55.1819030Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T13:56:55.1838492Z 5d57c72a064028cba11e674a094919d7c41692c8
+2026-12-08T13:56:55.2055548Z ##[group]Run actions/setup-python@v6
+2026-12-08T13:56:55.2055867Z with:
+2026-12-08T13:56:55.2056092Z   python-version: 3.11
+2026-12-08T13:56:55.2056305Z   cache: pip
+2026-12-08T13:56:55.2056519Z   check-latest: false
+2026-12-08T13:56:55.2058318Z   token: ***
+2026-12-08T13:56:55.2058533Z   update-environment: true
+2026-12-08T13:56:55.2058957Z   allow-prereleases: false
+2026-12-08T13:56:55.2059193Z   freethreaded: false
+2026-12-08T13:56:55.2059419Z ##[endgroup]
+2026-12-08T13:56:55.3439356Z ##[group]Installed versions
+2026-12-08T13:56:55.8749631Z Successfully set up CPython (3.11.18)
+2026-12-08T13:56:55.8750463Z ##[endgroup]
+2026-12-08T13:56:58.0629860Z [command]/opt/hostedtoolcache/Python/3.11.18/x64/bin/pip cache dir
+2026-12-08T13:57:01.5083971Z /home/runner/.cache/pip
+2026-12-08T13:57:01.8255688Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-afd68b52bd3d2be24228fcd68f4d6fbcdd27cdbcf72f08689e4e9017f856b257
+2026-12-08T13:57:03.2316285Z Received 0 of 4949298428 (0.0%), 0.0 MBs/sec
+2026-12-08T13:57:04.2330187Z Received 96468992 of 4949298428 (1.9%), 45.9 MBs/sec
+2026-12-08T13:57:05.2331344Z Received 201326592 of 4949298428 (4.1%), 63.9 MBs/sec
+2026-12-08T13:57:06.2336151Z Received 301989888 of 4949298428 (6.1%), 71.9 MBs/sec
+2026-12-08T13:57:07.2345056Z Received 402653184 of 4949298428 (8.1%), 76.7 MBs/sec
+2026-12-08T13:57:08.2346361Z Received 524288000 of 4949298428 (10.6%), 83.3 MBs/sec
+2026-12-08T13:57:09.2350520Z Received 629145600 of 4949298428 (12.7%), 85.7 MBs/sec
+2026-12-08T13:57:10.2349184Z Received 725614592 of 4949298428 (14.7%), 86.4 MBs/sec
+2026-12-08T13:57:11.2345559Z Received 805306368 of 4949298428 (16.3%), 85.3 MBs/sec
+2026-12-08T13:57:12.2345957Z Received 926941184 of 4949298428 (18.7%), 88.4 MBs/sec
+2026-12-08T13:57:13.2352260Z Received 1015021568 of 4949298428 (20.5%), 88.0 MBs/sec
+2026-12-08T13:57:14.2362132Z Received 1111490560 of 4949298428 (22.5%), 88.3 MBs/sec
+2026-12-08T13:57:15.2391122Z Received 1207959552 of 4949298428 (24.4%), 88.6 MBs/sec
+2026-12-08T13:57:16.2389919Z Received 1279262720 of 4949298428 (25.8%), 87.1 MBs/sec
+2026-12-08T13:57:17.2392243Z Received 1346371584 of 4949298428 (27.2%), 85.5 MBs/sec
+2026-12-08T13:57:18.2400105Z Received 1426063360 of 4949298428 (28.8%), 84.9 MBs/sec
+2026-12-08T13:57:19.2395207Z Received 1476395008 of 4949298428 (29.8%), 82.8 MBs/sec
+2026-12-08T13:57:20.2399843Z Received 1526726656 of 4949298428 (30.8%), 80.8 MBs/sec
+2026-12-08T13:57:21.2400659Z Received 1602224128 of 4949298428 (32.4%), 80.4 MBs/sec
+2026-12-08T13:57:22.2413915Z Received 1652555776 of 4949298428 (33.4%), 78.8 MBs/sec
+2026-12-08T13:57:23.2404887Z Received 1715470336 of 4949298428 (34.7%), 77.9 MBs/sec
+2026-12-08T13:57:24.2398644Z Received 1757413376 of 4949298428 (35.5%), 76.1 MBs/sec
+2026-12-08T13:57:25.2409242Z Received 1832910848 of 4949298428 (37.0%), 76.0 MBs/sec
+2026-12-08T13:57:26.2409751Z Received 1879048192 of 4949298428 (38.0%), 74.6 MBs/sec
+2026-12-08T13:57:27.2422244Z Received 1958739968 of 4949298428 (39.6%), 74.7 MBs/sec
+2026-12-08T13:57:28.2427071Z Received 2017460224 of 4949298428 (40.8%), 74.0 MBs/sec
+2026-12-08T13:57:29.2426326Z Received 2097152000 of 4949298428 (42.4%), 74.0 MBs/sec
+2026-12-08T13:57:30.2436816Z Received 2143289344 of 4949298428 (43.3%), 73.0 MBs/sec
+2026-12-08T13:57:31.2439821Z Received 2202009600 of 4949298428 (44.5%), 72.4 MBs/sec
+2026-12-08T13:57:32.2471433Z Received 2281701376 of 4949298428 (46.1%), 72.5 MBs/sec
+2026-12-08T13:57:33.2470484Z Received 2340421632 of 4949298428 (47.3%), 72.0 MBs/sec
+2026-12-08T13:57:34.2449635Z Received 2411724800 of 4949298428 (48.7%), 71.8 MBs/sec
+2026-12-08T13:57:35.2448318Z Received 2466250752 of 4949298428 (49.8%), 71.2 MBs/sec
+2026-12-08T13:57:36.2449331Z Received 2533359616 of 4949298428 (51.2%), 71.0 MBs/sec
+2026-12-08T13:57:37.2443810Z Received 2571108352 of 4949298428 (51.9%), 70.0 MBs/sec
+2026-12-08T13:57:38.2450936Z Received 2650800128 of 4949298428 (53.6%), 70.2 MBs/sec
+2026-12-08T13:57:39.2452769Z Received 2709520384 of 4949298428 (54.7%), 69.8 MBs/sec
+2026-12-08T13:57:40.2465990Z Received 2805989376 of 4949298428 (56.7%), 70.4 MBs/sec
+2026-12-08T13:57:41.2466488Z Received 2873098240 of 4949298428 (58.1%), 70.2 MBs/sec
+2026-12-08T13:57:42.2462460Z Received 2952790016 of 4949298428 (59.7%), 70.4 MBs/sec
+2026-12-08T13:57:43.2468295Z Received 3049259008 of 4949298428 (61.6%), 70.9 MBs/sec
+2026-12-08T13:57:44.2472696Z Received 3124756480 of 4949298428 (63.1%), 70.9 MBs/sec
+2026-12-08T13:57:45.2473488Z Received 3217031168 of 4949298428 (65.0%), 71.3 MBs/sec
+2026-12-08T13:57:46.2498691Z Received 3317694464 of 4949298428 (67.0%), 71.9 MBs/sec
+2026-12-08T13:57:47.2496667Z Received 3376414720 of 4949298428 (68.2%), 71.5 MBs/sec
+2026-12-08T13:57:48.2506933Z Received 3485466624 of 4949298428 (70.4%), 72.2 MBs/sec
+2026-12-08T13:57:49.2515565Z Received 3569352704 of 4949298428 (72.1%), 72.4 MBs/sec
+2026-12-08T13:57:50.2524504Z Received 3657433088 of 4949298428 (73.9%), 72.6 MBs/sec
+2026-12-08T13:57:51.2524607Z Received 3758096384 of 4949298428 (75.9%), 73.1 MBs/sec
+2026-12-08T13:57:52.2530577Z Received 3871342592 of 4949298428 (78.2%), 73.8 MBs/sec
+2026-12-08T13:57:53.2526738Z Received 3967811584 of 4949298428 (80.2%), 74.2 MBs/sec
+2026-12-08T13:57:54.2526287Z Received 4068474880 of 4949298428 (82.2%), 74.6 MBs/sec
+2026-12-08T13:57:55.2640061Z Received 4160749568 of 4949298428 (84.1%), 74.8 MBs/sec
+2026-12-08T13:57:56.2643663Z Received 4265607168 of 4949298428 (86.2%), 75.3 MBs/sec
+2026-12-08T13:57:57.2651866Z Received 4370464768 of 4949298428 (88.3%), 75.7 MBs/sec
+2026-12-08T13:57:58.2670498Z Received 4458545152 of 4949298428 (90.1%), 75.9 MBs/sec
+2026-12-08T13:57:59.2669253Z Received 4563402752 of 4949298428 (92.2%), 76.3 MBs/sec
+2026-12-08T13:58:00.2672201Z Received 4689231872 of 4949298428 (94.7%), 77.1 MBs/sec
+2026-12-08T13:58:01.2677932Z Received 4794089472 of 4949298428 (96.9%), 77.4 MBs/sec
+2026-12-08T13:58:02.2684012Z Received 4873781248 of 4949298428 (98.5%), 77.4 MBs/sec
+2026-12-08T13:58:02.9040850Z Received 4949298428 of 4949298428 (100.0%), 77.8 MBs/sec
+2026-12-08T13:58:02.9041811Z Cache Size: ~4720 MB (4949298428 B)
+2026-12-08T13:58:02.9151597Z [command]/usr/bin/tar -xf /home/runner/work/_temp/e8d87b7a-9944-4ecc-a715-4de7169fba53/cache.tzst -P -C /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca --use-compress-program unzstd
+2026-12-08T13:58:18.1980920Z Cache restored successfully
+2026-12-08T13:58:18.3398369Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-afd68b52bd3d2be24228fcd68f4d6fbcdd27cdbcf72f08689e4e9017f856b257
+2026-12-08T13:58:18.3690186Z ##[group]Run pip install yfinance pandas
+2026-12-08T13:58:18.3690624Z [36;1mpip install yfinance pandas[0m
+2026-12-08T13:58:18.3714062Z shell: /usr/bin/bash -e {0}
+2026-12-08T13:58:18.3714416Z env:
+2026-12-08T13:58:18.3714728Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:18.3715154Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-08T13:58:18.3715562Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:18.3715907Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:18.3716304Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:18.3716656Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-08T13:58:18.3716994Z ##[endgroup]
+2026-12-08T13:58:20.0878565Z Collecting yfinance
+2026-12-08T13:58:20.0892276Z   Using cached yfinance-1.8.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-08T13:58:20.2477799Z Collecting pandas
+2026-12-08T13:58:20.2490964Z   Using cached pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-08T13:58:20.3171353Z Collecting beautifulsoup4>=4.11.1 (from yfinance)
+2026-12-08T13:58:20.3183073Z   Using cached beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+2026-12-08T13:58:20.4273072Z Collecting curl_cffi>=0.17 (from yfinance)
+2026-12-08T13:58:20.4285476Z   Using cached curl_cffi-0.17.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (18 kB)
+2026-12-08T13:58:20.6343565Z Collecting lxml>=4.9.0 (from yfinance)
+2026-12-08T13:58:20.6356167Z   Using cached lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+2026-12-08T13:58:20.8196940Z Collecting numpy>=1.16.5 (from yfinance)
+2026-12-08T13:58:20.8208936Z   Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-08T13:58:20.9052182Z Collecting peewee>=3.16.2 (from yfinance)
+2026-12-08T13:58:20.9063796Z   Using cached peewee-4.5.3-py3-none-any.whl.metadata (10 kB)
+2026-12-08T13:58:20.9816614Z Collecting platformdirs>=2.0.0 (from yfinance)
+2026-12-08T13:58:20.9827993Z   Using cached platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+2026-12-08T13:58:21.1265469Z Collecting protobuf>=3.19.0 (from yfinance)
+2026-12-08T13:58:21.1277118Z   Using cached protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+2026-12-08T13:58:21.2006052Z Collecting pytz>=2022.5 (from yfinance)
+2026-12-08T13:58:21.2020340Z   Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+2026-12-08T13:58:21.2651514Z Collecting requests>=2.31 (from yfinance)
+2026-12-08T13:58:21.2663240Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-08T13:58:21.4205459Z Collecting websockets>=13.0 (from yfinance)
+2026-12-08T13:58:21.4218358Z   Using cached websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-12-08T13:58:21.4860495Z Collecting python-dateutil>=2.9.0 (from pandas)
+2026-12-08T13:58:21.4870709Z   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-08T13:58:21.5616868Z Collecting soupsieve>=1.6.1 (from beautifulsoup4>=4.11.1->yfinance)
+2026-12-08T13:58:21.5631625Z   Using cached soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+2026-12-08T13:58:21.6380171Z Collecting typing-extensions>=4.0.0 (from beautifulsoup4>=4.11.1->yfinance)
+2026-12-08T13:58:21.6389613Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-08T13:58:21.7681232Z Collecting cffi>=2.1.1 (from curl_cffi>=0.17->yfinance)
+2026-12-08T13:58:21.7693472Z   Using cached cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-08T13:58:21.8317602Z Collecting certifi>=2026.10.19 (from curl_cffi>=0.17->yfinance)
+2026-12-08T13:58:21.8330138Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-08T13:58:21.8916818Z Collecting pycparser (from cffi>=2.1.1->curl_cffi>=0.17->yfinance)
+2026-12-08T13:58:21.8926756Z   Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-08T13:58:21.9591479Z Collecting tzdata (from python-dateutil>=2.9.0->pandas)
+2026-12-08T13:58:21.9602534Z   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-08T13:58:22.0995268Z Collecting charset_normalizer<4,>=2 (from requests>=2.31->yfinance)
+2026-12-08T13:58:22.1006756Z   Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-08T13:58:22.1160719Z Collecting idna<4,>=2.5 (from requests>=2.31->yfinance)
+2026-12-08T13:58:22.1170249Z   Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-08T13:58:22.1346187Z Collecting urllib3<3,>=1.26 (from requests>=2.31->yfinance)
+2026-12-08T13:58:22.1354900Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-08T13:58:22.1398036Z Using cached yfinance-1.8.0-py3-none-any.whl (158 kB)
+2026-12-08T13:58:22.1408408Z Using cached pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+2026-12-08T13:58:22.1454095Z Using cached beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+2026-12-08T13:58:22.1462444Z Using cached curl_cffi-0.17.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (14.1 MB)
+2026-12-08T13:58:22.1513636Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-08T13:58:22.1522961Z Using cached cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+2026-12-08T13:58:22.1530254Z Using cached lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+2026-12-08T13:58:22.1554522Z Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-08T13:58:22.1614012Z Using cached peewee-4.5.3-py3-none-any.whl (194 kB)
+2026-12-08T13:58:22.1623431Z Using cached platformdirs-4.14.9-py3-none-any.whl (94 kB)
+2026-12-08T13:58:22.1630632Z Using cached protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+2026-12-08T13:58:22.1640521Z Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-08T13:58:22.1649011Z Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+2026-12-08T13:58:22.1659622Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-08T13:58:22.1668124Z Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-08T13:58:22.1677555Z Using cached idna-3.21-py3-none-any.whl (69 kB)
+2026-12-08T13:58:22.1686218Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-08T13:58:22.1695118Z Using cached soupsieve-4.1.4-py3-none-any.whl (62 kB)
+2026-12-08T13:58:22.1703746Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-08T13:58:22.1712474Z Using cached websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-12-08T13:58:22.1721795Z Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-08T13:58:22.1730168Z Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-08T13:58:22.8256135Z Installing collected packages: pytz, websockets, urllib3, tzdata, typing-extensions, soupsieve, pycparser, protobuf, platformdirs, peewee, numpy, lxml, idna, charset_normalizer, certifi, requests, python-dateutil, cffi, beautifulsoup4, pandas, curl_cffi, yfinance
+2026-12-08T13:58:29.0575521Z 
+2026-12-08T13:58:29.0586588Z Successfully installed beautifulsoup4-4.15.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 curl_cffi-0.17.0 idna-3.21 lxml-6.2.1 numpy-2.4.6 pandas-3.1.2 peewee-4.5.3 platformdirs-4.14.9 protobuf-7.36.2 pycparser-3.12 python-dateutil-4.0.0 pytz-2026.6 requests-2.34.2 soupsieve-4.1.4 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 websockets-17.4 yfinance-1.8.0
+2026-12-08T13:58:29.1574810Z ##[group]Run ARGS=""
+2026-12-08T13:58:29.1575174Z [36;1mARGS=""[0m
+2026-12-08T13:58:29.1575405Z [36;1mif [ "" = "true" ]; then[0m
+2026-12-08T13:58:29.1575706Z [36;1m  ARGS="--dry-run"[0m
+2026-12-08T13:58:29.1575942Z [36;1mfi[0m
+2026-12-08T13:58:29.1576235Z [36;1mpython tools/dxy_state_updater.py $ARGS[0m
+2026-12-08T13:58:29.1594081Z shell: /usr/bin/bash -e {0}
+2026-12-08T13:58:29.1594415Z env:
+2026-12-08T13:58:29.1594719Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:29.1595152Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-08T13:58:29.1595542Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:29.1595893Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:29.1596290Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:29.1596661Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-08T13:58:29.1597246Z   PYTHONPATH: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-08T13:58:29.1597750Z ##[endgroup]
+2026-12-08T13:58:30.3178460Z [dxy-state-updater] DXY=104.828 SMA20=103.975 5d=+0.10% → trend=NEUTRAL
+2026-12-08T13:58:30.3179462Z [dxy-state-updater] Wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/alpha_engine/data/dxy_state.json
+2026-12-08T13:58:30.3953254Z ##[group]Run git config user.name "github-actions[bot]"
+2026-12-08T13:58:30.3953681Z [36;1mgit config user.name "github-actions[bot]"[0m
+2026-12-08T13:58:30.3954099Z [36;1mgit config user.email "github-actions[bot]@users.noreply.github.com"[0m
+2026-12-08T13:58:30.3954486Z [36;1mgit add alpha_engine/data/dxy_state.json || true[0m
+2026-12-08T13:58:30.3954836Z [36;1mif git diff --staged --quiet; then[0m
+2026-12-08T13:58:30.3955121Z [36;1m  echo "No DXY state changes to commit"[0m
+2026-12-08T13:58:30.3955379Z [36;1melse[0m
+2026-12-08T13:58:30.3955701Z [36;1m  git commit -m "chore: dxy-state-update [skip ci]"[0m
+2026-12-08T13:58:30.3956110Z [36;1m  # Was a hand-rolled bare-push / pull --rebase --autostash retry loop. The[0m
+2026-12-08T13:58:30.3956572Z [36;1m  # rebase needs history the shallow checkout does not have, so it blocks until[0m
+2026-12-08T13:58:30.3957025Z [36;1m  # the job timeout cancels the run. safe_push.sh exists for exactly this case.[0m
+2026-12-08T13:58:30.3958608Z [36;1m  bash .github/scripts/safe_push.sh[0m
+2026-12-08T13:58:30.3959209Z [36;1mfi[0m
+2026-12-08T13:58:30.3978143Z shell: /usr/bin/bash -e {0}
+2026-12-08T13:58:30.3978468Z env:
+2026-12-08T13:58:30.3978945Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:30.3979354Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-08T13:58:30.3979763Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:30.3980138Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:30.3980514Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:30.3981000Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-08T13:58:30.3981291Z ##[endgroup]
+2026-12-08T13:58:30.5576569Z [main dc82a223] chore: dxy-state-update [skip ci]
+2026-12-08T13:58:30.5577010Z  1 file changed, 4 insertions(+), 4 deletions(-)
+2026-12-08T13:58:30.5820193Z   (shallow repo — deepening history for pull/rebase)
+2026-12-08T13:58:32.5479026Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-08T13:58:32.5479581Z  * branch                main       -> FETCH_HEAD
+2026-12-08T13:58:32.5479954Z    5d57c72a0..e2b7ff2de  main       -> origin/main
+2026-12-08T13:58:32.5547646Z === Push attempt 1/8 (budget 270s) ===
+2026-12-08T13:58:32.9148113Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-08T13:58:32.9148933Z  * branch                main       -> FETCH_HEAD
+2026-12-08T13:58:33.7097124Z Rebasing (1/1)
+2026-12-08T13:58:33.7097783Z Successfully rebased and updated refs/heads/main.
+2026-12-08T13:58:35.3900719Z To https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-08T13:58:35.3901354Z    e2b7ff2de..5a31933ed  HEAD -> main
+2026-12-08T13:58:35.3903743Z Pushed successfully on attempt 1
+2026-12-08T13:58:35.3959640Z ##[group]Run actions/upload-artifact@v6
+2026-12-08T13:58:35.3959932Z with:
+2026-12-08T13:58:35.3960152Z   name: dxy-state-146
+2026-12-08T13:58:35.3960688Z   path: alpha_engine/data/dxy_state.json
+2026-12-08T13:58:35.3960984Z   if-no-files-found: warn
+2026-12-08T13:58:35.3961228Z   compression-level: 6
+2026-12-08T13:58:35.3961494Z   overwrite: false
+2026-12-08T13:58:35.3961712Z   include-hidden-files: false
+2026-12-08T13:58:35.3961970Z env:
+2026-12-08T13:58:35.3962242Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:35.3962667Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-08T13:58:35.3963095Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:35.3963449Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:35.3963824Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-08T13:58:35.3964219Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-08T13:58:35.3964605Z ##[endgroup]
+2026-12-08T13:58:35.5146583Z With the provided path, there will be 1 file uploaded
+2026-12-08T13:58:35.5149890Z Artifact name is valid!
+2026-12-08T13:58:35.5150316Z Root directory input is valid!
+2026-12-08T13:58:35.8909784Z Beginning upload of artifact content to blob storage
+2026-12-08T13:58:36.2912050Z Uploaded bytes 375
+2026-12-08T13:58:36.3826663Z Finished uploading artifact content to blob storage!
+2026-12-08T13:58:36.3827667Z SHA256 digest of uploaded artifact zip is 18aea851a8f258d20df8ebbc6865e39d4540705ec0a35a6d78a866f6d1fea104
+2026-12-08T13:58:36.3828312Z Finalizing artifact upload
+2026-12-08T13:58:37.4880381Z Artifact dxy-state-146.zip successfully finalized. Artifact ID 16174322620
+2026-12-08T13:58:37.4881134Z Artifact dxy-state-146 has been successfully uploaded! Final size is 375 bytes. Artifact ID is 16174322620
+2026-12-08T13:58:37.4883143Z Artifact download URL: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48075614417/artifacts/16174322620
+2026-12-08T13:58:37.5023690Z Post job cleanup.
+2026-12-08T13:58:37.5932105Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-afd68b52bd3d2be24228fcd68f4d6fbcdd27cdbcf72f08689e4e9017f856b257, not saving cache.
+2026-12-08T13:58:37.6028477Z Post job cleanup.
+2026-12-08T13:58:37.6668896Z [command]/usr/bin/git version
+2026-12-08T13:58:37.6698024Z git version 2.56.1
+2026-12-08T13:58:37.6723405Z Temporarily overriding HOME='/home/runner/work/_temp/f75a4925-0ae8-47d6-bd9e-7cbe8f34ac07' before making global git config changes
+2026-12-08T13:58:37.6724464Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T13:58:37.6727373Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-08T13:58:37.6751620Z Removing SSH command configuration
+2026-12-08T13:58:37.6756203Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T13:58:37.6781152Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T13:58:37.7022147Z Removing HTTP extra header
+2026-12-08T13:58:37.7025483Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T13:58:37.7051674Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T13:58:37.7282590Z Removing includeIf entries pointing to credentials config files
+2026-12-08T13:58:37.7287438Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T13:58:37.7305673Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-08T13:58:37.7306655Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-08T13:58:37.7307365Z includeif.gitdir:/github/workspace/.git.path
+2026-12-08T13:58:37.7307929Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-08T13:58:37.7311924Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-08T13:58:37.7327338Z /home/runner/work/_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config
+2026-12-08T13:58:37.7333743Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config
+2026-12-08T13:58:37.7356886Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-08T13:58:37.7373699Z /home/runner/work/_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config
+2026-12-08T13:58:37.7379573Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config
+2026-12-08T13:58:37.7401809Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-08T13:58:37.7417194Z /github/runner_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config
+2026-12-08T13:58:37.7421956Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config
+2026-12-08T13:58:37.7443525Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-08T13:58:37.7459660Z /github/runner_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config
+2026-12-08T13:58:37.7463468Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config
+2026-12-08T13:58:37.7488581Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T13:58:37.7718030Z Removing credentials config '/home/runner/work/_temp/git-credentials-0a4cc44e-52b0-47c9-bb8c-fe10f8a3aa21.config'
+2026-12-08T13:58:37.7834461Z Cleaning up orphan processes

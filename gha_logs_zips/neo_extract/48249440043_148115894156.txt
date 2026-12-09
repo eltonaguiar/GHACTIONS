@@ -1,0 +1,91 @@
+2026-12-09T07:08:21.2764571Z Current runner version: '2.338.2'
+2026-12-09T07:08:21.2787929Z ##[group]Runner Image Provisioner
+2026-12-09T07:08:21.2788733Z Hosted Compute Agent
+2026-12-09T07:08:21.2789338Z Version: 20261111.635
+2026-12-09T07:08:21.2790264Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T07:08:21.2791168Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T07:08:21.2791994Z Worker ID: {11d4b191-c160-4d40-a507-d2decfabc125}
+2026-12-09T07:08:21.2792853Z Region: centralus
+2026-12-09T07:08:21.2793319Z Cloud: Azure
+2026-12-09T07:08:21.2793789Z ##[endgroup]
+2026-12-09T07:08:21.2794984Z ##[group]Operating System
+2026-12-09T07:08:21.2795483Z Ubuntu
+2026-12-09T07:08:21.2795994Z 26.04.1
+2026-12-09T07:08:21.2796441Z LTS
+2026-12-09T07:08:21.2796853Z ##[endgroup]
+2026-12-09T07:08:21.2797361Z ##[group]Runner Image
+2026-12-09T07:08:21.2797915Z Image: ubuntu-26.04
+2026-12-09T07:08:21.2798437Z Version: 20261129.15.1
+2026-12-09T07:08:21.2799463Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T07:08:21.2801016Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T07:08:21.2801798Z ##[endgroup]
+2026-12-09T07:08:21.2802748Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T07:08:21.2804545Z Contents: read
+2026-12-09T07:08:21.2805089Z Metadata: read
+2026-12-09T07:08:21.2805552Z ##[endgroup]
+2026-12-09T07:08:21.2807337Z Secret source: Actions
+2026-12-09T07:08:21.2808222Z Cache mode: write
+2026-12-09T07:08:21.2808771Z Prepare workflow directory
+2026-12-09T07:08:21.3074033Z Prepare all required actions
+2026-12-09T07:08:21.3162672Z Complete job name: track-and-maintain
+2026-12-09T07:08:21.4029219Z ##[group]Run echo " Triggering goldmine tracker archive + outcomes..."
+2026-12-09T07:08:21.4031185Z [36;1mecho " Triggering goldmine tracker archive + outcomes..."[0m
+2026-12-09T07:08:21.4032233Z [36;1m[0m
+2026-12-09T07:08:21.4033145Z [36;1m# Step 1: Archive new picks from all source systems[0m
+2026-12-09T07:08:21.4034277Z [36;1mARCHIVE=$(curl -sf --max-time 25 \[0m
+2026-12-09T07:08:21.4035579Z [36;1m  "https://findtorontoevents.ca/live-monitor/api/goldmine_tracker.php?action=archive" \[0m
+2026-12-09T07:08:21.4037232Z [36;1m  2>&1 || echo '{"ok":false,"error":"timeout or blocked"}')[0m
+2026-12-09T07:08:21.4038299Z [36;1mecho "Archive response: $ARCHIVE"[0m
+2026-12-09T07:08:21.4039204Z [36;1m[0m
+2026-12-09T07:08:21.4040219Z [36;1m# Step 1b: Run health check to refresh/auto-resolve alerts[0m
+2026-12-09T07:08:21.4041249Z [36;1mHEALTH=$(curl -sf --max-time 25 \[0m
+2026-12-09T07:08:21.4043073Z [36;1m  "https://findtorontoevents.ca/live-monitor/api/goldmine_tracker.php?action=check_health&key=livetrader2026" \[0m
+2026-12-09T07:08:21.4044652Z [36;1m  2>&1 || echo '{"ok":false,"error":"timeout or blocked"}')[0m
+2026-12-09T07:08:21.4045783Z [36;1mecho "Health check response: $HEALTH"[0m
+2026-12-09T07:08:21.4046636Z [36;1m[0m
+2026-12-09T07:08:21.4047745Z [36;1m# Step 2: Run maintenance (expire stale picks, deduplicate alerts, fix prices)[0m
+2026-12-09T07:08:21.4048918Z [36;1mecho ""[0m
+2026-12-09T07:08:21.4049631Z [36;1mecho " Running maintenance tasks..."[0m
+2026-12-09T07:08:21.4051345Z [36;1mMAINT=$(curl -sf --max-time 25 \[0m
+2026-12-09T07:08:21.4052666Z [36;1m  "https://findtorontoevents.ca/live-monitor/api/goldmine_maintenance.php?action=run" \[0m
+2026-12-09T07:08:21.4054164Z [36;1m  2>&1 || echo '{"ok":false,"error":"timeout or blocked"}')[0m
+2026-12-09T07:08:21.4055191Z [36;1mecho "Maintenance response: $MAINT"[0m
+2026-12-09T07:08:21.4056116Z [36;1m[0m
+2026-12-09T07:08:21.4056844Z [36;1m# Step 3: Check final status[0m
+2026-12-09T07:08:21.4057672Z [36;1mecho ""[0m
+2026-12-09T07:08:21.4058495Z [36;1mecho " Final status check..."[0m
+2026-12-09T07:08:21.4059445Z [36;1mSTATUS=$(curl -sf --max-time 10 \[0m
+2026-12-09T07:08:21.4060990Z [36;1m  "https://findtorontoevents.ca/live-monitor/api/goldmine_maintenance.php?action=status" \[0m
+2026-12-09T07:08:21.4062438Z [36;1m  2>&1 || echo '{"ok":false,"error":"timeout"}')[0m
+2026-12-09T07:08:21.4063791Z [36;1mecho "Status: $STATUS"[0m
+2026-12-09T07:08:21.4064607Z [36;1m[0m
+2026-12-09T07:08:21.4065398Z [36;1m# Step 4: Show alert count[0m
+2026-12-09T07:08:21.4066204Z [36;1mecho ""[0m
+2026-12-09T07:08:21.4066890Z [36;1mecho " Current alerts..."[0m
+2026-12-09T07:08:21.4067880Z [36;1mALERTS=$(curl -sf --max-time 10 \[0m
+2026-12-09T07:08:21.4069258Z [36;1m  "https://findtorontoevents.ca/live-monitor/api/goldmine_tracker.php?action=alerts" \[0m
+2026-12-09T07:08:21.4071047Z [36;1m  2>&1 || echo '{"ok":false}')[0m
+2026-12-09T07:08:21.4072586Z [36;1mALERT_COUNT=$(echo "$ALERTS" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('active_count','?'))" 2>/dev/null || echo "?")[0m
+2026-12-09T07:08:21.4074178Z [36;1mecho "Active alerts: $ALERT_COUNT"[0m
+2026-12-09T07:08:21.4075132Z [36;1m[0m
+2026-12-09T07:08:21.4075824Z [36;1mecho ""[0m
+2026-12-09T07:08:21.4076657Z [36;1mecho " Goldmine tracker maintenance complete"[0m
+2026-12-09T07:08:21.4394574Z shell: /usr/bin/bash -e {0}
+2026-12-09T07:08:21.4395791Z ##[endgroup]
+2026-12-09T07:08:21.4637769Z  Triggering goldmine tracker archive + outcomes...
+2026-12-09T07:08:21.8080175Z Archive response: <br />
+2026-12-09T07:08:21.8081351Z <b>Parse error</b>:  syntax error, unexpected ':' in <b>/home/www/findtorontoevents.ca/live-monitor/api/goldmine_tracker.php</b> on line <b>725</b><br />
+2026-12-09T07:08:21.9392812Z Health check response: <br />
+2026-12-09T07:08:21.9394281Z <b>Parse error</b>:  syntax error, unexpected ':' in <b>/home/www/findtorontoevents.ca/live-monitor/api/goldmine_tracker.php</b> on line <b>725</b><br />
+2026-12-09T07:08:21.9395688Z 
+2026-12-09T07:08:21.9395937Z  Running maintenance tasks...
+2026-12-09T07:08:22.3179062Z Maintenance response: {"status":{"stale_sports_picks":0,"stale_meme_picks":0,"stale_penny_picks":0,"consolidated_missing_price":0,"active_alerts":14,"duplicate_alerts":0},"expire":{"sports_expired":0,"meme_expired":0,"other_expired":0,"consolidated_missing_prices":[]},"prices":{"fixed":0,"failed":[],"details":[]},"alerts":{"duplicates_resolved":0,"remaining_active":[{"source_system":"consolidated","alert_type":"negative_roi","severity":"warning","title":"consolidated: Average return negative (-4%)","alert_date":"2026-04-30"},{"source_system":"consolidated","alert_type":"zero_picks","severity":"warning","title":"consolidated: No picks generated in 7 days","alert_date":"2026-04-30"},{"source_system":"live_signal","alert_type":"zero_picks","severity":"warning","title":"live_signal: No picks generated in 7 days","alert_date":"2026-04-30"},{"source_system":"edge","alert_type":"zero_picks","severity":"warning","title":"edge: No picks generated in 7 days","alert_date":"2026-04-30"},{"source_system":"meme","alert_type":"zero_picks","severity":"warning","title":"meme: No picks generated in 7 days","alert_date":"2026-04-30"},{"source_system":"sports","alert_type":"zero_picks","severity":"warning","title":"sports: No picks generated in 7 days","alert_date":"2026-04-30"},{"source_system":"penny","alert_type":"zero_picks","severity":"warning","title":"penny: No picks generated in 7 days","alert_date":"2026-04-30"},{"source_system":"sports","alert_type":"accuracy_drop","severity":"warning","title":"Sports: Overall win rate low (37.5% across 24 bets)","alert_date":"2026-04-30"},{"source_system":"consolidated","alert_type":"stale_data","severity":"critical","title":"consolidated: No new picks for 75 days","alert_date":"2026-04-30"},{"source_system":"live_signal","alert_type":"stale_data","severity":"critical","title":"live_signal: No new picks for 73 days","alert_date":"2026-04-30"},{"source_system":"edge","alert_type":"stale_data","severity":"critical","title":"edge: No new picks for 79 days","alert_date":"2026-04-30"},{"source_system":"meme","alert_type":"stale_data","severity":"critical","title":"meme: No new picks for 77 days","alert_date":"2026-04-30"},{"source_system":"sports","alert_type":"stale_data","severity":"critical","title":"sports: No new picks for 77 days","alert_date":"2026-04-30"},{"source_system":"penny","alert_type":"stale_data","severity":"critical","title":"penny: No new picks for 73 days","alert_date":"2026-04-30"}],"remaining_count":14},"ok":true,"action":"run","dry_run":false,"timestamp":"2026-12-09 07:08:22"}
+2026-12-09T07:08:22.3206895Z 
+2026-12-09T07:08:22.3207294Z  Final status check...
+2026-12-09T07:08:22.4561926Z Status: {"status":{"stale_sports_picks":0,"stale_meme_picks":0,"stale_penny_picks":0,"consolidated_missing_price":0,"active_alerts":14,"duplicate_alerts":0},"ok":true,"action":"status","dry_run":false,"timestamp":"2026-12-09 07:08:22"}
+2026-12-09T07:08:22.4564228Z 
+2026-12-09T07:08:22.4564662Z  Current alerts...
+2026-12-09T07:08:22.6238949Z Active alerts: ?
+2026-12-09T07:08:22.6239639Z 
+2026-12-09T07:08:22.6240212Z  Goldmine tracker maintenance complete
+2026-12-09T07:08:22.6386718Z Cleaning up orphan processes

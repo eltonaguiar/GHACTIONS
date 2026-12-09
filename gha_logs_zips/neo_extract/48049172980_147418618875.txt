@@ -1,0 +1,149 @@
+2026-12-08T11:23:44.9817470Z Current runner version: '2.338.2'
+2026-12-08T11:23:44.9845540Z ##[group]Runner Image Provisioner
+2026-12-08T11:23:44.9846743Z Hosted Compute Agent
+2026-12-08T11:23:44.9847477Z Version: 20261111.635
+2026-12-08T11:23:44.9848398Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T11:23:44.9849380Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T11:23:44.9850218Z Worker ID: {19b0c84f-04d8-42c1-98e4-5a0aa99212fc}
+2026-12-08T11:23:44.9851162Z Region: eastus2
+2026-12-08T11:23:44.9851814Z Cloud: Azure
+2026-12-08T11:23:44.9852438Z ##[endgroup]
+2026-12-08T11:23:44.9854107Z ##[group]Operating System
+2026-12-08T11:23:44.9854869Z Ubuntu
+2026-12-08T11:23:44.9855732Z 26.04.1
+2026-12-08T11:23:44.9856372Z LTS
+2026-12-08T11:23:44.9856980Z ##[endgroup]
+2026-12-08T11:23:44.9857775Z ##[group]Runner Image
+2026-12-08T11:23:44.9858498Z Image: ubuntu-26.04
+2026-12-08T11:23:44.9859208Z Version: 20261129.15.1
+2026-12-08T11:23:44.9860794Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-08T11:23:44.9862917Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-08T11:23:44.9864194Z ##[endgroup]
+2026-12-08T11:23:44.9865902Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T11:23:44.9868241Z Contents: read
+2026-12-08T11:23:44.9869224Z Metadata: read
+2026-12-08T11:23:44.9869927Z Packages: read
+2026-12-08T11:23:44.9870601Z ##[endgroup]
+2026-12-08T11:23:44.9873150Z Secret source: Actions
+2026-12-08T11:23:44.9874271Z Cache mode: write
+2026-12-08T11:23:44.9875475Z Prepare workflow directory
+2026-12-08T11:23:45.0239649Z Prepare all required actions
+2026-12-08T11:23:45.0381875Z Complete job name: consensus
+2026-12-08T11:23:45.1300981Z ##[group]Run if [ "success" != "success" ]; then
+2026-12-08T11:23:45.1301805Z [36;1mif [ "success" != "success" ]; then[0m
+2026-12-08T11:23:45.1302737Z [36;1m  echo "Running consensus in degraded mode because finnhub-data did not fully succeed."[0m
+2026-12-08T11:23:45.1303530Z [36;1melse[0m
+2026-12-08T11:23:45.1304058Z [36;1m  echo "Running consensus in normal mode."[0m
+2026-12-08T11:23:45.1304652Z [36;1mfi[0m
+2026-12-08T11:23:45.1667610Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:23:45.1668465Z ##[endgroup]
+2026-12-08T11:23:45.1897230Z Running consensus in normal mode.
+2026-12-08T11:23:45.1992513Z ##[group]Run echo "Calculating Smart Consensus scores for all 12 tickers..."
+2026-12-08T11:23:45.1993297Z [36;1mecho "Calculating Smart Consensus scores for all 12 tickers..."[0m
+2026-12-08T11:23:45.1994390Z [36;1mRESULT=$(curl -s --max-time 60 "https://findtorontoevents.ca/live-monitor/api/smart_money.php?action=calculate_consensus&key=livetrader2026")[0m
+2026-12-08T11:23:45.1995322Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T11:23:45.1996018Z [36;1mimport sys, json[0m
+2026-12-08T11:23:45.1996553Z [36;1mtry:[0m
+2026-12-08T11:23:45.1997025Z [36;1m    d = json.load(sys.stdin)[0m
+2026-12-08T11:23:45.1997560Z [36;1m    if d.get('ok'):[0m
+2026-12-08T11:23:45.1998100Z [36;1m        print(f'  Scores calculated: {d.get(\"scores_calculated\", 0)}')[0m
+2026-12-08T11:23:45.1998780Z [36;1m        print(f'  Regime: {d.get(\"regime\", \"unknown\")}')[0m
+2026-12-08T11:23:45.1999331Z [36;1m        top = d.get('top_scores', [])[0m
+2026-12-08T11:23:45.1999817Z [36;1m        for t in top[:5]:[0m
+2026-12-08T11:23:45.2000642Z [36;1m            print(f'    {t.get(\"ticker\",\"?\"): <6} {t.get(\"overall_score\",0):3d}/100  {t.get(\"signal_direction\",\"\")}  ({t.get(\"confidence\",\"\")})')[0m
+2026-12-08T11:23:45.2001438Z [36;1m    else:[0m
+2026-12-08T11:23:45.2001871Z [36;1m        print(f'  Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-08T11:23:45.2002401Z [36;1mexcept: print('  Parse error')[0m
+2026-12-08T11:23:45.2002866Z [36;1m" || echo "  Consensus: $RESULT"[0m
+2026-12-08T11:23:45.2030768Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:23:45.2031189Z ##[endgroup]
+2026-12-08T11:23:45.2077472Z Calculating Smart Consensus scores for all 12 tickers...
+2026-12-08T11:23:46.2728456Z   Scores calculated: 12
+2026-12-08T11:23:46.2730023Z   Regime: neutral
+2026-12-08T11:23:46.2730782Z     NFLX     0/100    (MODERATE)
+2026-12-08T11:23:46.2731556Z     MSFT     0/100    (MODERATE)
+2026-12-08T11:23:46.2732299Z     XOM      0/100    (MODERATE)
+2026-12-08T11:23:46.2733072Z     META     0/100    (MODERATE)
+2026-12-08T11:23:46.2733874Z     GOOGL    0/100    (MODERATE)
+2026-12-08T11:23:46.2826160Z ##[group]Run echo "Generating Challenger Bot trading signals..."
+2026-12-08T11:23:46.2827761Z [36;1mecho "Generating Challenger Bot trading signals..."[0m
+2026-12-08T11:23:46.2830226Z [36;1mRESULT=$(curl -s --max-time 30 "https://findtorontoevents.ca/live-monitor/api/smart_money.php?action=generate_challenger&key=livetrader2026")[0m
+2026-12-08T11:23:46.2832505Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T11:23:46.2833574Z [36;1mimport sys, json[0m
+2026-12-08T11:23:46.2834468Z [36;1mtry:[0m
+2026-12-08T11:23:46.2835295Z [36;1m    d = json.load(sys.stdin)[0m
+2026-12-08T11:23:46.2836530Z [36;1m    if d.get('ok'):[0m
+2026-12-08T11:23:46.2837860Z [36;1m        print(f'  Challenger signals: {d.get(\"challenger_signals\", 0)}')[0m
+2026-12-08T11:23:46.2839346Z [36;1m        signals = d.get('signals', [])[0m
+2026-12-08T11:23:46.2840459Z [36;1m        for s in signals:[0m
+2026-12-08T11:23:46.2842049Z [36;1m            print(f'    {s.get(\"ticker\",\"?\")} {s.get(\"signal_type\",\"\")} strength={s.get(\"strength\",0)}')[0m
+2026-12-08T11:23:46.2843657Z [36;1m    else:[0m
+2026-12-08T11:23:46.2844672Z [36;1m        print(f'  Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-08T11:23:46.2846093Z [36;1mexcept: print('  Parse error')[0m
+2026-12-08T11:23:46.2847194Z [36;1m" || echo "  Challenger: $RESULT"[0m
+2026-12-08T11:23:46.2878717Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:23:46.2879654Z ##[endgroup]
+2026-12-08T11:23:46.2935980Z Generating Challenger Bot trading signals...
+2026-12-08T11:23:46.5170778Z   Challenger signals: 1
+2026-12-08T11:23:46.5171549Z     NFLX  strength=0
+2026-12-08T11:23:46.5232497Z ##[group]Run echo "Updating Challenger Bot showdown..."
+2026-12-08T11:23:46.5232925Z [36;1mecho "Updating Challenger Bot showdown..."[0m
+2026-12-08T11:23:46.5233661Z [36;1mRESULT=$(curl -s --max-time 30 "https://findtorontoevents.ca/live-monitor/api/smart_money.php?action=update_showdown&key=livetrader2026")[0m
+2026-12-08T11:23:46.5234203Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T11:23:46.5234465Z [36;1mimport sys, json[0m
+2026-12-08T11:23:46.5234691Z [36;1mtry:[0m
+2026-12-08T11:23:46.5234907Z [36;1m    d = json.load(sys.stdin)[0m
+2026-12-08T11:23:46.5235163Z [36;1m    if d.get('ok'):[0m
+2026-12-08T11:23:46.5235547Z [36;1m        print(f'  Challenger rank: {d.get(\"challenger_rank\", \"N/A\")}/{d.get(\"total_algos\", \"?\")}')[0m
+2026-12-08T11:23:46.5236272Z [36;1m        print(f'  Challenger win rate: {d.get(\"challenger_win_rate\", \"N/A\")}%')[0m
+2026-12-08T11:23:46.5236810Z [36;1m        print(f'  Best algo: {d.get(\"best_algo_name\", \"N/A\")} ({d.get(\"best_algo_win_rate\", \"N/A\")}%)')[0m
+2026-12-08T11:23:46.5237220Z [36;1m    else:[0m
+2026-12-08T11:23:46.5237486Z [36;1m        print(f'  Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-08T11:23:46.5237799Z [36;1mexcept: print('  Parse error')[0m
+2026-12-08T11:23:46.5238063Z [36;1m" || echo "  Showdown: $RESULT"[0m
+2026-12-08T11:23:46.5267457Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:23:46.5267714Z ##[endgroup]
+2026-12-08T11:23:46.5312257Z Updating Challenger Bot showdown...
+2026-12-08T11:23:46.7498375Z   Challenger rank: N/A/?
+2026-12-08T11:23:46.7498926Z   Challenger win rate: N/A%
+2026-12-08T11:23:46.7499335Z   Best algo: N/A (N/A%)
+2026-12-08T11:23:46.7556730Z ##[group]Run curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/smart_money.php?action=snapshot&key=livetrader2026" > /dev/null
+2026-12-08T11:23:46.7557631Z [36;1mcurl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/smart_money.php?action=snapshot&key=livetrader2026" > /dev/null[0m
+2026-12-08T11:23:46.7558333Z [36;1mecho "Snapshot cached."[0m
+2026-12-08T11:23:46.7587254Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:23:46.7587543Z ##[endgroup]
+2026-12-08T11:23:47.0009405Z Snapshot cached.
+2026-12-08T11:23:47.0042730Z ##[group]Run echo ""
+2026-12-08T11:23:47.0043033Z [36;1mecho ""[0m
+2026-12-08T11:23:47.0043301Z [36;1mecho "=== SMART MONEY INTELLIGENCE SUMMARY ==="[0m
+2026-12-08T11:23:47.0043895Z [36;1mcurl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/smart_money.php?action=overview" | python3 -c "[0m
+2026-12-08T11:23:47.0044425Z [36;1mimport sys, json[0m
+2026-12-08T11:23:47.0044662Z [36;1mtry:[0m
+2026-12-08T11:23:47.0044891Z [36;1m    d = json.load(sys.stdin)[0m
+2026-12-08T11:23:47.0045153Z [36;1m    if d.get('ok'):[0m
+2026-12-08T11:23:47.0045410Z [36;1m        top = d.get('top_consensus', [])[0m
+2026-12-08T11:23:47.0045890Z [36;1m        if top:[0m
+2026-12-08T11:23:47.0046150Z [36;1m            print('Top consensus picks:')[0m
+2026-12-08T11:23:47.0046435Z [36;1m            for t in top[:5]:[0m
+2026-12-08T11:23:47.0046923Z [36;1m                print(f'  {t.get(\"ticker\",\"?\"): <6} Score: {t.get(\"overall_score\",0):3d}  {t.get(\"signal_direction\",\"\")}')[0m
+2026-12-08T11:23:47.0047408Z [36;1m        clusters = d.get('insider_clusters', [])[0m
+2026-12-08T11:23:47.0047699Z [36;1m        if clusters:[0m
+2026-12-08T11:23:47.0048040Z [36;1m            print(f'Insider clusters: {len(clusters)} stocks with 3+ insider buys')[0m
+2026-12-08T11:23:47.0048448Z [36;1m        challenger = d.get('challenger', {})[0m
+2026-12-08T11:23:47.0048732Z [36;1m        if challenger:[0m
+2026-12-08T11:23:47.0049161Z [36;1m            print(f'Challenger Bot: rank #{challenger.get(\"rank\",\"?\")} win_rate={challenger.get(\"win_rate\",\"?\")}%')[0m
+2026-12-08T11:23:47.0049605Z [36;1m    else:[0m
+2026-12-08T11:23:47.0049895Z [36;1m        print(f'Overview error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-08T11:23:47.0050236Z [36;1mexcept: print('Overview: parse error')[0m
+2026-12-08T11:23:47.0050541Z [36;1m" || echo "Overview: request failed"[0m
+2026-12-08T11:23:47.0050835Z [36;1mecho "========================================="[0m
+2026-12-08T11:23:47.0051109Z [36;1mecho ""[0m
+2026-12-08T11:23:47.0051446Z [36;1mecho "Dashboard: https://findtorontoevents.ca/live-monitor/smart-money.html"[0m
+2026-12-08T11:23:47.0081937Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:23:47.0082202Z ##[endgroup]
+2026-12-08T11:23:47.0127990Z 
+2026-12-08T11:23:47.0128253Z === SMART MONEY INTELLIGENCE SUMMARY ===
+2026-12-08T11:23:47.2403198Z =========================================
+2026-12-08T11:23:47.2403611Z 
+2026-12-08T11:23:47.2405462Z Dashboard: https://findtorontoevents.ca/live-monitor/smart-money.html
+2026-12-08T11:23:47.2477997Z Cleaning up orphan processes

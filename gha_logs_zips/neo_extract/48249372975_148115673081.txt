@@ -1,0 +1,880 @@
+2026-12-09T07:07:54.3352026Z Current runner version: '2.338.2'
+2026-12-09T07:07:54.3377890Z ##[group]Runner Image Provisioner
+2026-12-09T07:07:54.3378871Z Hosted Compute Agent
+2026-12-09T07:07:54.3379663Z Version: 20261111.635
+2026-12-09T07:07:54.3380453Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T07:07:54.3381444Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T07:07:54.3382272Z Worker ID: {afb00669-9f63-45c6-bd41-4f4715ea91b0}
+2026-12-09T07:07:54.3383166Z Region: westus2
+2026-12-09T07:07:54.3383856Z Cloud: Azure
+2026-12-09T07:07:54.3384578Z ##[endgroup]
+2026-12-09T07:07:54.3386186Z ##[group]Operating System
+2026-12-09T07:07:54.3387370Z Ubuntu
+2026-12-09T07:07:54.3388065Z 26.04.1
+2026-12-09T07:07:54.3388839Z LTS
+2026-12-09T07:07:54.3389492Z ##[endgroup]
+2026-12-09T07:07:54.3390178Z ##[group]Runner Image
+2026-12-09T07:07:54.3390948Z Image: ubuntu-26.04
+2026-12-09T07:07:54.3391717Z Version: 20261129.15.1
+2026-12-09T07:07:54.3393149Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T07:07:54.3394884Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T07:07:54.3395951Z ##[endgroup]
+2026-12-09T07:07:54.3397469Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T07:07:54.3399578Z Contents: read
+2026-12-09T07:07:54.3400374Z Metadata: read
+2026-12-09T07:07:54.3401142Z ##[endgroup]
+2026-12-09T07:07:54.3403706Z Secret source: Actions
+2026-12-09T07:07:54.3404910Z Cache mode: write
+2026-12-09T07:07:54.3405713Z Prepare workflow directory
+2026-12-09T07:07:54.3817243Z Prepare all required actions
+2026-12-09T07:07:54.3885819Z Getting action download info
+2026-12-09T07:07:54.8003219Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-09T07:07:54.9944074Z Complete job name: Sync databases to torontoevent.net
+2026-12-09T07:07:55.0961067Z ##[group]Run actions/checkout@v7
+2026-12-09T07:07:55.0962040Z with:
+2026-12-09T07:07:55.0962696Z   repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T07:07:55.0967213Z   token: ***
+2026-12-09T07:07:55.0967746Z   ssh-strict: true
+2026-12-09T07:07:55.0968271Z   ssh-user: git
+2026-12-09T07:07:55.0968791Z   persist-credentials: true
+2026-12-09T07:07:55.0969373Z   clean: true
+2026-12-09T07:07:55.0969893Z   sparse-checkout-cone-mode: true
+2026-12-09T07:07:55.0970547Z   fetch-depth: 1
+2026-12-09T07:07:55.0971070Z   fetch-tags: false
+2026-12-09T07:07:55.0971600Z   show-progress: true
+2026-12-09T07:07:55.0972126Z   lfs: false
+2026-12-09T07:07:55.0972620Z   submodules: false
+2026-12-09T07:07:55.0973141Z   set-safe-directory: true
+2026-12-09T07:07:55.0973726Z   allow-unsafe-pr-checkout: false
+2026-12-09T07:07:55.0974578Z env:
+2026-12-09T07:07:55.0975104Z   EXPORT_SCRIPT_PATH: db_export_tmp.php
+2026-12-09T07:07:55.0975784Z   IMPORT_SCRIPT_PATH: _db_import_tmp.php
+2026-12-09T07:07:55.0976447Z ##[endgroup]
+2026-12-09T07:07:55.3691080Z Syncing repository: eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T07:07:55.3693296Z ##[group]Getting Git version info
+2026-12-09T07:07:55.3694606Z Working directory is '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T07:07:55.3696219Z [command]/usr/bin/git version
+2026-12-09T07:07:55.3704299Z git version 2.56.1
+2026-12-09T07:07:55.3726146Z ##[endgroup]
+2026-12-09T07:07:55.3736772Z Temporarily overriding HOME='/home/runner/work/_temp/6598cd4b-4843-4377-844f-a651ab12d9fe' before making global git config changes
+2026-12-09T07:07:55.3738643Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T07:07:55.3743140Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T07:07:55.3803434Z Deleting the contents of '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca'
+2026-12-09T07:07:55.3805989Z ##[group]Determining repository object format
+2026-12-09T07:07:55.3807928Z ##[endgroup]
+2026-12-09T07:07:55.3809425Z ##[group]Initializing the repository
+2026-12-09T07:07:55.3812655Z [command]/usr/bin/git init /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T07:07:55.3910398Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T07:07:55.3911844Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T07:07:55.3913109Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T07:07:55.3914088Z hint: call:
+2026-12-09T07:07:55.3914768Z hint:
+2026-12-09T07:07:55.3915490Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T07:07:55.3916387Z hint:
+2026-12-09T07:07:55.3917560Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T07:07:55.3919348Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T07:07:55.3920362Z hint:
+2026-12-09T07:07:55.3921094Z hint: 	git branch -m <name>
+2026-12-09T07:07:55.3922159Z hint:
+2026-12-09T07:07:55.3923514Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T07:07:55.3925808Z Initialized empty Git repository in /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/
+2026-12-09T07:07:55.3936623Z [command]/usr/bin/git remote add origin https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T07:07:55.3997100Z ##[endgroup]
+2026-12-09T07:07:55.3998374Z ##[group]Disabling automatic garbage collection
+2026-12-09T07:07:55.4001717Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T07:07:55.4039082Z ##[endgroup]
+2026-12-09T07:07:55.4040624Z ##[group]Setting up auth
+2026-12-09T07:07:55.4041444Z Removing SSH command configuration
+2026-12-09T07:07:55.4046452Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T07:07:55.4087460Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T07:07:55.4542994Z Removing HTTP extra header
+2026-12-09T07:07:55.4548158Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T07:07:55.4588134Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T07:07:55.4853467Z Removing includeIf entries pointing to credentials config files
+2026-12-09T07:07:55.4859380Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T07:07:55.4901765Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T07:07:55.5173182Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-259a396b-d1a8-4617-b0aa-4ad1a0c92600.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T07:07:55.5212378Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path /home/runner/work/_temp/git-credentials-259a396b-d1a8-4617-b0aa-4ad1a0c92600.config
+2026-12-09T07:07:55.5247598Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-259a396b-d1a8-4617-b0aa-4ad1a0c92600.config
+2026-12-09T07:07:55.5284164Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-259a396b-d1a8-4617-b0aa-4ad1a0c92600.config
+2026-12-09T07:07:55.5343206Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-259a396b-d1a8-4617-b0aa-4ad1a0c92600.config
+2026-12-09T07:07:55.5373028Z ##[endgroup]
+2026-12-09T07:07:55.5374222Z ##[group]Fetching the repository
+2026-12-09T07:07:55.5379687Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8438c132578f789330a870ff31aad0930eedc2bc:refs/remotes/origin/main
+2026-12-09T07:08:08.8461641Z From https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+2026-12-09T07:08:08.8463034Z  * [new ref]           8438c132578f789330a870ff31aad0930eedc2bc -> origin/main
+2026-12-09T07:08:08.8473939Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-09T07:08:08.8505485Z   origin/main
+2026-12-09T07:08:08.8514942Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-09T07:08:08.8541338Z 8438c132578f789330a870ff31aad0930eedc2bc
+2026-12-09T07:08:08.8545622Z ##[endgroup]
+2026-12-09T07:08:08.8546571Z ##[group]Determining the checkout info
+2026-12-09T07:08:08.8547845Z ##[endgroup]
+2026-12-09T07:08:08.8551543Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T07:08:08.8607462Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T07:08:08.8640748Z ##[group]Checking out the ref
+2026-12-09T07:08:08.8644528Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-09T07:08:09.9599917Z Updating files:  17% (9184/53229)
+2026-12-09T07:08:10.0424214Z Updating files:  18% (9582/53229)
+2026-12-09T07:08:10.1207472Z Updating files:  19% (10114/53229)
+2026-12-09T07:08:10.2006663Z Updating files:  20% (10646/53229)
+2026-12-09T07:08:10.2728376Z Updating files:  21% (11179/53229)
+2026-12-09T07:08:10.3406535Z Updating files:  22% (11711/53229)
+2026-12-09T07:08:10.4225578Z Updating files:  23% (12243/53229)
+2026-12-09T07:08:10.4823003Z Updating files:  24% (12775/53229)
+2026-12-09T07:08:10.6082288Z Updating files:  25% (13308/53229)
+2026-12-09T07:08:10.7312471Z Updating files:  26% (13840/53229)
+2026-12-09T07:08:10.7637497Z Updating files:  27% (14372/53229)
+2026-12-09T07:08:11.0247683Z Updating files:  28% (14905/53229)
+2026-12-09T07:08:11.0351474Z Updating files:  28% (15394/53229)
+2026-12-09T07:08:11.3025910Z Updating files:  29% (15437/53229)
+2026-12-09T07:08:11.5697448Z Updating files:  30% (15969/53229)
+2026-12-09T07:08:11.6390279Z Updating files:  31% (16501/53229)
+2026-12-09T07:08:11.7397901Z Updating files:  32% (17034/53229)
+2026-12-09T07:08:11.7768706Z Updating files:  33% (17566/53229)
+2026-12-09T07:08:11.9133392Z Updating files:  34% (18098/53229)
+2026-12-09T07:08:11.9703877Z Updating files:  34% (18360/53229)
+2026-12-09T07:08:12.3349264Z Updating files:  35% (18631/53229)
+2026-12-09T07:08:12.3758668Z Updating files:  36% (19163/53229)
+2026-12-09T07:08:12.4166170Z Updating files:  37% (19695/53229)
+2026-12-09T07:08:12.4661801Z Updating files:  38% (20228/53229)
+2026-12-09T07:08:12.5129199Z Updating files:  39% (20760/53229)
+2026-12-09T07:08:12.5683932Z Updating files:  40% (21292/53229)
+2026-12-09T07:08:12.5906230Z Updating files:  41% (21824/53229)
+2026-12-09T07:08:12.6128171Z Updating files:  42% (22357/53229)
+2026-12-09T07:08:12.6834620Z Updating files:  43% (22889/53229)
+2026-12-09T07:08:12.7571957Z Updating files:  44% (23421/53229)
+2026-12-09T07:08:12.8115244Z Updating files:  45% (23954/53229)
+2026-12-09T07:08:12.8529025Z Updating files:  46% (24486/53229)
+2026-12-09T07:08:12.8969355Z Updating files:  47% (25018/53229)
+2026-12-09T07:08:12.9018927Z Updating files:  48% (25550/53229)
+2026-12-09T07:08:12.9448587Z Updating files:  48% (25606/53229)
+2026-12-09T07:08:12.9873958Z Updating files:  49% (26083/53229)
+2026-12-09T07:08:13.0330048Z Updating files:  50% (26615/53229)
+2026-12-09T07:08:13.0765667Z Updating files:  51% (27147/53229)
+2026-12-09T07:08:13.1211082Z Updating files:  52% (27680/53229)
+2026-12-09T07:08:13.1656165Z Updating files:  53% (28212/53229)
+2026-12-09T07:08:13.2108163Z Updating files:  54% (28744/53229)
+2026-12-09T07:08:13.2581265Z Updating files:  55% (29276/53229)
+2026-12-09T07:08:13.3067543Z Updating files:  56% (29809/53229)
+2026-12-09T07:08:13.3522426Z Updating files:  57% (30341/53229)
+2026-12-09T07:08:13.3951784Z Updating files:  58% (30873/53229)
+2026-12-09T07:08:13.4389623Z Updating files:  59% (31406/53229)
+2026-12-09T07:08:13.4803813Z Updating files:  60% (31938/53229)
+2026-12-09T07:08:13.5248925Z Updating files:  61% (32470/53229)
+2026-12-09T07:08:13.5703450Z Updating files:  62% (33002/53229)
+2026-12-09T07:08:13.6132723Z Updating files:  63% (33535/53229)
+2026-12-09T07:08:13.6430683Z Updating files:  64% (34067/53229)
+2026-12-09T07:08:13.7746734Z Updating files:  65% (34599/53229)
+2026-12-09T07:08:13.9015691Z Updating files:  66% (35132/53229)
+2026-12-09T07:08:13.9345724Z Updating files:  66% (35565/53229)
+2026-12-09T07:08:13.9907459Z Updating files:  67% (35664/53229)
+2026-12-09T07:08:14.0378474Z Updating files:  68% (36196/53229)
+2026-12-09T07:08:14.0819009Z Updating files:  69% (36729/53229)
+2026-12-09T07:08:14.1202511Z Updating files:  70% (37261/53229)
+2026-12-09T07:08:14.1462614Z Updating files:  71% (37793/53229)
+2026-12-09T07:08:14.1660617Z Updating files:  72% (38325/53229)
+2026-12-09T07:08:14.1853809Z Updating files:  73% (38858/53229)
+2026-12-09T07:08:14.2051435Z Updating files:  74% (39390/53229)
+2026-12-09T07:08:14.2243379Z Updating files:  75% (39922/53229)
+2026-12-09T07:08:14.2686058Z Updating files:  76% (40455/53229)
+2026-12-09T07:08:14.3307607Z Updating files:  77% (40987/53229)
+2026-12-09T07:08:14.3823516Z Updating files:  78% (41519/53229)
+2026-12-09T07:08:14.4156667Z Updating files:  79% (42051/53229)
+2026-12-09T07:08:14.4531606Z Updating files:  80% (42584/53229)
+2026-12-09T07:08:14.4834122Z Updating files:  81% (43116/53229)
+2026-12-09T07:08:14.5122856Z Updating files:  82% (43648/53229)
+2026-12-09T07:08:14.5416553Z Updating files:  83% (44181/53229)
+2026-12-09T07:08:14.5689421Z Updating files:  84% (44713/53229)
+2026-12-09T07:08:14.5949602Z Updating files:  85% (45245/53229)
+2026-12-09T07:08:14.6587685Z Updating files:  86% (45777/53229)
+2026-12-09T07:08:14.6806429Z Updating files:  87% (46310/53229)
+2026-12-09T07:08:14.7313616Z Updating files:  88% (46842/53229)
+2026-12-09T07:08:14.7728204Z Updating files:  89% (47374/53229)
+2026-12-09T07:08:14.8098223Z Updating files:  90% (47907/53229)
+2026-12-09T07:08:14.8431664Z Updating files:  91% (48439/53229)
+2026-12-09T07:08:14.8805104Z Updating files:  92% (48971/53229)
+2026-12-09T07:08:14.9015223Z Updating files:  93% (49503/53229)
+2026-12-09T07:08:14.9271658Z Updating files:  93% (49769/53229)
+2026-12-09T07:08:15.0128473Z Updating files:  94% (50036/53229)
+2026-12-09T07:08:15.0522870Z Updating files:  95% (50568/53229)
+2026-12-09T07:08:15.0942203Z Updating files:  96% (51100/53229)
+2026-12-09T07:08:15.1308754Z Updating files:  97% (51633/53229)
+2026-12-09T07:08:15.1674478Z Updating files:  98% (52165/53229)
+2026-12-09T07:08:15.2251081Z Updating files:  99% (52697/53229)
+2026-12-09T07:08:15.2252070Z Updating files: 100% (53229/53229)
+2026-12-09T07:08:15.2252710Z Updating files: 100% (53229/53229), done.
+2026-12-09T07:08:15.2752973Z Switched to a new branch 'main'
+2026-12-09T07:08:15.2754525Z branch 'main' set up to track 'origin/main'.
+2026-12-09T07:08:15.2891845Z ##[endgroup]
+2026-12-09T07:08:15.2937348Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T07:08:15.2966335Z 8438c132578f789330a870ff31aad0930eedc2bc
+2026-12-09T07:08:15.3216854Z ##[group]Run sudo apt-get install -y lftp
+2026-12-09T07:08:15.3217529Z [36;1msudo apt-get install -y lftp[0m
+2026-12-09T07:08:15.3253576Z shell: /usr/bin/bash -e {0}
+2026-12-09T07:08:15.3253883Z env:
+2026-12-09T07:08:15.3254151Z   EXPORT_SCRIPT_PATH: db_export_tmp.php
+2026-12-09T07:08:15.3254523Z   IMPORT_SCRIPT_PATH: _db_import_tmp.php
+2026-12-09T07:08:15.3254859Z ##[endgroup]
+2026-12-09T07:08:19.7536750Z Reading package lists...
+2026-12-09T07:08:20.0488514Z Building dependency tree...
+2026-12-09T07:08:20.0638390Z Reading state information...
+2026-12-09T07:08:20.2016852Z Solving dependencies...
+2026-12-09T07:08:20.4695720Z The following NEW packages will be installed:
+2026-12-09T07:08:20.4703407Z   lftp
+2026-12-09T07:08:20.6940385Z 0 upgraded, 1 newly installed, 0 to remove and 6 not upgraded.
+2026-12-09T07:08:20.6941998Z Need to get 670 kB of archives.
+2026-12-09T07:08:20.6943119Z After this operation, 1823 kB of additional disk space will be used.
+2026-12-09T07:08:20.6944342Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-09T07:08:21.0429265Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 lftp amd64 4.9.3-1.1ubuntu2 [670 kB]
+2026-12-09T07:08:22.3287970Z Fetched 670 kB in 1s (1127 kB/s)
+2026-12-09T07:08:22.3717894Z Selecting previously unselected package lftp.
+2026-12-09T07:08:22.4318977Z (Reading database ... 
+2026-12-09T07:08:22.4319451Z (Reading database ... 5%
+2026-12-09T07:08:22.4319841Z (Reading database ... 10%
+2026-12-09T07:08:22.4320195Z (Reading database ... 15%
+2026-12-09T07:08:22.4320544Z (Reading database ... 20%
+2026-12-09T07:08:22.4320993Z (Reading database ... 25%
+2026-12-09T07:08:22.4321530Z (Reading database ... 30%
+2026-12-09T07:08:22.4322084Z (Reading database ... 35%
+2026-12-09T07:08:22.4322625Z (Reading database ... 40%
+2026-12-09T07:08:22.4323023Z (Reading database ... 45%
+2026-12-09T07:08:22.4323340Z (Reading database ... 50%
+2026-12-09T07:08:22.5744350Z (Reading database ... 55%
+2026-12-09T07:08:22.8123908Z (Reading database ... 60%
+2026-12-09T07:08:22.9114120Z (Reading database ... 65%
+2026-12-09T07:08:23.0133815Z (Reading database ... 70%
+2026-12-09T07:08:23.2242281Z (Reading database ... 75%
+2026-12-09T07:08:23.8809016Z (Reading database ... 80%
+2026-12-09T07:08:24.6126414Z (Reading database ... 85%
+2026-12-09T07:08:25.3069810Z (Reading database ... 90%
+2026-12-09T07:08:25.9565018Z (Reading database ... 95%
+2026-12-09T07:08:25.9565624Z (Reading database ... 100%
+2026-12-09T07:08:25.9566393Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-09T07:08:25.9609519Z Preparing to unpack .../lftp_4.9.3-1.1ubuntu2_amd64v3.deb ...
+2026-12-09T07:08:25.9633871Z Unpacking lftp (4.9.3-1.1ubuntu2) ...
+2026-12-09T07:08:26.0489348Z Setting up lftp (4.9.3-1.1ubuntu2) ...
+2026-12-09T07:08:26.0522334Z Processing triggers for hicolor-icon-theme (0.18-2build1) ...
+2026-12-09T07:08:26.8409834Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-09T07:08:26.8478009Z Not building database; man-db/auto-update is not 'true'.
+2026-12-09T07:08:28.2801298Z 
+2026-12-09T07:08:28.2802032Z Running kernel seems to be up-to-date.
+2026-12-09T07:08:28.2802785Z 
+2026-12-09T07:08:28.2803132Z Restarting services...
+2026-12-09T07:08:28.2896090Z 
+2026-12-09T07:08:28.2896787Z Service restarts being deferred:
+2026-12-09T07:08:28.2899555Z  systemctl restart hosted-compute-agent.service
+2026-12-09T07:08:28.2900062Z 
+2026-12-09T07:08:28.2900447Z No containers need to be restarted.
+2026-12-09T07:08:28.2900811Z 
+2026-12-09T07:08:28.2900979Z No user sessions are running outdated binaries.
+2026-12-09T07:08:28.2901249Z 
+2026-12-09T07:08:28.2901495Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-09T07:08:29.4124014Z ##[group]Run python3 - <<'PYEOF'
+2026-12-09T07:08:29.4124440Z [36;1mpython3 - <<'PYEOF'[0m
+2026-12-09T07:08:29.4124747Z [36;1mimport os, json[0m
+2026-12-09T07:08:29.4125013Z [36;1m[0m
+2026-12-09T07:08:29.4125372Z [36;1mdb_creds_json = os.environ.get('DB_CREDENTIALS_JSON', '{}')[0m
+2026-12-09T07:08:29.4125865Z [36;1mtoken         = os.environ.get('DB_SCRIPT_TOKEN', '')[0m
+2026-12-09T07:08:29.4126235Z [36;1m[0m
+2026-12-09T07:08:29.4126456Z [36;1mtry:[0m
+2026-12-09T07:08:29.4126722Z [36;1m    creds = json.loads(db_creds_json)[0m
+2026-12-09T07:08:29.4127418Z [36;1mexcept Exception:[0m
+2026-12-09T07:08:29.4127856Z [36;1m    creds = {}[0m
+2026-12-09T07:08:29.4128118Z [36;1m[0m
+2026-12-09T07:08:29.4128437Z [36;1m# Build PHP 5.2 array literal for per-DB credential map[0m
+2026-12-09T07:08:29.4128830Z [36;1mcred_map_parts = [][0m
+2026-12-09T07:08:29.4129133Z [36;1mfor dbname, dbcreds in creds.items():[0m
+2026-12-09T07:08:29.4129528Z [36;1m    u = dbcreds[0].replace("'", "\\'")[0m
+2026-12-09T07:08:29.4129871Z [36;1m    p = dbcreds[1].replace("'", "\\'")[0m
+2026-12-09T07:08:29.4130265Z [36;1m    cred_map_parts.append(f"'{dbname}' => array('{u}', '{p}')")[0m
+2026-12-09T07:08:29.4131016Z [36;1mcred_map_php = 'array(' + ', '.join(cred_map_parts) + ')' if cred_map_parts else 'array()'[0m
+2026-12-09T07:08:29.4131471Z [36;1m[0m
+2026-12-09T07:08:29.4131770Z [36;1mwith open('scripts/db_export_runner.php', 'r') as f:[0m
+2026-12-09T07:08:29.4132147Z [36;1m    content = f.read()[0m
+2026-12-09T07:08:29.4132415Z [36;1m[0m
+2026-12-09T07:08:29.4132749Z [36;1mcontent = content.replace('EXPORT_TOKEN_PLACEHOLDER', token)[0m
+2026-12-09T07:08:29.4133377Z [36;1mcontent = content.replace('array(); // EXPORT_DB_CRED_MAP', cred_map_php + '; // EXPORT_DB_CRED_MAP')[0m
+2026-12-09T07:08:29.4133891Z [36;1m[0m
+2026-12-09T07:08:29.4134175Z [36;1mwith open('/tmp/export_runner.php', 'w') as f:[0m
+2026-12-09T07:08:29.4134538Z [36;1m    f.write(content)[0m
+2026-12-09T07:08:29.4134985Z [36;1mprint(" Export runner prepared (PHP 5.2 compatible) with per-DB credentials")[0m
+2026-12-09T07:08:29.4135454Z [36;1mPYEOF[0m
+2026-12-09T07:08:29.4135687Z [36;1m[0m
+2026-12-09T07:08:29.4135953Z [36;1mcat > /tmp/lftp_src_deploy.script << LFTPEOF[0m
+2026-12-09T07:08:29.4136304Z [36;1mset ftp:ssl-force true[0m
+2026-12-09T07:08:29.4136608Z [36;1mset ssl:verify-certificate no[0m
+2026-12-09T07:08:29.4137169Z [36;1mset cmd:fail-exit yes[0m
+2026-12-09T07:08:29.4137517Z [36;1mopen -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"[0m
+2026-12-09T07:08:29.4137882Z [36;1mcd /findtorontoevents.ca[0m
+2026-12-09T07:08:29.4138235Z [36;1mput /tmp/export_runner.php -o $EXPORT_SCRIPT_PATH[0m
+2026-12-09T07:08:29.4138596Z [36;1mquit[0m
+2026-12-09T07:08:29.4138827Z [36;1mLFTPEOF[0m
+2026-12-09T07:08:29.4139124Z [36;1mif ! lftp -f /tmp/lftp_src_deploy.script; then[0m
+2026-12-09T07:08:29.4140606Z [36;1m  echo "::error::FTP deploy to the 50webs origin failed. If lftp printed '530 Login authentication failed', the credential pair is wrong for this host - the host is reachable (it answered 220) and the login, not the network, was refused. FTP_HOST takes secrets FTP_USERNAME_50WEBS + FTP_PASSWORD_50WEBS; secrets FTP_USER/FTP_PASS belong to FTP_SERVER and are rejected with 530 here."[0m
+2026-12-09T07:08:29.4142040Z [36;1m  exit 1[0m
+2026-12-09T07:08:29.4142275Z [36;1mfi[0m
+2026-12-09T07:08:29.4142589Z [36;1mecho " Export runner deployed to findtorontoevents.ca"[0m
+2026-12-09T07:08:29.4180606Z shell: /usr/bin/bash -e {0}
+2026-12-09T07:08:29.4181043Z env:
+2026-12-09T07:08:29.4181305Z   EXPORT_SCRIPT_PATH: db_export_tmp.php
+2026-12-09T07:08:29.4181891Z   IMPORT_SCRIPT_PATH: _db_import_tmp.php
+2026-12-09T07:08:29.4182699Z   FTP_HOST: ***
+2026-12-09T07:08:29.4183111Z   FTP_USER: ***
+2026-12-09T07:08:29.4183542Z   FTP_PASS: ***
+2026-12-09T07:08:29.4187767Z   DB_CREDENTIALS_JSON: ***
+2026-12-09T07:08:29.4188282Z   DB_SCRIPT_TOKEN: ***
+2026-12-09T07:08:29.4188763Z ##[endgroup]
+2026-12-09T07:08:29.4430933Z  Export runner prepared (PHP 5.2 compatible) with per-DB credentials
+2026-12-09T07:08:30.7885939Z  Export runner deployed to findtorontoevents.ca
+2026-12-09T07:08:30.7926483Z ##[group]Run python3 - <<'PYEOF'
+2026-12-09T07:08:30.7927122Z [36;1mpython3 - <<'PYEOF'[0m
+2026-12-09T07:08:30.7927458Z [36;1mimport os[0m
+2026-12-09T07:08:30.7927705Z [36;1m[0m
+2026-12-09T07:08:30.7928000Z [36;1mdb_user = os.environ.get('DST_DB_USER', 'admin')[0m
+2026-12-09T07:08:30.7928414Z [36;1mdb_pass = os.environ.get('DST_DB_PASS', '')[0m
+2026-12-09T07:08:30.7928821Z [36;1mtoken   = os.environ.get('DB_SCRIPT_TOKEN', '')[0m
+2026-12-09T07:08:30.7929167Z [36;1m[0m
+2026-12-09T07:08:30.7929471Z [36;1mwith open('scripts/db_import_runner.php', 'r') as f:[0m
+2026-12-09T07:08:30.7929857Z [36;1m    content = f.read()[0m
+2026-12-09T07:08:30.7930133Z [36;1m[0m
+2026-12-09T07:08:30.7930467Z [36;1mcontent = content.replace('IMPORT_TOKEN_PLACEHOLDER', token)[0m
+2026-12-09T07:08:30.7930995Z [36;1mcontent = content.replace('IMPORT_DB_USER_PLACEHOLDER', db_user)[0m
+2026-12-09T07:08:30.7931529Z [36;1mcontent = content.replace('IMPORT_DB_PASS_PLACEHOLDER', db_pass)[0m
+2026-12-09T07:08:30.7932170Z [36;1m[0m
+2026-12-09T07:08:30.7932456Z [36;1mwith open('/tmp/import_runner.php', 'w') as f:[0m
+2026-12-09T07:08:30.7932813Z [36;1m    f.write(content)[0m
+2026-12-09T07:08:30.7933119Z [36;1mprint(" Import runner prepared")[0m
+2026-12-09T07:08:30.7933436Z [36;1mPYEOF[0m
+2026-12-09T07:08:30.7933671Z [36;1m[0m
+2026-12-09T07:08:30.7933947Z [36;1mcat > /tmp/lftp_dst_deploy.script << LFTPEOF[0m
+2026-12-09T07:08:30.7934309Z [36;1mset ftp:ssl-force true[0m
+2026-12-09T07:08:30.7934606Z [36;1mset ssl:verify-certificate no[0m
+2026-12-09T07:08:30.7934916Z [36;1mset cmd:fail-exit yes[0m
+2026-12-09T07:08:30.7935263Z [36;1mopen -u "$DST_FTP_USER","$DST_FTP_PASS" "$DST_FTP_HOST"[0m
+2026-12-09T07:08:30.7935694Z [36;1mput /tmp/import_runner.php -o $IMPORT_SCRIPT_PATH[0m
+2026-12-09T07:08:30.7936042Z [36;1mquit[0m
+2026-12-09T07:08:30.7936271Z [36;1mLFTPEOF[0m
+2026-12-09T07:08:30.7936553Z [36;1mif ! lftp -f /tmp/lftp_dst_deploy.script; then[0m
+2026-12-09T07:08:30.7937820Z [36;1m  echo "::error::FTP deploy to the torontoevent.net mirror failed. If lftp printed '530 Login authentication failed', the credential pair is wrong for this host: FTPGODADDYHOST_TE_DOTNET takes secrets FTPGODADDYUSER + FTPGODADDYPASS, never the 50webs pair."[0m
+2026-12-09T07:08:30.7938859Z [36;1m  exit 1[0m
+2026-12-09T07:08:30.7939091Z [36;1mfi[0m
+2026-12-09T07:08:30.7939385Z [36;1mecho " Import runner deployed to torontoevent.net"[0m
+2026-12-09T07:08:30.7971637Z shell: /usr/bin/bash -e {0}
+2026-12-09T07:08:30.7971924Z env:
+2026-12-09T07:08:30.7972170Z   EXPORT_SCRIPT_PATH: db_export_tmp.php
+2026-12-09T07:08:30.7972498Z   IMPORT_SCRIPT_PATH: _db_import_tmp.php
+2026-12-09T07:08:30.7973012Z   DST_FTP_HOST: ***
+2026-12-09T07:08:30.7973284Z   DST_FTP_USER: ***
+2026-12-09T07:08:30.7973545Z   DST_FTP_PASS: ***
+2026-12-09T07:08:30.7973801Z   DST_DB_USER: ***
+2026-12-09T07:08:30.7974073Z   DST_DB_PASS: ***
+2026-12-09T07:08:30.7974326Z   DB_SCRIPT_TOKEN: ***
+2026-12-09T07:08:30.7974582Z ##[endgroup]
+2026-12-09T07:08:30.8135083Z  Import runner prepared
+2026-12-09T07:08:33.7450627Z  Import runner deployed to torontoevent.net
+2026-12-09T07:08:33.7514865Z ##[group]Run set -uo pipefail
+2026-12-09T07:08:33.7515249Z [36;1mset -uo pipefail[0m
+2026-12-09T07:08:33.7515613Z [36;1mURL="https://torontoevent.net/_db_import_tmp.php"[0m
+2026-12-09T07:08:33.7516134Z [36;1m# Probe all ten production databases. Only the eight below are exported by[0m
+2026-12-09T07:08:33.7516688Z [36;1m# this workflow, so only those may fail the job; backtests/backups are[0m
+2026-12-09T07:08:33.7517509Z [36;1m# reported for information (their write state is what the freshness[0m
+2026-12-09T07:08:33.7517944Z [36;1m# guardian keeps flagging).[0m
+2026-12-09T07:08:33.7518967Z [36;1mDBS="***_backtests,***_backups,***_deals,***_events,***_favcreators,***_memecoin,***_news,***_sportsbet,***_stocks,***_tvmoviestrailers"[0m
+2026-12-09T07:08:33.7539352Z [36;1mREQUIRED_DBS="***_deals,***_events,***_favcreators,***_memecoin,***_news,***_sportsbet,***_stocks,***_tvmoviestrailers"[0m
+2026-12-09T07:08:33.7539997Z [36;1mexport REQUIRED_DBS[0m
+2026-12-09T07:08:33.7540328Z [36;1mRESP=$(mktemp)[0m
+2026-12-09T07:08:33.7540780Z [36;1mCODE=$(curl -s -o "$RESP" -w "%{http_code}" -H "User-Agent: GitHub-Actions-DB-Sync/1.0" \[0m
+2026-12-09T07:08:33.7541361Z [36;1m  "${URL}?token=${DB_SCRIPT_TOKEN}&db=__diag__&dbs=${DBS}")[0m
+2026-12-09T07:08:33.7541754Z [36;1mecho "  HTTP status: $CODE"[0m
+2026-12-09T07:08:33.7542059Z [36;1mhead -c 1600 "$RESP" || true[0m
+2026-12-09T07:08:33.7542349Z [36;1mecho ""[0m
+2026-12-09T07:08:33.7542591Z [36;1mif [ "$CODE" != "200" ]; then[0m
+2026-12-09T07:08:33.7543091Z [36;1m  echo "::error::Import-runner permission probe failed (HTTP $CODE). No export was attempted."[0m
+2026-12-09T07:08:33.7543601Z [36;1m  rm -f "$RESP"[0m
+2026-12-09T07:08:33.7543848Z [36;1m  exit 1[0m
+2026-12-09T07:08:33.7544075Z [36;1mfi[0m
+2026-12-09T07:08:33.7544315Z [36;1mpython3 - "$RESP" <<'PYEOF'[0m
+2026-12-09T07:08:33.7544618Z [36;1mimport json, os, sys[0m
+2026-12-09T07:08:33.7545104Z [36;1mtry:[0m
+2026-12-09T07:08:33.7545365Z [36;1m    d = json.load(open(sys.argv[1]))[0m
+2026-12-09T07:08:33.7545696Z [36;1mexcept Exception as exc:[0m
+2026-12-09T07:08:33.7546052Z [36;1m    print(f"::error::Probe response is not JSON: {exc}")[0m
+2026-12-09T07:08:33.7546433Z [36;1m    sys.exit(1)[0m
+2026-12-09T07:08:33.7546712Z [36;1mprobe = d.get('probe') or [][0m
+2026-12-09T07:08:33.7547283Z [36;1mif not probe:[0m
+2026-12-09T07:08:33.7547747Z [36;1m    print('::error::Probe returned no per-database results. Is the import runner deployed?')[0m
+2026-12-09T07:08:33.7548238Z [36;1m    sys.exit(1)[0m
+2026-12-09T07:08:33.7548629Z [36;1mrequired = [r for r in (os.environ.get('REQUIRED_DBS') or '').split(',') if r][0m
+2026-12-09T07:08:33.7549080Z [36;1mreq_set = set(required)[0m
+2026-12-09T07:08:33.7549363Z [36;1mfor p in probe:[0m
+2026-12-09T07:08:33.7549695Z [36;1m    tag = 'required' if p.get('db') in req_set else 'info'[0m
+2026-12-09T07:08:33.7550261Z [36;1m    print(f"  [{tag:8s}] {str(p.get('db')):<26s} writable={p.get('writable')} {p.get('error') or ''}")[0m
+2026-12-09T07:08:33.7550856Z [36;1mbad = [p for p in probe if p.get('db') in req_set and not p.get('writable')][0m
+2026-12-09T07:08:33.7551466Z [36;1moptional_bad = [p.get('db') for p in probe if p.get('db') not in req_set and not p.get('writable')][0m
+2026-12-09T07:08:33.7551951Z [36;1mif optional_bad:[0m
+2026-12-09T07:08:33.7552492Z [36;1m    print(f"::warning::Not writable (not exported by this workflow, informational): {', '.join(map(str, optional_bad))}")[0m
+2026-12-09T07:08:33.7553062Z [36;1mif bad:[0m
+2026-12-09T07:08:33.7553352Z [36;1m    names = ', '.join(str(p.get('db')) for p in bad)[0m
+2026-12-09T07:08:33.7553977Z [36;1m    print(f"::error::Import user cannot write {len(bad)} of {len(required)} exported databases on torontoevent.net: {names}")[0m
+2026-12-09T07:08:33.7554862Z [36;1m    print('::error::Grant the import user write access on the mirror server (cPanel / MySQL grants), then re-run. Nothing was exported.')[0m
+2026-12-09T07:08:33.7555690Z [36;1m    sys.exit(1)[0m
+2026-12-09T07:08:33.7556097Z [36;1mprint(f'All {len(required)} exported databases writable by the import user.')[0m
+2026-12-09T07:08:33.7556535Z [36;1mPYEOF[0m
+2026-12-09T07:08:33.7556768Z [36;1mrm -f "$RESP"[0m
+2026-12-09T07:08:33.7589080Z shell: /usr/bin/bash -e {0}
+2026-12-09T07:08:33.7589360Z env:
+2026-12-09T07:08:33.7589607Z   EXPORT_SCRIPT_PATH: db_export_tmp.php
+2026-12-09T07:08:33.7589938Z   IMPORT_SCRIPT_PATH: _db_import_tmp.php
+2026-12-09T07:08:33.7590310Z   DB_SCRIPT_TOKEN: ***
+2026-12-09T07:08:33.7590566Z ##[endgroup]
+2026-12-09T07:08:34.6637183Z   HTTP status: 200
+2026-12-09T07:08:34.6670637Z {"status":"ok","diag":true,"probe":[{"db":"***_backtests","writable":false,"error":"SQLSTATE[HY000] [1044] Access denied for user '***'@'localhost' to database '***_backtests'"},{"db":"***_backups","writable":false,"error":"SQLSTATE[HY000] [1044] Access denied for user '***'@'localhost' to database '***_backups'"},{"db":"***_deals","writable":true,"error":null},{"db":"***_events","writable":true,"error":null},{"db":"***_favcreators","writable":true,"error":null},{"db":"***_memecoin","writable":true,"error":null},{"db":"***_news","writable":true,"error":null},{"db":"***_sportsbet","writable":true,"error":null},{"db":"***_stocks","writable":true,"error":null},{"db":"***_tvmoviestrailers","writable":true,"error":null}]}
+2026-12-09T07:08:34.6856404Z   [info    ] ***_backtests        writable=False SQLSTATE[HY000] [1044] Access denied for user '***'@'localhost' to database '***_backtests'
+2026-12-09T07:08:34.6858616Z   [info    ] ***_backups          writable=False SQLSTATE[HY000] [1044] Access denied for user '***'@'localhost' to database '***_backups'
+2026-12-09T07:08:34.6859722Z   [required] ***_deals            writable=True 
+2026-12-09T07:08:34.6860491Z   [required] ***_events           writable=True 
+2026-12-09T07:08:34.6861291Z   [required] ***_favcreators      writable=True 
+2026-12-09T07:08:34.6862698Z   [required] ***_memecoin         writable=True 
+2026-12-09T07:08:34.6863750Z   [required] ***_news             writable=True 
+2026-12-09T07:08:34.6865071Z   [required] ***_sportsbet        writable=True 
+2026-12-09T07:08:34.6865926Z   [required] ***_stocks           writable=True 
+2026-12-09T07:08:34.6867117Z   [required] ***_tvmoviestrailers writable=True 
+2026-12-09T07:08:34.6887283Z ##[warning]Not writable (not exported by this workflow, informational): ***_backtests, ***_backups
+2026-12-09T07:08:34.6895104Z All 8 exported databases writable by the import user.
+2026-12-09T07:08:34.6950239Z ##[group]Run echo " Verifying export script is accessible..."
+2026-12-09T07:08:34.6950783Z [36;1mecho " Verifying export script is accessible..."[0m
+2026-12-09T07:08:34.6951174Z [36;1mRESP_FILE=$(mktemp)[0m
+2026-12-09T07:08:34.6951537Z [36;1mHTTP_CODE=$(curl -s -o "$RESP_FILE" -w "%{http_code}" \[0m
+2026-12-09T07:08:34.6951987Z [36;1m  -H "User-Agent: GitHub-Actions-DB-Sync/1.0" \[0m
+2026-12-09T07:08:34.6952567Z [36;1m  "https://findtorontoevents.ca/db_export_tmp.php?token=${DB_SCRIPT_TOKEN}&db=__ping__")[0m
+2026-12-09T07:08:34.6953099Z [36;1mecho "  HTTP status: $HTTP_CODE"[0m
+2026-12-09T07:08:34.6953465Z [36;1mecho "  Response body (first 500 chars):"[0m
+2026-12-09T07:08:34.6953823Z [36;1mhead -c 500 "$RESP_FILE" || true[0m
+2026-12-09T07:08:34.6954129Z [36;1mecho ""[0m
+2026-12-09T07:08:34.6954629Z [36;1mif [ "$HTTP_CODE" = "000" ] || [ "$HTTP_CODE" = "403" ] || [ "$HTTP_CODE" = "500" ] || [ "$HTTP_CODE" = "502" ] || [ "$HTTP_CODE" = "503" ]; then[0m
+2026-12-09T07:08:34.6955397Z [36;1m  echo " Export script failed (HTTP $HTTP_CODE). Check response above for PHP errors."[0m
+2026-12-09T07:08:34.6955888Z [36;1m  rm -f "$RESP_FILE"[0m
+2026-12-09T07:08:34.6956157Z [36;1m  exit 1[0m
+2026-12-09T07:08:34.6956395Z [36;1mfi[0m
+2026-12-09T07:08:34.6956683Z [36;1m# Verify response is valid JSON with ping=true[0m
+2026-12-09T07:08:34.6957613Z [36;1mif ! python3 -c "import json,sys; d=json.load(open('$RESP_FILE')); assert d.get('ping')==True" 2>/dev/null; then[0m
+2026-12-09T07:08:34.6958295Z [36;1m  echo " Ping response is not valid JSON or missing ping flag"[0m
+2026-12-09T07:08:34.6958707Z [36;1m  rm -f "$RESP_FILE"[0m
+2026-12-09T07:08:34.6958977Z [36;1m  exit 1[0m
+2026-12-09T07:08:34.6959204Z [36;1mfi[0m
+2026-12-09T07:08:34.6959448Z [36;1mrm -f "$RESP_FILE"[0m
+2026-12-09T07:08:34.6959811Z [36;1mecho " Export script is reachable and returns valid JSON"[0m
+2026-12-09T07:08:34.6991183Z shell: /usr/bin/bash -e {0}
+2026-12-09T07:08:34.6991472Z env:
+2026-12-09T07:08:34.6991728Z   EXPORT_SCRIPT_PATH: db_export_tmp.php
+2026-12-09T07:08:34.6992067Z   IMPORT_SCRIPT_PATH: _db_import_tmp.php
+2026-12-09T07:08:34.6992449Z   DB_SCRIPT_TOKEN: ***
+2026-12-09T07:08:34.6992709Z ##[endgroup]
+2026-12-09T07:08:34.7042507Z  Verifying export script is accessible...
+2026-12-09T07:08:35.1596801Z   HTTP status: 200
+2026-12-09T07:08:35.1597508Z   Response body (first 500 chars):
+2026-12-09T07:08:35.1627372Z {"status":"ok","ping":true,"timestamp":"2026-12-09T07:08:35+00:00"}
+2026-12-09T07:08:35.1852359Z  Export script is reachable and returns valid JSON
+2026-12-09T07:08:35.1888554Z ##[group]Run mkdir -p /tmp/db_sync
+2026-12-09T07:08:35.1889042Z [36;1mmkdir -p /tmp/db_sync[0m
+2026-12-09T07:08:35.1889561Z [36;1mecho " Exporting databases from findtorontoevents.ca (one at a time)..."[0m
+2026-12-09T07:08:35.1890089Z [36;1m[0m
+2026-12-09T07:08:35.1890376Z [36;1mpython3 - <<'PYEOF'[0m
+2026-12-09T07:08:35.1890756Z [36;1mimport urllib.request, json, os, time, sys[0m
+2026-12-09T07:08:35.1891146Z [36;1m[0m
+2026-12-09T07:08:35.1891470Z [36;1mtoken = os.environ.get('DB_SCRIPT_TOKEN', '')[0m
+2026-12-09T07:08:35.1892012Z [36;1mbase_url = "https://findtorontoevents.ca/db_export_tmp.php"[0m
+2026-12-09T07:08:35.1892476Z [36;1m[0m
+2026-12-09T07:08:35.1892744Z [36;1mdatabases = [[0m
+2026-12-09T07:08:35.1893139Z [36;1m    '***_deals',[0m
+2026-12-09T07:08:35.1893473Z [36;1m    '***_events',[0m
+2026-12-09T07:08:35.1894044Z [36;1m    '***_favcreators',[0m
+2026-12-09T07:08:35.1894393Z [36;1m    '***_memecoin',[0m
+2026-12-09T07:08:35.1894764Z [36;1m    '***_news',[0m
+2026-12-09T07:08:35.1895086Z [36;1m    '***_sportsbet',[0m
+2026-12-09T07:08:35.1895422Z [36;1m    '***_stocks',[0m
+2026-12-09T07:08:35.1895784Z [36;1m    '***_tvmoviestrailers',[0m
+2026-12-09T07:08:35.1896083Z [36;1m][0m
+2026-12-09T07:08:35.1896298Z [36;1m[0m
+2026-12-09T07:08:35.1896518Z [36;1mexported = 0[0m
+2026-12-09T07:08:35.1896784Z [36;1merrors = [][0m
+2026-12-09T07:08:35.1897255Z [36;1m[0m
+2026-12-09T07:08:35.1897496Z [36;1mfor dbname in databases:[0m
+2026-12-09T07:08:35.1897847Z [36;1m    url = f"{base_url}?token={token}&db={dbname}"[0m
+2026-12-09T07:08:35.1898236Z [36;1m    print(f"\n Exporting {dbname}...")[0m
+2026-12-09T07:08:35.1898548Z [36;1m[0m
+2026-12-09T07:08:35.1898782Z [36;1m    raw_body = None[0m
+2026-12-09T07:08:35.1899076Z [36;1m    for attempt in range(3):[0m
+2026-12-09T07:08:35.1899373Z [36;1m        try:[0m
+2026-12-09T07:08:35.1899672Z [36;1m            req = urllib.request.Request(url)[0m
+2026-12-09T07:08:35.1900104Z [36;1m            req.add_header('User-Agent', 'GitHub-Actions-DB-Sync/1.0')[0m
+2026-12-09T07:08:35.1900615Z [36;1m            with urllib.request.urlopen(req, timeout=300) as resp:[0m
+2026-12-09T07:08:35.1901025Z [36;1m                status = resp.status[0m
+2026-12-09T07:08:35.1901354Z [36;1m                raw_body = resp.read()[0m
+2026-12-09T07:08:35.1901773Z [36;1m                print(f"  HTTP {status}, response size: {len(raw_body)} bytes")[0m
+2026-12-09T07:08:35.1902196Z [36;1m[0m
+2026-12-09T07:08:35.1902445Z [36;1m                if len(raw_body) == 0:[0m
+2026-12-09T07:08:35.1902884Z [36;1m                    raise ValueError("Empty response body (PHP may have timed out)")[0m
+2026-12-09T07:08:35.1903303Z [36;1m[0m
+2026-12-09T07:08:35.1903549Z [36;1m                data = json.loads(raw_body)[0m
+2026-12-09T07:08:35.1903874Z [36;1m            break[0m
+2026-12-09T07:08:35.1904156Z [36;1m        except Exception as e:[0m
+2026-12-09T07:08:35.1904516Z [36;1m            print(f"  Attempt {attempt+1} failed: {e}")[0m
+2026-12-09T07:08:35.1904902Z [36;1m            if raw_body and len(raw_body) < 500:[0m
+2026-12-09T07:08:35.1905290Z [36;1m                print(f"  Raw response: {raw_body[:500]}")[0m
+2026-12-09T07:08:35.1905642Z [36;1m            if attempt == 2:[0m
+2026-12-09T07:08:35.1905971Z [36;1m                errors.append(f"{dbname}: {e}")[0m
+2026-12-09T07:08:35.1906302Z [36;1m                data = None[0m
+2026-12-09T07:08:35.1906586Z [36;1m            else:[0m
+2026-12-09T07:08:35.1906858Z [36;1m                time.sleep(15)[0m
+2026-12-09T07:08:35.1907379Z [36;1m[0m
+2026-12-09T07:08:35.1907608Z [36;1m    if data is None:[0m
+2026-12-09T07:08:35.1907880Z [36;1m        continue[0m
+2026-12-09T07:08:35.1908133Z [36;1m[0m
+2026-12-09T07:08:35.1908367Z [36;1m    if data.get('errors'):[0m
+2026-12-09T07:08:35.1908712Z [36;1m        print(f"    Export errors: {data['errors']}")[0m
+2026-12-09T07:08:35.1909122Z [36;1m        errors.append(f"{dbname}: {data['errors']}")[0m
+2026-12-09T07:08:35.1909672Z [36;1m        continue[0m
+2026-12-09T07:08:35.1909944Z [36;1m[0m
+2026-12-09T07:08:35.1910200Z [36;1m    dumps = data.get('dumps', {})[0m
+2026-12-09T07:08:35.1910522Z [36;1m    if dbname in dumps:[0m
+2026-12-09T07:08:35.1910849Z [36;1m        out_path = f"/tmp/db_sync/{dbname}.b64gz"[0m
+2026-12-09T07:08:35.1911225Z [36;1m        with open(out_path, 'w') as f:[0m
+2026-12-09T07:08:35.1911599Z [36;1m            f.write(dumps[dbname])[0m
+2026-12-09T07:08:35.1911933Z [36;1m        size_kb = len(dumps[dbname]) / 1024[0m
+2026-12-09T07:08:35.1912323Z [36;1m        print(f"   {dbname}: {size_kb:.1f} KB (compressed)")[0m
+2026-12-09T07:08:35.1912688Z [36;1m        exported += 1[0m
+2026-12-09T07:08:35.1912953Z [36;1m    else:[0m
+2026-12-09T07:08:35.1913275Z [36;1m        errors.append(f"{dbname}: not found in response dumps")[0m
+2026-12-09T07:08:35.1913828Z [36;1m        print(f"   {dbname}: not in response")[0m
+2026-12-09T07:08:35.1914149Z [36;1m[0m
+2026-12-09T07:08:35.1914383Z [36;1mprint(f"\n{'='*50}")[0m
+2026-12-09T07:08:35.1914720Z [36;1mprint(f"Total exported: {exported}/{len(databases)}")[0m
+2026-12-09T07:08:35.1915081Z [36;1mif errors:[0m
+2026-12-09T07:08:35.1915337Z [36;1m    print(f"Errors: {errors}")[0m
+2026-12-09T07:08:35.1915651Z [36;1mif exported == 0:[0m
+2026-12-09T07:08:35.1915959Z [36;1m    print(" No databases exported  aborting")[0m
+2026-12-09T07:08:35.1916310Z [36;1m    sys.exit(1)[0m
+2026-12-09T07:08:35.1916564Z [36;1mPYEOF[0m
+2026-12-09T07:08:35.1947355Z shell: /usr/bin/bash -e {0}
+2026-12-09T07:08:35.1947648Z env:
+2026-12-09T07:08:35.1947896Z   EXPORT_SCRIPT_PATH: db_export_tmp.php
+2026-12-09T07:08:35.1948227Z   IMPORT_SCRIPT_PATH: _db_import_tmp.php
+2026-12-09T07:08:35.1948587Z   DB_SCRIPT_TOKEN: ***
+2026-12-09T07:08:35.1948839Z ##[endgroup]
+2026-12-09T07:08:35.2024094Z  Exporting databases from findtorontoevents.ca (one at a time)...
+2026-12-09T07:10:34.1694095Z 
+2026-12-09T07:10:34.1697378Z  Exporting ***_deals...
+2026-12-09T07:10:34.1698140Z   HTTP 200, response size: 529 bytes
+2026-12-09T07:10:34.1698834Z    ***_deals: 0.4 KB (compressed)
+2026-12-09T07:10:34.1699199Z 
+2026-12-09T07:10:34.1699453Z  Exporting ***_events...
+2026-12-09T07:10:34.1700057Z   HTTP 200, response size: 4309249 bytes
+2026-12-09T07:10:34.1700746Z    ***_events: 4140.4 KB (compressed)
+2026-12-09T07:10:34.1701123Z 
+2026-12-09T07:10:34.1701291Z  Exporting ***_favcreators...
+2026-12-09T07:10:34.1701673Z   HTTP 200, response size: 197 bytes
+2026-12-09T07:10:34.1702149Z   Attempt 1 failed: Expecting value: line 1 column 1 (char 0)
+2026-12-09T07:10:34.1703512Z   Raw response: b'<br />\n<b>Fatal error</b>:  Allowed memory size of 536870912 bytes exhausted (tried to allocate 216183144 bytes) in <b>/home/www/findtorontoevents.ca/db_export_tmp.php</b> on line <b>198</b><br />\n'
+2026-12-09T07:10:34.1704704Z   HTTP 200, response size: 197 bytes
+2026-12-09T07:10:34.1705197Z   Attempt 2 failed: Expecting value: line 1 column 1 (char 0)
+2026-12-09T07:10:34.1706428Z   Raw response: b'<br />\n<b>Fatal error</b>:  Allowed memory size of 536870912 bytes exhausted (tried to allocate 216183144 bytes) in <b>/home/www/findtorontoevents.ca/db_export_tmp.php</b> on line <b>198</b><br />\n'
+2026-12-09T07:10:34.1707866Z   HTTP 200, response size: 197 bytes
+2026-12-09T07:10:34.1708333Z   Attempt 3 failed: Expecting value: line 1 column 1 (char 0)
+2026-12-09T07:10:34.1709504Z   Raw response: b'<br />\n<b>Fatal error</b>:  Allowed memory size of 536870912 bytes exhausted (tried to allocate 216183144 bytes) in <b>/home/www/findtorontoevents.ca/db_export_tmp.php</b> on line <b>198</b><br />\n'
+2026-12-09T07:10:34.1710259Z 
+2026-12-09T07:10:34.1710399Z  Exporting ***_memecoin...
+2026-12-09T07:10:34.1710687Z   HTTP 200, response size: 2696874 bytes
+2026-12-09T07:10:34.1711035Z    ***_memecoin: 2594.4 KB (compressed)
+2026-12-09T07:10:34.1711236Z 
+2026-12-09T07:10:34.1711366Z  Exporting ***_news...
+2026-12-09T07:10:34.1711630Z   HTTP 200, response size: 504184 bytes
+2026-12-09T07:10:34.1712217Z    ***_news: 484.3 KB (compressed)
+2026-12-09T07:10:34.1712432Z 
+2026-12-09T07:10:34.1712592Z  Exporting ***_sportsbet...
+2026-12-09T07:10:34.1712879Z   HTTP 200, response size: 1984101 bytes
+2026-12-09T07:10:34.1713215Z    ***_sportsbet: 1905.4 KB (compressed)
+2026-12-09T07:10:34.1713410Z 
+2026-12-09T07:10:34.1713536Z  Exporting ***_stocks...
+2026-12-09T07:10:34.1713808Z   HTTP 200, response size: 195 bytes
+2026-12-09T07:10:34.1714169Z   Attempt 1 failed: Expecting value: line 1 column 1 (char 0)
+2026-12-09T07:10:34.1715098Z   Raw response: b'<br />\n<b>Fatal error</b>:  Allowed memory size of 536870912 bytes exhausted (tried to allocate 1041736 bytes) in <b>/home/www/findtorontoevents.ca/db_export_tmp.php</b> on line <b>113</b><br />\n'
+2026-12-09T07:10:34.1715964Z   HTTP 200, response size: 195 bytes
+2026-12-09T07:10:34.1716318Z   Attempt 2 failed: Expecting value: line 1 column 1 (char 0)
+2026-12-09T07:10:34.1718643Z   Raw response: b'<br />\n<b>Fatal error</b>:  Allowed memory size of 536870912 bytes exhausted (tried to allocate 1041736 bytes) in <b>/home/www/findtorontoevents.ca/db_export_tmp.php</b> on line <b>113</b><br />\n'
+2026-12-09T07:10:34.1720165Z   HTTP 200, response size: 195 bytes
+2026-12-09T07:10:34.1720780Z   Attempt 3 failed: Expecting value: line 1 column 1 (char 0)
+2026-12-09T07:10:34.1722157Z   Raw response: b'<br />\n<b>Fatal error</b>:  Allowed memory size of 536870912 bytes exhausted (tried to allocate 1041736 bytes) in <b>/home/www/findtorontoevents.ca/db_export_tmp.php</b> on line <b>113</b><br />\n'
+2026-12-09T07:10:34.1722954Z 
+2026-12-09T07:10:34.1723131Z  Exporting ***_tvmoviestrailers...
+2026-12-09T07:10:34.1723451Z   HTTP 200, response size: 2266121 bytes
+2026-12-09T07:10:34.1723818Z    ***_tvmoviestrailers: 2177.4 KB (compressed)
+2026-12-09T07:10:34.1724051Z 
+2026-12-09T07:10:34.1724160Z ==================================================
+2026-12-09T07:10:34.1724483Z Total exported: 6/8
+2026-12-09T07:10:34.1725087Z Errors: ['***_favcreators: Expecting value: line 1 column 1 (char 0)', '***_stocks: Expecting value: line 1 column 1 (char 0)']
+2026-12-09T07:10:34.1845196Z ##[group]Run DUMP_COUNT=$(ls /tmp/db_sync/*.b64gz 2>/dev/null | wc -l)
+2026-12-09T07:10:34.1845748Z [36;1mDUMP_COUNT=$(ls /tmp/db_sync/*.b64gz 2>/dev/null | wc -l)[0m
+2026-12-09T07:10:34.1846271Z [36;1mecho " Uploading $DUMP_COUNT dump files to torontoevent.net via FTP..."[0m
+2026-12-09T07:10:34.1846700Z [36;1m[0m
+2026-12-09T07:10:34.1847248Z [36;1mcat > /tmp/lftp_upload_dumps.script << LFTPEOF[0m
+2026-12-09T07:10:34.1847673Z [36;1mset ftp:ssl-force true[0m
+2026-12-09T07:10:34.1847980Z [36;1mset ssl:verify-certificate no[0m
+2026-12-09T07:10:34.1848360Z [36;1mopen -u "$DST_FTP_USER","$DST_FTP_PASS" "$DST_FTP_HOST"[0m
+2026-12-09T07:10:34.1848747Z [36;1mmkdir -p _sync_dumps[0m
+2026-12-09T07:10:34.1849026Z [36;1mlcd /tmp/db_sync[0m
+2026-12-09T07:10:34.1849309Z [36;1mmput -O _sync_dumps *.b64gz[0m
+2026-12-09T07:10:34.1849604Z [36;1mquit[0m
+2026-12-09T07:10:34.1849834Z [36;1mLFTPEOF[0m
+2026-12-09T07:10:34.1850099Z [36;1mlftp -f /tmp/lftp_upload_dumps.script[0m
+2026-12-09T07:10:34.1850545Z [36;1mecho " Dump files uploaded to torontoevent.net/_sync_dumps/"[0m
+2026-12-09T07:10:34.1881590Z shell: /usr/bin/bash -e {0}
+2026-12-09T07:10:34.1881875Z env:
+2026-12-09T07:10:34.1882116Z   EXPORT_SCRIPT_PATH: db_export_tmp.php
+2026-12-09T07:10:34.1882447Z   IMPORT_SCRIPT_PATH: _db_import_tmp.php
+2026-12-09T07:10:34.1882893Z   DST_FTP_HOST: ***
+2026-12-09T07:10:34.1883179Z   DST_FTP_USER: ***
+2026-12-09T07:10:34.1883439Z   DST_FTP_PASS: ***
+2026-12-09T07:10:34.1883679Z ##[endgroup]
+2026-12-09T07:10:34.1971653Z  Uploading 6 dump files to torontoevent.net via FTP...
+2026-12-09T07:10:39.7637319Z  Dump files uploaded to torontoevent.net/_sync_dumps/
+2026-12-09T07:10:39.7673466Z ##[group]Run echo " Importing databases into torontoevent.net (file mode)..."
+2026-12-09T07:10:39.7674156Z [36;1mecho " Importing databases into torontoevent.net (file mode)..."[0m
+2026-12-09T07:10:39.7674577Z [36;1m[0m
+2026-12-09T07:10:39.7674816Z [36;1mpython3 - <<'PYEOF'[0m
+2026-12-09T07:10:39.7675138Z [36;1mimport urllib.request, json, os, time[0m
+2026-12-09T07:10:39.7675489Z [36;1mfrom pathlib import Path[0m
+2026-12-09T07:10:39.7675781Z [36;1m[0m
+2026-12-09T07:10:39.7676081Z [36;1mtoken      = os.environ.get('DB_SCRIPT_TOKEN', '')[0m
+2026-12-09T07:10:39.7676558Z [36;1mimport_url = "https://torontoevent.net/_db_import_tmp.php"[0m
+2026-12-09T07:10:39.7677305Z [36;1m[0m
+2026-12-09T07:10:39.7677568Z [36;1mdump_dir = Path("/tmp/db_sync")[0m
+2026-12-09T07:10:39.7677888Z [36;1msuccess  = [][0m
+2026-12-09T07:10:39.7678150Z [36;1mfailed   = [][0m
+2026-12-09T07:10:39.7678404Z [36;1m[0m
+2026-12-09T07:10:39.7678713Z [36;1mdump_files = sorted(dump_dir.glob("*.b64gz"))[0m
+2026-12-09T07:10:39.7679076Z [36;1mif not dump_files:[0m
+2026-12-09T07:10:39.7679417Z [36;1m    print(" No dump files found  nothing to import")[0m
+2026-12-09T07:10:39.7679946Z [36;1m    exit(0)[0m
+2026-12-09T07:10:39.7680193Z [36;1m[0m
+2026-12-09T07:10:39.7680430Z [36;1m# Run diagnostics first[0m
+2026-12-09T07:10:39.7680787Z [36;1mdiag_url = f"{import_url}?token={token}&db=__diag__"[0m
+2026-12-09T07:10:39.7681142Z [36;1mtry:[0m
+2026-12-09T07:10:39.7681422Z [36;1m    req = urllib.request.Request(diag_url)[0m
+2026-12-09T07:10:39.7681851Z [36;1m    req.add_header('User-Agent', 'GitHub-Actions-DB-Sync/1.0')[0m
+2026-12-09T07:10:39.7682337Z [36;1m    with urllib.request.urlopen(req, timeout=30) as resp:[0m
+2026-12-09T07:10:39.7682748Z [36;1m        diag = json.loads(resp.read())[0m
+2026-12-09T07:10:39.7683099Z [36;1m    print(f" Target diagnostics:")[0m
+2026-12-09T07:10:39.7683464Z [36;1m    print(f"  PHP: {diag.get('php_version')}")[0m
+2026-12-09T07:10:39.7683862Z [36;1m    print(f"  exec: {diag.get('exec_available')}")[0m
+2026-12-09T07:10:39.7684265Z [36;1m    print(f"  PDO:  {diag.get('pdo_available')}")[0m
+2026-12-09T07:10:39.7684684Z [36;1m    print(f"  gzdecode: {diag.get('gzdecode_available')}")[0m
+2026-12-09T07:10:39.7685106Z [36;1m    print(f"  db_user: {diag.get('db_user')}")[0m
+2026-12-09T07:10:39.7685511Z [36;1m    print(f"  dump_dir: {diag.get('dump_dir_exists')}")[0m
+2026-12-09T07:10:39.7685940Z [36;1m    print(f"  dump_files: {diag.get('dump_files')}")[0m
+2026-12-09T07:10:39.7686322Z [36;1m    if diag.get('disabled_functions'):[0m
+2026-12-09T07:10:39.7686744Z [36;1m        print(f"  disabled: {diag.get('disabled_functions')[:200]}")[0m
+2026-12-09T07:10:39.7687492Z [36;1mexcept Exception as e:[0m
+2026-12-09T07:10:39.7687818Z [36;1m    print(f" Diagnostics failed: {e}")[0m
+2026-12-09T07:10:39.7688151Z [36;1m[0m
+2026-12-09T07:10:39.7688407Z [36;1mfor dump_file in dump_files:[0m
+2026-12-09T07:10:39.7688733Z [36;1m    dbname = dump_file.stem[0m
+2026-12-09T07:10:39.7689086Z [36;1m    size_kb = dump_file.stat().st_size / 1024[0m
+2026-12-09T07:10:39.7689512Z [36;1m    print(f"\n Importing {dbname} ({size_kb:.1f} KB)...")[0m
+2026-12-09T07:10:39.7689885Z [36;1m[0m
+2026-12-09T07:10:39.7690181Z [36;1m    url = f"{import_url}?token={token}&db={dbname}&file=1"[0m
+2026-12-09T07:10:39.7690558Z [36;1m    result = None[0m
+2026-12-09T07:10:39.7690824Z [36;1m[0m
+2026-12-09T07:10:39.7691066Z [36;1m    for attempt in range(3):[0m
+2026-12-09T07:10:39.7691364Z [36;1m        try:[0m
+2026-12-09T07:10:39.7691667Z [36;1m            req = urllib.request.Request(url)[0m
+2026-12-09T07:10:39.7692102Z [36;1m            req.add_header('User-Agent', 'GitHub-Actions-DB-Sync/1.0')[0m
+2026-12-09T07:10:39.7692604Z [36;1m            with urllib.request.urlopen(req, timeout=300) as resp:[0m
+2026-12-09T07:10:39.7693016Z [36;1m                raw = resp.read()[0m
+2026-12-09T07:10:39.7693581Z [36;1m                print(f"  HTTP {resp.status}, {len(raw)} bytes")[0m
+2026-12-09T07:10:39.7693997Z [36;1m                result = json.loads(raw)[0m
+2026-12-09T07:10:39.7694365Z [36;1m                # Print full response for debugging[0m
+2026-12-09T07:10:39.7694772Z [36;1m                print(f"  Response: {json.dumps(result)}")[0m
+2026-12-09T07:10:39.7695128Z [36;1m            break[0m
+2026-12-09T07:10:39.7695412Z [36;1m        except Exception as e:[0m
+2026-12-09T07:10:39.7695806Z [36;1m            print(f"  Attempt {attempt+1} for {dbname} failed: {e}")[0m
+2026-12-09T07:10:39.7696202Z [36;1m            if attempt == 2:[0m
+2026-12-09T07:10:39.7696536Z [36;1m                failed.append(f"{dbname}: {e}")[0m
+2026-12-09T07:10:39.7697154Z [36;1m            else:[0m
+2026-12-09T07:10:39.7697453Z [36;1m                time.sleep(10)[0m
+2026-12-09T07:10:39.7697744Z [36;1m[0m
+2026-12-09T07:10:39.7697975Z [36;1m    if result:[0m
+2026-12-09T07:10:39.7698268Z [36;1m        if result.get('status') == 'ok':[0m
+2026-12-09T07:10:39.7698629Z [36;1m            success.append(dbname)[0m
+2026-12-09T07:10:39.7699146Z [36;1m            print(f"   {dbname}  OK (method={result.get('method')}, sql={result.get('sql_bytes')} bytes)")[0m
+2026-12-09T07:10:39.7699798Z [36;1m        else:[0m
+2026-12-09T07:10:39.7700156Z [36;1m            err = result.get('errors', result.get('error', 'unknown'))[0m
+2026-12-09T07:10:39.7700599Z [36;1m            failed.append(f"{dbname}: {err}")[0m
+2026-12-09T07:10:39.7700961Z [36;1m            print(f"   {dbname}  {err}")[0m
+2026-12-09T07:10:39.7701287Z [36;1m[0m
+2026-12-09T07:10:39.7701528Z [36;1mprint(f"\n{'='*50}")[0m
+2026-12-09T07:10:39.7701859Z [36;1mprint(f" Synced: {len(success)} databases")[0m
+2026-12-09T07:10:39.7702198Z [36;1mif failed:[0m
+2026-12-09T07:10:39.7702486Z [36;1m    print(f" Failed ({len(failed)}):")[0m
+2026-12-09T07:10:39.7702824Z [36;1m    for f in failed:[0m
+2026-12-09T07:10:39.7703114Z [36;1m        print(f"  - {f}")[0m
+2026-12-09T07:10:39.7703392Z [36;1m[0m
+2026-12-09T07:10:39.7703743Z [36;1m    # 2026-11-27: 1044 = "Access denied for user to database" on the TARGET.[0m
+2026-12-09T07:10:39.7704313Z [36;1m    # Retrying and rewriting this step cannot fix it - the grant is missing on[0m
+2026-12-09T07:10:39.7704893Z [36;1m    # torontoevent.net. Name it once with the fix, instead of leaving five[0m
+2026-12-09T07:10:39.7705410Z [36;1m    # opaque per-database lines in the log (run 45887584284).[0m
+2026-12-09T07:10:39.7705903Z [36;1m    blocked = [f for f in failed if '1044' in f or 'Access denied' in f][0m
+2026-12-09T07:10:39.7706316Z [36;1m    if blocked:[0m
+2026-12-09T07:10:39.7706644Z [36;1m        names = ', '.join(f.split(':')[0] for f in blocked)[0m
+2026-12-09T07:10:39.7707225Z [36;1m        msg = ([0m
+2026-12-09T07:10:39.7707651Z [36;1m            f"PERMISSION BLOCKER on torontoevent.net: the import user cannot write "[0m
+2026-12-09T07:10:39.7708231Z [36;1m            f"{len(blocked)} of {len(dump_files)} databases ({names}). This is a "[0m
+2026-12-09T07:10:39.7708793Z [36;1m            f"missing MySQL grant, not a code fault, and the run stays red until it "[0m
+2026-12-09T07:10:39.7709367Z [36;1m            f"is granted. Fix: cPanel -> MySQL Databases -> Add User To Database, "[0m
+2026-12-09T07:10:39.7709931Z [36;1m            f"add the import user with ALL PRIVILEGES to each of those databases."[0m
+2026-12-09T07:10:39.7710359Z [36;1m        )[0m
+2026-12-09T07:10:39.7710609Z [36;1m        print("\n" + msg)[0m
+2026-12-09T07:10:39.7710975Z [36;1m        summary_path = os.environ.get('GITHUB_STEP_SUMMARY')[0m
+2026-12-09T07:10:39.7711368Z [36;1m        if summary_path:[0m
+2026-12-09T07:10:39.7711692Z [36;1m            with open(summary_path, 'a') as sh:[0m
+2026-12-09T07:10:39.7712099Z [36;1m                sh.write(f"\n### Permission blocker\n\n{msg}\n")[0m
+2026-12-09T07:10:39.7712477Z [36;1m    exit(1)[0m
+2026-12-09T07:10:39.7712721Z [36;1mPYEOF[0m
+2026-12-09T07:10:39.7744254Z shell: /usr/bin/bash -e {0}
+2026-12-09T07:10:39.7744555Z env:
+2026-12-09T07:10:39.7744967Z   EXPORT_SCRIPT_PATH: db_export_tmp.php
+2026-12-09T07:10:39.7745312Z   IMPORT_SCRIPT_PATH: _db_import_tmp.php
+2026-12-09T07:10:39.7745715Z   DB_SCRIPT_TOKEN: ***
+2026-12-09T07:10:39.7745973Z ##[endgroup]
+2026-12-09T07:10:39.7795800Z  Importing databases into torontoevent.net (file mode)...
+2026-12-09T07:10:52.9367532Z  Target diagnostics:
+2026-12-09T07:10:52.9368195Z   PHP: 8.3.37
+2026-12-09T07:10:52.9368563Z   exec: True
+2026-12-09T07:10:52.9368917Z   PDO:  True
+2026-12-09T07:10:52.9369263Z   gzdecode: True
+2026-12-09T07:10:52.9369734Z   db_user: ***
+2026-12-09T07:10:52.9370098Z   dump_dir: True
+2026-12-09T07:10:52.9371554Z   dump_files: ['***_deals.b64gz (0.4 KB)', '***_sportsbet.b64gz (1905.4 KB)', '***_news.b64gz (484.3 KB)', '***_events.b64gz (4140.4 KB)', '***_memecoin.b64gz (2594.4 KB)', '***_tvmoviestrailers.b64gz (2177.4 KB)']
+2026-12-09T07:10:52.9372542Z 
+2026-12-09T07:10:52.9372720Z  Importing ***_deals (0.4 KB)...
+2026-12-09T07:10:52.9373119Z   HTTP 200, 123 bytes
+2026-12-09T07:10:52.9373923Z   Response: {"status": "ok", "db": "***_deals", "method": "exec", "sql_bytes": 1027, "errors": [], "timestamp": "2026-12-09T07:10:40+00:00"}
+2026-12-09T07:10:52.9375189Z    ***_deals  OK (method=exec, sql=1027 bytes)
+2026-12-09T07:10:52.9375500Z 
+2026-12-09T07:10:52.9375679Z  Importing ***_events (4140.4 KB)...
+2026-12-09T07:10:52.9376087Z   HTTP 200, 128 bytes
+2026-12-09T07:10:52.9377155Z   Response: {"status": "ok", "db": "***_events", "method": "exec", "sql_bytes": 12028178, "errors": [], "timestamp": "2026-12-09T07:10:42+00:00"}
+2026-12-09T07:10:52.9378138Z    ***_events  OK (method=exec, sql=12028178 bytes)
+2026-12-09T07:10:52.9378464Z 
+2026-12-09T07:10:52.9378650Z  Importing ***_memecoin (2594.4 KB)...
+2026-12-09T07:10:52.9379064Z   HTTP 200, 130 bytes
+2026-12-09T07:10:52.9379865Z   Response: {"status": "ok", "db": "***_memecoin", "method": "exec", "sql_bytes": 14342383, "errors": [], "timestamp": "2026-12-09T07:10:45+00:00"}
+2026-12-09T07:10:52.9381019Z    ***_memecoin  OK (method=exec, sql=14342383 bytes)
+2026-12-09T07:10:52.9381387Z 
+2026-12-09T07:10:52.9381583Z  Importing ***_news (484.3 KB)...
+2026-12-09T07:10:52.9382004Z   HTTP 200, 125 bytes
+2026-12-09T07:10:52.9382907Z   Response: {"status": "ok", "db": "***_news", "method": "exec", "sql_bytes": 1349519, "errors": [], "timestamp": "2026-12-09T07:10:46+00:00"}
+2026-12-09T07:10:52.9383907Z    ***_news  OK (method=exec, sql=1349519 bytes)
+2026-12-09T07:10:52.9384267Z 
+2026-12-09T07:10:52.9384606Z  Importing ***_sportsbet (1905.4 KB)...
+2026-12-09T07:10:52.9385105Z   HTTP 200, 131 bytes
+2026-12-09T07:10:52.9386044Z   Response: {"status": "ok", "db": "***_sportsbet", "method": "exec", "sql_bytes": 29243783, "errors": [], "timestamp": "2026-12-09T07:10:51+00:00"}
+2026-12-09T07:10:52.9387384Z    ***_sportsbet  OK (method=exec, sql=29243783 bytes)
+2026-12-09T07:10:52.9387816Z 
+2026-12-09T07:10:52.9388129Z  Importing ***_tvmoviestrailers (2177.4 KB)...
+2026-12-09T07:10:52.9388718Z   HTTP 200, 137 bytes
+2026-12-09T07:10:52.9389807Z   Response: {"status": "ok", "db": "***_tvmoviestrailers", "method": "exec", "sql_bytes": 5278612, "errors": [], "timestamp": "2026-12-09T07:10:52+00:00"}
+2026-12-09T07:10:52.9391123Z    ***_tvmoviestrailers  OK (method=exec, sql=5278612 bytes)
+2026-12-09T07:10:52.9391579Z 
+2026-12-09T07:10:52.9391777Z ==================================================
+2026-12-09T07:10:52.9392314Z  Synced: 6 databases
+2026-12-09T07:10:52.9506510Z ##[group]Run echo "<?php http_response_code(404); exit;" > /tmp/stub.php
+2026-12-09T07:10:52.9507677Z [36;1mecho "<?php http_response_code(404); exit;" > /tmp/stub.php[0m
+2026-12-09T07:10:52.9508189Z [36;1m[0m
+2026-12-09T07:10:52.9508620Z [36;1mecho " Cleaning source server..."[0m
+2026-12-09T07:10:52.9509076Z [36;1mcat > /tmp/lftp_src_clean.script << LFTPEOF[0m
+2026-12-09T07:10:52.9509620Z [36;1mset ftp:ssl-force true[0m
+2026-12-09T07:10:52.9510082Z [36;1mset ssl:verify-certificate no[0m
+2026-12-09T07:10:52.9510575Z [36;1mopen -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"[0m
+2026-12-09T07:10:52.9511095Z [36;1mcd /findtorontoevents.ca[0m
+2026-12-09T07:10:52.9511569Z [36;1mput /tmp/stub.php -o $EXPORT_SCRIPT_PATH[0m
+2026-12-09T07:10:52.9512058Z [36;1mrm $EXPORT_SCRIPT_PATH[0m
+2026-12-09T07:10:52.9512399Z [36;1mquit[0m
+2026-12-09T07:10:52.9512802Z [36;1mLFTPEOF[0m
+2026-12-09T07:10:52.9513532Z [36;1mlftp -f /tmp/lftp_src_clean.script 2>/dev/null || echo " Source cleanup attempted"[0m
+2026-12-09T07:10:52.9514119Z [36;1m[0m
+2026-12-09T07:10:52.9514613Z [36;1mecho " Cleaning mirror server (import script + dump files)..."[0m
+2026-12-09T07:10:52.9515190Z [36;1mcat > /tmp/lftp_dst_clean.script << LFTPEOF[0m
+2026-12-09T07:10:52.9515686Z [36;1mset ftp:ssl-force true[0m
+2026-12-09T07:10:52.9516119Z [36;1mset ssl:verify-certificate no[0m
+2026-12-09T07:10:52.9516643Z [36;1mopen -u "$DST_FTP_USER","$DST_FTP_PASS" "$DST_FTP_HOST"[0m
+2026-12-09T07:10:52.9517531Z [36;1mput /tmp/stub.php -o $IMPORT_SCRIPT_PATH[0m
+2026-12-09T07:10:52.9518046Z [36;1mrm $IMPORT_SCRIPT_PATH[0m
+2026-12-09T07:10:52.9518468Z [36;1mrm -rf _sync_dumps[0m
+2026-12-09T07:10:52.9518874Z [36;1mquit[0m
+2026-12-09T07:10:52.9519233Z [36;1mLFTPEOF[0m
+2026-12-09T07:10:52.9519920Z [36;1mlftp -f /tmp/lftp_dst_clean.script 2>/dev/null || echo " Mirror cleanup attempted"[0m
+2026-12-09T07:10:52.9520579Z [36;1mecho " Cleanup complete"[0m
+2026-12-09T07:10:52.9552006Z shell: /usr/bin/bash -e {0}
+2026-12-09T07:10:52.9552575Z env:
+2026-12-09T07:10:52.9552983Z   EXPORT_SCRIPT_PATH: db_export_tmp.php
+2026-12-09T07:10:52.9553468Z   IMPORT_SCRIPT_PATH: _db_import_tmp.php
+2026-12-09T07:10:52.9553994Z   FTP_HOST: ***
+2026-12-09T07:10:52.9554384Z   FTP_USER: ***
+2026-12-09T07:10:52.9554764Z   FTP_PASS: ***
+2026-12-09T07:10:52.9555256Z   DST_FTP_HOST: ***
+2026-12-09T07:10:52.9555652Z   DST_FTP_USER: ***
+2026-12-09T07:10:52.9556052Z   DST_FTP_PASS: ***
+2026-12-09T07:10:52.9556393Z ##[endgroup]
+2026-12-09T07:10:52.9611734Z  Cleaning source server...
+2026-12-09T07:10:54.2890744Z  Cleaning mirror server (import script + dump files)...
+2026-12-09T07:10:57.9261231Z  Cleanup complete
+2026-12-09T07:10:57.9305281Z ##[group]Run echo "##  Database Sync Complete" >> $GITHUB_STEP_SUMMARY
+2026-12-09T07:10:57.9306076Z [36;1mecho "##  Database Sync Complete" >> $GITHUB_STEP_SUMMARY[0m
+2026-12-09T07:10:57.9306616Z [36;1mecho "" >> $GITHUB_STEP_SUMMARY[0m
+2026-12-09T07:10:57.9307484Z [36;1mecho "| | |" >> $GITHUB_STEP_SUMMARY[0m
+2026-12-09T07:10:57.9308013Z [36;1mecho "|---|---|" >> $GITHUB_STEP_SUMMARY[0m
+2026-12-09T07:10:57.9308640Z [36;1mecho "| **Source** | findtorontoevents.ca |" >> $GITHUB_STEP_SUMMARY[0m
+2026-12-09T07:10:57.9309270Z [36;1mecho "| **Destination** | torontoevent.net |" >> $GITHUB_STEP_SUMMARY[0m
+2026-12-09T07:10:57.9310003Z [36;1mecho "| **Run time** | $(date -u '+%Y-%m-%d %H:%M UTC') |" >> $GITHUB_STEP_SUMMARY[0m
+2026-12-09T07:10:57.9310635Z [36;1mecho "" >> $GITHUB_STEP_SUMMARY[0m
+2026-12-09T07:10:57.9311577Z [36;1mecho "Databases synced: ***_{deals,events,favcreators,memecoin,news,sportsbet,stocks,tvmoviestrailers}" >> $GITHUB_STEP_SUMMARY[0m
+2026-12-09T07:10:57.9343496Z shell: /usr/bin/bash -e {0}
+2026-12-09T07:10:57.9343905Z env:
+2026-12-09T07:10:57.9344195Z   EXPORT_SCRIPT_PATH: db_export_tmp.php
+2026-12-09T07:10:57.9344552Z   IMPORT_SCRIPT_PATH: _db_import_tmp.php
+2026-12-09T07:10:57.9344869Z ##[endgroup]
+2026-12-09T07:10:57.9546108Z Post job cleanup.
+2026-12-09T07:10:58.0413060Z [command]/usr/bin/git version
+2026-12-09T07:10:58.0462086Z git version 2.56.1
+2026-12-09T07:10:58.0499049Z Temporarily overriding HOME='/home/runner/work/_temp/a9e988d3-8afb-43d5-82fd-66126f5a7612' before making global git config changes
+2026-12-09T07:10:58.0500093Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T07:10:58.0504565Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca
+2026-12-09T07:10:58.0536829Z Removing SSH command configuration
+2026-12-09T07:10:58.0543198Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T07:10:58.0578995Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T07:10:58.0932272Z Removing HTTP extra header
+2026-12-09T07:10:58.0937433Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T07:10:58.0978301Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T07:10:58.1319114Z Removing includeIf entries pointing to credentials config files
+2026-12-09T07:10:58.1327183Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T07:10:58.1355137Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T07:10:58.1356270Z includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T07:10:58.1357677Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T07:10:58.1358134Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T07:10:58.1363866Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path
+2026-12-09T07:10:58.1387282Z /home/runner/work/_temp/git-credentials-259a396b-d1a8-4617-b0aa-4ad1a0c92600.config
+2026-12-09T07:10:58.1397409Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-259a396b\-d1a8\-4617\-b0aa\-4ad1a0c92600\.config
+2026-12-09T07:10:58.1434070Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path
+2026-12-09T07:10:58.1460346Z /home/runner/work/_temp/git-credentials-259a396b-d1a8-4617-b0aa-4ad1a0c92600.config
+2026-12-09T07:10:58.1477479Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-259a396b\-d1a8\-4617\-b0aa\-4ad1a0c92600\.config
+2026-12-09T07:10:58.1518899Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T07:10:58.1545801Z /github/runner_temp/git-credentials-259a396b-d1a8-4617-b0aa-4ad1a0c92600.config
+2026-12-09T07:10:58.1557440Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-259a396b\-d1a8\-4617\-b0aa\-4ad1a0c92600\.config
+2026-12-09T07:10:58.1596595Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T07:10:58.1624801Z /github/runner_temp/git-credentials-259a396b-d1a8-4617-b0aa-4ad1a0c92600.config
+2026-12-09T07:10:58.1635147Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-259a396b\-d1a8\-4617\-b0aa\-4ad1a0c92600\.config
+2026-12-09T07:10:58.1674487Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T07:10:58.2027768Z Removing credentials config '/home/runner/work/_temp/git-credentials-259a396b-d1a8-4617-b0aa-4ad1a0c92600.config'
+2026-12-09T07:10:58.2197189Z Cleaning up orphan processes

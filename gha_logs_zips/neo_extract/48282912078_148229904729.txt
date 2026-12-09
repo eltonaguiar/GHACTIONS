@@ -1,0 +1,58 @@
+2026-12-09T10:36:46.9430074Z Current runner version: '2.338.2'
+2026-12-09T10:36:46.9455662Z ##[group]Runner Image Provisioner
+2026-12-09T10:36:46.9456703Z Hosted Compute Agent
+2026-12-09T10:36:46.9457367Z Version: 20261111.635
+2026-12-09T10:36:46.9457993Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T10:36:46.9458848Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T10:36:46.9459538Z Worker ID: {faf0c7a1-95fc-4601-9d7b-f8c85e19ce3c}
+2026-12-09T10:36:46.9460274Z Region: eastus
+2026-12-09T10:36:46.9460846Z Cloud: Azure
+2026-12-09T10:36:46.9461383Z ##[endgroup]
+2026-12-09T10:36:46.9462921Z ##[group]Operating System
+2026-12-09T10:36:46.9463678Z Ubuntu
+2026-12-09T10:36:46.9464192Z 26.04.1
+2026-12-09T10:36:46.9464830Z LTS
+2026-12-09T10:36:46.9465684Z ##[endgroup]
+2026-12-09T10:36:46.9466401Z ##[group]Runner Image
+2026-12-09T10:36:46.9467063Z Image: ubuntu-26.04
+2026-12-09T10:36:46.9467702Z Version: 20261129.15.1
+2026-12-09T10:36:46.9468968Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T10:36:46.9470628Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T10:36:46.9471621Z ##[endgroup]
+2026-12-09T10:36:46.9472889Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T10:36:46.9475557Z Contents: read
+2026-12-09T10:36:46.9476354Z Metadata: read
+2026-12-09T10:36:46.9476930Z ##[endgroup]
+2026-12-09T10:36:46.9479539Z Secret source: Actions
+2026-12-09T10:36:46.9480616Z Cache mode: write
+2026-12-09T10:36:46.9481626Z Prepare workflow directory
+2026-12-09T10:36:46.9811524Z Prepare all required actions
+2026-12-09T10:36:46.9932839Z Complete job name: scan
+2026-12-09T10:36:47.1076346Z ##[group]Run curl -s "https://torontoevent.net/live-monitor/api/spike_scanner.php?action=scan&key=livetrader2026" || true
+2026-12-09T10:36:47.1078066Z [36;1mcurl -s "https://torontoevent.net/live-monitor/api/spike_scanner.php?action=scan&key=livetrader2026" || true[0m
+2026-12-09T10:36:47.1079412Z [36;1mecho "Spike scan triggered on torontoevent.net"[0m
+2026-12-09T10:36:47.1511258Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:36:47.1512963Z ##[endgroup]
+2026-12-09T10:36:47.9652487Z {"ok":false,"error":"Unauthorized"}Spike scan triggered on torontoevent.net
+2026-12-09T10:36:47.9842035Z ##[group]Run curl -s "https://torontoevent.net/live-monitor/api/pair_fingerprint.php?action=build&key=livetrader2026" || true
+2026-12-09T10:36:47.9846848Z [36;1mcurl -s "https://torontoevent.net/live-monitor/api/pair_fingerprint.php?action=build&key=livetrader2026" || true[0m
+2026-12-09T10:36:47.9850122Z [36;1mecho "Pattern build triggered on torontoevent.net"[0m
+2026-12-09T10:36:47.9886484Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:36:47.9887840Z ##[endgroup]
+2026-12-09T10:36:48.4800345Z Pattern build triggered on torontoevent.net
+2026-12-09T10:36:48.4839690Z ##[group]Run sleep 30
+2026-12-09T10:36:48.4840059Z [36;1msleep 30[0m
+2026-12-09T10:36:48.4873411Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:36:48.4873763Z ##[endgroup]
+2026-12-09T10:37:18.5009470Z ##[group]Run echo "Spike Scanner Status (torontoevent.net):"
+2026-12-09T10:37:18.5010057Z [36;1mecho "Spike Scanner Status (torontoevent.net):"[0m
+2026-12-09T10:37:18.5010717Z [36;1mcurl -s "https://torontoevent.net/live-monitor/api/spike_scanner.php?action=status" | head -c 500[0m
+2026-12-09T10:37:18.5011276Z [36;1mecho ""[0m
+2026-12-09T10:37:18.5011611Z [36;1mecho "Pair Fingerprint Status (torontoevent.net):"[0m
+2026-12-09T10:37:18.5012254Z [36;1mcurl -s "https://torontoevent.net/live-monitor/api/pair_fingerprint.php?action=status" | head -c 500[0m
+2026-12-09T10:37:18.5046153Z shell: /usr/bin/bash -e {0}
+2026-12-09T10:37:18.5046493Z ##[endgroup]
+2026-12-09T10:37:18.5099107Z Spike Scanner Status (torontoevent.net):
+2026-12-09T10:37:18.7454806Z {"ok":true,"engine":"Multi-Asset Spike Scanner","version":"CURSORCODE_Feb152026","active_spikes":328,"total_scans":328,"baselines":198,"last_scan":"2026-04-03 11:46:46","breakdown":[{"asset_class":"STOCK","severity":"ALERT","cnt":"45"},{"asset_class":"STOCK","severity":"URGENT","cnt":"4"},{"asset_class":"STOCK","severity":"WATCH","cnt":"279"}],"asset_classes":["CRYPTO","STOCK","FOREX"],"methodology":"Real-time volume + price spike detection calibrated per-pair using EWMA baselines. Similar to co
+2026-12-09T10:37:18.7457821Z Pair Fingerprint Status (torontoevent.net):
+2026-12-09T10:37:19.1886725Z Cleaning up orphan processes

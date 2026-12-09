@@ -1,0 +1,109 @@
+2026-12-09T06:26:29.2896011Z Current runner version: '2.338.2'
+2026-12-09T06:26:29.2918272Z ##[group]Runner Image Provisioner
+2026-12-09T06:26:29.2919130Z Hosted Compute Agent
+2026-12-09T06:26:29.2919615Z Version: 20261111.635
+2026-12-09T06:26:29.2920115Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T06:26:29.2920768Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T06:26:29.2921369Z Worker ID: {ee0615de-1f5d-4d29-a4ca-4b2148bf9563}
+2026-12-09T06:26:29.2922008Z Region: westus3
+2026-12-09T06:26:29.2922463Z Cloud: Azure
+2026-12-09T06:26:29.2922890Z ##[endgroup]
+2026-12-09T06:26:29.2924071Z ##[group]Operating System
+2026-12-09T06:26:29.2924587Z Ubuntu
+2026-12-09T06:26:29.2925073Z 26.04.1
+2026-12-09T06:26:29.2925542Z LTS
+2026-12-09T06:26:29.2925974Z ##[endgroup]
+2026-12-09T06:26:29.2926661Z ##[group]Runner Image
+2026-12-09T06:26:29.2927203Z Image: ubuntu-26.04
+2026-12-09T06:26:29.2927762Z Version: 20261129.15.1
+2026-12-09T06:26:29.2928830Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T06:26:29.2930285Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T06:26:29.2931066Z ##[endgroup]
+2026-12-09T06:26:29.2932005Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T06:26:29.2933793Z Contents: read
+2026-12-09T06:26:29.2934342Z Metadata: read
+2026-12-09T06:26:29.2934825Z ##[endgroup]
+2026-12-09T06:26:29.2936799Z Secret source: Actions
+2026-12-09T06:26:29.2937690Z Cache mode: write
+2026-12-09T06:26:29.2938270Z Prepare workflow directory
+2026-12-09T06:26:29.3208962Z Prepare all required actions
+2026-12-09T06:26:29.3307836Z Complete job name: scan-and-track
+2026-12-09T06:26:29.4175570Z ##[group]Run echo "=== Scanning Crypto.com for momentum winners ==="
+2026-12-09T06:26:29.4176828Z [36;1mecho "=== Scanning Crypto.com for momentum winners ==="[0m
+2026-12-09T06:26:29.4178077Z [36;1mRESULT=$(curl -s --max-time 90 "https://findtorontoevents.ca/findcryptopairs/api/crypto_winners.php?action=scan&key=cryptoscan2026") || true[0m
+2026-12-09T06:26:29.4179344Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-09T06:26:29.4179930Z [36;1mimport sys, json[0m
+2026-12-09T06:26:29.4180470Z [36;1mtry:[0m
+2026-12-09T06:26:29.4180927Z [36;1m    d = json.load(sys.stdin)[0m
+2026-12-09T06:26:29.4181484Z [36;1m    if d.get('ok'):[0m
+2026-12-09T06:26:29.4182170Z [36;1m        print(f'Pairs scanned: {d.get(\"total_pairs\",0)}')[0m
+2026-12-09T06:26:29.4183016Z [36;1m        print(f'Candidates after filter: {d.get(\"candidates_filtered\",0)}')[0m
+2026-12-09T06:26:29.4183842Z [36;1m        print(f'Deep analyzed: {d.get(\"deep_analyzed\",0)}')[0m
+2026-12-09T06:26:29.4184693Z [36;1m        print(f'Winners found: {d.get(\"winners_found\",0)}')[0m
+2026-12-09T06:26:29.4185363Z [36;1m        print(f'Elapsed: {d.get(\"elapsed_sec\",0)}s')[0m
+2026-12-09T06:26:29.4186113Z [36;1m        for w in d.get('winners', [])[:10]:[0m
+2026-12-09T06:26:29.4186924Z [36;1m            pair = w.get('pair','?').replace('_USDT','/USDT')[0m
+2026-12-09T06:26:29.4187997Z [36;1m            print(f'  {pair:12s} score={w.get(\"score\",0):3d} {w.get(\"verdict\",\"?\")} +{w.get(\"chg_24h\",0):.1f}% 24h  vol=\${w.get(\"vol_usd\",0)/1000:.0f}K')[0m
+2026-12-09T06:26:29.4188898Z [36;1m    else:[0m
+2026-12-09T06:26:29.4189511Z [36;1m        print(f'Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-09T06:26:29.4190110Z [36;1mexcept:[0m
+2026-12-09T06:26:29.4190604Z [36;1m    print('Parse error')[0m
+2026-12-09T06:26:29.4191179Z [36;1m" || echo "Scan: $RESULT"[0m
+2026-12-09T06:26:29.4703926Z shell: /usr/bin/bash -e {0}
+2026-12-09T06:26:29.4704833Z ##[endgroup]
+2026-12-09T06:26:29.4861329Z === Scanning Crypto.com for momentum winners ===
+2026-12-09T06:26:32.4486461Z Pairs scanned: 113
+2026-12-09T06:26:32.4486874Z Candidates after filter: 4
+2026-12-09T06:26:32.4487136Z Deep analyzed: 4
+2026-12-09T06:26:32.4487363Z Winners found: 0
+2026-12-09T06:26:32.4487578Z Elapsed: 2.4s
+2026-12-09T06:26:32.4606579Z ##[group]Run echo "=== Resolving past winner signals (4h+ old) ==="
+2026-12-09T06:26:32.4607236Z [36;1mecho "=== Resolving past winner signals (4h+ old) ==="[0m
+2026-12-09T06:26:32.4608013Z [36;1mRESULT=$(curl -s --max-time 60 "https://findtorontoevents.ca/findcryptopairs/api/crypto_winners.php?action=resolve&key=cryptoscan2026") || true[0m
+2026-12-09T06:26:32.4608598Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-09T06:26:32.4608876Z [36;1mimport sys, json[0m
+2026-12-09T06:26:32.4609109Z [36;1mtry:[0m
+2026-12-09T06:26:32.4609331Z [36;1m    d = json.load(sys.stdin)[0m
+2026-12-09T06:26:32.4609599Z [36;1m    if d.get('ok'):[0m
+2026-12-09T06:26:32.4609906Z [36;1m        print(f'Resolved: {d.get(\"resolved\",0)} signals')[0m
+2026-12-09T06:26:32.4610386Z [36;1m        print(f'Wins: {d.get(\"wins\",0)} | Losses: {d.get(\"losses\",0)} | Win Rate: {d.get(\"win_rate\",0)}%')[0m
+2026-12-09T06:26:32.4610841Z [36;1m        for det in d.get('details', [])[:10]:[0m
+2026-12-09T06:26:32.4611198Z [36;1m            sym = det.get('pair','?').replace('_USDT','/USDT')[0m
+2026-12-09T06:26:32.4611546Z [36;1m            pnl = det.get('pnl_pct', 0)[0m
+2026-12-09T06:26:32.4611954Z [36;1m            print(f'  {sym:12s} score={det.get(\"score\",0)} {det.get(\"outcome\",\"?\")} PnL={pnl:+.2f}%')[0m
+2026-12-09T06:26:32.4612337Z [36;1m    else:[0m
+2026-12-09T06:26:32.4612601Z [36;1m        print(f'Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-09T06:26:32.4612905Z [36;1mexcept:[0m
+2026-12-09T06:26:32.4613126Z [36;1m    print('Parse error')[0m
+2026-12-09T06:26:32.4613396Z [36;1m" || echo "Resolve: $RESULT"[0m
+2026-12-09T06:26:32.4643360Z shell: /usr/bin/bash -e {0}
+2026-12-09T06:26:32.4643628Z ##[endgroup]
+2026-12-09T06:26:32.4690798Z === Resolving past winner signals (4h+ old) ===
+2026-12-09T06:26:32.7511800Z Resolved: 0 signals
+2026-12-09T06:26:32.7512158Z Wins: 0 | Losses: 0 | Win Rate: 0%
+2026-12-09T06:26:32.7571010Z ##[group]Run echo "=== Scanner Performance Leaderboard ==="
+2026-12-09T06:26:32.7571459Z [36;1mecho "=== Scanner Performance Leaderboard ==="[0m
+2026-12-09T06:26:32.7572059Z [36;1mRESULT=$(curl -s --max-time 15 "https://findtorontoevents.ca/findcryptopairs/api/crypto_winners.php?action=stats") || true[0m
+2026-12-09T06:26:32.7572568Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-09T06:26:32.7572833Z [36;1mimport sys, json[0m
+2026-12-09T06:26:32.7573055Z [36;1mtry:[0m
+2026-12-09T06:26:32.7573270Z [36;1m    d = json.load(sys.stdin)[0m
+2026-12-09T06:26:32.7573528Z [36;1m    if d.get('ok'):[0m
+2026-12-09T06:26:32.7573770Z [36;1m        s = d.get('stats', {})[0m
+2026-12-09T06:26:32.7574081Z [36;1m        print(f'Total signals: {s.get(\"total_signals\",0)}')[0m
+2026-12-09T06:26:32.7574454Z [36;1m        print(f'Win rate: {s.get(\"overall_win_rate\",\"--\")}%')[0m
+2026-12-09T06:26:32.7574810Z [36;1m        print(f'Avg PnL: {s.get(\"avg_pnl\",\"--\")}%')[0m
+2026-12-09T06:26:32.7575255Z [36;1m        print(f'Best: +{s.get(\"best_trade\",0)}% | Worst: {s.get(\"worst_trade\",0)}%')[0m
+2026-12-09T06:26:32.7575747Z [36;1m        print(f'Resolved: {s.get(\"resolved\",0)} | Pending: {s.get(\"pending\",0)}')[0m
+2026-12-09T06:26:32.7576114Z [36;1mexcept:[0m
+2026-12-09T06:26:32.7576567Z [36;1m    print('Parse error')[0m
+2026-12-09T06:26:32.7576827Z [36;1m" || echo "Stats: $RESULT"[0m
+2026-12-09T06:26:32.7606401Z shell: /usr/bin/bash -e {0}
+2026-12-09T06:26:32.7606668Z ##[endgroup]
+2026-12-09T06:26:32.7651615Z === Scanner Performance Leaderboard ===
+2026-12-09T06:26:32.9793497Z Total signals: 607
+2026-12-09T06:26:32.9793908Z Win rate: 40.2%
+2026-12-09T06:26:32.9794251Z Avg PnL: -0.5%
+2026-12-09T06:26:32.9794544Z Best: +28.4855% | Worst: -21.0332%
+2026-12-09T06:26:32.9794920Z Resolved: 607 | Pending: 0
+2026-12-09T06:26:32.9889941Z Cleaning up orphan processes

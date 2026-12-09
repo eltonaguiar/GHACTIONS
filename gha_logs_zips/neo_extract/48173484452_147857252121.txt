@@ -1,0 +1,115 @@
+2026-12-08T22:10:44.1944296Z Current runner version: '2.338.2'
+2026-12-08T22:10:44.1965624Z ##[group]Runner Image Provisioner
+2026-12-08T22:10:44.1966435Z Hosted Compute Agent
+2026-12-08T22:10:44.1966974Z Version: 20261111.635
+2026-12-08T22:10:44.1967492Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T22:10:44.1968064Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T22:10:44.1968685Z Worker ID: {da85b6d1-b2ae-4186-b32e-c497202ef6d1}
+2026-12-08T22:10:44.1969299Z Region: westcentralus
+2026-12-08T22:10:44.1969782Z Cloud: Azure
+2026-12-08T22:10:44.1970239Z ##[endgroup]
+2026-12-08T22:10:44.1971298Z ##[group]Operating System
+2026-12-08T22:10:44.1972046Z Ubuntu
+2026-12-08T22:10:44.1972501Z 26.04.1
+2026-12-08T22:10:44.1972956Z LTS
+2026-12-08T22:10:44.1973394Z ##[endgroup]
+2026-12-08T22:10:44.1973856Z ##[group]Runner Image
+2026-12-08T22:10:44.1974395Z Image: ubuntu-26.04
+2026-12-08T22:10:44.1974884Z Version: 20261129.15.1
+2026-12-08T22:10:44.1975948Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-08T22:10:44.1977178Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-08T22:10:44.1977986Z ##[endgroup]
+2026-12-08T22:10:44.1978990Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T22:10:44.1980743Z Contents: read
+2026-12-08T22:10:44.1981244Z Metadata: read
+2026-12-08T22:10:44.1981692Z Packages: read
+2026-12-08T22:10:44.1982359Z ##[endgroup]
+2026-12-08T22:10:44.1984082Z Secret source: Actions
+2026-12-08T22:10:44.1984893Z Cache mode: write
+2026-12-08T22:10:44.1985463Z Prepare workflow directory
+2026-12-08T22:10:44.2284457Z Prepare all required actions
+2026-12-08T22:10:44.2383509Z Complete job name: daily-snapshot
+2026-12-08T22:10:44.3377424Z ##[group]Run echo "=== Daily Picks Snapshot ==="
+2026-12-08T22:10:44.3378697Z [36;1mecho "=== Daily Picks Snapshot ==="[0m
+2026-12-08T22:10:44.3380630Z [36;1mRESULT=$(curl -s --max-time 30 "https://findtorontoevents.ca/live-monitor/api/daily_picks.php?action=all&snapshot=1&key=livetrader2026") || true[0m
+2026-12-08T22:10:44.3382570Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T22:10:44.3383397Z [36;1mimport sys, json[0m
+2026-12-08T22:10:44.3384275Z [36;1md = json.load(sys.stdin)[0m
+2026-12-08T22:10:44.3385140Z [36;1mif d.get('ok'):[0m
+2026-12-08T22:10:44.3386169Z [36;1m    print(f'Snapshot time: {d.get(\"snapshot_time\",\"?\")}')[0m
+2026-12-08T22:10:44.3387293Z [36;1m    print(f'Crypto picks: {d.get(\"crypto_count\",0)}')[0m
+2026-12-08T22:10:44.3388422Z [36;1m    print(f'Forex picks:  {d.get(\"forex_count\",0)}')[0m
+2026-12-08T22:10:44.3389477Z [36;1m    print(f'Stock picks:  {d.get(\"stock_count\",0)}')[0m
+2026-12-08T22:10:44.3390875Z [36;1m    print(f'Total:        {d.get(\"total\",0)}')[0m
+2026-12-08T22:10:44.3392041Z [36;1m    print(f'Wins (7d):    {d.get(\"wins_7d\",0)}')[0m
+2026-12-08T22:10:44.3393045Z [36;1melse:[0m
+2026-12-08T22:10:44.3393851Z [36;1m    print(f'Error: {d.get(\"error\",\"unknown\")}')[0m
+2026-12-08T22:10:44.3394850Z [36;1m" || echo "Snapshot: $RESULT"[0m
+2026-12-08T22:10:44.3839753Z shell: /usr/bin/bash -e {0}
+2026-12-08T22:10:44.3840540Z ##[endgroup]
+2026-12-08T22:10:44.3990245Z === Daily Picks Snapshot ===
+2026-12-08T22:10:44.7758841Z Snapshot time: 2026-12-08 17:10:44
+2026-12-08T22:10:44.7759495Z Crypto picks: 0
+2026-12-08T22:10:44.7759915Z Forex picks:  0
+2026-12-08T22:10:44.7760334Z Stock picks:  0
+2026-12-08T22:10:44.7760719Z Total:        0
+2026-12-08T22:10:44.7761102Z Wins (7d):    0
+2026-12-08T22:10:44.7891309Z ##[group]Run echo "=== Crypto Picks Check ==="
+2026-12-08T22:10:44.7892185Z [36;1mecho "=== Crypto Picks Check ==="[0m
+2026-12-08T22:10:44.7893123Z [36;1mRESULT=$(curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/daily_picks.php?action=crypto") || true[0m
+2026-12-08T22:10:44.7894061Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T22:10:44.7894542Z [36;1mimport sys, json[0m
+2026-12-08T22:10:44.7894989Z [36;1md = json.load(sys.stdin)[0m
+2026-12-08T22:10:44.7895460Z [36;1mif d.get('ok'):[0m
+2026-12-08T22:10:44.7896117Z [36;1m    picks = d.get('picks', [])[0m
+2026-12-08T22:10:44.7896678Z [36;1m    print(f'{len(picks)} active crypto signals')[0m
+2026-12-08T22:10:44.7897240Z [36;1m    for p in picks[:3]:[0m
+2026-12-08T22:10:44.7897999Z [36;1m        print(f'  {p[\"symbol\"]:10s} {p[\"signal_type\"]:5s} strength={p[\"signal_strength\"]} algo={p[\"algorithm\"]}')[0m
+2026-12-08T22:10:44.7898864Z [36;1m    perf = d.get('performance_summary', {})[0m
+2026-12-08T22:10:44.7899614Z [36;1m    print(f'30d: {perf.get(\"total_trades_30d\",0)} trades, {perf.get(\"win_rate\",0)}% WR')[0m
+2026-12-08T22:10:44.7900332Z [36;1m" || echo "Crypto: $RESULT"[0m
+2026-12-08T22:10:44.7930576Z shell: /usr/bin/bash -e {0}
+2026-12-08T22:10:44.7931047Z ##[endgroup]
+2026-12-08T22:10:44.7983239Z === Crypto Picks Check ===
+2026-12-08T22:10:45.0748519Z 0 active crypto signals
+2026-12-08T22:10:45.0749363Z 30d: 0 trades, 0% WR
+2026-12-08T22:10:45.0818397Z ##[group]Run echo "=== Momentum Picks Check ==="
+2026-12-08T22:10:45.0819120Z [36;1mecho "=== Momentum Picks Check ==="[0m
+2026-12-08T22:10:45.0820271Z [36;1mRESULT=$(curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/daily_picks.php?action=momentum") || true[0m
+2026-12-08T22:10:45.0821402Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T22:10:45.0822146Z [36;1mimport sys, json[0m
+2026-12-08T22:10:45.0822646Z [36;1md = json.load(sys.stdin)[0m
+2026-12-08T22:10:45.0823465Z [36;1mif d.get('ok'):[0m
+2026-12-08T22:10:45.0824061Z [36;1m    picks = d.get('picks', [])[0m
+2026-12-08T22:10:45.0824764Z [36;1m    streaks = d.get('win_streaks', [])[0m
+2026-12-08T22:10:45.0825605Z [36;1m    print(f'{len(picks)} high-conviction signals (strength 70+)')[0m
+2026-12-08T22:10:45.0828015Z [36;1m    for p in picks[:3]:[0m
+2026-12-08T22:10:45.0828709Z [36;1m        ws = p.get('win_streak', 0)[0m
+2026-12-08T22:10:45.0829533Z [36;1m        extra = f' STREAK={ws}' if ws >= 2 else ''[0m
+2026-12-08T22:10:45.0830616Z [36;1m        print(f'  {p[\"symbol\"]:10s} {p[\"asset_class\"]:6s} strength={p[\"signal_strength\"]}{extra}')[0m
+2026-12-08T22:10:45.0831593Z [36;1m    if streaks:[0m
+2026-12-08T22:10:45.0832367Z [36;1m        print(f'{len(streaks)} win streaks:')[0m
+2026-12-08T22:10:45.0833057Z [36;1m        for s in streaks:[0m
+2026-12-08T22:10:45.0833939Z [36;1m            print(f'  {s[\"symbol\"]} ({s[\"asset_class\"]}): {s[\"win_streak\"]} consecutive wins')[0m
+2026-12-08T22:10:45.0834887Z [36;1m" || echo "Momentum: $RESULT"[0m
+2026-12-08T22:10:45.0866421Z shell: /usr/bin/bash -e {0}
+2026-12-08T22:10:45.0867106Z ##[endgroup]
+2026-12-08T22:10:45.0918640Z === Momentum Picks Check ===
+2026-12-08T22:10:45.3088665Z 0 high-conviction signals (strength 70+)
+2026-12-08T22:10:45.3174390Z ##[group]Run echo "=== Recent Wins Check ==="
+2026-12-08T22:10:45.3175454Z [36;1mecho "=== Recent Wins Check ==="[0m
+2026-12-08T22:10:45.3177350Z [36;1mRESULT=$(curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/daily_picks.php?action=wins") || true[0m
+2026-12-08T22:10:45.3179274Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-08T22:10:45.3180208Z [36;1mimport sys, json[0m
+2026-12-08T22:10:45.3181204Z [36;1md = json.load(sys.stdin)[0m
+2026-12-08T22:10:45.3182445Z [36;1mif d.get('ok'):[0m
+2026-12-08T22:10:45.3183392Z [36;1m    wins = d.get('wins', [])[0m
+2026-12-08T22:10:45.3184424Z [36;1m    print(f'{len(wins)} winning trades (7d)')[0m
+2026-12-08T22:10:45.3185462Z [36;1m    for w in wins[:5]:[0m
+2026-12-08T22:10:45.3187088Z [36;1m        print(f'  {w[\"symbol\"]:10s} {w[\"asset_class\"]:6s} +\${w[\"realized_pnl\"]:.2f} (+{w[\"realized_pct\"]:.2f}%) {w[\"algorithm\"]}')[0m
+2026-12-08T22:10:45.3188935Z [36;1m" || echo "Wins: $RESULT"[0m
+2026-12-08T22:10:45.3219231Z shell: /usr/bin/bash -e {0}
+2026-12-08T22:10:45.3220074Z ##[endgroup]
+2026-12-08T22:10:45.3272225Z === Recent Wins Check ===
+2026-12-08T22:10:45.5996947Z 0 winning trades (7d)
+2026-12-08T22:10:45.6115489Z Cleaning up orphan processes

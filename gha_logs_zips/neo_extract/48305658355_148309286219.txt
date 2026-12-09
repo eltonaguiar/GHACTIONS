@@ -1,0 +1,63 @@
+2026-12-09T12:49:49.8992909Z Current runner version: '2.338.2'
+2026-12-09T12:49:49.9010470Z ##[group]Runner Image Provisioner
+2026-12-09T12:49:49.9011173Z Hosted Compute Agent
+2026-12-09T12:49:49.9011631Z Version: 20261111.635
+2026-12-09T12:49:49.9012087Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T12:49:49.9012638Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T12:49:49.9013124Z Worker ID: {99b5a688-ab9f-45f3-9e03-15f611896106}
+2026-12-09T12:49:49.9013672Z Region: us-west-2
+2026-12-09T12:49:49.9014075Z Cloud: AWS
+2026-12-09T12:49:49.9014471Z ##[endgroup]
+2026-12-09T12:49:49.9015396Z ##[group]Operating System
+2026-12-09T12:49:49.9015823Z Ubuntu
+2026-12-09T12:49:49.9016183Z 26.04.1
+2026-12-09T12:49:49.9016602Z LTS
+2026-12-09T12:49:49.9016984Z ##[endgroup]
+2026-12-09T12:49:49.9017380Z ##[group]Runner Image
+2026-12-09T12:49:49.9017795Z Image: ubuntu-26.04
+2026-12-09T12:49:49.9018186Z Version: 20261129.15.1
+2026-12-09T12:49:49.9019455Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T12:49:49.9020558Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T12:49:49.9021246Z ##[endgroup]
+2026-12-09T12:49:49.9022062Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T12:49:49.9023767Z Contents: read
+2026-12-09T12:49:49.9024208Z Metadata: read
+2026-12-09T12:49:49.9024631Z ##[endgroup]
+2026-12-09T12:49:49.9026134Z Secret source: Actions
+2026-12-09T12:49:49.9026805Z Cache mode: write
+2026-12-09T12:49:49.9027307Z Prepare workflow directory
+2026-12-09T12:49:49.9256732Z Prepare all required actions
+2026-12-09T12:49:49.9338287Z Complete job name: hour-learning
+2026-12-09T12:49:50.0048853Z ##[group]Run echo "=== Hour-Learning: Analyzing optimal TP/SL/Hold parameters ==="
+2026-12-09T12:49:50.0049861Z [36;1mecho "=== Hour-Learning: Analyzing optimal TP/SL/Hold parameters ==="[0m
+2026-12-09T12:49:50.0050949Z [36;1mRESULT=$(curl -s --max-time 120 "https://findtorontoevents.ca/live-monitor/api/hour_learning.php?action=analyze&key=livetrader2026") || true[0m
+2026-12-09T12:49:50.0052018Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-09T12:49:50.0052525Z [36;1mimport sys, json[0m
+2026-12-09T12:49:50.0052967Z [36;1md = json.load(sys.stdin)[0m
+2026-12-09T12:49:50.0053462Z [36;1mif d.get('ok'):[0m
+2026-12-09T12:49:50.0053977Z [36;1m    print(f'Algorithms analyzed: {d.get(\"analyzed\",0)}')[0m
+2026-12-09T12:49:50.0054561Z [36;1m    for r in d.get('results', []):[0m
+2026-12-09T12:49:50.0055547Z [36;1m        print(f'  {r.get(\"algorithm\",\"?\"):22s} Best: TP={r.get(\"best_tp\",0)}% SL={r.get(\"best_sl\",0)}% Hold={r.get(\"best_hold\",0)}h WR={r.get(\"win_rate\",0)}%')[0m
+2026-12-09T12:49:50.0056402Z [36;1melse:[0m
+2026-12-09T12:49:50.0056925Z [36;1m    print(f'Learning: {d.get(\"error\",\"not enough trades yet\")}')[0m
+2026-12-09T12:49:50.0057532Z [36;1m" || echo "Learning: $RESULT"[0m
+2026-12-09T12:49:51.4095030Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:49:51.4096216Z ##[endgroup]
+2026-12-09T12:49:51.4251390Z === Hour-Learning: Analyzing optimal TP/SL/Hold parameters ===
+2026-12-09T12:50:45.6669817Z Algorithms analyzed: 0
+2026-12-09T12:50:45.6793343Z ##[group]Run echo "=== Applying learned parameters to signal defaults ==="
+2026-12-09T12:50:45.6794013Z [36;1mecho "=== Applying learned parameters to signal defaults ==="[0m
+2026-12-09T12:50:45.6794819Z [36;1mRESULT=$(curl -s --max-time 30 "https://findtorontoevents.ca/live-monitor/api/hour_learning.php?action=apply&key=livetrader2026") || true[0m
+2026-12-09T12:50:45.6795438Z [36;1mecho "$RESULT" | python3 -c "[0m
+2026-12-09T12:50:45.6795747Z [36;1mimport sys, json[0m
+2026-12-09T12:50:45.6796073Z [36;1md = json.load(sys.stdin)[0m
+2026-12-09T12:50:45.6796384Z [36;1mif d.get('ok'):[0m
+2026-12-09T12:50:45.6796727Z [36;1m    print(f'Applied: {d.get(\"applied\",0)} algorithm updates')[0m
+2026-12-09T12:50:45.6797110Z [36;1melse:[0m
+2026-12-09T12:50:45.6797429Z [36;1m    print(f'Apply: {d.get(\"error\",\"nothing to apply\")}')[0m
+2026-12-09T12:50:45.6797942Z [36;1m" || echo "Apply: $RESULT"[0m
+2026-12-09T12:50:45.6814624Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:50:45.6815120Z ##[endgroup]
+2026-12-09T12:50:45.6849353Z === Applying learned parameters to signal defaults ===
+2026-12-09T12:50:45.8861246Z Applied: [{'algorithm': 'Ichimoku Cloud', 'asset_class': 'CRYPTO', 'params': {'tp': 5, 'sl': 0.3, 'hold': 48}, 'current_wr': 39.13, 'optimized_wr': 39.13, 'wr_improvement': 0, 'best_return_pct': 23.6186}, {'algorithm': 'Momentum Burst', 'asset_class': 'CRYPTO', 'params': {'tp': 3, 'sl': 0.3, 'hold': 12}, 'current_wr': 25, 'optimized_wr': 25, 'wr_improvement': 0, 'best_return_pct': 1.9833}, {'algorithm': 'RSI(2) Scalp', 'asset_class': 'CRYPTO', 'params': {'tp': 3, 'sl': 1, 'hold': 1}, 'current_wr': 25, 'optimized_wr': 25, 'wr_improvement': 0, 'best_return_pct': 2.732}, {'algorithm': 'StochRSI Crossover', 'asset_class': 'CRYPTO', 'params': {'tp': 5, 'sl': 0.3, 'hold': 24}, 'current_wr': 40, 'optimized_wr': 40, 'wr_improvement': 0, 'best_return_pct': 6.9191}, {'algorithm': 'MACD Crossover', 'asset_class': 'FOREX', 'params': {'tp': 0.5, 'sl': 0.3, 'hold': 12}, 'current_wr': 58.82, 'optimized_wr': 58.82, 'wr_improvement': 0, 'best_return_pct': 0.2584}, {'algorithm': 'StochRSI Crossover', 'asset_class': 'FOREX', 'params': {'tp': 0.5, 'sl': 1.5, 'hold': 1}, 'current_wr': 61.54, 'optimized_wr': 61.54, 'wr_improvement': 0, 'best_return_pct': 0.9512}, {'algorithm': 'VAM', 'asset_class': 'FOREX', 'params': {'tp': 1, 'sl': 1, 'hold': 6}, 'current_wr': 56.52, 'optimized_wr': 56.52, 'wr_improvement': 0, 'best_return_pct': 1.8305}, {'algorithm': 'Volatility Breakout', 'asset_class': 'FOREX', 'params': {'tp': 1, 'sl': 0.3, 'hold': 24}, 'current_wr': 46.15, 'optimized_wr': 46.15, 'wr_improvement': 0, 'best_return_pct': 2.1774}, {'algorithm': 'Volatility Breakout', 'asset_class': 'STOCK', 'params': {'tp': 3, 'sl': 0.3, 'hold': 48}, 'current_wr': 33.33, 'optimized_wr': 33.33, 'wr_improvement': 0, 'best_return_pct': 2.0222}] algorithm updates
+2026-12-09T12:50:45.8972002Z Cleaning up orphan processes
