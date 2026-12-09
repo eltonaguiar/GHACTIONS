@@ -551,6 +551,25 @@ No secrets. A verdict cites a run id and a log line. One writer per database.</p
   </div>
 </footer>
 
+
+  <section>
+  <h2>Session artifacts &mdash; evidence reviews and class root causes</h2>
+  <p>Produced while reviewing every runnable active workflow end to end. Each of these was checked against current main before it was reported; where a first pass over-claimed, the correction is in the corpus beside it.</p>
+  <table>
+    <tr><th>artifact</th><th>what it establishes</th></tr>
+    <tr><td><a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/evidence-reviews-2026-12-09.csv">433 evidence-grade workflow reviews</a></td><td class="small">every runnable active workflow, verdicts read out of the log text rather than the run conclusion</td></tr>
+    <tr><td><a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/static-scan-2026-12-09.md">Static rule scan + correction</a></td><td class="small">441 workflows by rule; the correction post records that all 38 pin hits are residue</td></tr>
+    <tr><td><a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/silent-failure-remediation-2026-12-09.md">Silent-failure remediation plan</a></td><td class="small">140 silent failures grouped into 7 fix classes</td></tr>
+    <tr><td><a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/verified-outcomes-2026-12-09.md">Verified outcomes</a></td><td class="small">post-merge checks, including one regression this review caused and repaired</td></tr>
+    <tr><td><a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/pip-deps-verified-2026-12-09.md">Pip-dependency verification</a></td><td class="small">54 of 56 markers already resolved on main</td></tr>
+    <tr><td><a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/endpoint-health-2026-12-09.md">Endpoint health</a></td><td class="small">polymarket data-api is 410 wholesale; the rest is live, fixed, or a test fixture</td></tr>
+    <tr><td><a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/credential-inventory-2026-12-09.md">Credential inventory</a></td><td class="small">4 literal endpoint keys across 58 call sites in 16 workflows</td></tr>
+    <tr><td><a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/auth403-geo-block-2026-12-09.md">auth/403 is a geo-block</a></td><td class="small">451/403 from runners; COINALYZE_API_KEY is wired in zero workflows</td></tr>
+    <tr><td><a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/missing-file-rootcause-2026-12-09.md">missing_file root cause</a></td><td class="small">122 active_picks.json misses: 1 fixed, 3 live causes</td></tr>
+    <tr><td><a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/workflow-ledger-2026-12-09.csv">Workflow ledger</a></td><td class="small">one row per workflow: evidence verdict, static verdict, active-run status</td></tr>
+  </table>
+  <p class="small">The ledger is the index: one row per workflow, joining the evidence verdict, the static rule verdict and whether the file is active. Quote the <em>active</em> column, never the total &mdash; 38 of the pin findings sit in <code>.yml.disabled</code> files no runner loads.</p>
+  </section>
 </main>
 
 <script>
