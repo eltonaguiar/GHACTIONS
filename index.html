@@ -120,7 +120,7 @@
   <p class="small">Measured from the corpus at <code>main</code>, 2026-12-09. These numbers are derived from <code>INDEX.json</code> and the artifact tree, not from run badges. Regenerate, don't hand-edit.</p>
 
   <div class="grid">
-    <div class="card"><div class="k">Workflow files</div><div class="v">442</div><div class="n">411 active · 23 disabled manually · 5 retired · 1 draft (state from actions/workflows API)</div></div>
+    <div class="card"><div class="k">Workflow files</div><div class="v">442</div><div class="n">400 active · 19 disabled · 23 not in Actions (of 442) &mdash; measured by <code>tools/workflow_audit.py</code> on 2026-12-09. <strong>The population moves:</strong> the live API reported 385 active / 49 disabled the same day, so quote this with a timestamp.</div></div>
     <div class="card"><div class="k">Log text captured</div><div class="v">5,839</div><div class="n">gzip files across 416 workflow folders</div></div>
     <div class="card"><div class="k">Review stubs</div><div class="v warn">86</div><div class="n">cited log line each · human confirmation pending</div></div>
     <div class="card"><div class="k">Workflow YAML stored</div><div class="v ok">442</div><div class="n">job code extracted · sha256 in meta.json</div></div>
@@ -138,7 +138,7 @@
   <table>
     <tbody>
       <tr><td><strong>442 files</strong></td><td>Every <code>.yml</code>, <code>.disabled</code>, <code>.draft</code> and retired entry found in <code>.github/workflows/</code> at the capture commit. Includes residue.</td></tr>
-      <tr><td><strong>421 active</strong></td><td>Files that actually run on the default branch (excludes 15 disabled, 5 retired, 1 draft). This is the actionable denominator, not 442.</td></tr>
+      <tr><td><strong>Active, disabled, not-in-Actions</strong></td><td>442 corpus entries decompose as <strong>400 live-active + 19 live-disabled + 23 not in Actions</strong> (no longer existing as workflows). There is no single "active" constant: workflows are disabled and deleted during a day, so the actionable denominator is this triple <em>at a stated time</em>, never a bare number.</td></tr>
       <tr><td><strong>5,839 logs</strong></td><td>Gzip log files retained locally, spread over 416 workflow folders. <strong>Presence ≠ completeness</strong>: expired logs (API 410) are missing and count as <em>unverified</em>, never as passing.</td></tr>
       <tr><td><strong>86 review stubs</strong></td><td>Mechanical first pass for the 19 FAIL + 67 SUSPECT workflows: each cites a redacted log line and states what the next run must show. They are <em>not</em> confirmed verdicts. 418 <code>PROVISIONAL_GREEN</code> remain run conclusions only.</td></tr>
       <tr><td><strong>Cost</strong></td><td>Minutes from the <strong>2026-12 usage export</strong> (window stated in <code>meta.json.cost</code>). <em>Wasted</em> = failing-run minutes, i.e. <code>failure_pct × minutes</code> attribution. Not wall-clock, not billed $.</td></tr>
@@ -195,7 +195,7 @@
   <p>Honest answer: <strong>populated, not reconciled.</strong></p>
   <ul>
     <li><strong>442 entries</strong> discovered — this includes residue: 15 <code>.disabled</code>, 5 retired, 1 draft.</li>
-    <li><strong>421 active YAML</strong> on <code>origin/main</code> — the actionable denominator.</li>
+    <li><strong>400 active / 19 disabled / 23 not in Actions</strong> as of 2026-12-09 (<code>tools/workflow_audit.py</code>) — the actionable triple, not a single number. The live API read 385 active / 49 disabled the same day; the count moves as workflows are disabled or deleted.</li>
     <li>The 21 difference is <em>residue</em>, not missing workflows. Verify before quoting either number.</li>
     <li>Derived from <code>WORKFLOWS/*/meta.json</code> → <code>INDEX.json</code>. Rebuild with <code>tools/build_index.py</code>; never hand-edit.</li>
   </ul>
@@ -204,7 +204,7 @@
   <table>
     <thead><tr><th>Step</th><th>Done</th><th>Gap / caveat</th></tr></thead>
     <tbody>
-      <tr><td>Workflows inventoried</td><td>442 / 442</td><td>includes 21 residue; 421 active</td></tr>
+      <tr><td>Workflows inventoried</td><td>442 / 442</td><td>includes 23 not-in-Actions + 19 live-disabled; 400 live-active (2026-12-09)</td></tr>
       <tr><td>Runs sampled (latest N)</td><td>latest-2 window</td><td>not full history; a snapshot, not an archive</td></tr>
       <tr><td>Job metadata stored (run/job JSON)</td><td class="ok">414 / 442</td><td>3 runs expired (404/410); 25 have no run id</td></tr>
       <tr><td>Workflow YAML stored (job code)</td><td class="ok">442 / 442</td><td>sha256 + bytes in <code>meta.json</code>; secret literals redacted</td></tr>
@@ -478,7 +478,7 @@
 using the GHACTIONS corpus. Read CANONICAL.md first (the layout), then INDEX.md (the work queue).
 
 REALITY CHECK (do not re-derive, do not contradict):
-- 442 workflow files: 421 active, 15 disabled, 5 retired, 1 draft.
+- 442 workflow files: 400 live-active, 19 live-disabled, 23 not in Actions (2026-12-09; the live API read 385/49 the same day - quote it with a timestamp).
 - 341 scheduled (81.0%), 80 non-schedule.
 - 0 evidence-grade reviews on main. 418 "green" are PROVISIONAL_GREEN = run conclusion, not a review.
 - Logs: 873 gzip logs across 410 run folders. Job code (workflow.yml) and run/job JSON are NOT
