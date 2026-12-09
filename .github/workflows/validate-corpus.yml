@@ -113,6 +113,13 @@ jobs:
         # Local and quota-free: 444 rows compared, 0 skipped. Rows without a stored YAML are
         # reported as skipped, never as passing.
         run: python3 tools/check_trigger_consistency.py
+      - name: Triggers derived from YAML (meta.json must match the file it describes)
+        # 2026-12-09: the consistency gate above compares meta.json against the STORED yaml, so while both
+        # were stale it reported zero mismatches. This one fails when a meta has drifted from its own file,
+        # which is the drift that had produced 5 phantom 'scheduled' workflows.
+        run: |
+          python3 tools/sync_triggers_from_yaml.py --check
+
       - name: Self-test (the artifact counter must reject LOST evidence)
         # Both counters now fail on shrinkage and only warn on growth: peers add reviews and logs continuously, so
         # growth is the corpus working, while a published figure exceeding the tree means evidence disappeared.
