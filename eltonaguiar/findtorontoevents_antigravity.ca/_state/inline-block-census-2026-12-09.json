@@ -1,0 +1,88 @@
+{
+ "schema": "inline-block-census/v1",
+ "generated_at": "2026-12-09T13:19:37Z",
+ "census": {
+  "workflow_files": 417,
+  "run_blocks": 1599,
+  "lines_inside": 28068,
+  "python_ish_strict": 4571,
+  "blocks_ge_250": 2,
+  "blocks_ge_100": 30,
+  "blocks_ge_200": 5
+ },
+ "definition": "python-ish = lines matching import/from x import/def name(/for x in/if ...:/print(/json./open(",
+ "top_blocks": [
+  {
+   "lines": 815,
+   "workflow": "audit-dashboard",
+   "step": "Deploy to all 3 FTP sites (sequential, per-target verified)"
+  },
+  {
+   "lines": 349,
+   "workflow": "deploy-riseoftheclaw",
+   "step": "Prepare deployment directory"
+  },
+  {
+   "lines": 215,
+   "workflow": "system-health-check",
+   "step": "Run comprehensive health check"
+  },
+  {
+   "lines": 207,
+   "workflow": "automated-reporting",
+   "step": "Generate report"
+  },
+  {
+   "lines": 203,
+   "workflow": "resolver-step5-6-backfill",
+   "step": "Backup, preflight, normalize, verify"
+  }
+ ],
+ "key_point": "the 815-line block is the step that takes ~62 minutes and drives that concurrency group's utilisation ratio to >= 1 - the long pole and the unlinted program are the same object",
+ "blind_spot": {
+  "f821_gate_paths": "['**.py', ...]",
+  "ruff": "python files only",
+  "consequence": "YAML run blocks are not linted, not importable, not unit-testable, not reviewable as code"
+ },
+ "own_correction": {
+  "first_measurement": 16154,
+  "published_measurement": 4571,
+  "cause": "loose regex matched prose, comments and echo strings; strict definition over the corpus's 444 stored YAMLs",
+  "rule": "quote the strict figure"
+ },
+ "not_done": {
+  "what": "extracting the 815 lines",
+  "why": "the step publishes the site and its concurrency group is saturated; two earlier fixes still await a validating run; needs a quiet window and a staging target - owner decision"
+ },
+ "gate": {
+  "tool": "tools/check_inline_blocks.py",
+  "limit": 250,
+  "baselined": 2,
+  "rules": [
+   "block over 250 lines must be baselined with a reason",
+   "new oversized block fails",
+   "baselined block growing >10% fails"
+  ],
+  "verified": {
+   "real": "exit 0",
+   "fixture_300_lines": "exit 1 - 'x::big: 300 lines, over the 250-line limit and not baselined'",
+   "after_baseline": "exit 0"
+  }
+ },
+ "evidence": {
+  "ci_run": 48310941841,
+  "conclusion": "success",
+  "steps_executed": 11
+ },
+ "fixes_verified_intact": [
+  "::warning:: in tv-paper-tpsl-watchdog.yml",
+  "both if: always() guards in audit-dashboard.yml",
+  "no malformed ::warning :: remains"
+ ],
+ "rules": [
+  "a program inside YAML is a program - it needs the same gates as a file",
+  "the long pole and the unsupervised code are often the same object",
+  "prefer a gate to a refactor when the refactor would run during saturation",
+  "a loose pattern over-reports by an order of magnitude"
+ ]
+}
