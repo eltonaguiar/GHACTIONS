@@ -1,0 +1,49 @@
+{
+ "schema": "skipped-guard/v1",
+ "generated_at": "2026-12-09T12:12:50Z",
+ "live_run": {
+  "id": 48269989336,
+  "scheduled": "09:22",
+  "job_began": "10:51",
+  "queue_minutes": 89,
+  "commit_step_failed": "11:38:04",
+  "guards": "skipped (no if:)",
+  "deploy_started": "11:39:17",
+  "ftp_step_running_at_publish": "32+ min"
+ },
+ "defect": "'Enforce strict JSON' and 'Reject future recording-time stamps' had no if:, so a failed commit auto-skipped them; the deploy runs on if: always() && steps.recording_stamps.outcome != 'failure', and skipped != failure, so the guards could not veto the publish",
+ "intent_preserved": "the deploy's always() is deliberate (2026-04-27: a failed commit must not leave /audit stale) and is unchanged",
+ "landed": {
+  "commit": "0b53fd388",
+  "change": "both guards now carry if: always()",
+  "matrix": {
+   "guards_pass": "success -> deploy proceeds",
+   "guards_fail": "failure -> deploy skipped",
+   "unreachable": "no longer possible"
+  },
+  "scope": "only runs where an earlier step already failed; healthy path identical"
+ },
+ "verified": [
+  "yaml.safe_load parses 57 steps",
+  "both steps report if=always()",
+  "deploy condition unchanged",
+  "CRLF preserved",
+  "git show origin/main: count 13->18"
+ ],
+ "verification_note": "raw.githubusercontent served the pre-change file briefly after push; verify landings with git show origin/main:<path>",
+ "producer_clock": {
+  "queue_minutes": 89,
+  "job_minutes": 80,
+  "ftp_step_minutes": "32+",
+  "consequence": "3-hourly schedule with ~2.5h worst case means the producer is always one tick behind - a fix landed 11:17 cannot be validated by a run that started 10:51"
+ },
+ "pending_validation": [
+  "0b53fd388 (needs a failing-commit run)",
+  "e2e59c6995 (run starting after 11:17)",
+  "1374a925f9",
+  "abcf363af2",
+  "4ca9d3e8c7",
+  "0b8386b0e7"
+ ],
+ "rule": "a skipped guard is not a passing guard - if a step must veto another, it needs always() itself or the gate needs == 'success'"
+}
