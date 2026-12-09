@@ -1,0 +1,58 @@
+{
+ "schema": "schedule-log-scan/v1",
+ "generated_at": "2026-12-09T10:50:24Z",
+ "method": "for every completed latest schedule run, downloaded the run's log archive via GET /repos/{o}/{r}/actions/runs/{id}/logs with the gh token, unzipped in memory, and counted runner annotations (##[error], ##[warning]) and Python tracebacks. 218 runs, 0 fetch failures.",
+ "population": {
+  "completed_runs": 218,
+  "success": 214,
+  "failure": 4
+ },
+ "headline": {
+  "green_runs_with_error_annotation": 5,
+  "rate_pct": 2.3,
+  "green_runs_with_traceback": 1
+ },
+ "substantive_masked_failures": [
+  {
+   "workflow": "genome-daily-pipeline",
+   "annotation": "##[error]FTPError: 530 Login authentication failed",
+   "meaning": "the FTP deploy was rejected; the run is green, so the published artefact did not update",
+   "masking": "14 masking constructs in the file (|| echo '::warning::...')"
+  },
+  {
+   "workflow": "refresh-top-movies",
+   "annotation": "##[error]Process completed with exit code 1.",
+   "meaning": "a step failed outright",
+   "masking": "continue-on-error: true at L65"
+  },
+  {
+   "workflow": "alpha-engine-fast",
+   "annotation": "##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)",
+   "meaning": "both funding-rate sources were dead for that run; no premium index data",
+   "masking": "script prints the annotation and exits 0"
+  },
+  {
+   "workflow": "feature-signals-hourly",
+   "annotation": "##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)",
+   "meaning": "same upstream outage, same green badge",
+   "masking": "script exits 0 after printing"
+  }
+ ],
+ "by_design_not_defects": [
+  {
+   "workflow": "gha-failure-digest",
+   "reason": "8 ##[error] lines are quoted content from other runs inside its own report; it carries continue-on-error: true at L113 deliberately and its comment already requires a ::warning instead"
+  },
+  {
+   "workflow": "ab_analysis",
+   "reason": "1 traceback and 15 masking constructs (|| echo 'non-fatal' + continue-on-error) - the whole workflow is explicitly best-effort"
+  }
+ ],
+ "failures": {
+  "gha-skipped-run-gate": "##[error] exit 2 (GH_TOKEN 403)",
+  "portfolio-trackers": "commit/push budget 360s exhausted",
+  "dna-mutation-cycle": "TypeError None>0 (fixed 08:37)",
+  "ml-battleground-retrain": "scikit-learn pin (fixed 09:21)"
+ },
+ "rule": "A green badge is not evidence. 5 of 214 green schedule runs emitted ##[error] on their latest run; 4 of those conceal a side effect that did not happen."
+}
