@@ -1,6 +1,6 @@
 {
  "schema": "gha-validated-fixes/v1",
- "generated_at": "2026-12-09T09:59:13Z",
+ "generated_at": "2026-12-09T15:36:42Z",
  "generated_by": "hermes audit loop",
  "purpose": "the corpus reported 'Failure reproduced / validated fix: 0 recorded'. These are fixes with a real validation run and a cited log line -- the two things that class requires. Nothing here is a stub.",
  "entries": [
@@ -70,6 +70,20 @@
    "what_next_run_must_show": "unchanged deploy behaviour (the workflow clause was reverted in b7037660218f when the guard test failed)",
    "cited_log_line": [
     "##[error]post-merge gate failed on attempt 2; refusing to push an unverified payload"
+   ]
+  },
+  {
+   "workflow": "deploy-competition-to-site",
+   "slug": "deploy-competition-to-site",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "Re-published the whole FTP bundle on every trigger: ~86 workflow_run runs/day (600 in 7 days, median 62 s), ~30 files uploaded each time, whether or not any sentinel artefact had changed.",
+   "fix": [
+    "97538f6aad1f -- add a workflow_run-only content-hash gate: hash ten sentinel artefacts with generated_at stripped, fetch the live copies, set unchanged=1 when all match, and gate both FTP steps on it. push/workflow_dispatch always deploy, and every failure path (missing file, unreachable site, unparseable body) means deploy."
+   ],
+   "validation_run": "48338188974",
+   "validation": "success -- the gate printed the skip line and BOTH FTP steps concluded 'skipped'. The complementary cases are also on record: 48332454011 chose deploy on 'super_signals.json differs from the live copy', the 15:28Z run chose deploy on 'updates/index.html differs...', and dispatch 48331116609 skipped the gate entirely and deployed both targets.",
+   "cited_log_line": [
+    "skip: every sentinel artefact already matches the live copy"
    ]
   }
  ],
