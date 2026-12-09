@@ -33,6 +33,18 @@ def _existing_literal(root, elem_id):
         return "0"
 
 
+def _pr_folder_count(root):
+    """Count PR-*reference* folders the corpus publishes (not open PRs - the page says 'references only')."""
+    base = os.path.join(root, "eltonaguiar")
+    if not os.path.isdir(base):
+        return 0
+    for d in sorted(os.listdir(base)):
+        p = os.path.join(base, d, "PRS")
+        if os.path.isdir(p):
+            return len([x for x in os.listdir(p) if not x.startswith(".")])
+    return 0
+
+
 def expected(root):
     """id -> text, computed from the three published data files."""
     art = json.load(open(os.path.join(root, "data", "artifacts.json"), encoding="utf-8"))
@@ -199,6 +211,13 @@ def expected(root):
         # and the page had the same six names written out, so neither could notice. Now a verdict with no row in the
         # page makes --check report `#c-v-<verdict>: <missing>` instead of quietly publishing a short table.
         **{f"c-v-{k.lower()}": fmt(v) for k, v in sorted(vc.items())},
+        # Prose counts that were hand-typed and had drifted by 2026-12-09: the page said "reviewing 442 workflows"
+        # (458 rows), "341 are scheduled (81%)" (349 rows, 76.2%), and "39 PR folders" (41). Each is baked from data
+        # now, so a stale sentence fails --check instead of being discovered by a reader who counts.
+        "c-prose-rows3": fmt(len(rows)),
+        "c-prose-sched": fmt(sum(1 for r in rows if (r.get("event_type") or "") == "schedule")),
+        "c-prose-schedpct": "%.1f" % (100.0 * sum(1 for r in rows if (r.get("event_type") or "") == "schedule") / max(1, len(rows))),
+        "c-pr-folders": fmt(_pr_folder_count(root)),
         # --- the copy-paste agent prompt: the text every agent reads before it starts work ---
         "c-p-wf": fmt(len(rows)),
         "c-p-active": fmt(len(active)),
