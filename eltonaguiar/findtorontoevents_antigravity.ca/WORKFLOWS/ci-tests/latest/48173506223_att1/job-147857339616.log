@@ -1,0 +1,64 @@
+# job 147857339616 test (3.11) (conclusion failure)
+# curated excerpt around 9 matched line(s); 2 secret(s) redacted
+
+   942  2026-12-08T22:12:18.7255106Z ##[group]Run # Skip comment/blank lines: the list keeps explanatory `#` comments, and
+   943  2026-12-08T22:12:18.7255553Z [36;1m# Skip comment/blank lines: the list keeps explanatory `#` comments, and[0m
+   944  2026-12-08T22:12:18.7255926Z [36;1m# a bare `--deselect=# 2026-10-04: ...` would word-split into a stray[0m
+   945  2026-12-08T22:12:18.7256266Z [36;1m# pytest path arg ("file or directory not found: 2026-10-04:").[0m
+   946  2026-12-08T22:12:18.7256640Z [36;1m# Issue #1564 item D: this file is written by the step above, so it is absent only[0m
+   947  2026-12-08T22:12:18.7257036Z [36;1m# when that step failed or was skipped. Without this guard, grep prints[0m
+   948  2026-12-08T22:12:18.7257416Z [36;1m# "No such file or directory", DESELECTS is empty, and the suite then runs the[0m
+   949  2026-12-08T22:12:18.7258242Z [36;1m# quarantined known-drift tests — failing for a reason that has nothing to do with[0m
+   950  2026-12-08T22:12:18.7258624Z [36;1m# the change under review. Name the real cause instead.[0m
+   951  2026-12-08T22:12:18.7258923Z [36;1mif [ ! -s /tmp/known_drift_tests.txt ]; then[0m
+   952  2026-12-08T22:12:18.7259491Z [36;1m  echo "::error::/tmp/known_drift_tests.txt is missing or empty — the 'Write known-drift quarantine list' step did not complete. Refusing to run the suite without the quarantine list."[0m
+   953  2026-12-08T22:12:18.7260020Z [36;1m  exit 1[0m
+   954  2026-12-08T22:12:18.7260168Z [36;1mfi[0m
+  9111  2026-12-08T22:16:30.5052773Z tests/test_run_ueps_pickers_active_sync.py::test_sync_skips_picks_with_no_symbol PASSED [ 79%]
+  9112  2026-12-08T22:16:30.5070262Z tests/test_run_ueps_pickers_active_sync.py::test_sync_promotes_short_and_swing_picks_too PASSED [ 79%]
+  9113  2026-12-08T22:16:30.5099280Z tests/test_run_ueps_pickers_active_sync.py::test_main_calls_sync_after_write PASSED [ 79%]
+  9114  2026-12-08T22:16:30.5120009Z tests/test_run_ueps_pickers_active_sync.py::test_main_dry_run_skips_active_sync PASSED [ 79%]
+  9115  2026-12-08T22:16:30.7093306Z tests/test_safe_commit_push.py::test_ref_lock_sha_retries_and_verifies_remote[401] PASSED [ 79%]
+  9116  2026-12-08T22:16:30.9000489Z tests/test_safe_commit_push.py::test_ref_lock_sha_retries_and_verifies_remote[403] PASSED [ 79%]
+  9117  2026-12-08T22:16:30.9976752Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[1-fatal: HTTP 401] PASSED [ 79%]
+  9118  2026-12-08T22:16:31.0946381Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[1-fatal: HTTP 403] PASSED [ 79%]
+  9119  2026-12-08T22:16:31.1924690Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[1-fatal: Authentication failed] PASSED [ 79%]
+  9120  2026-12-08T22:16:31.2896460Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[1-Permission denied] PASSED [ 79%]
+  9121  2026-12-08T22:16:31.3868492Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[1-fatal: could not read Username] PASSED [ 79%]
+  9122  2026-12-08T22:16:31.4836761Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[1-remote: invalid credentials] PASSED [ 79%]
+  9123  2026-12-08T22:16:31.5807214Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[1-remote: bad credentials] PASSED [ 79%]
+  9124  2026-12-08T22:16:31.6783812Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[5-fatal: HTTP 401] PASSED [ 79%]
+  9125  2026-12-08T22:16:31.7773509Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[5-fatal: HTTP 403] PASSED [ 79%]
+  9126  2026-12-08T22:16:31.8748842Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[5-fatal: Authentication failed] PASSED [ 79%]
+  9127  2026-12-08T22:16:31.9714535Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[5-Permission denied] PASSED [ 79%]
+  9128  2026-12-08T22:16:32.0692236Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[5-fatal: could not read Username] PASSED [ 79%]
+  9129  2026-12-08T22:16:32.1676146Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[5-remote: invalid credentials] PASSED [ 79%]
+  9130  2026-12-08T22:16:32.2656825Z tests/test_safe_commit_push.py::test_auth_failure_aborts_without_retry[5-remote: bad credentials] PASSED [ 79%]
+  9131  2026-12-08T22:16:32.4388224Z tests/test_safe_commit_push.py::test_auth_failure_on_existing_commit_aborts PASSED [ 79%]
+  9132  2026-12-08T22:16:33.0624413Z tests/test_safe_commit_push.py::test_retry_exhaustion_is_failure PASSED  [ 79%]
+  9133  2026-12-08T22:16:33.8209124Z tests/test_safe_commit_push.py::test_successful_repush_must_reach_remote PASSED [ 79%]
+ 11405  2026-12-08T22:17:00.6731156Z FAILED tools/tests/test_audit_deploy_per_target.py::test_deploy_step_still_runs_after_an_upstream_failure - AssertionError: FTP publish must not be skipped because the commit/push above it lost the race
+ 11406  2026-12-08T22:17:00.6731779Z assert "always() && ... != 'failure'" == 'always()'
+ 11407  2026-12-08T22:17:00.6731994Z   
+ 11408  2026-12-08T22:17:00.6732131Z   - always()
+ 11409  2026-12-08T22:17:00.6732343Z   + always() && steps.recording_stamps.outcome != 'failure'
+ 11410  2026-12-08T22:17:00.6732710Z = 3 failed, 10154 passed, 67 skipped, 87 deselected, 3 xfailed, 4 warnings in 279.99s (0:04:39) =
+ 11411  2026-12-08T22:17:02.0117705Z ##[error]Process completed with exit code 1.
+ 11412  2026-12-08T22:17:02.0156980Z ##[group]Run # This step is if:always(), so it can run after a failure that left no list.
+ 11413  2026-12-08T22:17:02.0157536Z [36;1m# This step is if:always(), so it can run after a failure that left no list.[0m
+ 11414  2026-12-08T22:17:02.0158150Z [36;1m# Saying so beats an empty array and a silently skipped visibility run.[0m
+ 11415  2026-12-08T22:17:02.0158585Z [36;1mif [ ! -s /tmp/known_drift_tests.txt ]; then[0m
+ 11416  2026-12-08T22:17:02.0159047Z [36;1m  echo "::notice::known-drift list absent — visibility run skipped (the gating step already reported why)"[0m
+ 11417  2026-12-08T22:17:02.0159419Z [36;1m  exit 0[0m
+ 11418  2026-12-08T22:17:02.0159568Z [36;1mfi[0m
+ 11419  2026-12-08T22:17:02.0159858Z [36;1mmapfile -t DRIFT < <(grep -vE '^[[:space:]]*(#|$)' /tmp/known_drift_tests.txt | sed 's/^[[:space:]]*//')[0m
+ 11420  2026-12-08T22:17:02.0160281Z [36;1m# 2026-12-02: a payload-gated suite (module-level pytest.skip while[0m
+ 11421  2026-12-08T22:17:02.0160692Z [36;1m# audit_dashboard/data/dashboard_data.json is absent — it is gitignored,[0m
+ 11422  2026-12-08T22:17:02.0161064Z [36;1m# so it is always absent on CI) cannot be addressed by node ID: pytest[0m
+ 11423  2026-12-08T22:17:02.0161423Z [36;1m# exits with "ERROR: found no collectors" and the whole visibility run[0m
+ 11424  2026-12-08T22:17:02.0161787Z [36;1m# is lost, so no quarantined test ever actually executed. Keep only the[0m
+ 11425  2026-12-08T22:17:02.0162136Z [36;1m# IDs collection can resolve, and say out loud which ones it cannot.[0m
+ 11426  2026-12-08T22:17:02.0162482Z [36;1mMODULES=$(printf '%s\n' "${DRIFT[@]}" | cut -d: -f1 | sort -u)[0m
+ 11427  2026-12-08T22:17:02.0162978Z [36;1mmapfile -t COLLECTED < <(python -m pytest "${MODULES[@]}" --collect-only -q -p no:cacheprovider 2>/dev/null | grep -E '::' || true)[0m
+ 11428  2026-12-08T22:17:02.0163397Z [36;1mRUNNABLE=()[0m
+ 11429  2026-12-08T22:17:02.0163571Z [36;1mfor id in "${DRIFT[@]}"; do[0m
