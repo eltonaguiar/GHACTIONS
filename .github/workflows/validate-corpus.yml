@@ -65,6 +65,12 @@ jobs:
           python-version: '3.12'
       - name: Validate corpus integrity
         run: python3 tools/validate_corpus.py .
+      # 2026-12-09: ten CLAIMS/*.json files were committed EMPTY (an agent creates the lease file, then writes the
+      # lease into it; both steps get committed). The gate failed the whole corpus on JSON that was mid-creation,
+      # across several different agents, and the same class had been failing since the morning. Empty claims are now
+      # reported as EMPTY-CLAIM, not fatal. This step proves the exemption did not weaken the check itself.
+      - name: Self-test (empty claims tolerated, corrupt JSON still fails)
+        run: python3 tools/validate_corpus.py --self-test
       - name: Self-test (the guard must catch a marker hidden in a JSON string)
         run: |
           set -euo pipefail
