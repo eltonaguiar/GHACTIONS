@@ -22,6 +22,9 @@ on:
       - 'WORKFLOWS/**'
       - 'data/**'
       - 'tools/**'
+      # Reports are prose and are allowed to quote a marker inline, but a marker pasted at a line
+      # start in a report is still a paste accident worth catching on the push, not at 05:41 next day.
+      - 'eltonaguiar/**/reports/**'
       - '.github/workflows/validate-corpus.yml'
   schedule:
     - cron: '41 5 * * *'
