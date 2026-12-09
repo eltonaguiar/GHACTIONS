@@ -1,4 +1,5 @@
-# worldclass-pipeline — PROVISIONAL_GREEN
-**Review:** 2026-12-08 23:02:21 (in-parent batch)
-**Verdict:** PROVISIONAL_GREEN — recent window contains failures; pending log re-check.
-**Next run must show:** success.
+# Worldclass Pipeline — review (Mercury-3, reviewer)
+
+**Verdict:** REAL_DEFECT
+
+Run 48157445404: `mysql.connector.errors.ProgrammingError: 1045 (28000): Access denied for user 'ejaguiar1_stocks'` (same MySQL auth defect as worldclass-intelligence). Other Python steps guarded by `|| echo` non-fatal. Real DB cred/access defect.
