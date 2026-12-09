@@ -1,0 +1,116 @@
+{
+ "schema": "dashboard-utilisation/v1",
+ "generated_at": "2026-12-09T14:16:58Z",
+ "correction": {
+  "prior_claim": "audit-dashboard consumes slightly more than its cadence so the group is never idle (rho >= 1)",
+  "measured": "execution median 105 min against a 180-min cron = rho 0.58",
+  "why_wrong": "end-to-end wall time (up to 261 min) was treated as execution; 155 of those minutes were queue delay"
+ },
+ "samples": [
+  {
+   "created": "2026-12-08T15:16",
+   "queue_min": 95.8,
+   "exec_min": 73.1
+  },
+  {
+   "created": "2026-12-08T18:19",
+   "queue_min": 0.0,
+   "exec_min": 110.2
+  },
+  {
+   "created": "2026-12-08T21:15",
+   "queue_min": 3.5,
+   "exec_min": 100.8
+  },
+  {
+   "created": "2026-12-09T00:36",
+   "queue_min": 5.4,
+   "exec_min": 107.5
+  },
+  {
+   "created": "2026-12-09T03:22",
+   "queue_min": 0.1,
+   "exec_min": 85.0
+  },
+  {
+   "created": "2026-12-09T05:27",
+   "queue_min": 0.1,
+   "exec_min": 120.0
+  },
+  {
+   "created": "2026-12-09T05:51",
+   "queue_min": 96.5,
+   "exec_min": 98.2
+  },
+  {
+   "created": "2026-12-09T06:30",
+   "queue_min": 155.6,
+   "exec_min": 105.2
+  },
+  {
+   "created": "2026-12-09T09:22",
+   "queue_min": 89.1,
+   "exec_min": 111.5
+  }
+ ],
+ "exec_median": 105,
+ "exec_max": 120,
+ "rho": 0.58,
+ "queue_median": 5,
+ "queue_max": 156,
+ "execution_breakdown": [
+  {
+   "step": "Deploy to all 3 FTP sites",
+   "min": 56.9,
+   "share_pct": 54
+  },
+  {
+   "step": "Resolve active picks",
+   "min": 20.9,
+   "share_pct": 20
+  },
+  {
+   "step": "DB health check",
+   "min": 8.6,
+   "share_pct": 8
+  },
+  {
+   "step": "Generate payload + build HTML",
+   "min": 7.5,
+   "share_pct": 7
+  },
+  {
+   "step": "Refresh prediction-market inputs",
+   "min": 4.2,
+   "share_pct": 4
+  }
+ ],
+ "deploy_durations_over_day": [
+  58.0,
+  53.8,
+  58.2,
+  44.3,
+  47.5,
+  56.9,
+  63.1
+ ],
+ "levers": [
+  {
+   "action": "halve the deploy step (changed-files-only or parallel targets)",
+   "effect": "exec ~105 -> ~75 min, headroom 105 min"
+  },
+  {
+   "action": "decide queue policy (queue: single vs max)",
+   "effect": "stops stale ticks stacking; may make the page up to 3 h stale - policy call"
+  },
+  {
+   "action": "do NOT cut the cron",
+   "effect": "at rho 0.58 the cron is not the constraint"
+  }
+ ],
+ "rules": [
+  "wall time is not utilisation - queue delay belongs to the group, execution to the run",
+  "a median that says stable and a tail that says saturated are both true - summarise the distribution",
+  "correct a repeated claim when the measurement contradicts it"
+ ]
+}
