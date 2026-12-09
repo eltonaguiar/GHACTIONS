@@ -211,5 +211,47 @@
   "Waste is failure_pct x minutes per workflow; ci-tests is 72.8% of it, not ~55%.",
   "A workflow can be the #2 cost centre while being 0% failure and Q4. Cost review must not depend on failure rate."
  ],
- "updated_at": "2026-12-09T10:03:14Z"
+ "updated_at": "2026-12-09T10:05:55Z",
+ "queue_latency": {
+  "definition": "queue latency = run.created_at -> job.started_at. It is NOT run duration: the API sets run_started_at at creation, so `updated_at - run_started_at` = queue + execution.",
+  "measured_same_job_audit_dashboard_generate_and_deploy": [
+   {
+    "run": 48220442829,
+    "created": "03:22Z",
+    "job_started": "03:23Z",
+    "queue_min": 0.1,
+    "exec_min": 85.0
+   },
+   {
+    "run": 48239164655,
+    "created": "05:51Z",
+    "job_started": "07:27Z",
+    "queue_min": 96.5,
+    "exec_min": 98.2
+   },
+   {
+    "run": 48244247771,
+    "created": "06:30Z",
+    "job_started": "09:05Z",
+    "queue_min": 155.6,
+    "exec_min": ">59, still inside the deploy step at 10:05Z"
+   }
+  ],
+  "range": "0.1 to 155.6 min for the same job -- a 1,500x spread that no average can describe",
+  "export_column_is_misleading": {
+   "source": "_state/usage/2026-12/job_failure_b.csv, column 'Avg queue time' (milliseconds)",
+   "audit_dashboard_row": "generate-and-deploy: avg run 4,547,648 ms = 75.8 min over 22 runs; avg queue 11,646 ms = 0.19 min",
+   "contradiction": "two of those very runs queued 96.5 and 155.6 min. A 155-min wait inside a 22-run average cannot be 0.19 min unless the column excludes it",
+   "conclusion": "the export's queue column does not measure run-creation -> job-start. Do not use it for capacity analysis; compute from the API per run (created_at vs jobs[0].started_at)."
+  },
+  "estate_wide_from_export_as_context_only": {
+   "rows": 417,
+   "weighted_mean_queue_min": 0.4,
+   "weighted_mean_run_min": 2.76,
+   "queue_as_pct_of_run": 14.4,
+   "caveat": "same unreliable column; quote only as 'the export believes queueing is negligible', never as a measurement"
+  },
+  "why_it_matters": "a job whose timeout-minutes starts at job start can sit 2.5 h before its budget even begins. audit-dashboard holds its `dashboard-publish` concurrency group during that wait, so the 09:22Z run stayed `pending` past 10:05Z: an entire 3-hourly cycle with no verdict, and the 3 h freshness tripwire then fires on lateness rather than on a data defect.",
+  "rule": "Report queue latency separately from execution time, and never derive capacity conclusions from the export's queue column."
+ }
 }
