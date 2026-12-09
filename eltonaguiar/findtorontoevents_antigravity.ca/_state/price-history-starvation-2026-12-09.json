@@ -1,0 +1,41 @@
+{
+ "schema": "price-history-starvation/v1",
+ "generated_at": "2026-12-09T11:12:41Z",
+ "commit": "1374a925f9",
+ "file": "tools/portfolios/prices.py",
+ "status": "PENDING_VALIDATION",
+ "evidence": {
+  "workflow": "ai-model-portfolios-daily",
+  "run": 48181795771,
+  "archive_bytes": null,
+  "warnings": 94,
+  "errors": 0,
+  "sample_lines": [
+   "##[warning]_coingecko_history failed for IMXUSDT: no coingecko id for IMXUSDT",
+   "##[warning]_stooq_history failed for BRK.B: 404 Client Error: Not Found",
+   "##[warning]_alphavantage_history failed for BRK.B: ALPHAVANTAGE_API_KEY not set",
+   "##[warning]no price history for BRK.B (EQUITY) after all sources"
+  ]
+ },
+ "causes": [
+  {
+   "name": "hardcoded 23-symbol coingecko table",
+   "effect": "every non-major symbol had that source permanently dead for the run",
+   "fix": "resolve once via /search, cache per process, cache misses as None"
+  },
+  {
+   "name": "stooq dotted-ticker blind spot",
+   "effect": "BRK.B tried brk.b only, never brk-b.us, then fell to a keyless source",
+   "fix": "add the hyphen+.us candidate for dotted tickers"
+  }
+ ],
+ "verified": {
+  "stub_test": "known->table 0 calls; unknown->1 call then cached; repeat->0 calls; unresolvable->None cached; BRK.B -> ['brk.b','brk-b.us']",
+  "pytest": [
+   "tests/test_portfolios_prices_atexit.py 1 passed",
+   "tests/test_crypto_data_failover.py 63 passed"
+  ]
+ },
+ "validation_required": "next ai-model-portfolios-daily run shows fewer 'no coingecko id' and stooq-BRK.B lines and more symbols with price history",
+ "why_missed_before": "not schedule-triggered, so an event:schedule sweep cannot see it - surfaced only because the browser pass archived every workflow"
+}
