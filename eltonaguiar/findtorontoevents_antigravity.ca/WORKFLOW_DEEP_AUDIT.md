@@ -681,3 +681,10 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 - 15/15 CLEAN (no false-success). 14 truly clean; worldclass-pipeline's 'ModuleNotFoundError' is a timestamp-PREFIXED comment (# ...) = benign (detector should strip leading timestamp before '# ' check).
 - Caching where expected: worldclass-pipeline 16 cache lines, signal_tracking 10, ueps-pick-runner/winner-pattern-scanner/signal-recorder 4-6. Else no cache but low runtime.
 - Detector improvement: strip leading 'YYYY-..Z ' before deciding a line is a comment.
+
+## FALSE-SUCCESS SCAN — batch 2 (15) 2026-12-09 — REAL FALSE-SUCCESS FOUND
+- **alpha-engine-fast (run 48418005864, success)**: `[WARN] premiumIndex from fapi1/fapi2.binance.com failed: Expecting value` then `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)` and `No data retrieved. Exiting.` — yet job concludes SUCCESS (falls back to feature_signals picks). premiumIndex/funding data is silently absent. Recommend: fail-loud or emit a degraded/failed data status; do not exit 0.
+- **alpha-engine-live (run 48420385596, success)**: a `Traceback (most recent call last)` from `alpha_engine/cycle_metrics_runner.py` (`result = run_func()` ... caret) appears in the log while the job is green — metrics runner errored but did not fail the job (false-success-ish). Investigate the exception and make the step fail on it.
+- 2hour_challenge: known (Binance 451, long) — not new.
+- ai-tournament-pipeline: skipped (cron) = expected. actions-failure-guardian & ai-tournament-price-tracker: IN_PROGRESS (active now).
+- Others clean (ab_analysis, academic-strategies-daily, adaptive-trust-tuner, ai-leaderboard-freshness, ai-model-portfolios-daily, algorithm-competition-refresh, alpha-engine-daily-picks, alpha-engine-etf, alpha-equity-breakout).
