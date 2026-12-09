@@ -1,21 +1,26 @@
 {
- "schema": "gha-api-budget/v1",
- "host": "desktop-081g9oh",
- "captured_at": "2026-12-09T00:55:17Z",
- "resources": {
-  "core": {
-   "limit": 5000,
-   "remaining": 3047
-  },
-  "graphql": {
-   "limit": 5000,
-   "remaining": 4973
-  },
-  "search": {
-   "limit": 30,
-   "remaining": 30
-  }
+ "updated_at": "2026-12-09T09:34:23Z",
+ "core": {
+  "limit": 5000,
+  "used": 5000,
+  "remaining": 0,
+  "reset_epoch": 1796809438,
+  "reset_utc": "2026-12-09T09:43:58Z"
  },
- "status": "ok",
- "note": "Exactly ONE collector per cycle spends quota and updates this file. Everyone else reads artifacts from git. Hard floor: stop at 200 remaining."
+ "status": "EXHAUSTED",
+ "by": "hermes audit loop, wakeup 96",
+ "what_consumed_it": "the 355-run phantom list (4 list pages + 10 job checks), 30-run job joins, per-run log zips, and the audit-dashboard step billing \u2014 ~700 core calls in one hour",
+ "rule_for_next_collector": "the corpus protocol says stop at 200 remaining to reserve headroom to reverse the last action. This run went to 0 and therefore could not verify two pending fixes (ci-tests on 3fd29160, copy-trader 09:53). Reserve headroom.",
+ "free_alternatives": {
+  "raw_file_reads": "raw.githubusercontent.com is NOT the REST API and does not consume core quota",
+  "git_push_pull": "git protocol over HTTPS does not consume REST core quota"
+ },
+ "pending_verification": [
+  "ci-tests run on 3fd29160f731 (should exercise tests/test_push_with_cadence_backoff.py against the exit-3 change)",
+  "copy-trader-intelligence 09:53 run (Nansen/Dune gating -> expect two SKIPPED lines)"
+ ],
+ "killed_thread_this_cycle": [
+  "ci-tests run state",
+  "copy-trader 09:53 result"
+ ]
 }
