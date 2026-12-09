@@ -252,3 +252,11 @@ jobs:
         # 0 reviews" and "433 review documents, 3 quote a log line" long after those numbers changed. A stale
         # fallback is worse than none, because nothing can tell it apart from current text.
         run: python3 tools/bake_page_numbers.py --check
+
+      - name: Self-test (the readme bake must reject a stale count)
+        # Why: readme.txt is the first file an agent is told to read. Its counts were hand-typed and
+        # read "442 ... 426 GREEN_VERIFIED, 8 RED" while INDEX.json held 458 rows with 404 / 1 RED.
+        run: python3 tools/bake_readme.py --self-test
+
+      - name: Entry point (readme.txt counts must equal INDEX.json)
+        run: python3 tools/bake_readme.py --check
