@@ -1,0 +1,71 @@
+{
+ "schema": "derived-page-numbers/v1",
+ "generated_at": "2026-12-09T13:05:34Z",
+ "defect": "the landing page hand-typed its own health numbers while instructing readers to regenerate, never hand-edit",
+ "drift": {
+  "page_said": {
+   "active": 400,
+   "disabled": 19,
+   "not_in_api": 23,
+   "rows": 442,
+   "green_verified": 354,
+   "scheduled": 341,
+   "noscheduled": 80,
+   "noscheduled_active": 67
+  },
+  "payload_says": {
+   "active": 407,
+   "disabled": 15,
+   "not_in_api": 22,
+   "rows": 444,
+   "green_verified": 402,
+   "scheduled": 349,
+   "noscheduled": 95,
+   "noscheduled_active": 70
+  },
+  "internal_contradiction": "two cards on one page answered 'non-scheduled' as 80 and 67, neither with a basis"
+ },
+ "fix": {
+  "mechanism": "15 elements with ids derived from data/workflows.json at load",
+  "marker": "data-derived=\"1\" on each",
+  "fallback": "static literals retained for no-JS",
+  "elements": [
+   "c-total-min",
+   "c-wasted-min",
+   "c-wasted-pct",
+   "c-sched",
+   "c-sched-pct",
+   "c-total-rows",
+   "c-nosched",
+   "c-active",
+   "c-active-sub",
+   "c-nosched-active",
+   "c-decomp-line",
+   "c-hero-total",
+   "c-hero-sub",
+   "c-def-nums",
+   "c-inv-nums"
+  ],
+  "basis_change": "'scheduled' now counts the schedule trigger (349 of 444, 78.6%), labelled on the card; the old 341 was a category bucket",
+  "credit_corrected": "'measured by tools/workflow_audit.py' -> 'derived from data/workflows.json at load' because the tool had not produced those numbers"
+ },
+ "incomplete_first_attempt": {
+  "what": "derived the cards but left the hero card at 400",
+  "symptom": "deployed page read 407/349/70 with 400 directly above them",
+  "fixed_in": "second commit"
+ },
+ "verification": {
+  "harness": "node --check + stubbed document/fetch against the real payload: 15/15 elements set, all data-derived=1",
+  "live": "published page after Pages deploy: hero_total 444, active 407, sched 349/78.6%, nosched 95, nosched_active 70, min 156398, wasted 11686/7.5%, defnums+inv rewritten, all_derived true"
+ },
+ "commits": [
+  "bd6a0501",
+  "31fd94a7"
+ ],
+ "rules": [
+  "a page that says regenerate-don't-hand-edit must not hand-type its numbers",
+  "mark derived values with data-derived so computed and typed are distinguishable",
+  "check the deployed artifact, then check it again - a correct fix can be incomplete",
+  "when a number's basis changes, the label must change with it"
+ ]
+}
