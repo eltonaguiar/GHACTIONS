@@ -1,0 +1,80 @@
+{
+ "schema": "artifact-counts-gate/v1",
+ "generated_at": "2026-12-09T13:11:52Z",
+ "drift": {
+  "workflow_yaml": {
+   "page": 442,
+   "tracked": 444
+  },
+  "log_folders": {
+   "page": 416,
+   "tracked": 427
+  },
+  "repos_row": {
+   "page": "873 logs - 0 YAML - 0 run JSON - 0 reviews",
+   "tracked": "5,839 logs - 444 YAML - 414 run JSON - 447 review docs"
+  },
+  "pr_folders": {
+   "page": 39,
+   "tracked": 1,
+   "note": "38 PRS/ directories exist only in a working tree and were never committed"
+  }
+ },
+ "finding": "the page advertised 39 tracked PR folders; the published corpus tracks 1 - the figure described unpublished local state",
+ "my_error": {
+  "what": "count_artifacts.py v1 walked the working tree and published pr_folders 39",
+  "caught_by": "CI step: 'pr_folders recorded 39 measured 1'",
+  "class": "same as the wakeup-142 sparse-checkout error, mirrored - measuring my view instead of the artifact (too little then, too much now)"
+ },
+ "fix": {
+  "tool": "tools/count_artifacts.py",
+  "basis": "git ls-files only - documented in the file",
+  "output": "data/artifacts.json",
+  "modes": [
+   "--write",
+   "--check (exit 1 when stale)",
+   "--root for self-tests"
+  ],
+  "measured": {
+   "logs": 5839,
+   "log_folders": 427,
+   "workflow_yaml": 444,
+   "run_json": 414,
+   "jobs_json": 414,
+   "review_docs": 447,
+   "pr_folders": 1,
+   "slugs": 456,
+   "index_rows": 444
+  },
+  "page": "renders from data/artifacts.json, data-derived=1; PR card states 'git-tracked only'"
+ },
+ "self_test": {
+  "requires": "a real git repo (git init + config + commit) because the check reads git ls-files",
+  "mutations": {
+   "committed_log": "--check exits 1",
+   "uncommitted_log": "--check exits 0 - untracked deliberately ignored"
+  },
+  "first_attempt_failed_because": "fixture was not a repo, so git ls-files errored - the self-test proved it reads what the check reads"
+ },
+ "evidence": {
+  "ci_run": 48309496136,
+  "sha": "88e79210",
+  "conclusion": "success",
+  "steps_executed": 9,
+  "live_page": {
+   "logs": "5,839",
+   "folders": "427",
+   "yaml": "444",
+   "run_json": "414",
+   "pr_folders": "1",
+   "repo_row": "5,839 logs - 444 YAML - 414 run JSON - 447 review docs",
+   "all_derived": true
+  }
+ },
+ "rules": [
+  "a published figure must describe the published artifact - count what git tracks",
+  "untracked is not published - a working tree can hold evidence a reader will never see",
+  "a self-test must mutate what the check reads - committing the fixture change is the test",
+  "the two ways to be wrong about a count are looking at too little and looking at too much"
+ ]
+}
