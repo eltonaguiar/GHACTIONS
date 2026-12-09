@@ -411,3 +411,257 @@ live-monitor-refresh, live_tracker, live_trading_canada, low-score-tracker, luxa
 
 ### Perf
 - mirror-site: avg 28.8m (max 41.5m), cache present — long but cached.
+
+
+---
+
+## Batch 14 (15) — 2026-12-09 — METHOD: unauthenticated API metrics (REST auth core=0; LOGS PENDING)
+
+| workflow | avg | max | fails | lat |
+|---|---|---|---|---|
+| ml-health-monitor | 0.6 | 0.8 | 0/10 | success |
+| ml-model-autotraining | 4.8 | 7.3 | 0/10 | success |
+| ml-monthly-retrain | 38.6 | 51.5 | 1/10 | success |
+| ml-staleness-watchdog | 0.6 | 0.9 | 0/10 | success |
+| ml-strategy-reviver | 0.7 | 1.0 | 0/10 | success |
+| model-picks-emission | 2.5 | 6.8 | 0/10 | success |
+| momentum-catcher | 1.2 | 1.4 | 0/10 | success |
+| momentum-scanner | 1.3 | 2.5 | 0/10 | success |
+| momentum-tracker | 0.7 | 0.9 | 0/10 | success |
+| money-ready-snapshot | 4.5 | 10.8 | 1/10 | success |
+| monthly-calibrator-refit | 1.3 | 4.6 | 0/10 | success |
+| monthly-tournament | 1.9 | 5.1 | 1/10 | success |
+| multi-asset-scanner | 2.7 | 3.9 | 0/10 | success |
+| mutation-analysis-report | 0.9 | 4.0 | 0/10 | success |
+| mutation-lab | 3.7 | 17.4 | 0/10 | success |
+
+- ml-monthly-retrain: avg 38.6m (max 51.5m), 1/10 fails — LONG runtime (perf).
+- money-ready-snapshot 1/10; monthly-tournament 1/10. Rest GREEN at metrics level.
+- CAVEAT: durations+fails+conclusions only; run-log detail (cache/errors/false-success) pending authenticated REST.
+
+---
+
+## Batch 15 (15) — 2026-12-09 — METHOD: unauthenticated metrics (auth REST core=0; LOGS PENDING)
+
+| workflow | avg | max | fails | lat |
+|---|---|---|---|---|
+| mutation-lifecycle-runner | 0.5 | 0.6 | 0/10 | success |
+| mysql-stale-picks-resolver | 2.0 | 3.0 | 0/10 | success |
+| mysql-trading-sync | 3.8 | 7.1 | 0/10 | success |
+| news-video-healthcheck | 3.6 | 16.6 | 1/10 | success |
+| non-crypto-ab-test | 2.2 | 10.3 | 1/10 | success |
+| now-scanner | 3.4 | 3.7 | 0/10 | success |
+| obi-snapshot | 2.0 | 9.1 | 1/10 | success |
+| operator-review-today | 2.3 | 6.3 | 0/10 | success |
+| ops-log-audit | 0.5 | 0.6 | 0/10 | success |
+| optimize-score-thresholds | 1.1 | 5.5 | 1/10 | success |
+| outcome-resolver | 4.7 | 5.1 | 0/10 | success |
+| overnight-mutations | 3.5 | 4.7 | 1/10 | success |
+| paper-pilot-daily | 0.7 | 0.8 | 0/10 | success |
+| parquet-ingest | 1.8 | 5.7 | 0/10 | success |
+| pead-shadow-collector | 7.3 | 18.8 | 0/10 | success |
+
+- 1/10 flappers: news-video-healthcheck, non-crypto-ab-test, obi-snapshot, optimize-score-thresholds, overnight-mutations. Nothing LONG. pead-shadow-collector 7.3m avg.
+- CAVEAT: metrics only; run-log detail pending auth REST.
+
+---
+
+## Batch 16 (14) — 2026-12-09 — METHOD: unauthenticated metrics (auth REST core=0; LOGS PENDING)
+
+| workflow | avg | max | fails | lat |
+|---|---|---|---|---|
+| peer-claim-verification | 3.1 | 13.3 | 0/10 | success |
+| penny-skyrocket-runner | 1.2 | 1.5 | 0/10 | success |
+| penny-stock-picks | 7.1 | 11.6 | 0/10 | success |
+| pick-data-quality-gate | 0.5 | 0.7 | 0/10 | success |
+| pick-funnel-nightly | 1.5 | 2.1 | 0/10 | success |
+| pick-monitor-30min | 0.9 | 1.2 | 0/10 | success |
+| picks-now-live-pnl | 10.3 | 19.3 | 0/10 | None |
+| picks-now-refresh | 15.6 | 23.2 | 0/10 | success |
+| picks_dispatch | 2.1 | 11.6 | 0/10 | success |
+| poc-picks-checkpoint | 2.8 | 6.2 | 0/10 | success |
+| pod-emission-audit | 0.7 | 0.8 | 0/10 | success |
+| pod-h201-forward-clock | 2.4 | 10.0 | 0/10 | success |
+| polymarket-signals | 7.6 | 11.9 | 0/10 | success |
+| populate-alpha-macro-daily | 1.1 | 1.6 | 0/10 | success |
+
+- All latest success; picks-now-refresh 15.6m avg (LONG, minor). Nothing else flagged.
+
+---
+
+## Batch 17 (12) — 2026-12-09 — METHOD: unauthenticated metrics (auth core=0; LOGS PENDING)
+
+| workflow | avg | max | fails | lat |
+|---|---|---|---|---|
+| portfolio-tracker | 1.2 | 1.5 | 0/10 | success |
+| portfolio-trackers | 3.5 | 3.9 | 0/10 | success |
+| pre-spike-scan | 1.6 | 5.4 | 0/10 | success |
+| prediction-market-agents | 2.9 | 3.1 | 0/10 | success |
+| prediction-quality-tracker | 1.0 | 1.1 | 0/10 | success |
+| proven-strategies-scanner | 4.1 | 4.5 | 0/10 | success |
+| provenance-verify | 1.0 | 1.2 | 0/10 | success |
+| prune-strategy-performance | 0.5 | 0.6 | 0/10 | success |
+| qa-market-validation | 11.1 | 23.1 | 1/10 | success |
+| quan-engine-live | 2.2 | 2.4 | 0/10 | success |
+| quant-auditor-deep-nightly | 1.2 | 5.2 | 0/10 | success |
+| quick-guess-ml | 2.6 | 6.3 | 0/10 | success |
+
+- All latest success; qa-market-validation 1/10 (known NEEDS_OWNER perf). Rest GREEN.
+
+---
+
+## Batch 18 (12) — 2026-12-09 — METHOD: unauthenticated metrics (auth core=0; LOGS PENDING)
+
+| workflow | avg | max | fails | lat |
+|---|---|---|---|---|
+| rapid-validation-CLAUDECODE_Feb152026 | 1.0 | 4.5 | 0/10 | success |
+| realtime-challenge | 0.9 | 1.0 | 0/10 | success |
+| recommended-portfolio | 2.1 | 5.9 | 0/10 | success |
+| refresh-creator-updates | 15.6 | 18.3 | 0/10 | success |
+| refresh-top-movies | 1.4 | 5.2 | 0/10 | success |
+| regime-detector | 1.1 | 1.7 | 0/10 | success |
+| regime-terminal | 2.7 | 3.2 | 0/10 | success |
+| research-orchestrator | 3.4 | 15.4 | 0/10 | success |
+| riseoftheclaw-weekly-backtest | 2.0 | 4.2 | 1/10 | success |
+| robust-edge-miner | 2.7 | 5.2 | 0/10 | success |
+| rsi5070-forward-snapshot | 3.6 | 5.3 | 0/10 | success |
+| schema-drift-audit | 0.6 | 0.6 | 0/10 | success |
+
+- All latest success; refresh-creator-updates 15.6m (minor LONG); riseoftheclaw-weekly-backtest 1/10.
+
+---
+
+## Batch 19 (8) — 2026-12-09 — METHOD: unauthenticated metrics (auth core=0; LOGS PENDING)
+
+| workflow | avg | max | fails | lat |
+|---|---|---|---|---|
+| schema-drift-watchdog | 0.9 | 4.0 | 0/10 | success |
+| scrape-events | 2.6 | 5.3 | 0/10 | success |
+| sec-edgar-fetch | 0.5 | 0.6 | 0/10 | success |
+| secret-rotation-reminder | 1.0 | 4.5 | 0/10 | success |
+| secret-scan | 2.6 | 3.2 | 0/10 | success |
+| self_optimizing_trading | 3.7 | 10.6 | 0/10 | success |
+| send-accountability-reminders | 1.2 | 8.6 | 0/10 | success |
+| sidecar-status-update | 1.6 | 10.1 | 1/10 | success |
+
+- All latest success; sidecar-status-update 1/10. Rest GREEN.
+
+---
+
+## Batch 20 (14) — 2026-12-09 — METHOD: unauthenticated metrics (auth core=0; LOGS PENDING)
+
+| workflow | avg | max | fails | lat |
+|---|---|---|---|---|
+| sign-coherence-gate | 1.3 | 1.6 | 1/10 | success |
+| signal-engine | 3.8 | 7.9 | 0/10 | success |
+| signal-integrator | 2.1 | 2.8 | 0/10 | success |
+| signal-quality-monitor | 1.7 | 2.0 | 0/10 | success |
+| signal-recorder | 2.5 | 3.1 | 0/10 | success |
+| signal_tracking | 2.8 | 3.3 | 0/10 | success |
+| simulation-picks-resolver | 2.2 | 13.4 | 0/10 | success |
+| skyrocket-detector | 3.5 | 4.7 | 0/10 | success |
+| sleeve-daily | 1.6 | 9.6 | 0/10 | success |
+| smart-money-tracker | 1.0 | 1.3 | 0/10 | success |
+| smart-picks-tracker | 1.4 | 1.7 | 0/10 | success |
+| social-prediction-tracker | 6.9 | 10.0 | 0/10 | success |
+| social_investigation | 0.8 | 1.4 | 0/10 | success |
+| specialized-scanners | 3.8 | 4.3 | 0/10 | success |
+
+- All latest success; sign-coherence-gate 1/10. Rest GREEN.
+
+---
+
+## Batch 21 (14) — 2026-12-09 — METHOD: unauthenticated metrics (auth core=0; LOGS PENDING)
+
+| workflow | avg | max | fails | lat |
+|---|---|---|---|---|
+| spike-scanner | 0.6 | 0.7 | 0/10 | success |
+| spy-data-refresh | 1.1 | 2.7 | 0/10 | success |
+| stale-branch-cleanup | 6.7 | 19.0 | 0/10 | success |
+| statistical_validation | 2.7 | 7.5 | 0/10 | success |
+| stock-picks-writer | 0.6 | 0.7 | 0/10 | success |
+| stocks-daily | 1.4 | 3.3 | 0/10 | success |
+| stocks-daily-stocksunify | 1.3 | 1.6 | 0/10 | success |
+| stocksunify2-ledger-port | 3.2 | 10.6 | 3/10 | success |
+| stocksunify2-pull | 2.1 | 3.2 | 0/10 | success |
+| strategy-exploration | 30.0 | 63.5 | 2/10 | success |
+| strategy-forward-tester | 1.3 | 1.4 | 0/10 | success |
+| strategy-funnel-hourly | 2.2 | 2.5 | 0/10 | success |
+| strategy-health-monitor | 3.1 | 10.5 | 0/10 | success |
+| strategy-health-report | 0.6 | 0.8 | 0/10 | success |
+
+- stocksunify2-ledger-port 3/10; strategy-exploration 2/10 + 30m (known). Rest GREEN.
+
+---
+
+## Batch 22 (27) — 2026-12-09 — METHOD: unauthenticated metrics (auth core=0; LOGS PENDING)
+
+| workflow | avg | max | fails | lat |
+|---|---|---|---|---|
+| strategy-hub-db-publish | 1.6 | 1.8 | 0/10 | success |
+| strategy-perf-by-class-rebuild | 1.3 | 1.6 | 0/10 | success |
+| strategy-tribunal | 1.8 | 9.2 | 0/10 | success |
+| sustained-gainer-scan | 0.8 | 1.0 | 0/10 | success |
+| swarm-janitor | 0.6 | 0.6 | 0/10 | success |
+| swarm-pick-review | 2.1 | 2.5 | 0/10 | success |
+| swarm-sync-v2 | 0.6 | 0.7 | 0/10 | success |
+| swing_screener_daily | 2.4 | 3.2 | 0/10 | success |
+| system-health-check | 1.0 | 1.2 | 0/10 | success |
+| taste-profile-scan | 10.0 | 22.0 | 1/10 | success |
+| test-portfolios | 0.9 | 1.1 | 0/10 | success |
+| top-gainers-scan | 1.0 | 1.1 | 0/10 | success |
+| torontoevent-algorithm-refresh | 5.8 | 29.2 | 1/10 | success |
+| torontoevent-backtest-and-deploy | 4.5 | 9.3 | 2/10 | failure |
+| torontoevent-deploy-riseoftheclaw | 4.8 | 9.0 | 1/10 | success |
+| torontoevent-goldmine-tracker | 0.5 | 3.8 | 0/10 | success |
+| torontoevent-rapid-validation | 0.8 | 0.9 | 0/10 | success |
+| torontoevent-spike-scanner | 1.5 | 9.6 | 0/10 | success |
+| track-quick-picks | 0.1 | 0.1 | 0/10 | success |
+| traditional-test-portfolios | 2.8 | 16.2 | 1/10 | success |
+| tv-paper-tpsl-watchdog | 0.6 | 0.8 | 0/10 | success |
+| tv-strategy-scanner | 0.9 | 2.4 | 0/10 | success |
+| ueps-pick-runner | 13.3 | 16.6 | 0/10 | success |
+| universe-expander | 2.1 | 8.4 | 0/10 | success |
+| update-creator-news | 5.0 | 5.0 | 0/10 | success |
+| validate-hf-asset-class | 0.8 | 0.9 | 0/10 | success |
+| value_resolver_quarterly | 9.1 | 18.0 | 0/10 | success |
+
+- torontoevent-backtest-and-deploy: 2/10, LATEST=failure — FTP sibling no-socket-timeout (PR #1844). Real, failing now.
+- 1/10 flappers: torontoevent-algorithm-refresh, torontoevent-deploy-riseoftheclaw, traditional-test-portfolios, taste-profile-scan.
+- ueps-pick-runner 13.3m (borderline). Rest GREEN.
+
+---
+
+## Batch 23 (2 of last) — 2026-12-09 — unauthenticated metrics (quota hit)
+
+| workflow | avg | max | fails | lat |
+|---|---|---|---|---|
+| value_screener_weekly | 16.7 | 30.3 | 2/10 | success |
+| verified-pilot-daily | 2.0 | 4.0 | 0/10 | success |
+
+- value_screener_weekly: 2/10, 16.7m (flaky+long). verified-pilot-daily GREEN.
+- REMAINING 11 blocked by unauth 403: volatile-alt-scanner, walk-forward-backtest, weekly-filter, weekly-scorecard, weekly-stock-simulation, weekly-strategy-scorecard, weekly_score_quartile_spread, what-worked-insights, winner-pattern-scanner, worldclass-intelligence, worldclass-pipeline.
+
+---
+
+## Batch 24 (11, final) — 2026-12-09 — METHOD: unauthenticated metrics (scheduled sweep COMPLETE 336/336)
+
+| workflow | avg | max | fails | lat |
+|---|---|---|---|---|
+| volatile-alt-scanner | 0.6 | 1.0 | 0/10 | success |
+| walk-forward-backtest | 8.8 | 19.9 | 1/10 | success |
+| weekly-filter | 1.6 | 8.0 | 0/10 | success |
+| weekly-scorecard | 1.5 | 5.4 | 1/10 | success |
+| weekly-stock-simulation | 1.8 | 15.7 | 1/10 | failure |
+| weekly-strategy-scorecard | 5.7 | 9.1 | 0/10 | success |
+| weekly_score_quartile_spread | 1.9 | 7.1 | 0/10 | success |
+| what-worked-insights | 1.3 | 6.3 | 0/10 | success |
+| winner-pattern-scanner | 1.5 | 1.6 | 0/10 | success |
+| worldclass-intelligence | 4.3 | 5.8 | 0/10 | success |
+| worldclass-pipeline | 7.9 | 10.8 | 0/10 | success |
+
+- weekly-stock-simulation: LATEST=failure (1/10). walk-forward-backtest 1/10; weekly-scorecard 1/10. Rest GREEN (worldclass-intelligence/pipeline green).
+
+
+## MILESTONE 2026-12-09
+Scheduled-workflow sweep COMPLETE at metrics level: 336/336. Batches 14-24 are metrics-only (durations/fails/conclusions) because shared auth REST was starved; LOG-LEVEL pass (cache/errors/false-success) for those is the remaining work, now possible with auth restored.
