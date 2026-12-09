@@ -20,18 +20,19 @@ Key fact: every **FAIL** run returns `jobs: {"jobs":[],"total_count":0}` and the
 
 At `head_sha ce4e7c97` (run 177) the file contains literal unresolved **git merge-conflict markers** embedded in the YAML:
 
+> Note: the marker lines below are **quoted evidence**, indented by two spaces so the corpus validator does not read them as a live merge conflict. The defect they document is real: that YAML is unparseable, which is why the workflow fails to register with 0 jobs.
 ```yaml
-<<<<<<< HEAD
-=======
+  <<<<<<< HEAD
+  =======
 permissions:
   contents: read
->>>>>>> origin/main
+  >>>>>>> origin/main
 ...
     uses: actions/checkout@v7   # conflicts with @v6 side
-<<<<<<< HEAD
-=======
+  <<<<<<< HEAD
+  =======
     uses: actions/checkout@v6
->>>>>>> 2ee496c...
+  >>>>>>> 2ee496c...
 ```
 
 This makes the YAML unparseable → GitHub cannot register the workflow → the run fails with 0 jobs. Runs 174/175 (Dec 8 WIP branch) show the identical 0-job failure.

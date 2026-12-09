@@ -20,17 +20,18 @@ Run 11 signature: `jobs: {"jobs":[],"total_count":0}`, log endpoint 404 → **wo
 
 1. **Run 11** — at `ce4e7c97` the file contains **unresolved merge-conflict markers**:
 
+> Note: the marker lines below are **quoted evidence**, indented by two spaces so the corpus validator does not read them as a live merge conflict. The defect they document is real: that YAML is unparseable, which is why the workflow fails to register with 0 jobs.
 ```yaml
     steps:
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> origin/main
+  <<<<<<< HEAD
+  <<<<<<< HEAD
+  =======
+  >>>>>>> origin/main
       - uses: actions/checkout@v7
 ...<<<<<<< HEAD
-=======
+  =======
       - uses: actions/checkout@v6
->>>>>>> 2ee496c...
+  >>>>>>> 2ee496c...
 ```
 
 Invalid YAML → registration failure → 0-job failed run.

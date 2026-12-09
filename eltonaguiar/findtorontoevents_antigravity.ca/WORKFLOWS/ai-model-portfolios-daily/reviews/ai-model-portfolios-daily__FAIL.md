@@ -17,14 +17,15 @@ Failure signature: run 148 returns `jobs: {"jobs":[],"total_count":0}` and the r
 
 At `head_sha ce4e7c97` the file contains literal **unresolved merge-conflict markers**:
 
+> Note: the marker lines below are **quoted evidence**, indented by two spaces so the corpus validator does not read them as a live merge conflict. The defect they document is real: that YAML is unparseable, which is why the workflow fails to register with 0 jobs.
 ```yaml
       - name: Checkout
-<<<<<<< HEAD
-<<<<<<< HEAD
+  <<<<<<< HEAD
+  <<<<<<< HEAD
         uses: actions/checkout@v7
-=======
+  =======
         uses: actions/checkout@v6
->>>>>>> 2ee496c...
+  >>>>>>> 2ee496c...
 ```
 
 Invalid YAML → workflow cannot be registered → run fails with 0 jobs. All main schedule runs (139–147) are green; only the conflicted-branch push run fails.
