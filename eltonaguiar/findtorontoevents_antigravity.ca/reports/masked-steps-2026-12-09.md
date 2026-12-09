@@ -1,13 +1,13 @@
 # Masked steps - 2026-12-09
 
-**191** unannotated `continue-on-error: true` steps across **50** workflows (43 more are annotated or `# silent-ok`). YAML read from origin/main for 417 workflows (27 snapshot fallbacks).
+**187** unannotated `continue-on-error: true` steps across **49** workflows (44 more are annotated or `# silent-ok`). YAML read from origin/main for 417 workflows (27 snapshot fallbacks).
 
 | Class | Count | Risk |
 |---|---|---|
 | other | 105 | MED |
-| fetch | 68 | LOW |
+| fetch | 67 | LOW |
 | deploy | 8 | HIGH |
-| writer | 8 | HIGH |
+| writer | 5 | HIGH |
 | notify | 2 | LOW |
 
 A masked **writer/deploy** hides a real defect. A masked fetch/notify is usually fine.
@@ -22,12 +22,9 @@ A masked **writer/deploy** hides a real defect. A masked fetch/notify is usually
 | `genome-daily-pipeline` | Deploy to tdotevent.ca | 316 | deploy |
 | `growth-stock-screener-daily` | Commit + push if changed | 71 | writer |
 | `live_spike_trading` | Export spike picks to audit-readable JSON | 123 | writer |
-| `mega-mutation-tracker` | Bridge genome OPEN picks → at_raw_picks | 60 | writer |
-| `mega-mutation-tracker` | Sync to MySQL (audit page) | 68 | writer |
 | `meme-scanner` | Export meme picks to audit-readable JSON | 103 | writer |
 | `meme-scanner` | Commit meme scanner JSON export | 142 | writer |
 | `refresh-top-movies` | Trigger MovieShows deploy | 63 | deploy |
-| `smart-money-tracker` | Update showdown standings | 221 | writer |
 | `sports-data-snapshots` | Run steam-move + arb scanner via web endpoints | 201 | deploy |
 | `torontoevent-deploy-riseoftheclaw` | Verify deployment | 355 | deploy |
 | `torontoevent-rapid-validation` | Deploy PHP validation scripts to torontoevent.net | 57 | deploy |
@@ -37,7 +34,6 @@ A masked **writer/deploy** hides a real defect. A masked fetch/notify is usually
 
 | Workflow | N | HIGH | Classes |
 |---|---|---|---|
-| `mega-mutation-tracker` | 2 | 2 | writer |
 | `meme-scanner` | 6 | 2 | fetch, writer |
 | `claudes-test-portfolios` | 1 | 1 | deploy |
 | `copy-trader-intelligence` | 1 | 1 | writer |
@@ -46,7 +42,6 @@ A masked **writer/deploy** hides a real defect. A masked fetch/notify is usually
 | `growth-stock-screener-daily` | 3 | 1 | other, writer |
 | `live_spike_trading` | 1 | 1 | writer |
 | `refresh-top-movies` | 1 | 1 | deploy |
-| `smart-money-tracker` | 4 | 1 | fetch, other, writer |
 | `sports-data-snapshots` | 4 | 1 | deploy, other |
 | `torontoevent-deploy-riseoftheclaw` | 1 | 1 | deploy |
 | `torontoevent-rapid-validation` | 2 | 1 | deploy, fetch |
@@ -78,6 +73,7 @@ A masked **writer/deploy** hides a real defect. A masked fetch/notify is usually
 | `quan-engine-live` | 2 | 0 | other |
 | `rapid-validation-claudecode_feb152026` | 1 | 0 | fetch |
 | `sec-edgar-fetch` | 3 | 0 | fetch |
+| `smart-money-tracker` | 2 | 0 | other |
 | `social-prediction-tracker` | 28 | 0 | notify, other |
 | `sports-betting-refresh` | 39 | 0 | fetch, other |
 | `swarm-pick-review` | 1 | 0 | other |
