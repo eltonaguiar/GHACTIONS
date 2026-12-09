@@ -1,0 +1,59 @@
+{
+ "schema": "below-gate-disclosure/v1",
+ "generated_at": "2026-12-09T12:35:49Z",
+ "payload_generated_at": null,
+ "displayed": {
+  "total": 9,
+  "below_gate": 7,
+  "admitted": 2,
+  "below_gate_rows": [
+   {
+    "symbol": "ETHUSDT",
+    "source": "polymarket_signals"
+   },
+   {
+    "symbol": "AMZN",
+    "source": "regime_terminal"
+   },
+   {
+    "symbol": "ADBE",
+    "source": "ueps"
+   },
+   {
+    "symbol": "USDJPY=X",
+    "source": "non_crypto_consensus"
+   },
+   {
+    "symbol": "ZW=F",
+    "source": "non_crypto_consensus"
+   },
+   {
+    "symbol": "USDCHF=X",
+    "source": "non_crypto_consensus"
+   },
+   {
+    "symbol": "XLV",
+    "source": "kimi_riseoftheclaw"
+   }
+  ],
+  "tag_fields": {
+   "_gate_passed": false,
+   "_below_gate": true,
+   "_visibility_floor": "per_class"
+  }
+ },
+ "mechanism": "audit_trail/dashboard_generator.py:14593 _apply_per_class_visibility_floor - surfaces top-scoring pre-gate candidates of under-covered classes so a gate-zeroed class is not empty; kill switch PER_CLASS_ACTIVE_FLOOR=0; default N=2/class",
+ "gap": "audit_dashboard/template.html had 0 occurrences of _visibility_floor, _below_gate and _gate_passed, so a below-gate fill rendered identically to an admitted pick",
+ "landed": {
+  "commit": "4c7b2ce45",
+  "change": "renderActiveRow() appends a BELOW GATE badge when _below_gate === true or _visibility_floor === 'per_class', with a tooltip naming the gate, the floor and both tags",
+  "scope": "additive; no data field added, no admission rule changed",
+  "verified": [
+   "enclosing script node --check",
+   "all 18 inline script blocks node --check"
+  ]
+ },
+ "pattern": "third instance this session of the payload tagging a decision the render layer drops (pnl basis, source, admission status)",
+ "self_correction": "the template DOES reference the plural 'inverse_mutations' at L7769 (INV badge), so renaming the label to the producer's singular would have silently removed that badge - the label drift has a third consumer",
+ "rule": "if the payload tags a pick, the render layer must render the tag - a decision recorded only in JSON is a decision the operator cannot see"
+}
