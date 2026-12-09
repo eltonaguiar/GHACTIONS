@@ -41,7 +41,7 @@
   "id": 48317578356
  },
  "path": ".github/workflows/torontoevent-deploy-live-monitor.yml",
- "priority_quadrant": "Q4",
+ "priority_quadrant": "Q?",
  "reviewed_at": "2026-12-09",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -53,5 +53,30 @@
  ],
  "verdict": "RED",
  "verdict_note": "P0 key leak (literals in db_config.php via FTP, in logs). Fix merged; rotation pending.",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 3,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_minutes": 8.09,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q?",
+  "reason": "sample too small (n=3 < 5) - not evidence of low value",
+  "source": "tracker",
+  "runs": 3,
+  "failure_rate": 0.0,
+  "avg_minutes": 8.09,
+  "flags": [
+   "P1"
+  ],
+  "findings": [
+   {
+    "flag": "P1",
+    "why": "warning then exit 0 hides a failed step",
+    "evidence": "WORKFLOWS/torontoevent-deploy-live-monitor/workflow.yml:96"
+   }
+  ]
+ }
 }

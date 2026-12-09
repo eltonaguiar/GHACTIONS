@@ -42,7 +42,7 @@
  },
  "last_reviewed_utc": "2026-12-09T10:05:00Z",
  "path": ".github/workflows/alpha-engine-live.yml",
- "priority_quadrant": "Q2",
+ "priority_quadrant": "Q4",
  "reviewed_at": "2026-12-09",
  "reviewed_by": "opencode-gemini-4-neon",
  "runtime_verified": true,
@@ -55,5 +55,30 @@
  ],
  "verdict": "GREEN_VERIFIED",
  "verdict_note": "Cost defect remediated on main; latest scheduled run 48261990742 succeeded",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 14,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_minutes": 55.15,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 106 < 192 (p75 of source)",
+  "source": "usage-export",
+  "runs": 106,
+  "failure_rate": 0.0,
+  "avg_minutes": 53.0,
+  "flags": [
+   "P1"
+  ],
+  "findings": [
+   {
+    "flag": "P1",
+    "why": "warning then exit 0 hides a failed step",
+    "evidence": "WORKFLOWS/alpha-engine-live/workflow.yml:887"
+   }
+  ]
+ }
 }
