@@ -25,6 +25,10 @@ on:
       # Reports are prose and are allowed to quote a marker inline, but a marker pasted at a line
       # start in a report is still a paste accident worth catching on the push, not at 05:41 next day.
       - 'eltonaguiar/**/reports/**'
+      # 2026-12-09: _state/ was missing, so the commit that added the deploy-gate entry to
+      # _state/validated-fixes.json triggered no validation at all, even though the page reads
+      # that file at runtime. validate_corpus.py scans every JSON in the tree, so include it.
+      - '_state/**'
       - '.github/workflows/validate-corpus.yml'
   schedule:
     - cron: '41 5 * * *'
