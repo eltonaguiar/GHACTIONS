@@ -351,3 +351,33 @@ gha-health-audit, gha-queue-audit, gha-stale-workflows-audit, gha-workflow-audit
 
 ### Clean
 hierarchical-bayes, hindsight-learner, hoffman-tracker, honest-kill-switch, hourly-master-picks, hub-sync, hyro-daily, incidents-enhancements-nightly, incubator-strategies, kalshi-snapshot.
+
+---
+
+## Batch 12 (12) — 2026-12-09
+| workflow | avg | max | fails | cache | realerr | flags |
+|---|---|---|---|---|---|---|
+| kimi-feb172026-live | 2.1 | 3.4 | 0/10 | 4 | 2 | REAL_ERR(45) |
+| kimi-goldmine-collector | 2.4 | 3.0 | 0/10 | 0 | 2 | REAL_ERR(2) |
+| live-monitor-refresh | 1.0 | 1.0 | 0/10 | 0 | 0 | GREEN |
+| live_spike_trading | 15.1 | 15.4 | 0/10 | 6 | 2 | LONG(15.1m),REAL_ERR(56) |
+| live_tracker | 1.0 | 1.4 | 0/10 | 0 | 0 | GREEN |
+| live_trading | 2.2 | 2.6 | 0/10 | 6 | 2 | REAL_ERR(31) |
+| live_trading_canada | 2.1 | 10.3 | 0/10 | 6 | 0 | GREEN |
+| low-score-tracker | 1.1 | 1.5 | 0/10 | 4 | 0 | GREEN |
+| luxalgo-signals | 2.7 | 11.1 | 0/10 | 0 | 0 | GREEN |
+| macd-rsi-m048-shadow-daily | 1.7 | 3.5 | 0/10 | 3 | 0 | GREEN |
+| market_beating | 2.7 | 3.3 | 0/10 | 6 | 0 | GREEN |
+| master-automation-scheduler | 1.0 | 1.2 | 0/10 | 0 | 1 | REAL_ERR(1) |
+
+### SYSTEMIC: Binance HTTP 451 geo-block from GitHub runners
+kimi-feb172026-live (45 warn), live_spike_trading (56 warn), live_trading (31 warn) all log `Binance fapi returned HTTP 451 (geo-block)` WARNINGs. GitHub-hosted runners are US IPs; Binance blocks them. Runs still succeed but futures/prices data is degraded. SYSTEMIC fix: route Binance calls via a non-US proxy/endpoint or mark those data paths best-effort and stop treating 451 as retryable. Affects every Binance-futures consumer.
+
+### Real
+- kimi-goldmine-collector: log says `consolidated_picks.php is gone from the host` — missing host endpoint/file; fix or repoint.
+
+### Minor
+- live_spike_trading ~15m (plus geo-block). master-automation-scheduler 'realerr' is a comment (benign).
+
+### Clean
+live-monitor-refresh, live_tracker, live_trading_canada, low-score-tracker, luxalgo-signals, macd-rsi-m048-shadow-daily, market_beating.
