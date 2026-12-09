@@ -1,0 +1,60 @@
+{
+ "schema": "pre-fix-run-evidence/v1",
+ "generated_at": "2026-12-09T12:45:40Z",
+ "run": {
+  "id": 48269989336,
+  "tick": "09:22",
+  "job_started": "10:51",
+  "ended": "12:44",
+  "job_minutes": 114,
+  "elapsed_minutes": 197,
+  "conclusion": "failure",
+  "sha": "05e438250"
+ },
+ "steps": [
+  {
+   "step": "Commit updated data",
+   "conclusion": "failure"
+  },
+  {
+   "step": "Enforce strict JSON on audit data sidecars",
+   "conclusion": "skipped"
+  },
+  {
+   "step": "Reject future recording-time stamps",
+   "conclusion": "skipped"
+  },
+  {
+   "step": "Deploy to all 3 FTP sites",
+   "conclusion": "success"
+  },
+  {
+   "step": "Verify deploy freshness",
+   "conclusion": "success"
+  }
+ ],
+ "conclusion": "the publish went out while both content guards were skipped - the completed form of the hole 0b53fd388 closes",
+ "next_run": {
+  "id": 48301631632,
+  "tick": "12:10",
+  "created": "12:26:37",
+  "sha": "fb707aa5e",
+  "status": "in_progress",
+  "contains": {
+   "0b53fd388": {
+    "ahead_by": 21
+   },
+   "e2e59c6995": {
+    "ahead_by": 107
+   },
+   "65e371c3f": "no - newer than the run sha"
+  }
+ },
+ "will_validate": [
+  "0b53fd388 only if its commit step fails again",
+  "e2e59c6995 via the deployed page",
+  "not 4c7b2ce45"
+ ],
+ "rho_note": "197-minute end-to-end vs a 180-minute cron; the 12:10 tick queued at 12:26 and started immediately on failure",
+ "rule": "a failure that publishes is the most dangerous shape - the freshness check verifies newness, not validity"
+}
