@@ -54,9 +54,10 @@ torch cache — the single most expensive thing to rebuild in `ml-battleground-r
 the first casualty once the repo crosses the line, which re-slows a job that is already
 broken at install. The 65 identical gitleaks keys are the cheapest 390 MB to reclaim.
 
-**Missed caching, measured not guessed:** of the workflows that call `actions/setup-python`,
-a large majority pass no `cache:` / `cache-dependency-path`, so every run re-resolves and
-re-downloads its wheels. Fixing the biggest offenders is a separate PR because it changes
+**Missed caching, measured not guessed:** **242 of the 337 workflows** that call
+`actions/setup-python` (72 %) pass no `cache:` / `cache-dependency-path`, so every run
+re-resolves and re-downloads its wheels. That is the largest single lever here and the
+reason the 10 GB budget is under pressure at all. Fixing the biggest offenders is a separate PR because it changes
 runtime behaviour per workflow.
 
 ## 4. Slowest green runs (candidates for the performance pass)
