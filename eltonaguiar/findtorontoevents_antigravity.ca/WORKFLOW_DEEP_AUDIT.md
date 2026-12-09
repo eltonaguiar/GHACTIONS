@@ -688,3 +688,8 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 - 2hour_challenge: known (Binance 451, long) — not new.
 - ai-tournament-pipeline: skipped (cron) = expected. actions-failure-guardian & ai-tournament-price-tracker: IN_PROGRESS (active now).
 - Others clean (ab_analysis, academic-strategies-daily, adaptive-trust-tuner, ai-leaderboard-freshness, ai-model-portfolios-daily, algorithm-competition-refresh, alpha-engine-daily-picks, alpha-engine-etf, alpha-equity-breakout).
+
+## FALSE-SUCCESS SCAN — batch 3 (15) 2026-12-09
+- **audit-dashboard (run 48396214860, success)**: sklearn GradientBoosting raises `ValueError: y contains 1 class after sample_weight trimmed classes with zero weights, while a minimum of 2 classes are required` — an ML training step errors but the job stays green (false-success-ish). Guard: skip training when the label slice has <2 classes. (Plus its known flaky/long 141m + parallel-FTP/timeout issues.)
+- analyst-tracker: 'Nothing to push - local HEAD matches origin/main' = BENIGN (no changes).
+- Others clean: alpha-gainer-capture, alpha-quant-stack, alpha-trend-catcher, alpha-verify-predictions, alpha-weekly-validation, anti-overfit-gate, asset-class-freshness-watchdog, asterdex-paper-trading, audit-drift-telemetry, audit-frontend-manifest, audit-hourly-update, audit-impact-tracker, audit3-denylist-watchdog.
