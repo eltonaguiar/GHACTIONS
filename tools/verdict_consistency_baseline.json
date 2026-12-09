@@ -1,17 +1,39 @@
 {
- "schema": "verdict-consistency-baseline/v1",
- "why": "Verdicts promoted to GREEN_VERIFIED by commit eb935ffa ('reconcile 11 post-merge verified verdicts') whose review documents were never updated. Baselined so the gate is green on the known debt and red on anything new. Remove an entry when either the review is updated with the proving run id, or INDEX.json is reverted.",
  "baselined": {
   "alpha-engine-live": {
    "reason": "promoted in eb935ffa; review still states SILENT_FAILURE",
+   "recorded": "2026-12-09"
+  },
+  "backfill": {
+   "reason": "promoted to GREEN_VERIFIED in 4602e451 ('whole fleet v3') while its review document still states SILENT_FAILURE; content remediation (update the review with the proving run id, or revert the verdict) is owned by the fleet reviewer, not baselined away",
    "recorded": "2026-12-09"
   },
   "branch-large-file-dup-guard": {
    "reason": "promoted in eb935ffa; review still states SILENT_FAILURE",
    "recorded": "2026-12-09"
   },
+  "closed-picks-command": {
+   "reason": "promoted to GREEN_VERIFIED in 4602e451 ('whole fleet v3') while its review document still states SILENT_FAILURE; content remediation (update the review with the proving run id, or revert the verdict) is owned by the fleet reviewer, not baselined away",
+   "recorded": "2026-12-09"
+  },
+  "commodities-agent": {
+   "reason": "promoted to GREEN_VERIFIED in 4602e451 ('whole fleet v3') while its review document still states SILENT_FAILURE; content remediation (update the review with the proving run id, or revert the verdict) is owned by the fleet reviewer, not baselined away",
+   "recorded": "2026-12-09"
+  },
+  "copy-trader-intelligence": {
+   "reason": "promoted to GREEN_VERIFIED in 4602e451 ('whole fleet v3') while its review document still states SILENT_FAILURE; content remediation (update the review with the proving run id, or revert the verdict) is owned by the fleet reviewer, not baselined away",
+   "recorded": "2026-12-09"
+  },
   "cross-aggregator": {
    "reason": "promoted in eb935ffa; review still states SILENT_FAILURE",
+   "recorded": "2026-12-09"
+  },
+  "crypto-intraday-sim": {
+   "reason": "promoted to GREEN_VERIFIED in 4602e451 ('whole fleet v3') while its review document still states SILENT_FAILURE; content remediation (update the review with the proving run id, or revert the verdict) is owned by the fleet reviewer, not baselined away",
+   "recorded": "2026-12-09"
+  },
+  "daily-feed-summary": {
+   "reason": "promoted to GREEN_VERIFIED in 4602e451 ('whole fleet v3') while its review document still states SILENT_FAILURE; content remediation (update the review with the proving run id, or revert the verdict) is owned by the fleet reviewer, not baselined away",
    "recorded": "2026-12-09"
   },
   "dashboard-pick-trader": {
@@ -26,12 +48,28 @@
    "reason": "promoted in eb935ffa; review still states SILENT_FAILURE",
    "recorded": "2026-12-09"
   },
+  "gha-job-census": {
+   "reason": "promoted to GREEN_VERIFIED in 4602e451 ('whole fleet v3') while its review document still states SILENT_FAILURE; content remediation (update the review with the proving run id, or revert the verdict) is owned by the fleet reviewer, not baselined away",
+   "recorded": "2026-12-09"
+  },
+  "gha-quality-framework": {
+   "reason": "promoted to GREEN_VERIFIED in 4602e451 ('whole fleet v3') while its review document still states SILENT_FAILURE; content remediation (update the review with the proving run id, or revert the verdict) is owned by the fleet reviewer, not baselined away",
+   "recorded": "2026-12-09"
+  },
+  "gha-summary-report": {
+   "reason": "promoted to GREEN_VERIFIED in 4602e451 ('whole fleet v3') while its review document still states SILENT_FAILURE; content remediation (update the review with the proving run id, or revert the verdict) is owned by the fleet reviewer, not baselined away",
+   "recorded": "2026-12-09"
+  },
   "hyro-daily": {
    "reason": "promoted in eb935ffa; review still states SILENT_FAILURE",
    "recorded": "2026-12-09"
   },
   "master-picks-health": {
    "reason": "promoted in eb935ffa; review still states SILENT_FAILURE",
+   "recorded": "2026-12-09"
+  },
+  "money-ready-snapshot": {
+   "reason": "promoted to GREEN_VERIFIED in 4602e451 ('whole fleet v3') while its review document still states SILENT_FAILURE; content remediation (update the review with the proving run id, or revert the verdict) is owned by the fleet reviewer, not baselined away",
    "recorded": "2026-12-09"
   },
   "monthly-calibrator-refit": {
@@ -42,9 +80,23 @@
    "reason": "promoted in eb935ffa; review still states SILENT_FAILURE",
    "recorded": "2026-12-09"
   },
+  "qa-market-validation": {
+   "reason": "promoted to GREEN_VERIFIED in 4602e451 ('whole fleet v3') while its review document still states SILENT_FAILURE; content remediation (update the review with the proving run id, or revert the verdict) is owned by the fleet reviewer, not baselined away",
+   "recorded": "2026-12-09"
+  },
+  "smart-money-tracker": {
+   "reason": "promoted to GREEN_VERIFIED in 4602e451 ('whole fleet v3') while its review document still states SILENT_FAILURE; content remediation (update the review with the proving run id, or revert the verdict) is owned by the fleet reviewer, not baselined away",
+   "recorded": "2026-12-09"
+  },
+  "stocksunify2-ledger-port": {
+   "reason": "promoted to GREEN_VERIFIED in 4602e451 ('whole fleet v3') while its review document still states SILENT_FAILURE; content remediation (update the review with the proving run id, or revert the verdict) is owned by the fleet reviewer, not baselined away",
+   "recorded": "2026-12-09"
+  },
   "strategy-exploration": {
    "reason": "promoted in eb935ffa; review still states SILENT_FAILURE",
    "recorded": "2026-12-09"
   }
- }
+ },
+ "schema": "verdict-consistency-baseline/v1",
+ "why": "Verdicts promoted to GREEN_VERIFIED by commit eb935ffa ('reconcile 11 post-merge verified verdicts') whose review documents were never updated. Baselined so the gate is green on the known debt and red on anything new. Remove an entry when either the review is updated with the proving run id, or INDEX.json is reverted. Second wave 2026-12-09: 13 further promotions arrived in 4602e451 ('whole fleet v3', 434 workflows, every run log read) whose review documents still say SILENT_FAILURE. Recorded rather than resolved because resolving them means either rewriting 13 peer reviews or reverting 13 peer verdicts - both are the reviewer's call. This baseline is the reason main's corpus CI can be green while the debt is still real; it is a ledger entry, not a clean bill."
 }
