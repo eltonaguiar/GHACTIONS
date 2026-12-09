@@ -7,7 +7,7 @@ Verdicts: BY_DESIGN=35, GREEN_VERIFIED=404, NEVER_RAN=9, PROVISIONAL_GREEN=2, RE
 
 Final states: ACTIVE_WORK=85, COST_ONLY=2, ONE_OFF_ARCHIVE=30, STABLE=341 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
-Quadrants: Q1=4, Q2=85, Q3=15, Q4=223, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
+Quadrants: Q1=1, Q2=88, Q3=15, Q4=223, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
 Events: schedule=349, workflow_dispatch=53, pull_request=24, unknown=15, push=10, workflow_run=4, workflow_call=3
 
@@ -31,7 +31,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |
 | GREEN_VERIFIED | Q3 | schedule | `audit-dashboard` | 7 | 5,649 | 1,540 | 48301631632 | COST_ONLY | - | - |
 | GREEN_VERIFIED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48334108382 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q1 | schedule | `qa-market-validation` | 2 | 2,177 | 242 | 48333282685 | ACTIVE_WORK | - | - |
+| GREEN_VERIFIED | Q2 | schedule | `qa-market-validation` | 2 | 2,177 | 242 | 48333282685 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `copy-trader-intelligence` | 0 | 6,750 | 144 | 48330152609 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `regime-terminal` | 1 | 1,248 | 117 | 48339469481 | STABLE | 48339469481 | - |
 | GREEN_VERIFIED | Q3 | schedule | `gha-summary-report` | 2 | 301 | 109 | 48306371651 | STABLE | 48306371651 | - |
@@ -39,7 +39,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 48326824764 | STABLE | 48326824764 | - |
 | GREEN_VERIFIED | Q3 | schedule | `self_optimizing_trading` | 7 | 176 | 50 | 48301938129 | STABLE | 48301938129 | - |
 | GREEN_VERIFIED | Q3 | schedule | `gha-quality-framework` | 5 | 56 | 38 | 48301787954 | STABLE | 48301787954 | - |
-| GREEN_VERIFIED | Q1 | schedule | `db-freshness-guardian` | 6 | 322 | 36 | 48334045181 | STABLE | 48334045181 | - |
+| GREEN_VERIFIED | Q2 | schedule | `db-freshness-guardian` | 6 | 322 | 36 | 48334045181 | STABLE | 48334045181 | - |
 | GREEN_VERIFIED | Q3 | schedule | `gha-health-audit` | 5 | 160 | 32 | 48305171891 | STABLE | 48305171891 | - |
 | GREEN_VERIFIED | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | 48339904008 | STABLE | 48339904008 | - |
 | GREEN_VERIFIED | Q2 | schedule | `portfolio-trackers` | 0 | 681 | 28 | 48341583018 | STABLE | 48341583018 | - |
@@ -370,7 +370,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | unknown | `pages-build-deployment` | None | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | unknown | `update-graph` | None | - | - | - | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q1 | schedule | `ci-tests` | 4 | 14,106 | 8,567 | 48302617915 | STABLE | 48302617915 | - |
-| GREEN_VERIFIED | Q1 | pull_request | `workflow-lint` | 4 | 818 | 126 | 48324910855 | STABLE | 48324910855 | - |
+| GREEN_VERIFIED | Q2 | pull_request | `workflow-lint` | 4 | 818 | 126 | 48324910855 | STABLE | 48324910855 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `protected-path-guard` | 0 | 1,102 | 48 | 48324910963 | STABLE | 48324910963 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `panel-filename-guard` | 3 | 673 | 30 | 48325246302 | STABLE | 48325246302 | - |
 | GREEN_VERIFIED | Q2 | push | `ci` | 6 | 2,029 | 11 | 48325246506 | STABLE | 48325246506 | - |
