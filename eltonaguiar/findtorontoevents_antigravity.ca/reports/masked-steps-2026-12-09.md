@@ -1,6 +1,6 @@
 # Masked steps - 2026-12-09
 
-**187** unannotated `continue-on-error: true` steps across **49** workflows (44 more are annotated or `# silent-ok`). YAML read from origin/main for 413 workflows (31 snapshot fallbacks).
+**187** unannotated `continue-on-error: true` steps across **49** workflows (44 more are annotated or `# silent-ok`). YAML read from origin/main for 417 workflows (27 snapshot fallbacks).
 
 | Class | Count | Risk |
 |---|---|---|
