@@ -87,3 +87,24 @@ Alert on dead automation, not on redness:
 
 The 8 `startup_failure` runs today all fell inside 19:11–19:24Z on 2026-12-07 — one runner event, not
 eight bugs. Grouping by timestamp before filing is the difference between one incident and eight.
+
+## Long-term log archival (auto, beats the 90-day expiry)
+
+GitHub deletes run logs ~90 days after a run. We archive every completed run so
+evidence never expires:
+
+- **Collected already (manual, 2026-12-09):** full gx10 tracker archive pulled
+  into the corpus — 3,729 job logs + 417 run JSON + 442 workflow.yml across
+  442 workflow folders (`runs/<workflow>/logs/`).
+- **Going forward (proposed):** `archive-run-logs-to-corpus.yml` in the target
+  repo — hourly cron sweep of recent completed runs, downloads each run's logs
+  zip via the API, commits into `GHACTIONS/eltonaguiar/findtorontoevents_antigravity.ca/runs/_archived/`.
+  Requires `CORPUS_TOKEN` secret (a PAT with write access to GHACTIONS) for the
+  cross-repo push; without it, logs fall back to a 14-day GHA artifact. The file
+  is drafted but not yet enabled (needs the secret + a push to the target repo).
+- **Cloud option:** `timorthi/export-workflow-logs` (S3/Azure/GCS) is the
+  equivalent action-style exporter if cloud creds are ever added — same
+  `workflow_run` trigger, same download API, destination differs.
+- **Why not workflow_run-only?** GitHub's `workflow_run.workflows` list does not
+  accept wildcards; enumerating 442 names is unmaintainable. The cron sweep is
+  trigger-agnostic and covers schedule/push/PR/dispatch runs alike.
