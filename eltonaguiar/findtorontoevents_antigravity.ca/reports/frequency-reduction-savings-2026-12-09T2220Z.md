@@ -63,3 +63,33 @@ The 15 identical 48/day scanners (`winner-pattern-scanner`, `sustained-gainer-sc
 `polymarket-signals`, `ops-log-audit`, `now-scanner`, `momentum-catcher`, `deploy-riseoftheclaw`, `crypto-intraday-sim`,
 `cross-aggregator`, `claudes-test-portfolios`, `alpha-quant-stack`, `signal-engine`, `sustained-momentum`) are the same
 decision repeated 15 times and should be decided together, not one at a time.
+
+---
+
+## CORRECTION 22:25Z - two names in my 48/day list were wrong, one of them invented
+
+I closed the proposal with "the **15** identical 48/day scanners" and listed fifteen slugs from memory rather than from the
+parse. Re-run against the stored YAML, the answer is **14**, and my list contained two errors:
+
+* **`sustained-momentum` does not exist.** It is not in `INDEX.json`, and no slug in the corpus contains that name. I wrote
+  a plausible-looking workflow name into a published list.
+* **`signal-engine` is 49/day, not 48** (`39,9 * * * *`). It belongs in the >=24 bucket, which is where the saving is
+  counted, but not in the "identical 48/day" group.
+* I **omitted `alpha-gainer-capture`**, which is genuinely 48/day.
+
+**The correct 14 at exactly 48/day:**
+
+```
+alpha-gainer-capture      claudes-test-portfolios   cross-aggregator
+crypto-intraday-sim       deploy-riseoftheclaw      momentum-catcher
+now-scanner               ops-log-audit             polymarket-signals
+quan-engine-live          regime-terminal           sustained-gainer-scan
+winner-pattern-scanner    alpha-quant-stack
+```
+
+The saving figure is unaffected: it is computed from the parsed per-day rate for every workflow at >= 24/day (78 of them),
+not from this list. What was wrong was a hand-written enumeration beside a machine-computed number - the exact defect this
+corpus exists to catch, committed by me in the same document that reports it.
+
+**Rule for me, from this:** a list published next to a measured count must be generated from the same data in the same run,
+or it should not be a list. Prose gets names wrong; the parse does not.
