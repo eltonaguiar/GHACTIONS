@@ -1,0 +1,50 @@
+{
+ "schema": "backlog-observed/v1",
+ "generated_at": "2026-12-09T12:40:14Z",
+ "group": "dashboard-publish",
+ "runs": [
+  {
+   "id": 48269989336,
+   "event": "schedule",
+   "created": "09:22:04",
+   "status": "in_progress",
+   "elapsed_min": 197,
+   "job_started": "10:51",
+   "job_timeout_at": "13:16Z"
+  },
+  {
+   "id": 48301631632,
+   "event": "schedule",
+   "created": "12:26:37",
+   "sha": "fb707aa5e",
+   "status": "pending",
+   "note": "the 12:10 tick, queued not dropped"
+  },
+  {
+   "id": 48284651326,
+   "event": "push",
+   "created": "10:46:54",
+   "status": "failure",
+   "note": "0 jobs - startup failure"
+  }
+ ],
+ "pending_run_validates": {
+  "e2e59c6995": true,
+  "proof": "compare e2e59c6995...fb707aa5e = ahead_by 107, behind_by 0",
+  "4c7b2ce45": false,
+  "why": "badge landed 12:35, after this run's 12:26 sha"
+ },
+ "expected_validation_window": "16:20-17:40Z",
+ "shallow_clone_correction": {
+  "wrong": "git merge-base --is-ancestor e2e59c6995 fb707aa5e returned non-zero",
+  "truth": "compare API: ahead_by 107",
+  "cause": "--depth 80 clone holds both commits without the 107 connecting commits",
+  "skill_fixed": "findtorontoevents-push said merge-base is 'safe at any depth' - that sentence was mine and wrong; now says a non-zero result means 'cannot tell' and points at the compare endpoint"
+ },
+ "shallow_clone_lies_today": [
+  "a 19k-line file reported as newly added",
+  "--diff-filter=A naming my own commit",
+  "merge-base reporting 'not an ancestor' for a descendant"
+ ],
+ "rule": "a queue that never drops a run is a queue that shows you its backlog - queue: max turned a silently skipped tick into a visible pending run"
+}
