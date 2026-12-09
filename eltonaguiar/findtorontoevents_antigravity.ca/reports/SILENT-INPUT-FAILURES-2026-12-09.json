@@ -1,0 +1,56 @@
+{
+  "task": "t_83bd24c8",
+  "date": "2026-12-09",
+  "main_sha": "db046a7bc36",
+  "local_branch": "fix/silent-failure-dispositions-20261209",
+  "local_commit": "9dc36de2161",
+  "workflows": {
+    "mysql-trading-sync.yml": {
+      "run": 48307218154,
+      "head": "ecd1f7bc",
+      "conclusion": "success",
+      "declared_sources": 151,
+      "missing_files_at_run_sha": 36,
+      "missing_active": 29,
+      "missing_closed": 7,
+      "disposition": "fail-loud on all-inputs-missing + ::warning summary",
+      "verified": "sync() rc=1 with ::error (2 ghost sources, 4 missing files)",
+      "subfinding_gitignored_of_missing": 7,
+      "missing_not_committed": 29
+    },
+    "dashboard-pick-trader.yml": {
+      "run": 48305302694,
+      "head": "fe706f44",
+      "conclusion": "success",
+      "existing_python_guard": "dashboard_pick_trader.py L145-148 ::error + SystemExit(1)",
+      "disposition": "fail at curl (::error+exit 1) + test -s",
+      "verified": "bash -n OK; payload HTTP 200, 41101789 bytes, Last-Modified 2026-12-09T13:34:54Z"
+    },
+    "forward-signal-scanner.yml": {
+      "run": 48305852016,
+      "head": "dfdb8600",
+      "conclusion": "success",
+      "registry_entries": 181,
+      "registry_files_missing": 15,
+      "missing_by_dir": {
+        "incubator/agents/claude_code_01": 11,
+        "baby_strategies": 4
+      },
+      "disposition": "name every skip + ::warning summary + 0-loaded is fatal",
+      "verified": "SystemExit 1 when loaded==0; warning names class+path"
+    }
+  },
+  "checks": {
+    "py_compile": "COMPILE_OK",
+    "yaml_parse": "3/3 OK",
+    "bash_n": "OK",
+    "masking_lint": {
+      "coe_workflows": 71,
+      "silent": 29,
+      "baselined": 29,
+      "new": 0
+    }
+  },
+  "not_pushed": true,
+  "patch": "t83bd24c8-silent-input-failures.patch"
+}

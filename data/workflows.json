@@ -6,8 +6,8 @@
  },
  "counts": {
   "dispatch": 44,
-  "main": 38,
-  "residue": 21,
+  "main": 42,
+  "residue": 30,
   "scheduled": 341
  },
  "derived_from": "WORKFLOWS/*/meta.json",
@@ -15,7 +15,7 @@
   "pull_request": 25,
   "push": 10,
   "schedule": 348,
-  "unknown": 2,
+  "unknown": 15,
   "workflow_call": 3,
   "workflow_dispatch": 52,
   "workflow_run": 4
@@ -25,15 +25,13 @@
   "Q2": 108,
   "Q3": 15,
   "Q4": 251,
-  "Q?": 65
+  "Q?": 78
  },
- "refresh_source": "gh api actions/workflows + per-workflow latest run",
- "refreshed_at": "2026-12-09T13:59:17+00:00",
  "repo": "eltonaguiar/findtorontoevents_antigravity.ca",
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "BY_DESIGN": 19,
+  "BY_DESIGN": 32,
   "GREEN_VERIFIED": 402,
   "NEVER_RAN": 10,
   "PROVISIONAL_GREEN": 2,
@@ -55,10 +53,10 @@
    "event_type": "schedule",
    "file": "2hour_challenge.yml",
    "last_completed_run": {
-    "at": "2026-12-09T09:29:07Z",
+    "at": "2026-12-09T12:24:07Z",
     "branch": "main",
     "conclusion": null,
-    "id": 48271176937
+    "id": 48301182003
    },
    "path": ".github/workflows/2hour_challenge.yml",
    "priority_quadrant": "Q4",
@@ -307,7 +305,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "residue",
@@ -390,7 +388,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -454,7 +452,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "residue",
@@ -972,10 +970,10 @@
    "event_type": "schedule",
    "file": "audit-dashboard.yml",
    "last_completed_run": {
-    "at": "2026-12-09T09:22:05Z",
+    "at": "2026-12-09T12:42:42Z",
     "branch": "main",
     "conclusion": null,
-    "id": 48269989336
+    "id": 48301631632
    },
    "path": ".github/workflows/audit-dashboard.yml",
    "priority_quadrant": "Q3",
@@ -1616,7 +1614,7 @@
    ],
    "verdict": "SILENT_FAILURE",
    "verdict_note": "green run but results never persist: sweep JSON 404 on main (gitignored staging, git add masked || true); run 45782875832 'Passed 130/869' but no commit",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "dispatch",
@@ -1641,7 +1639,7 @@
    ],
    "verdict": "SILENT_FAILURE",
    "verdict_note": "gh jobs: mass-backtest-babies=success, steps_failed=0 gh log 2610 lines, ##[error]=0 exit-fail=0 traceback=0 gh full log 2610 lines (tracker local log truncated to 8 lines): [20/220] baby_strategies/backtest_vpcr ERROR: Import error: No module named 'yfinance' (log:340; also :2207,:2208 yfinance, :2",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "residue",
@@ -2103,7 +2101,6 @@
    "reviewed_at": "2026-12-09",
    "shard": 4,
    "slug": "ci-tests",
-   "trigger_note": "Corrected 2026-12-09: recorded as pull_request/push/workflow_dispatch with crons 0 while the stored WORKFLOWS/ci-tests/latest/workflow.yml carries 'on: schedule: cron: 17 */4 * * *'. Found by tools/check_trigger_consistency.py.",
    "triggers": [
     "pull_request",
     "push",
@@ -2304,7 +2301,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "runs green-with-warning; PERM_MANAGE_MESSAGES=false on #freshpicks -> OWNER_ACTION_REQUIRED (P1) still open for Discord grant.",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "dispatch",
@@ -2329,7 +2326,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "local log 327 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: send-closed-picks=success 2x 'No module named numpy' hits are echoed script comments (historical run#6 note), not executed errors; actual markers 0.",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -2554,6 +2551,24 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "in-parent batch review",
+   "workflow_state": "active"
+  },
+  {
+   "category": "main",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "unknown",
+   "file": "copilot",
+   "last_completed_run": null,
+   "path": "(github-managed)",
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-09",
+   "shard": null,
+   "slug": "copilot",
+   "triggers": [],
+   "verdict": "BY_DESIGN",
+   "verdict_note": "GitHub-managed workflow: created by the platform (Copilot / Dependabot / Pages / dependency graph), never a YAML file in this repository. Listed so the inventory reconciles with /actions/workflows; there is no job code to extract and nothing to review.",
    "workflow_state": "active"
   },
   {
@@ -3342,7 +3357,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -3407,6 +3422,24 @@
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "runs green; real side effect verified (blocks new hardcoded DB passwords via DB_PASSWORDS_JSON secret). run 48220419955 success, scan of PR #1726 found no new DB password literals.",
    "workflow_state": "active"
+  },
+  {
+   "category": "residue",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "unknown",
+   "file": "db-secret-scan.yml",
+   "last_completed_run": null,
+   "path": ".github/workflows/db-secret-scan.yml",
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-09",
+   "shard": null,
+   "slug": "db-secret-scan",
+   "triggers": [],
+   "verdict": "BY_DESIGN",
+   "verdict_note": "Dark workflow: present in /actions/workflows with this state, but no YAML on main - it lives on a side branch or was deleted from the default branch while remaining registered. Added 2026-12-09 so the corpus counts reconcile with the live API (which listed 434 workflows against 421 corpus rows).",
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -3539,6 +3572,24 @@
   {
    "category": "main",
    "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "unknown",
+   "file": "dependabot-updates",
+   "last_completed_run": null,
+   "path": "(github-managed)",
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-09",
+   "shard": null,
+   "slug": "dependabot-updates",
+   "triggers": [],
+   "verdict": "BY_DESIGN",
+   "verdict_note": "GitHub-managed workflow: created by the platform (Copilot / Dependabot / Pages / dependency graph), never a YAML file in this repository. Listed so the inventory reconciles with /actions/workflows; there is no job code to extract and nothing to review.",
+   "workflow_state": "active"
+  },
+  {
+   "category": "main",
+   "claimed_by": null,
    "cost": {
     "avg_minutes_per_run": 1.0,
     "failure_pct": 0.0,
@@ -3625,7 +3676,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "main",
@@ -3683,7 +3734,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "dispatch",
@@ -3708,7 +3759,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "main",
@@ -3934,7 +3985,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "local log 345 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: deploy=success First-pass error hits were echoed script lines (failed=0/::error:: template), actual markers 0.",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "dispatch",
@@ -3965,7 +4016,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "dispatch",
@@ -3990,7 +4041,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "dispatch",
@@ -4015,7 +4066,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "residue",
@@ -4200,7 +4251,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "gh jobs: selftest=success, steps_failed=0 gh jobs fallback: selftest success. Echoed ::error:: script templates only, actual markers 0. NOTE gh workflow state now=deleted (INDEX said disabled_manually) - run itself verified clean.",
-   "workflow_state": "disabled_manually"
+   "workflow_state": "not_in_api"
   },
   {
    "category": "scheduled",
@@ -4344,10 +4395,10 @@
    "event_type": "schedule",
    "file": "dxy-state-update.yml",
    "last_completed_run": {
-    "at": "2026-12-08T13:58:41Z",
+    "at": "2026-12-09T13:56:08Z",
     "branch": "main",
-    "conclusion": "success",
-    "id": 48075614417
+    "conclusion": null,
+    "id": 48317849038
    },
    "path": ".github/workflows/dxy-state-update.yml",
    "priority_quadrant": "Q4",
@@ -4834,7 +4885,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "gh jobs: scan=success, steps_failed=0 gh log 361 lines, ##[error]=0 exit-fail=0 traceback=0 gh log fallback (tracker local log truncated to 8 lines): full log 361 lines fatal markers 0. disabled_manually.",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "residue",
@@ -5037,7 +5088,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "local log 268 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: refresh=success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -5126,7 +5177,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -5142,10 +5193,10 @@
    "event_type": "schedule",
    "file": "forex-agent.yml",
    "last_completed_run": {
-    "at": "2026-12-09T08:35:47Z",
+    "at": "2026-12-09T13:53:00Z",
     "branch": "main",
-    "conclusion": "success",
-    "id": 48262100763
+    "conclusion": null,
+    "id": 48313454933
    },
    "path": ".github/workflows/forex-agent.yml",
    "priority_quadrant": "Q4",
@@ -5617,10 +5668,10 @@
    "event_type": "schedule",
    "file": "fx-cost-overlap.yml",
    "last_completed_run": {
-    "at": "2026-12-08T16:08:27Z",
+    "at": "2026-12-09T13:49:59Z",
     "branch": "main",
-    "conclusion": "success",
-    "id": 48100804769
+    "conclusion": null,
+    "id": 48316684869
    },
    "path": ".github/workflows/fx-cost-overlap.yml",
    "priority_quadrant": "Q4",
@@ -7323,7 +7374,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "Post-merge verified after PR #1672 + #1724; latest run 48221271100 succeeded",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -7484,6 +7535,24 @@
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "in-parent batch review",
    "workflow_state": "active"
+  },
+  {
+   "category": "residue",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "unknown",
+   "file": "mermaid-test-deploy.yml",
+   "last_completed_run": null,
+   "path": ".github/workflows/mermaid-test-deploy.yml",
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-09",
+   "shard": null,
+   "slug": "mermaid-test-deploy",
+   "triggers": [],
+   "verdict": "BY_DESIGN",
+   "verdict_note": "Dark workflow: present in /actions/workflows with this state, but no YAML on main - it lives on a side branch or was deleted from the default branch while remaining registered. Added 2026-12-09 so the corpus counts reconcile with the live API (which listed 434 workflows against 421 corpus rows).",
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -8552,7 +8621,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -8747,6 +8816,24 @@
    "workflow_state": "active"
   },
   {
+   "category": "residue",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "unknown",
+   "file": "ops-arm64-fleet-validation.yml",
+   "last_completed_run": null,
+   "path": ".github/workflows/ops-arm64-fleet-validation.yml",
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-09",
+   "shard": null,
+   "slug": "ops-arm64-fleet-validation",
+   "triggers": [],
+   "verdict": "BY_DESIGN",
+   "verdict_note": "Dark workflow: present in /actions/workflows with this state, but no YAML on main - it lives on a side branch or was deleted from the default branch while remaining registered. Added 2026-12-09 so the corpus counts reconcile with the live API (which listed 434 workflows against 421 corpus rows).",
+   "workflow_state": "disabled_manually"
+  },
+  {
    "category": "dispatch",
    "claimed_by": null,
    "cost": null,
@@ -8922,6 +9009,78 @@
    "workflow_state": "active"
   },
   {
+   "category": "residue",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "unknown",
+   "file": "ops-laptop-ssh-setup.yml",
+   "last_completed_run": null,
+   "path": ".github/workflows/ops-laptop-ssh-setup.yml",
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-09",
+   "shard": null,
+   "slug": "ops-laptop-ssh-setup",
+   "triggers": [],
+   "verdict": "BY_DESIGN",
+   "verdict_note": "Dark workflow: present in /actions/workflows with this state, but no YAML on main - it lives on a side branch or was deleted from the default branch while remaining registered. Added 2026-12-09 so the corpus counts reconcile with the live API (which listed 434 workflows against 421 corpus rows).",
+   "workflow_state": "disabled_manually"
+  },
+  {
+   "category": "residue",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "unknown",
+   "file": "ops-laptop-ssh-tunnel.yml",
+   "last_completed_run": null,
+   "path": ".github/workflows/ops-laptop-ssh-tunnel.yml",
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-09",
+   "shard": null,
+   "slug": "ops-laptop-ssh-tunnel",
+   "triggers": [],
+   "verdict": "BY_DESIGN",
+   "verdict_note": "Dark workflow: present in /actions/workflows with this state, but no YAML on main - it lives on a side branch or was deleted from the default branch while remaining registered. Added 2026-12-09 so the corpus counts reconcile with the live API (which listed 434 workflows against 421 corpus rows).",
+   "workflow_state": "disabled_manually"
+  },
+  {
+   "category": "residue",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "unknown",
+   "file": "ops-laptop-wsl-addkey.yml",
+   "last_completed_run": null,
+   "path": ".github/workflows/ops-laptop-wsl-addkey.yml",
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-09",
+   "shard": null,
+   "slug": "ops-laptop-wsl-addkey",
+   "triggers": [],
+   "verdict": "BY_DESIGN",
+   "verdict_note": "Dark workflow: present in /actions/workflows with this state, but no YAML on main - it lives on a side branch or was deleted from the default branch while remaining registered. Added 2026-12-09 so the corpus counts reconcile with the live API (which listed 434 workflows against 421 corpus rows).",
+   "workflow_state": "disabled_manually"
+  },
+  {
+   "category": "residue",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "unknown",
+   "file": "ops-laptop-wsl-probe.yml",
+   "last_completed_run": null,
+   "path": ".github/workflows/ops-laptop-wsl-probe.yml",
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-09",
+   "shard": null,
+   "slug": "ops-laptop-wsl-probe",
+   "triggers": [],
+   "verdict": "BY_DESIGN",
+   "verdict_note": "Dark workflow: present in /actions/workflows with this state, but no YAML on main - it lives on a side branch or was deleted from the default branch while remaining registered. Added 2026-12-09 so the corpus counts reconcile with the live API (which listed 434 workflows against 421 corpus rows).",
+   "workflow_state": "disabled_manually"
+  },
+  {
    "category": "scheduled",
    "claimed_by": null,
    "cost": {
@@ -9048,6 +9207,24 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
+   "workflow_state": "active"
+  },
+  {
+   "category": "main",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "unknown",
+   "file": "pages-build-deployment",
+   "last_completed_run": null,
+   "path": "(github-managed)",
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-09",
+   "shard": null,
+   "slug": "pages-build-deployment",
+   "triggers": [],
+   "verdict": "BY_DESIGN",
+   "verdict_note": "GitHub-managed workflow: created by the platform (Copilot / Dependabot / Pages / dependency graph), never a YAML file in this repository. Listed so the inventory reconciles with /actions/workflows; there is no job code to extract and nothing to review.",
    "workflow_state": "active"
   },
   {
@@ -9422,7 +9599,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "residue",
@@ -9607,7 +9784,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -9633,7 +9810,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -9691,7 +9868,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "local log 360 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: emit=success Log line 'rows appended: 25100 failed: 0' is success data.",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -10235,6 +10412,42 @@
    "workflow_state": "active"
   },
   {
+   "category": "residue",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "unknown",
+   "file": "queue-probe-max.yml",
+   "last_completed_run": null,
+   "path": ".github/workflows/queue-probe-max.yml",
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-09",
+   "shard": null,
+   "slug": "queue-probe-max",
+   "triggers": [],
+   "verdict": "BY_DESIGN",
+   "verdict_note": "Dark workflow: present in /actions/workflows with this state, but no YAML on main - it lives on a side branch or was deleted from the default branch while remaining registered. Added 2026-12-09 so the corpus counts reconcile with the live API (which listed 434 workflows against 421 corpus rows).",
+   "workflow_state": "disabled_manually"
+  },
+  {
+   "category": "residue",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "unknown",
+   "file": "queue-probe-single.yml",
+   "last_completed_run": null,
+   "path": ".github/workflows/queue-probe-single.yml",
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-09",
+   "shard": null,
+   "slug": "queue-probe-single",
+   "triggers": [],
+   "verdict": "BY_DESIGN",
+   "verdict_note": "Dark workflow: present in /actions/workflows with this state, but no YAML on main - it lives on a side branch or was deleted from the default branch while remaining registered. Added 2026-12-09 so the corpus counts reconcile with the live API (which listed 434 workflows against 421 corpus rows).",
+   "workflow_state": "disabled_manually"
+  },
+  {
    "category": "dispatch",
    "claimed_by": null,
    "cost": {
@@ -10352,7 +10565,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -10601,7 +10814,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "dispatch",
@@ -10626,7 +10839,7 @@
    ],
    "verdict": "NEVER_RAN",
    "verdict_note": "no runs in window",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -11102,7 +11315,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -11640,7 +11853,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "dispatch",
@@ -11665,7 +11878,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "dispatch",
@@ -11690,7 +11903,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "dispatch",
@@ -11715,7 +11928,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "main",
@@ -11741,7 +11954,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -12527,7 +12740,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -12623,7 +12836,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "scheduled",
@@ -13162,6 +13375,24 @@
    "workflow_state": "active"
   },
   {
+   "category": "main",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "unknown",
+   "file": "update-graph",
+   "last_completed_run": null,
+   "path": "(github-managed)",
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-09",
+   "shard": null,
+   "slug": "update-graph",
+   "triggers": [],
+   "verdict": "BY_DESIGN",
+   "verdict_note": "GitHub-managed workflow: created by the platform (Copilot / Dependabot / Pages / dependency graph), never a YAML file in this repository. Listed so the inventory reconciles with /actions/workflows; there is no job code to extract and nothing to review.",
+   "workflow_state": "active"
+  },
+  {
    "category": "scheduled",
    "claimed_by": null,
    "cost": {
@@ -13695,7 +13926,7 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "local log 396 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: backfill=success Hits are echoed comments about a historical bad arg (audit_won_picks_auto.py: unrecognized arguments: false), actual markers 0.",
-   "workflow_state": "disabled"
+   "workflow_state": "disabled_manually"
   },
   {
    "category": "main",

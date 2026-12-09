@@ -152,7 +152,7 @@ def main():
     if a.bake:
         for i, v in want.items():
             html = element_re(i).sub(lambda m, v=v: m.group(1) + v + m.group(3), html, count=1)
-        open(page, "w", encoding="utf-8", newline="\r\n").write(html)
+        open(page, "w", encoding="utf-8", newline="").write(html)   # preserve existing line endings verbatim
         print(f"baked {len(want)} literals into index.html")
         return 0
     if a.check:

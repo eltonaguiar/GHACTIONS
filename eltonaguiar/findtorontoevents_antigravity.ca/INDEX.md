@@ -1,13 +1,13 @@
 # eltonaguiar/findtorontoevents_antigravity.ca - workflow index
 
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
-Derived from `WORKFLOWS/*/meta.json` | 444 workflows | 8 shards
+Derived from `WORKFLOWS/*/meta.json` | 457 workflows | 9 shards
 
-Verdicts: BY_DESIGN=19, GREEN_VERIFIED=402, NEVER_RAN=10, PROVISIONAL_GREEN=2, RED=1, SILENT_FAILURE=10
+Verdicts: BY_DESIGN=32, GREEN_VERIFIED=402, NEVER_RAN=10, PROVISIONAL_GREEN=2, RED=1, SILENT_FAILURE=10
 
-Quadrants: Q1=5, Q2=108, Q3=15, Q4=251, Q?=65 - Q1 = failure>=10% and runs>=100 (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data
+Quadrants: Q1=5, Q2=108, Q3=15, Q4=251, Q?=78 - Q1 = failure>=10% and runs>=100 (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data
 
-Events: schedule=348, workflow_dispatch=52, pull_request=25, push=10, workflow_run=4, workflow_call=3, unknown=2
+Events: schedule=348, workflow_dispatch=52, pull_request=25, unknown=15, push=10, workflow_run=4, workflow_call=3
 
 Cost (usage export): **156,398 minutes**, **11,686 wasted on failures**, 378 workflows with cost data.
 
@@ -359,11 +359,15 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `winner-pattern-scanner` | 5 | 777 | 0 | 48317393593 | - |
 | PROVISIONAL_GREEN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | - |
 
-## main (38)
+## main (42)
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | claim |
 |---|---|---|---|---|---|---|---|---|
 | RED | Q4 | push | `torontoevent-deploy-live-monitor` | 0 | 2 | 0 | 48316999202 | - |
+| BY_DESIGN | Q? | unknown | `copilot` | None | - | - | - | - |
+| BY_DESIGN | Q? | unknown | `dependabot-updates` | None | - | - | - | - |
+| BY_DESIGN | Q? | unknown | `pages-build-deployment` | None | - | - | - | - |
+| BY_DESIGN | Q? | unknown | `update-graph` | None | - | - | - | - |
 | GREEN_VERIFIED | Q1 | pull_request | `ci-tests` | 4 | 14,106 | 8,567 | 48313439889 | - |
 | GREEN_VERIFIED | Q1 | pull_request | `workflow-lint` | 4 | 818 | 126 | 48316999222 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `protected-path-guard` | 0 | 1,102 | 48 | 48316193885 | - |
@@ -451,7 +455,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `test-fast` | 6 | - | - | 45783502986 | - |
 | GREEN_VERIFIED | Q4 | workflow_dispatch | `won-pnl-contradiction-backfill` | 1 | 2 | 0 | 47817781673 | - |
 
-## residue (21)
+## residue (30)
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | claim |
 |---|---|---|---|---|---|---|---|---|
@@ -464,15 +468,24 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | workflow_dispatch | `ai-leaderboard-refresh-2` | 4 | - | - | - | - |
 | BY_DESIGN | Q? | schedule | `alpha-engine-bond` | 6 | - | - | - | - |
 | BY_DESIGN | Q? | schedule | `alpha-suite-daily-refresh` | 6 | - | - | - | - |
+| BY_DESIGN | Q? | unknown | `db-secret-scan` | None | - | - | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `fast-stocks-competition-2` | 4 | - | - | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `fast-variants-master` | 3 | - | - | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `forward-test-daily` | 0 | - | - | - | - |
+| BY_DESIGN | Q? | unknown | `mermaid-test-deploy` | None | - | - | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `ml-battleground-a` | 5 | - | - | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `ml-battleground-abc-pilots` | 1 | - | - | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `ml-battleground-b` | 0 | - | - | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `ml-battleground-c` | 5 | - | - | - | - |
 | BY_DESIGN | Q? | unknown | `ml-gatekeeper-ab-bootstrap` | 2 | - | - | - | - |
 | BY_DESIGN | Q? | unknown | `mysql-q001-sync` | 7 | - | - | - | - |
+| BY_DESIGN | Q? | unknown | `ops-arm64-fleet-validation` | None | - | - | - | - |
+| BY_DESIGN | Q? | unknown | `ops-laptop-ssh-setup` | None | - | - | - | - |
+| BY_DESIGN | Q? | unknown | `ops-laptop-ssh-tunnel` | None | - | - | - | - |
+| BY_DESIGN | Q? | unknown | `ops-laptop-wsl-addkey` | None | - | - | - | - |
+| BY_DESIGN | Q? | unknown | `ops-laptop-wsl-probe` | None | - | - | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `paper-trading` | 1 | - | - | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `pick-flow-snapshot-fast-2` | 0 | - | - | - | - |
+| BY_DESIGN | Q? | unknown | `queue-probe-max` | None | - | - | - | - |
+| BY_DESIGN | Q? | unknown | `queue-probe-single` | None | - | - | - | - |
 | BY_DESIGN | Q? | schedule | `torontoevent-backtest-and-deploy-roocode` | 4 | - | - | - | - |

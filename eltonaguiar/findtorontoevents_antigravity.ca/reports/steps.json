@@ -1,0 +1,402 @@
+[
+ {
+  "wf": "backtest-and-deploy.yml",
+  "job": "backtest",
+  "step": "Deploy dashboard to FTP",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "backtest-and-deploy.yml",
+  "job": "backtest",
+  "step": "Deploy updates page",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-alpha-dashboard.yml",
+  "job": "deploy",
+  "step": "Verify required FTP secrets are present",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-alpha-dashboard.yml",
+  "job": "deploy",
+  "step": "Deploy to findtorontoevents.ca (50webs) via FTP",
+  "coe": true,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-alpha-dashboard.yml",
+  "job": "deploy",
+  "step": "Deploy to torontoevent.net via FTP",
+  "coe": true,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-battleground-ftp.yml",
+  "job": "deploy",
+  "step": "Deploy battleground to findtorontoevents.ca (50webs) via FTP",
+  "coe": null,
+  "retry": true,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-battleground-ftp.yml",
+  "job": "deploy",
+  "step": "Deploy battleground to torontoevent.net via FTP",
+  "coe": null,
+  "retry": true,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-battleground-ftp.yml",
+  "job": "deploy",
+  "step": "Verify URLs",
+  "coe": true,
+  "retry": false,
+  "has_secrets": false
+ },
+ {
+  "wf": "deploy-battleground-ftp.yml",
+  "job": "deploy",
+  "step": "Notify sandbox on failure",
+  "coe": null,
+  "retry": false,
+  "has_secrets": false
+ },
+ {
+  "wf": "deploy-competition-to-site.yml",
+  "job": "deploy",
+  "step": "Bootstrap claudes_test state files",
+  "coe": null,
+  "retry": false,
+  "has_secrets": false
+ },
+ {
+  "wf": "deploy-competition-to-site.yml",
+  "job": "deploy",
+  "step": "Deploy competition files to live site via FTP",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-competition-to-site.yml",
+  "job": "deploy",
+  "step": "Mirror to tdotevent.ca via FTP",
+  "coe": true,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-fc-api-env-godaddy.yml",
+  "job": "deploy-env",
+  "step": "Install lftp",
+  "coe": null,
+  "retry": false,
+  "has_secrets": false
+ },
+ {
+  "wf": "deploy-fc-api-env-godaddy.yml",
+  "job": "deploy-env",
+  "step": "Build and upload fc/api/.env to GoDaddy",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-fc-api-hotfix.yml",
+  "job": "deploy",
+  "step": "Deploy to findtorontoevents.ca (50webs)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-fc-api-hotfix.yml",
+  "job": "deploy",
+  "step": "Deploy to torontoevent.net (GoDaddy)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-fc-frontend.yml",
+  "job": "deploy",
+  "step": "Deploy to torontoevent.net (GoDaddy)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-fc-frontend.yml",
+  "job": "deploy",
+  "step": "Deploy to findtorontoevents.ca (50webs)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-findcryptopairs-ftp.yml",
+  "job": "deploy",
+  "step": "Deploy findcryptopairs to findtorontoevents.ca (50webs) via FTP",
+  "coe": null,
+  "retry": true,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-findcryptopairs-ftp.yml",
+  "job": "deploy",
+  "step": "Deploy findcryptopairs to torontoevent.net via FTP",
+  "coe": null,
+  "retry": true,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-friendtracker.yml",
+  "job": "deploy",
+  "step": "Deploy to torontoevent.net (GoDaddy)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-friendtracker.yml",
+  "job": "deploy",
+  "step": "Deploy to findtorontoevents.ca (50webs)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-friendtracker.yml",
+  "job": "deploy",
+  "step": "Deploy ft_*.php API files to findtorontoevents.ca",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-friendtracker.yml",
+  "job": "deploy",
+  "step": "Deploy ft_*.php API files to torontoevent.net",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-fte-events-json.yml",
+  "job": "deploy",
+  "step": "Upload next/events.json to findtorontoevents.ca (50webs FTP)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-fte-events-json.yml",
+  "job": "deploy",
+  "step": "Upload last_update.json (if present)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-fte-events-json.yml",
+  "job": "deploy",
+  "step": "Upload metadata.json (homepage Last updated header)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-fte-index.yml",
+  "job": "deploy",
+  "step": "Validate site payload before FTP upload",
+  "coe": null,
+  "retry": false,
+  "has_secrets": false
+ },
+ {
+  "wf": "deploy-fte-index.yml",
+  "job": "deploy",
+  "step": "Upload core site files to findtorontoevents.ca (50webs FTP)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-fte-integrations.yml",
+  "job": "deploy",
+  "step": "Upload integrations page to findtorontoevents.ca (50webs FTP)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-movies-status-oracle.yml",
+  "job": "deploy",
+  "step": "Upload log/api_status.php to findtorontoevents.ca (50webs)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-movies-status-oracle.yml",
+  "job": "deploy",
+  "step": "Upload log/api_status.php to torontoevent.net (GoDaddy)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-movieshows-all.yml",
+  "job": "deploy",
+  "step": "Deploy to findtorontoevents.ca (50webs FTP)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-movieshows-all.yml",
+  "job": "deploy",
+  "step": "Deploy to tdotevent.ca (50webs FTP)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-movieshows-all.yml",
+  "job": "deploy",
+  "step": "Deploy to torontoevent.net (GoDaddy FTP)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-movieshows2.yml",
+  "job": "deploy",
+  "step": "Publish to findtorontoevents.ca/movieshows2/api (50webs)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-movieshows3-hotfix.yml",
+  "job": "deploy",
+  "step": "Deploy MOVIESHOWS3 files to findtorontoevents.ca (50webs)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-movieshows3-hotfix.yml",
+  "job": "deploy",
+  "step": "Deploy MOVIESHOWS3 files to torontoevent.net (GoDaddy)",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "deploy-riseoftheclaw.yml",
+  "job": "deploy",
+  "step": "Prepare deployment directory",
+  "coe": null,
+  "retry": false,
+  "has_secrets": false
+ },
+ {
+  "wf": "deploy-riseoftheclaw.yml",
+  "job": "deploy",
+  "step": "Verify deployment",
+  "coe": null,
+  "retry": true,
+  "has_secrets": false
+ },
+ {
+  "wf": "deploy-riseoftheclaw.yml",
+  "job": "deploy",
+  "step": "Summary",
+  "coe": null,
+  "retry": false,
+  "has_secrets": false
+ },
+ {
+  "wf": "torontoevent-backtest-and-deploy.yml",
+  "job": "backtest",
+  "step": "Deploy dashboard to torontoevent.net via FTP",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "torontoevent-backtest-and-deploy.yml",
+  "job": "backtest",
+  "step": "Deploy Rise of the Claw to torontoevent.net via FTP",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "torontoevent-backtest-and-deploy.yml",
+  "job": "backtest",
+  "step": "Deploy updates page to torontoevent.net",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "torontoevent-deploy-competition.yml",
+  "job": "deploy",
+  "step": "Deploy competition files to torontoevent.net via FTP",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "torontoevent-deploy-live-monitor.yml",
+  "job": "deploy",
+  "step": "Write db_config.php with torontoevent.net credentials",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "torontoevent-deploy-live-monitor.yml",
+  "job": "deploy",
+  "step": "Deploy all live-monitor/api/ PHP files to torontoevent.net",
+  "coe": null,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "torontoevent-deploy-live-monitor.yml",
+  "job": "deploy",
+  "step": "Deploy live-monitor/api/ to findtorontoevents.ca (50webs)",
+  "coe": true,
+  "retry": false,
+  "has_secrets": true
+ },
+ {
+  "wf": "torontoevent-deploy-riseoftheclaw.yml",
+  "job": "deploy",
+  "step": "Deploy to torontoevent.net via FTP",
+  "coe": true,
+  "retry": true,
+  "has_secrets": true
+ },
+ {
+  "wf": "torontoevent-deploy-riseoftheclaw.yml",
+  "job": "deploy",
+  "step": "Deploy to findtorontoevents.ca (50webs) via FTP",
+  "coe": true,
+  "retry": false,
+  "has_secrets": true
+ }
+]
