@@ -74,7 +74,9 @@ def expected(root):
         _by = _c.defaultdict(list)
         try:
             _files = _cr.tracked_files(root, _repo)
-        except Exception:
+        except (Exception, SystemExit):
+            # tracked_files raises SystemExit (not an Exception) when the tree is not a git repo -
+            # which is exactly the --self-test copy in /tmp. Fall through to the filesystem scan.
             # --self-test runs against a copy without .git, where `git ls-files` cannot answer.
             # Fall back to the filesystem: same files, same slug key, no git required.
             _files = []
@@ -96,7 +98,7 @@ def expected(root):
             _texts = [open(os.path.join(_repo, _n), encoding="utf-8", errors="replace").read() for _n in _mds]
             if any(any(_v in _t for _v in _cr.VERDICTS) and _cr.QUOTE.search(_t) and _cr.RUNID.search(_t) for _t in _texts):
                 green_rubric = (green_rubric or 0) + 1
-    except Exception:
+    except (Exception, SystemExit):
         green_rubric = None
     qc = {}
     for r in rows:
