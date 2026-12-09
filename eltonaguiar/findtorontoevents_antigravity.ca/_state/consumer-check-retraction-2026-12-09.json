@@ -1,0 +1,91 @@
+{
+ "schema": "consumer-check-retraction/v1",
+ "generated_at": "2026-12-09T12:49:54Z",
+ "retracted": [
+  "quan_engine/data/market_analysis.json has 0 consumers",
+  "STOCKS/competition/.regime_cache.json has 0 consumers"
+ ],
+ "actual_consumers": {
+  "quan_engine/data/market_analysis.json": [
+   {
+    "path": "quan_engine/dashboard/index.html",
+    "lines": "426,1063",
+    "how": "runtime fetch of raw.githubusercontent URL"
+   },
+   {
+    "path": ".github/workflows/deploy-riseoftheclaw.yml",
+    "lines": "429",
+    "how": "copied into _site/ - published to the live site"
+   }
+  ],
+  "STOCKS/competition/.regime_cache.json": [
+   {
+    "path": "regime_terminal/index.html",
+    "lines": "798",
+    "how": "runtime fetch of raw.githubusercontent URL"
+   },
+   {
+    "path": "KIMI_RISEOFTHECLAW/ml_signal_ranker.py",
+    "lines": "224-225",
+    "how": "read as the regime source"
+   }
+  ]
+ },
+ "root_cause": {
+  "what": "sparse checkout",
+  "paths_held": [
+   ".github/workflows",
+   "tools",
+   "alpha_engine",
+   "audit_trail",
+   "audit_dashboard",
+   "copy_trader_intel",
+   "genome",
+   "tests"
+  ],
+  "paths_absent": [
+   "quan_engine",
+   "regime_terminal",
+   "KIMI_RISEOFTHECLAW",
+   "cross_aggregation",
+   "quant_lab",
+   "STOCKS"
+  ],
+  "failure_class": "a negative result from a partial view is not a negative result",
+  "other_instances_same_class": [
+   "shallow clone reported a file as newly created by me when it had 6 prior commits",
+   "git merge-base --is-ancestor returned non-zero for a proven ancestor-descendant pair"
+  ]
+ },
+ "search_noise": {
+  "query": "regime_cache",
+  "hits": 22,
+  "real_file_hits": 4,
+  "noise": "19 hits are a Python variable of the same name",
+  "fix": "search '\".regime_cache.json\"' - 6 hits, 4 real"
+ },
+ "surviving_finding": {
+  "tv_paper_positions_snapshot": {
+   "refs": 4,
+   "creators": 0,
+   "on_main": false,
+   "refs_detail": [
+    "tools/tv_paper_tpsl_audit.py reads",
+    "tv-paper-tpsl-watchdog.yml guards",
+    "AGENT_BUS.md documents it",
+    "docs inventory"
+   ],
+   "interpretation": "genuine handoff gap - documented expectation, absent artifact - not a broken workflow"
+  }
+ },
+ "unaffected": [
+  "eeec7d95f ::warning:: annotation fix"
+ ],
+ "corrected_verdict": "no zero-consumer cadence-cut candidates in the 48/day cohort - every output feeds a runtime dashboard fetch, a published page, or active_picks.json",
+ "frequency_argument_now_rests_on": "cost and queue contention (rho >= 1), not on unread output",
+ "rules": [
+  "a negative from a partial view is not a negative - say 'not found in the paths I hold'",
+  "grep filenames with extension and quotes - a bare stem matches variables",
+  "a consumer check that cannot see the consumers is worse than none"
+ ]
+}
