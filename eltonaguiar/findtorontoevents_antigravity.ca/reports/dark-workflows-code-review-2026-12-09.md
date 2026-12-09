@@ -46,3 +46,17 @@ registered in Actions but the YAML is gone — disable or delete them in the UI.
 6. Add the **Actions-with-no-YAML-on-main lint** so this cannot recur silently.
 
 Total: **2 keep/merge, 8 delete, 2 disable-or-delete.**
+
+## Actions taken (2026-12-09)
+
+- **Archived** the four `ops/laptop-ssh` workflows to
+  `GHACTIONS/archive/dark-workflows/ops-laptop-ssh/` with provenance and a warning not to
+  merge — public keys only, no secrets.
+- **Deleted** remote branch `probe/queue-ab-20261208` (throwaway A/B; 3 files, sleeps 180 s/run).
+- **Deleted** local branch `ops/laptop-ssh` (never pushed to origin; workflows archived first).
+- **Left** `swarmmethodquality-v4` in place. Its skills (`gha-runtime-qa`, `consult-webchat`,
+  `consult-multi`) already exist on `main`, so the only unique file is the stale
+  `mermaid-test-deploy.yml`. It is a 9,726-commit divergent branch, not a throwaway — deletion
+  should be a deliberate owner decision, not an automated one.
+- **Not deleted**: the two guard branches (`fix/family-trials-binding`,
+  `fix/workflow-pythonpath-v2`) — they hold the two keepers.
