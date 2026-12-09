@@ -1,48 +1,50 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "backup-verify",
- "file": "backup-verify.yml",
- "path": ".github/workflows/backup-verify.yml",
  "category": "scheduled",
- "shard": 1,
+ "claimed_by": null,
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/backup-verify/logs/",
+   "run_id": 45782858761
+  },
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/backup-verify/jobs_45782858761.json",
+   "run_id": 45782858761
+  },
+  "workflow_yml": {
+   "bytes": 12832,
+   "path": "WORKFLOWS/backup-verify/latest/workflow.yml",
+   "redacted": false,
+   "secret_redactions": 0,
+   "sha256": "bbed315c8f2fd2f7902c330e4b534c88c9d01d69d603bcccc018af963bf1f5a6",
+   "source_file": "backup-verify.yml"
+  }
+ },
+ "file": "backup-verify.yml",
  "kind": "active",
+ "last_completed_run": {
+  "at": "2026-11-26T08:24:47Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 45782858761
+ },
+ "last_reviewed_utc": "2026-12-09T12:50:00Z",
+ "path": ".github/workflows/backup-verify.yml",
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-09",
+ "reviewed_by": "opencode-gemini-4-neon",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 1,
+ "slug": "backup-verify",
  "triggers": [
   "schedule",
   "workflow_dispatch"
  ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 45782858761,
-  "conclusion": "success",
-  "at": "2026-11-26T08:24:47Z",
-  "branch": "main"
- },
- "verdict": "PROVISIONAL_GREEN",
- "verdict_note": "only workflow_dispatch runs (no schedule event despite cron)",
- "evidence": {
-  "log": {
-   "run_id": 45782858761,
-   "files": 1,
-   "path": "runs/backup-verify/logs/"
-  },
-  "run_json": {
-   "run_id": 45782858761,
-   "jobs": 1,
-   "path": "runs/backup-verify/jobs_45782858761.json"
-  },
-  "workflow_yml": {
-   "path": "WORKFLOWS/backup-verify/latest/workflow.yml",
-   "sha256": "bbed315c8f2fd2f7902c330e4b534c88c9d01d69d603bcccc018af963bf1f5a6",
-   "bytes": 12832,
-   "source_file": "backup-verify.yml",
-   "redacted": false,
-   "secret_redactions": 0
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-09",
- "event_type": "schedule",
- "priority_quadrant": "Q4",
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "local log 456 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: Backup Restore Verification=success findings: http_404 Only workflow_dispatch runs (no schedule event); finding http_404 is only the retry-exempt-status-codes config echo.",
  "workflow_state": "active"
 }

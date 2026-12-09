@@ -1,56 +1,58 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "won-pnl-contradiction-backfill",
- "file": "won-pnl-contradiction-backfill.yml",
- "path": ".github/workflows/won-pnl-contradiction-backfill.yml",
  "category": "dispatch",
- "shard": 1,
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 2.0,
+  "failure_pct": 0.0,
+  "minutes": 2.0,
+  "runs": 1,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 0,
+ "event_type": "workflow_dispatch",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/won-pnl-contradiction-backfill/logs/",
+   "run_id": 47817781673
+  },
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/won-pnl-contradiction-backfill/jobs_47817781673.json",
+   "run_id": 47817781673
+  },
+  "workflow_yml": {
+   "bytes": 2746,
+   "path": "WORKFLOWS/won-pnl-contradiction-backfill/latest/workflow.yml",
+   "redacted": false,
+   "secret_redactions": 0,
+   "sha256": "0e11c3befc67c41eeb206bfa640013a0f7d97a91583bd860532e7c010f68f450",
+   "source_file": "won-pnl-contradiction-backfill.yml"
+  }
+ },
+ "file": "won-pnl-contradiction-backfill.yml",
  "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-07T12:14:57Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 47817781673
+ },
+ "last_reviewed_utc": "2026-12-09T12:50:00Z",
+ "path": ".github/workflows/won-pnl-contradiction-backfill.yml",
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-09",
+ "reviewed_by": "opencode-gemini-4-neon",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 1,
+ "slug": "won-pnl-contradiction-backfill",
  "triggers": [
   "workflow_dispatch"
  ],
- "crons": 0,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 47817781673,
-  "conclusion": "success",
-  "at": "2026-12-07T12:13:10Z",
-  "branch": "main"
- },
- "verdict": "PROVISIONAL_GREEN",
- "verdict_note": "recent window contains failures; pending log re-check",
- "evidence": {
-  "log": {
-   "run_id": 47817781673,
-   "files": 1,
-   "path": "runs/won-pnl-contradiction-backfill/logs/"
-  },
-  "run_json": {
-   "run_id": 47817781673,
-   "jobs": 1,
-   "path": "runs/won-pnl-contradiction-backfill/jobs_47817781673.json"
-  },
-  "workflow_yml": {
-   "path": "WORKFLOWS/won-pnl-contradiction-backfill/latest/workflow.yml",
-   "sha256": "0e11c3befc67c41eeb206bfa640013a0f7d97a91583bd860532e7c010f68f450",
-   "bytes": 2746,
-   "source_file": "won-pnl-contradiction-backfill.yml",
-   "redacted": false,
-   "secret_redactions": 0
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-09",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 2.0,
-  "runs": 1,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 2.0,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "workflow_dispatch",
- "priority_quadrant": "Q4",
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "local log 396 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: backfill=success Hits are echoed comments about a historical bad arg (audit_won_picks_auto.py: unrecognized arguments: false), actual markers 0.",
  "workflow_state": "active"
 }
