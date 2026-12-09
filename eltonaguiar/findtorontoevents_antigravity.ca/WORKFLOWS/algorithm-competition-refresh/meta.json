@@ -37,5 +37,36 @@
   "source": "actions usage export (workflow minutes + failure rate)"
  },
  "event_type": "schedule",
- "priority_quadrant": "Q4"
+ "priority_quadrant": "Q?",
+ "priority": {
+  "quadrant": "Q?",
+  "reason": "sample too small (n=2 < 5) - not evidence of low value",
+  "source": "tracker",
+  "runs": 2,
+  "failure_rate": 0.0,
+  "avg_minutes": 0.92,
+  "flags": [
+   "P0",
+   "P1"
+  ],
+  "findings": [
+   {
+    "flag": "P0",
+    "why": "TLS certificate verification disabled on a secret-bearing transfer",
+    "evidence": ".github/workflows/algorithm-competition-refresh.yml:124"
+   },
+   {
+    "flag": "P1",
+    "why": "warning then exit 0 hides a failed step",
+    "evidence": ".github/workflows/algorithm-competition-refresh.yml:118"
+   }
+  ]
+ },
+ "metrics_measured": {
+  "runs": 2,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_minutes": 0.92,
+  "source": "gha_job_tracker.sqlite3"
+ }
 }

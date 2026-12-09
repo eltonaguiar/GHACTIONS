@@ -37,5 +37,30 @@
   "source": "actions usage export (workflow minutes + failure rate)"
  },
  "event_type": "schedule",
- "priority_quadrant": "Q2"
+ "priority_quadrant": "Q4",
+ "priority": {
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 151 < 192 (p75 of source)",
+  "source": "usage-export",
+  "runs": 151,
+  "failure_rate": 0.0,
+  "avg_minutes": 2.7,
+  "flags": [
+   "P0"
+  ],
+  "findings": [
+   {
+    "flag": "P0",
+    "why": "TLS certificate verification disabled on a secret-bearing transfer",
+    "evidence": ".github/workflows/kimi-feb172026-live.yml:334"
+   }
+  ]
+ },
+ "metrics_measured": {
+  "runs": 18,
+  "failures": 2,
+  "failure_rate": 11.11,
+  "avg_minutes": 3.37,
+  "source": "gha_job_tracker.sqlite3"
+ }
 }
