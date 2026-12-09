@@ -1,0 +1,59 @@
+{
+ "schema": "validation-clock/v1",
+ "generated_at": "2026-12-09T11:49:37Z",
+ "shallow_clone_trap": {
+  "detected": "git rev-parse --is-shallow-repository = true",
+  "false_signal": "git show e2e59c6995 -- template.html => 'new file mode 100644, 19351 insertions'",
+  "truth": "API: 6 commits touch the path back to 2026-12-08; the commit is a modification",
+  "near_miss": "was one step from reverting a correct commit",
+  "rule": "confirm 'added file' claims via GET /repos/{r}/commits?path="
+ },
+ "audit_dashboard_triggers": {
+  "on": [
+   "schedule 10 */3 * * *",
+   "workflow_dispatch"
+  ],
+  "push": false,
+  "consequence": "a template change waits for the next 3-hourly tick; no second attempt"
+ },
+ "validation_clock": {
+  "tick_to_start_minutes": [
+   20,
+   12
+  ],
+  "run_duration": "06:30:17 -> 10:51:07 = 4h21m",
+  "other_run_at_148_min": true,
+  "e2e59c6995_landed": "2026-12-09T11:17:39Z",
+  "next_attempt": "2026-12-09T12:10Z tick",
+  "live_page_full_ledger_count": 0,
+  "why_payload_11_33_is_not_evidence": "built by the run that started 09:22, before the commit"
+ },
+ "producer_health": [
+  {
+   "run": 48284651326,
+   "event": "push",
+   "outcome": "failure, 0 jobs (startup)"
+  },
+  {
+   "run": 48269989336,
+   "event": "schedule",
+   "outcome": "in progress, 148 min"
+  },
+  {
+   "run": 48266413604,
+   "event": "push",
+   "outcome": "failure, 0 jobs (startup)"
+  },
+  {
+   "run": 48244247771,
+   "event": "schedule",
+   "outcome": "success, 4h21m"
+  }
+ ],
+ "checked_and_rejected": {
+  "suspicion": "concurrency queue: max is invented and GitHub ignores it",
+  "verdict": "REAL - shipped 2026-05-07, up to 100 pending per group, incompatible with cancel-in-progress: true",
+  "action": "none"
+ },
+ "conclusion": "constraint is cadence, not code"
+}
