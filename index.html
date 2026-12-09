@@ -414,7 +414,7 @@
       <thead><tr><th>Workflow</th><th>Event</th><th>Q</th><th>Runs</th><th>Avg min</th><th>Fail%</th><th>Defect codes</th></tr></thead>
 <!-- ============== SCHEDULED FLEET: LIVE API + LOG VERDICTS ============== -->
 <section id="schedlog">
-  <h2>Workflow fleet — live API + per-run log verdicts <span class="small" style="font-weight:400">— scheduled first, 2026-12-09 13:50Z</span></h2>
+  <h2>Workflow fleet — live API + per-run log verdicts <span class="small" style="font-weight:400">— scheduled first, re-verified 2026-12-09 14:05Z</span></h2>
   <p class="small">Counts come from a real YAML parse of each workflow's <code>on.schedule</code> (PyYAML, not a regex — a comment that mentions "cron" is not a schedule). Every <strong>active</strong> workflow that carries a <code>cron</code>, resolved from <code>actions/runs?event=schedule&amp;branch=main</code>, then <strong>its latest run log downloaded and read</strong> (not just its conclusion). A green conclusion with <code>##[error]</code> or a traceback in the log is counted as <em>green with errors</em>: the run succeeded and the defect still happened. Rows whose log came back under 1.2&nbsp;KB are marked <em>no log content</em> — the run is green, but nothing in the log proves work was done, so they stay on the follow-up list rather than being called clean.</p>
 
   <div class="grid">
@@ -433,6 +433,7 @@
     <select id="slClass">
       <option value="">All classes</option>
       <option value="FAILED">Failed</option>
+      <option value="STALE_FAILURE">Stale failure</option>
       <option value="GREEN_WITH_ERRORS">Green with errors</option>
       <option value="NO_RUN_ON_MAIN">Never ran on main</option>
       <option value="SKIPPED">Skipped by condition</option>
@@ -1072,15 +1073,17 @@ fetch('data/scheduled_log_review.json').then(r=>r.ok?r.json():null).then(j=>{
   set('sl-green', c.GREEN||0); set('sl-err', c.GREEN_WITH_ERRORS||0);
   set('sl-fail', c.FAILED||0); set('sl-flight', c.IN_FLIGHT||0); set('sl-prior', c.WORKFLOWS_WITH_A_FAILURE_IN_WINDOW||0);
   set('sl-never', c.NO_RUN_ON_MAIN||0);
-  const bad = rows.filter(r=>r.class==='FAILED'||r.class==='GREEN_WITH_ERRORS');
+  const bad = rows.filter(r=>r.class==='FAILED'||r.class==='STALE_FAILURE'||r.class==='GREEN_WITH_ERRORS');
   document.getElementById('sl-note').innerHTML =
     'Read the log of every green run as well as every failing one. '+
     '<strong>'+bad.length+'</strong> rows carry a defect that the conclusion alone would hide: '+
     bad.map(r=>'<code>'+r.slug+'</code>').join(', ')+
-    '. Full data: <a href="data/scheduled_log_review.json">data/scheduled_log_review.json</a>.';
-  const order={FAILED:0,GREEN_WITH_ERRORS:1,CANCELLED:2,SKIPPED:3,NO_RUN_ON_MAIN:4,IN_FLIGHT:5,GREEN:6,DISABLED:7};
+    '. Full data: <a href="data/scheduled_log_review.json">data/scheduled_log_review.json</a>.'+
+    ((j.withdrawn&&j.withdrawn.length)? '<br><strong>Withdrawn from my earlier set:</strong> '+j.withdrawn.map(w=>'<code>'+w.slug+'</code> ('+w.reason+')').join(' · '):'')+
+    ((j.cross_checks&&j.cross_checks.length)? '<br><strong>Peer cross-checks:</strong><ul class="small">'+j.cross_checks.map(c=>'<li>'+c.claim+' — <strong>'+c.verdict+'</strong> ('+c.evidence+')</li>').join('')+'</ul>':'');
+  const order={FAILED:0,STALE_FAILURE:1,GREEN_WITH_ERRORS:1,CANCELLED:2,SKIPPED:3,NO_RUN_ON_MAIN:4,IN_FLIGHT:5,GREEN:6,DISABLED:7};
   function badge(cl){
-    const map={FAILED:'b-red',GREEN_WITH_ERRORS:'b-red',CANCELLED:'b-amber',SKIPPED:'b-amber',NO_RUN_ON_MAIN:'b-amber',IN_FLIGHT:'b-mut',GREEN:'b-green',DISABLED:'b-mut'};
+    const map={FAILED:'b-red',STALE_FAILURE:'b-amber',GREEN_WITH_ERRORS:'b-red',CANCELLED:'b-amber',SKIPPED:'b-amber',NO_RUN_ON_MAIN:'b-amber',IN_FLIGHT:'b-mut',GREEN:'b-green',DISABLED:'b-mut'};
     return '<span class="badge '+(map[cl]||'b-mut')+'">'+cl.replace(/_/g,' ').toLowerCase()+'</span>';
   }
   function render(){
@@ -1094,7 +1097,8 @@ fetch('data/scheduled_log_review.json').then(r=>r.ok?r.json():null).then(j=>{
     rs.sort((a,b)=>(order[a.class]-order[b.class]) || a.slug.localeCompare(b.slug));
     document.querySelector('#sltbl tbody').innerHTML = rs.slice(0,400).map(r=>{
       const lr=r.last_run||{}, lg=r.log||{};
-      const ev = r.defect ? r.defect : ((lg.errors&&lg.errors.length)?lg.errors[0]:((r.failures_in_window||[]).length?('failed '+r.failures_in_window.length+'x today; latest run '+(r.last_run&&r.last_run.conclusion)):(lg.bytes?lg.bytes+' B / '+lg.lines+' lines':'—')));
+      const ev = r.evidence ? (r.evidence + (r.root_cause?' — cause: '+r.root_cause:'') + (r.action?' — action: '+r.action:''))
+                        : (r.defect ? r.defect : ((lg.errors&&lg.errors.length)?lg.errors[0]:((r.failures_in_window||[]).length?('failed '+r.failures_in_window.length+'x today; latest run '+(r.last_run&&r.last_run.conclusion)):(lg.bytes?lg.bytes+' B / '+lg.lines+' lines':'—'))));
       return '<tr><td>'+badge(r.class)+'</td>'+
         '<td><code>'+r.slug+'</code></td>'+
         '<td class="small">'+((r.triggers||[]).join(', ')||'—')+((r.crons||[]).length?'<br><code>'+r.crons.join('</code><br><code>')+'</code>':'')+'</td>'+

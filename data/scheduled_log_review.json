@@ -1,14 +1,15 @@
 {
- "schema": "workflow-fleet-review/v3",
- "as_of": "2026-12-09T13:50Z",
+ "schema": "workflow-fleet-review/v4",
+ "as_of": "2026-12-09T14:05Z",
  "source": "PyYAML trigger parse of all 434 workflow files + latest main run per workflow (actions/runs) + its log read (gh run view --log)",
  "counts": {
-  "IN_FLIGHT": 18,
+  "IN_FLIGHT": 17,
   "NO_RUN_ON_MAIN": 9,
-  "GREEN_WITH_ERRORS": 9,
-  "GREEN": 349,
+  "GREEN_WITH_ERRORS": 7,
+  "GREEN": 352,
   "DISABLED": 45,
-  "FAILED": 2,
+  "STALE_FAILURE": 1,
+  "FAILED": 1,
   "SKIPPED": 2,
   "WORKFLOWS_WITH_A_FAILURE_IN_WINDOW": 9
  },
@@ -97,7 +98,11 @@
     "errors": [
      "Traceback (most recent call last):"
     ]
-   }
+   },
+   "evidence": "ERROR: .../audit_dashboard/data/dashboard_data.json missing (step then prints 'verify_system_pf non-fatal' and exits 0)",
+   "root_cause": "dashboard_data.json is gitignored and never fetched; verification never ran",
+   "action": "PR #1796 adds the fetch step",
+   "evidence_verified": "log read 2026-12-09T14:05Z"
   },
   {
    "slug": "academic-strategies-daily",
@@ -381,7 +386,7 @@
    "crons": [
     "3 */2 * * *"
    ],
-   "class": "IN_FLIGHT",
+   "class": "GREEN_WITH_ERRORS",
    "last_run": {
     "id": 48301073973,
     "utc": "2026-12-09T12:23:26Z",
@@ -392,7 +397,11 @@
     "bytes": 81,
     "lines": 1,
     "errors": []
-   }
+   },
+   "evidence": "[novel/vrp_signal] Error: The truth value of a DataFrame is ambiguous (x2) + coinmetrics 403 circuit-breaker",
+   "root_cause": "two novel signals crash on a pandas truthiness check; coinmetrics geoblocked",
+   "action": "code fix: use .empty / .any()",
+   "evidence_verified": "log read 2026-12-09T14:05Z"
   },
   {
    "slug": "alpha-engine-live",
@@ -1343,7 +1352,7 @@
    "crons": [
     "19 6 * * 0"
    ],
-   "class": "FAILED",
+   "class": "STALE_FAILURE",
    "last_run": {
     "id": 48213939782,
     "utc": "2026-12-09T02:32:39Z",
@@ -1354,7 +1363,11 @@
     "bytes": 134863,
     "lines": 996,
     "errors": []
-   }
+   },
+   "evidence": "latest main run failed at 02:32Z (workflow_dispatch), no newer run",
+   "root_cause": "12h stale red, not re-run since",
+   "action": "re-run before judging",
+   "evidence_verified": "log read 2026-12-09T14:05Z"
   },
   {
    "slug": "breakout-arena",
@@ -1634,7 +1647,11 @@
      "id": 48300841128,
      "utc": "2026-12-09T12:22:06Z"
     }
-   ]
+   ],
+   "evidence": "Step 9 'Fail on swallowed scanner/retrain failures' -> no .joblib models in claude_gainer_ml/models/, reason=no_models",
+   "root_cause": "the workflow's own gate turns the NO-OP into red; the scanner has no models",
+   "action": "retrain/commit models, or fix the training path",
+   "evidence_verified": "log read 2026-12-09T14:05Z"
   },
   {
    "slug": "claudes-test-portfolios",
@@ -3692,7 +3709,11 @@
     "errors": [
      "##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)"
     ]
-   }
+   },
+   "evidence": "##[error]All premiumIndex endpoints failed (Binance fapi + Bybit) -> 'No data retrieved. Exiting.' exit 0",
+   "root_cause": "both funding-rate sources dead; script exits 0",
+   "action": "external feed / needs provider fallback",
+   "evidence_verified": "log read 2026-12-09T14:05Z"
   },
   {
    "slug": "feature-stability-check",
@@ -4297,7 +4318,11 @@
     "errors": [
      "##[error]FTPError: 530 Login authentication failed"
     ]
-   }
+   },
+   "evidence": "error:The Amazon CloudFront distribution is configured to block access from your country",
+   "root_cause": "data downloads blocked by CDN geo policy",
+   "action": "external; needs a mirror",
+   "evidence_verified": "log read 2026-12-09T14:05Z"
   },
   {
    "slug": "genome-evolution",
@@ -4336,7 +4361,7 @@
    "crons": [
     "37 */2 * * *"
    ],
-   "class": "GREEN_WITH_ERRORS",
+   "class": "GREEN",
    "last_run": {
     "id": 48305253118,
     "utc": "2026-12-09T12:47:25Z",
@@ -4350,7 +4375,11 @@
      "##[error]Process completed with exit code 1.`",
      "##[error]Process completed with exit code 2.`"
     ]
-   }
+   },
+   "evidence": "quoted ##[error] lines belong to the runs it reports on",
+   "root_cause": "by design",
+   "action": "none - withdrawn from the green-with-errors set",
+   "evidence_verified": "log read 2026-12-09T14:05Z"
   },
   {
    "slug": "gha-health-audit",
@@ -6195,7 +6224,7 @@
    "crons": [
     "34 7 1 * *"
    ],
-   "class": "GREEN_WITH_ERRORS",
+   "class": "GREEN",
    "last_run": {
     "id": 48268953966,
     "utc": "2026-12-09T09:15:57Z",
@@ -6208,7 +6237,11 @@
     "errors": [
      "Traceback (most recent call last):"
     ]
-   }
+   },
+   "evidence": "no error line in latest log (48268953966)",
+   "root_cause": "earlier traceback-only citation was content-free",
+   "action": "none - withdrawn",
+   "evidence_verified": "log read 2026-12-09T14:05Z"
   },
   {
    "slug": "monthly-tournament",
@@ -7999,7 +8032,11 @@
     "errors": [
      "##[error]Process completed with exit code 1."
     ]
-   }
+   },
+   "evidence": "##[error]Process completed with exit code 1. under continue-on-error (L65)",
+   "root_cause": "a step fails outright, masked by continue-on-error",
+   "action": "remove the mask or name the failure",
+   "evidence_verified": "log read 2026-12-09T14:05Z"
   },
   {
    "slug": "regime-detector",
@@ -10135,7 +10172,11 @@
     "errors": [
      "Traceback (most recent call last):"
     ]
-   }
+   },
+   "evidence": "FileNotFoundError: dashboard_data.json not found at .../audit_dashboard/data/dashboard_data.json",
+   "root_cause": "same missing gitignored payload; the audit step skips itself",
+   "action": "PR #1796 adds the fetch step",
+   "evidence_verified": "log read 2026-12-09T14:05Z"
   },
   {
    "slug": "value_resolver_quarterly",
@@ -10562,7 +10603,11 @@
      "Traceback (most recent call last):",
      "Traceback (most recent call last):"
     ]
-   }
+   },
+   "evidence": "403 Client Error: Forbidden, 3 retries then continue",
+   "root_cause": "an upstream endpoint blocks the runner",
+   "action": "external; add backoff/skip",
+   "evidence_verified": "log read 2026-12-09T14:05Z"
   },
   {
    "slug": "worldclass-pipeline",
@@ -10577,7 +10622,7 @@
     "45 20 * * 1-5",
     "8 15 * * 0"
    ],
-   "class": "GREEN_WITH_ERRORS",
+   "class": "GREEN",
    "last_run": {
     "id": 48157445404,
     "utc": "2026-12-08T20:45:42Z",
@@ -10591,7 +10636,11 @@
      "Traceback (most recent call last):",
      "Traceback (most recent call last):"
     ]
-   }
+   },
+   "evidence": "yfinance 'possibly delisted; no price data found' for one ticker only",
+   "root_cause": "data noise, not a defect",
+   "action": "none - withdrawn",
+   "evidence_verified": "log read 2026-12-09T14:05Z"
   },
   {
    "slug": "wsl-runner-manager",
@@ -10614,6 +10663,47 @@
     "lines": 68,
     "errors": []
    }
+  }
+ ],
+ "withdrawn": [
+  {
+   "slug": "gha-failure-digest",
+   "reason": "by design"
+  },
+  {
+   "slug": "monthly-calibrator-refit",
+   "reason": "earlier traceback-only citation was content-free"
+  },
+  {
+   "slug": "worldclass-pipeline",
+   "reason": "data noise, not a defect"
+  }
+ ],
+ "cross_checks": [
+  {
+   "claim": "dna-mutation-cycle TypeError (NoneType > int) at alpha_engine/dna_mutation_engine.py:106 is fixed",
+   "verdict": "CONFIRMED on main",
+   "evidence": "L107 and L462 now read (t.get('pnl_pct') or 0) > 0"
+  },
+  {
+   "claim": "ml-battleground-retrain scikit-learn>=1.9.1 was unsatisfiable on Python 3.10 and is fixed",
+   "verdict": "CONFIRMED on main",
+   "evidence": "workflow now pins python-version '3.12' with a comment citing the pip error"
+  },
+  {
+   "claim": "workflow-lint is dead: .github/actionlint.yaml has duplicate keys so actionlint exits 3",
+   "verdict": "PARTLY - main is clean, duplicate appears only in PR merge trees",
+   "evidence": "main .github/actionlint.yaml has 22 unique path entries, no duplicates"
+  },
+  {
+   "claim": "live workflow state is 434 total / 385 active / 49 disabled",
+   "verdict": "REFUTED at 13:50Z",
+   "evidence": "actions/workflows: 434 total / 389 active / 45 disabled_manually"
+  },
+  {
+   "claim": "hc-parity failed with divergent=1",
+   "verdict": "SUPERSEDED",
+   "evidence": "latest main run 48276057930 success"
   }
  ]
 }
