@@ -24,6 +24,12 @@ on:
       # job is to compare that page's no-JS fallbacks against data/*.json. Caught when a
       # one-line page edit produced no validator run. The page is the artifact; validate it.
       - 'index.html'
+      # 2026-12-09: 'WORKFLOWS/**' matches NOTHING -- every corpus WORKFLOWS/ lives under
+      # eltonaguiar/<repo>/WORKFLOWS/, the same trap _state/ hit. A commit that changed only
+      # per-workflow metadata or reviews therefore validated nothing, including the
+      # verdict-consistency and review-evidence gates that read those files.
+      - 'eltonaguiar/**/WORKFLOWS/**'
+      # Keep the root glob for the day a corpus ever lands at the repo root.
       - 'WORKFLOWS/**'
       - 'data/**'
       - 'tools/**'
