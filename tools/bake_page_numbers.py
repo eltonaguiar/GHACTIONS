@@ -193,12 +193,12 @@ def expected(root):
         "c-prose-ghm": fmt(ghm),
         # --- verdict distribution: a static table so no-JS readers stop seeing "loading..." ---
         "c-v-total": fmt(len(rows)),
-        "c-v-green_verified": fmt(vc.get("GREEN_VERIFIED", 0)),
-        "c-v-provisional_green": fmt(vc.get("PROVISIONAL_GREEN", 0)),
-        "c-v-by_design": fmt(vc.get("BY_DESIGN", 0)),
-        "c-v-never_ran": fmt(vc.get("NEVER_RAN", 0)),
-        "c-v-silent_failure": fmt(vc.get("SILENT_FAILURE", 0)),
-        "c-v-red": fmt(vc.get("RED", 0)),
+        # Derived from the data, not a fixed list. On 2026-12-09 the table rendered six verdicts and a Total of 458
+        # whose rows summed to 453: MASKED (4) and COST_DEFECT (1) had no row, so the two verdicts that mean "masked
+        # failure" and "expensive" were invisible in the one table a reader uses to count categories. Both this baker
+        # and the page had the same six names written out, so neither could notice. Now a verdict with no row in the
+        # page makes --check report `#c-v-<verdict>: <missing>` instead of quietly publishing a short table.
+        **{f"c-v-{k.lower()}": fmt(v) for k, v in sorted(vc.items())},
         # --- the copy-paste agent prompt: the text every agent reads before it starts work ---
         "c-p-wf": fmt(len(rows)),
         "c-p-active": fmt(len(active)),
