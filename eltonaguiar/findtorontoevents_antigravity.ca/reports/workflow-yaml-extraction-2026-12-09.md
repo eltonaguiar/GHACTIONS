@@ -2,7 +2,9 @@
 
 Source: `C:\Users\zerou\AppData\Local\Temp\wfmain\.github\workflows`
 Entries: 442  
-Copied: **441** (of which **0** redacted)  Missing source: **1**  Not copied (unredactable): **0**  Errors: **0**
+**Present on disk: 442/442**  
+**Hash matches meta: 442**  Missing file: **0**  Hash mismatch: **0**  
+Copied this run: **441** (redacted: **0**)  Source missing this run: **1**  Unredactable: **0**  Errors: **0**
 
 Each copied file is stored at `WORKFLOWS/<slug>/latest/workflow.yml` with `sha256` + `bytes` recorded in that workflow's `meta.json.evidence.workflow_yml`.
 
@@ -10,7 +12,15 @@ Each copied file is stored at `WORKFLOWS/<slug>/latest/workflow.yml` with `sha25
 
 - none
 
-## Missing source file
+## Missing file on disk (needs collection)
+
+- none
+
+## Hash mismatch (meta vs file)
+
+- none
+
+## Source missing this run (file already present or renamed)
 
 - `battle_test` expected `battle_test.yml`
 

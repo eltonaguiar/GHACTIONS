@@ -103,14 +103,51 @@ def main():
         meta_path.write_text(json.dumps(meta, indent=1), encoding="utf-8")
         copied.append((slug, fname, len(raw)))
 
+    # Post-pass: report the state on disk, not just what this run copied.
+    present = 0
+    hash_ok = 0
+    mismatch = []
+    no_file = []
+    for mp in sorted(WF_DIR.glob("*/meta.json")):
+        slug = mp.parent.name
+        f = mp.parent / "latest" / "workflow.yml"
+        try:
+            m = json.loads(mp.read_text(encoding="utf-8"))
+        except Exception as e:
+            errors.append((slug, f"meta parse post-pass: {e}"))
+            continue
+        ev = m.setdefault("evidence", {}).get("workflow_yml")
+        if not f.is_file():
+            no_file.append(slug)
+            continue
+        present += 1
+        raw = f.read_bytes()
+        if ev is None:
+            m["evidence"]["workflow_yml"] = {
+                "path": f"WORKFLOWS/{slug}/latest/workflow.yml",
+                "sha256": sha(raw), "bytes": len(raw),
+                "source_file": (m.get("file") or ""),
+                "redacted": False, "secret_redactions": 0,
+            }
+            ev = m["evidence"]["workflow_yml"]
+        ev.setdefault("redacted", False)
+        ev.setdefault("secret_redactions", 0)
+        if ev.get("sha256") == sha(raw):
+            hash_ok += 1
+        else:
+            mismatch.append(slug)
+        mp.write_text(json.dumps(m, indent=1), encoding="utf-8")
+
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     lines = [
         "# Workflow YAML extraction — 2026-12-09",
         "",
         f"Source: `{SRC}`",
         f"Entries: {len(list(WF_DIR.glob('*/meta.json')))}  ",
-        f"Copied: **{len(copied)}** (of which **{len([h for h in held if len(h)==3])}** redacted)  "
-        f"Missing source: **{len(missing)}**  Not copied (unredactable): **{len([h for h in held if len(h)==2])}**  "
+        f"**Present on disk: {present}/{len(list(WF_DIR.glob('*/meta.json')))}**  ",
+        f"**Hash matches meta: {hash_ok}**  Missing file: **{len(no_file)}**  Hash mismatch: **{len(mismatch)}**  ",
+        f"Copied this run: **{len(copied)}** (redacted: **{len([h for h in held if len(h)==3])}**)  "
+        f"Source missing this run: **{len(missing)}**  Unredactable: **{len([h for h in held if len(h)==2])}**  "
         f"Errors: **{len(errors)}**",
         "",
         "Each copied file is stored at `WORKFLOWS/<slug>/latest/workflow.yml` with "
@@ -125,7 +162,11 @@ def main():
     ] or ["- none"]
     unheld = [h for h in held if len(h) == 2]
     lines += [f"- **NOT COPIED** `{s}` ← `{f}` (could not redact safely)" for s, f in unheld] or []
-    lines += ["", "## Missing source file", ""]
+    lines += ["", "## Missing file on disk (needs collection)", ""]
+    lines += [f"- `{s}`" for s in no_file] or ["- none"]
+    lines += ["", "## Hash mismatch (meta vs file)", ""]
+    lines += [f"- `{s}`" for s in mismatch] or ["- none"]
+    lines += ["", "## Source missing this run (file already present or renamed)", ""]
     lines += [f"- `{s}` expected `{f}`" for s, f in missing] or ["- none"]
     lines += ["", "## Errors", ""]
     lines += [f"- `{s}`: {e}" for s, e in errors] or ["- none"]
