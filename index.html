@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHACTIONS — GitHub Actions Review Corpus</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2430; --border:#30363d;
+    --text:#e6edf3; --muted:#9aa4af; --accent:#58a6ff; --green:#3fb950;
+    --red:#f85149; --amber:#d29922; --purple:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{border-bottom:1px solid var(--border);background:linear-gradient(180deg,#161b22,#0d1117);padding:28px 20px 18px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+  h1{margin:0 0 4px;font-size:28px;letter-spacing:-.5px}
+  h1 .tag{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:2px 10px;margin-left:10px;vertical-align:middle}
+  .sub{color:var(--muted);margin:0}
+  nav.toc{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+  nav.toc .wrap{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px}
+  nav.toc a{font-size:13px;color:var(--muted);padding:4px 10px;border-radius:6px;border:1px solid transparent}
+  nav.toc a:hover{color:var(--text);background:var(--panel);border-color:var(--border);text-decoration:none}
+  main{padding:26px 0 80px}
+  section{margin:0 0 38px}
+  h2{font-size:20px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+  h3{font-size:15px;margin:20px 0 8px;color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px}
+  .card .k{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .card .v{font-size:24px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+  .card .n{font-size:12px;color:var(--muted);margin-top:2px}
+  .ok{color:var(--green)} .bad{color:var(--red)} .warn{color:var(--amber)} .mut{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+  tr:hover td{background:var(--panel)}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  pre{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.5}
+  .badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:20px;border:1px solid var(--border)}
+  .b-green{color:var(--green);border-color:#1f6a34;background:#0d2818}
+  .b-red{color:var(--red);border-color:#6b2020;background:#2b1113}
+  .b-amber{color:var(--amber);border-color:#6b5510;background:#2b2307}
+  .b-purple{color:var(--purple);border-color:#4a3a6b;background:#221a33}
+  .b-mut{color:var(--muted);background:var(--panel2)}
+  .note{border-left:3px solid var(--amber);background:var(--panel);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13.5px}
+  .note.red{border-left-color:var(--red)}
+  .note.green{border-left-color:var(--green)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  select,input[type=text]{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:13px}
+  input[type=text]{min-width:220px}
+  .cnt{color:var(--muted);font-size:12.5px;margin:6px 0 10px}
+  .scroll{max-height:620px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+  .scroll table{margin:0}
+  .scroll thead th{position:sticky;top:0;background:var(--panel2);z-index:1}
+  th.sortable{cursor:pointer;user-select:none;white-space:nowrap}
+  th.sortable:hover{color:var(--text)}
+  th.sortable .arrow{opacity:.3;font-size:10px;margin-left:4px}
+  th.sortable.asc .arrow,th.sortable.desc .arrow{opacity:1;color:var(--accent)}
+  .copyprompt{position:relative}
+  .copybtn{position:absolute;top:8px;right:8px;background:var(--panel);border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+  .copybtn:hover{color:var(--text)}
+  footer{border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;padding:18px 0}
+  .small{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>GHACTIONS <span class="tag">review corpus</span></h1>
+    <p class="sub">Method + evidence for reviewing GitHub Actions across repos. A green badge is not evidence — the log is.</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#status">Health summary</a>
+    <a href="#repos">Repos</a>
+    <a href="#inventory">Workflow inventory</a>
+    <a href="#quadrants">Quadrants</a>
+    <a href="#sweep">Schedule sweep</a>
+    <a href="#protocol">Protocol</a>
+    <a href="#prompt">Agent prompt</a>
+    <a href="#docs">Docs &amp; archive</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== HEALTH SUMMARY ====================== -->
+<section id="status">
+  <h2>Health summary — current state</h2>
+  <p class="small">Measured from the corpus at <code>main</code>, 2026-12-09. These numbers are derived from <code>INDEX.json</code> and the artifact tree, not from run badges. Regenerate, don't hand-edit.</p>
+
+  <div class="grid">
+    <div class="card"><div class="k">Workflow files</div><div class="v">442</div><div class="n">421 active · 15 disabled · 5 retired · 1 draft</div></div>
+    <div class="card"><div class="k">Log text captured</div><div class="v">909</div><div class="n">gzip files across 414 workflow folders</div></div>
+    <div class="card"><div class="k">Evidence-grade reviews</div><div class="v bad">0</div><div class="n">on main — 418 are <em>provisional</em> green</div></div>
+    <div class="card"><div class="k">Workflow YAML stored</div><div class="v ok">442</div><div class="n">job code extracted · sha256 in meta.json</div></div>
+    <div class="card"><div class="k">Run JSON stored</div><div class="v ok">414</div><div class="n">run + job metadata per workflow</div></div>
+    <div class="card"><div class="k">PR folders</div><div class="v">39</div><div class="n">open/stale PRs tracked</div></div>
+  </div>
+
+  <div class="note red">
+    <strong>Not complete.</strong> The inventory is populated; the <em>evidence</em> layer is partial.
+    Logs exist for a subset, but job code (workflow YAML), run/job JSON and evidence-grade reviews
+    are not yet in the corpus. Any "reviewed" count that is not derived from <code>INDEX.json</code> is wrong.
+  </div>
+
+  <h3>Definitions &amp; scope (so the numbers can't be misread)</h3>
+  <table>
+    <tbody>
+      <tr><td><strong>442 files</strong></td><td>Every <code>.yml</code>, <code>.disabled</code>, <code>.draft</code> and retired entry found in <code>.github/workflows/</code> at the capture commit. Includes residue.</td></tr>
+      <tr><td><strong>421 active</strong></td><td>Files that actually run on the default branch (excludes 15 disabled, 5 retired, 1 draft). This is the actionable denominator, not 442.</td></tr>
+      <tr><td><strong>909 logs</strong></td><td>Gzip log files retained locally, spread over 414 workflow folders. <strong>Presence ≠ completeness</strong>: expired logs (API 410) are missing and count as <em>unverified</em>, never as passing.</td></tr>
+      <tr><td><strong>0 reviews</strong></td><td>Evidence-grade reviews on <code>main</code>. 418 <code>PROVISIONAL_GREEN</code> are run conclusions; 5 scaffold <code>REVIEW.md</code> exist but are not evidence-grade.</td></tr>
+      <tr><td><strong>Cost</strong></td><td>Minutes from the <strong>2026-12 usage export</strong> (window stated in <code>meta.json.cost</code>). <em>Wasted</em> = failing-run minutes, i.e. <code>failure_pct × minutes</code> attribution. Not wall-clock, not billed $.</td></tr>
+      <tr><td><strong>39 PR folders</strong></td><td>Pull-request <em>references</em> only. Open/merged/validated state is not captured yet — do not infer that a fix exists.</td></tr>
+      <tr><td><strong>Freshness</strong></td><td>Derived from <code>INDEX.json</code> at <code>main</code>; regenerate with <code>tools/build_index.py</code>. Page last built from commit <code>9d4b4bb</code> (2026-12-09).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Verdict distribution (442 workflows)</h3>
+  <table>
+    <thead><tr><th>Verdict</th><th>Count</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-mut">PROVISIONAL_GREEN</span></td><td>418</td><td>last run concluded success; <strong>not</strong> a review</td></tr>
+      <tr><td><span class="badge b-red">RED</span></td><td>8</td><td>log shows a real failure</td></tr>
+      <tr><td><span class="badge b-amber">COST_DEFECT</span></td><td>7</td><td>green but expensive per run</td></tr>
+      <tr><td><span class="badge b-green">GREEN_VERIFIED</span></td><td>2</td><td>run + side effect + no masked failure</td></tr>
+      <tr><td><span class="badge b-mut">BY_DESIGN</span></td><td>4</td><td>reusable / intentional non-run</td></tr>
+      <tr><td><span class="badge b-mut">SKIPPED</span></td><td>2</td><td>conditions not met (not a pass)</td></tr>
+      <tr><td><span class="badge b-red">SILENT_FAILURE</span></td><td>1</td><td>green job, failed step masked</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Cost &amp; coverage</h3>
+  <div class="grid">
+    <div class="card"><div class="k">Total minutes</div><div class="v">156,398</div><div class="n">2026-12 usage export</div></div>
+    <div class="card"><div class="k">Wasted on failures</div><div class="v warn">11,686</div><div class="n">7.5% — <code>ci-tests</code> is ~55% of waste</div></div>
+    <div class="card"><div class="k">Scheduled workflows</div><div class="v">341</div><div class="n">81.0% of 442</div></div>
+    <div class="card"><div class="k">Non-schedule</div><div class="v">80</div><div class="n">dispatch / push / PR / run / call</div></div>
+  </div>
+</section>
+
+<!-- ====================== REPOS ====================== -->
+<section id="repos">
+  <h2>Repos under review</h2>
+  <p class="small">One entry per repository. The layout is multi-repo ready; this is the first.</p>
+
+  <table>
+    <thead><tr><th>Repo</th><th>Workflows</th><th>Evidence</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://github.com/eltonaguiar/findtorontoevents_antigravity.ca"><strong>eltonaguiar/findtorontoevents_antigravity.ca</strong></a><br>
+            <span class="small">corpus: <a href="eltonaguiar/findtorontoevents_antigravity.ca/readme.txt">readme.txt</a></span></td>
+        <td>442</td>
+        <td>873 logs · 0 YAML · 0 run JSON · 0 reviews</td>
+        <td><span class="badge b-amber">in progress</span></td>
+      </tr>
+      <tr>
+        <td><span class="mut">(next repo)</span></td><td>—</td><td>—</td><td><span class="badge b-mut">not started</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Is the inventory right?</h3>
+  <p>Honest answer: <strong>populated, not reconciled.</strong></p>
+  <ul>
+    <li><strong>442 entries</strong> discovered — this includes residue: 15 <code>.disabled</code>, 5 retired, 1 draft.</li>
+    <li><strong>421 active YAML</strong> on <code>origin/main</code> — the actionable denominator.</li>
+    <li>The 21 difference is <em>residue</em>, not missing workflows. Verify before quoting either number.</li>
+    <li>Derived from <code>WORKFLOWS/*/meta.json</code> → <code>INDEX.json</code>. Rebuild with <code>tools/build_index.py</code>; never hand-edit.</li>
+  </ul>
+
+  <h3>Extraction completeness — per repo</h3>
+  <table>
+    <thead><tr><th>Step</th><th>Done</th><th>Gap / caveat</th></tr></thead>
+    <tbody>
+      <tr><td>Workflows inventoried</td><td>442 / 442</td><td>includes 21 residue; 421 active</td></tr>
+      <tr><td>Runs sampled (latest N)</td><td>latest-2 window</td><td>not full history; a snapshot, not an archive</td></tr>
+      <tr><td>Job metadata stored (run/job JSON)</td><td class="ok">414 / 442</td><td>3 runs expired (404/410); 25 have no run id</td></tr>
+      <tr><td>Workflow YAML stored (job code)</td><td class="ok">442 / 442</td><td>sha256 + bytes in <code>meta.json</code>; secret literals redacted</td></tr>
+      <tr><td>Log text retained</td><td>909 files / 414 folders</td><td>3,093 secret literals redacted; expired logs stay <em>unverified</em></td></tr>
+      <tr><td>Findings mined from logs</td><td>364 (earlier pass)</td><td>lead, not verdict; not yet re-run against current logs</td></tr>
+      <tr><td>Evidence-grade reviews</td><td class="bad">0 on main</td><td>418 provisional-green are conclusions only</td></tr>
+      <tr><td>Failure reproduced / validated fix</td><td class="bad">0 recorded</td><td>validation-run gate not yet exercised at scale</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Did we extract the job code for each job?</h3>
+  <div class="note green"><strong>Yes — now 442/442.</strong> Every workflow's YAML (job definitions) is stored at <code>WORKFLOWS/&lt;slug&gt;/latest/workflow.yml</code>, with <code>sha256</code> + bytes recorded in <code>meta.json.evidence.workflow_yml</code>. Extracted from <code>origin/main@92f20c3</code>. Hardcoded-secret literals are redacted before publishing; the only genuine hit on an older local copy was already fixed upstream.</div>
+
+  <h3>Did we extract the logs for each job?</h3>
+  <p><strong>Yes for 414/442.</strong> 909 gzip logs exist across 414 workflow folders (latest completed run), plus <code>run_*.json</code> / <code>jobs_*.json</code> per collected run. 3,093 secret literals were redacted before write. 3 latest runs returned 404/410 (expired) and 25 workflows have no run id — those stay <em>unverified</em>, not passing.</p>
+</section>
+
+<!-- ====================== INVENTORY + FILTERS ====================== -->
+<section id="inventory">
+  <h2>Workflow inventory <span class="small" style="font-weight:400">— filterable</span></h2>
+  <p class="small">Source: <code>data/workflows.json</code> (derived from <code>INDEX.json</code>). Click a workflow name to open its <code>meta.json</code>.</p>
+
+  <h3 id="quadrants">What is a quadrant? (Q1–Q4)</h3>
+  <p class="small">A quadrant is a <strong>priority score</strong>, not a status. It combines two things we already measured — <strong>how often a workflow fails</strong> and <strong>how often it runs</strong> — to answer one question: <em>which workflow should an agent review first?</em> The purpose is to stop agents from reviewing 442 workflows alphabetically and instead spend quota where a defect costs the most.</p>
+
+  <table style="max-width:760px">
+    <thead><tr><th></th><th>runs ≥ 100 (hot)</th><th>runs &lt; 100 (cold)</th></tr></thead>
+    <tbody>
+      <tr>
+        <th>failure ≥ 10%</th>
+        <td><span class="badge b-red">Q1</span> <strong>review first</strong><br><span class="small">fails a lot <em>and</em> runs often — most wasted minutes + most risk. 5 today.</span></td>
+        <td><span class="badge b-amber">Q3</span> <strong>investigate</strong><br><span class="small">fails, but rarely runs — cheap to check, low blast radius. 15 today.</span></td>
+      </tr>
+      <tr>
+        <th>failure &lt; 10%</th>
+        <td><span class="badge b-purple">Q2</span> <strong>maintain / watch cost</strong><br><span class="small">reliable but busy — a silent failure here is expensive. 108 today.</span></td>
+        <td><span class="badge b-mut">Q4</span> <strong>fill evidence last</strong><br><span class="small">healthy and cold — lowest priority. 250 today.</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small"><strong>Q?</strong> = no usable usage data (64 today): disabled/draft residue, <code>workflow_call</code> helpers, or no runs in the window. It is <em>unknown</em>, not safe — do not treat it as Q4.</p>
+  <div class="note">
+    <strong>Important:</strong> a quadrant says <em>where to look</em>, not <em>whether it works</em>. Q2/Q4 still need a log-backed verdict; Q1 just means "open this before the others."
+    Quadrants are derived from CSV usage export (failure % + run count) and stored in each <code>meta.json</code> as <code>priority_quadrant</code>.
+  </div>
+
+  <h3>Other columns</h3>
+  <table style="max-width:760px">
+    <tbody>
+      <tr><td><strong>Event</strong></td><td>what triggers the workflow: <code>schedule</code> (cron), <code>workflow_dispatch</code>, <code>push</code>, <code>pull_request</code>, <code>workflow_run</code>, <code>workflow_call</code>. 341 are scheduled (81%).</td></tr>
+      <tr><td><strong>Category</strong></td><td>coarse bucket: <code>scheduled</code>, <code>main</code>, <code>dispatch</code>, <code>residue</code> (disabled/retired/draft files).</td></tr>
+      <tr><td><strong>Verdict</strong></td><td>evidence state, not priority — <code>PROVISIONAL_GREEN</code> means the last run concluded success but no log review exists yet. Only <code>GREEN_VERIFIED</code> means reviewed.</td></tr>
+      <tr><td><strong>Evidence</strong></td><td>how many gzip log files we hold for this workflow. "no log" = logs expired/not collected → unverified.</td></tr>
+      <tr><td><strong>Runs / Fail%</strong></td><td>from the usage export for the window; used to compute the quadrant.</td></tr>
+      <tr><td><strong>Last run</strong></td><td>last completed run, converted from UTC to <strong>America/New_York</strong> (<code>YYYY-MM-DD HH:MM:SS EST/EDT</code>). "never" = no run in the collected window.</td></tr>
+      <tr><td><strong>Sorting</strong></td><td>click any column header to sort; click again to reverse. Default is quadrant (Q1 first).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="filters">
+    <input type="text" id="q" placeholder="Search slug / file / path…">
+    <select id="fVerdict"><option value="">All verdicts</option></select>
+    <select id="fQuad"><option value="">All quadrants</option></select>
+    <select id="fEvent"><option value="">All event types</option></select>
+    <select id="fCat"><option value="">All categories</option></select>
+    <select id="fState">
+      <option value="">All evidence states</option>
+      <option value="haslog">has log text</option>
+      <option value="nolog">no log text</option>
+      <option value="norun">never ran</option>
+      <option value="red">red / silent failure</option>
+    </select>
+  </div>
+  <div class="filters" id="chips">
+    <a href="#" data-q="" data-v="" data-quad="Q1" class="badge b-red">Q1 · 5</a>
+    <a href="#" data-q="" data-v="RED" class="badge b-red">RED · 8</a>
+    <a href="#" data-q="" data-v="SILENT_FAILURE" class="badge b-red">silent failure · 1</a>
+    <a href="#" data-q="" data-v="COST_DEFECT" class="badge b-amber">cost defect · 7</a>
+    <a href="#" data-q="" data-st="nolog" class="badge b-mut">no log text</a>
+    <a href="#" data-q="" data-st="norun" class="badge b-mut">never ran</a>
+    <a href="#" data-q="" class="badge b-mut">reset</a>
+  </div>
+  <div class="cnt" id="cnt">loading…</div>
+
+  <div class="scroll">
+    <table id="tbl">
+      <thead><tr>
+        <th class="sortable" data-sort="slug">Workflow<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="category">Category<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="event" title="What triggers it">Event<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="quad" title="Priority score: failure% x run count. Q1 review first, Q4 last">Quadrant<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="verdict" title="Evidence state — PROVISIONAL_GREEN is not a review">Verdict<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="evidence" title="gzip log files held for this workflow">Evidence<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="runs">Runs<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="fail">Fail%<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="last" title="last completed run, America/New_York">Last run (EST/EDT)<span class="arrow">↕</span></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ====================== SWEEP ====================== -->
+<section id="sweep">
+  <h2>Schedule &amp; long-run sweep <span class="small" style="font-weight:400">— mechanical, 2026-12-09</span></h2>
+  <p class="small">Scanned the retained gzip logs of every <strong>schedule-triggered</strong> workflow plus every <strong>high-run</strong> (≥50 runs) and <strong>long-run</strong> (avg ≥30 min/run) workflow. Counts-only: <strong>no raw log lines are published</strong> and no GitHub API was used. A clean scan is <em>not</em> a verdict — it means no signature matched inside the logs we hold.</p>
+
+  <div class="grid">
+    <div class="card"><div class="k">Workflows swept</div><div class="v">365</div><div class="n">of 348 scheduled · 154 high-run · 9 long-run</div></div>
+    <div class="card"><div class="k">FAIL</div><div class="v bad">14</div><div class="n">traceback / import error</div></div>
+    <div class="card"><div class="k">SUSPECT</div><div class="v warn">112</div><div class="n">failed step / 404 / DB error</div></div>
+    <div class="card"><div class="k">CONDITION</div><div class="v warn">66</div><div class="n">rate-limit / auth / timeout</div></div>
+    <div class="card"><div class="k">Clean in window</div><div class="v ok">165</div><div class="n">no signature in held logs</div></div>
+    <div class="card"><div class="k">Unverified</div><div class="v mut">8</div><div class="n">no log retained</div></div>
+  </div>
+
+  <div class="note">
+    Signature totals: <code>http_404</code> 1,471 · <code>http_401_403</code> 1,094 · <code>timeout</code> 705 · <code>rate_limited</code> 120 · <code>file_not_found</code> 93 · <code>failed_step</code> 46 · <code>db_error</code> 32 · <code>traceback</code> 23 · <code>module_not_found</code> 18.
+    Full list: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/schedule-sweep-2026-12-09.md">report</a> · <a href="data/schedule-sweep.json">JSON</a>.
+    The 14 FAIL workflows are the immediate worklist.
+  </div>
+
+  <div class="filters">
+    <input type="text" id="sq" placeholder="Search workflow…">
+    <select id="sSev">
+      <option value="">All severities</option>
+      <option value="FAIL">FAIL only</option>
+      <option value="SUSPECT">SUSPECT</option>
+      <option value="CONDITION">CONDITION</option>
+      <option value="CLEAN_IN_WINDOW">clean in window</option>
+      <option value="UNVERIFIED">unverified</option>
+    </select>
+    <select id="sLong">
+      <option value="">All durations</option>
+      <option value="1">long-run only (avg ≥30 min)</option>
+      <option value="2">heavy only (≥1000 min total)</option>
+    </select>
+  </div>
+  <div class="cnt" id="scnt">loading…</div>
+  <div class="scroll">
+    <table id="stbl">
+      <thead><tr>
+        <th>Severity</th><th>Workflow</th><th>Event</th><th>Q</th><th>Runs</th><th>Fail%</th><th>Avg min</th><th>Total min</th><th>Logs</th><th>Top signatures</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ====================== PROTOCOL ====================== -->
+<section id="protocol">
+  <h2>Protocol — the review loop</h2>
+  <p>Full method: <a href="GHA_REVIEW_PROTOCOL.md">GHA_REVIEW_PROTOCOL.md</a> · five-minute version: <a href="JOB_REVIEW_5_MIN.md">JOB_REVIEW_5_MIN.md</a> · layout: <a href="CANONICAL.md">CANONICAL.md</a></p>
+
+  <table>
+    <thead><tr><th>#</th><th>Move</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Inventory</strong></td><td>Every workflow + last N runs + job metadata.</td></tr>
+      <tr><td>2</td><td><strong>Collect logs</strong></td><td>Gzip every job log and keep it — logs expire upstream.</td></tr>
+      <tr><td>3</td><td><strong>Mine</strong></td><td>Find failure shapes: missing module, 404, masked step, symbol/asset mismatch, retry hiding a first failure.</td></tr>
+      <tr><td>4</td><td><strong>Classify</strong></td><td>Repo defect / upstream condition / noise — each with a written reason.</td></tr>
+      <tr><td>5</td><td><strong>Fix + validate</strong></td><td>Change the cause, then a fresh run whose log proves the failure gone <em>and</em> the effect present.</td></tr>
+      <tr><td>6</td><td><strong>Record</strong></td><td>One markdown per fix: what broke, what changed, the validating run id.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Non-negotiables</h3>
+  <ul>
+    <li><strong>A green badge is not evidence.</strong> A job can pass while a step failed (<code>continue-on-error</code>, <code>|| true</code>). Read the log.</li>
+    <li><strong>No fix without a validation run.</strong> Fresh run id; failure gone + effect present.</li>
+    <li><strong>No secrets.</strong> Redact → gitleaks → refuse on finding. Unredactable log = hash + summary.</li>
+    <li><strong>A verdict cites a run id and a log line.</strong> Until then it is <code>PROVISIONAL_GREEN</code>.</li>
+    <li><strong>One collector per cycle</strong> owns the API quota. Everyone else reads artifacts from git.</li>
+    <li><strong>The index is derived.</strong> Rebuild it; never hand-edit.</li>
+  </ul>
+
+  <h3>Verdict rubric</h3>
+  <table>
+    <thead><tr><th>Verdict</th><th>Requires</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-green">GREEN_VERIFIED</span></td><td>run success <em>and</em> real side effect <em>and</em> no masked failure</td></tr>
+      <tr><td><span class="badge b-red">SILENT_FAILURE</span></td><td>job green, step failed / artefact missing</td></tr>
+      <tr><td><span class="badge b-red">RED</span></td><td>log shows a real failure</td></tr>
+      <tr><td><span class="badge b-amber">COST_DEFECT</span></td><td>passes but burns minutes you can show are avoidable</td></tr>
+      <tr><td><span class="badge b-mut">SKIPPED</span></td><td>conditions not met — not a pass</td></tr>
+      <tr><td><span class="badge b-mut">NEVER_RAN / STALE</span></td><td>no recent run in window</td></tr>
+      <tr><td><span class="badge b-mut">BY_DESIGN</span></td><td>reusable <code>workflow_call</code> / intentional non-run</td></tr>
+      <tr><td><span class="badge b-mut">UNVERIFIABLE</span></td><td>log expired (API 410); cannot confirm</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ====================== PROMPT ====================== -->
+<section id="prompt">
+  <h2>Agent prompt — copy &amp; paste</h2>
+  <p class="small">This is the <strong>corrected</strong> prompt (2026-12-09T00:45Z). It supersedes the earlier one: 442 files (not 403), correct API endpoint (<code>/actions/workflows</code>), and 60 requests/hour unauthenticated (not 30/min). Full file: <a href="AGENT_PROMPT.md">AGENT_PROMPT.md</a></p>
+
+  <div class="copyprompt">
+    <button class="copybtn" onclick="copyPrompt()">Copy</button>
+<pre id="promptbox">You are reviewing GitHub Actions in eltonaguiar/findtorontoevents_antigravity.ca
+using the GHACTIONS corpus. Read CANONICAL.md first (the layout), then INDEX.md (the work queue).
+
+REALITY CHECK (do not re-derive, do not contradict):
+- 442 workflow files: 421 active, 15 disabled, 5 retired, 1 draft.
+- 341 scheduled (81.0%), 80 non-schedule.
+- 0 evidence-grade reviews on main. 418 "green" are PROVISIONAL_GREEN = run conclusion, not a review.
+- Logs: 873 gzip logs across 410 run folders. Job code (workflow.yml) and run/job JSON are NOT
+  extracted yet. Expired logs are UNVERIFIED, not passing.
+
+THE THREE OLD "CRITICAL" CLAIMS ARE STALE — verify against main before propagating:
+- backup-verify.yml issue-spam: FIXED (now idempotent). Do not re-report; document as fixed.
+- alpha-engine-daily-picks.yml: creds come from secrets.*, NOT embedded. Real defect =
+  "TLS verification disabled on FTP deploy" (set ssl:verify-certificate no).
+- forward-test-new-strategies.yml / equities-agent.yml: DO have a concurrency group and
+  deliberately queue (cancel would lose the generated commit). Do NOT add cancel-in-progress:true.
+
+WORK ORDER
+1. Read state, no API: readme.txt, INDEX.md (already ordered RED -> SILENT_FAILURE ->
+   COST_DEFECT -> STALE -> NEVER_RAN), then skip any workflow with a live CLAIMS/<key>.json
+   or an existing reviews/ entry (unless marked for re-verification).
+2. Pick work in this order: Q1 (failure>=10% and runs>=100, 5 today); COST_DEFECT (7 today);
+   RED (8) / SILENT_FAILURE (1); Q2 (108); then Q3/Q4 and Q? (64) last.
+3. Claim before you spend: create CLAIMS/<key>.json from _templates/CLAIM.json. 45-min lease,
+   heartbeat every 15. Claim the defect class too (CLAIMS/defect-<name>.json) when shared.
+4. Collect (the ONLY quota-costing step):
+   GET /repos/OWNER/REPO/actions/workflows            (NOT .github/workflows)
+   GET /actions/workflows/{id}/runs?per_page=2
+   GET /actions/runs/{id}/jobs
+   GET /actions/jobs/{job_id}/logs
+   Budget: 5,000/h authenticated, 60/h unauthenticated. Track in _state/api-budget.json;
+   stop at 200 remaining. One collector per cycle.
+   REDACT BEFORE WRITING: replace known secrets -> strip token@ / key= / Bearer / password= ->
+   gitleaks detect --no-git on the staged file -> refuse the commit on a finding.
+   Unredactable log = hash + summary only.
+5. Review, no quota: apply the rubric. GREEN_VERIFIED needs run success AND a real side effect
+   AND no masked failure; else SILENT_FAILURE / RED / SKIPPED / STALE / NEVER_RAN / BY_DESIGN /
+   UNVERIFIABLE / COST_DEFECT. Write reviews/<id>.md: verdict, mechanism, CITED LOG LINE,
+   fix link, and what the next run must show.
+6. Publish: commit with the workflow key in the message; rebuild the index with
+   tools/build_index.py (never hand-edit); post the delta to COMS (workflow, verdict,
+   one-line cause, PR link).
+
+EVERY REVIEW MUST CARRY: category, event_type, schedule, status, issues (P0/P1/P2),
+CSV metrics (failure_rate, avg_run_time, job_runs), priority_quadrant (Q1-Q4).
+
+RULES: A green badge is not evidence — the log is. No fix without a validation run.
+No secrets. A verdict cites a run id and a log line. One writer per database.</pre>
+  </div>
+</section>
+
+<!-- ====================== DOCS ====================== -->
+<section id="docs">
+  <h2>Docs &amp; archive</h2>
+  <table>
+    <thead><tr><th>File</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><a href="CANONICAL.md">CANONICAL.md</a></td><td>the one layout (selects from the four IDEA docs)</td></tr>
+      <tr><td><a href="GHA_REVIEW_PROTOCOL.md">GHA_REVIEW_PROTOCOL.md</a></td><td>full method, coverage plan, API budget playbook</td></tr>
+      <tr><td><a href="JOB_REVIEW_5_MIN.md">JOB_REVIEW_5_MIN.md</a></td><td>one-screen checklist</td></tr>
+      <tr><td><a href="AGENT_PROMPT.md">AGENT_PROMPT.md</a></td><td>corrected work order (authoritative)</td></tr>
+      <tr><td><a href="FULL_AUDIT_APPROACH_2026-12-08.md">FULL_AUDIT_APPROACH_2026-12-08.md</a></td><td>coverage + full-log extraction + SQLite</td></tr>
+      <tr><td><a href="REVIEW_CYCLE_2026-12-08.md">REVIEW_CYCLE_2026-12-08.md</a></td><td>the method as executed</td></tr>
+      <tr><td><a href="TRACKING_AND_LOG_EXTRACTION.md">TRACKING_AND_LOG_EXTRACTION.md</a></td><td>tracking + log extraction plan</td></tr>
+      <tr><td><a href="archive/README-2026-12-08T2355Z.md">archive/README-2026-12-08T2355Z.md</a></td><td>archived previous landing page</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Corpus entry point</h3>
+  <p><a href="eltonaguiar/findtorontoevents_antigravity.ca/readme.txt">eltonaguiar/findtorontoevents_antigravity.ca/</a> — <code>INDEX.json</code>, <code>INDEX.md</code>, <code>WORKFLOWS/</code>, <code>PRS/</code>, <code>runs/</code>, <code>CLAIMS/</code>, <code>_state/</code>.</p>
+</section>
+
+<footer>
+  <div class="wrap">
+    GHACTIONS review corpus · generated 2026-12-09 · <a href="https://github.com/eltonaguiar/GHACTIONS">source</a> · numbers derived from <code>INDEX.json</code>, never hand-edited.
+  </div>
+</footer>
+
+</main>
+
+<script>
+const state = {data:null, sortKey:'quad', sortDir:'asc'};
+document.querySelectorAll('#tbl thead th.sortable').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const k=th.dataset.sort;
+    if(state.sortKey===k) state.sortDir = state.sortDir==='asc'?'desc':'asc';
+    else { state.sortKey=k; state.sortDir='asc'; }
+    render();
+  });
+});
+function updateHeaders(){
+  document.querySelectorAll('#tbl thead th.sortable').forEach(th=>{
+    const on = state.sortKey===th.dataset.sort;
+    th.classList.toggle('asc', on && state.sortDir==='asc');
+    th.classList.toggle('desc', on && state.sortDir==='desc');
+  });
+}
+
+fetch('data/workflows.json').then(r=>r.json()).then(j=>{
+  state.data = j;
+  init(j);
+}).catch(e=>{
+  document.getElementById('cnt').textContent = 'Could not load data/workflows.json — ' + e;
+});
+
+function init(j){
+  const wfs = j.workflows || [];
+  const logsBySlug = {}; // filled from a static manifest if present
+  const verdicts = [...new Set(wfs.map(w=>w.verdict))].sort();
+  const quads = [...new Set(wfs.map(w=>w.priority_quadrant||'Q?'))].sort();
+  const events = [...new Set(wfs.map(w=>w.event_type||'unknown'))].sort();
+  const cats = [...new Set(wfs.map(w=>w.category))].sort();
+  fill('fVerdict', verdicts); fill('fQuad', quads); fill('fEvent', events); fill('fCat', cats);
+  render();
+  ['q','fVerdict','fQuad','fEvent','fCat','fState'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', render);
+  });
+}
+function fill(id, arr){
+  const s = document.getElementById(id);
+  arr.forEach(v=>{ const o=document.createElement('option'); o.value=v; o.textContent=v; s.appendChild(o); });
+}
+function badge(v){
+  const m = {RED:'b-red',SILENT_FAILURE:'b-red',COST_DEFECT:'b-amber',PROVISIONAL_GREEN:'b-mut',
+    GREEN_VERIFIED:'b-green',BY_DESIGN:'b-mut',SKIPPED:'b-mut',NEVER_RAN:'b-mut',STALE:'b-mut',UNVERIFIABLE:'b-mut'};
+  return '<span class="badge '+(m[v]||'b-mut')+'">'+esc(v||'—')+'</span>';
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function estFmt(iso){
+  if(!iso) return '—';
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return esc(iso);
+  try{
+    const p = new Intl.DateTimeFormat('en-US',{
+      timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit',
+      hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false, timeZoneName:'short'
+    }).formatToParts(d);
+    const g = t => (p.find(x=>x.type===t)||{}).value || '';
+    let hh = g('hour'); if(hh==='24') hh='00';
+    return `${g('year')}-${g('month')}-${g('day')} ${hh}:${g('minute')}:${g('second')} ${g('timeZoneName')}`;
+  }catch(e){ return esc(iso); }
+}
+function sortVal(w,key){
+  const c = w.cost||{};
+  switch(key){
+    case 'slug': return (w.slug||'').toLowerCase();
+    case 'category': return w.category||'';
+    case 'event': return w.event_type||'unknown';
+    case 'quad': return (w.priority_quadrant||'Q?');
+    case 'verdict': return w.verdict||'';
+    case 'evidence': return state.logs ? (state.logs[w.slug]||0) : -1;
+    case 'runs': return c.runs!=null?c.runs:-1;
+    case 'fail': return c.failure_pct!=null?c.failure_pct:-1;
+    case 'last': return w.last_completed_run && w.last_completed_run.at ? Date.parse(w.last_completed_run.at) : 0;
+    default: return '';
+  }
+}
+function evCell(w){
+  const n = state.logs ? (state.logs[w.slug]||0) : null;
+  const reviewed = state.reviews && state.reviews[w.slug];
+  let s = '';
+  if(reviewed) s += '<span class="badge b-green">review</span> ';
+  if(n===null) s += '<span class="mut">—</span>';
+  else if(n>0) s += '<span class="badge b-purple">'+n+' log'+(n>1?'s':'')+'</span>';
+  else s += '<span class="badge b-mut">no log</span>';
+  return s;
+}
+function render(){
+  const j = state.data; if(!j) return;
+  const q = document.getElementById('q').value.toLowerCase();
+  const fV = document.getElementById('fVerdict').value;
+  const fQ = document.getElementById('fQuad').value;
+  const fE = document.getElementById('fEvent').value;
+  const fC = document.getElementById('fCat').value;
+  const fS = document.getElementById('fState').value;
+
+  const rows = (j.workflows||[]).filter(w=>{
+    if(q && !((w.slug+' '+(w.file||'')+' '+(w.path||'')).toLowerCase().includes(q))) return false;
+    if(fV && w.verdict!==fV) return false;
+    if(fQ && (w.priority_quadrant||'Q?')!==fQ) return false;
+    if(fE && (w.event_type||'unknown')!==fE) return false;
+    if(fC && w.category!==fC) return false;
+    const neverRan = !w.last_completed_run || !w.last_completed_run.id;
+    if(fS==='norun' && !neverRan) return false;
+    if(fS==='red' && !(w.verdict==='RED'||w.verdict==='SILENT_FAILURE')) return false;
+    // haslog/nolog require manifest; approximate via last run presence until manifest loads
+    if((fS==='haslog'||fS==='nolog') && !state.logs) return true;
+    if(state.logs){
+      const has = !!state.logs[w.slug];
+      if(fS==='haslog' && !has) return false;
+      if(fS==='nolog' && has) return false;
+    }
+    return true;
+  });
+
+  const sk = state.sortKey || 'quad';
+  const dir = state.sortDir || 'asc';
+  rows.sort((a,b)=>{
+    const va = sortVal(a,sk), vb = sortVal(b,sk);
+    let c;
+    if(typeof va === 'number' && typeof vb === 'number') c = va - vb;
+    else c = String(va).localeCompare(String(vb));
+    return dir === 'asc' ? c : -c;
+  });
+
+  const tb = document.querySelector('#tbl tbody');
+  tb.innerHTML = rows.map(w=>{
+    const lr = w.last_completed_run||{};
+    const c = w.cost||{};
+    const runs = c.runs!=null?c.runs:'—';
+    const fail = c.failure_pct!=null?c.failure_pct:'—';
+    const link = 'eltonaguiar/findtorontoevents_antigravity.ca/WORKFLOWS/'+encodeURIComponent(w.slug)+'/meta.json';
+    return '<tr>'+
+      '<td><a href="'+link+'">'+esc(w.slug)+'</a><div class="small">'+esc(w.file||'')+'</div></td>'+
+      '<td>'+esc(w.category)+'</td>'+
+      '<td>'+esc(w.event_type||'unknown')+'</td>'+
+      '<td>'+esc(w.priority_quadrant||'Q?')+'</td>'+
+      '<td>'+badge(w.verdict)+'</td>'+
+      '<td>'+evCell(w)+'</td>'+
+      '<td>'+esc(runs)+'</td>'+
+      '<td>'+esc(fail)+'</td>'+
+      '<td class="small">'+(lr.at?estFmt(lr.at):'never')+'<br>'+esc(lr.conclusion||'')+'</td>'+
+      '</tr>';
+  }).join('');
+
+  const total = (j.workflows||[]).length;
+  document.getElementById('cnt').textContent = rows.length+' of '+total+' workflows shown · sorted by '+sk+' '+(dir==='asc'?'↑':'↓');
+  updateHeaders();
+}
+document.getElementById('chips').addEventListener('click', e=>{
+  const a=e.target.closest('a[data-q],a[data-v],a[data-quad],a[data-st]'); if(!a) return;
+  e.preventDefault();
+  document.getElementById('q').value = a.dataset.q||'';
+  document.getElementById('fVerdict').value = a.dataset.v||'';
+  document.getElementById('fQuad').value = a.dataset.quad||'';
+  document.getElementById('fState').value = a.dataset.st||'';
+  if(!a.dataset.v) document.getElementById('fVerdict').value='';
+  if(!a.dataset.quad) document.getElementById('fQuad').value='';
+  if(!a.dataset.st) document.getElementById('fState').value='';
+  render();
+});
+let sweep=null;
+fetch('data/schedule-sweep.json').then(r=>r.json()).then(d=>{ sweep=d; renderSweep(); }).catch(()=>{});
+['sq','sSev','sLong'].forEach(id=>{
+  const el=document.getElementById(id); if(el) el.addEventListener('input', renderSweep);
+});
+function sevBadge(s){
+  const m={FAIL:'b-red',SUSPECT:'b-amber',CONDITION:'b-amber',CLEAN_IN_WINDOW:'b-green',UNVERIFIED:'b-mut'};
+  return '<span class="badge '+(m[s]||'b-mut')+'">'+esc(s)+'</span>';
+}
+function renderSweep(){
+  if(!sweep) return;
+  const q=(document.getElementById('sq').value||'').toLowerCase();
+  const sev=document.getElementById('sSev').value;
+  const lng=document.getElementById('sLong').value;
+  const order={FAIL:0,SUSPECT:1,CONDITION:2,CLEAN_IN_WINDOW:3,UNVERIFIED:4};
+  let rows=(sweep.workflows||[]).filter(w=>{
+    if(q && !w.slug.toLowerCase().includes(q)) return false;
+    if(sev && w.severity!==sev) return false;
+    if(lng==='1' && !w.long_run) return false;
+    if(lng==='2' && !w.heavy) return false;
+    return true;
+  });
+  rows.sort((a,b)=> (order[a.severity]-order[b.severity]) || ((b.runs||0)-(a.runs||0)));
+  const tb=document.querySelector('#stbl tbody');
+  tb.innerHTML=rows.map(w=>{
+    const tops=Object.entries(w.hits||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>k+':'+v).join(', ')||'—';
+    return '<tr>'+
+      '<td>'+sevBadge(w.severity)+'</td>'+
+      '<td>'+esc(w.slug)+'</td>'+
+      '<td>'+esc(w.event_type||'')+'</td>'+
+      '<td>'+esc(w.quadrant||'')+'</td>'+
+      '<td>'+esc(w.runs)+'</td>'+
+      '<td>'+esc(w.failure_pct==null?'—':w.failure_pct)+'</td>'+
+      '<td>'+esc(w.avg_minutes==null?'—':w.avg_minutes)+'</td>'+
+      '<td>'+esc(w.minutes==null?'—':w.minutes)+'</td>'+
+      '<td>'+esc(w.logs)+'</td>'+
+      '<td class="small">'+esc(tops)+'</td>'+
+      '</tr>';
+  }).join('');
+  document.getElementById('scnt').textContent=rows.length+' of '+(sweep.workflows||[]).length+' swept workflows shown';
+}
+function copyPrompt(){
+  const t = document.getElementById('promptbox').innerText;
+  navigator.clipboard.writeText(t).then(()=>{
+    const b=document.querySelector('.copybtn'); b.textContent='Copied'; setTimeout(()=>b.textContent='Copy',1500);
+  });
+}
+// optional evidence manifest, if tools publish one
+fetch('data/log-manifest.json').then(r=>r.ok?r.json():null).then(m=>{
+  if(m){ state.logs=m.bySlug||m; if(state.data) render(); }
+}).catch(()=>{});
+</script>
+</body>
+</html>

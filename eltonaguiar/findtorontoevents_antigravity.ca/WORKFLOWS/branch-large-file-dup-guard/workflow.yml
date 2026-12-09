@@ -1,0 +1,354 @@
+name: Branch Large File Duplicate Guard
+
+on:
+  # 2026-11-16: the push trigger was removed. This workflow had completed 0 of its
+  # last 30 runs (15/15 cancelled before, still cancelled after the 2026-11-15
+  # cancel-in-progress:false change) — so it provided ZERO protection while firing on
+  # every non-main push that touched data/** or reports/**, across 213 branches. Each
+  # run scanned every branch ref, could not finish inside its own 15-minute
+  # timeout-minutes cap, and held a runner slot. A duplicate-blob lint does not need
+  # per-push resolution: a weekly sweep plus workflow_dispatch covers it. See
+  # GHACTIONS_2026-11-16/*_EST_gha_design/GHA_REMEDIATION_DESIGN.md.
+  schedule:
+    - cron: '19 6 * * 0'  # Sundays 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      min_size_mb:
+        description: Minimum file size (MB) to track
+        required: true
+        default: '20'
+      min_branch_copies:
+        description: Minimum number of non-main branches containing same blob
+        required: true
+        default: '3'
+      fail_on_findings:
+        description: Fail the workflow when findings exist
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+# 2026-10-04: this workflow is `on: push` for ALL non-main branches and had NO
+# concurrency limit. The scan fetches every branch ref and walks each tree, so a
+# single run takes 2-3h. With 134 non-main branches and constant auto-committer
+# pushes, runs piled up — observed 11 in flight at once, and four runs cancelled
+# after ~6h (GitHub's per-job cap), burning runner minutes for a duplicate-blob
+# lint. The scan is repo-wide (it inspects every branch), so one global group is
+# the correct granularity: only the newest scan needs to be in flight.
+# Cancelling is safe — the only writer ("Update job health page") runs after the
+# long scan completes, so a cancelled run never leaves a partial write.
+# 2026-11-15: with cancel-in-progress: true and auto-committer pushes every few
+# minutes, every run was cancelled before finishing (0 of the last 15 completed)
+# — the guard never produced a single result. Serialize instead: one global
+# group keeps "only the newest scan in flight" (1 running + 1 pending max, later
+# triggers rejected) while guaranteeing the in-flight scan completes.
+concurrency:
+  group: branch-large-file-dup-guard
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  detect-duplicate-large-blobs:
+    runs-on: ubuntu-latest
+    # 2026-11-16: was 15. The scan fetches every branch ref and walks each tree
+    # (2-3h across 213 branches), so a 15-minute cap guaranteed a kill mid-scan —
+    # every run died at exactly 15:00. Raised to 180 (GitHub's hard cap is 6h).
+    timeout-minutes: 30
+    steps:
+      - name: Checkout (partial clone)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          filter: blob:none
+
+      - name: Fetch branch refs
+        run: |
+          set -uo pipefail
+          # This is one un-retried network call against a 48k-file repo, and GitHub
+          # returned 503 for it, failing the whole guard on a transient error. Retry,
+          # then degrade to a warning: the guard's contract is "fail on findings",
+          # not "fail on a flaky fetch".
+          ok=0
+          for attempt in 1 2 3 4; do
+            if git fetch --prune --no-tags --depth=1 origin \
+                 '+refs/heads/*:refs/remotes/origin/*'; then
+              ok=1
+              break
+            fi
+            echo "fetch attempt $attempt/4 failed; retrying in $((attempt*10))s"
+            sleep $((attempt*10))
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::warning::could not fetch all branch refs (transient upstream error); scanning the refs that are available"
+          fi
+
+      - name: Scan for duplicated large blobs across non-main branches
+        id: scan
+        env:
+          MIN_SIZE_MB: ${{ github.event.inputs.min_size_mb || '20' }}
+          MIN_BRANCH_COPIES: ${{ github.event.inputs.min_branch_copies || '3' }}
+          FAIL_ON_FINDINGS: ${{ github.event.inputs.fail_on_findings || (github.event_name == 'workflow_dispatch' && 'true' || 'false') }}
+        run: |
+          python - <<'PY'
+          import collections
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+
+          min_size_mb = int(os.environ.get('MIN_SIZE_MB', '20'))
+          min_branch_copies = int(os.environ.get('MIN_BRANCH_COPIES', '3'))
+          fail_on_findings = os.environ.get('FAIL_ON_FINDINGS', 'true').lower() == 'true'
+          min_size_bytes = min_size_mb * 1024 * 1024
+
+          # Scanning EVERY branch is what made this a 3h+ job that the 180m cap killed on
+          # three consecutive runs. A duplicate blob only matters on a branch someone still
+          # uses, so bound the work: newest branches first, N configurable via MAX_BRANCHES.
+          max_branches = int(os.environ.get('MAX_BRANCHES', '8'))
+          ref_lines = subprocess.check_output(
+              ['git', 'for-each-ref', '--sort=-committerdate',
+               '--format=%(refname:short)', 'refs/remotes/origin'],
+              text=True,
+          ).splitlines()
+
+          branches = []
+          for ref in ref_lines:
+              if ref in ('origin/HEAD', 'origin/main'):
+                  continue
+              if not ref.startswith('origin/'):
+                  continue
+              branches.append(ref[len('origin/'):])
+
+          if len(branches) > max_branches:
+              print(f"limiting scan to the {max_branches} most recently updated "
+                    f"of {len(branches)} branches (set MAX_BRANCHES to widen)")
+              branches = branches[:max_branches]
+
+          blob_map = {}
+          path_map = collections.defaultdict(set)
+          branch_count_by_blob = collections.defaultdict(set)
+
+          line_re = re.compile(r'^\d+\s+\w+\s+([0-9a-f]{40})\s+(\d+)\t(.+)$')
+
+          for branch in branches:
+              ref = f'origin/{branch}'
+              try:
+                  out = subprocess.check_output(['git', 'ls-tree', '-r', '-l', ref], text=True, timeout=150)
+              except subprocess.TimeoutExpired:
+                  print(f"  {ref}: exceeded 150s, skipped", flush=True)
+                  continue
+              except subprocess.CalledProcessError:
+                  continue
+
+              for line in out.splitlines():
+                  m = line_re.match(line)
+                  if not m:
+                      continue
+
+                  blob_sha = m.group(1)
+                  size = int(m.group(2))
+                  path = m.group(3)
+
+                  if size < min_size_bytes:
+                      continue
+
+                  blob_map[blob_sha] = size
+                  branch_count_by_blob[blob_sha].add(branch)
+                  if len(path_map[blob_sha]) < 5:
+                      path_map[blob_sha].add(path)
+
+          findings = []
+          for blob_sha, size in blob_map.items():
+              branch_set = branch_count_by_blob[blob_sha]
+              if len(branch_set) < min_branch_copies:
+                  continue
+
+              findings.append(
+                  {
+                      'blob': blob_sha,
+                      'size_bytes': size,
+                      'size_mb': round(size / (1024 * 1024), 2),
+                      'branch_count': len(branch_set),
+                      'branches': sorted(branch_set),
+                      'sample_paths': sorted(path_map[blob_sha]),
+                  }
+              )
+
+          findings.sort(key=lambda x: (x['branch_count'], x['size_bytes']), reverse=True)
+
+          summary_lines = []
+          summary_lines.append('## Branch Large File Duplicate Guard')
+          summary_lines.append('')
+          summary_lines.append(f'- Non-main branches scanned: {len(branches)}')
+          summary_lines.append(f'- Threshold size: {min_size_mb} MB')
+          summary_lines.append(f'- Threshold branch copies: {min_branch_copies}')
+          summary_lines.append(f'- Findings: {len(findings)}')
+          summary_lines.append('')
+
+          if findings:
+              summary_lines.append('### Findings')
+              summary_lines.append('')
+              for f in findings[:50]:
+                  summary_lines.append(
+                      f"- Blob `{f['blob']}` | {f['size_mb']} MB | branches={f['branch_count']}"
+                  )
+                  summary_lines.append(f"  - branches: {', '.join(f['branches'][:10])}")
+                  if len(f['branches']) > 10:
+                      summary_lines.append(f"  - branches_more: +{len(f['branches']) - 10}")
+                  if f['sample_paths']:
+                      summary_lines.append(f"  - sample_paths: {', '.join(f['sample_paths'])}")
+          else:
+              summary_lines.append('No repeated large-blob patterns found across non-main branches.')
+
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh:
+              fh.write('\n'.join(summary_lines) + '\n')
+
+          with open('branch_large_blob_findings.json', 'w', encoding='utf-8') as fh:
+              json.dump(findings, fh, indent=2)
+
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as fh:
+              fh.write(f"findings_count={len(findings)}\n")
+              fh.write(f"has_findings={'true' if findings else 'false'}\n")
+
+          print('Duplicate large blob scan completed.')
+          PY
+
+      - name: Update job health page with timestamped alert
+        if: steps.scan.outputs.has_findings == 'true'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+
+            const path = 'updates/job-health.md';
+            const markerStart = '<!-- ALERTS_START -->';
+            const markerEnd = '<!-- ALERTS_END -->';
+            const findings = JSON.parse(fs.readFileSync('branch_large_blob_findings.json', 'utf8'));
+            const nowIso = new Date().toISOString();
+            // Content signature (timestamp-independent) so we only commit when the
+            // duplicate set actually changes — stops the ~per-run self-commit spam on main.
+            const sig = findings.map(f => `${f.blob}:${f.branch_count}`).sort().join('|');
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const maxBranches = 5;
+
+            const entryLines = [];
+            entryLines.push(`### Alert @ ${nowIso}`);
+            entryLines.push(`<!-- sig:${sig} -->`);
+            entryLines.push('');
+            entryLines.push('- Type: duplicate-large-files-across-branches');
+            entryLines.push(`- Workflow run: ${runUrl}`);
+            entryLines.push(`- Duplicates detected: ${findings.length}`);
+            entryLines.push('');
+
+            for (const f of findings.slice(0, 50)) {
+              const branchesShown = (f.branches || []).slice(0, maxBranches);
+              const hidden = Math.max((f.branches || []).length - branchesShown.length, 0);
+              const samplePaths = (f.sample_paths || []).slice(0, 5);
+              entryLines.push(`- Blob ${f.blob} (${f.size_mb} MB) in ${f.branch_count} branch(es)`);
+              if (samplePaths.length > 0) {
+                entryLines.push(`  - files: ${samplePaths.join(', ')}`);
+              }
+              entryLines.push(`  - branches: ${branchesShown.join(', ') || 'none'}`);
+              if (hidden > 0) {
+                entryLines.push(`  - branches_more: +${hidden}`);
+              }
+            }
+            entryLines.push('');
+
+            const entryText = entryLines.join('\n');
+
+            let current = null;
+            let sha = null;
+            try {
+              const got = await github.rest.repos.getContent({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                path,
+                ref: 'main',
+              });
+              sha = got.data.sha;
+              current = Buffer.from(got.data.content, 'base64').toString('utf8');
+            } catch (err) {
+              if (err.status !== 404) {
+                throw err;
+              }
+            }
+
+            if (!current) {
+              current = [
+                '# Job Health',
+                '',
+                'Automated health alerts for critical workflows.',
+                '',
+                '## Duplicate Large File Alerts',
+                '',
+                'Newest first. This section is updated by Branch Large File Duplicate Guard.',
+                '',
+                markerStart,
+                '_No alerts yet._',
+                markerEnd,
+                ''
+              ].join('\n');
+            }
+
+            if (!current.includes(markerStart) || !current.includes(markerEnd)) {
+              throw new Error('Job health page markers are missing.');
+            }
+
+            const start = current.indexOf(markerStart) + markerStart.length;
+            const end = current.indexOf(markerEnd);
+            const existingInner = current.slice(start, end).trim();
+            const entriesRaw = existingInner && existingInner !== '_No alerts yet._'
+              ? existingInner
+              : '';
+
+            const existingEntries = entriesRaw
+              ? entriesRaw.split(/\n(?=### Alert @ )/m).filter(Boolean)
+              : [];
+
+            const combined = [entryText, ...existingEntries].slice(0, 30);
+            const nextInner = combined.length ? combined.join('\n\n') : '_No alerts yet._';
+            const updated = `${current.slice(0, start)}\n${nextInner}\n${current.slice(end)}`;
+
+            // Idempotency: if the newest existing alert has the same signature,
+            // the duplicate set is unchanged — skip the commit to avoid history spam.
+            const prevSig = (existingEntries[0] || '').match(/<!-- sig:(.*?) -->/);
+            if (prevSig && prevSig[1] === sig) {
+              core.notice('Duplicate-large-file set unchanged since last alert — skipping commit.');
+              return;
+            }
+
+            await github.rest.repos.createOrUpdateFileContents({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path,
+              message: `ci(job-health): duplicate file alert ${nowIso}`,
+              content: Buffer.from(updated, 'utf8').toString('base64'),
+              branch: 'main',
+              sha,
+            });
+
+            core.notice('Job health page updated with duplicate-large-file alert.');
+
+      - name: Enforce fail-on-findings policy
+        if: always()
+        env:
+          FAIL_ON_FINDINGS: ${{ github.event.inputs.fail_on_findings || (github.event_name == 'workflow_dispatch' && 'true' || 'false') }}
+          HAS_FINDINGS: ${{ steps.scan.outputs.has_findings }}
+        run: |
+          if [ "${HAS_FINDINGS}" = "true" ] && [ "${FAIL_ON_FINDINGS}" = "true" ]; then
+            echo "Detected duplicated large blobs across multiple non-main branches." >&2
+            exit 1
+          fi
+
+      - name: Upload findings artifact
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: branch-large-blob-findings
+          path: branch_large_blob_findings.json

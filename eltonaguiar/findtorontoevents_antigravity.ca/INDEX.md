@@ -5,7 +5,7 @@ Derived from `WORKFLOWS/*/meta.json` | 442 workflows | 8 shards
 
 Verdicts: BY_DESIGN=4, COST_DEFECT=7, GREEN_VERIFIED=2, PROVISIONAL_GREEN=409, RED=10, SILENT_FAILURE=8, SKIPPED=2
 
-Quadrants: Q1=5, Q2=108, Q3=15, Q4=250, Q?=64 - Q1 = failure>=10% and runs>=100 (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data
+Quadrants: Q1=5, Q2=108, Q3=15, Q4=251, Q?=63 - Q1 = failure>=10% and runs>=100 (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data
 
 Events: schedule=348, workflow_dispatch=52, pull_request=23, push=10, workflow_run=4, workflow_call=3, unknown=2
 
@@ -98,7 +98,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | PROVISIONAL_GREEN | Q4 | schedule | `backfill-features` | 7 | 16 | 0 | 47987987535 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `backtest-and-deploy` | 7 | 235 | 0 | 48168663446 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `backtest-trades-import` | 3 | 40 | 0 | 47996560046 | - |
-| PROVISIONAL_GREEN | Q? | schedule | `backup-verify` | 1 | - | - | 45782858761 | - |
+| PROVISIONAL_GREEN | Q4 | schedule | `backup-verify` | 1 | - | - | 45782858761 | - |
 | PROVISIONAL_GREEN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `benchmark-comparison` | 5 | 8 | 0 | 48010623089 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `beta-portfolio-refresh` | 2 | 1 | 0 | 46591557410 | - |
@@ -363,7 +363,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | claim |
 |---|---|---|---|---|---|---|---|---|
-| RED | Q1 | pull_request | `ci-tests` | 4 | 14,106 | 8,567 | 48168590094 | - |
+| RED | Q1 | pull_request | `ci-tests` | 4 | 14,106 | 8,567 | 48179949229 | - |
 | RED | Q2 | pull_request | `protected-path-guard` | 0 | 1,102 | 48 | 48170491911 | - |
 | RED | Q2 | pull_request | `db-password-leak-guard` | 5 | 598 | 0 | 48169718837 | - |
 | RED | Q4 | push | `torontoevent-deploy-live-monitor` | 0 | 2 | 0 | 48164839549 | - |
