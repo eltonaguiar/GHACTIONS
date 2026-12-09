@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 442 workflows | 8 shards
 
-Verdicts: BY_DESIGN=4, COST_DEFECT=7, GREEN_VERIFIED=2, PROVISIONAL_GREEN=418, RED=8, SILENT_FAILURE=1, SKIPPED=2
+Verdicts: BY_DESIGN=4, COST_DEFECT=7, GREEN_VERIFIED=2, PROVISIONAL_GREEN=409, RED=10, SILENT_FAILURE=8, SKIPPED=2
 
 Quadrants: Q1=5, Q2=108, Q3=15, Q4=250, Q?=64 - Q1 = failure>=10% and runs>=100 (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data
 
@@ -20,7 +20,15 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | RED | Q3 | schedule | `audit-dashboard` | 7 | 5,649 | 1,540 | 48128876395 | - |
 | RED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48168663555 | - |
 | RED | Q2 | schedule | `regime-terminal` | 1 | 1,248 | 117 | 48167495169 | - |
+| RED | Q3 | schedule | `money-ready-snapshot` | 7 | 55 | 11 | 48168237110 | - |
 | SILENT_FAILURE | Q1 | schedule | `db-freshness-guardian` | 6 | 322 | 36 | 48168663358 | - |
+| SILENT_FAILURE | Q2 | schedule | `cross-aggregator` | 2 | 1,344 | 0 | 48168557919 | - |
+| SILENT_FAILURE | Q2 | schedule | `dashboard-pick-trader` | 3 | 224 | 0 | 48168016310 | - |
+| SILENT_FAILURE | Q4 | schedule | `forward-signal-scanner` | 3 | 616 | 0 | 48157678394 | - |
+| SILENT_FAILURE | Q4 | schedule | `hyro-daily` | 5 | 33 | 0 | 48066859280 | - |
+| SILENT_FAILURE | Q4 | schedule | `master-picks-health` | 5 | 51 | 0 | 48159299556 | - |
+| SILENT_FAILURE | Q4 | schedule | `monthly-calibrator-refit` | 3 | 1 | 0 | 46601399642 | - |
+| SILENT_FAILURE | Q2 | schedule | `mysql-trading-sync` | 0 | 711 | 0 | 48159964901 | - |
 | COST_DEFECT | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48058495308 | - |
 | COST_DEFECT | Q2 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48153850394 | - |
 | COST_DEFECT | Q4 | schedule | `branch-large-file-dup-guard` | 2 | 741 | 0 | 47618362785 | - |
@@ -44,7 +52,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | PROVISIONAL_GREEN | Q2 | schedule | `deploy-riseoftheclaw` | 6 | 1,693 | 18 | 48162439918 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `coinglass-scanner` | 2 | 674 | 14 | 48166879461 | - |
 | PROVISIONAL_GREEN | Q3 | schedule | `full-site-js-errors` | 5 | 74 | 12 | 48164839389 | - |
-| PROVISIONAL_GREEN | Q3 | schedule | `money-ready-snapshot` | 7 | 55 | 11 | 48168237110 | - |
 | PROVISIONAL_GREEN | Q3 | schedule | `model-picks-emission` | 5 | 31 | 10 | 47962812626 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `master-automation-scheduler` | 1 | 275 | 9 | 48163321354 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `secret-scan` | 0 | 1,627 | 6 | 48169719098 | - |
@@ -115,7 +122,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | PROVISIONAL_GREEN | Q2 | schedule | `copy-trader-forward-test` | 6 | 1,384 | 0 | 48167211157 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `copytrader-tracker` | 6 | 131 | 0 | 48156644260 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `correlation-monitor` | 1 | 75 | 0 | 48133758132 | - |
-| PROVISIONAL_GREEN | Q2 | schedule | `cross-aggregator` | 2 | 1,344 | 0 | 48168557919 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48168663546 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `crypto-ml-tracker` | 0 | 311 | 0 | 48169414340 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `crypto-ohlcv-refresh` | 7 | 360 | 0 | 48159283904 | - |
@@ -130,7 +136,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | PROVISIONAL_GREEN | Q4 | schedule | `daily-top-picks-filter` | 0 | 208 | 0 | 48153385208 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `daily_runs` | 3 | 16 | 0 | 47955089604 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `darwin-evolution` | 3 | 1,800 | 0 | 48158260055 | - |
-| PROVISIONAL_GREEN | Q2 | schedule | `dashboard-pick-trader` | 3 | 224 | 0 | 48168016310 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `data-pipeline-test` | 7 | 163 | 0 | 48128431309 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 47987921289 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `db-sync-bidirectional` | 6 | 16 | 0 | 48022268297 | - |
@@ -165,7 +170,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | PROVISIONAL_GREEN | Q4 | schedule | `forward-benchmark-ledger` | 5 | 56 | 0 | 48023782310 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `forward-ledger-sync` | 6 | 28 | 0 | 47995963795 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `forward-observations-ingest` | 5 | 55 | 0 | 48133496418 | - |
-| PROVISIONAL_GREEN | Q4 | schedule | `forward-signal-scanner` | 3 | 616 | 0 | 48157678394 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `forward-test-new-strategies` | 4 | 50 | 0 | 48133792014 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `forward-tracking-v2` | 0 | 494 | 0 | 48166051460 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `forward_test` | 1 | 95 | 0 | 48157095897 | - |
@@ -194,7 +198,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | PROVISIONAL_GREEN | Q2 | schedule | `hourly-master-picks` | 6 | 214 | 0 | 48169456429 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `hub-sync` | 1 | 197 | 0 | 48162599266 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `hyro-bridge-regen` | 5 | 11 | 0 | 47994965620 | - |
-| PROVISIONAL_GREEN | Q4 | schedule | `hyro-daily` | 5 | 33 | 0 | 48066859280 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `incidents-enhancements-nightly` | 6 | 15 | 0 | 47990156376 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `incubator-pipeline` | 7 | 47 | 0 | 48005896449 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `incubator-strategies` | 1 | 103 | 0 | 48158931463 | - |
@@ -210,7 +213,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | PROVISIONAL_GREEN | Q2 | schedule | `luxalgo-signals` | 1 | 403 | 0 | 48168176476 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `macd-rsi-m048-shadow-daily` | 1 | 16 | 0 | 47943907011 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `market_beating` | 0 | 313 | 0 | 48168663583 | - |
-| PROVISIONAL_GREEN | Q4 | schedule | `master-picks-health` | 5 | 51 | 0 | 48159299556 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `mega-mutation-tracker` | 0 | 311 | 0 | 48167294276 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `meme-scanner` | 7 | 172 | 0 | 48162424178 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `meme-scanner-v2` | 7 | 1,205 | 0 | 48169307951 | - |
@@ -232,14 +234,12 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | PROVISIONAL_GREEN | Q2 | schedule | `momentum-catcher` | 6 | 623 | 0 | 48168513620 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `momentum-scanner` | 0 | 75 | 0 | 48157147141 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `momentum-tracker` | 4 | 230 | 0 | 48158882635 | - |
-| PROVISIONAL_GREEN | Q4 | schedule | `monthly-calibrator-refit` | 3 | 1 | 0 | 46601399642 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `monthly-tournament` | 3 | 1 | 0 | 46595792290 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `multi-asset-scanner` | 5 | 1,016 | 0 | 48168954926 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `mutation-analysis-report` | 1 | 1 | 0 | 47765094555 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `mutation-lab` | 6 | 899 | 0 | 48167084243 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `mutation-lifecycle-runner` | 3 | 8 | 0 | 47993237375 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `mysql-stale-picks-resolver` | 7 | 19 | 0 | 47987040133 | - |
-| PROVISIONAL_GREEN | Q2 | schedule | `mysql-trading-sync` | 0 | 711 | 0 | 48159964901 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `news-video-healthcheck` | 3 | 2 | 0 | 47851454656 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `non-crypto-ab-test` | 3 | 45 | 0 | 48140306195 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `now-scanner` | 3 | 1,588 | 0 | 48167193532 | - |
@@ -404,13 +404,13 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | claim |
 |---|---|---|---|---|---|---|---|---|
+| RED | Q3 | workflow_dispatch | `wsl-runner-manager` | 2 | 6 | 4 | 48168243155 | - |
 | RED | Q3 | workflow_dispatch | `clear-channel-command` | 1 | 6 | 3 | 48072975550 | - |
 | SKIPPED | Q4 | workflow_dispatch | `queue-reaper-selftest` | 4 | 8 | 0 | 47993546618 | - |
 | BY_DESIGN | Q? | workflow_call | `_dynamic-runner-template` | 4 | - | - | - | - |
 | BY_DESIGN | Q? | workflow_call | `_schedule-fields` | 5 | - | - | - | - |
 | BY_DESIGN | Q? | workflow_call | `gha-scan-job` | 0 | - | - | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `resolver-step7-apply` | 3 | - | - | - | - |
-| PROVISIONAL_GREEN | Q3 | workflow_dispatch | `wsl-runner-manager` | 2 | 6 | 4 | 48168243155 | - |
 | PROVISIONAL_GREEN | Q? | workflow_dispatch | `ai-leaderboard-refresh` | 7 | - | - | 45782798864 | - |
 | PROVISIONAL_GREEN | Q? | workflow_dispatch | `battleground-mass-backtest` | 4 | - | - | 45782875832 | - |
 | PROVISIONAL_GREEN | Q? | workflow_dispatch | `battleground-mass-backtest-part2` | 1 | - | - | 45782869582 | - |
