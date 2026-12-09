@@ -1,0 +1,84 @@
+{
+ "schema": "dispatch-delay/v1",
+ "generated_at": "2026-12-09T12:17:36Z",
+ "method": "delay = minutes between the most recent scheduled cron slot and the run's created_at, per run",
+ "sample": {
+  "runs": 60,
+  "workflows": 6
+ },
+ "aggregate": {
+  "median_min": 9.6,
+  "mean_min": 11.6,
+  "p90_min": 23.6,
+  "max_min": 56,
+  "over_10_min": "28/60 (47%)"
+ },
+ "per_workflow": [
+  {
+   "workflow": "momentum-catcher.yml",
+   "cron_minutes": [
+    12,
+    42
+   ],
+   "median": 5.7,
+   "max": 18
+  },
+  {
+   "workflow": "winner-pattern-scanner.yml",
+   "cron_minutes": [
+    22,
+    52
+   ],
+   "median": 6.5,
+   "max": 24
+  },
+  {
+   "workflow": "tv-paper-tpsl-watchdog.yml",
+   "cron_minutes": [
+    11,
+    41
+   ],
+   "median": 7.9,
+   "max": 19
+  },
+  {
+   "workflow": "regime-terminal.yml",
+   "cron_minutes": [
+    6,
+    36
+   ],
+   "median": 9.2,
+   "max": 24
+  },
+  {
+   "workflow": "polymarket-signals.yml",
+   "cron_minutes": [
+    2,
+    32
+   ],
+   "median": 10.7,
+   "max": 29
+  },
+  {
+   "workflow": "gainer-predictor.yml",
+   "cron_minutes": [
+    3
+   ],
+   "median": 14.9,
+   "max": 56
+  }
+ ],
+ "consequences": [
+  "staggering at 4-5 minute spacing is smaller than the median delay, so staggered workflows land together anyway",
+  "a 30-minute cadence is effectively 30 min +/- 10 (consecutive runs 20-40 min apart)",
+  "a tick with no run 10-15 min after its slot is normal, not missing",
+  "335 scheduled workflows share one scheduler - measured delay, mechanism not proven"
+ ],
+ "not_a_fix": "adding more cron entries to spread load - each added run inherits the same jitter while multiplying runs that can coincide (meme-scanner-v2 shape: 10-min scan plus :28/:29 crons = 32 extra runs/day inside the jitter window)",
+ "real_levers": [
+  "separate the hour band, not the minute",
+  "serialise in-job with a lock, not by cron minute",
+  "fewer, bigger runs"
+ ],
+ "rule": "a stagger smaller than the scheduler's jitter is not a stagger"
+}
