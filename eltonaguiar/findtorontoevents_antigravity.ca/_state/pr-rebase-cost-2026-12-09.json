@@ -1,0 +1,114 @@
+{
+ "schema": "pr-rebase-cost/v1",
+ "generated_at": "2026-12-09T14:04:08Z",
+ "method": "three-way merge simulation: API merge_base_commit + git merge-tree --write-tree --merge-base, head vs live main",
+ "main_at": "8e5fb86a0",
+ "prs": [
+  {
+   "number": 1646,
+   "ahead": 3,
+   "behind": 1924,
+   "conflict_files": 1,
+   "paths": "tools/gha_job_tracker.py"
+  },
+  {
+   "number": 1652,
+   "ahead": 2,
+   "behind": 1737,
+   "conflict_files": 1,
+   "paths": ".github/workflows/alpha-engine-live.yml"
+  },
+  {
+   "number": 1668,
+   "ahead": 1,
+   "behind": 1957,
+   "conflict_files": 1,
+   "paths": "tools/gha_job_tracker.py"
+  },
+  {
+   "number": 1748,
+   "ahead": 3,
+   "behind": 1923,
+   "conflict_files": 1,
+   "paths": ".github/workflows/claude-gainer-short-term.yml"
+  },
+  {
+   "number": 1784,
+   "ahead": 1,
+   "behind": 454,
+   "conflict_files": 1,
+   "paths": "tools/strategy_hub.py"
+  },
+  {
+   "number": 1747,
+   "ahead": 3,
+   "behind": 1923,
+   "conflict_files": 0,
+   "paths": "none \u2014 merges cleanly (GitHub still says DIRTY)"
+  },
+  {
+   "number": 1683,
+   "ahead": 3,
+   "behind": 1738,
+   "conflict_files": 2,
+   "paths": "tests/test_gha_job_tracker_cache.py, tools/gha_job_tracker.py"
+  },
+  {
+   "number": 1656,
+   "ahead": 1,
+   "behind": 2161,
+   "conflict_files": 2,
+   "paths": "tests/test_cost_readers_fail_loud.py, tools/dsr_trial_baseline_report.py"
+  },
+  {
+   "number": 1746,
+   "ahead": 3,
+   "behind": 14048,
+   "conflict_files": 3,
+   "paths": "gha-failure-digest.yml, tests/test_gha_raw_logs_filtering.py, tools/gha_raw_logs.py"
+  },
+  {
+   "number": 1649,
+   "ahead": 3,
+   "behind": 1737,
+   "conflict_files": 6,
+   "paths": "KIMI_RISEOFTHECLAW/{backtest_engine,multi_source_fetcher}.py, STOCKS/scanners/\u2026, +3"
+  },
+  {
+   "number": 1666,
+   "ahead": 4,
+   "behind": 2143,
+   "conflict_files": 21,
+   "paths": "21 workflow YAMLs (ai-tournament-price-tracker, alpha-engine-fast, \u2026)"
+  },
+  {
+   "number": 1745,
+   "ahead": 2,
+   "behind": 4293,
+   "conflict_files": 28,
+   "paths": "28 workflow YAMLs (ai-tournament-price-tracker, auto-retire-daily, \u2026)"
+  }
+ ],
+ "class": {
+  "trivial_1_or_0": 6,
+  "small_2_3": 3,
+  "broad_21_28": 2
+ },
+ "anomaly": {
+  "pr": 1747,
+  "github_says": "CONFLICTING/DIRTY",
+  "merge_tree": "clean tree, exit 0",
+  "head": "df62726eb",
+  "merge_base": "7bc37c748",
+  "main": "8e5fb86a0",
+  "reading": "GitHub's mergeable flag is stale for this PR; a re-push would force recomputation"
+ },
+ "structural_cause": "median PR age 15.4h vs main taking ~19 commits per 44 min (~400/15h) - a PR opened at 09:00 is ~1,900 commits behind by midnight",
+ "recommendation": [
+  "rebase the five single-file PRs (#1646,#1652,#1668,#1748,#1784) and merge",
+  "re-push #1747 unchanged to force mergeable recomputation",
+  "treat #1666 (21 files) and #1745 (28 files) as rewrites, not rebases",
+  "check whether #1649,#1656,#1746,#1683 already landed via direct commits before rebasing"
+ ],
+ "rule": "a conflict count is the review's first fact, not its last - '12 of 17 are DIRTY' is true and nearly useless next to 'the base moved 2,000 commits under each'"
+}
