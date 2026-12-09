@@ -273,17 +273,17 @@
     <tbody>
       <tr>
         <th>failure ≥ 10%</th>
-        <td><span class="badge b-red">Q1</span> <strong>review first</strong><br><span class="small">fails a lot <em>and</em> runs often — most wasted minutes + most risk. 5 today.</span></td>
-        <td><span class="badge b-amber">Q3</span> <strong>investigate</strong><br><span class="small">fails, but rarely runs — cheap to check, low blast radius. 15 today.</span></td>
+        <td><span class="badge b-red">Q1</span> <strong>review first</strong><br><span class="small">fails a lot <em>and</em> runs often — most wasted minutes + most risk. <span id="c-q1-today">1</span> today.</span></td>
+        <td><span class="badge b-amber">Q3</span> <strong>investigate</strong><br><span class="small">fails, but rarely runs — cheap to check, low blast radius. <span id="c-q3-today">15</span> today.</span></td>
       </tr>
       <tr>
         <th>failure &lt; 10%</th>
-        <td><span class="badge b-purple">Q2</span> <strong>maintain / watch cost</strong><br><span class="small">reliable but busy — a silent failure here is expensive. 108 today.</span></td>
-        <td><span class="badge b-mut">Q4</span> <strong>fill evidence last</strong><br><span class="small">healthy and cold — lowest priority. 250 today.</span></td>
+        <td><span class="badge b-purple">Q2</span> <strong>maintain / watch cost</strong><br><span class="small">reliable but busy — a silent failure here is expensive. <span id="c-q2-today">88</span> today.</span></td>
+        <td><span class="badge b-mut">Q4</span> <strong>fill evidence last</strong><br><span class="small">healthy and cold — lowest priority. <span id="c-q4-today">223</span> today.</span></td>
       </tr>
     </tbody>
   </table>
-  <p class="small"><strong>Q?</strong> = no usable usage data (64 today): disabled/draft residue, <code>workflow_call</code> helpers, or no runs in the window. It is <em>unknown</em>, not safe — do not treat it as Q4.</p>
+  <p class="small"><strong>Q?</strong> = no usable usage data (<span id="c-qq-today">131</span> today): disabled/draft residue, <code>workflow_call</code> helpers, or no runs in the window. It is <em>unknown</em>, not safe — do not treat it as Q4.</p>
   <div class="note">
     <strong>Important:</strong> a quadrant says <em>where to look</em>, not <em>whether it works</em>. Q2/Q4 still need a log-backed verdict; Q1 just means "open this before the others."
     Quadrants are derived from CSV usage export (failure % + run count) and stored in each <code>meta.json</code> as <code>priority_quadrant</code>.
@@ -320,10 +320,10 @@
     </select>
   </div>
   <div class="filters" id="chips">
-    <a href="#" data-q="" data-v="" data-quad="Q1" class="badge b-red">Q1 · 5</a>
-    <a href="#" data-q="" data-v="RED" class="badge b-red">RED · 8</a>
-    <a href="#" data-q="" data-v="SILENT_FAILURE" class="badge b-red">silent failure · 1</a>
-    <a href="#" data-q="" data-v="COST_DEFECT" class="badge b-amber">cost defect · 7</a>
+    <a href="#" data-q="" data-v="" data-quad="Q1" class="badge b-red">Q1 · <span id="c-chip-q1">1</span></a>
+    <a href="#" data-q="" data-v="RED" class="badge b-red">RED · <span id="c-chip-red">1</span></a>
+    <a href="#" data-q="" data-v="SILENT_FAILURE" class="badge b-red">silent failure · <span id="c-chip-sf">7</span></a>
+    <a href="#" data-q="" data-v="COST_DEFECT" class="badge b-amber">cost defect · <span id="c-chip-cd">0</span></a>
     <a href="#" data-q="" data-st="nolog" class="badge b-mut">no log text</a>
     <a href="#" data-q="" data-st="norun" class="badge b-mut">never ran</a>
     <a href="#" data-q="" class="badge b-mut">reset</a>
@@ -572,8 +572,8 @@ WORK ORDER
 1. Read state, no API: readme.txt, INDEX.md (already ordered RED -> SILENT_FAILURE ->
    COST_DEFECT -> STALE -> NEVER_RAN), then skip any workflow with a live CLAIMS/<key>.json
    or an existing reviews/ entry (unless marked for re-verification).
-2. Pick work in this order: Q1 (failure>=10% and runs>=100, 5 today); COST_DEFECT (7 today);
-   RED (8) / SILENT_FAILURE (1); Q2 (108); then Q3/Q4 and Q? (64) last.
+2. Pick work in this order: Q1 (failure>=10% and runs>=100, <span id="c-wo-q1">1</span> today); COST_DEFECT (<span id="c-wo-cd">0</span> today);
+   RED (<span id="c-wo-red">1</span>) / SILENT_FAILURE (<span id="c-wo-sf">7</span>); Q2 (<span id="c-wo-q2">88</span>); then Q3/Q4 and Q? (<span id="c-wo-qq">131</span>) last.
 3. Claim before you spend: create CLAIMS/<key>.json from _templates/CLAIM.json. 45-min lease,
    heartbeat every 15. Claim the defect class too (CLAIMS/defect-<name>.json) when shared.
 4. Collect (the ONLY quota-costing step):

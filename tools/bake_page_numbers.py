@@ -51,6 +51,10 @@ def expected(root):
     vc = {}
     for r in rows:
         vc[str(r.get("verdict"))] = vc.get(str(r.get("verdict")), 0) + 1
+    qc = {}
+    for r in rows:
+        k = str(r.get("priority_quadrant") or "Q?")
+        qc[k] = qc.get(k, 0) + 1
     return {
         "c-hero-total": fmt(len(rows)),
         "c-hero-sub": f"{fmt(len(active))} active \u00b7 {fmt(len(dis))} disabled \u00b7 {fmt(len(nia))} not in Actions (of {fmt(len(rows))})",
@@ -61,6 +65,23 @@ def expected(root):
         "c-art-prs": fmt(art["pr_folders"]),
         "c-repo-wf": fmt(art["index_rows"]),
         "c-repo-evidence": f"{fmt(art['logs'])} logs \u00b7 {fmt(art['workflow_yaml'])} YAML \u00b7 {fmt(art['run_json'])} run JSON \u00b7 {fmt(art['review_docs'])} review files (all revisions)",
+        # Chip and quadrant counts were plain text: the page read "Q1 · 5" while the data held 1.
+        "c-chip-q1": fmt(qc.get("Q1", 0)),
+        "c-chip-red": fmt(vc.get("RED", 0)),
+        "c-chip-sf": fmt(vc.get("SILENT_FAILURE", 0)),
+        "c-chip-cd": fmt(vc.get("COST_DEFECT", 0)),
+        "c-q1-today": fmt(qc.get("Q1", 0)),
+        "c-q2-today": fmt(qc.get("Q2", 0)),
+        "c-q3-today": fmt(qc.get("Q3", 0)),
+        "c-q4-today": fmt(qc.get("Q4", 0)),
+        "c-qq-today": fmt(qc.get("Q?", 0)),
+        # The embedded work-order prompt is read by agents; stale counts there send them at the wrong rows.
+        "c-wo-q1": fmt(qc.get("Q1", 0)),
+        "c-wo-cd": fmt(vc.get("COST_DEFECT", 0)),
+        "c-wo-red": fmt(vc.get("RED", 0)),
+        "c-wo-sf": fmt(vc.get("SILENT_FAILURE", 0)),
+        "c-wo-q2": fmt(qc.get("Q2", 0)),
+        "c-wo-qq": fmt(qc.get("Q?", 0)),
         "c-rev-docs": fmt(rev["review_docs"]),
         "c-rev-quote": fmt(rev["quotes_log"]),
         "c-rev-rubric": fmt(rev["meets_rubric"]),
