@@ -1,0 +1,88 @@
+{
+ "schema": "consumer-attribution/v1",
+ "generated_at": "2026-12-09T11:27:10Z",
+ "question": "rank the 22 costliest workflows by whether anything reads their output",
+ "naive_result": {
+  "method": "grep the workflow slug in the published payload",
+  "absent": 16,
+  "minutes": 56952
+ },
+ "corrected": {
+  "examined": 6,
+  "consumed": 4,
+  "candidates": 2,
+  "candidate_minutes": 3977
+ },
+ "false_positive_classes": [
+  {
+   "class": "different source name",
+   "example": "cross-aggregator -> super_signals (338 mentions) + aggregated_picks (289)"
+  },
+  {
+   "class": "consumed by the payload builder, not present as text",
+   "example": "baby-strat-forward-paper -> baby_strats_dashboard.json read by audit_trail/dashboard_generator.py"
+  },
+  {
+   "class": "primary output consumed, secondary outputs dead",
+   "example": "live_spike_trading: spike_trader_active.json has 2 readers; spike_trading_results.json and LIVE_TRADING_RESULTS.md have 0"
+  }
+ ],
+ "map": [
+  {
+   "wf": "baby-strat-forward-paper",
+   "min": 4009,
+   "out": "battleground/data/baby_strats_dashboard.json",
+   "readers": [
+    "audit_trail/dashboard_generator.py",
+    "tools/drift/build_backtest_forward_drift.py"
+   ],
+   "verdict": "consumed"
+  },
+  {
+   "wf": "qa-market-validation",
+   "min": 2177,
+   "out": "audit_dashboard/data/qa_market_validation.json",
+   "readers": [
+    "tools/qa_ledger.py"
+   ],
+   "verdict": "candidate - read by a tool, not the payload"
+  },
+  {
+   "wf": "darwin-evolution",
+   "min": 1800,
+   "out": null,
+   "readers": [],
+   "verdict": "candidate - output path not discoverable in the workflow"
+  },
+  {
+   "wf": "live_spike_trading",
+   "min": 1459,
+   "out": "data/spike_trader_active.json",
+   "readers": [
+    "audit_trail/dashboard_generator.py",
+    "audit_trail/universal_pick_resolver.py"
+   ],
+   "verdict": "consumed"
+  },
+  {
+   "wf": "copy-trader-forward-test",
+   "min": 1384,
+   "out": "alpha_engine/data/portfolio_copytrader.json",
+   "readers": [
+    "9 alpha_engine modules"
+   ],
+   "verdict": "consumed"
+  },
+  {
+   "wf": "cross-aggregator",
+   "min": 1344,
+   "out": "cross_aggregation/data/super_signals.json",
+   "readers": [
+    "payload: super_signals"
+   ],
+   "verdict": "consumed"
+  }
+ ],
+ "still_standing": "2hour_challenge - REAL_CHALLENGE_RESULTS.json has 1 repo mention (the writer), 404 at every live URL, no builder reads it",
+ "rule": "To prove a workflow has no consumer, follow its output file - never its name."
+}
