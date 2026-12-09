@@ -107,6 +107,7 @@
     <a href="#inventory">Workflow inventory</a>
     <a href="#quadrants">Quadrants</a>
     <a href="#sweep">Schedule sweep</a>
+    <a href="#defects">Defects</a>
     <a href="#longrun">Long runs</a>
     <a href="#protocol">Protocol</a>
     <a href="#prompt">Agent prompt</a>
@@ -387,6 +388,36 @@
       <thead><tr>
         <th>Severity</th><th>Workflow</th><th>Event</th><th>Q</th><th>Runs</th><th>Fail%</th><th>Avg min</th><th>Total min</th><th>Logs</th><th>Top signatures</th>
       </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ====================== DEFECTS ====================== -->
+<section id="defects">
+  <h2>Static defects <span class="small" style="font-weight:400">— 444 workflows scanned, 312 flagged</span></h2>
+  <p class="small">Static read of the corpus YAML + <code>INDEX.json</code>, no API calls. Report: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/static-defects-2026-12-09.md">static-defects-2026-12-09.md</a> · tool <code>tools/static_defect_scan.py</code>.</p>
+
+  <table style="max-width:820px">
+    <thead><tr><th>Code</th><th>Count</th><th>Draft fix</th></tr></thead>
+    <tbody id="dbtable"></tbody>
+  </table>
+
+  <div class="filters" style="margin-top:14px">
+    <input type="text" id="dq" placeholder="Search workflow…">
+    <select id="dCode"><option value="">All defect codes</option></select>
+    <select id="dEvent">
+      <option value="">All event types</option>
+      <option value="schedule">schedule (priority)</option>
+      <option value="push">push</option>
+      <option value="pull_request">pull_request</option>
+      <option value="workflow_dispatch">workflow_dispatch</option>
+    </select>
+  </div>
+  <div class="cnt" id="dcnt">loading…</div>
+  <div class="scroll">
+    <table id="dtbl">
+      <thead><tr><th>Workflow</th><th>Event</th><th>Q</th><th>Runs</th><th>Avg min</th><th>Fail%</th><th>Defect codes</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -885,6 +916,49 @@ document.getElementById('chips').addEventListener('click', e=>{
   if(!a.dataset.st) document.getElementById('fState').value='';
   render();
 });
+let defects=null;
+const FIX = {
+  CRON_FASTER_THAN_RUNTIME:"Widen cron or shorten the job.",
+  VERY_LONG_RUN:"Split, cache, or cap with timeout-minutes.",
+  SCHEDULED_SKIPPED:"A skipped schedule is not a pass - check if: guards.",
+  SCHEDULED_RED:"Read the failed log, fix, validate with a fresh run.",
+  HIGH_FAIL:"Fix failures before optimizing runtime.",
+  CANCEL_CASCADE:"Fixed group name, or cancel only on PR.",
+  WRITER_NO_CONCURRENCY:"Named group + cancel-in-progress: false.",
+  PUSH_TRIGGER_WRITER:"Remove push trigger or add paths filters.",
+  PIP_NO_CACHE:"Add cache: 'pip' with a stable key.",
+  NO_TIMEOUT:"Add job-level timeout-minutes.",
+  CONTINUE_ON_ERROR:"Annotate ::warning or # silent-ok:.",
+  RESIDUE_FILE:"Keep as docs or delete file + Actions row."
+};
+fetch('data/static-defects.json').then(r=>r.json()).then(d=>{
+  defects=d;
+  const codes=[...new Set(d.findings.flatMap(x=>x.codes))].sort();
+  const sel=document.getElementById('dCode');
+  codes.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
+  document.getElementById('dbtable').innerHTML=Object.entries(d.by_code).map(([k,v])=>
+    '<tr><td><code>'+esc(k)+'</code></td><td>'+v+'</td><td class="small">'+esc(FIX[k]||'')+'</td></tr>').join('');
+  renderDefects();
+}).catch(()=>{});
+['dq','dCode','dEvent'].forEach(id=>document.getElementById(id)?.addEventListener('input',renderDefects));
+function renderDefects(){
+  if(!defects) return;
+  const q=(document.getElementById('dq').value||'').toLowerCase();
+  const code=document.getElementById('dCode').value;
+  const ev=document.getElementById('dEvent').value;
+  let rows=defects.findings.filter(x=>{
+    if(q && !x.slug.toLowerCase().includes(q)) return false;
+    if(code && !x.codes.includes(code)) return false;
+    if(ev && x.event_type!==ev) return false;
+    return true;
+  });
+  rows.sort((a,b)=> (a.event_type==='schedule'?0:1)-(b.event_type==='schedule'?0:1) || (b.runs||0)-(a.runs||0));
+  document.querySelector('#dtbl tbody').innerHTML=rows.map(x=>
+    '<tr><td>'+esc(x.slug)+'</td><td>'+esc(x.event_type||'')+'</td><td>'+esc(x.quadrant||'')+'</td>'+
+    '<td>'+esc(x.runs==null?'-':x.runs)+'</td><td>'+esc(x.avg_minutes==null?'-':x.avg_minutes)+'</td>'+
+    '<td>'+esc(x.failure_pct==null?'-':x.failure_pct)+'</td><td class="small">'+esc(x.codes.join(', '))+'</td></tr>').join('');
+  document.getElementById('dcnt').textContent=rows.length+' of '+defects.findings.length+' flagged workflows shown';
+}
 let sweep=null;
 fetch('data/schedule-sweep.json').then(r=>r.json()).then(d=>{ sweep=d; renderSweep(); }).catch(()=>{});
 ['sq','sSev','sLong'].forEach(id=>{
