@@ -1,0 +1,32 @@
+{
+ "schema": "transient-vs-hard/v1",
+ "generated_at": "2026-12-09T11:35:25Z",
+ "commit": "abcf363af2",
+ "file": "copy_trader_intel/coinglass_scraper.py",
+ "function": "_http_get",
+ "status": "PENDING_VALIDATION",
+ "defect": "`if 400 <= status < 500` included 429, so one throttle response recorded a failure and returned with no retry; 5xx did the same via raise_for_status",
+ "evidence_runs": [
+  {
+   "run": 48277927931,
+   "result": "5 picks, Sources used: okx",
+   "note": "pre-cooldown"
+  },
+  {
+   "run": 48286534990,
+   "result": "6 picks, Sources used: okx, zero cooldown-elapsed lines",
+   "note": "cooldown fix could not help - loop faster than 120s"
+  }
+ ],
+ "fix": "429 and 5xx retry once honouring Retry-After (max 10s); failure recorded only if the retry also fails; other 4xx unchanged",
+ "verified": {
+  "429->200": "2 requests, 0 failures, data",
+  "429->429": "2 requests, 1 failure, not disabled",
+  "404": "1 request, 1 failure, no retry",
+  "500->200": "2 requests, 0 failures, data",
+  "200": "1 request, 0 failures",
+  "3 hard failures": "still disables"
+ },
+ "validation_required": "next copy-trader run shows fewer disabled lines and a 'Sources used:' list longer than 'okx', or states the throttle was sustained",
+ "rule": "A status-code range is not a failure taxonomy. 4xx mixes 'you are wrong' (401/403/404) with 'you are early' (429)."
+}
