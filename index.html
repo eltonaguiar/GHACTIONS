@@ -126,7 +126,7 @@
   <div class="grid">
     <div class="card"><div class="k">Workflow files</div><div class="v" id="c-hero-total">442</div><div class="n"><span id="c-hero-sub">400 active · 19 disabled · 23 not in Actions (of 442)</span> &mdash; <span id="c-hero-src">measured by <code>tools/workflow_audit.py</code></span> on 2026-12-09. <strong>The population moves:</strong> the live API reported 385 active / 49 disabled the same day, so quote this with a timestamp.</div></div>
     <div class="card"><div class="k">Log text captured</div><div class="v" id="c-art-logs">5,839</div><div class="n">gzip files across <span id="c-art-folders">416</span> workflow folders</div></div>
-    <div class="card"><div class="k">Review documents</div><div class="v warn" id="c-rev-docs">433</div><div class="n"><span id="c-rev-quote">3</span> quote a log line · <span id="c-rev-rubric">2</span> meet the rubric (verdict + run id + excerpt)</div></div>
+    <div class="card"><div class="k">Review documents</div><div class="v warn" id="c-rev-docs">433</div><div class="n">newest per workflow · <span id="c-rev-quote">3</span> quote a log line · <span id="c-rev-rubric">2</span> meet the rubric (verdict + run id + excerpt)</div></div>
     <div class="card"><div class="k">Workflow YAML stored</div><div class="v ok" id="c-art-yaml">442</div><div class="n">job code extracted · sha256 in meta.json</div></div>
     <div class="card"><div class="k">Run JSON stored</div><div class="v ok" id="c-art-runj">414</div><div class="n">run + job metadata per collected run</div></div>
     <div class="card"><div class="k">PR folders</div><div class="v" id="c-art-prs">39</div><div class="n">tracked in the published corpus <span class="mut" id="c-art-prs-note"></span></div></div>
@@ -1229,7 +1229,7 @@ fetch('eltonaguiar/findtorontoevents_antigravity.ca/_state/validated-fixes.json'
     if (pn) { pn.textContent = '(git-tracked only - a working tree can hold uncommitted folders)'; pn.setAttribute('data-derived', '1'); }
     set('c-repo-wf', fmt(a.index_rows));
     var ev = document.getElementById('c-repo-evidence');
-    if (ev) { ev.textContent = fmt(a.logs) + ' logs \u00b7 ' + fmt(a.workflow_yaml) + ' YAML \u00b7 ' + fmt(a.run_json) + ' run JSON \u00b7 ' + fmt(a.review_docs) + ' review docs'; ev.setAttribute('data-derived', '1'); }
+    if (ev) { ev.textContent = fmt(a.logs) + ' logs \u00b7 ' + fmt(a.workflow_yaml) + ' YAML \u00b7 ' + fmt(a.run_json) + ' run JSON \u00b7 ' + fmt(a.review_docs) + ' review files (all revisions)'; ev.setAttribute('data-derived', '1'); }
     var dl = document.getElementById('c-def-logs');
     if (dl) { dl.textContent = fmt(a.logs) + ' logs'; dl.setAttribute('data-derived', '1'); }
   }).catch(function () { /* fallback: the static literals above remain */ });
