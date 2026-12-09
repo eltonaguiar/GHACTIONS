@@ -1,4 +1,5 @@
-# claude-gainer-ml-live — GREEN_VERIFIED
-**Review:** 2026-12-08 22:47:04 (in-parent batch, live runs)
-**Verdict:** GREEN_VERIFIED — recent runs success.
-**Next run must show:** continued success.
+# Claude Gainer Ml Live — review (Mercury-3, reviewer)
+
+**Verdict:** MASKED
+
+Run 48324681849: success, 468 lines, but `fatal: pathspec 'claude_gainer_ml/data/' did not match any files` then `Nothing to push`. Masked git-add failure — model data path mismatch; job still exits success (side-effect limited).
