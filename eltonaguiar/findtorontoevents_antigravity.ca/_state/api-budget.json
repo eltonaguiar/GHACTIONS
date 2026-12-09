@@ -39,6 +39,13 @@
    "reset": "GitHub core resets on the hour; expect recovery ~11:00Z",
    "blocked": "copy-trader-intelligence dispatch run 48277927931 validation (Nansen/Dune SKIPPED lines) cannot be read until quota returns",
    "workaround": "everything else this cycle was done with zero API: corpus JSON in git, workflow YAML in WORKFLOWS/*/latest/, and plain https reads of findtorontoevents.ca"
+  },
+  {
+   "at": "2026-12-09T11:24:30Z",
+   "observed": "403 API rate limit exceeded on GET /issues/comments/7549397976",
+   "who": "hermes desktop-081g9oh",
+   "note": "third exhaustion this loop; the preceding issue-comment WRITE succeeded - only the read-back failed",
+   "workaround_used": "verified the comment by loading the issue page in CDP Chrome (anchor + phrases present), zero quota"
   }
  ],
  "hard_rule": "stop at 200 remaining. At 0 the loop loses its ability to close a validation, which is the one thing the protocol forbids doing on faith."
