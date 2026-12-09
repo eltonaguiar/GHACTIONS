@@ -63,13 +63,26 @@ Total: **2 keep/merge, 8 delete, 2 disable-or-delete.**
 
 ## Still to do (blocked / owner action)
 
-**1. Disable `ops-arm64-fleet-validation` (id 431352262).**
-`db-secret-scan` is already `disabled_manually`. The ARM64 one is still `active` with no
-YAML anywhere. Blocked right now by the GitHub REST rate limit (0 remaining, resets
-2026-12-09 20:42 EST). Command:
+**1. Disable the 6 still-active delete-candidates.**
+`mermaid-test-deploy` and `db-secret-scan` are already `disabled_manually`. These six are
+still `active` with no YAML on `main`:
+
+| id | workflow |
+|---|---|
+| 431352262 | ops-arm64-fleet-validation |
+| 431323891 | ops-laptop-ssh-setup |
+| 431343689 | ops-laptop-ssh-tunnel |
+| 431344930 | ops-laptop-wsl-addkey |
+| 431340497 | ops-laptop-wsl-probe |
+| 445570241 | queue-probe-max |
+| 445570237 | queue-probe-single |
+
+The two keepers (`prereg-denominator-guard` 445436597, `workflow-pythonpath-guard`
+446234736) are **not** in the disable list. REST quota was 0 until 20:42 EST, so a one-off
+automation (`tools/disable_dark_workflows.ps1`) is scheduled for 20:43 EST to run:
 
 ```
-gh workflow disable 431352262 --repo eltonaguiar/findtorontoevents_antigravity.ca
+gh workflow disable <id> --repo eltonaguiar/findtorontoevents_antigravity.ca
 ```
 
 **2. Merge the two guards.** Do **not** cherry-pick only the YAML — their dependencies are
