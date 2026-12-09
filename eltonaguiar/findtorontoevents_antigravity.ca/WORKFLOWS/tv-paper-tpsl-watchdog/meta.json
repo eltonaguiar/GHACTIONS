@@ -50,8 +50,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "in-parent batch review",
+ "verdict": "BY_DESIGN",
+ "verdict_note": "re-read 48396217457 (2026-12-09T20:18Z): 'No positions snapshot yet - watchdog in standby mode. Upstream agent with TV desktop access must produce this file.' Green with zero side effect, so GREEN_VERIFIED was wrong. Live cron is 11 * * * * (24/day); the YAML records it was 11,41 (48/day) with a mislabelled 'every 15 min' note, 77 runs/24h at ~50 min total, all standby no-ops, cut to hourly today. Becomes GREEN only when the snapshot producer exists.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 34,

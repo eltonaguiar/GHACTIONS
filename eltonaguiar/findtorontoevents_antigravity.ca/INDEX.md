@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 458 workflows | 9 shards
 
-Verdicts: BY_DESIGN=35, GREEN_VERIFIED=406, NEVER_RAN=9, PROVISIONAL_GREEN=1, RED=1, SILENT_FAILURE=6
+Verdicts: BY_DESIGN=36, GREEN_VERIFIED=405, NEVER_RAN=9, PROVISIONAL_GREEN=1, RED=1, SILENT_FAILURE=6
 
 Final states: ACTIVE_WORK=83, COST_ONLY=2, ONE_OFF_ARCHIVE=30, STABLE=343 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -28,6 +28,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48301182003 | COST_ONLY | - | - |
 | BY_DESIGN | Q4 | schedule | `discord-bot` | 7 | 11,338 | 0 | 48197059481 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |
+| BY_DESIGN | Q2 | schedule | `tv-paper-tpsl-watchdog` | 2 | 701 | 0 | 48340524866 | STABLE | 48340524866 | - |
 | GREEN_VERIFIED | Q3 | schedule | `audit-dashboard` | 7 | 5,649 | 1,540 | 48301631632 | COST_ONLY | - | - |
 | GREEN_VERIFIED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48334108382 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `qa-market-validation` | 2 | 2,177 | 242 | 48333282685 | ACTIVE_WORK | - | - |
@@ -342,7 +343,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-rapid-validation` | 7 | 200 | 0 | 48330830974 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-spike-scanner` | 4 | 425 | 0 | 48338511500 | STABLE | 48338511500 | - |
 | GREEN_VERIFIED | Q4 | schedule | `traditional-test-portfolios` | 7 | 57 | 0 | 48315851436 | STABLE | 48315851436 | - |
-| GREEN_VERIFIED | Q2 | schedule | `tv-paper-tpsl-watchdog` | 2 | 701 | 0 | 48340524866 | STABLE | 48340524866 | - |
 | GREEN_VERIFIED | Q4 | schedule | `tv-strategy-scanner` | 1 | 53 | 0 | 48303640466 | STABLE | 48303640466 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ueps-pick-runner` | 5 | 636 | 0 | 48305666632 | STABLE | 48305666632 | - |
 | GREEN_VERIFIED | Q4 | schedule | `universe-expander` | 7 | 97 | 0 | 48303626249 | STABLE | 48303626249 | - |
