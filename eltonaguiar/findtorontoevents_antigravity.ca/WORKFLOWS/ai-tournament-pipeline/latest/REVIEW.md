@@ -1,4 +1,5 @@
-# ai-tournament-pipeline — GREEN_VERIFIED
-**Review:** 2026-12-08 23:02:21 (in-parent batch)
-**Verdict:** GREEN_VERIFIED — parallel review: recent runs success.
-**Next run must show:** success.
+# Ai Tournament Pipeline — review (Mercury-3, reviewer)
+
+**Verdict:** TEST_STALE
+
+Run 48101686557 reported `skipped` (0 log lines, no jobs run). No evidence this scheduled run executed. Marked TEST_STALE/skipped — not a defect, but cadence/trigger should be checked.
