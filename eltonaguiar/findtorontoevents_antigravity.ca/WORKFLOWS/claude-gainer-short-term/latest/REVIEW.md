@@ -1,4 +1,5 @@
-# claude-gainer-short-term — GREEN_VERIFIED
-**Review:** 2026-12-08 22:47:04 (in-parent batch, live runs)
-**Verdict:** GREEN_VERIFIED — recent runs success.
-**Next run must show:** continued success.
+# Claude Gainer Short Term — review (Mercury-3, reviewer)
+
+**Verdict:** GREEN_VERIFIED
+
+Run 48327910166: success, 345 lines, 0 hard errors, 1 push side-effect.
