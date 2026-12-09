@@ -58,6 +58,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          # 300 commits of history so the trigger-coverage check below can measure what it asserts. A shallow clone
+          # leaves it one commit to look at - the same "gate that cannot fail" shape it exists to catch.
+          fetch-depth: 300
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -185,6 +189,13 @@ jobs:
         run: |
           python3 tools/check_case_collisions.py --self-test
           python3 tools/check_case_collisions.py
+      - name: Trigger-coverage gate (+ self-test)
+        # 2026-12-09: push.paths omitted CLAIMS and 57.3% of commits started no validation - two batches of
+        # marker-corrupted claim files reached main through that hole. This asserts the coverage, not just the
+        # behaviour on the commits that survive the filter. Proved against the old filter: 56.9% blind, exit 1.
+        run: |
+          python3 tools/check_trigger_coverage.py --self-test
+          python3 tools/check_trigger_coverage.py --limit 300
       - name: Stored workflow YAML vs main (report only, daily)
         # 2026-12-09: 180 of 417 stored copies had drifted from main and the consistency gates could not see it
         # (a stale record compared against a stale file agrees). Reported, not enforced, because main changes
