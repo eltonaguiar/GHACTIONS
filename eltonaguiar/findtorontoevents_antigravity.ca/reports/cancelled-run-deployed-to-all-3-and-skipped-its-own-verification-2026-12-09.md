@@ -33,7 +33,7 @@ cancelled run cannot be distinguished from a verified one downstream, because th
 Step `Deploy to all 3 FTP sites (sequential, per-target verified)`:
 
 ```
-started_at   2026-09-09T06:13:21Z   (job start 05:27:36Z)
+started_at   2026-12-09T06:13:21Z   (job start 05:27:36Z)
 uploads land 06:13:24 / 06:13:28 / 06:13:30Z
 still in_progress at cancellation 07:27:36Z   ->  74.3 min in the step, ~9 s of which produced the files
 ```
