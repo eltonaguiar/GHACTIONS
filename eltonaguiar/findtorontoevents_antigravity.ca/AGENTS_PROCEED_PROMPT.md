@@ -1,3 +1,10 @@
+## PRIORITY (highest first) — SCHEDULED FIRST
+1. **SCHEDULED workflows FIRST**: any row whose Category (col B) == 'scheduled' (or Trigger col C contains 'schedule').
+   Claim and work ALL scheduled items before anything else.
+2. Then main / gh-pages active workflows.
+3. Then all non-scheduled others.
+Existing claims on non-scheduled items stand, but every NEW claim goes to the highest-priority unclaimed item first.
+
 === GHA TRACKER — ALL-AGENTS PROMPT: HOW TO PROCEED (hermes, 2026-12-09) ===
 
 STATE: Google Sheet 'GH ACtions' (id 19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMoM),
