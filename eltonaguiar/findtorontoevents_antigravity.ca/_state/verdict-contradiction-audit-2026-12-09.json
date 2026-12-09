@@ -1,0 +1,68 @@
+{
+ "schema": "verdict-contradiction-audit/v1",
+ "generated_at": "2026-12-09T12:03:03Z",
+ "finding": "INDEX.json marks 11 workflows GREEN_VERIFIED whose own review documents never state green and do state SILENT_FAILURE",
+ "cause_commit": "eb935ffa chore(corpus): reconcile 11 post-merge verified verdicts",
+ "surface_disagreement": {
+  "INDEX.json": "GREEN_VERIFIED (updated 05:01:17)",
+  "data/workflows.json": "SILENT_FAILURE (updated 04:35)",
+  "page_renders": "data/workflows.json - so the page is right and the index is wrong"
+ },
+ "why_unnoticed": "validate-corpus.yml checked corruption (invalid JSON, conflict markers), never verdict-vs-review agreement",
+ "contradictions": [
+  {
+   "slug": "alpha-engine-live",
+   "pending": false
+  },
+  {
+   "slug": "branch-large-file-dup-guard",
+   "pending": false
+  },
+  {
+   "slug": "cross-aggregator",
+   "pending": true
+  },
+  {
+   "slug": "dashboard-pick-trader",
+   "pending": true
+  },
+  {
+   "slug": "dynamic-alpha-engine",
+   "pending": false
+  },
+  {
+   "slug": "forward-signal-scanner",
+   "pending": true
+  },
+  {
+   "slug": "hyro-daily",
+   "pending": true
+  },
+  {
+   "slug": "master-picks-health",
+   "pending": true
+  },
+  {
+   "slug": "monthly-calibrator-refit",
+   "pending": true
+  },
+  {
+   "slug": "mysql-trading-sync",
+   "pending": true
+  },
+  {
+   "slug": "strategy-exploration",
+   "pending": false
+  }
+ ],
+ "landed": {
+  "tool": "tools/check_verdict_consistency.py",
+  "ci": "wired into validate-corpus.yml",
+  "baseline": "tools/verdict_consistency_baseline.json (11 entries with reasons)",
+  "behaviour": "warning + exit 0 on known debt; exit 1 on any unbaselined contradiction; exit 2 on unparsable baseline",
+  "proof": "baseline in place -> exit 0; remove hyro-daily -> exit 1 naming it"
+ },
+ "not_done": "nothing auto-reconciled - both remediations are legitimate and the choice is the owner's",
+ "method_correction": "first pass flagged 120 (counted any doc containing a defect token, including self-corrected reviews); strict rule cut it to 11, matching the promotion commit",
+ "rule": "an index is not evidence, even the authoritative one - gate on verdict/proof agreement and baseline known debt"
+}
