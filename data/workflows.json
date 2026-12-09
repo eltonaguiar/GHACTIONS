@@ -31,10 +31,11 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 404,
+  "GREEN_VERIFIED": 402,
   "BY_DESIGN": 36,
   "NEVER_RAN": 9,
   "SILENT_FAILURE": 7,
+  "MASKED": 2,
   "PROVISIONAL_GREEN": 1,
   "RED": 1
  },
@@ -10106,7 +10107,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "re-read 48395660326 (2026-12-09, main, success): prints 'Data Freshness: CRITICAL', 'Win Rate: 4.6%', 'Avg P&L: -0.437%' over 152 signals and exits 0. The alert step is 'if: failure()', so a parseable CRITICAL never reaches it, and every call ends with '|| echo' which swallows failures. Fix: fail/alert when Data Freshness != OK and drop the blanket '|| echo' on the stats call.",
+   "verdict_note": "re-read 48395660326 (2026-12-09, main, success): prints 'Data Freshness: CRITICAL', 'Win Rate: 4.6%', 'Avg P&L: -0.437%' over 152 signals and exits 0. The alert step is 'if: failure()', so a parseable CRITICAL never reaches it, and every call ends with '|| echo' which swallows failures. Fix: fail/alert when Data Freshness != OK and drop the blanket '|| echo' on the stats call. Schedule delivery re-measured 21:05Z: 156.3 runs/day over 300 paginated runs (151 in the last 24h) vs 176/day asked = 89%, not the 56% an earlier one-page count implied.",
    "workflow_state": "active"
   },
   {
@@ -11338,7 +11339,7 @@
   },
   {
    "category": "scheduled",
-   "claimed_by": null,
+   "claimed_by": "hermes-deepseek-flash",
    "cost": {
     "minutes": 1016.0,
     "runs": 395,
@@ -11374,8 +11375,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict": "MASKED",
+   "verdict_note": "run 48401610974 (schedule, head 691b271a) concluded success while step 8 'Build variation portfolios' raised TypeError: float() argument ... not 'NoneType' at copy_trader_intel/variation_portfolio_builder.py:187 (dict.get default does not apply to a present-but-None key) and logged ##[error]Process completed with exit code 1. All six steps are continue-on-error:true and no aggregate step can fail, so the run is green and the commit step pushed partial output. Code fix carded as kanban t_8f5d7bf5. Supersedes GREEN_VERIFIED.",
    "workflow_state": "active"
   },
   {
@@ -12964,7 +12965,7 @@
   },
   {
    "category": "scheduled",
-   "claimed_by": null,
+   "claimed_by": "hermes-deepseek-flash",
    "cost": {
     "minutes": 11.0,
     "runs": 11,
@@ -13001,8 +13002,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "MASKED",
+   "verdict_note": "run 48313091589 (schedule, success) printed \"passed\": false / \"FAIL — pick-data-quality gate (501 rows)\" with missing_provenance_pct 89.62 vs cap 30.0, and the job concluded green: python|tee swallowed the exit code (no pipefail) and the \"Fail if gate failed\" step only emitted ::warning::. Fix PR #1829 makes rc truthful, annotates ::error::, and enforces via vars.PICK_QUALITY_ENFORCE=1. Supersedes reviews/REVIEW-EVIDENCE-2026-12-09.md (GREEN_VERIFIED, run 48070233323).",
    "workflow_state": "active"
   },
   {

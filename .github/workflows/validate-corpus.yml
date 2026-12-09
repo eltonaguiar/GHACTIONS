@@ -150,7 +150,7 @@ jobs:
         env:
           CORPUS_GIT: git
         run: |
-          python3 tools/refresh_workflow_yaml.py --check || echo "::warning::stored workflow YAML has drifted from main - run tools/refresh_workflow_yaml.py --write"
+          python3 tools/refresh_workflow_yaml.py --check
 
       - name: Triggers derived from YAML (meta.json must match the file it describes)
         # 2026-12-09: the consistency gate above compares meta.json against the STORED yaml, so while both
@@ -285,3 +285,6 @@ jobs:
 
       - name: Output chain (every SILENT_FAILURE/RED/COST_DEFECT says where its output goes)
         run: python3 tools/check_output_chain.py --check
+
+      - name: Self-test (the stored-YAML gate must reject a copy that disagrees with main)
+        run: python3 tools/refresh_workflow_yaml.py --self-test

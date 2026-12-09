@@ -39,7 +39,10 @@ CORPUS = ROOT / "eltonaguiar" / "findtorontoevents_antigravity.ca"
 INDEX = CORPUS / "INDEX.json"
 WF = CORPUS / "WORKFLOWS"
 
-DEFECT = {"SILENT_FAILURE", "RED", "COST_DEFECT", "SKIPPED", "NEVER_RAN"}
+# MASKED is another token for the defect SILENT_FAILURE names: a green run with a failed step hidden behind
+# `| tee` or a swallowed exit. 2026-12-09 it appeared on 2 rows (multi-asset-scanner, pick-data-quality-gate) and
+# this set did not know it, so a GREEN_VERIFIED row contradicted by a MASKED review would have passed the gate.
+DEFECT = {"SILENT_FAILURE", "MASKED", "RED", "COST_DEFECT", "SKIPPED", "NEVER_RAN"}
 VERDICT_RE = re.compile(r"\*{0,2}Verdict:?\*{0,2}\s*\**([A-Z][A-Z_]{3,})")
 RUNID_RE = re.compile(r"\b(4[0-9]{9,10})\b")
 PENDING_RE = re.compile(r"\[ \]\s*verified post-merge|pending merge|pending merge of linked", re.I)
