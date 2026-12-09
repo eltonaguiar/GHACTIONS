@@ -101,6 +101,59 @@ def green_verified_without_run_id(root):
     return missing
 
 
+SEMANTIC_FIELDS = ("verdict", "workflow_state", "priority_quadrant", "event_type", "category")
+
+
+def index_drift(root):
+    """Compare the derived INDEX.json against the meta.json files it is built from.
+
+    Two different things live here and they get different severities:
+
+    * A **semantic** field (verdict, workflow_state, priority_quadrant, event_type, category) that
+      disagrees means either the index was hand-edited or it was not rebuilt after a verdict changed.
+      The corpus rule is "the index is derived - rebuild it; never hand-edit it", so this is fatal.
+    * `last_completed_run` lagging is ordinary: collection refreshes meta.json continuously and the
+      index is rebuilt in batches. Reported as a count and the largest lag, never fatal.
+    """
+    index_path = os.path.join(root, "INDEX.json")
+    if not os.path.exists(index_path):
+        return None
+    with open(index_path, encoding="utf-8") as fh:
+        rows = {w.get("slug"): w for w in json.load(fh).get("workflows", [])}
+    semantic, missing_row, lagging, lag_minutes = [], [], 0, 0
+    workflows = os.path.join(root, "WORKFLOWS")
+    if not os.path.isdir(workflows):
+        return None
+    for slug in sorted(os.listdir(workflows)):
+        meta_path = os.path.join(workflows, slug, "meta.json")
+        if not os.path.exists(meta_path):
+            continue
+        with open(meta_path, encoding="utf-8") as fh:
+            meta = json.load(fh)
+        row = rows.get(slug)
+        if row is None:
+            missing_row.append(slug)
+            continue
+        for field in SEMANTIC_FIELDS:
+            if meta.get(field) != row.get(field):
+                semantic.append((slug, field, meta.get(field), row.get(field)))
+        a = (meta.get("last_completed_run") or {}).get("id")
+        b = (row.get("last_completed_run") or {}).get("id")
+        if a != b:
+            lagging += 1
+            ta = (meta.get("last_completed_run") or {}).get("at")
+            tb = (row.get("last_completed_run") or {}).get("at")
+            if ta and tb:
+                try:
+                    from datetime import datetime
+                    fmt = "%Y-%m-%dT%H:%M:%SZ"
+                    delta = (datetime.strptime(ta, fmt) - datetime.strptime(tb, fmt)).total_seconds() / 60
+                    lag_minutes = max(lag_minutes, delta)
+                except ValueError:
+                    pass
+    return dict(semantic=semantic, missing_row=missing_row, lagging=lagging, lag_minutes=lag_minutes)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("root", nargs="?", default=".")
@@ -140,7 +193,23 @@ def main(argv=None):
                     "`GREEN_VERIFIED` until a human records the demotion decision.\n\n" % len(missing)
                 )
 
-    if bad_json or markers:
+    drift = index_drift(root)
+    if drift is not None:
+        if drift["semantic"] or drift["missing_row"]:
+            print("INDEX.json disagrees with the meta.json files it is derived from:")
+            for slug, field, meta_val, idx_val in drift["semantic"][:20]:
+                print("  DRIFT %s.%s: meta=%r index=%r" % (slug, field, meta_val, idx_val))
+            for slug in drift["missing_row"][:20]:
+                print("  MISSING-ROW %s (has meta.json, no INDEX.json row)" % slug)
+            print("  rebuild with: python3 tools/build_index.py --repo <corpus root>")
+        else:
+            print(
+                "INFO: %d rows have a newer last_completed_run in meta.json than in INDEX.json "
+                "(max lag %.0f min) - ordinary collection lag, rebuild with tools/build_index.py"
+                % (drift["lagging"], drift["lag_minutes"])
+            )
+
+    if bad_json or markers or (drift is not None and (drift["semantic"] or drift["missing_row"])):
         print("\nFAILED: corpus corruption detected", file=sys.stderr)
         return 1
     print("\nOK: corpus is internally consistent")
