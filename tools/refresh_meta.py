@@ -33,12 +33,55 @@ CORPUS = os.path.join(ROOT, "eltonaguiar", "findtorontoevents_antigravity.ca", "
 REPO = "eltonaguiar/findtorontoevents_antigravity.ca"
 
 
+GH_CANDIDATES = [
+    r"C:\Program Files\GitHub CLI\gh.exe",
+    r"C:\Program Files\GitHub CLI\gh.EXE",
+]
+
+
+def _token():
+    for name in ("GH_TOKEN", "GITHUB_TOKEN"):
+        val = os.environ.get(name)
+        if val:
+            return val.strip()
+    import shutil
+    exe = shutil.which("gh")
+    for cand in ([exe] if exe else []) + GH_CANDIDATES:
+        if cand and os.path.exists(cand):
+            try:
+                res = subprocess.run([cand, "auth", "token"], capture_output=True, text=True,
+                                     timeout=60, creationflags=0x08000000)
+                if res.returncode == 0 and res.stdout.strip():
+                    return res.stdout.strip()
+            except OSError:
+                continue
+    raise RuntimeError("no GitHub token: set GH_TOKEN or make `gh auth token` work")
+
+
 def gh_json(path):
-    res = subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=180,
-                         creationflags=0x08000000)
-    if res.returncode != 0:
-        raise RuntimeError(res.stderr.strip()[:300] or "gh api failed")
-    return json.loads(res.stdout)
+    """GET api.github.com/<path> with the gh token.
+
+    urllib instead of `gh api`: this script is also run detached (background),
+    and a detached child on this host dies with WinError 5 when it tries to
+    spawn the gh shim, which made a whole pass look like a quota failure.
+    """
+    import urllib.error
+    import urllib.request
+    url = "https://api.github.com/" + path.lstrip("/")
+    req = urllib.request.Request(url, headers={
+        "Authorization": "Bearer " + _token(),
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "gha-inventory-refresh",
+        "X-GitHub-Api-Version": "2022-11-28",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=60) as fh:
+            return json.loads(fh.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", "replace")[:200]
+        raise RuntimeError("HTTP %s on %s: %s" % (exc.code, path, body))
+    except ValueError as exc:
+        raise RuntimeError("bad JSON on %s: %s" % (path, exc))
 
 
 def fetch_workflows():

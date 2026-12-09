@@ -1,57 +1,57 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "audit-dashboard",
- "file": "audit-dashboard.yml",
- "path": ".github/workflows/audit-dashboard.yml",
  "category": "scheduled",
- "shard": 7,
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 74.3,
+  "failure_pct": 27.27,
+  "minutes": 5649.0,
+  "runs": 76,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 1540.5,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/audit-dashboard/logs/",
+   "run_id": 48128876395
+  },
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/audit-dashboard/jobs_48128876395.json",
+   "run_id": 48128876395
+  },
+  "workflow_yml": {
+   "bytes": 129777,
+   "path": "WORKFLOWS/audit-dashboard/latest/workflow.yml",
+   "redacted": false,
+   "secret_redactions": 0,
+   "sha256": "78629f52f6aa5a8b928d4515d20f6d0f47963883bbe4798315486b03fb129fd0",
+   "source_file": "audit-dashboard.yml"
+  }
+ },
+ "file": "audit-dashboard.yml",
  "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-09T02:29:00Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48197484764
+ },
+ "path": ".github/workflows/audit-dashboard.yml",
+ "priority_quadrant": "Q3",
+ "reviewed_at": "2026-12-09",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 7,
+ "slug": "audit-dashboard",
  "triggers": [
   "schedule",
   "workflow_dispatch"
  ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 48128876395,
-  "conclusion": "success",
-  "at": "2026-12-08T18:19:49Z",
-  "branch": "main"
- },
  "verdict": "GREEN_VERIFIED",
  "verdict_note": "3 recent schedule runs success; intermittent failures (48091576125, 48064266803) trace to /audit 404 root cause = live_tracker hourly keep_files=false wipe (t_e795051e). P1 blocked.",
- "evidence": {
-  "log": {
-   "run_id": 48128876395,
-   "files": 1,
-   "path": "runs/audit-dashboard/logs/"
-  },
-  "run_json": {
-   "run_id": 48128876395,
-   "jobs": 1,
-   "path": "runs/audit-dashboard/jobs_48128876395.json"
-  },
-  "workflow_yml": {
-   "path": "WORKFLOWS/audit-dashboard/latest/workflow.yml",
-   "sha256": "78629f52f6aa5a8b928d4515d20f6d0f47963883bbe4798315486b03fb129fd0",
-   "bytes": 129777,
-   "source_file": "audit-dashboard.yml",
-   "redacted": false,
-   "secret_redactions": 0
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-09",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 5649.0,
-  "runs": 76,
-  "failure_pct": 27.27,
-  "avg_minutes_per_run": 74.3,
-  "wasted_minutes": 1540.5,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q3",
  "workflow_state": "active"
 }
