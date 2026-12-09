@@ -5,15 +5,15 @@
   "workflows_with_cost": 378
  },
  "counts": {
-  "scheduled": 341,
-  "dispatch": 45,
+  "scheduled": 338,
+  "dispatch": 48,
   "main": 42,
   "residue": 30
  },
  "derived_from": "WORKFLOWS/*/meta.json",
  "event_types": {
-  "schedule": 349,
-  "workflow_dispatch": 53,
+  "schedule": 346,
+  "workflow_dispatch": 56,
   "pull_request": 24,
   "unknown": 15,
   "push": 10,
@@ -563,7 +563,7 @@
    "workflow_state": "active"
   },
   {
-   "category": "scheduled",
+   "category": "dispatch",
    "claimed_by": null,
    "cost": {
     "minutes": 2.0,
@@ -573,7 +573,7 @@
     "wasted_minutes": 0.0
    },
    "crons": 0,
-   "event_type": "schedule",
+   "event_type": "workflow_dispatch",
    "file": "algorithm-competition-refresh.yml",
    "last_completed_run": {
     "id": 47639994223,
@@ -614,7 +614,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "parallel review: recent runs success | event_type -> workflow_dispatch 2026-12-09: the stored workflow.yml has 'on: # schedule: # - cron: \"41 10 * * 0\"' COMMENTED OUT and only workflow_dispatch live, but meta still declared a schedule. The trigger parse saw it correctly; event_type/category were never updated.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -13296,11 +13296,11 @@
    "workflow_state": "disabled_manually"
   },
   {
-   "category": "scheduled",
+   "category": "dispatch",
    "claimed_by": null,
    "cost": null,
    "crons": 0,
-   "event_type": "schedule",
+   "event_type": "workflow_dispatch",
    "file": "poc-picks-checkpoint.yml",
    "last_completed_run": {
     "id": 45783318792,
@@ -13327,7 +13327,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "parallel review: recent runs success | event_type -> workflow_dispatch 2026-12-09: the stored workflow.yml says '2026-12-08 schedule hygiene: the two dated crons (2026-07-18 and 2026-07-20) were July-2026-only and are now dead. Retired to manual dispatch'. No cron remains, yet meta declared a schedule.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -17341,7 +17341,7 @@
    "workflow_state": "active"
   },
   {
-   "category": "scheduled",
+   "category": "dispatch",
    "claimed_by": null,
    "cost": {
     "minutes": 2.0,
@@ -17351,7 +17351,7 @@
     "wasted_minutes": 0.0
    },
    "crons": 0,
-   "event_type": "schedule",
+   "event_type": "workflow_dispatch",
    "file": "torontoevent-algorithm-refresh.yml",
    "last_completed_run": {
     "id": 47641426488,
@@ -17392,7 +17392,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "parallel review: recent runs success | event_type -> workflow_dispatch 2026-12-09: stored workflow.yml has 'on: # schedule: # - cron: \"58 10 * * 0\"' COMMENTED OUT with only workflow_dispatch live; meta still declared a schedule.",
    "workflow_state": "disabled_manually"
   },
   {

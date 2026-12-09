@@ -9,13 +9,13 @@ Final states: ACTIVE_WORK=86, COST_ONLY=1, ONE_OFF_ARCHIVE=37, STABLE=334 - STAB
 
 Quadrants: Q1=1, Q2=88, Q3=15, Q4=223, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
-Events: schedule=349, workflow_dispatch=53, pull_request=24, unknown=15, push=10, workflow_run=4, workflow_call=3
+Events: schedule=346, workflow_dispatch=56, pull_request=24, unknown=15, push=10, workflow_run=4, workflow_call=3
 
 Cost (usage export): **156,398 minutes**, **11,686 wasted on failures**, 378 workflows with cost data.
 
 Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT -> STALE -> NEVER_RAN -> the rest. Claim the slug in `CLAIMS/` before spending API quota.
 
-## scheduled (341)
+## scheduled (338)
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -68,7 +68,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `ai-model-portfolios-daily` | 4 | 30 | 0 | 48181795771 | STABLE | 48181795771 | - |
 | GREEN_VERIFIED | Q? | schedule | `ai-tournament-pipeline` | 5 | - | - | 48101686557 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q4 | schedule | `ai-tournament-price-tracker` | 0 | 155 | 0 | 48189462274 | STABLE | 48189462274 | - |
-| GREEN_VERIFIED | Q? | schedule | `algorithm-competition-refresh` | 5 | 2 | 0 | 47639994223 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-engine-daily-picks` | 7 | 22 | 0 | 48174734009 | STABLE | 48174734009 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-engine-etf` | 4 | 125 | 0 | 48375042541 | STABLE | 48375042541 | - |
 | GREEN_VERIFIED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 48395529558 | STABLE | 48395529558 | - |
@@ -262,7 +261,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `picks-now-live-pnl` | 1 | 775 | 0 | 48408988431 | STABLE | 48408988431 | - |
 | GREEN_VERIFIED | Q4 | schedule | `picks-now-refresh` | 6 | 365 | 0 | 48375246631 | STABLE | 48375246631 | - |
 | GREEN_VERIFIED | Q4 | schedule | `picks_dispatch` | 6 | 60 | 0 | 48196924975 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | schedule | `poc-picks-checkpoint` | 2 | - | - | 45783318792 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q4 | schedule | `pod-emission-audit` | 3 | 13 | 0 | 48234366438 | STABLE | 48234366438 | - |
 | GREEN_VERIFIED | Q4 | schedule | `pod-h201-forward-clock` | 1 | 18 | 0 | 48175668034 | STABLE | 48175668034 | - |
 | GREEN_VERIFIED | Q2 | schedule | `polymarket-signals` | 4 | 2,768 | 0 | 48411147393 | STABLE | 48411147393 | - |
@@ -333,7 +331,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | schedule | `taste-profile-scan` | 4 | 17 | 0 | 47604729582 | STABLE | 47604729582 | - |
 | GREEN_VERIFIED | Q4 | schedule | `test-portfolios` | 3 | 209 | 0 | 48408365039 | STABLE | 48408365039 | - |
 | GREEN_VERIFIED | Q4 | schedule | `top-gainers-scan` | 4 | 90 | 0 | 48388302753 | STABLE | 48388302753 | - |
-| GREEN_VERIFIED | Q? | schedule | `torontoevent-algorithm-refresh` | 2 | 2 | 0 | 47641426488 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-backtest-and-deploy` | 7 | 809 | 0 | 48414367861 | STABLE | 48414367861 | - |
 | GREEN_VERIFIED | Q4 | schedule | `torontoevent-goldmine-tracker` | 5 | 25 | 0 | 48372773295 | STABLE | 48372773295 | - |
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-rapid-validation` | 7 | 200 | 0 | 48404122360 | ACTIVE_WORK | - | - |
@@ -408,7 +405,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | pull_request | `walkforward-gate` | 5 | 173 | 0 | 45750630635 | STABLE | 45750630635 | - |
 | GREEN_VERIFIED | Q? | pull_request | `workflow-pythonpath-guard` | 3 | - | - | 48324911029 | STABLE | 48324911029 | - |
 
-## dispatch (45)
+## dispatch (48)
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -422,6 +419,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | workflow_dispatch | `resolver-step7-apply` | 3 | - | - | - | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q3 | workflow_dispatch | `clear-channel-command` | 1 | 6 | 3 | 48174926668 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ai-leaderboard-refresh` | 7 | - | - | 45782798864 | ACTIVE_WORK | - | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `algorithm-competition-refresh` | 5 | 2 | 0 | 47639994223 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `closed-picks-command` | 2 | - | - | 45875901667 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `db-credentials-test` | 3 | - | - | 45758301886 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-bestiejob-page` | 3 | - | - | 45782977682 | ACTIVE_WORK | - | - |
@@ -445,6 +443,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-php-test` | 6 | - | - | 45883470956 | ONE_OFF_ARCHIVE | 45883470956 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ops-htaccess-audit` | 0 | - | - | 45884314421 | ONE_OFF_ARCHIVE | 45884314421 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `pick-flow-snapshot-fast` | 2 | - | - | 45783312535 | ACTIVE_WORK | - | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `poc-picks-checkpoint` | 2 | - | - | 45783318792 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `pod-equity-breakout-emit` | 4 | - | - | 45923973282 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `queue-reaper-selftest` | 4 | 8 | 0 | 47993546618 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `real_2hour_challenge` | 2 | - | - | 48223425766 | ACTIVE_WORK | - | - |
@@ -456,6 +455,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `sports-forensics-weekly` | 4 | - | - | 42575069885 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `sports-prediction-market-sync` | 2 | - | - | 43756373683 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `test-fast` | 6 | - | - | 45783502986 | ACTIVE_WORK | - | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `torontoevent-algorithm-refresh` | 2 | 2 | 0 | 47641426488 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `won-pnl-contradiction-backfill` | 1 | 2 | 0 | 47817781673 | ACTIVE_WORK | - | - |
 
 ## residue (30)

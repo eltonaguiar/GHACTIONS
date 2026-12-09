@@ -3,7 +3,7 @@
  "slug": "algorithm-competition-refresh",
  "file": "algorithm-competition-refresh.yml",
  "path": ".github/workflows/algorithm-competition-refresh.yml",
- "category": "scheduled",
+ "category": "dispatch",
  "shard": 5,
  "kind": "active",
  "triggers": [
@@ -18,7 +18,7 @@
   "branch": "main"
  },
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
+ "verdict_note": "parallel review: recent runs success | event_type -> workflow_dispatch 2026-12-09: the stored workflow.yml has 'on: # schedule: # - cron: \"41 10 * * 0\"' COMMENTED OUT and only workflow_dispatch live, but meta still declared a schedule. The trigger parse saw it correctly; event_type/category were never updated.",
  "evidence": {
   "log": {
    "run_id": 47639994223,
@@ -49,7 +49,7 @@
   "wasted_minutes": 0.0,
   "source": "actions usage export (workflow minutes + failure rate)"
  },
- "event_type": "schedule",
+ "event_type": "workflow_dispatch",
  "priority_quadrant": "Q?",
  "workflow_state": "disabled_manually",
  "metrics_measured": {
