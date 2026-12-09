@@ -1,0 +1,39 @@
+{
+ "schema": "untyped-membership-check/v1",
+ "generated_at": "2026-12-09T11:53:06Z",
+ "cluster": {
+  "annotation": "missing proof-protocol keys pf/sharpe/n/wr/oos_pf",
+  "lines": 41,
+  "workflows": [
+   "gainer-predictor",
+   "alpha-engine-daily-picks",
+   "equities-agent"
+  ]
+ },
+ "bug": {
+  "workflow": "gainer-predictor.yml",
+  "step": "Validate proof-protocol metadata",
+  "commit": "0b8386b0e7",
+  "shape": "gainer_scores_latest.json is a dict {generated_at,threshold,total_scanned,buy_signals,top,all_scores}",
+  "mechanism": "enumerate(dict) yields key names as str; `k not in p` becomes a substring test on the key name",
+  "fingerprint": "'n' missing at indices 1,4,5 = exactly the keys without the letter n (threshold,top,all_scores)",
+  "evidence_log": "48279213370_gainer-predictor.zip",
+  "replay": "old logic against main reproduces all six warnings in order",
+  "consequence": "the check inspected zero picks and could never report a complete one"
+ },
+ "fix": "iterate 'top' (20 picks) -> fallback picks/all_scores; skip+count non-dicts; summary states how many were inspected",
+ "verified": [
+  "yaml.safe_load parses the job",
+  "heredoc compiles after dedent",
+  "CRLF preserved 101 pairs",
+  "old-vs-new replay matches log"
+ ],
+ "exposed_gap": {
+  "gainer_predictor_top": "20 picks, 0 carry any of the five keys",
+  "alpha_engine_daily_picks": "~19 picks, 0 carry any of the five keys",
+  "equities_agent": "check written correctly (data.get('picks',[]))",
+  "meaning": "a pick with composite/confidence but no pf/sharpe/n/wr/oos_pf can be ranked but not scored - no sample size, no risk-adjusted return, no out-of-sample check",
+  "worse": "alpha-engine-daily-picks deploys picks to the live site after this soft audit that does not fail"
+ },
+ "rule": "a membership test against an untyped object is a type error that reads as a finding - k not in p means three different things for dict/str/list"
+}
