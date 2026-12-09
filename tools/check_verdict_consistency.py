@@ -61,6 +61,28 @@ def review_text(slug: str) -> str:
     return "\n".join(out)
 
 
+SITE_DATA = ROOT / "data" / "workflows.json"
+
+
+def surface_drift(baseline: dict) -> tuple[list, list, int]:
+    """Compare the page's render source (data/workflows.json) to INDEX.json per slug.
+
+    The page does not read INDEX.json: it renders data/workflows.json. On 2026-12-09 that file was
+    last built 04:35 and INDEX.json last reconciled 05:01, so the page was showing 3 COST_DEFECT and
+    14 SILENT_FAILURE while INDEX declared 0 and 7. Both surfaces are published, so a disagreement
+    between them is the corpus contradicting itself in public.
+    """
+    if not SITE_DATA.exists():
+        return [], [], 0
+    site = {w.get("slug"): w.get("verdict") for w in json.loads(SITE_DATA.read_text(encoding="utf-8"))["workflows"]}
+    index = {w.get("slug"): w.get("verdict") for w in json.loads(INDEX.read_text(encoding="utf-8"))["workflows"]}
+    drift, baselined_drift = [], []
+    for slug in sorted(set(site) & set(index)):
+        if site[slug] != index[slug]:
+            (baselined_drift if slug in baseline else drift).append((slug, site[slug], index[slug]))
+    return drift, baselined_drift, len(set(site) & set(index))
+
+
 def main() -> int:
     if not INDEX.exists():
         print(f"::error::INDEX.json not found at {INDEX}")
@@ -113,8 +135,22 @@ def main() -> int:
     if known:
         print(f"::warning::{len(known)} baselined contradiction(s) remain (see tools/verdict_consistency_baseline.json): "
               + ", ".join(c["slug"] for c in known))
+    drift, baselined_drift, compared = surface_drift(baseline)
+    if baselined_drift:
+        print(f"::warning::{len(baselined_drift)} baselined page/index verdict difference(s) remain "
+              f"(page renders data/workflows.json, corpus declares INDEX.json)")
+    if drift:
+        print(f"::error::{len(drift)} workflow(s) have different verdicts in data/workflows.json (the page's render source) and INDEX.json")
+        print()
+        print(f"{'workflow':<34}{'page says':<20}{'INDEX says':<20}")
+        for slug, a, b in drift:
+            print(f"{slug:<34}{str(a):<20}{str(b):<20}")
+        print()
+        print("Rebuild data/workflows.json from INDEX.json, or correct INDEX.json. The page renders the former.")
+        return 1
     if not new:
-        print(f"OK: {checked} workflows cross-checked; {len(known)} baselined, 0 new contradictions")
+        print(f"OK: {checked} workflows cross-checked; {len(known)} baselined, 0 new contradictions; "
+              f"{compared} page/index verdicts compared, {len(baselined_drift)} baselined as drifted")
         return 0
     contradictions = new
 
