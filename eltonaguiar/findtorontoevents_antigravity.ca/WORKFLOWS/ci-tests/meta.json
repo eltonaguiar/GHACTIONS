@@ -10,7 +10,7 @@
   "wasted_minutes": 8566.6,
   "window": "2026-12 export (windows A+B)"
  },
- "crons": 0,
+ "crons": 1,
  "event_type": "pull_request",
  "evidence": {
   "log": {
@@ -52,9 +52,11 @@
  "triggers": [
   "pull_request",
   "push",
+  "schedule",
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
  "verdict_note": "10,366 passed, 0 failed on main (77 known-drift tests quarantined by ci-tests.yml:276)",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "trigger_note": "Corrected 2026-12-09: recorded as pull_request/push/workflow_dispatch with crons 0 while the stored WORKFLOWS/ci-tests/latest/workflow.yml carries 'on: schedule: cron: 17 */4 * * *'. The record contradicted the artifact in its own folder, so the corpus filed ci-tests - its largest cost item - as non-scheduled. Found by tools/check_trigger_consistency.py."
 }

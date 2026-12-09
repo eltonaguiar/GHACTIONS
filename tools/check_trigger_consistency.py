@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Fail when INDEX.json's recorded triggers disagree with the stored workflow YAML.
+
+Why this exists
+---------------
+`tools/build_index.py` does not parse YAML - it copies `triggers` and `crons` out of each
+`WORKFLOWS/<slug>/meta.json` (build_index.py:40). The index therefore inherits whatever the
+collector recorded, so a mis-read trigger is invisible: the index stays internally consistent
+while disagreeing with the artifact it claims to describe.
+
+Found in production: `ci-tests` - the largest cost item in the corpus (14,106 min / 8,567 wasted)
+- was recorded as `['pull_request','push','workflow_dispatch']` with `crons: 0`, while the stored
+YAML carries `cron: '17 */4 * * *'`. It was misfiled as non-scheduled.
+
+Why the parser does not use PyYAML for this
+-------------------------------------------
+YAML 1.1 turns the bare key `on` into boolean True, and 31 stored files therefore carry the key as
+`'on':` (quoted) - some toolchains re-serialize it as `true:`. A `^on:` regex silently finds no
+block in those files and reports them as unparsable, which is how a trigger can be "missing" from
+a record while being plainly present in the file. This parser accepts all three spellings.
+
+Comment discipline: a commented-out `#   cron: ...` is not a cron. Comments are stripped before
+counting, otherwise a disabled schedule inflates the count.
+
+Cron comparison is limited to `active` rows, because for disabled/residue files `crons: 0` legitimately
+means "nothing fires"; the trigger set is still compared everywhere, since that describes the file.
+
+Exit 0 when every comparable row agrees; 1 with an ::error:: per mismatch. Rows with no stored YAML
+or an unparsable `on:` block are reported as skipped, never as passing.
+"""
+import json, re, sys, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+REPO = ROOT / "eltonaguiar" / "findtorontoevents_antigravity.ca"
+
+ON_KEY = re.compile(r"""^\s*(?:'on'|"on"|on|'true'|"true"|true)\s*:""", re.I)
+
+
+def load_index():
+    data = json.loads((REPO / "INDEX.json").read_text(encoding="utf-8"))
+    rows = data.get("workflows") if isinstance(data, dict) else data
+    return rows or []
+
+
+def strip_comment(line):
+    """Drop a trailing comment that is not inside a quote."""
+    out, q = [], None
+    for ch in line:
+        if q:
+            if ch == q:
+                q = None
+            out.append(ch)
+        elif ch in "'\"":
+            q = ch
+            out.append(ch)
+        elif ch == "#":
+            break
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def parse_on(text):
+    """Return (trigger set, cron count) or (None, None) when there is no `on:` block."""
+    lines = text.splitlines()
+    start = None
+    for i, line in enumerate(lines):
+        if ON_KEY.match(line):
+            start = i
+            break
+    if start is None:
+        return None, None
+    block = []
+    for line in lines[start + 1:]:
+        if not line.strip():
+            block.append("")
+            continue
+        # a top-level key ends the block
+        if not line[0].isspace():
+            break
+        block.append(line)
+    clean = "\n".join(strip_comment(l) for l in block)
+    trig = set()
+    for m in re.finditer(r"^  ([A-Za-z_][\w-]*)\s*:", clean, re.M):
+        trig.add(m.group(1))
+    head = strip_comment(lines[start])
+    m = re.match(r"""^\s*['"]?(?:on|true)['"]?\s*:\s*\[([^\]]*)\]""", head, re.I)
+    if m:
+        trig |= {t.strip().strip("'\"") for t in m.group(1).split(",") if t.strip()}
+    else:
+        m = re.match(r"""^\s*['"]?(?:on|true)['"]?\s*:\s*['"]?([A-Za-z_][\w-]*)['"]?\s*$""", head, re.I)
+        if m:
+            trig.add(m.group(1))
+    crons = len(re.findall(r"^\s*-?\s*cron\s*:", clean, re.M))
+    return trig, crons
+
+
+def main():
+    rows = load_index()
+    mismatches, skipped, checked = [], [], 0
+    for row in rows:
+        slug = row.get("slug")
+        wf = REPO / "WORKFLOWS" / slug / "latest" / "workflow.yml"
+        if not wf.exists():
+            skipped.append((slug, "no stored workflow.yml"))
+            continue
+        trig, crons = parse_on(wf.read_text(encoding="utf-8", errors="replace"))
+        if trig is None:
+            skipped.append((slug, "no parsable on: block"))
+            continue
+        checked += 1
+        raw = row.get("triggers")
+        idx_set = set(raw) if isinstance(raw, list) else ({raw} if raw else set())
+        if idx_set != trig:
+            mismatches.append((slug, sorted(idx_set), sorted(trig), "triggers"))
+            continue
+        if str(row.get("workflow_state") or "").lower() == "active":
+            n = row.get("crons")
+            if isinstance(n, int) and n != crons:
+                mismatches.append((slug, f"crons={n}", f"crons={crons}", "crons"))
+    print(f"trigger consistency: {checked} rows compared, {len(mismatches)} mismatch(es), "
+          f"{len(skipped)} skipped")
+    for slug, a, b, kind in mismatches:
+        print(f"::error:: {slug}: INDEX {kind} {a} != YAML {b}")
+    for slug, why in skipped[:10]:
+        print(f"   skipped {slug}: {why}")
+    if skipped:
+        print(f"   ({len(skipped)} skipped total - not counted as passing)")
+    return 1 if mismatches else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
