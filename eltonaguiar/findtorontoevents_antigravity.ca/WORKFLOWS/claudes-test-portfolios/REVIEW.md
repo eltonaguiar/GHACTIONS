@@ -22,10 +22,8 @@ the live data at 2026-05-25 until the 2026-06-12 resurrection.
 
 ## Fix
 
-PR `eltonaguiar/findtorontoevents_antigravity.ca#1830` (`fix/claudes-ftp-unmask-retry`):
-remove the mask, 3 attempts with 10 s backoff, missing credentials are `::error` + exit 1,
-missing generated HTML is `::warning` + exit 0. Doc:
-`updates/2026-12-09-claudes-test-portfolios-ftp-unmask-retry.md`.
+PR `#1830` (`fix/claudes-ftp-unmask-retry`). Landed as main commit `d95487d45ce` (clean rebuild
+onto current main) and the PR was closed afterwards.
 
 ## Validation
 
