@@ -1,6 +1,6 @@
 {
   "schema": "gha-coverage/v1",
-  "captured_at": "2026-12-09T01:05:00Z",
+  "captured_at": "2026-12-09T01:15:00Z",
   "repo": "eltonaguiar/findtorontoevents_antigravity.ca",
   "inventory": {
     "files_discovered": 442,
@@ -14,29 +14,31 @@
   "by_category": {"scheduled": 341, "main": 36, "dispatch": 44, "residue": 21},
   "by_verdict": {"PROVISIONAL_GREEN": 418, "RED": 8, "COST_DEFECT": 7, "GREEN_VERIFIED": 2, "BY_DESIGN": 4, "SKIPPED": 2, "SILENT_FAILURE": 1},
   "evidence_captured": {
-    "log_files": 873,
-    "workflow_folders_with_logs": 410,
-    "run_folders": 432,
+    "log_files": 909,
+    "workflow_folders_with_logs": 414,
+    "run_folders": 442,
+    "run_json_files": 414,
+    "job_json_files": 414,
     "pull_request_folders": 39,
     "workflow_yml": 442,
-    "run_json": 0,
     "reviews_scaffold": 5,
-    "evidence_grade_reviews_on_main": 0
+    "evidence_grade_reviews_on_main": 0,
+    "log_redactions_applied": 3093
   },
   "gaps": [
-    "run/job JSON not persisted (0)",
     "evidence-grade reviews on main: 0 (418 provisional-green are run conclusions, not reviews)",
+    "28 workflows have no retained log (3 latest runs returned 404/410; 25 have no run id)",
     "expired logs (API 410) are unverified, not passing"
   ],
   "schedule_sweep": {
     "generated_at": "2026-12-09",
     "swept": 365,
     "FAIL": 14,
-    "SUSPECT": 109,
-    "CONDITION": 65,
-    "CLEAN_IN_WINDOW": 155,
-    "UNVERIFIED": 22,
+    "SUSPECT": 112,
+    "CONDITION": 66,
+    "CLEAN_IN_WINDOW": 165,
+    "UNVERIFIED": 8,
     "report": "reports/schedule-sweep-2026-12-09.md"
   },
-  "note": "Replaces the 2026-12-08 scaffold file that reported logs=0/reviews=0 while 426 workflows were labelled GREEN_VERIFIED. workflow.yml now extracted for 442/442 (sha256 in meta.json.evidence.workflow_yml, source origin/main@92f20c3). Counts derived from INDEX.json + artifact tree; regenerate, do not hand-edit."
+  "note": "workflow.yml extracted for 442/442 (sha256 in meta.json.evidence.workflow_yml). Latest-run logs + run/job JSON collected for 414 (3 expired, 25 no run id). 3,093 secret literals redacted before write. Counts derived from INDEX.json + artifact tree; regenerate, do not hand-edit."
 }

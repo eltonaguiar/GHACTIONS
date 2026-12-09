@@ -1,41 +1,56 @@
 {
-  "schema": "gha-workflow/v1",
-  "slug": "regime-terminal",
-  "file": "regime-terminal.yml",
-  "path": ".github/workflows/regime-terminal.yml",
-  "category": "scheduled",
-  "shard": 1,
-  "kind": "active",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
-  ],
-  "crons": 1,
-  "runtime_verified": true,
-  "last_completed_run": {
-    "id": 48167495169,
-    "conclusion": "success",
-    "at": "2026-12-08T21:38:29Z",
-    "branch": "main"
+ "schema": "gha-workflow/v1",
+ "slug": "regime-terminal",
+ "file": "regime-terminal.yml",
+ "path": ".github/workflows/regime-terminal.yml",
+ "category": "scheduled",
+ "shard": 1,
+ "kind": "active",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "crons": 1,
+ "runtime_verified": true,
+ "last_completed_run": {
+  "id": 48167495169,
+  "conclusion": "success",
+  "at": "2026-12-08T21:38:29Z",
+  "branch": "main"
+ },
+ "verdict": "RED",
+ "verdict_note": "commit step overran timeout-minutes: 5 on unbounded git pull --rebase",
+ "evidence": {
+  "log": {
+   "run_id": 48167495169,
+   "files": 1,
+   "path": "runs/regime-terminal/logs/"
   },
-  "verdict": "RED",
-  "verdict_note": "commit step overran timeout-minutes: 5 on unbounded git pull --rebase",
-  "evidence": {
-    "log": "47942168246_147058207634.log.gz",
-    "run_json": "run-48173646198.json",
-    "workflow_yml": "workflow.yml"
+  "run_json": {
+   "run_id": 48167495169,
+   "jobs": 1,
+   "path": "runs/regime-terminal/jobs_48167495169.json"
   },
-  "claimed_by": null,
-  "reviewed_at": "2026-12-08",
-  "cost": {
-    "window": "2026-12 export (windows A+B)",
-    "minutes": 1248.0,
-    "runs": 389,
-    "failure_pct": 9.38,
-    "avg_minutes_per_run": 3.2,
-    "wasted_minutes": 117.1,
-    "source": "actions usage export (workflow minutes + failure rate)"
-  },
-  "event_type": "schedule",
-  "priority_quadrant": "Q2"
+  "workflow_yml": {
+   "path": "WORKFLOWS/regime-terminal/latest/workflow.yml",
+   "sha256": "ae65aed46351f4680256e4c2995ccd6349856dfbb5c9895555a5e92fecaae13c",
+   "bytes": 3385,
+   "source_file": "regime-terminal.yml",
+   "redacted": false,
+   "secret_redactions": 0
+  }
+ },
+ "claimed_by": null,
+ "reviewed_at": "2026-12-08",
+ "cost": {
+  "window": "2026-12 export (windows A+B)",
+  "minutes": 1248.0,
+  "runs": 389,
+  "failure_pct": 9.38,
+  "avg_minutes_per_run": 3.2,
+  "wasted_minutes": 117.1,
+  "source": "actions usage export (workflow minutes + failure rate)"
+ },
+ "event_type": "schedule",
+ "priority_quadrant": "Q2"
 }

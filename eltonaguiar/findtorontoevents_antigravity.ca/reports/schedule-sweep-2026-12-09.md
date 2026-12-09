@@ -9,25 +9,25 @@ Method: scan retained gzip logs for failure signatures. **Counts only** — no r
 | Severity | Count | Meaning |
 |---|---|---|
 | FAIL | 14 | Traceback / import error in log |
-| SUSPECT | 109 | failed step, 404 or DB error |
-| CONDITION | 65 | rate-limit / auth / timeout / permission |
-| CLEAN_IN_WINDOW | 155 | no signature matched in held logs |
-| UNVERIFIED | 22 | no log retained |
+| SUSPECT | 112 | failed step, 404 or DB error |
+| CONDITION | 66 | rate-limit / auth / timeout / permission |
+| CLEAN_IN_WINDOW | 165 | no signature matched in held logs |
+| UNVERIFIED | 8 | no log retained |
 
 ## Signature totals
 
 | Signature | Hits |
 |---|---|
-| http_404 | 1572 |
-| http_401_403 | 1199 |
-| timeout | 738 |
-| rate_limited | 124 |
-| file_not_found | 117 |
-| failed_step | 48 |
-| db_error | 35 |
-| traceback | 29 |
-| module_not_found | 19 |
-| permission | 3 |
+| http_404 | 1471 |
+| http_401_403 | 1094 |
+| timeout | 705 |
+| rate_limited | 120 |
+| file_not_found | 93 |
+| failed_step | 46 |
+| db_error | 32 |
+| traceback | 23 |
+| module_not_found | 18 |
+| permission | 7 |
 
 ## Priority worklist (FAIL/SUSPECT first, then by runs)
 
@@ -35,49 +35,51 @@ Method: scan retained gzip logs for failure signatures. **Counts only** — no r
 |---|---|---|---|---|---|---|---|
 | FAIL | `master-automation-scheduler` | schedule | Q2 | 249 | 3.17 | 2 | http_404:4, module_not_found:2 |
 | FAIL | `mysql-trading-sync` | schedule | Q2 | 191 | 0.0 | 2 | http_404:141, module_not_found:3 |
-| FAIL | `alpha-engine-live` | schedule | Q2 | 106 | 0.0 | 2 | timeout:60, http_404:26, file_not_found:12 |
+| FAIL | `alpha-engine-live` | schedule | Q2 | 106 | 0.0 | 2 | timeout:41, http_404:17, file_not_found:8 |
 | FAIL | `audit-dashboard` | schedule | Q3 | 76 | 27.27 | 1 | timeout:31, http_404:17, http_401_403:4 |
 | FAIL | `fx-cost-overlap` | schedule | Q4 | 36 | 0.0 | 2 | http_401_403:1, module_not_found:1 |
 | FAIL | `audit3-ledger` | schedule | Q4 | 32 | 0.0 | 2 | timeout:6, http_404:4, module_not_found:4 |
 | FAIL | `strategy-exploration` | schedule | Q4 | 20 | 0.0 | 1 | timeout:4, http_404:2, rate_limited:1 |
 | FAIL | `forward-ledger-sync` | schedule | Q4 | 14 | 0.0 | 2 | module_not_found:1 |
-| FAIL | `worldclass-pipeline` | schedule | Q4 | 11 | 0.0 | 13 | http_401_403:18, traceback:6, db_error:6 |
-| FAIL | `ab_analysis` | schedule | Q4 | 10 | 0.0 | 2 | traceback:4, db_error:4 |
+| FAIL | `worldclass-pipeline` | schedule | Q4 | 11 | 0.0 | 14 | http_401_403:18, traceback:6, db_error:6 |
+| FAIL | `ab_analysis` | schedule | Q4 | 10 | 0.0 | 2 | traceback:3, db_error:3 |
 | FAIL | `hyro-bridge-regen` | schedule | Q4 | 8 | 0.0 | 2 | module_not_found:1, file_not_found:1 |
-| FAIL | `worldclass-intelligence` | schedule | Q4 | 8 | 0.0 | 2 | http_401_403:12, traceback:2, module_not_found:2 |
+| FAIL | `worldclass-intelligence` | schedule | Q4 | 8 | 0.0 | 2 | http_401_403:6, traceback:1, module_not_found:1 |
 | FAIL | `monthly-calibrator-refit` | schedule | Q4 | 1 | 0.0 | 2 | traceback:1, file_not_found:1 |
 | FAIL | `poc-picks-checkpoint` | schedule | Q? | 0 | None | 2 | traceback:1, module_not_found:1 |
-| SUSPECT | `torontoevent-deploy-riseoftheclaw` | schedule | Q2 | 641 | 0.0 | 2 | http_401_403:32, http_404:24, timeout:12 |
-| SUSPECT | `multi-asset-scanner` | schedule | Q2 | 395 | 0.0 | 2 | http_404:8, failed_step:4, http_401_403:2 |
-| SUSPECT | `deploy-riseoftheclaw` | schedule | Q2 | 393 | 1.08 | 2 | http_401_403:36, http_404:32, rate_limited:4 |
-| SUSPECT | `signal-engine` | schedule | Q2 | 388 | 0.0 | 2 | http_404:2 |
-| SUSPECT | `claudes-test-portfolios` | schedule | Q2 | 386 | 0.0 | 2 | timeout:8, http_404:4 |
-| SUSPECT | `quan-engine-live` | schedule | Q2 | 384 | 8.0 | 3 | failed_step:2 |
-| SUSPECT | `polymarket-signals` | schedule | Q2 | 380 | 0.0 | 2 | http_404:4 |
-| SUSPECT | `actions-failure-guardian` | schedule | Q2 | 378 | 0.0 | 2 | http_404:10, rate_limited:4, timeout:4 |
-| SUSPECT | `claude-gainer-ml-live` | schedule | Q2 | 378 | 0.0 | 2 | http_404:4 |
-| SUSPECT | `now-scanner` | schedule | Q2 | 378 | 0.0 | 2 | timeout:14, rate_limited:6, http_404:4 |
-| SUSPECT | `copy-trader-intelligence` | schedule | Q2 | 252 | 2.13 | 1 | http_404:4, http_401_403:2, timeout:2 |
-| SUSPECT | `db-freshness-guardian` | schedule | Q1 | 250 | 11.32 | 3 | failed_step:12 |
-| SUSPECT | `audit-drift-telemetry` | schedule | Q2 | 215 | 0.0 | 1 | http_404:4, timeout:2 |
-| SUSPECT | `torontoevent-backtest-and-deploy` | schedule | Q2 | 207 | 0.0 | 4 | http_404:8 |
-| SUSPECT | `baby-strat-forward-paper` | schedule | Q2 | 199 | 0.0 | 2 | rate_limited:8, http_401_403:6, http_404:6 |
-| SUSPECT | `coinglass-scanner` | schedule | Q2 | 197 | 2.08 | 2 | http_401_403:12, rate_limited:2, http_404:1 |
-| SUSPECT | `outcome-resolver` | schedule | Q2 | 197 | 0.0 | 2 | http_404:6, timeout:3, db_error:3 |
-| SUSPECT | `forward-tracking-v2` | schedule | Q2 | 194 | 0.0 | 2 | http_404:12, http_401_403:1 |
+| SUSPECT | `ci-tests` | pull_request | Q1 | 849 | 60.73 | 2 | timeout:54, http_401_403:18, rate_limited:14 |
+| SUSPECT | `secret-scan` | schedule | Q2 | 677 | 0.38 | 1 | timeout:3, http_404:1, rate_limited:1 |
+| SUSPECT | `torontoevent-deploy-riseoftheclaw` | schedule | Q2 | 641 | 0.0 | 2 | http_401_403:24, http_404:18, timeout:9 |
+| SUSPECT | `multi-asset-scanner` | schedule | Q2 | 395 | 0.0 | 2 | http_404:6, failed_step:3, http_401_403:2 |
+| SUSPECT | `deploy-riseoftheclaw` | schedule | Q2 | 393 | 1.08 | 3 | http_401_403:45, http_404:40, rate_limited:5 |
+| SUSPECT | `signal-engine` | schedule | Q2 | 388 | 0.0 | 2 | http_404:1 |
+| SUSPECT | `claudes-test-portfolios` | schedule | Q2 | 386 | 0.0 | 2 | timeout:6, http_404:3 |
+| SUSPECT | `quan-engine-live` | schedule | Q2 | 384 | 8.0 | 4 | failed_step:2 |
+| SUSPECT | `polymarket-signals` | schedule | Q2 | 380 | 0.0 | 2 | http_404:3 |
+| SUSPECT | `actions-failure-guardian` | schedule | Q2 | 378 | 0.0 | 2 | http_404:10, rate_limited:4, timeout:3 |
+| SUSPECT | `claude-gainer-ml-live` | schedule | Q2 | 378 | 0.0 | 2 | http_404:3 |
+| SUSPECT | `now-scanner` | schedule | Q2 | 378 | 0.0 | 2 | timeout:11, rate_limited:4, http_404:3 |
+| SUSPECT | `copy-trader-intelligence` | schedule | Q2 | 252 | 2.13 | 1 | http_404:2, http_401_403:1, timeout:1 |
+| SUSPECT | `db-freshness-guardian` | schedule | Q1 | 250 | 11.32 | 3 | failed_step:9 |
+| SUSPECT | `audit-drift-telemetry` | schedule | Q2 | 215 | 0.0 | 2 | http_404:6, timeout:3 |
+| SUSPECT | `torontoevent-backtest-and-deploy` | schedule | Q2 | 207 | 0.0 | 4 | http_404:6 |
+| SUSPECT | `baby-strat-forward-paper` | schedule | Q2 | 199 | 0.0 | 2 | rate_limited:6, http_401_403:4, http_404:3 |
+| SUSPECT | `coinglass-scanner` | schedule | Q2 | 197 | 2.08 | 2 | http_401_403:7, http_404:1, rate_limited:1 |
+| SUSPECT | `outcome-resolver` | schedule | Q2 | 197 | 0.0 | 2 | http_404:4, timeout:2, db_error:2 |
+| SUSPECT | `forward-tracking-v2` | schedule | Q2 | 194 | 0.0 | 2 | http_404:8, http_401_403:1 |
 | SUSPECT | `obi-snapshot` | schedule | Q2 | 194 | 0.0 | 2 | timeout:4, failed_step:1 |
 | SUSPECT | `darwin-evolution` | schedule | Q2 | 192 | 0.0 | 2 | http_401_403:15, timeout:9, http_404:4 |
-| SUSPECT | `signal-integrator` | schedule | Q2 | 192 | 0.0 | 2 | timeout:9, http_404:3, rate_limited:3 |
+| SUSPECT | `signal-integrator` | schedule | Q2 | 192 | 0.0 | 2 | timeout:6, http_404:2, rate_limited:2 |
 | SUSPECT | `skyrocket-detector` | schedule | Q2 | 192 | 0.0 | 2 | timeout:11, http_404:6, rate_limited:4 |
-| SUSPECT | `smart-picks-tracker` | schedule | Q2 | 192 | 0.0 | 2 | timeout:8, failed_step:2 |
-| SUSPECT | `strategy-funnel-hourly` | schedule | Q2 | 192 | 0.0 | 2 | timeout:9, rate_limited:5, http_404:3 |
-| SUSPECT | `mercury2-scan` | schedule | Q2 | 191 | 0.0 | 2 | http_404:5, http_401_403:2 |
-| SUSPECT | `test-portfolios` | schedule | Q2 | 190 | 0.0 | 1 | http_404:2 |
+| SUSPECT | `smart-picks-tracker` | schedule | Q2 | 192 | 0.0 | 2 | timeout:4, failed_step:1 |
+| SUSPECT | `strategy-funnel-hourly` | schedule | Q2 | 192 | 0.0 | 2 | timeout:6, rate_limited:3, http_404:2 |
+| SUSPECT | `mercury2-scan` | schedule | Q2 | 191 | 0.0 | 2 | http_404:3, http_401_403:1 |
+| SUSPECT | `test-portfolios` | schedule | Q2 | 190 | 0.0 | 1 | http_404:1 |
 | SUSPECT | `kimi-feb172026-live` | schedule | Q2 | 151 | 0.0 | 4 | http_404:2, rate_limited:1 |
 | SUSPECT | `kimi-goldmine-collector` | schedule | Q2 | 120 | 0.0 | 2 | timeout:35, http_404:6, rate_limited:3 |
-| SUSPECT | `backfill` | schedule | Q1 | 106 | 15.62 | 2 | http_404:3, timeout:2 |
-| SUSPECT | `signal_tracking` | schedule | Q2 | 104 | 0.0 | 2 | timeout:12, http_404:4, rate_limited:4 |
-| SUSPECT | `market_beating` | schedule | Q2 | 100 | 0.0 | 2 | timeout:12, rate_limited:6, http_404:4 |
+| SUSPECT | `backfill` | schedule | Q1 | 106 | 15.62 | 2 | http_404:2, timeout:2 |
+| SUSPECT | `signal_tracking` | schedule | Q2 | 104 | 0.0 | 2 | timeout:9, http_404:3, rate_limited:3 |
+| SUSPECT | `market_beating` | schedule | Q2 | 100 | 0.0 | 2 | timeout:9, rate_limited:5, http_404:3 |
 | SUSPECT | `gha-failure-digest` | schedule | Q4 | 99 | 0.0 | 2 | failed_step:11, rate_limited:2, http_404:1 |
 | SUSPECT | `forward-signal-scanner` | schedule | Q4 | 98 | 0.0 | 2 | http_404:30, timeout:2 |
 | SUSPECT | `dynamic-alpha-engine` | schedule | Q4 | 97 | 0.0 | 2 | timeout:31, http_401_403:8, http_404:6 |
@@ -86,12 +88,13 @@ Method: scan retained gzip logs for failure signatures. **Counts only** — no r
 | SUSPECT | `social-prediction-tracker` | schedule | Q4 | 97 | 0.0 | 2 | http_401_403:388, http_404:4, rate_limited:2 |
 | SUSPECT | `system-health-check` | schedule | Q4 | 97 | 0.0 | 2 | http_404:2 |
 | SUSPECT | `top-gainers-scan` | schedule | Q4 | 84 | 0.0 | 2 | http_404:1, db_error:1 |
-| SUSPECT | `genome-daily-pipeline` | schedule | Q3 | 75 | 13.04 | 2 | failed_step:2 |
-| SUSPECT | `claude-gainer-tracker` | schedule | Q4 | 59 | 0.0 | 4 | http_404:2, timeout:2 |
-| SUSPECT | `self_optimizing_trading` | schedule | Q3 | 58 | 28.57 | 2 | timeout:12, rate_limited:6, http_404:4 |
-| SUSPECT | `dna_strategy_pipeline` | schedule | Q4 | 56 | 0.0 | 14 | http_401_403:360, http_404:212 |
-| SUSPECT | `backtest-and-deploy` | schedule | Q4 | 54 | 0.0 | 2 | http_404:14, http_401_403:2, rate_limited:2 |
-| SUSPECT | `autonomous_trading` | schedule | Q4 | 53 | 0.0 | 2 | timeout:12, http_404:4, rate_limited:4 |
+| SUSPECT | `walkforward-gate` | pull_request | Q4 | 76 | 0.0 | 1 | timeout:3, http_404:1, rate_limited:1 |
+| SUSPECT | `genome-daily-pipeline` | schedule | Q3 | 75 | 13.04 | 3 | failed_step:3 |
+| SUSPECT | `claude-gainer-tracker` | schedule | Q4 | 59 | 0.0 | 5 | http_404:3, timeout:3 |
+| SUSPECT | `self_optimizing_trading` | schedule | Q3 | 58 | 28.57 | 2 | timeout:9, rate_limited:5, http_404:3 |
+| SUSPECT | `dna_strategy_pipeline` | schedule | Q4 | 56 | 0.0 | 14 | http_401_403:277, http_404:162 |
+| SUSPECT | `backtest-and-deploy` | schedule | Q4 | 54 | 0.0 | 2 | http_404:11, http_401_403:2, rate_limited:2 |
+| SUSPECT | `autonomous_trading` | schedule | Q4 | 53 | 0.0 | 2 | timeout:9, http_404:3, rate_limited:3 |
 | SUSPECT | `gha-quality-framework` | schedule | Q3 | 52 | 68.75 | 4 | timeout:34, failed_step:3 |
 | SUSPECT | `deploy-vetted-picks` | schedule | Q4 | 49 | 0.0 | 2 | timeout:6, http_404:2, rate_limited:2 |
 | SUSPECT | `forward_test` | schedule | Q4 | 49 | 0.0 | 2 | db_error:1 |
@@ -110,8 +113,8 @@ Method: scan retained gzip logs for failure signatures. **Counts only** — no r
 | SUSPECT | `pre-spike-scan` | schedule | Q4 | 18 | 0.0 | 2 | http_404:2, http_401_403:1, rate_limited:1 |
 | SUSPECT | `scrape-events` | schedule | Q4 | 16 | 0.0 | 3 | http_401_403:21, http_404:10, db_error:4 |
 | SUSPECT | `commodities-agent` | schedule | Q4 | 13 | 0.0 | 2 | http_404:2 |
-| SUSPECT | `full-site-js-errors` | schedule | Q3 | 12 | 16.67 | 2 | http_404:12, timeout:2 |
-| SUSPECT | `automated-reporting` | schedule | Q4 | 11 | 0.0 | 2 | timeout:6, http_404:2, rate_limited:2 |
+| SUSPECT | `full-site-js-errors` | schedule | Q3 | 12 | 16.67 | 2 | http_404:8, timeout:1 |
+| SUSPECT | `automated-reporting` | schedule | Q4 | 11 | 0.0 | 2 | timeout:3, http_404:1, rate_limited:1 |
 | SUSPECT | `ai-leaderboard-freshness` | schedule | Q4 | 9 | 0.0 | 2 | timeout:3, http_404:1, rate_limited:1 |
 | SUSPECT | `edge-stability-refresh` | schedule | Q4 | 9 | 0.0 | 2 | timeout:4, http_404:1, rate_limited:1 |
 | SUSPECT | `operator-review-today` | schedule | Q4 | 9 | 0.0 | 2 | timeout:3, rate_limited:2, http_404:1 |
@@ -128,7 +131,7 @@ Method: scan retained gzip logs for failure signatures. **Counts only** — no r
 | SUSPECT | `mysql-stale-picks-resolver` | schedule | Q4 | 8 | 0.0 | 2 | http_404:1 |
 | SUSPECT | `populate-alpha-macro-daily` | schedule | Q4 | 8 | 0.0 | 2 | http_404:1 |
 | SUSPECT | `prune-strategy-performance` | schedule | Q4 | 8 | 0.0 | 2 | http_404:1 |
-| SUSPECT | `smart-money-tracker` | schedule | Q4 | 8 | 0.0 | 5 | http_404:40, http_401_403:10, timeout:4 |
+| SUSPECT | `smart-money-tracker` | schedule | Q4 | 8 | 0.0 | 5 | http_404:20, http_401_403:5, timeout:2 |
 | SUSPECT | `statistical_validation` | schedule | Q4 | 8 | 0.0 | 2 | timeout:3, http_404:1, rate_limited:1 |
 | SUSPECT | `swarm-pick-review` | schedule | Q4 | 8 | 0.0 | 2 | timeout:3, http_404:1, rate_limited:1 |
 | SUSPECT | `alpha-engine-daily-picks` | schedule | Q4 | 7 | 0.0 | 1 | http_404:8, timeout:1 |
@@ -137,11 +140,11 @@ Method: scan retained gzip logs for failure signatures. **Counts only** — no r
 | SUSPECT | `growth-stock-screener-daily` | schedule | Q4 | 6 | 0.0 | 2 | timeout:3, http_404:1, rate_limited:1 |
 | SUSPECT | `pead-shadow-collector` | schedule | Q4 | 6 | 0.0 | 2 | http_404:14, http_401_403:7 |
 | SUSPECT | `penny-skyrocket-runner` | schedule | Q4 | 6 | 0.0 | 2 | http_404:2 |
-| SUSPECT | `penny-stock-picks` | schedule | Q4 | 6 | 0.0 | 4 | http_404:2, timeout:2 |
-| SUSPECT | `stocks-daily-stocksunify` | schedule | Q4 | 6 | 0.0 | 2 | http_404:3, http_401_403:2, rate_limited:2 |
+| SUSPECT | `penny-stock-picks` | schedule | Q4 | 6 | 0.0 | 4 | timeout:2, http_404:2 |
+| SUSPECT | `stocks-daily-stocksunify` | schedule | Q4 | 6 | 0.0 | 2 | http_404:2, http_401_403:1, rate_limited:1 |
 | SUSPECT | `swing_screener_daily` | schedule | Q4 | 6 | 0.0 | 2 | http_404:3, timeout:3, rate_limited:1 |
 | SUSPECT | `branch-large-file-dup-guard` | schedule | Q4 | 4 | 0.0 | 2 | timeout:5, http_404:3, rate_limited:1 |
-| SUSPECT | `gha-job-census` | schedule | Q3 | 2 | 50.0 | 2 | http_404:6, failed_step:1 |
+| SUSPECT | `gha-job-census` | schedule | Q3 | 2 | 50.0 | 2 | http_404:4, failed_step:1 |
 | SUSPECT | `news-video-healthcheck` | schedule | Q4 | 2 | 0.0 | 2 | http_404:18 |
 | SUSPECT | `bt-backtest-trades-sync` | schedule | Q4 | 1 | 0.0 | 2 | timeout:7, db_error:2 |
 | SUSPECT | `h004-backtest` | schedule | Q4 | 1 | 0.0 | 2 | http_404:1 |
@@ -150,9 +153,6 @@ Method: scan retained gzip logs for failure signatures. **Counts only** — no r
 | SUSPECT | `peer-claim-verification` | schedule | Q4 | 1 | 0.0 | 2 | timeout:3, http_404:1, rate_limited:1 |
 | SUSPECT | `secret-rotation-reminder` | schedule | Q4 | 1 | 0.0 | 2 | http_404:1 |
 | SUSPECT | `simulation-picks-resolver` | schedule | Q4 | 1 | 0.0 | 2 | http_404:2 |
-| SUSPECT | `stale-branch-cleanup` | schedule | Q4 | 1 | 0.0 | 2 | http_404:1, http_401_403:1 |
-| SUSPECT | `strategy-tribunal` | schedule | Q4 | 1 | 0.0 | 2 | http_404:1 |
-| SUSPECT | `taste-profile-scan` | schedule | Q4 | 1 | 0.0 | 2 | http_404:7, timeout:4 |
 | … | +245 more in JSON | | | | | | |
 
 ## Long-running / heavy workflows (cost risk, green or not)

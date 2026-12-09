@@ -97,10 +97,10 @@
 
   <div class="grid">
     <div class="card"><div class="k">Workflow files</div><div class="v">442</div><div class="n">421 active · 15 disabled · 5 retired · 1 draft</div></div>
-    <div class="card"><div class="k">Log text captured</div><div class="v">873</div><div class="n">gzip files across 410 run folders</div></div>
+    <div class="card"><div class="k">Log text captured</div><div class="v">909</div><div class="n">gzip files across 414 workflow folders</div></div>
     <div class="card"><div class="k">Evidence-grade reviews</div><div class="v bad">0</div><div class="n">on main — 418 are <em>provisional</em> green</div></div>
     <div class="card"><div class="k">Workflow YAML stored</div><div class="v ok">442</div><div class="n">job code extracted · sha256 in meta.json</div></div>
-    <div class="card"><div class="k">Run JSON stored</div><div class="v bad">0</div><div class="n">run/job metadata not yet persisted</div></div>
+    <div class="card"><div class="k">Run JSON stored</div><div class="v ok">414</div><div class="n">run + job metadata per workflow</div></div>
     <div class="card"><div class="k">PR folders</div><div class="v">39</div><div class="n">open/stale PRs tracked</div></div>
   </div>
 
@@ -115,7 +115,7 @@
     <tbody>
       <tr><td><strong>442 files</strong></td><td>Every <code>.yml</code>, <code>.disabled</code>, <code>.draft</code> and retired entry found in <code>.github/workflows/</code> at the capture commit. Includes residue.</td></tr>
       <tr><td><strong>421 active</strong></td><td>Files that actually run on the default branch (excludes 15 disabled, 5 retired, 1 draft). This is the actionable denominator, not 442.</td></tr>
-      <tr><td><strong>873 logs</strong></td><td>Gzip log files retained locally, spread over 410 workflow folders. <strong>Presence ≠ completeness</strong>: expired logs (API 410) are missing and count as <em>unverified</em>, never as passing.</td></tr>
+      <tr><td><strong>909 logs</strong></td><td>Gzip log files retained locally, spread over 414 workflow folders. <strong>Presence ≠ completeness</strong>: expired logs (API 410) are missing and count as <em>unverified</em>, never as passing.</td></tr>
       <tr><td><strong>0 reviews</strong></td><td>Evidence-grade reviews on <code>main</code>. 418 <code>PROVISIONAL_GREEN</code> are run conclusions; 5 scaffold <code>REVIEW.md</code> exist but are not evidence-grade.</td></tr>
       <tr><td><strong>Cost</strong></td><td>Minutes from the <strong>2026-12 usage export</strong> (window stated in <code>meta.json.cost</code>). <em>Wasted</em> = failing-run minutes, i.e. <code>failure_pct × minutes</code> attribution. Not wall-clock, not billed $.</td></tr>
       <tr><td><strong>39 PR folders</strong></td><td>Pull-request <em>references</em> only. Open/merged/validated state is not captured yet — do not infer that a fix exists.</td></tr>
@@ -182,9 +182,9 @@
     <tbody>
       <tr><td>Workflows inventoried</td><td>442 / 442</td><td>includes 21 residue; 421 active</td></tr>
       <tr><td>Runs sampled (latest N)</td><td>latest-2 window</td><td>not full history; a snapshot, not an archive</td></tr>
-      <tr><td>Job metadata stored (run/job JSON)</td><td class="bad">0</td><td><strong>not persisted</strong> — cannot re-derive per-job conclusions offline</td></tr>
+      <tr><td>Job metadata stored (run/job JSON)</td><td class="ok">414 / 442</td><td>3 runs expired (404/410); 25 have no run id</td></tr>
       <tr><td>Workflow YAML stored (job code)</td><td class="ok">442 / 442</td><td>sha256 + bytes in <code>meta.json</code>; secret literals redacted</td></tr>
-      <tr><td>Log text retained</td><td>873 files / 410 folders</td><td>expired logs missing → <em>unverified</em>; does not prove full extraction</td></tr>
+      <tr><td>Log text retained</td><td>909 files / 414 folders</td><td>3,093 secret literals redacted; expired logs stay <em>unverified</em></td></tr>
       <tr><td>Findings mined from logs</td><td>364 (earlier pass)</td><td>lead, not verdict; not yet re-run against current logs</td></tr>
       <tr><td>Evidence-grade reviews</td><td class="bad">0 on main</td><td>418 provisional-green are conclusions only</td></tr>
       <tr><td>Failure reproduced / validated fix</td><td class="bad">0 recorded</td><td>validation-run gate not yet exercised at scale</td></tr>
@@ -195,7 +195,7 @@
   <div class="note green"><strong>Yes — now 442/442.</strong> Every workflow's YAML (job definitions) is stored at <code>WORKFLOWS/&lt;slug&gt;/latest/workflow.yml</code>, with <code>sha256</code> + bytes recorded in <code>meta.json.evidence.workflow_yml</code>. Extracted from <code>origin/main@92f20c3</code>. Hardcoded-secret literals are redacted before publishing; the only genuine hit on an older local copy was already fixed upstream.</div>
 
   <h3>Did we extract the logs for each job?</h3>
-  <p><strong>Partially.</strong> 873 gzip logs exist across 410 run folders. Runs with expired logs (API 410) cannot be recovered — they are <em>unverified</em>, not passing. A later full-audit snapshot reports 3,317 readable local logs vs 886 missing across the historical window; the scaffold's latest-2 window is much smaller.</p>
+  <p><strong>Yes for 414/442.</strong> 909 gzip logs exist across 414 workflow folders (latest completed run), plus <code>run_*.json</code> / <code>jobs_*.json</code> per collected run. 3,093 secret literals were redacted before write. 3 latest runs returned 404/410 (expired) and 25 workflows have no run id — those stay <em>unverified</em>, not passing.</p>
 </section>
 
 <!-- ====================== INVENTORY + FILTERS ====================== -->
@@ -291,14 +291,14 @@
   <div class="grid">
     <div class="card"><div class="k">Workflows swept</div><div class="v">365</div><div class="n">of 348 scheduled · 154 high-run · 9 long-run</div></div>
     <div class="card"><div class="k">FAIL</div><div class="v bad">14</div><div class="n">traceback / import error</div></div>
-    <div class="card"><div class="k">SUSPECT</div><div class="v warn">109</div><div class="n">failed step / 404 / DB error</div></div>
-    <div class="card"><div class="k">CONDITION</div><div class="v warn">65</div><div class="n">rate-limit / auth / timeout</div></div>
-    <div class="card"><div class="k">Clean in window</div><div class="v ok">155</div><div class="n">no signature in held logs</div></div>
-    <div class="card"><div class="k">Unverified</div><div class="v mut">22</div><div class="n">no log retained</div></div>
+    <div class="card"><div class="k">SUSPECT</div><div class="v warn">112</div><div class="n">failed step / 404 / DB error</div></div>
+    <div class="card"><div class="k">CONDITION</div><div class="v warn">66</div><div class="n">rate-limit / auth / timeout</div></div>
+    <div class="card"><div class="k">Clean in window</div><div class="v ok">165</div><div class="n">no signature in held logs</div></div>
+    <div class="card"><div class="k">Unverified</div><div class="v mut">8</div><div class="n">no log retained</div></div>
   </div>
 
   <div class="note">
-    Signature totals: <code>http_404</code> 1,572 · <code>http_401_403</code> 1,199 · <code>timeout</code> 738 · <code>rate_limited</code> 124 · <code>file_not_found</code> 117 · <code>failed_step</code> 48 · <code>db_error</code> 35 · <code>traceback</code> 29 · <code>module_not_found</code> 19.
+    Signature totals: <code>http_404</code> 1,471 · <code>http_401_403</code> 1,094 · <code>timeout</code> 705 · <code>rate_limited</code> 120 · <code>file_not_found</code> 93 · <code>failed_step</code> 46 · <code>db_error</code> 32 · <code>traceback</code> 23 · <code>module_not_found</code> 18.
     Full list: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/schedule-sweep-2026-12-09.md">report</a> · <a href="data/schedule-sweep.json">JSON</a>.
     The 14 FAIL workflows are the immediate worklist.
   </div>

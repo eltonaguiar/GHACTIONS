@@ -1,42 +1,57 @@
 {
-  "schema": "gha-workflow/v1",
-  "slug": "genome-daily-pipeline",
-  "file": "genome-daily-pipeline.yml",
-  "path": ".github/workflows/genome-daily-pipeline.yml",
-  "category": "scheduled",
-  "shard": 0,
-  "kind": "active",
-  "triggers": [
-    "push",
-    "schedule",
-    "workflow_dispatch"
-  ],
-  "crons": 1,
-  "runtime_verified": true,
-  "last_completed_run": {
-    "id": 48168663555,
-    "conclusion": "failure",
-    "at": "2026-12-08T21:44:52Z",
-    "branch": "main"
+ "schema": "gha-workflow/v1",
+ "slug": "genome-daily-pipeline",
+ "file": "genome-daily-pipeline.yml",
+ "path": ".github/workflows/genome-daily-pipeline.yml",
+ "category": "scheduled",
+ "shard": 0,
+ "kind": "active",
+ "triggers": [
+  "push",
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "crons": 1,
+ "runtime_verified": true,
+ "last_completed_run": {
+  "id": 48168663555,
+  "conclusion": "failure",
+  "at": "2026-12-08T21:44:52Z",
+  "branch": "main"
+ },
+ "verdict": "RED",
+ "verdict_note": "numpy>=2.5.5 needs py3.12; jobs bumped",
+ "evidence": {
+  "log": {
+   "run_id": 48168663555,
+   "files": 1,
+   "path": "runs/genome-daily-pipeline/logs/"
   },
-  "verdict": "RED",
-  "verdict_note": "numpy>=2.5.5 needs py3.12; jobs bumped",
-  "evidence": {
-    "log": "47888583865_146872280252.log.gz",
-    "run_json": "run-48168663555.json",
-    "workflow_yml": "workflow.yml"
+  "run_json": {
+   "run_id": 48168663555,
+   "jobs": 4,
+   "path": "runs/genome-daily-pipeline/jobs_48168663555.json"
   },
-  "claimed_by": null,
-  "reviewed_at": "2026-12-08",
-  "cost": {
-    "window": "2026-12 export (windows A+B)",
-    "minutes": 1947.0,
-    "runs": 75,
-    "failure_pct": 13.04,
-    "avg_minutes_per_run": 26.0,
-    "wasted_minutes": 253.9,
-    "source": "actions usage export (workflow minutes + failure rate)"
-  },
-  "event_type": "schedule",
-  "priority_quadrant": "Q3"
+  "workflow_yml": {
+   "path": "WORKFLOWS/genome-daily-pipeline/latest/workflow.yml",
+   "sha256": "620708e8dec14f6ec9a63ca14de7f8d135d12558286c980fb4cef191a4071915",
+   "bytes": 12507,
+   "source_file": "genome-daily-pipeline.yml",
+   "redacted": false,
+   "secret_redactions": 0
+  }
+ },
+ "claimed_by": null,
+ "reviewed_at": "2026-12-08",
+ "cost": {
+  "window": "2026-12 export (windows A+B)",
+  "minutes": 1947.0,
+  "runs": 75,
+  "failure_pct": 13.04,
+  "avg_minutes_per_run": 26.0,
+  "wasted_minutes": 253.9,
+  "source": "actions usage export (workflow minutes + failure rate)"
+ },
+ "event_type": "schedule",
+ "priority_quadrant": "Q3"
 }

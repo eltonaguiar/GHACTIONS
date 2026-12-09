@@ -1,42 +1,57 @@
 {
-  "schema": "gha-workflow/v1",
-  "slug": "ci-tests",
-  "file": "ci-tests.yml",
-  "path": ".github/workflows/ci-tests.yml",
-  "category": "main",
-  "shard": 4,
-  "kind": "active",
-  "triggers": [
-    "pull_request",
-    "push",
-    "workflow_dispatch"
-  ],
-  "crons": 0,
-  "runtime_verified": true,
-  "last_completed_run": {
-    "id": 48179949229,
-    "conclusion": "failure",
-    "at": "2026-12-09T00:16:00Z",
-    "branch": "main"
+ "schema": "gha-workflow/v1",
+ "slug": "ci-tests",
+ "file": "ci-tests.yml",
+ "path": ".github/workflows/ci-tests.yml",
+ "category": "main",
+ "shard": 4,
+ "kind": "active",
+ "triggers": [
+  "pull_request",
+  "push",
+  "workflow_dispatch"
+ ],
+ "crons": 0,
+ "runtime_verified": true,
+ "last_completed_run": {
+  "id": 48179949229,
+  "conclusion": "failure",
+  "at": "2026-12-09T00:16:00Z",
+  "branch": "main"
+ },
+ "verdict": "RED",
+ "verdict_note": "CURRENTLY FAILING on main (#4465 #4464 at 00:16/00:06Z 2026-12-09). Blocker: ImportError 'cannot import name check_family_trials from tools.hub_prereg_forward' + /tmp/known_drift_tests.txt missing (quarantine list step didn't complete).",
+ "evidence": {
+  "log": {
+   "run_id": 48168590094,
+   "files": 2,
+   "path": "runs/ci-tests/logs/"
   },
-  "verdict": "RED",
-  "verdict_note": "CURRENTLY FAILING on main (#4465 #4464 at 00:16/00:06Z 2026-12-09). Blocker: ImportError 'cannot import name check_family_trials from tools.hub_prereg_forward' + /tmp/known_drift_tests.txt missing (quarantine list step didn't complete).",
-  "evidence": {
-    "log": "47944227300_147065932331.log.gz",
-    "run_json": "run-48173506223.json",
-    "workflow_yml": "reviewed 2026-12-09: ImportError check_family_trials from tools.hub_prereg_forward; known_drift_tests.txt quarantine step failed"
+  "run_json": {
+   "run_id": 48168590094,
+   "jobs": 2,
+   "path": "runs/ci-tests/jobs_48168590094.json"
   },
-  "claimed_by": null,
-  "reviewed_at": "2026-12-09",
-  "cost": {
-    "window": "2026-12 export (windows A+B)",
-    "minutes": 14106.0,
-    "runs": 849,
-    "failure_pct": 60.73,
-    "avg_minutes_per_run": 16.6,
-    "wasted_minutes": 8566.6,
-    "source": "actions usage export (workflow minutes + failure rate)"
-  },
-  "event_type": "pull_request",
-  "priority_quadrant": "Q1"
+  "workflow_yml": {
+   "path": "WORKFLOWS/ci-tests/latest/workflow.yml",
+   "sha256": "0888fbc4f224f7c454341191ada7ab60910a5be7a5eae2b96c8131ee772036ff",
+   "bytes": 26693,
+   "source_file": "ci-tests.yml",
+   "redacted": false,
+   "secret_redactions": 0
+  }
+ },
+ "claimed_by": null,
+ "reviewed_at": "2026-12-09",
+ "cost": {
+  "window": "2026-12 export (windows A+B)",
+  "minutes": 14106.0,
+  "runs": 849,
+  "failure_pct": 60.73,
+  "avg_minutes_per_run": 16.6,
+  "wasted_minutes": 8566.6,
+  "source": "actions usage export (workflow minutes + failure rate)"
+ },
+ "event_type": "pull_request",
+ "priority_quadrant": "Q1"
 }
