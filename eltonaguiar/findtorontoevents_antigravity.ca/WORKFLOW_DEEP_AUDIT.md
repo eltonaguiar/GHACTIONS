@@ -228,3 +228,33 @@ Total ~4.5 GB wasted across branches. ACTION (owner): prune stale branches / sto
 
 ### Clean
 db-sync-bidirectional, deals-refresh, decile-separation-test, deploy-riseoftheclaw, deploy-vetted-picks, discord-heartbeat, discord_status, dna_strategy_pipeline, dxy-state-update — GREEN.
+
+---
+
+## Batch 8 (15) — 2026-12-09
+| workflow | avg | max | fails | cache | realerr | flags |
+|---|---|---|---|---|---|---|
+| dynamic-universe | 1.0 | 1.2 | 0/10 | 0 | 0 | GREEN |
+| edge-decay-check | 0.6 | 0.8 | 0/10 | 0 | 0 | GREEN |
+| edge-stability-daily | 1.6 | 2.6 | 0/10 | 4 | 1 | REAL_ERR(1) |
+| edge-stability-refresh | 2.3 | 3.6 | 0/10 | 4 | 1 | REAL_ERR(1) |
+| ema-retracement-scan | 0.8 | 0.9 | 0/10 | 4 | 0 | GREEN |
+| enhanced-ml-crypto | 14.4 | 16.3 | 0/10 | 4 | 0 | GREEN |
+| equities-agent | 1.1 | 1.6 | 0/10 | 0 | 0 | GREEN |
+| etf-agent | 1.3 | 1.6 | 0/10 | 0 | 0 | GREEN |
+| etf-bond-scanner | 3.8 | 5.2 | 0/10 | 8 | 2 | REAL_ERR(2) |
+| etf-trend-forward-month-end | 3.5 | 10.2 | 3/10 | 0 | 0 | FLAKY(3) |
+| fc-crypto-pro | 0.9 | 1.2 | 0/10 | 0 | 0 | GREEN |
+| feature-signals-hourly | 1.9 | 2.4 | 0/10 | 4 | 1 | REAL_ERR(1) |
+| feature-stability-check | 2.0 | 10.5 | 1/10 | 0 | 0 | FLAKY(1) |
+| feed-health | 0.8 | 1.1 | 0/10 | 0 | 0 | GREEN |
+| fetch-movies-v3 | 0.7 | 1.1 | 3/10 | 0 | 0 | FLAKY(3) |
+
+### Flaky
+- fetch-movies-v3 FLAKY 3/10; etf-trend-forward-month-end FLAKY 3/10; feature-stability-check 1/10 — investigate intermittent cause.
+
+### Upstream (handled but degraded)
+- feature-signals-hourly: `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)` — Binance/Bybit geo-block or outage; run still success (degrades data). Consider fail-loud/skip-counting.
+
+### Warnings / minor
+- enhanced-ml-crypto 14.4m (cache present). edge-stability-daily (token 403 rate-limit warn). etf-bond-scanner (FRED warn). edge-stability-refresh (except pass, benign).
