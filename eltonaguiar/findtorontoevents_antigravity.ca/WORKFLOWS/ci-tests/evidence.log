@@ -1,0 +1,29 @@
+# evidence: ci-tests
+verdict: RED
+generated: 2026-12-09T16:10:08Z
+workflow: .github/workflows/ci-tests.yml
+cited_run: 48336853557 (failure) at 2026-12-09T15:29:00Z on main
+run_url: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48336853557
+tracker_recorded_run: 48336853557 (failure) on main
+verdict_reproduces: yes — a main-branch failure is cited below
+
+## failing job: test (3.11) (job 148438178915)
+### failing step: Run all tests (gating — known-drift quarantined) (#13)
+### log excerpt (tail of the failing step)
+E   AssertionError: assert {'basis_tied': [{'convention': 'adj_open_to_adj_close', 'price_multiple': 2.0}], 'convention': 'open_to_close', 'n_comparable': 30, 'n_derived': 30, ...} is None
+E   AssertionError: ['fetch --quiet --depth=1 --filter=blob:none --no-tags --no-recurse-submodules origin main', 'fetch --quiet --depth=2 --filter=blob:none --no-tags --no-recurse-submodules origin main']
+FAILED tests/test_panel_derived_prices.py::test_ambiguous_conventions_are_refused - AssertionError: assert {'basis_tied': [{'convention': 'adj_open_to_adj_close', 'price_multiple': 2.0}], 'convention': 'open_to_close', 'n_comparable': 30, 'n_derived': 30, ...} is None
+FAILED tests/test_safe_commit_push.py::test_index_only_fetch_is_shallow - AssertionError: ['fetch --quiet --depth=1 --filter=blob:none --no-tags --no-recurse-submodules origin main', 'fetch --quiet --depth=2 --filter=blob:none --no-tags --no-recurse-submodules origin main']
+##[error]Process completed with exit code 1.
+
+## failing job: test (3.12) (job 148438179464)
+### failing step: Run all tests (gating — known-drift quarantined) (#13)
+### log excerpt (tail of the failing step)
+E   AssertionError: assert {'basis_tied': [{'convention': 'adj_open_to_adj_close', 'price_multiple': 2.0}], 'convention': 'open_to_close', 'n_comparable': 30, 'n_derived': 30, ...} is None
+E   AssertionError: ['fetch --quiet --depth=1 --filter=blob:none --no-tags --no-recurse-submodules origin main', 'fetch --quiet --depth=2 --filter=blob:none --no-tags --no-recurse-submodules origin main']
+FAILED tests/test_panel_derived_prices.py::test_ambiguous_conventions_are_refused - AssertionError: assert {'basis_tied': [{'convention': 'adj_open_to_adj_close', 'price_multiple': 2.0}], 'convention': 'open_to_close', 'n_comparable': 30, 'n_derived': 30, ...} is None
+FAILED tests/test_safe_commit_push.py::test_index_only_fetch_is_shallow - AssertionError: ['fetch --quiet --depth=1 --filter=blob:none --no-tags --no-recurse-submodules origin main', 'fetch --quiet --depth=2 --filter=blob:none --no-tags --no-recurse-submodules origin main']
+##[error]Process completed with exit code 1.
+
+## cost facts (last 25 completed runs, all branches)
+runs=25 failures=3 (12.0%) timed=25 wall_minutes=250 mean=10.0
