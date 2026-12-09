@@ -88,3 +88,49 @@ the conclusion is "loses slightly before costs".
 * **Can frequency be reduced?** Yes, and this is the strongest case for it: a scanner that runs 48/day against inputs that
   change once a day produces 48 copies of one decision, and `inverse_mutations` alone emits 2,487 rows that are all hidden.
   The volume is not buying coverage; it is buying duplicates that the gates then discard.
+
+---
+
+## CORRECTION 21:55Z - my FOREX conclusion was wrong, and the mismatch is systemic
+
+I wrote above that FOREX is *"the standout defect: 55 closed picks, 1 win, 54 losses, profit factor 0.05 ... not a thin
+edge, a broken signal path."* **That conclusion does not survive the row-level data.** I took `performance.by_asset_class`
+at face value without checking it against `picks.recent_closed`, which is the population the page actually lists.
+
+| class | rows in `picks.recent_closed` | WR (rows) | mean pnl (rows) | `by_asset_class.closed` | WR (table) | PF (table) |
+|---|---|---|---|---|---|---|
+| FOREX | **165** | **30.9%** | **-0.052%** | **55** | 1.8% | 0.05 |
+| CRYPTO | 1,896 | 36.5% | -0.610% | 5,440 | 40.2% | 0.93 |
+| EQUITY | **801** | 45.6% | +0.062% | **10** | 50.0% | 2.45 |
+| ETF | 593 | 43.8% | +0.030% | **3** | 33.3% | 0.64 |
+| BOND | 36 | 38.9% | -0.126% | **1** | 100% | - |
+| COMMODITY | 9 | 55.6% | +0.985% | 2 | 50.0% | 1.95 |
+
+Two things are true at once:
+
+1. **The FOREX figure is not a broken path.** 165 rows at 30.9% WR and -0.052% mean is a weak, slightly losing FX book -
+   unremarkable, not pathological. The 55-row/1.8% cell is a different population, not a different reality.
+2. **`by_asset_class` and `recent_closed` are not the same population, and the gap is enormous.** EQUITY has **801** rows in
+   the displayed ledger and **10** in the class table; ETF **593 vs 3**; BOND **36 vs 1**. The class table - the one a
+   reader uses to compare asset classes - is computed on a subset 1.5x to 250x smaller than the ledger beneath it.
+
+This is the *same defect class* as the 16-vs-218 active count, and it is worse in consequence: a reader comparing FOREX
+(1.8% WR) against EQUITY (50% WR) is comparing 55 rows against 10, and neither number is the 165/801 rows the page lists.
+
+**What I got wrong:** I treated one derived field as the ground truth because it was labelled with the class name. The
+corpus rule is that a statistic quotes its population; `by_asset_class` does not, and I published a conclusion from it
+anyway.
+
+**What would settle it:** the generator stating, per figure, which population it counts (`recent_closed` vs
+`headline_closed_unique` vs `valid_closed_picks`) - the payload already carries all three counts (15,808 / 8,917 / 3,500)
+and the class table matches none of them cleanly. Until then the honest reading is: **the ledger rows are the evidence;
+the class table is a derived view of an unstated subset.**
+
+**Revised answers to the three questions:**
+
+* Do the workflows feed `/audit`? Yes - 24 write the admission file, 139 touch audit paths.
+* Do they provide value? **At the row level: no.** `recent_closed` n=3,500, mean -0.312%, WR 39.6%; FOREX -0.052% (n=165),
+  CRYPTO -0.610% (n=1,896). EQUITY is the only class with a positive row-level mean (+0.062%, n=801) and it is +6 basis
+  points, which is inside any plausible cost band.
+* Can frequency be reduced? Yes, and nothing in this correction changes that: 51% of the raw pool is one producer whose
+  rows are all discarded.
