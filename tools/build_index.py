@@ -41,6 +41,7 @@ def main():
             "verdict": _honest_verdict(repo, m), "claimed_by": m.get("claimed_by"),
             "workflow_state": m.get("workflow_state", "unknown"),
             "event_type": m.get("event_type"), "priority_quadrant": m.get("priority_quadrant"),
+            "priority": m.get("priority"),
             "reviewed_at": m.get("reviewed_at"),
             "last_completed_run": m.get("last_completed_run"),
             "cost": {
@@ -82,8 +83,10 @@ def main():
         f"Verdicts: " + ", ".join(f"{k}={v}" for k, v in sorted(index["verdicts"].items())),
         "",
         "Quadrants: " + ", ".join(f"{k}={v}" for k, v in sorted(index["quadrants"].items()))
-        + " - Q1 = failure>=10% and runs>=100 (fix first), Q2 = low fail/high runs (maintain), "
-          "Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data",
+        + " - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), "
+          "Q3 = high fail/low runs, Q4 = low/low, "
+          "Q? = no usage data or sample too small (n<5, unmeasured - not low value); "
+          "high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5",
         "",
         "Events: " + ", ".join(f"{k}={v}" for k, v in
                                sorted(index["event_types"].items(), key=lambda kv: -kv[1])),

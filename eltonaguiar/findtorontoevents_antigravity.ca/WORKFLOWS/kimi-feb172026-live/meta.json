@@ -41,7 +41,7 @@
   "branch": "main"
  },
  "path": ".github/workflows/kimi-feb172026-live.yml",
- "priority_quadrant": "Q2",
+ "priority_quadrant": "Q4",
  "reviewed_at": "2026-12-09",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -53,5 +53,30 @@
  ],
  "verdict": "GREEN_VERIFIED",
  "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 18,
+  "failures": 2,
+  "failure_rate": 11.11,
+  "avg_minutes": 3.37,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 151 < 192 (p75 of source)",
+  "source": "usage-export",
+  "runs": 151,
+  "failure_rate": 0.0,
+  "avg_minutes": 2.7,
+  "flags": [
+   "P0"
+  ],
+  "findings": [
+   {
+    "flag": "P0",
+    "why": "TLS certificate verification disabled on a secret-bearing transfer",
+    "evidence": "WORKFLOWS/kimi-feb172026-live/workflow.yml:347"
+   }
+  ]
+ }
 }

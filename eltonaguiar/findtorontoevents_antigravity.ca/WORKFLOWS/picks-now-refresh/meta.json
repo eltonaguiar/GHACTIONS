@@ -53,5 +53,30 @@
  },
  "event_type": "schedule",
  "priority_quadrant": "Q4",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 5,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_minutes": 17.73,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 24 < 192 (p75 of source)",
+  "source": "usage-export",
+  "runs": 24,
+  "failure_rate": 0.0,
+  "avg_minutes": 15.2,
+  "flags": [
+   "P1"
+  ],
+  "findings": [
+   {
+    "flag": "P1",
+    "why": "warning then exit 0 hides a failed step",
+    "evidence": "WORKFLOWS/picks-now-refresh/workflow.yml:129"
+   }
+  ]
+ }
 }

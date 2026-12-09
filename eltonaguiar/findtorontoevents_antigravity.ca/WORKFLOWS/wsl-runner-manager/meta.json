@@ -57,5 +57,30 @@
  ],
  "verdict": "BY_DESIGN",
  "verdict_note": "Hosted ubuntu runner has no WSL; skip path is intentional by design",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 4,
+  "failures": 1,
+  "failure_rate": 25.0,
+  "avg_minutes": 0.43,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q3",
+  "reason": "failure 66.7% >= 10.0% on runs 6 < 192 (p75 of source)",
+  "source": "usage-export",
+  "runs": 6,
+  "failure_rate": 66.67,
+  "avg_minutes": 1.0,
+  "flags": [
+   "P1"
+  ],
+  "findings": [
+   {
+    "flag": "P1",
+    "why": "warning then exit 0 hides a failed step",
+    "evidence": "WORKFLOWS/wsl-runner-manager/workflow.yml:73"
+   }
+  ]
+ }
 }
