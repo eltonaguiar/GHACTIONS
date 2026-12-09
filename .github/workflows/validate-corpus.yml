@@ -17,33 +17,29 @@ name: Corpus validator
 on:
   push:
     paths:
+      # 2026-12-10: this list omitted CLAIMS, and 358 of 651 commits in the three hours after 21:30Z touched nothing
+      # else - 57.3% of all commits started NO validation. That is where two batches of claim files reached main with
+      # literal <<<<<<< HEAD markers: the only gate that can see them never ran. Enumerating subdirectories is how the
+      # hole appeared, so the corpus tree is now covered as a tree (`eltonaguiar/**`) plus the root artefacts.
       - 'INDEX.json'
       - 'INDEX.md'
-      # 2026-12-09: index.html was missing, so a commit that changed only the page's prose
-      # triggered no validation at all -- including the "Page literals" step, whose entire
-      # job is to compare that page's no-JS fallbacks against data/*.json. Caught when a
-      # one-line page edit produced no validator run. The page is the artifact; validate it.
       - 'index.html'
-      # 2026-12-09: 'WORKFLOWS/**' matches NOTHING -- every corpus WORKFLOWS/ lives under
-      # eltonaguiar/<repo>/WORKFLOWS/, the same trap _state/ hit. A commit that changed only
-      # per-workflow metadata or reviews therefore validated nothing, including the
-      # verdict-consistency and review-evidence gates that read those files.
-      - 'eltonaguiar/**/WORKFLOWS/**'
-      # Keep the root glob for the day a corpus ever lands at the repo root.
+      - 'eltonaguiar/**'
       - 'WORKFLOWS/**'
       - 'data/**'
       - 'tools/**'
-      # Reports are prose and are allowed to quote a marker inline, but a marker pasted at a line
-      # start in a report is still a paste accident worth catching on the push, not at 05:41 next day.
-      - 'eltonaguiar/**/reports/**'
-      # 2026-12-09: _state/ was missing, so the commit that added the deploy-gate entry to
-      # _state/validated-fixes.json triggered no validation at all, even though the page reads
-      # that file at runtime. validate_corpus.py scans every JSON in the tree, so include it.
-      # The first attempt used '_state/**', which matches NOTHING: every _state/ lives under
-      # eltonaguiar/<repo>/_state/ (68 files), so the filter stayed effectively absent.
-      - 'eltonaguiar/**/_state/**'
+      - '*.md'
+      - '*.MD'
+      - '*.txt'
+      - '*.json'
+      - 'DEDUP_APPROACH/**'
       - '.github/workflows/validate-corpus.yml'
   schedule:
+    # 2026-12-10: one run a day is not a gate. Measured on the last 100 runs: 78 cancelled, 18 failed, 4 succeeded -
+    # `cancel-in-progress: true` against a commit every ~15 seconds means the validator almost never finishes, so
+    # whether it sees a defect is a matter of luck. A scheduled run every 30 minutes validates whatever main holds,
+    # and the concurrency block below keeps scheduled runs out of the cancellable group.
+    - cron: '*/30 * * * *'
     - cron: '41 5 * * *'
   workflow_dispatch:
 
@@ -51,8 +47,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: corpus-validator-${{ github.ref }}
-  cancel-in-progress: true
+  # Push runs stay cancellable so a 15-second commit cadence cannot queue hundreds of them; scheduled runs are given a
+  # unique group so a push arriving one second later cannot cancel the only run that was going to finish.
+  group: corpus-validator-${{ github.event_name == 'schedule' && format('sched-{0}', github.run_id) || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   validate:
