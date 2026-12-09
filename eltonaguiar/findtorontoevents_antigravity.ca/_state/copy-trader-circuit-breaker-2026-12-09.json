@@ -1,0 +1,30 @@
+{
+ "schema": "copy-trader-circuit-breaker/v1",
+ "generated_at": "2026-12-09T10:28:49Z",
+ "source_of_evidence": "live job page read through authenticated CDP Chrome on 127.0.0.1:9240 - ZERO GitHub REST calls (quota was 0/5000 at the time)",
+ "run": {
+  "id": 48277927931,
+  "display_number": 6949,
+  "job_id": 148212485604,
+  "head": "4b036a3",
+  "event": "workflow_dispatch",
+  "started": "2026-12-09T10:07Z",
+  "state_at_capture": "in progress, inside step 2a"
+ },
+ "finding": "the pipeline circuit-breaks a data source after 3 consecutive failures DURING the run, and the rest of the symbol loop then analyses on whatever source survives - which is how a source census can read '0 picks' without any source being globally down.",
+ "log_lines": [
+  "[4/20] DOGE     [WARN] Source 'binance_spot' disabled after 3 failures",
+  "[13/20] PEPE     [WARN] Source 'coingecko' disabled after 3 failures",
+  "[17/20] NEAR     [WARN] Source 'coingecko' disabled after 4 failures",
+  "[18/20] FIL     [WARN] Source 'coingecko' disabled after 5 failures",
+  "[14/20] ARB src=okx LS:1.42 Fund:-0.0001502279121903 -- no signals (neutral)",
+  "[15/20] OP src=okx LS:1.71 Fund:-8.66868396368e-05 -- no signals (neutral)",
+  "[16/20] APT src=okx LS:1.54 Fund:-7.461887756e-06 -- no signals (neutral)",
+  "[19/20] ATOM src=okx LS:1.58 Fund:0.0001 -- no signals (neutral)"
+ ],
+ "mechanism": "after binance_spot and coingecko are disabled, the surviving analysis line is `src=okx` - single-source coverage for every remaining symbol, and every one of those symbols prints 'no signals (neutral)'.",
+ "open_question": "the disable message repeats for coingecko at 3, 4 and 5 failures, so the breaker is not global for the step - it appears to be scoped per symbol iteration or re-armed. Which one it is decides whether 'disabled' means anything after the first message. Not claimed; needs the source.",
+ "relation_to_earlier_finding": "this explains, mechanistically, the '12 of 19 sources return 0' census of run 48256089707: a mid-run breaker plus single-source analysis, not 12 independent upstream outages.",
+ "relation_to_the_nansen_dune_fix": "different class. 512a0abc gates Nansen/Dune on MISSING API KEYS at import time (SKIPPED, not ERROR). The breaker fires on LIVE sources that fail repeatedly. Fixing one does not touch the other.",
+ "rule": "A source census taken after the run cannot distinguish 'upstream down' from 'circuit-broken at symbol 4'. Read the per-symbol source line, not the totals."
+}
