@@ -1,0 +1,142 @@
+{
+ "schema": "schedule-latest-runs/v1",
+ "generated_at": "2026-12-09T10:45:34Z",
+ "query": "GET /actions/runs?event=schedule&branch=main (10 pages x 100 = last 1,000 schedule runs), latest run kept per workflow_id; branch=gh-pages returned 0 schedule runs",
+ "window_caveat": "a workflow whose newest schedule run is older than the 1,000-run window is absent from this population - 231 here vs 341 scheduled workflows in the corpus census",
+ "population": {
+  "distinct_schedule_workflows": 231,
+  "success": 214,
+  "failure": 4,
+  "in_progress": 12,
+  "pending": 1
+ },
+ "failures": [
+  {
+   "workflow": "GHA Skipped-Run Gate",
+   "run": 48281711925,
+   "at": "2026-12-09T10:29Z",
+   "state": "LIVE",
+   "cited_log": "[skipped-gate] cannot enumerate runs: HTTP Error 403: Forbidden",
+   "cause": "the step's GH_TOKEN had no quota left; exit code 2",
+   "class": "infrastructure/shared-token"
+  },
+  {
+   "workflow": "Portfolio Trackers (Real Money + Theory)",
+   "run": 48275147897,
+   "at": "2026-12-09T09:51Z",
+   "state": "LIVE",
+   "cited_log": "##[error]Commit/push budget 360s exhausted before backoff; aborting",
+   "cause": "push contention on a repo where pushes land about every 11 minutes; the commit helper's 360 s budget is exhausted before backoff succeeds",
+   "class": "infrastructure/push-contention"
+  },
+  {
+   "workflow": "DNA Mutation Cycle",
+   "run": 48235246880,
+   "at": "2026-12-09T05:20Z",
+   "state": "FIXED 08:37 (faa0dd3c9)",
+   "cited_log": "TypeError: '>' not supported between instances of 'NoneType' and 'int'  (alpha_engine/dna_mutation_engine.py:106)",
+   "cause": "`t.get(\"pnl_pct\", 0) > 0` returns None when the key exists with a null value - the default only applies to a missing key. Main now reads `(t.get(\"pnl_pct\") or 0) > 0` at L107 and L462.",
+   "class": "code (already fixed)"
+  },
+  {
+   "workflow": "ML Battleground Daily Retrain",
+   "run": 48229737040,
+   "at": "2026-12-09T04:36Z",
+   "state": "FIXED 09:21 (05e438250)",
+   "cited_log": "ERROR: Could not find a version that satisfies the requirement scikit-learn>=1.9.1 ... No matching distribution found",
+   "cause": "the runner was on Python 3.10, where no scikit-learn>=1.9.1 wheel exists. Main now pins `python-version: '3.12'` with a comment citing this exact pip error.",
+   "class": "code (already fixed)"
+  }
+ ],
+ "pending": {
+  "workflow": "Unified Audit Dashboard",
+  "run": 48269989336,
+  "at": "2026-09T09:22Z",
+  "queued_min": 83,
+  "note": "queue starvation - the documented dashboard-publish bottleneck"
+ },
+ "in_progress": [
+  {
+   "id": 48284119408,
+   "wf": "luxalgo-signals.yml",
+   "at": "2026-12-09T10:43"
+  },
+  {
+   "id": 48284106480,
+   "wf": "obi-snapshot.yml",
+   "at": "2026-12-09T10:43"
+  },
+  {
+   "id": 48284079797,
+   "wf": "copytrader-tracker.yml",
+   "at": "2026-12-09T10:43"
+  },
+  {
+   "id": 48283982608,
+   "wf": "crypto-intraday-sim.yml",
+   "at": "2026-12-09T10:43"
+  },
+  {
+   "id": 48283968482,
+   "wf": "signal-engine.yml",
+   "at": "2026-12-09T10:42"
+  },
+  {
+   "id": 48283911038,
+   "wf": "enhanced-ml-crypto.yml",
+   "at": "2026-12-09T10:42"
+  },
+  {
+   "id": 48283570740,
+   "wf": "now-scanner.yml",
+   "at": "2026-12-09T10:40"
+  },
+  {
+   "id": 48283508161,
+   "wf": "copy-trader-forward-test.yml",
+   "at": "2026-12-09T10:40"
+  },
+  {
+   "id": 48283397015,
+   "wf": "update-creator-news.yml",
+   "at": "2026-12-09T10:39"
+  },
+  {
+   "id": 48283234184,
+   "wf": "polymarket-signals.yml",
+   "at": "2026-12-09T10:38"
+  },
+  {
+   "id": 48282293486,
+   "wf": "baby-strat-forward-paper.yml",
+   "at": "2026-12-09T10:33"
+  },
+  {
+   "id": 48282005090,
+   "wf": "alpha-engine-live.yml",
+   "at": "2026-12-09T10:31"
+  }
+ ],
+ "masked_failure_sample": {
+  "sampled": 5,
+  "workflows": [
+   "sidecar-status-update",
+   "quant-auditor-deep-nightly",
+   "audit3-ledger",
+   "forward-ledger-sync",
+   "pick-funnel-nightly"
+  ],
+  "result": "1 job each, 0 non-success steps",
+  "note": "a sample of 5 of 214, not a verification of all 214"
+ },
+ "corrections_to_the_pasted_report": [
+  "231 schedule workflows, not 215",
+  "4 failures, not 3 - it missed ML Battleground Daily Retrain (48229737040)",
+  "12 in-progress, not 5",
+  "two of its three failures were already fixed before it reported them (08:37 and 09:21)",
+  "its DNA entry is the newest SCHEDULE run, but the workflow's newest run overall is 48266565008 - a phantom from the corrupt branch ce4e7c97 (the 355-run mass failure). Phantom runs are push events, so an event:schedule enumeration cannot see them.",
+  "its own table marks a CANCELLED run with a green tick (2hour_challenge.yml, 'cancelled'), and the zip it supplied holds only that cancelled run's log, whose text is '##[error]The operation was canceled.'",
+  "it labels 212 workflows GREEN_VERIFIED; that verdict requires run success AND a real side effect AND no masked failure - a badge is not a verdict",
+  "its totals do not reconcile: 212+38+8 = 258 vs '215' in the narrative vs 431 workflows in the repo"
+ ]
+}
