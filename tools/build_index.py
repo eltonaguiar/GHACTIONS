@@ -12,6 +12,15 @@ SEVERITY = ["RED", "SILENT_FAILURE", "COST_DEFECT", "STALE", "NEVER_RAN", "SKIPP
             "UNVERIFIABLE", "BY_DESIGN", "GREEN_VERIFIED"]
 
 
+def _honest_verdict(repo: Path, meta: dict) -> str:
+    """A green run is not a review: without a review file the label is provisional."""
+    if meta.get("verdict") != "GREEN_VERIFIED":
+        return meta.get("verdict")
+    d = repo / "WORKFLOWS" / meta["slug"]
+    has = list((d / "latest").glob("REVIEW.md")) or list((d / "reviews").glob("*.md"))
+    return "GREEN_VERIFIED" if has else "PROVISIONAL_GREEN"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo-dir", required=True)
@@ -29,7 +38,8 @@ def main():
             "slug": m["slug"], "file": m["file"], "path": m.get("path"),
             "category": m.get("category"), "shard": m.get("shard"),
             "triggers": m.get("triggers", []), "crons": m.get("crons", 0),
-            "verdict": m.get("verdict"), "claimed_by": m.get("claimed_by"),
+            "verdict": _honest_verdict(repo, m), "claimed_by": m.get("claimed_by"),
+            "event_type": m.get("event_type"), "priority_quadrant": m.get("priority_quadrant"),
             "reviewed_at": m.get("reviewed_at"),
             "last_completed_run": m.get("last_completed_run"),
             "cost": {
@@ -49,6 +59,8 @@ def main():
         "derived_from": "WORKFLOWS/*/meta.json",
         "counts": dict(Counter(r["category"] for r in rows)),
         "verdicts": dict(Counter(r["verdict"] for r in rows)),
+        "quadrants": dict(Counter(r["priority_quadrant"] for r in rows)),
+        "event_types": dict(Counter(r["event_type"] for r in rows)),
         "cost_totals": {
             "minutes": round(sum((r["cost"] or {}).get("minutes") or 0 for r in rows), 1),
             "wasted_minutes": round(sum((r["cost"] or {}).get("wasted_minutes") or 0 for r in rows), 1),
@@ -68,6 +80,13 @@ def main():
         "",
         f"Verdicts: " + ", ".join(f"{k}={v}" for k, v in sorted(index["verdicts"].items())),
         "",
+        "Quadrants: " + ", ".join(f"{k}={v}" for k, v in sorted(index["quadrants"].items()))
+        + " - Q1 = failure>=10% and runs>=100 (fix first), Q2 = low fail/high runs (maintain), "
+          "Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data",
+        "",
+        "Events: " + ", ".join(f"{k}={v}" for k, v in
+                               sorted(index["event_types"].items(), key=lambda kv: -kv[1])),
+        "",
         f"Cost (usage export): **{ct['minutes']:,.0f} minutes**, "
         f"**{ct['wasted_minutes']:,.0f} wasted on failures**, "
         f"{ct['workflows_with_cost']} workflows with cost data.",
@@ -83,15 +102,16 @@ def main():
         group.sort(key=lambda r: (SEVERITY.index(r["verdict"]) if r["verdict"] in SEVERITY else 99,
                                   -((r["cost"] or {}).get("wasted_minutes") or 0), r["slug"]))
         lines += [f"## {cat} ({len(group)})", "",
-                  "| verdict | workflow | shard | minutes | wasted | last run | claim |",
-                  "|---|---|---|---|---|---|---|"]
+                  "| verdict | quadrant | event | workflow | shard | minutes | wasted | last run | claim |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         for r in group:
             c = r["cost"] or {}
             mins = f"{c['minutes']:,.0f}" if c.get("minutes") is not None else "-"
             waste = f"{c['wasted_minutes']:,.0f}" if c.get("wasted_minutes") is not None else "-"
             rid = (r["last_completed_run"] or {}).get("id") or "-"
-            lines.append(f"| {r['verdict']} | `{r['slug']}` | {r['shard']} | {mins} | {waste} | "
-                         f"{rid} | {r['claimed_by'] or '-'} |")
+            lines.append(f"| {r['verdict']} | {r.get('priority_quadrant') or 'Q?'} | "
+                         f"{r.get('event_type') or '?'} | `{r['slug']}` | {r['shard']} | "
+                         f"{mins} | {waste} | {rid} | {r['claimed_by'] or '-'} |")
         lines.append("")
     (repo / "INDEX.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"index rebuilt: {len(rows)} workflows, verdicts={index['verdicts']}")
