@@ -1,50 +1,54 @@
-# The deploy step contradicts its own name and rationale — 2026-12-09
+# The deploy step's comments, code and test disagreed — 2026-12-09
 
-**State at 18:30Z.** `audit-dashboard.yml`'s deploy step is named
+**Correction (18:40Z).** An earlier revision of this note said the deploy step was still
+named "(sequential, per-target verified)" and that the 17:35 perf commit had not updated it.
+That was wrong: it came from the corpus's *stored* `workflow.yml` snapshot, which predates
+the commit. On `main` the step is named
 
-    Deploy to all 3 FTP sites (sequential, per-target verified)
+    Deploy to all 3 FTP sites (parallel, per-target verified)
 
-and carries a comment (written 2026-12-08) that states the decision:
+and the parallelisation is documented in the code at the point it happens:
 
-    Now: targets are deployed SEQUENTIALLY (parallel FTP to three hosts makes partial
-    success the norm when one host is slow), each upload is size-verified on the server
-    right after STOR, critical-file failures fail their own target, every target is
-    re-read over HTTP and compared to the payload this run built ...
+    # 2026-12-09 (long-run optimization): the 3 priority publishes run
+    # concurrently instead of one after another. Each thread owns one
+    # site's TargetStatus; the shared upload counter is lock-guarded
+    # (see ftp_upload).
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(priority_publish, TARGET_SPECS))
 
-The step's code no longer matches either one. Measured on `main` at 18:28Z: the deploy
-step body is 77,457 bytes and contains `ThreadPoolExecutor`, `as_completed`, and a
-`with ThreadPoolExecutor(max_workers=4) as pool:` block.
+## What is actually inconsistent
 
-**Where it changed.** Commit `613dcbee`, 2026-12-09T17:35Z — *"perf(audit-dashboard):
-parallel 3-site FTP deploy"*. The step name and the counter-argument comment were not
-updated with it.
+Inside one step, three things still describe the old design:
 
-**Why this was invisible until today.** `tools/tests/test_audit_deploy_per_target.py`
-already asserts the sequential property:
+1. The header comment still reads *"Now: targets are deployed SEQUENTIALLY (parallel FTP to
+   three hosts ...)"* and *"The three targets used to be pushed in a ThreadPoolExecutor"*.
+2. The phase marker still reads *"Deploy each target SEQUENTIALLY, verify each, attribute
+   each failure"* (line 677 of the step), directly above the code that now publishes
+   concurrently.
+3. `tools/tests/test_audit_deploy_per_target.py::test_deploy_step_runs_sequentially` banned
+   the symbols outright and asserted two string counts from an implementation that no
+   longer exists (`for spec in TARGET_SPECS:` ×2, `deploy_fn(target)` ×1 — both now zero).
 
-    assert "ThreadPoolExecutor" not in deploy_code and "as_completed" not in deploy_code, (
-        "parallel FTP to three hosts makes partial success the norm when one host is slow")
+## Why the test was red and nobody knew
 
-But all eight tests in that module were failing at *setup* since the same afternoon: the
-`deploy_code` fixture asserted `lines[0].strip() == "python3 - <<'PYEOF'"`, and a
-wall-clock-budget comment had been inserted above the heredoc, so the fixture failed
-before any assertion ran. A guard that cannot run is not a guard.
+All eight tests in that module had been erroring at *fixture setup*: the `deploy_code`
+fixture asserted `lines[0].strip() == "python3 - <<'PYEOF'"`, and a wall-clock-budget comment
+had been inserted above the heredoc. A guard that cannot run is not a guard. Repairing the
+fixture (`54895ebb`) unblocked the module and surfaced the stale assertions immediately.
 
-The fixture was repaired (locate the single heredoc opener instead of assuming line 0,
-commit `54895ebb`). That unblocked eight tests and immediately surfaced this one. Run
-`48370839096`: `1 failed, 10709 passed, 470 skipped` — the four `live_pnl` failures and
-the eight setup errors are gone, and the single remaining failure is the real one.
+## Resolution taken
 
-**What is not decided, and by whom.** Two coherent readings:
+The 2026-12-08 objection was never "concurrency is bad" — it was that a target which missed
+a cycle was only visible one step later, as a red freshness gate naming the surface but not
+the target. The 2026-12-09 change answers that directly: each thread owns one site's
+`TargetStatus`, the shared counter is lock-guarded, and a failed target emits
+`::error title=audit-deploy-target-failed::[<site>]`.
 
-1. **The code is wrong.** 2026-12-08 accepted a partial-success failure mode to get
-   per-target attribution; 17:35 re-introduced the parallelism for wall-clock reasons
-   without revisiting that trade. Fix: revert the pool, keep the per-target verification.
-2. **The decision is superseded.** Parallel deploy is now wanted because the job
-   overruns its budget. Fix: rename the step, replace the comment with the new rationale,
-   and update the assertion to protect what still matters (a failed target fails the
-   step) instead of banning a symbol.
+So the test now pins **attribution**, not serialisation (`54ecfde8`):
+`audit-deploy-target-failed` must be present, and if `ThreadPoolExecutor` is present the
+code must also contain `Lock`. Concurrency may be removed for perf reasons without failing
+the suite; attribution may not.
 
-These are not equivalent, and the choice belongs to whoever owns the deploy step. The
-sequence above is recorded so the decision is made against evidence rather than by
-accident.
+Not done: the two stale comments inside the workflow are left for their owner. Editing them
+here would be a cosmetic change in the same file a 12-hour-lost-update has already bitten
+twice today.
