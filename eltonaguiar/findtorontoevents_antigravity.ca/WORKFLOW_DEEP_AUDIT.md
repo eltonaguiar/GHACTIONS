@@ -258,3 +258,33 @@ db-sync-bidirectional, deals-refresh, decile-separation-test, deploy-riseofthecl
 
 ### Warnings / minor
 - enhanced-ml-crypto 14.4m (cache present). edge-stability-daily (token 403 rate-limit warn). etf-bond-scanner (FRED warn). edge-stability-refresh (except pass, benign).
+
+---
+
+## Batch 9 (15) — 2026-12-09
+| workflow | avg | max | fails | cache | realerr | flags |
+|---|---|---|---|---|---|---|
+| forex-agent | 2.3 | 6.1 | 0/10 | 0 | 0 | GREEN |
+| forex-smart-picks | 1.7 | 2.1 | 0/10 | 0 | 0 | GREEN |
+| forward-benchmark-ledger | 2.9 | 4.4 | 3/10 | 0 | 0 | FLAKY(3) |
+| forward-ledger-sync | 2.1 | 4.0 | 2/10 | 0 | 1 | FLAKY(2),REAL_ERR(1) |
+| forward-observations-ingest | 1.9 | 8.0 | 0/10 | 0 | 2 | REAL_ERR(3) |
+| forward-signal-scanner | 19.1 | 22.9 | 0/10 | 0 | 0 | LONG(19.1m),NO_CACHE |
+| forward-test-new-strategies | 1.9 | 4.3 | 0/10 | 0 | 0 | GREEN |
+| forward-tracking-v2 | 2.2 | 2.6 | 0/10 | 0 | 0 | GREEN |
+| forward_test | 1.7 | 4.8 | 0/10 | 0 | 0 | GREEN |
+| fred-macro-refresh | 2.5 | 6.6 | 1/10 | 4 | 0 | FLAKY(1) |
+| funding-rate-collector | 2.0 | 8.7 | 0/10 | 4 | 0 | GREEN |
+| futures-agent | 1.1 | 1.6 | 0/10 | 0 | 0 | GREEN |
+| fx-cost-overlap | 10.0 | 14.1 | 0/10 | 0 | 0 | NO_CACHE |
+| gainer-predictor | 13.4 | 20.1 | 0/10 | 0 | 0 | NO_CACHE |
+| gate-config-emit | 0.7 | 0.9 | 0/10 | 0 | 0 | GREEN |
+
+### Notable
+- forward-signal-scanner: avg 19.1m, NO actions/cache — perf/caching opportunity.
+- forward-benchmark-ledger FLAKY 3/10; forward-ledger-sync FLAKY 2/10; fred-macro-refresh 1/10.
+- fx-cost-overlap 10m no cache; gainer-predictor 13.4m no cache (borderline).
+- forward-ledger-sync / forward-observations-ingest 'realerr' hits are timestamped COMMENT lines (# installed it… / # ...404...) — BENIGN (my echo-filter misses timestamp-prefixed comments; verified manually).
+
+### Clean
+forex-agent, forex-smart-picks, forward-test-new-strategies, forward-tracking-v2, forward_test, funding-rate-collector, futures-agent, gate-config-emit — GREEN.
