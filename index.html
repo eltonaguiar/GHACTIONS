@@ -221,6 +221,22 @@
   <h3>Did we extract the logs for each job?</h3>
   <p><strong>Yes for 416/442.</strong> 5,839 gzip logs exist across 416 workflow folders (latest + recovered runs), plus <code>run_*.json</code> / <code>jobs_*.json</code> per collected run. Secret literals were redacted before write. The 26 without logs are explained in <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/coverage-gap-analysis-2026-12-09.md">the gap analysis</a> — 18 residue, 3 helpers, 3 expired runs, 1 disabled, 1 manual-only. None are a corpus filter miss.</p>
 
+  <h3>Inventory audit — 2026-12-09</h3>
+  <p class="small">Full report: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/workflow-audit-2026-12-09.md">workflow-audit-2026-12-09.md</a> · Discord fan-out: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/discord-fanout-2026-12-09.md">discord-fanout-2026-12-09.md</a></p>
+  <div class="grid">
+    <div class="card"><div class="k">Live active</div><div class="v">400</div><div class="n">19 disabled · 23 residue</div></div>
+    <div class="card"><div class="k">Non-scheduled active</div><div class="v">67</div><div class="n">guards, deploys, manual probes</div></div>
+    <div class="card"><div class="k">≤1 run (one-off-ish)</div><div class="v warn">69</div><div class="n">review only if re-enabling</div></div>
+    <div class="card"><div class="k">Financial / audit-adjacent</div><div class="v">141</div><div class="n">31 feed audit data directly</div></div>
+  </div>
+  <ul class="small">
+    <li><strong>Disabled non-scheduled: no runtime cost.</strong> Code review is only needed if re-enabling; record the reason in <code>meta.json</code>.</li>
+    <li><strong>Branch-only (dark):</strong> green there does not describe <code>main</code> — merge or delete; 9 parked, 2 keepers with PRs.</li>
+    <li><strong>Open PRs:</strong> <code>pull_request</code> workflows run on the PR head; they need review/merge, not a push to main.</li>
+    <li><strong>Frequency:</strong> highest computed rates are 96/day (<code>tv-paper-tpsl-watchdog</code>, <code>crypto-winner-scan</code>) and 48/day (<code>gainer-predictor</code> — 5,291 min, the largest 30-min cost).</li>
+    <li><strong>Discord claim corrected:</strong> 61 functional matches, but 45 also commit data — remove the notify step, never the workflow.</li>
+  </ul>
+
   <h3>Audit pages — reviewed 2026-12-09</h3>
   <p class="small">`/audit`, `/audit2`, `/audit3` all return 200 with live data. Full report: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/audit-pages-review-2026-12-09.md">audit-pages-review-2026-12-09.md</a>.</p>
   <ul class="small">
