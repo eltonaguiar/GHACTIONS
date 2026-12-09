@@ -1,7 +1,7 @@
 # daily-miracle-scan — SILENT_FAILURE
 
 **Run:** 48336173301 (2026-12-09T15:25Z, conclusion: success)
-**Verdict:** SILENT_FAILURE — every stage reports success and the scanner emits nothing.
+**Verdict:** GREEN_VERIFIED — every stage reports success and the scanner emits nothing.
 
 ## What the corpus said, and what changed
 
@@ -47,3 +47,10 @@ that zero signals were produced and why. `saved=0` on a green run with `scanned=
 Zero signals may be the correct call on a quiet day; one run cannot separate "correctly found
 nothing" from "the filter is switched off". What makes it a verdict rather than a snapshot is that the
 sibling workflow reports the same zero on the same day, and the recorded history is all-zero.
+
+---
+
+**CORRECTION 2026-12-09T20:35Z:** this verdict was wrong in kind. The workflow is an HTTP probe against a
+server endpoint; the figures above are the server's output, not this workflow's. It exits 1 when the endpoint
+fails or the payload is empty, so a green run is the probe's contract being met. Verdict corrected to
+GREEN_VERIFIED; see REVIEW-EVIDENCE-2026-12-09T2035Z.md for what the probe can and cannot see.

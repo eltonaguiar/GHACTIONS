@@ -50,8 +50,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "SILENT_FAILURE",
- "verdict_note": "green runs but API body all stages FAILED (Schema/Resolve/Learning/Scanner/Dashboard) masked by continue-on-error + || true",
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "HTTP probe, not a producer: calls daily_scan2.php, which runs the scan server-side in PHP, and exits 1 on a FAILED step, unparseable response or ok:false. 'scanned=66 signals=0 saved=0' is the server's report. Blind spot: it cannot tell 'no setups qualified' from 'scanner quietly broken but returns ok' - a monitor coverage limit, not a masked step. Produces and commits nothing in the repo.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 4,

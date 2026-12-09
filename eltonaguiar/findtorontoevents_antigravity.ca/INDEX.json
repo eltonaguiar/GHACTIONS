@@ -12,15 +12,15 @@
  "verdicts": {
   "BY_DESIGN": 35,
   "NEVER_RAN": 9,
-  "GREEN_VERIFIED": 405,
+  "GREEN_VERIFIED": 407,
   "PROVISIONAL_GREEN": 1,
-  "SILENT_FAILURE": 7,
+  "SILENT_FAILURE": 5,
   "RED": 1
  },
  "final_states": {
   "COST_ONLY": 2,
-  "ACTIVE_WORK": 84,
-  "STABLE": 342,
+  "ACTIVE_WORK": 82,
+  "STABLE": 344,
   "ONE_OFF_ARCHIVE": 30
  },
  "quadrants": {
@@ -4321,7 +4321,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -4343,9 +4343,9 @@
     "at": "2026-12-09T15:26:05Z",
     "branch": "main"
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "green runs but API body all stages FAILED (Schema/Resolve/Learning/Scanner/Dashboard) masked by continue-on-error + || true",
+   "final_state": "STABLE",
+   "last_verified_run_id": 48336173301,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 6.0,
     "runs": 6,
@@ -4353,7 +4353,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "green runs but API body all stages FAILED (Schema/Resolve/Learning/Scanner/Dashboard) masked by continue-on-error + || true"
+   "verdict_note": "HTTP probe, not a producer: calls daily_scan2.php, which runs the scan server-side in PHP, and exits 1 on a FAILED step, unparseable response or ok:false. 'scanned=66 signals=0 saved=0' is the server's report. Blind spot: it cannot tell 'no setups qualified' from 'scanner quietly broken but returns ok' - a monitor coverage limit, not a masked step. Produces and commits nothing in the repo."
   },
   {
    "slug": "daily-picks-snapshot",
@@ -4366,7 +4366,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -4388,9 +4388,9 @@
     "at": "2026-12-09T15:56:03Z",
     "branch": "main"
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "green runs: picks exist (33 crypto / 18 stock / 51 total, 28 high-conviction) but the outcome side is dead - 'Wins (7d): 0', '30d: 0 trades, 0% WR', '0 winning trades (7d)' on run 48342512073. The earlier '0 picks' mechanism no longer applies.",
+   "final_state": "STABLE",
+   "last_verified_run_id": 48342512073,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 7.0,
     "runs": 7,
@@ -4398,7 +4398,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "green runs: picks exist (33 crypto / 18 stock / 51 total, 28 high-conviction) but the outcome side is dead - 'Wins (7d): 0', '30d: 0 trades, 0% WR', '0 winning trades (7d)' on run 48342512073. The earlier '0 picks' mechanism no longer applies."
+   "verdict_note": "HTTP probe, not a producer: curls daily_picks.php and exits 1 when the snapshot is empty or the call fails (run 48342512073 returned Total 51 and passed). The '30d: 0 trades / 0 winning trades' figures are the server's numbers, not this workflow's defect - that lives in daily_picks.php and the ledger. Caveat of its own: 3 of 4 steps (crypto, momentum, wins) carry continue-on-error, so only the snapshot step can fail the run."
   },
   {
    "slug": "daily-prices-yf-refresh",

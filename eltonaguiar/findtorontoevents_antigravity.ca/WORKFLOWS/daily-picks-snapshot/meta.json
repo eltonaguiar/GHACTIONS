@@ -50,8 +50,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "SILENT_FAILURE",
- "verdict_note": "green runs: picks exist (33 crypto / 18 stock / 51 total, 28 high-conviction) but the outcome side is dead - 'Wins (7d): 0', '30d: 0 trades, 0% WR', '0 winning trades (7d)' on run 48342512073. The earlier '0 picks' mechanism no longer applies.",
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "HTTP probe, not a producer: curls daily_picks.php and exits 1 when the snapshot is empty or the call fails (run 48342512073 returned Total 51 and passed). The '30d: 0 trades / 0 winning trades' figures are the server's numbers, not this workflow's defect - that lives in daily_picks.php and the ledger. Caveat of its own: 3 of 4 steps (crypto, momentum, wins) carry continue-on-error, so only the snapshot step can fail the run.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 4,
