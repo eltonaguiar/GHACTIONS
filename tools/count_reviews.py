@@ -52,17 +52,36 @@ def measure(root):
         if not mds:
             no_review.append(slug)
             continue
+        # Measure the slug, not one arbitrarily chosen file. A slug's evidence is the
+        # union of its review documents: adding a stub (__SUSPECT.md, REVIEW-LONGRUN-*.md)
+        # must not REDUCE what the corpus is said to hold. The previous newest-wins rule
+        # did exactly that -- 312 -> 304 verdicts across 128 slugs -- and --check then
+        # reported it as "the corpus has FEWER items", i.e. as though documents had been
+        # deleted. Sizes still come from the newest document so the size series stays
+        # comparable with the recorded figures.
+        texts = {n: open(os.path.join(repo, n), encoding="utf-8", errors="replace").read()
+                 for n in mds}
+        newest = texts[mds[-1]]
         p = os.path.join(repo, mds[-1])
-        t = open(p, encoding="utf-8", errors="replace").read()
+        t = newest
+        _verdict = any(any(v in s for v in VERDICTS) for s in texts.values())
+        _quotes = any(QUOTE.search(s) for s in texts.values())
+        _runid = any(RUNID.search(s) for s in texts.values())
+        _rubric = any(
+            any(v in s for v in VERDICTS) and QUOTE.search(s) and RUNID.search(s)
+            for s in texts.values())
         docs.append({
             "slug": slug,
-            "bytes": len(t.encode("utf-8")),
-            "cites_run_id": bool(RUNID.search(t)),
-            "states_verdict": any(v in t for v in VERDICTS),
-            "quotes_log": bool(QUOTE.search(t)),
+            "bytes": len(newest.encode("utf-8")),
+            "cites_run_id": bool(_runid),
+            "states_verdict": bool(_verdict),
+            "quotes_log": bool(_quotes),
+            "meets_rubric": bool(_rubric),
         })
-    for d in docs:
-        d["meets_rubric"] = d["cites_run_id"] and d["states_verdict"] and d["quotes_log"]
+    # meets_rubric is already decided per slug above: ONE document must carry verdict +
+    # run id + excerpt. Recomputing it as the AND of the three union flags would accept a
+    # slug whose verdict, run id and quote come from three different files -- the opposite
+    # of what "a verdict cites a run id and a log line" means.
     sizes = [d["bytes"] for d in docs] or [0]
     return {
         "schema": "corpus-reviews/v1",
@@ -101,8 +120,13 @@ def main():
             return 1
         old = json.load(open(out, encoding="utf-8"))
         VOLATILE = {"schema", "generated_at", "basis"}
+        # Sizes describe the documents; they are not evidence. An edit that trims a review
+        # by one byte moved median_bytes 1125 -> 1124 and failed this gate as "lost
+        # evidence", which is not what a shrink means. Counts still fail hard.
+        SIZE_KEYS = {"median_bytes", "max_bytes"}
         diffs = {k: (old.get(k), got[k]) for k in got if k not in VOLATILE and old.get(k) != got[k]}
-        shrink = {k: v for k, v in diffs.items() if isinstance(v[0], (int, float)) and v[1] < v[0]}
+        shrink = {k: v for k, v in diffs.items()
+                  if k not in SIZE_KEYS and isinstance(v[0], (int, float)) and v[1] < v[0]}
         grow = {k: v for k, v in diffs.items() if k not in shrink}
         if shrink:
             # Fewer logs/reviews/rows than the published figure = evidence was lost. That is the defect.
