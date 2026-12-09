@@ -3,492 +3,60 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 458 workflows | 9 shards
 
-Verdicts: BY_DESIGN=36, GREEN_VERIFIED=405, NEVER_RAN=9, PROVISIONAL_GREEN=1, RED=1, SILENT_FAILURE=6
+## Verdict Summary
+- GREEN_VERIFIED: 399
+- BY_DESIGN: 21
+- NEVER_RAN: 9
+- GREEN_VERIFIED (confirmed): 6
+- BY_DESIGN (confirmed — residue, not on main): 4
+- BY_DESIGN (confirmed — residue queue probe): 2
+- BY_DESIGN (confirmed — cost-flagged, long-running challenge with optimization opportunities): 1
+- PROVISIONAL_GREEN (confirmed — log unavailable, retired): 1
+- SILENT_FAILURE (confirmed — inert success): 1
+- SILENT_FAILURE (confirmed — masked retraining failure): 1
+- SILENT_FAILURE (confirmed — large finding swallowed by green): 1
+- BY_DESIGN (confirmed — dark workflow, not on main): 1
+- BY_DESIGN (confirmed — standard dependabot workflow): 1
+- RED: 1
+- BY_DESIGN (confirmed — cost-flagged, high-volume bot with optimization opportunities): 1
+- SILENT_FAILURE (confirmed — freshness CRITICAL while green): 1
+- BY_DESIGN (confirmed — test deploy workflow): 1
+- BY_DESIGN (confirmed — cost-flagged, functioning correctly): 1
+- BY_DESIGN (confirmed — dark workflow, probe only): 1
+- BY_DESIGN (confirmed — standby watchdog with no positions): 1
+- BY_DESIGN (confirmed — graph update workflow): 1
+- SILENT_FAILURE (confirmed — API auth failures while green): 1
+- SILENT_FAILURE (confirmed — missing market data / missing API keys while green): 1
 
-Final states: ACTIVE_WORK=83, COST_ONLY=2, ONE_OFF_ARCHIVE=30, STABLE=343 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+## Recent Reviews (mausbot-eltonsdesktop)
 
-Quadrants: Q1=1, Q2=88, Q3=15, Q4=223, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
-
-Events: schedule=349, workflow_dispatch=53, pull_request=24, unknown=15, push=10, workflow_run=4, workflow_call=3
-
-Cost (usage export): **156,398 minutes**, **11,686 wasted on failures**, 378 workflows with cost data.
-
-Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT -> STALE -> NEVER_RAN -> the rest. Claim the slug in `CLAIMS/` before spending API quota.
-
-## scheduled (341)
-
-| verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
-|---|---|---|---|---|---|---|---|---|---|---|
-| SILENT_FAILURE | Q4 | schedule | `blacklist-reconciler` | 1 | 17 | 0 | 48228893278 | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q4 | schedule | `claude-gainer-tracker` | 4 | 155 | 0 | 48309772019 | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48285387294 | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q2 | schedule | `meme-scanner-v2` | 7 | 1,205 | 0 | 48341531244 | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48292246878 | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48157445404 | ACTIVE_WORK | - | - |
-| BY_DESIGN | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48301182003 | COST_ONLY | - | - |
-| BY_DESIGN | Q4 | schedule | `discord-bot` | 7 | 11,338 | 0 | 48197059481 | ACTIVE_WORK | - | - |
-| BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |
-| BY_DESIGN | Q2 | schedule | `tv-paper-tpsl-watchdog` | 2 | 701 | 0 | 48340524866 | STABLE | 48340524866 | - |
-| GREEN_VERIFIED | Q3 | schedule | `audit-dashboard` | 7 | 5,649 | 1,540 | 48301631632 | COST_ONLY | - | - |
-| GREEN_VERIFIED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48334108382 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `qa-market-validation` | 2 | 2,177 | 242 | 48333282685 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `copy-trader-intelligence` | 0 | 6,750 | 144 | 48330152609 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `regime-terminal` | 1 | 1,248 | 117 | 48339469481 | STABLE | 48339469481 | - |
-| GREEN_VERIFIED | Q3 | schedule | `gha-summary-report` | 2 | 301 | 109 | 48306371651 | STABLE | 48306371651 | - |
-| GREEN_VERIFIED | Q2 | schedule | `quan-engine-live` | 6 | 1,182 | 95 | 48340838858 | STABLE | 48340838858 | - |
-| GREEN_VERIFIED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 48326824764 | STABLE | 48326824764 | - |
-| GREEN_VERIFIED | Q3 | schedule | `self_optimizing_trading` | 7 | 176 | 50 | 48301938129 | STABLE | 48301938129 | - |
-| GREEN_VERIFIED | Q3 | schedule | `gha-quality-framework` | 5 | 56 | 38 | 48301787954 | STABLE | 48301787954 | - |
-| GREEN_VERIFIED | Q2 | schedule | `db-freshness-guardian` | 6 | 322 | 36 | 48334045181 | STABLE | 48334045181 | - |
-| GREEN_VERIFIED | Q3 | schedule | `gha-health-audit` | 5 | 160 | 32 | 48305171891 | STABLE | 48305171891 | - |
-| GREEN_VERIFIED | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | 48339904008 | STABLE | 48339904008 | - |
-| GREEN_VERIFIED | Q2 | schedule | `portfolio-trackers` | 0 | 681 | 28 | 48341583018 | STABLE | 48341583018 | - |
-| GREEN_VERIFIED | Q2 | schedule | `deploy-riseoftheclaw` | 6 | 1,693 | 18 | 48342246725 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q3 | schedule | `eq-forward-tracker` | 5 | 37 | 16 | 48239044536 | STABLE | 48239044536 | - |
-| GREEN_VERIFIED | Q2 | schedule | `coinglass-scanner` | 2 | 674 | 14 | 48338798106 | STABLE | 48338798106 | - |
-| GREEN_VERIFIED | Q3 | schedule | `full-site-js-errors` | 5 | 74 | 12 | 48179939846 | STABLE | 48179939846 | - |
-| GREEN_VERIFIED | Q3 | schedule | `money-ready-snapshot` | 7 | 55 | 11 | 48248370872 | STABLE | 48248370872 | - |
-| GREEN_VERIFIED | Q3 | schedule | `model-picks-emission` | 5 | 31 | 10 | 48204853860 | STABLE | 48204853860 | - |
-| GREEN_VERIFIED | Q2 | schedule | `master-automation-scheduler` | 1 | 275 | 9 | 48335136493 | STABLE | 48335136493 | - |
-| GREEN_VERIFIED | Q2 | schedule | `secret-scan` | 0 | 1,627 | 6 | 48264812672 | STABLE | 48264812672 | - |
-| GREEN_VERIFIED | Q4 | schedule | `gha-skipped-run-gate` | 3 | 64 | 6 | 48324587495 | STABLE | 48324587495 | - |
-| GREEN_VERIFIED | Q3 | schedule | `hc-parity` | 6 | 6 | 4 | 48276057930 | STABLE | 48276057930 | - |
-| GREEN_VERIFIED | Q3 | schedule | `etf-forward-tracker` | 2 | 8 | 3 | 48238645740 | STABLE | 48238645740 | - |
-| GREEN_VERIFIED | Q2 | schedule | `guard-bare-git-add` | 3 | 255 | 2 | 48342231849 | STABLE | 48342231849 | - |
-| GREEN_VERIFIED | Q? | schedule | `gha-job-census` | 7 | 2 | 1 | 48300969834 | STABLE | 48300969834 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ab_analysis` | 6 | 20 | 0 | 48319803457 | STABLE | 48319803457 | - |
-| GREEN_VERIFIED | Q4 | schedule | `academic-strategies-daily` | 4 | 48 | 0 | 48311306009 | STABLE | 48311306009 | - |
-| GREEN_VERIFIED | Q2 | schedule | `actions-failure-guardian` | 1 | 1,161 | 0 | 48341610040 | STABLE | 48341610040 | - |
-| GREEN_VERIFIED | Q4 | schedule | `adaptive-trust-tuner` | 1 | 17 | 0 | 48302028999 | STABLE | 48302028999 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ai-leaderboard-freshness` | 4 | 28 | 0 | 48231982553 | STABLE | 48231982553 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ai-model-portfolios-daily` | 4 | 30 | 0 | 48181795771 | STABLE | 48181795771 | - |
-| GREEN_VERIFIED | Q? | schedule | `ai-tournament-pipeline` | 5 | - | - | 48101686557 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `ai-tournament-price-tracker` | 0 | 155 | 0 | 48189462274 | STABLE | 48189462274 | - |
-| GREEN_VERIFIED | Q? | schedule | `algorithm-competition-refresh` | 5 | 2 | 0 | 47639994223 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `alpha-engine-daily-picks` | 7 | 22 | 0 | 48174734009 | STABLE | 48174734009 | - |
-| GREEN_VERIFIED | Q4 | schedule | `alpha-engine-etf` | 4 | 125 | 0 | 48303692434 | STABLE | 48303692434 | - |
-| GREEN_VERIFIED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 48321913859 | STABLE | 48321913859 | - |
-| GREEN_VERIFIED | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48324903833 | STABLE | 48324903833 | - |
-| GREEN_VERIFIED | Q4 | schedule | `alpha-equity-breakout` | 6 | 11 | 0 | 48181497298 | STABLE | 48181497298 | - |
-| GREEN_VERIFIED | Q2 | schedule | `alpha-gainer-capture` | 3 | 789 | 0 | 48340128989 | STABLE | 48340128989 | - |
-| GREEN_VERIFIED | Q2 | schedule | `alpha-quant-stack` | 4 | 402 | 0 | 48338962486 | STABLE | 48338962486 | - |
-| GREEN_VERIFIED | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 48300957628 | STABLE | 48300957628 | - |
-| GREEN_VERIFIED | Q4 | schedule | `alpha-verify-predictions` | 5 | 100 | 0 | 48322200474 | STABLE | 48322200474 | - |
-| GREEN_VERIFIED | Q? | schedule | `alpha-weekly-validation` | 6 | 2 | 0 | 47766413831 | STABLE | 47766413831 | - |
-| GREEN_VERIFIED | Q2 | schedule | `analyst-tracker` | 5 | 541 | 0 | 48337826571 | STABLE | 48337826571 | - |
-| GREEN_VERIFIED | Q4 | schedule | `anti-overfit-gate` | 6 | 60 | 0 | 48238620926 | STABLE | 48238620926 | - |
-| GREEN_VERIFIED | Q4 | schedule | `asset-class-freshness-watchdog` | 7 | 19 | 0 | 48311986150 | STABLE | 48311986150 | - |
-| GREEN_VERIFIED | Q4 | schedule | `asterdex-paper-trading` | 7 | 226 | 0 | 48335096601 | STABLE | 48335096601 | - |
-| GREEN_VERIFIED | Q2 | schedule | `audit-drift-telemetry` | 6 | 222 | 0 | 48305694202 | STABLE | 48305694202 | - |
-| GREEN_VERIFIED | Q4 | schedule | `audit-frontend-manifest` | 3 | 74 | 0 | 48303182844 | STABLE | 48303182844 | - |
-| GREEN_VERIFIED | Q2 | schedule | `audit-hourly-update` | 6 | 198 | 0 | 48336573803 | STABLE | 48336573803 | - |
-| GREEN_VERIFIED | Q4 | schedule | `audit-impact-tracker` | 4 | 55 | 0 | 48301276492 | STABLE | 48301276492 | - |
-| GREEN_VERIFIED | Q2 | schedule | `audit3-denylist-watchdog` | 4 | 202 | 0 | 48341384522 | STABLE | 48341384522 | - |
-| GREEN_VERIFIED | Q? | schedule | `audit3-evidence` | 7 | 1 | 0 | 47758436650 | STABLE | 47758436650 | - |
-| GREEN_VERIFIED | Q4 | schedule | `audit3-health` | 7 | 16 | 0 | 48236393029 | STABLE | 48236393029 | - |
-| GREEN_VERIFIED | Q4 | schedule | `audit3-ledger` | 0 | 129 | 0 | 48303681477 | STABLE | 48303681477 | - |
-| GREEN_VERIFIED | Q4 | schedule | `auto-retire-daily` | 4 | 8 | 0 | 48269327684 | STABLE | 48269327684 | - |
-| GREEN_VERIFIED | Q4 | schedule | `auto-shutdown-monitor` | 1 | 8 | 0 | 48260310391 | STABLE | 48260310391 | - |
-| GREEN_VERIFIED | Q4 | schedule | `automated-reporting` | 0 | 30 | 0 | 48264086790 | STABLE | 48264086790 | - |
-| GREEN_VERIFIED | Q4 | schedule | `autonomous_trading` | 6 | 165 | 0 | 48305626481 | STABLE | 48305626481 | - |
-| GREEN_VERIFIED | Q2 | schedule | `baby-strat-forward-paper` | 2 | 4,009 | 0 | 48337678389 | STABLE | 48337678389 | - |
-| GREEN_VERIFIED | Q4 | schedule | `backfill-features` | 7 | 16 | 0 | 48230600811 | STABLE | 48230600811 | - |
-| GREEN_VERIFIED | Q4 | schedule | `backtest-and-deploy` | 7 | 235 | 0 | 48330400654 | STABLE | 48330400654 | - |
-| GREEN_VERIFIED | Q4 | schedule | `backtest-trades-import` | 3 | 40 | 0 | 48234733407 | STABLE | 48234733407 | - |
-| GREEN_VERIFIED | Q? | schedule | `backup-verify` | 1 | - | - | 45782858761 | STABLE | 45782858761 | - |
-| GREEN_VERIFIED | Q4 | schedule | `benchmark-comparison` | 5 | 8 | 0 | 48252611842 | STABLE | 48252611842 | - |
-| GREEN_VERIFIED | Q? | schedule | `beta-portfolio-refresh` | 2 | 1 | 0 | 46591557410 | STABLE | 46591557410 | - |
-| GREEN_VERIFIED | Q4 | schedule | `bond-agent` | 1 | 8 | 0 | 48319850245 | STABLE | 48319850245 | - |
-| GREEN_VERIFIED | Q? | schedule | `branch-large-file-dup-guard` | 2 | 741 | 0 | 48213939782 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `breakout-arena` | 2 | 303 | 0 | 48342119083 | STABLE | 48342119083 | - |
-| GREEN_VERIFIED | Q? | schedule | `bt-backtest-trades-sync` | 4 | 7 | 0 | 47608382340 | STABLE | 47608382340 | - |
-| GREEN_VERIFIED | Q4 | schedule | `buy-now-analysis` | 1 | 32 | 0 | 48304609773 | STABLE | 48304609773 | - |
-| GREEN_VERIFIED | Q? | schedule | `cftc-cot-refresh` | 6 | 1 | 0 | 47520692610 | STABLE | 47520692610 | - |
-| GREEN_VERIFIED | Q4 | schedule | `check-streamer-status` | 2 | 320 | 0 | 48329671880 | STABLE | 48329671880 | - |
-| GREEN_VERIFIED | Q2 | schedule | `claude-gainer-ml-live` | 3 | 680 | 0 | 48324681849 | STABLE | 48324681849 | - |
-| GREEN_VERIFIED | Q2 | schedule | `claude-gainer-short-term` | 6 | 749 | 0 | 48327910166 | STABLE | 48327910166 | - |
-| GREEN_VERIFIED | Q2 | schedule | `claudes-test-portfolios` | 4 | 875 | 0 | 48341585073 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `clean-ledger-v2-rebuild` | 0 | 102 | 0 | 48299704898 | STABLE | 48299704898 | - |
-| GREEN_VERIFIED | Q4 | schedule | `commodities-agent` | 0 | 30 | 0 | 48282843485 | STABLE | 48282843485 | - |
-| GREEN_VERIFIED | Q2 | schedule | `consensus-outcome-tracker` | 1 | 432 | 0 | 48339064530 | STABLE | 48339064530 | - |
-| GREEN_VERIFIED | Q2 | schedule | `contested-pick-checker` | 5 | 225 | 0 | 48338035387 | STABLE | 48338035387 | - |
-| GREEN_VERIFIED | Q4 | schedule | `continuous-improvement-monitor` | 4 | 222 | 0 | 48322600107 | STABLE | 48322600107 | - |
-| GREEN_VERIFIED | Q2 | schedule | `conviction-picks` | 2 | 211 | 0 | 48342617518 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `copy-trader-forward-test` | 6 | 1,384 | 0 | 48339227520 | STABLE | 48339227520 | - |
-| GREEN_VERIFIED | Q4 | schedule | `copytrader-tracker` | 6 | 131 | 0 | 48327549332 | STABLE | 48327549332 | - |
-| GREEN_VERIFIED | Q4 | schedule | `correlation-monitor` | 1 | 75 | 0 | 48305605374 | STABLE | 48305605374 | - |
-| GREEN_VERIFIED | Q2 | schedule | `cross-aggregator` | 2 | 1,344 | 0 | 48338290985 | STABLE | 48338290985 | - |
-| GREEN_VERIFIED | Q2 | schedule | `crypto-ml-tracker` | 0 | 311 | 0 | 48342177165 | STABLE | 48342177165 | - |
-| GREEN_VERIFIED | Q4 | schedule | `crypto-ohlcv-refresh` | 7 | 360 | 0 | 48306862824 | STABLE | 48306862824 | - |
-| GREEN_VERIFIED | Q4 | schedule | `crypto-smart-picks` | 1 | 134 | 0 | 48327664655 | STABLE | 48327664655 | - |
-| GREEN_VERIFIED | Q4 | schedule | `crypto-test-portfolios` | 2 | 398 | 0 | 48303881044 | STABLE | 48303881044 | - |
-| GREEN_VERIFIED | Q4 | schedule | `crypto-winner-scan` | 3 | 33 | 0 | 48300955475 | STABLE | 48300955475 | - |
-| GREEN_VERIFIED | Q4 | schedule | `daily-feed-summary` | 3 | 96 | 0 | 48321510369 | STABLE | 48321510369 | - |
-| GREEN_VERIFIED | Q4 | schedule | `daily-miracle-scan` | 4 | 6 | 0 | 48336173301 | STABLE | 48336173301 | - |
-| GREEN_VERIFIED | Q4 | schedule | `daily-picks-snapshot` | 0 | 7 | 0 | 48342512073 | STABLE | 48342512073 | - |
-| GREEN_VERIFIED | Q4 | schedule | `daily-prices-yf-refresh` | 3 | 13 | 0 | 48263086886 | STABLE | 48263086886 | - |
-| GREEN_VERIFIED | Q4 | schedule | `daily-scrutiny-engine` | 0 | 25 | 0 | 48254522370 | STABLE | 48254522370 | - |
-| GREEN_VERIFIED | Q4 | schedule | `daily-top-picks-filter` | 0 | 208 | 0 | 48303244330 | STABLE | 48303244330 | - |
-| GREEN_VERIFIED | Q4 | schedule | `daily_runs` | 3 | 16 | 0 | 48197485753 | STABLE | 48197485753 | - |
-| GREEN_VERIFIED | Q2 | schedule | `darwin-evolution` | 3 | 1,800 | 0 | 48341579574 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `dashboard-pick-trader` | 3 | 224 | 0 | 48339928693 | STABLE | 48339928693 | - |
-| GREEN_VERIFIED | Q4 | schedule | `data-pipeline-test` | 7 | 163 | 0 | 48301197421 | STABLE | 48301197421 | - |
-| GREEN_VERIFIED | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 48230581157 | STABLE | 48230581157 | - |
-| GREEN_VERIFIED | Q4 | schedule | `db-sync-bidirectional` | 6 | 16 | 0 | 48263901741 | STABLE | 48263901741 | - |
-| GREEN_VERIFIED | Q4 | schedule | `db-sync-to-mirror` | 3 | 50 | 0 | 48249372975 | STABLE | 48249372975 | - |
-| GREEN_VERIFIED | Q? | schedule | `deals-refresh` | 5 | 2 | 0 | 47844994805 | STABLE | 47844994805 | - |
-| GREEN_VERIFIED | Q4 | schedule | `decile-separation-test` | 7 | 8 | 0 | 48248108284 | STABLE | 48248108284 | - |
-| GREEN_VERIFIED | Q2 | schedule | `deploy-battleground-ftp` | 2 | 265 | 0 | 48332729517 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `deploy-findcryptopairs-ftp` | 0 | 433 | 0 | 48303335708 | STABLE | 48303335708 | - |
-| GREEN_VERIFIED | Q4 | schedule | `deploy-vetted-picks` | 7 | 175 | 0 | 48306106544 | STABLE | 48306106544 | - |
-| GREEN_VERIFIED | Q4 | schedule | `discord-heartbeat` | 7 | 48 | 0 | 48197398222 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `discord_status` | 7 | 191 | 0 | 48199479468 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `dna-mutation-cycle` | 1 | 8 | 0 | 48308784730 | STABLE | 48308784730 | - |
-| GREEN_VERIFIED | Q4 | schedule | `dna_strategy_pipeline` | 6 | 583 | 0 | 48303964469 | STABLE | 48303964469 | - |
-| GREEN_VERIFIED | Q4 | schedule | `dxy-state-update` | 5 | 13 | 0 | 48317849038 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `dynamic-alpha-engine` | 2 | 3,205 | 0 | 48303723360 | STABLE | 48303723360 | - |
-| GREEN_VERIFIED | Q4 | schedule | `dynamic-universe` | 0 | 113 | 0 | 48322736023 | STABLE | 48322736023 | - |
-| GREEN_VERIFIED | Q4 | schedule | `edge-decay-check` | 0 | 6 | 0 | 48250823514 | STABLE | 48250823514 | - |
-| GREEN_VERIFIED | Q4 | schedule | `edge-stability-daily` | 2 | 17 | 0 | 48204312816 | STABLE | 48204312816 | - |
-| GREEN_VERIFIED | Q4 | schedule | `edge-stability-refresh` | 6 | 24 | 0 | 48198968784 | STABLE | 48198968784 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ema-retracement-scan` | 3 | 250 | 0 | 48340874496 | STABLE | 48340874496 | - |
-| GREEN_VERIFIED | Q4 | schedule | `enhanced-ml-crypto` | 5 | 893 | 0 | 48327210493 | STABLE | 48327210493 | - |
-| GREEN_VERIFIED | Q4 | schedule | `equities-agent` | 0 | 16 | 0 | 48311357417 | STABLE | 48311357417 | - |
-| GREEN_VERIFIED | Q4 | schedule | `etf-agent` | 4 | 13 | 0 | 48324975384 | STABLE | 48324975384 | - |
-| GREEN_VERIFIED | Q4 | schedule | `etf-bond-scanner` | 4 | 84 | 0 | 48326110408 | STABLE | 48326110408 | - |
-| GREEN_VERIFIED | Q4 | schedule | `etf-trend-forward-month-end` | 2 | 91 | 0 | 48179345675 | STABLE | 48179345675 | - |
-| GREEN_VERIFIED | Q4 | schedule | `fc-crypto-pro` | 1 | 97 | 0 | 48330200453 | STABLE | 48330200453 | - |
-| GREEN_VERIFIED | Q4 | schedule | `feature-signals-hourly` | 6 | 56 | 0 | 48262131434 | STABLE | 48262131434 | - |
-| GREEN_VERIFIED | Q? | schedule | `feature-stability-check` | 5 | 1 | 0 | 47766421999 | STABLE | 47766421999 | - |
-| GREEN_VERIFIED | Q2 | schedule | `feed-health` | 7 | 195 | 0 | 48339799505 | STABLE | 48339799505 | - |
-| GREEN_VERIFIED | Q4 | schedule | `fetch-movies-v3` | 3 | 31 | 0 | 48268135175 | STABLE | 48268135175 | - |
-| GREEN_VERIFIED | Q4 | schedule | `forex-agent` | 3 | 54 | 0 | 48313454933 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `forex-smart-picks` | 6 | 49 | 0 | 48322187873 | STABLE | 48322187873 | - |
-| GREEN_VERIFIED | Q4 | schedule | `forward-benchmark-ledger` | 5 | 56 | 0 | 48265030874 | STABLE | 48265030874 | - |
-| GREEN_VERIFIED | Q4 | schedule | `forward-ledger-sync` | 6 | 28 | 0 | 48238109281 | STABLE | 48238109281 | - |
-| GREEN_VERIFIED | Q4 | schedule | `forward-observations-ingest` | 5 | 55 | 0 | 48305516569 | STABLE | 48305516569 | - |
-| GREEN_VERIFIED | Q4 | schedule | `forward-signal-scanner` | 3 | 616 | 0 | 48328173554 | STABLE | 48328173554 | - |
-| GREEN_VERIFIED | Q4 | schedule | `forward-test-new-strategies` | 4 | 50 | 0 | 48305625859 | STABLE | 48305625859 | - |
-| GREEN_VERIFIED | Q2 | schedule | `forward-tracking-v2` | 0 | 494 | 0 | 48338675273 | STABLE | 48338675273 | - |
-| GREEN_VERIFIED | Q4 | schedule | `forward_test` | 1 | 95 | 0 | 48305601813 | STABLE | 48305601813 | - |
-| GREEN_VERIFIED | Q4 | schedule | `fred-macro-refresh` | 0 | 50 | 0 | 48308059954 | STABLE | 48308059954 | - |
-| GREEN_VERIFIED | Q? | schedule | `full-suite-timing` | 4 | 24 | 0 | 48273775606 | STABLE | 48273775606 | - |
-| GREEN_VERIFIED | Q4 | schedule | `funding-rate-collector` | 5 | 8 | 0 | 48200171864 | STABLE | 48200171864 | - |
-| GREEN_VERIFIED | Q4 | schedule | `futures-agent` | 1 | 16 | 0 | 48330770747 | STABLE | 48330770747 | - |
-| GREEN_VERIFIED | Q4 | schedule | `fx-cost-overlap` | 0 | 136 | 0 | 48342584690 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `gainer-predictor` | 7 | 5,291 | 0 | 48333835968 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `gate-config-emit` | 7 | 12 | 0 | 48233984414 | STABLE | 48233984414 | - |
-| GREEN_VERIFIED | Q? | schedule | `genome-evolution` | 4 | 19 | 0 | 47619831989 | STABLE | 47619831989 | - |
-| GREEN_VERIFIED | Q4 | schedule | `gha-failure-digest` | 5 | 124 | 0 | 48327192170 | STABLE | 48327192170 | - |
-| GREEN_VERIFIED | Q4 | schedule | `gha-queue-audit` | 3 | 647 | 0 | 48302190154 | STABLE | 48302190154 | - |
-| GREEN_VERIFIED | Q4 | schedule | `gha-stale-workflows-audit` | 5 | 28 | 0 | 48235175214 | STABLE | 48235175214 | - |
-| GREEN_VERIFIED | Q4 | schedule | `gha-workflow-audit` | 3 | 59 | 0 | 48244800260 | STABLE | 48244800260 | - |
-| GREEN_VERIFIED | Q4 | schedule | `gha-workflow-census` | 0 | 53 | 0 | 48302476514 | STABLE | 48302476514 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ghcopilot-paper-monitor` | 7 | 224 | 0 | 48336955205 | STABLE | 48336955205 | - |
-| GREEN_VERIFIED | Q4 | schedule | `goldmine-tracker` | 0 | 24 | 0 | 48249440043 | STABLE | 48249440043 | - |
-| GREEN_VERIFIED | Q4 | schedule | `growth-stock-screener-daily` | 6 | 20 | 0 | 48325894135 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | schedule | `h004-backtest` | 0 | 3 | 0 | 47764827921 | STABLE | 47764827921 | - |
-| GREEN_VERIFIED | Q? | schedule | `h103-forward-logger` | 6 | 2 | 0 | 46668893278 | STABLE | 46668893278 | - |
-| GREEN_VERIFIED | Q4 | schedule | `hierarchical-bayes` | 5 | 15 | 0 | 48213306927 | STABLE | 48213306927 | - |
-| GREEN_VERIFIED | Q4 | schedule | `hindsight-learner` | 4 | 755 | 0 | 48335167878 | STABLE | 48335167878 | - |
-| GREEN_VERIFIED | Q4 | schedule | `hoffman-tracker` | 0 | 34 | 0 | 48301927203 | STABLE | 48301927203 | - |
-| GREEN_VERIFIED | Q4 | schedule | `honest-kill-switch` | 1 | 18 | 0 | 48306172814 | STABLE | 48306172814 | - |
-| GREEN_VERIFIED | Q2 | schedule | `hourly-master-picks` | 6 | 214 | 0 | 48341187676 | STABLE | 48341187676 | - |
-| GREEN_VERIFIED | Q2 | schedule | `hub-sync` | 1 | 197 | 0 | 48334164785 | STABLE | 48334164785 | - |
-| GREEN_VERIFIED | Q4 | schedule | `hyro-bridge-regen` | 5 | 11 | 0 | 48237193382 | STABLE | 48237193382 | - |
-| GREEN_VERIFIED | Q4 | schedule | `hyro-daily` | 5 | 33 | 0 | 48309170424 | STABLE | 48309170424 | - |
-| GREEN_VERIFIED | Q4 | schedule | `incidents-enhancements-nightly` | 6 | 15 | 0 | 48232055297 | STABLE | 48232055297 | - |
-| GREEN_VERIFIED | Q4 | schedule | `incubator-pipeline` | 7 | 47 | 0 | 48248174719 | STABLE | 48248174719 | - |
-| GREEN_VERIFIED | Q4 | schedule | `incubator-strategies` | 1 | 103 | 0 | 48322660306 | STABLE | 48322660306 | - |
-| GREEN_VERIFIED | Q4 | schedule | `index-creator-content` | 5 | 49 | 0 | 48224265013 | STABLE | 48224265013 | - |
-| GREEN_VERIFIED | Q? | schedule | `insider-trades-refresh` | 0 | 6 | 0 | 47817207793 | STABLE | 47817207793 | - |
-| GREEN_VERIFIED | Q4 | schedule | `kalshi-snapshot` | 5 | 82 | 0 | 48303399452 | STABLE | 48303399452 | - |
-| GREEN_VERIFIED | Q4 | schedule | `kimi-feb172026-live` | 6 | 413 | 0 | 48326482658 | STABLE | 48326482658 | - |
-| GREEN_VERIFIED | Q4 | schedule | `kimi-goldmine-collector` | 1 | 304 | 0 | 48334343340 | STABLE | 48334343340 | - |
-| GREEN_VERIFIED | Q2 | schedule | `live-monitor-refresh` | 1 | 253 | 0 | 48340566628 | STABLE | 48340566628 | - |
-| GREEN_VERIFIED | Q4 | schedule | `live_spike_trading` | 3 | 1,459 | 0 | 48322232732 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `live_tracker` | 3 | 354 | 0 | 48337160942 | STABLE | 48337160942 | - |
-| GREEN_VERIFIED | Q4 | schedule | `live_trading` | 7 | 140 | 0 | 48299522512 | STABLE | 48299522512 | - |
-| GREEN_VERIFIED | Q4 | schedule | `live_trading_canada` | 3 | 90 | 0 | 48301745650 | STABLE | 48301745650 | - |
-| GREEN_VERIFIED | Q2 | schedule | `low-score-tracker` | 7 | 289 | 0 | 48335712568 | STABLE | 48335712568 | - |
-| GREEN_VERIFIED | Q2 | schedule | `luxalgo-signals` | 1 | 403 | 0 | 48340079777 | STABLE | 48340079777 | - |
-| GREEN_VERIFIED | Q4 | schedule | `macd-rsi-m048-shadow-daily` | 1 | 16 | 0 | 48186290771 | STABLE | 48186290771 | - |
-| GREEN_VERIFIED | Q4 | schedule | `market_beating` | 0 | 313 | 0 | 48328620727 | STABLE | 48328620727 | - |
-| GREEN_VERIFIED | Q4 | schedule | `master-picks-health` | 5 | 51 | 0 | 48221271100 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `mega-mutation-tracker` | 0 | 311 | 0 | 48339613018 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `meme-scanner` | 7 | 172 | 0 | 48339215862 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | schedule | `mercury2-retrain` | 4 | 16 | 0 | 47599266309 | STABLE | 47599266309 | - |
-| GREEN_VERIFIED | Q4 | schedule | `mercury2-scan` | 0 | 577 | 0 | 48340830677 | STABLE | 48340830677 | - |
-| GREEN_VERIFIED | Q2 | schedule | `meta-strategy` | 2 | 994 | 0 | 48334686732 | STABLE | 48334686732 | - |
-| GREEN_VERIFIED | Q4 | schedule | `mirror-site` | 5 | 959 | 0 | 48303640601 | STABLE | 48303640601 | - |
-| GREEN_VERIFIED | Q4 | schedule | `missed-opportunity-scan` | 6 | 202 | 0 | 48337043141 | STABLE | 48337043141 | - |
-| GREEN_VERIFIED | Q2 | schedule | `ml-battleground-f` | 1 | 237 | 0 | 48338588120 | STABLE | 48338588120 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ml-battleground-retrain` | 0 | 16 | 0 | 48308791351 | STABLE | 48308791351 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ml-feedback-loop` | 3 | 39 | 0 | 48302269134 | STABLE | 48302269134 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ml-feedback-retrain` | 2 | 26 | 0 | 48301797571 | STABLE | 48301797571 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ml-forward-test` | 7 | 93 | 0 | 48306996828 | STABLE | 48306996828 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ml-gatekeeper-train-ab` | 2 | 45 | 0 | 48145297760 | STABLE | 48145297760 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ml-health-monitor` | 4 | 37 | 0 | 48300132259 | STABLE | 48300132259 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ml-model-autotraining` | 5 | 156 | 0 | 48305025984 | STABLE | 48305025984 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ml-staleness-watchdog` | 3 | 26 | 0 | 48315122243 | STABLE | 48315122243 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ml-strategy-reviver` | 0 | 130 | 0 | 48321780241 | STABLE | 48321780241 | - |
-| GREEN_VERIFIED | Q2 | schedule | `momentum-catcher` | 6 | 623 | 0 | 48340296336 | STABLE | 48340296336 | - |
-| GREEN_VERIFIED | Q4 | schedule | `momentum-scanner` | 0 | 75 | 0 | 48305573578 | STABLE | 48305573578 | - |
-| GREEN_VERIFIED | Q2 | schedule | `momentum-tracker` | 4 | 230 | 0 | 48330194362 | STABLE | 48330194362 | - |
-| GREEN_VERIFIED | Q? | schedule | `monthly-calibrator-refit` | 3 | 1 | 0 | 48268953966 | STABLE | 48268953966 | - |
-| GREEN_VERIFIED | Q? | schedule | `monthly-tournament` | 3 | 1 | 0 | 46595792290 | STABLE | 46595792290 | - |
-| GREEN_VERIFIED | Q2 | schedule | `multi-asset-scanner` | 5 | 1,016 | 0 | 48340692596 | STABLE | 48340692596 | - |
-| GREEN_VERIFIED | Q? | schedule | `mutation-analysis-report` | 1 | 1 | 0 | 47765094555 | STABLE | 47765094555 | - |
-| GREEN_VERIFIED | Q4 | schedule | `mutation-lab` | 6 | 899 | 0 | 48339037913 | STABLE | 48339037913 | - |
-| GREEN_VERIFIED | Q4 | schedule | `mutation-lifecycle-runner` | 3 | 8 | 0 | 48235504304 | STABLE | 48235504304 | - |
-| GREEN_VERIFIED | Q4 | schedule | `mysql-stale-picks-resolver` | 7 | 19 | 0 | 48229697398 | STABLE | 48229697398 | - |
-| GREEN_VERIFIED | Q4 | schedule | `mysql-trading-sync` | 0 | 711 | 0 | 48330424631 | STABLE | 48330424631 | - |
-| GREEN_VERIFIED | Q? | schedule | `news-video-healthcheck` | 3 | 2 | 0 | 47851454656 | STABLE | 47851454656 | - |
-| GREEN_VERIFIED | Q4 | schedule | `non-crypto-ab-test` | 3 | 45 | 0 | 48308683252 | STABLE | 48308683252 | - |
-| GREEN_VERIFIED | Q2 | schedule | `now-scanner` | 3 | 1,588 | 0 | 48339366517 | STABLE | 48339366517 | - |
-| GREEN_VERIFIED | Q2 | schedule | `obi-snapshot` | 2 | 277 | 0 | 48340109839 | STABLE | 48340109839 | - |
-| GREEN_VERIFIED | Q4 | schedule | `operator-review-today` | 5 | 21 | 0 | 48252541036 | STABLE | 48252541036 | - |
-| GREEN_VERIFIED | Q2 | schedule | `ops-log-audit` | 3 | 1,130 | 0 | 48339551436 | STABLE | 48339551436 | - |
-| GREEN_VERIFIED | Q4 | schedule | `optimize-score-thresholds` | 4 | 26 | 0 | 48220093789 | STABLE | 48220093789 | - |
-| GREEN_VERIFIED | Q2 | schedule | `outcome-resolver` | 0 | 1,210 | 0 | 48340978971 | STABLE | 48340978971 | - |
-| GREEN_VERIFIED | Q? | schedule | `overnight-mutations` | 4 | 4 | 0 | 47470436966 | STABLE | 47470436966 | - |
-| GREEN_VERIFIED | Q4 | schedule | `paper-pilot-daily` | 0 | 8 | 0 | 48314710843 | STABLE | 48314710843 | - |
-| GREEN_VERIFIED | Q4 | schedule | `parquet-ingest` | 6 | 91 | 0 | 48305088559 | STABLE | 48305088559 | - |
-| GREEN_VERIFIED | Q4 | schedule | `pead-shadow-collector` | 5 | 44 | 0 | 48174052135 | STABLE | 48174052135 | - |
-| GREEN_VERIFIED | Q? | schedule | `peer-claim-verification` | 7 | 3 | 0 | 47766262727 | STABLE | 47766262727 | - |
-| GREEN_VERIFIED | Q4 | schedule | `penny-skyrocket-runner` | 6 | 11 | 0 | 48326814371 | STABLE | 48326814371 | - |
-| GREEN_VERIFIED | Q4 | schedule | `penny-stock-picks` | 7 | 43 | 0 | 48301461844 | STABLE | 48301461844 | - |
-| GREEN_VERIFIED | Q4 | schedule | `pick-data-quality-gate` | 7 | 11 | 0 | 48313091589 | STABLE | 48313091589 | - |
-| GREEN_VERIFIED | Q4 | schedule | `pick-funnel-nightly` | 2 | 16 | 0 | 48230830162 | STABLE | 48230830162 | - |
-| GREEN_VERIFIED | Q4 | schedule | `pick-monitor-30min` | 4 | 122 | 0 | 48321475907 | STABLE | 48321475907 | - |
-| GREEN_VERIFIED | Q4 | schedule | `picks-now-live-pnl` | 1 | 775 | 0 | 48336582857 | STABLE | 48336582857 | - |
-| GREEN_VERIFIED | Q4 | schedule | `picks-now-refresh` | 6 | 365 | 0 | 48303967042 | STABLE | 48303967042 | - |
-| GREEN_VERIFIED | Q4 | schedule | `picks_dispatch` | 6 | 60 | 0 | 48196924975 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | schedule | `poc-picks-checkpoint` | 2 | - | - | 45783318792 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `pod-emission-audit` | 3 | 13 | 0 | 48234366438 | STABLE | 48234366438 | - |
-| GREEN_VERIFIED | Q4 | schedule | `pod-h201-forward-clock` | 1 | 18 | 0 | 48175668034 | STABLE | 48175668034 | - |
-| GREEN_VERIFIED | Q2 | schedule | `polymarket-signals` | 4 | 2,768 | 0 | 48338949548 | STABLE | 48338949548 | - |
-| GREEN_VERIFIED | Q4 | schedule | `populate-alpha-macro-daily` | 6 | 12 | 0 | 48162490043 | STABLE | 48162490043 | - |
-| GREEN_VERIFIED | Q4 | schedule | `portfolio-tracker` | 6 | 241 | 0 | 48334621686 | STABLE | 48334621686 | - |
-| GREEN_VERIFIED | Q4 | schedule | `pre-spike-scan` | 3 | 30 | 0 | 48325343316 | STABLE | 48325343316 | - |
-| GREEN_VERIFIED | Q4 | schedule | `prediction-market-agents` | 5 | 356 | 0 | 48322760754 | STABLE | 48322760754 | - |
-| GREEN_VERIFIED | Q2 | schedule | `prediction-quality-tracker` | 4 | 216 | 0 | 48339476798 | STABLE | 48339476798 | - |
-| GREEN_VERIFIED | Q4 | schedule | `proven-strategies-scanner` | 2 | 424 | 0 | 48329563182 | STABLE | 48329563182 | - |
-| GREEN_VERIFIED | Q2 | schedule | `provenance-verify` | 6 | 281 | 0 | 48330179766 | STABLE | 48330179766 | - |
-| GREEN_VERIFIED | Q4 | schedule | `prune-strategy-performance` | 7 | 8 | 0 | 48220139839 | STABLE | 48220139839 | - |
-| GREEN_VERIFIED | Q4 | schedule | `quant-auditor-deep-nightly` | 4 | 8 | 0 | 48247567271 | STABLE | 48247567271 | - |
-| GREEN_VERIFIED | Q4 | schedule | `quick-guess-ml` | 6 | 441 | 0 | 48334174273 | STABLE | 48334174273 | - |
-| GREEN_VERIFIED | Q4 | schedule | `rapid-validation-claudecode_feb152026` | 0 | 57 | 0 | 48302769172 | STABLE | 48302769172 | - |
-| GREEN_VERIFIED | Q2 | schedule | `realtime-challenge` | 7 | 747 | 0 | 48340697866 | STABLE | 48340697866 | - |
-| GREEN_VERIFIED | Q2 | schedule | `recommended-portfolio` | 0 | 327 | 0 | 48340150065 | STABLE | 48340150065 | - |
-| GREEN_VERIFIED | Q4 | schedule | `refresh-creator-updates` | 4 | 125 | 0 | 48215400315 | STABLE | 48215400315 | - |
-| GREEN_VERIFIED | Q4 | schedule | `refresh-top-movies` | 3 | 36 | 0 | 48305849815 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `regime-detector` | 2 | 8 | 0 | 48155285813 | STABLE | 48155285813 | - |
-| GREEN_VERIFIED | Q? | schedule | `research-orchestrator` | 6 | 2 | 0 | 47489801687 | STABLE | 47489801687 | - |
-| GREEN_VERIFIED | Q? | schedule | `riseoftheclaw-weekly-backtest` | 6 | 2 | 0 | 47604582637 | STABLE | 47604582637 | - |
-| GREEN_VERIFIED | Q4 | schedule | `robust-edge-miner` | 1 | 36 | 0 | 48305573465 | STABLE | 48305573465 | - |
-| GREEN_VERIFIED | Q4 | schedule | `rsi5070-forward-snapshot` | 6 | 31 | 0 | 48254807528 | STABLE | 48254807528 | - |
-| GREEN_VERIFIED | Q4 | schedule | `schema-drift-audit` | 5 | 8 | 0 | 48223507758 | STABLE | 48223507758 | - |
-| GREEN_VERIFIED | Q4 | schedule | `schema-drift-watchdog` | 0 | 10 | 0 | 48275460598 | STABLE | 48275460598 | - |
-| GREEN_VERIFIED | Q4 | schedule | `scrape-events` | 0 | 56 | 0 | 48233234297 | STABLE | 48233234297 | - |
-| GREEN_VERIFIED | Q4 | schedule | `sec-edgar-fetch` | 5 | 7 | 0 | 48310738040 | STABLE | 48310738040 | - |
-| GREEN_VERIFIED | Q? | schedule | `secret-rotation-check` | 1 | 1 | 0 | 48251445022 | STABLE | 48251445022 | - |
-| GREEN_VERIFIED | Q? | schedule | `secret-rotation-reminder` | 3 | 1 | 0 | 46615989161 | STABLE | 46615989161 | - |
-| GREEN_VERIFIED | Q2 | schedule | `send-accountability-reminders` | 7 | 196 | 0 | 48220431863 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `sidecar-status-update` | 3 | 50 | 0 | 48301033931 | STABLE | 48301033931 | - |
-| GREEN_VERIFIED | Q4 | schedule | `sign-coherence-gate` | 0 | 20 | 0 | 48230629190 | STABLE | 48230629190 | - |
-| GREEN_VERIFIED | Q2 | schedule | `signal-engine` | 4 | 1,376 | 0 | 48339911120 | STABLE | 48339911120 | - |
-| GREEN_VERIFIED | Q2 | schedule | `signal-integrator` | 7 | 451 | 0 | 48336178843 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `signal-quality-monitor` | 5 | 383 | 0 | 48335102834 | STABLE | 48335102834 | - |
-| GREEN_VERIFIED | Q2 | schedule | `signal-recorder` | 6 | 749 | 0 | 48339477376 | STABLE | 48339477376 | - |
-| GREEN_VERIFIED | Q4 | schedule | `signal_tracking` | 0 | 371 | 0 | 48326929570 | STABLE | 48326929570 | - |
-| GREEN_VERIFIED | Q? | schedule | `simulation-picks-resolver` | 1 | 1 | 0 | 47582996177 | STABLE | 47582996177 | - |
-| GREEN_VERIFIED | Q2 | schedule | `skyrocket-detector` | 1 | 715 | 0 | 48334159619 | STABLE | 48334159619 | - |
-| GREEN_VERIFIED | Q4 | schedule | `sleeve-daily` | 1 | 8 | 0 | 48175495637 | STABLE | 48175495637 | - |
-| GREEN_VERIFIED | Q4 | schedule | `smart-money-tracker` | 4 | 28 | 0 | 48291418843 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `smart-picks-tracker` | 3 | 280 | 0 | 48334768771 | STABLE | 48334768771 | - |
-| GREEN_VERIFIED | Q4 | schedule | `social-prediction-tracker` | 0 | 696 | 0 | 48330070911 | STABLE | 48330070911 | - |
-| GREEN_VERIFIED | Q4 | schedule | `social_investigation` | 5 | 8 | 0 | 48303665408 | STABLE | 48303665408 | - |
-| GREEN_VERIFIED | Q4 | schedule | `specialized-scanners` | 2 | 184 | 0 | 48314414306 | STABLE | 48314414306 | - |
-| GREEN_VERIFIED | Q4 | schedule | `spike-scanner` | 0 | 98 | 0 | 48325146863 | STABLE | 48325146863 | - |
-| GREEN_VERIFIED | Q4 | schedule | `spy-data-refresh` | 1 | 9 | 0 | 48247684304 | STABLE | 48247684304 | - |
-| GREEN_VERIFIED | Q? | schedule | `stale-branch-cleanup` | 3 | 9 | 0 | 47767203345 | STABLE | 47767203345 | - |
-| GREEN_VERIFIED | Q4 | schedule | `statistical_validation` | 3 | 22 | 0 | 48198692142 | STABLE | 48198692142 | - |
-| GREEN_VERIFIED | Q4 | schedule | `stock-picks-writer` | 4 | 8 | 0 | 48314489326 | STABLE | 48314489326 | - |
-| GREEN_VERIFIED | Q4 | schedule | `stocks-daily` | 5 | 12 | 0 | 48168721757 | STABLE | 48168721757 | - |
-| GREEN_VERIFIED | Q4 | schedule | `stocks-daily-stocksunify` | 4 | 12 | 0 | 48167206819 | STABLE | 48167206819 | - |
-| GREEN_VERIFIED | Q4 | schedule | `stocksunify2-ledger-port` | 2 | 22 | 0 | 48165250113 | STABLE | 48165250113 | - |
-| GREEN_VERIFIED | Q4 | schedule | `stocksunify2-pull` | 0 | 24 | 0 | 48311354292 | STABLE | 48311354292 | - |
-| GREEN_VERIFIED | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 48301777551 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `strategy-forward-tester` | 4 | 160 | 0 | 48328527910 | STABLE | 48328527910 | - |
-| GREEN_VERIFIED | Q2 | schedule | `strategy-funnel-hourly` | 6 | 453 | 0 | 48338167122 | STABLE | 48338167122 | - |
-| GREEN_VERIFIED | Q4 | schedule | `strategy-health-monitor` | 2 | 123 | 0 | 48304993972 | STABLE | 48304993972 | - |
-| GREEN_VERIFIED | Q4 | schedule | `strategy-health-report` | 2 | 8 | 0 | 48265208876 | STABLE | 48265208876 | - |
-| GREEN_VERIFIED | Q4 | schedule | `strategy-hub-db-publish` | 0 | 235 | 0 | 48337636097 | STABLE | 48337636097 | - |
-| GREEN_VERIFIED | Q4 | schedule | `strategy-perf-by-class-rebuild` | 7 | 13 | 0 | 48310010575 | STABLE | 48310010575 | - |
-| GREEN_VERIFIED | Q? | schedule | `strategy-tribunal` | 7 | 1 | 0 | 47359422876 | STABLE | 47359422876 | - |
-| GREEN_VERIFIED | Q2 | schedule | `sustained-gainer-scan` | 2 | 611 | 0 | 48337671900 | STABLE | 48337671900 | - |
-| GREEN_VERIFIED | Q4 | schedule | `swarm-janitor` | 1 | 8 | 0 | 48228026559 | STABLE | 48228026559 | - |
-| GREEN_VERIFIED | Q4 | schedule | `swarm-pick-review` | 0 | 21 | 0 | 48224142044 | STABLE | 48224142044 | - |
-| GREEN_VERIFIED | Q2 | schedule | `swarm-sync-v2` | 5 | 379 | 0 | 48339356059 | STABLE | 48339356059 | - |
-| GREEN_VERIFIED | Q4 | schedule | `swing_screener_daily` | 4 | 18 | 0 | 48322773466 | STABLE | 48322773466 | - |
-| GREEN_VERIFIED | Q4 | schedule | `system-health-check` | 2 | 117 | 0 | 48327236917 | STABLE | 48327236917 | - |
-| GREEN_VERIFIED | Q? | schedule | `taste-profile-scan` | 4 | 17 | 0 | 47604729582 | STABLE | 47604729582 | - |
-| GREEN_VERIFIED | Q4 | schedule | `test-portfolios` | 3 | 209 | 0 | 48335982605 | STABLE | 48335982605 | - |
-| GREEN_VERIFIED | Q4 | schedule | `top-gainers-scan` | 4 | 90 | 0 | 48339064622 | STABLE | 48339064622 | - |
-| GREEN_VERIFIED | Q? | schedule | `torontoevent-algorithm-refresh` | 2 | 2 | 0 | 47641426488 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `torontoevent-backtest-and-deploy` | 7 | 809 | 0 | 48342213071 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 48341735124 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `torontoevent-goldmine-tracker` | 5 | 25 | 0 | 48252001713 | STABLE | 48252001713 | - |
-| GREEN_VERIFIED | Q2 | schedule | `torontoevent-rapid-validation` | 7 | 200 | 0 | 48330830974 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `torontoevent-spike-scanner` | 4 | 425 | 0 | 48338511500 | STABLE | 48338511500 | - |
-| GREEN_VERIFIED | Q4 | schedule | `traditional-test-portfolios` | 7 | 57 | 0 | 48315851436 | STABLE | 48315851436 | - |
-| GREEN_VERIFIED | Q4 | schedule | `tv-strategy-scanner` | 1 | 53 | 0 | 48303640466 | STABLE | 48303640466 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ueps-pick-runner` | 5 | 636 | 0 | 48305666632 | STABLE | 48305666632 | - |
-| GREEN_VERIFIED | Q4 | schedule | `universe-expander` | 7 | 97 | 0 | 48303626249 | STABLE | 48303626249 | - |
-| GREEN_VERIFIED | Q4 | schedule | `update-creator-news` | 7 | 452 | 0 | 48326664225 | STABLE | 48326664225 | - |
-| GREEN_VERIFIED | Q4 | schedule | `validate-hf-asset-class` | 1 | 11 | 0 | 48246977165 | STABLE | 48246977165 | - |
-| GREEN_VERIFIED | Q? | schedule | `value_resolver_quarterly` | 4 | - | - | 45783540507 | STABLE | 45783540507 | - |
-| GREEN_VERIFIED | Q? | schedule | `value_screener_weekly` | 6 | 13 | 0 | 47766735411 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | schedule | `verified-pilot-daily` | 2 | 17 | 0 | 48248367885 | STABLE | 48248367885 | - |
-| GREEN_VERIFIED | Q2 | schedule | `volatile-alt-scanner` | 7 | 256 | 0 | 48337268113 | STABLE | 48337268113 | - |
-| GREEN_VERIFIED | Q? | schedule | `walk-forward-backtest` | 7 | 7 | 0 | 47627377988 | STABLE | 47627377988 | - |
-| GREEN_VERIFIED | Q? | schedule | `weekly-filter` | 3 | 1 | 0 | 47764312717 | STABLE | 47764312717 | - |
-| GREEN_VERIFIED | Q? | schedule | `weekly-scorecard` | 3 | 1 | 0 | 47765395069 | STABLE | 47765395069 | - |
-| GREEN_VERIFIED | Q? | schedule | `weekly-strategy-scorecard` | 3 | 6 | 0 | 47588823239 | STABLE | 47588823239 | - |
-| GREEN_VERIFIED | Q? | schedule | `weekly_score_quartile_spread` | 5 | 2 | 0 | 47846940429 | STABLE | 47846940429 | - |
-| GREEN_VERIFIED | Q4 | schedule | `what-worked-insights` | 1 | 53 | 0 | 48306398713 | STABLE | 48306398713 | - |
-| GREEN_VERIFIED | Q2 | schedule | `winner-pattern-scanner` | 5 | 777 | 0 | 48342118378 | STABLE | 48342118378 | - |
-| PROVISIONAL_GREEN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
-
-## main (42)
-
-| verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
-|---|---|---|---|---|---|---|---|---|---|---|
-| BY_DESIGN | Q? | unknown | `copilot` | None | - | - | - | ACTIVE_WORK | - | - |
-| BY_DESIGN | Q? | unknown | `dependabot-updates` | None | - | - | - | ACTIVE_WORK | - | - |
-| BY_DESIGN | Q? | unknown | `pages-build-deployment` | None | - | - | - | ACTIVE_WORK | - | - |
-| BY_DESIGN | Q? | unknown | `update-graph` | None | - | - | - | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q1 | schedule | `ci-tests` | 4 | 14,106 | 8,567 | 48302617915 | STABLE | 48302617915 | - |
-| GREEN_VERIFIED | Q2 | pull_request | `workflow-lint` | 4 | 818 | 126 | 48324910855 | STABLE | 48324910855 | - |
-| GREEN_VERIFIED | Q2 | pull_request | `protected-path-guard` | 0 | 1,102 | 48 | 48324910963 | STABLE | 48324910963 | - |
-| GREEN_VERIFIED | Q2 | pull_request | `panel-filename-guard` | 3 | 673 | 30 | 48325246302 | STABLE | 48325246302 | - |
-| GREEN_VERIFIED | Q2 | push | `ci` | 6 | 2,029 | 11 | 48325246506 | STABLE | 48325246506 | - |
-| GREEN_VERIFIED | Q2 | pull_request | `verification-tests` | 2 | 647 | 3 | 48322718330 | STABLE | 48322718330 | - |
-| GREEN_VERIFIED | Q4 | pull_request | `bestiejob-page-qa` | 3 | 13 | 0 | 48164839235 | STABLE | 48164839235 | - |
-| GREEN_VERIFIED | Q2 | pull_request | `conflict-marker-check` | 1 | 753 | 0 | 48237604612 | STABLE | 48237604612 | - |
-| GREEN_VERIFIED | Q2 | pull_request | `db-password-leak-guard` | 5 | 598 | 0 | 48276454119 | STABLE | 48276454119 | - |
-| GREEN_VERIFIED | Q? | push | `deploy-alpha-dashboard` | 4 | 1 | 0 | 48309416591 | STABLE | 48309416591 | - |
-| GREEN_VERIFIED | Q2 | workflow_run | `deploy-competition-to-site` | 0 | 1,454 | 0 | 48324550890 | STABLE | 48324550890 | - |
-| GREEN_VERIFIED | Q? | push | `deploy-fc-frontend` | 6 | 1 | 0 | 48164839189 | STABLE | 48164839189 | - |
-| GREEN_VERIFIED | Q? | push | `deploy-friendtracker` | 3 | 2 | 0 | 48164839518 | STABLE | 48164839518 | - |
-| GREEN_VERIFIED | Q4 | workflow_run | `deploy-fte-events-json` | 2 | 16 | 0 | 48233853192 | STABLE | 48233853192 | - |
-| GREEN_VERIFIED | Q4 | workflow_run | `deploy-fte-index` | 6 | 18 | 0 | 48233853222 | STABLE | 48233853222 | - |
-| GREEN_VERIFIED | Q? | push | `deploy-fte-integrations` | 2 | 2 | 0 | 48164839486 | STABLE | 48164839486 | - |
-| GREEN_VERIFIED | Q? | push | `dispatch-registry-changed` | 5 | 3 | 0 | 48157061140 | STABLE | 48157061140 | - |
-| GREEN_VERIFIED | Q4 | pull_request | `f821-gate` | 1 | 173 | 0 | 48325246447 | STABLE | 48325246447 | - |
-| GREEN_VERIFIED | Q? | push | `fix-battleground` | 6 | 9 | 0 | 48164839223 | STABLE | 48164839223 | - |
-| GREEN_VERIFIED | Q? | push | `guard-ops-workflows` | 6 | 6 | 0 | 46935675646 | STABLE | 46935675646 | - |
-| GREEN_VERIFIED | Q4 | pull_request | `hypothesis-registry-guard` | 4 | 44 | 0 | 48168663759 | STABLE | 48168663759 | - |
-| GREEN_VERIFIED | Q2 | pull_request | `masking-policy-lint` | 4 | 349 | 0 | 48276454298 | STABLE | 48276454298 | - |
-| GREEN_VERIFIED | Q4 | pull_request | `money-ready-registry-gate` | 4 | 34 | 0 | 48168663493 | STABLE | 48168663493 | - |
-| GREEN_VERIFIED | Q2 | pull_request | `no-stale-db-passwords` | 6 | 1,090 | 0 | 48325246253 | STABLE | 48325246253 | - |
-| GREEN_VERIFIED | Q4 | pull_request | `php52-compat-lint` | 5 | 15 | 0 | 47504200965 | STABLE | 47504200965 | - |
-| GREEN_VERIFIED | Q4 | pull_request | `php52-gate` | 4 | 12 | 0 | 45917775056 | STABLE | 45917775056 | - |
-| GREEN_VERIFIED | Q? | pull_request | `prereg-denominator-guard` | 2 | - | - | 48243801952 | STABLE | 48243801952 | - |
-| GREEN_VERIFIED | Q4 | pull_request | `quant-auditor-fast-pr` | 7 | 22 | 0 | 48265922231 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | pull_request | `schedule-guard-gate` | 7 | 528 | 0 | 48324911022 | STABLE | 48324911022 | - |
-| GREEN_VERIFIED | Q? | pull_request | `sports-smoke-and-e2e` | 3 | - | - | 43774227781 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | pull_request | `strategy-performance-no-regression` | 6 | - | - | 48265950286 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | workflow_run | `torontoevent-deploy-competition` | 3 | 408 | 0 | 48324551219 | STABLE | 48324551219 | - |
-| GREEN_VERIFIED | Q? | push | `torontoevent-deploy-live-monitor` | 0 | 2 | 0 | 48317578356 | STABLE | 48317578356 | - |
-| GREEN_VERIFIED | Q2 | pull_request | `tribunal-runtime-gate` | 5 | 743 | 0 | 45758285417 | STABLE | 45758285417 | - |
-| GREEN_VERIFIED | Q4 | pull_request | `ueps_smoke_tests` | 1 | 36 | 0 | 45783534142 | STABLE | 45783534142 | - |
-| GREEN_VERIFIED | Q4 | pull_request | `validation-gates` | 4 | 371 | 0 | 48321305102 | STABLE | 48321305102 | - |
-| GREEN_VERIFIED | Q4 | pull_request | `walkforward-gate` | 5 | 173 | 0 | 45750630635 | STABLE | 45750630635 | - |
-| GREEN_VERIFIED | Q? | pull_request | `workflow-pythonpath-guard` | 3 | - | - | 48324911029 | STABLE | 48324911029 | - |
-
-## dispatch (45)
-
-| verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
-|---|---|---|---|---|---|---|---|---|---|---|
-| RED | Q? | workflow_dispatch | `deploy-php-snapshot` | 0 | - | - | 48330703533 | ACTIVE_WORK | - | - |
-| NEVER_RAN | Q? | workflow_call | `_dynamic-runner-template` | 4 | - | - | 48266133011 | ACTIVE_WORK | - | - |
-| NEVER_RAN | Q? | workflow_call | `_schedule-fields` | 5 | - | - | - | ACTIVE_WORK | - | - |
-| NEVER_RAN | Q? | workflow_call | `gha-scan-job` | 0 | - | - | 48266407905 | ACTIVE_WORK | - | - |
-| BY_DESIGN | Q3 | workflow_dispatch | `wsl-runner-manager` | 2 | 6 | 4 | 48165216814 | STABLE | 48165216814 | - |
-| BY_DESIGN | Q? | workflow_dispatch | `battleground-mass-backtest` | 4 | - | - | 45782875832 | ACTIVE_WORK | - | - |
-| BY_DESIGN | Q? | workflow_dispatch | `battleground-mass-backtest-part2` | 1 | - | - | 45782869582 | ACTIVE_WORK | - | - |
-| BY_DESIGN | Q? | workflow_dispatch | `resolver-step7-apply` | 3 | - | - | - | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q3 | workflow_dispatch | `clear-channel-command` | 1 | 6 | 3 | 48174926668 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ai-leaderboard-refresh` | 7 | - | - | 45782798864 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `closed-picks-command` | 2 | - | - | 45875901667 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `db-credentials-test` | 3 | - | - | 45758301886 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-bestiejob-page` | 3 | - | - | 45782977682 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-fc-api-env-godaddy` | 6 | - | - | 45782984062 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-fc-api-hotfix` | 7 | - | - | 45782990674 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movies-status-oracle` | 0 | 5 | 0 | 46849456649 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | workflow_dispatch | `deploy-movieshows-all` | 7 | 67 | 0 | 48200469198 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movieshows2` | 4 | - | - | 45780040964 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movieshows3-hotfix` | 5 | - | - | 45777640745 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `discord-token-selftest` | 4 | 1 | 0 | 48072962653 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `fast-stocks-competition` | 2 | - | - | 45875933546 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `fetch-movies` | 0 | - | - | 45777474930 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `fix-ghost-cards` | 2 | - | - | 45783171827 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `kimi-fetch-movies` | 4 | - | - | 45777044885 | STABLE | 45777044885 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `mysql_dedup_fix` | 4 | - | - | 45783239438 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-docroot-probe` | 4 | - | - | 45793728964 | STABLE | 45793728964 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-docroot-test` | 6 | - | - | 45883005741 | STABLE | 45883005741 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-locate` | 0 | - | - | 45795145735 | STABLE | 45795145735 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-matrix` | 4 | - | - | 45794043665 | STABLE | 45794043665 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-names` | 6 | - | - | 45883908583 | STABLE | 45883908583 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-php-test` | 6 | - | - | 45883470956 | STABLE | 45883470956 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-htaccess-audit` | 0 | - | - | 45884314421 | STABLE | 45884314421 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `pick-flow-snapshot-fast` | 2 | - | - | 45783312535 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `pod-equity-breakout-emit` | 4 | - | - | 45923973282 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `queue-reaper-selftest` | 4 | 8 | 0 | 47993546618 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `real_2hour_challenge` | 2 | - | - | 48223425766 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `resolver-step5-6-backfill` | 5 | - | - | 45740917859 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `runner-smoke-test` | 7 | 7 | 0 | 48180267447 | STABLE | 48180267447 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `runner-smoke-test-linux` | 0 | - | - | 45907858271 | STABLE | 45907858271 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `sports-betting-refresh` | 2 | - | - | 43779773270 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `sports-data-snapshots` | 2 | - | - | 43780854109 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `sports-forensics-weekly` | 4 | - | - | 42575069885 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `sports-prediction-market-sync` | 2 | - | - | 43756373683 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `test-fast` | 6 | - | - | 45783502986 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `won-pnl-contradiction-backfill` | 1 | 2 | 0 | 47817781673 | ACTIVE_WORK | - | - |
-
-## residue (30)
-
-| verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
-|---|---|---|---|---|---|---|---|---|---|---|
-| NEVER_RAN | Q? | workflow_dispatch | `battleground-mass-backtest-part2-2` | 7 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| NEVER_RAN | Q? | schedule | `bt-backtest-trades-sync-2` | 4 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| NEVER_RAN | Q? | schedule | `daily-stock-refresh` | 2 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| NEVER_RAN | Q? | push | `deploy-pages` | 1 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| NEVER_RAN | Q? | schedule | `track-quick-picks` | 3 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| NEVER_RAN | Q? | schedule | `weekly-stock-simulation` | 7 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | workflow_dispatch | `ai-leaderboard-refresh-2` | 4 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | schedule | `alpha-engine-bond` | 6 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | schedule | `alpha-suite-daily-refresh` | 6 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | unknown | `db-secret-scan` | None | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | workflow_dispatch | `fast-stocks-competition-2` | 4 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | workflow_dispatch | `fast-variants-master` | 3 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | workflow_dispatch | `forward-test-daily` | 0 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | unknown | `mermaid-test-deploy` | None | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | workflow_dispatch | `ml-battleground-a` | 5 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | workflow_dispatch | `ml-battleground-abc-pilots` | 1 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | workflow_dispatch | `ml-battleground-b` | 0 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | workflow_dispatch | `ml-battleground-c` | 5 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | unknown | `ml-gatekeeper-ab-bootstrap` | 2 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | unknown | `mysql-q001-sync` | 7 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | unknown | `ops-arm64-fleet-validation` | None | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | unknown | `ops-laptop-ssh-setup` | None | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | unknown | `ops-laptop-ssh-tunnel` | None | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | unknown | `ops-laptop-wsl-addkey` | None | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | unknown | `ops-laptop-wsl-probe` | None | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | workflow_dispatch | `paper-trading` | 1 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | workflow_dispatch | `pick-flow-snapshot-fast-2` | 0 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | unknown | `queue-probe-max` | None | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | unknown | `queue-probe-single` | None | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| BY_DESIGN | Q? | schedule | `torontoevent-backtest-and-deploy-roocode` | 4 | - | - | - | ONE_OFF_ARCHIVE | - | - |
+- **2hour_challenge**: BY_DESIGN (confirmed — cost-flagged, long-running challenge with optimization opportunities) — BY_DESIGN (confirmed — cost-flagged, long-running challenge with optimization opportunities)
+- **_dynamic-runner-template**: NEVER_RAN — no runs in window
+- **_schedule-fields**: NEVER_RAN — no runs in window
+- **ab_analysis**: GREEN_VERIFIED — parallel review: recent runs success
+- **academic-strategies-daily**: GREEN_VERIFIED — parallel review: recent runs success
+- **actions-failure-guardian**: GREEN_VERIFIED — in-parent batch review
+- **adaptive-trust-tuner**: GREEN_VERIFIED — parallel review: recent runs success
+- **ai-leaderboard-freshness**: GREEN_VERIFIED — parallel review: recent runs success
+- **ai-leaderboard-refresh**: GREEN_VERIFIED — parallel review: recent runs success
+- **ai-leaderboard-refresh-2**: BY_DESIGN — residue disabled/retired/draft file (not_in_api); not a registered workflow
+- **ai-model-portfolios-daily**: GREEN_VERIFIED — parallel review: recent runs success
+- **ai-tournament-pipeline**: GREEN_VERIFIED — parallel review: recent runs success
+- **ai-tournament-price-tracker**: GREEN_VERIFIED — parallel review: recent runs success
+- **algorithm-competition-refresh**: GREEN_VERIFIED — parallel review: recent runs success
+- **alpha-engine-bond**: BY_DESIGN — residue disabled/retired/draft file (not_in_api); not a registered workflow
+- **alpha-engine-daily-picks**: GREEN_VERIFIED — parallel review: recent runs success
+- **alpha-engine-etf**: GREEN_VERIFIED — parallel review: recent runs success
+- **alpha-engine-fast**: GREEN_VERIFIED — in-parent batch review
+- **alpha-engine-live**: GREEN_VERIFIED — Cost defect remediated on main; latest scheduled run 48261990742 succeeded
+- **alpha-equity-breakout**: GREEN_VERIFIED — parallel review: recent runs success
+- **alpha-gainer-capture**: GREEN_VERIFIED — in-parent batch review
+- **alpha-quant-stack**: GREEN_VERIFIED — in-parent batch review
+- **alpha-suite-daily-refresh**: BY_DESIGN — residue disabled/retired/draft file (not_in_api); not a registered workflow
+- **alpha-trend-catcher**: GREEN_VERIFIED — parallel review: recent runs success
+- **alpha-verify-predictions**: GREEN_VERIFIED — parallel review: recent runs success
+- **alpha-weekly-validation**: GREEN_VERIFIED — parallel review: recent runs success
+- **analyst-tracker**: GREEN_VERIFIED — in-parent batch review
+- **anti-overfit-gate**: GREEN_VERIFIED — parallel review: recent runs success
+- **asset-class-freshness-watchdog**: GREEN_VERIFIED — parallel review: recent runs success
+- **asterdex-paper-trading**: GREEN_VERIFIED — in-parent batch review
