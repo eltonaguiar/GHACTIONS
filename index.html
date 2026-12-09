@@ -240,7 +240,7 @@
     <li><strong>Disabled non-scheduled: no runtime cost.</strong> Code review is only needed if re-enabling; record the reason in <code>meta.json</code>.</li>
     <li><strong>Branch-only (dark):</strong> green there does not describe <code>main</code> — merge or delete; 9 parked, 2 keepers with PRs.</li>
     <li><strong>Open PRs:</strong> <code>pull_request</code> workflows run on the PR head; they need review/merge, not a push to main.</li>
-    <li><strong>Frequency:</strong> highest computed rates are 96/day (<code>tv-paper-tpsl-watchdog</code>, <code>crypto-winner-scan</code>) and 48/day (<code>gainer-predictor</code> — 5,291 min, the largest 30-min cost).</li>
+    <li><strong>Frequency (measured 2026-12-09T20:30Z, comments stripped):</strong> the busiest workflow is <code>meme-scanner-v2</code> at <strong>176 expected runs/day</strong> (144 from <code>6-59/10 * * * *</code>), which delivered 98 in 24h — GitHub ran ~56% of what the cron asks. <code>tv-paper-tpsl-watchdog</code> was cut to hourly (24/day) and <code>crypto-winner-scan</code> to 4/day + weekly today, so the older "96/day" and "48/day" figures are stale; <code>gainer-predictor</code> is hourly. See the <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/schedule-frequency-2026-12-09-current.md">frequency report</a>.</li>
     <li><strong>Discord claim corrected:</strong> 61 functional matches, but 45 also commit data — remove the notify step, never the workflow.</li>
   </ul>
 
