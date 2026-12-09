@@ -194,6 +194,45 @@ def review_divergence(root):
                 silent_index=sum(1 for v in published.values() if v == "SILENT_FAILURE"))
 
 
+CITED_RUN = re.compile(r"run id: `(\d+)")
+
+
+def review_staleness(root):
+    """Count reviews that examined an older run than the workflow's current one.
+
+    A review is evidence about *the run it read*. Once that workflow runs again, the review describes a
+    superseded state - and today that is the common case (267 of 420), which is why a set of reviews can
+    report silent failures that were already fixed. This is reported, not enforced: the review layer is a
+    snapshot by nature, and re-reviewing 267 workflows is a work item, not a lint failure.
+    """
+    index_path = os.path.join(root, "INDEX.json")
+    workflows = os.path.join(root, "WORKFLOWS")
+    if not all(os.path.exists(x) for x in (index_path, workflows)):
+        return None
+    with open(index_path, encoding="utf-8") as fh:
+        latest = {w.get("slug"): (w.get("last_completed_run") or {}).get("id")
+                  for w in json.load(fh).get("workflows", [])}
+    current = stale = norun = 0
+    for slug in sorted(os.listdir(workflows)):
+        rdir = os.path.join(workflows, slug, "reviews")
+        if not os.path.isdir(rdir):
+            continue
+        cited = None
+        for name in sorted(os.listdir(rdir)):
+            if name.endswith(".md"):
+                with open(os.path.join(rdir, name), encoding="utf-8", errors="replace") as fh:
+                    found = CITED_RUN.search(fh.read())
+                if found:
+                    cited = found.group(1)
+        if not cited:
+            norun += 1
+        elif latest.get(slug) and cited != str(latest[slug]):
+            stale += 1
+        else:
+            current += 1
+    return dict(current=current, stale=stale, norun=norun)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("root", nargs="?", default=".")
@@ -256,6 +295,15 @@ def main(argv=None):
                     "| silent failures: reviews / index | %d / %d |\n\n"
                     % (div["total"], div["disagree"], len(div["worst"]), div["silent_reviews"], div["silent_index"])
                 )
+
+    stl = review_staleness(root)
+    if stl is not None:
+        print(
+            "INFO: %d reviews examined the run INDEX.json currently lists, %d examined an OLDER run "
+            "(superseded), %d cite no run id. A review is evidence about the run it read; a stale one "
+            "cannot support a verdict about current behaviour, which is how already-fixed defects get "
+            "re-reported." % (stl["current"], stl["stale"], stl["norun"])
+        )
 
     drift = index_drift(root)
     if drift is not None:
