@@ -1,6 +1,6 @@
 {
  "schema": "gha-validated-fixes/v1",
- "generated_at": "2026-12-09T16:12:23Z",
+ "generated_at": "2026-12-09T16:47:24Z",
  "generated_by": "hermes audit loop",
  "purpose": "the corpus reported 'Failure reproduced / validated fix: 0 recorded'. These are fixes with a real validation run and a cited log line -- the two things that class requires. Nothing here is a stub.",
  "entries": [
@@ -99,6 +99,23 @@
    "cited_log_line": [
     "[INFO] Mode: EXECUTE | table=trading_picks | batch_size=500 | max_batches=30",
     "Resolved:         4920"
+   ]
+  },
+  {
+   "workflow": "ci-tests",
+   "slug": "ci-tests",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "main's ci-tests went red twice in one afternoon (41c80c13 at 15:29Z, 8ce71986 at 16:07Z) on both legs, on two tests: test_panel_derived_prices.py::test_ambiguous_conventions_are_refused still asserted the OLD refusal after tools/strategy_hub.py gained the basis_tied rule (a constant Adj-Close multiple is a price basis, not an ambiguity), and test_safe_commit_push.py::test_index_only_fetch_is_shallow saw --depth=1 from the first run bleeding into the second because the fixture's call log was never truncated.",
+   "fix": [
+    "83b8c8d5 (PR #1817, squash-merged 2026-12-09T16:18:04Z) -- replace the stale assertion with test_constant_price_multiple_is_a_basis_tie_not_an_ambiguity, ADD test_varying_price_multiple_is_refused for the case that must still be refused, and truncate the call log between runs"
+   ],
+   "validation_run": "48348498597",
+   "validation": "success, 10m25s, 2/2 matrix jobs (3.11 and 3.12). Suite summary '10655 passed, 470 skipped' in 476.50s. The three tests of interest all PASSED, and the removed assertion appears zero times.",
+   "cited_log_line": [
+    "tests/test_panel_derived_prices.py::test_constant_price_multiple_is_a_basis_tie_not_an_ambiguity PASSED [ 66%]",
+    "tests/test_panel_derived_prices.py::test_varying_price_multiple_is_refused PASSED [ 66%]",
+    "tests/test_safe_commit_push.py::test_index_only_fetch_is_shallow PASSED  [ 80%]",
+    "= 10655 passed, 470 skipped, 87 deselected, 2 xfailed, 1 xpassed, 4 warnings in 476.50s (0:07:56) ="
    ]
   }
  ],
