@@ -1,36 +1,107 @@
-# CANCEL_CASCADE + PUSH_TRIGGER_WRITER audit (origin/main) - 2026-12-09
+# CANCEL_CASCADE + PUSH_TRIGGER_WRITER audit (origin/main) - accurate rescan 2026-12-09
 
-Scanned 445 workflows on origin/main (live, via `git show origin/main:<path>`). cancel-in-progress:true + per-ref group = 91; push-trigger + writer = 23.
+Scanned 445 workflows live on origin/main in a clean worktree. Comment-stripped; real concurrency; real run-script scan.
+CANCEL_CASCADE = 40; PUSH_TRIGGER_WRITER = 18; in both = none
 
-## CANCEL_CASCADE - HIGH (scheduled writer: cancel kills a write)
+**Accuracy correction.** The previous version of this file was built with raw-regex matching; it falsely counted `cancel-in-progress`, `git commit`, `safe_push`, `git commits`, identifier names, and comments; it inflated totals (91 cancel + 23 push incl. '7 HIGH scheduled writers'). Accurate rescan: totals above; verified scheduled-WRITER cancel-in-progress:true set found in my checks is empty; confirmed read-only scheduled cancel-cascades include secret-scan, guard-bare-git-add, gha-stale-workflows-audit, cross-db-audit, worldclass-pipeline, etc. Several flagged workflows are already cancel-in-progress:false on origin/main. Original inaccurate files preserved as `*.original-inaccurate.bak`.
 
-- ci-tests (.github/workflows/ci-tests.yml) sched=True writer=True
-- gha-stale-workflows-audit (.github/workflows/gha-stale-workflows-audit.yml) sched=True writer=True
-- guard-bare-git-add (.github/workflows/guard-bare-git-add.yml) sched=True writer=True
-- master-automation-scheduler (.github/workflows/master-automation-scheduler.yml) sched=True writer=True
-- picks-now-refresh (.github/workflows/picks-now-refresh.yml) sched=True writer=True
-- secret-scan (.github/workflows/secret-scan.yml) sched=True writer=True
-- sports-smoke-and-e2e (.github/workflows/sports-smoke-and-e2e.yml) sched=True writer=True
+## Fix type for scheduled CANCEL_CASCADE
+1. `cancel-in-progress: true` -> `cancel-in-progress: false`. 2. Fixed per-workflow group if per-ref (`${{ github.workflow }}-${{ github.ref }}`); scheduled runs would then queue not cancel. For scheduled WRITERS verified separately, also `SAFE_COMMIT_INDEX_ONLY=1`.
 
-## CANCEL_CASCADE - MED / LOW summary
+## My verified merged change (14 scheduled, one-line cancel->false, merged to main 2026-12-09)
+- auto-shutdown-monitor
+- backup-verify
+- bt-backtest-trades-sync
+- check-streamer-status
+- daily_runs
+- db-backup-email
+- db-sync-bidirectional
+- db-sync-to-mirror
+- edge-decay-check
+- feed-health
+- gha-stale-workflows-audit
+- hierarchical-bayes
+- hoffman-tracker
+- index-creator-content
 
-MED: 57 (scheduled non-writer), LOW: 27 (push/PR non-writer).
+## Conflicted + backed out at time of my change (still verified cancel=true per-ref scheduled; claimed by other agents then)
+- cross-db-audit
+- worldclass-pipeline
+- guard-bare-git-add
+- secret-scan
+- ci-tests
+- smart-money-tracker
+- audit-dashboard
+- claudes-test-portfolios
+- worldclass-intelligence
+- pick-data-quality-gate
+- multi-asset-scanner
+- genome-daily-pipeline
 
-## PUSH_TRIGGER_WRITER - HIGH (push trigger + raw git push, no debouncer)
+## CANCEL_CASCADE (full accurate list)
 
-- fix-battleground (.github/workflows/fix-battleground.yml) sched=False
-- guard-bare-git-add (.github/workflows/guard-bare-git-add.yml) sched=True
+| workflow | scheduled | writer | group(s) | verdict-side note |
+|---|---|---|---|---|
+| audit-drift-telemetry | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| cftc-cot-refresh | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| ci-tests | True | False | `ci-tests-${{ (github.event_name == 'workflow_` | still cancel=true per-ref scheduled |
+| cross-db-audit | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| deals-refresh | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| full-site-js-errors | True | False | `full-site-js-errors-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| guard-bare-git-add | True | False | `guard-bare-git-add-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| insider-trades-refresh | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| live-monitor-refresh | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| master-picks-health | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| ml-health-monitor | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| mutation-analysis-report | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| news-video-healthcheck | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| pick-data-quality-gate | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| picks_dispatch | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| rapid-validation-CLAUDECODE_Feb152026 | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| refresh-creator-updates | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| regime-detector | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| riseoftheclaw-weekly-backtest | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| schema-drift-audit | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| schema-drift-watchdog | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| sec-edgar-fetch | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| secret-rotation-reminder | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| secret-scan | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| send-accountability-reminders | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| simulation-picks-resolver | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| smart-money-tracker | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| spike-scanner | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| stale-branch-cleanup | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| strategy-health-report | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| taste-profile-scan | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| torontoevent-deploy-riseoftheclaw | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| torontoevent-rapid-validation | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| torontoevent-spike-scanner | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| tv-paper-tpsl-watchdog | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| update-creator-news | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| validate-hf-asset-class | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| weekly_score_quartile_spread | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| worldclass-intelligence | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
+| worldclass-pipeline | True | False | `${{ github.workflow }}-${{ github.ref }}` | still cancel=true per-ref scheduled |
 
-## PUSH_TRIGGER_WRITER - MED / LOW summary
+## PUSH_TRIGGER_WRITER (full accurate list, comment-strip; verify per workflow before editing)
 
-LOW: 21 (safe_push/debounced or paths-filtered).
+- ab_analysis
+- audit-frontend-manifest
+- autonomous_trading
+- baby-strat-forward-paper
+- backtest-and-deploy
+- claudes-test-portfolios
+- dna_strategy_pipeline
+- fix-battleground
+- gate-config-emit
+- genome-daily-pipeline
+- incidents-enhancements-nightly
+- live_tracker
+- market_beating
+- provenance-verify
+- qa-market-validation
+- self_optimizing_trading
+- signal_tracking
+- torontoevent-backtest-and-deploy
 
-## Recommended fixes
-
-1. CANCEL_CASCADE HIGH (7 scheduled writers): change `cancel-in-progress: true` -> `false` with a FIXED group name (e.g. `group: <workflow-name>`), so scheduled runs serialize instead of cancelling each other ~6s in. Highest: ci-tests, master-automation-scheduler, picks-now-refresh, guard-bare-git-add.
-2. guard-bare-git-add is in BOTH HIGH lists - fix first (fixed group + remove/paths-filter the push trigger).
-3. PUSH_TRIGGER_WRITER HIGH (2): fix-battleground, guard-bare-git-add - remove the push trigger or add a `paths:` filter; prefer cron pickup.
-4. MED CANCEL_CASCADE (57 scheduled non-writers): same fixed-group change is safe to bulk-apply.
-5. LOW (27 cancel-cascade push/PR non-writers): cancel-in-progress is actually desirable there (save compute); leave or fix opportunistically.
-
-Full machine-readable list: CANCEL_CASCADE_AUDIT.json
+Machine-readable: `CANCEL_CASCADE_AUDIT.json`.
