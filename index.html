@@ -104,6 +104,7 @@
     <a href="#inventory">Workflow inventory</a>
     <a href="#quadrants">Quadrants</a>
     <a href="#sweep">Schedule sweep</a>
+    <a href="#longrun">Long runs</a>
     <a href="#protocol">Protocol</a>
     <a href="#prompt">Agent prompt</a>
     <a href="#docs">Docs &amp; archive</a>
@@ -356,6 +357,40 @@
       <tbody></tbody>
     </table>
   </div>
+</section>
+
+<!-- ====================== LONG RUNS ====================== -->
+<section id="longrun">
+  <h2>Long-running scheduled workflows <span class="small" style="font-weight:400">— measured from log timestamps</span></h2>
+  <p class="small">27 scheduled workflows average ≥ 10 min/run. Ranked by the <strong>longest single job</strong> in the retained logs (span of the log's own timestamps), not just the average. Full report: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/long-run-scheduled-2026-12-09.md">long-run-scheduled-2026-12-09.md</a>.</p>
+
+  <table>
+    <thead><tr><th>#</th><th>Workflow</th><th>Max job</th><th>Avg/run</th><th>Total min</th><th>Runs</th><th>Fail%</th><th>Signals</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>discord-bot</code></td><td class="bad">342.0 min</td><td>343.6</td><td>11,338</td><td>33</td><td>0%</td><td>install 10 · wait 10 · timeout 10</td></tr>
+      <tr><td>2</td><td><code>2hour_challenge</code></td><td class="warn">122.5 min</td><td>122.2</td><td>733</td><td>6</td><td>0%</td><td>download 89 · wait 4</td></tr>
+      <tr><td>3</td><td><code>audit-dashboard</code></td><td class="bad">110.2 min</td><td>74.3</td><td>5,649</td><td>76</td><td class="bad">27.27%</td><td>timeout 532 · install 139 · retry 75 · sleep 6</td></tr>
+      <tr><td>4</td><td><code>alpha-engine-live</code></td><td class="warn">59.4 min</td><td>53.0</td><td>5,620</td><td>106</td><td>0%</td><td>download 547 · timeout 162 · retry 48</td></tr>
+      <tr><td>5</td><td><code>strategy-exploration</code></td><td class="warn">51.8 min</td><td>37.6</td><td>753</td><td>20</td><td>0%</td><td>timeout 16 · wait 12</td></tr>
+      <tr><td>6</td><td><code>dynamic-alpha-engine</code></td><td class="warn">44.7 min</td><td>33.0</td><td>3,205</td><td>97</td><td>0%</td><td>download 725 · timeout 190 · wait 42</td></tr>
+      <tr><td>7</td><td><code>ml-monthly-retrain</code></td><td class="warn">42.4 min</td><td>43.0</td><td>43</td><td>1</td><td>0%</td><td>download 138 · install 4</td></tr>
+      <tr><td>8</td><td><code>mirror-site</code></td><td class="warn">41.5 min</td><td>30.0</td><td>959</td><td>32</td><td>0%</td><td>wait 10 · sleep 2 · timeout 10</td></tr>
+      <tr><td>9</td><td><code>copy-trader-intelligence</code></td><td class="warn">40.7 min</td><td>26.8</td><td>6,750</td><td>252</td><td>2.13%</td><td>download 469 · retry 55 · wait 38</td></tr>
+      <tr><td>10</td><td><code>alpha-engine-fast</code></td><td class="warn">37.1 min</td><td>29.6</td><td>6,103</td><td>206</td><td>0%</td><td>install 83 · download 288 · timeout 176</td></tr>
+      <tr><td>11</td><td><code>genome-daily-pipeline</code></td><td>30.2 min</td><td>26.0</td><td>1,947</td><td>75</td><td class="bad">13.04%</td><td>wait 72 · download 74 · install 36</td></tr>
+      <tr><td>12</td><td><code>baby-strat-forward-paper</code></td><td>26.3 min</td><td>20.1</td><td>4,009</td><td>199</td><td>0%</td><td>download 2,451 · install 76</td></tr>
+    </tbody>
+  </table>
+
+  <h3>What the numbers say</h3>
+  <ul>
+    <li><strong>`discord-bot` is the single biggest cost</strong> — 342 min per job, 11,338 min total (≈7.2% of the whole fleet). If it is a long-poll bot, it should not run on a hosted runner for 5.7 h per run.</li>
+    <li><strong>`audit-dashboard` is the worst combination</strong> — 110 min per job at 27% failure, with 532 timeout hits. It also has 6 sleeps and 139 install lines. Sharding or caching would pay back immediately.</li>
+    <li><strong>Repeated installs</strong> in `audit-dashboard` (139), `alpha-engine-fast` (83), `baby-strat-forward-paper` (76) — dependency setup should be cached.</li>
+    <li><strong>Timeouts dominate</strong> in `audit-dashboard` (532), `dynamic-alpha-engine` (190), `alpha-engine-fast` (176), `alpha-engine-live` (162) — usually network waits, not work.</li>
+    <li><strong>`baby-strat-forward-paper` does 2,451 downloads</strong> per retained window; batching would cut both time and 404 noise.</li>
+    <li><strong>Failures on long jobs</strong> waste the most: `audit-dashboard` 27.3%, `genome-daily-pipeline` 13.0%.</li>
+  </ul>
 </section>
 
 <!-- ====================== PROTOCOL ====================== -->
