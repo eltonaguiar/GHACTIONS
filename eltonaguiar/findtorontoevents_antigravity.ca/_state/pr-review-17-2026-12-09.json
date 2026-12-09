@@ -1,0 +1,79 @@
+{
+ "schema": "pr-review-17/v1",
+ "generated_at": "2026-12-09T14:13:03Z",
+ "method": "6 parallel reviewers, every verdict re-checked against main by the parent (child summaries are self-reports)",
+ "verdicts": {
+  "1572": "NEEDS_CHANGES",
+  "1646": "MERGE_AFTER_REBASE",
+  "1649": "NEEDS_CHANGES",
+  "1652": "NEEDS_CHANGES",
+  "1656": "HOLD",
+  "1666": "NEEDS_CHANGES",
+  "1668": "MERGE_AFTER_REBASE",
+  "1683": "MERGE_AFTER_REBASE",
+  "1745": "MERGE_AFTER_REBASE",
+  "1746": "CLOSE_ALREADY_LANDED",
+  "1747": "CLOSE_ALREADY_LANDED",
+  "1748": "DO_NOT_MERGE_CADENCE_REGRESSION",
+  "1782": "CLOSE_ALREADY_LANDED",
+  "1784": "MERGE_AFTER_REBASE",
+  "1791": "MERGE",
+  "1793": "MERGE",
+  "1794": "CLOSED_UNMERGED",
+  "1787": "CLOSE_SUPERSEDED"
+ },
+ "biggest_diffs": {
+  "1572": {
+   "additions": 3655539,
+   "deletions": 3427353,
+   "files": 22,
+   "reviewable_core": "cluster-key fix; rest is regenerated all_trades/strategies_hub data"
+  },
+  "1652": {
+   "additions": 5699,
+   "json_report_lines": 5350,
+   "real_change": "1 line in alpha-engine-live.yml + 211-line tool"
+  }
+ },
+ "corrections": {
+  "1782": "reviewer said NOT on main; MAX_TOTAL_SECONDS 600 IS in portfolio-trackers.yml",
+  "1745": "reviewer said on main; test file is a 72-byte stub, function absent",
+  "1748": "reviewer said on main; main has 41 */2 (12/day) vs PR 41,11 (48/day) - merging quadruples frequency",
+  "1666": "reviewer said on main; test landed but send_health_score.py has no n/a branch"
+ },
+ "evidence": {
+  "1746": "tools/gha_raw_logs.py:274 PASSED guard",
+  "1747": "audit3-health.yml timeout-minutes: 30",
+  "1782": "portfolio-trackers.yml MAX_TOTAL_SECONDS 600",
+  "1794": "closed unmerged; queue: is valid and exempted in .github/actionlint.yaml"
+ },
+ "rebase_cost": {
+  "single_file_conflicts": [
+   1646,
+   1652,
+   1668,
+   1748,
+   1784
+  ],
+  "two_or_three": [
+   1683,
+   1656,
+   1746
+  ],
+  "broad": [
+   1649,
+   1666,
+   1745
+  ],
+  "none": [
+   1747
+  ]
+ },
+ "queue_note": "12 of 17 PRs are CONFLICTING because main takes ~19 commits per 44 min; median PR age 15.4h",
+ "rules": [
+  "a child's 'already on main' is a hypothesis - four of six were wrong in one batch",
+  "check cadence, not just presence - 'already on main' and 'safe to merge' are different questions",
+  "a diff's size is not its review surface - split regenerated artifacts from fixes",
+  "local tests are not a CI run"
+ ]
+}
