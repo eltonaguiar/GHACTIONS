@@ -1,0 +1,113 @@
+{
+ "schema": "financial-output-map/v1",
+ "generated_at": "2026-12-09T13:50:30Z",
+ "method": {
+  "scope": 155,
+  "tested_against": [
+   "dashboard_generator.py",
+   "feed_health_monitor.py",
+   "quality_gates.py",
+   "feed_hygiene.py",
+   "feed_membership.py",
+   "feed_health_check.py",
+   "template.html",
+   "hc_filter.js"
+  ],
+  "plus": "416 other workflow YAMLs",
+  "producer_excluded_from_own_search": true,
+  "why": "a git add line is not a consumer"
+ },
+ "funnel": {
+  "financial_workflows": 155,
+  "feed_ingest_named": 58,
+  "not_named_by_ingest": 40,
+  "of_those_read_by_another_workflow": 14,
+  "read_by_nothing_outside_producer": 26,
+  "no_literal_data_path": 57
+ },
+ "shapes": [
+  {
+   "kind": "emits nothing",
+   "file": "non_crypto_agent/data/equities_picks.json",
+   "evidence": {
+    "committed": "2026-12-09T13:22:24Z",
+    "run": "success",
+    "total_raw": 0,
+    "quality": 0,
+    "status": "EMPTY",
+    "symbols_tracked": 35,
+    "strategies_run": 12
+   }
+  },
+  {
+   "kind": "gate blocks everything",
+   "file": "non_crypto_agent/data/forex_picks.json",
+   "evidence": {
+    "total_raw": 17,
+    "quality": 0,
+    "symbols_tracked": 21,
+    "strategies_run": 8,
+    "note": "Live WR: 29.9% (44/147 closed) - forex_macro_gate now blocks high-vol spikes"
+   }
+  },
+  {
+   "kind": "real rows, no reader",
+   "file": "alpha_engine/data/gainer_capture_picks.json",
+   "rows": 4,
+   "sample": {
+    "symbol": "DODOUSDT",
+    "signal_type": "BUY",
+    "direction": "LONG",
+    "entry_price": 0.03673,
+    "take_profit": 0.0385665,
+    "stop_loss": 0.0337916,
+    "confidence": 0.77
+   }
+  },
+  {
+   "kind": "declared but absent",
+   "files": [
+    "alpha_engine/data/momentum_tracker_picks.json",
+    "alpha_engine/data/commodity_cot_contrarian_signals.json",
+    "alpha_engine/data/feature_signals.json"
+   ],
+   "note": "3 of 6 sampled orphan paths do not exist in the repo"
+  }
+ ],
+ "prior_art": {
+  "doc": "docs/ORPHAN_PAYLOAD_SCAN.md",
+  "date": "2026-03-25",
+  "found": "43 true orphan files (713 items, ~966 KB), 17 systems active-but-not-in-dashboard",
+  "named": "momentum_tracker_picks.json HIGH PRIORITY INTEGRATE",
+  "status_now": "still not integrated - gained a tools reference, not an ingest",
+  "this_pass_adds": "producer attribution - 26 named workflows instead of 43 unowned files"
+ },
+ "recommendations": [
+  {
+   "action": "integrate outputs that carry rows",
+   "examples": [
+    "gainer_capture_picks.json (4 now)",
+    "incubator_picks.json (1.7 KB)",
+    "social_traders.json (1.4 KB)"
+   ]
+  },
+  {
+   "action": "stop hourly commits for files that emit [] and are read by nothing",
+   "why": "commit noise in a repo pushing ~19 commits per 44 minutes"
+  },
+  {
+   "action": "do not 'fix' the forex pipeline",
+   "why": "29.9% over 147 closed trades is a result; the gate is protecting the displayed book"
+  },
+  {
+   "action": "delete or correct git add paths that never materialise",
+   "why": "a green workflow should not imply it delivered a file"
+  }
+ ],
+ "rules": [
+  "a git add line is not a consumer - measure readers and exclude the producer",
+  "'no reader' and 'no rows' are different defects needing opposite responses",
+  "attribute a finding to an owner or it survives nine months",
+  "a green scheduled run that commits [] is a cost, not a deliverable"
+ ]
+}
