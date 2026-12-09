@@ -17,8 +17,8 @@
   "at": "2026-11-26T08:24:21Z",
   "branch": "main"
  },
- "verdict": "SILENT_FAILURE",
- "verdict_note": "green run but results never persist: sweep JSON 404 on main (gitignored staging, git add masked || true); run 45782875832 'Passed 130/869' but no commit",
+ "verdict": "BY_DESIGN",
+ "verdict_note": "disabled_manually, no cron on main; last run 45782875832 was a manual dispatch on 2026-11-26 (not today). Recorded defect for anyone re-enabling: the commit step stages a gitignored path (incubator/backtest_results/**/*.json) and prints 'No changes to commit' as normal output, so the sweep is discarded. Fix first: git add -f, or upload-artifact.",
  "evidence": {
   "log": {
    "run_id": 45782875832,

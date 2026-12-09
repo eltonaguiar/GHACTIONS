@@ -1,6 +1,7 @@
 # battleground-mass-backtest — SILENT_FAILURE
 
-**Run:** 45782875832 (conclusion: success)
+**Run:** 45782875832 (2026-11-26T08:24Z, `workflow_dispatch`, conclusion: success)
+**State:** `disabled_manually`, no `cron` in the YAML on main (measured 2026-12-09T19:26Z)
 **Verdict:** SILENT_FAILURE — the sweep runs, the results are thrown away, and the step reports it as normal.
 
 ## Mechanism
@@ -30,6 +31,12 @@ No changes to commit
 
 Corroboration: no commit with the message `backtest: mass sweep results` appears in the last 60
 commits on `main` — because none is ever created.
+
+## Why this is BY_DESIGN disposal rather than a live defect
+
+A corrected reading of the date: the run is from 2026-11-26, not from today, and the workflow is
+`disabled_manually` with **no cron** on main. It has not run since that manual dispatch. So this costs
+nothing at present — it is a recorded reason not to re-enable the workflow without fixing persistence.
 
 ## What the next run must show
 
