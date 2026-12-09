@@ -171,11 +171,35 @@
   "recommendation": "move the bot to a host that is not the CI queue (VM/worker), or accept and budget the permanent slot explicitly."
  },
  "load_evidence": {
-  "live_probe_2026-12-09T09_55Z": {
+  "method_note": "concurrency was measured twice and the two readings disagree; both are kept because the disagreement IS the finding",
+  "t_0955Z": {
    "in_progress": 19,
    "queued": 5,
-   "runner_cap_public_repo": 20,
-   "observed": "audit-dashboard run 48269989336 sat pending 33 min after its 09:22Z schedule"
+   "runner_cap_public_repo": 20
+  },
+  "t_1002Z": {
+   "in_progress": 8,
+   "queued": 0,
+   "scheduled_runs_firing_on_time": 21,
+   "note": "183 runs created 09:40-10:05; 95 completed, 5 in_progress, 0 queued. 21 schedule-triggered runs landed at their cron minute."
+  },
+  "corrected_conclusion": "the ceiling is BURSTY, not structural. The 09:55Z reading was the tail of a burst (the 355 phantom runs from the conflict-marker branch, wakeup 94), not a permanent 19/20 occupancy. Do not describe this estate as 'at its ceiling' without a timestamp and a second reading.",
+  "the_number_that_actually_matters": {
+   "run": 48244247771,
+   "workflow": "audit-dashboard",
+   "created_at": "2026-12-09T06:30:17Z",
+   "job_started_at": "2026-12-09T09:05:53Z",
+   "queue_latency_min": 155.6,
+   "state_at_1005Z": "in_progress 59 min, 53 steps concluded, currently inside 'Deploy to all 3 FTP sites' (measured 47.53 min on 48239164655)",
+   "consequence": "its `dashboard-publish` concurrency group is still held, so the 09:22Z scheduled run 48269989336 has been `pending` for 41+ min and counts as no verdict for that cycle",
+   "why_it_matters": "a job with timeout-minutes 115 that takes 100-200 min wall clock, on a 3-hourly cron, can lose a whole cycle to queue+execution alone. This is the mechanism behind the 3h freshness tripwire firing on lateness rather than on a data defect."
+  },
+  "copy_trader_0953_missing": {
+   "workflow": "copy-trader-intelligence",
+   "state": "active",
+   "cron": "53 * * * *",
+   "observed": "no run created by 10:02Z while 21 other scheduled workflows fired on time",
+   "conclusion": "GitHub documents that scheduled runs can be delayed under load and may be dropped outright. At 9 min late this is jitter, NOT a defect and NOT 'the queue' -- an earlier statement of mine that blamed the queue for it was not established."
   },
   "phantom_runs_2026-12-09": {
    "count": 355,
@@ -186,5 +210,6 @@
   "Never quote 156,398 (or 157,170) without its window; the window has no dates.",
   "Waste is failure_pct x minutes per workflow; ci-tests is 72.8% of it, not ~55%.",
   "A workflow can be the #2 cost centre while being 0% failure and Q4. Cost review must not depend on failure rate."
- ]
+ ],
+ "updated_at": "2026-12-09T10:03:14Z"
 }
