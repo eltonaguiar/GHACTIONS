@@ -3,7 +3,7 @@
  "generated_at": "2026-12-09T10:32:54Z",
  "commit": "20f92d7bc03a",
  "file": "copy_trader_intel/coinglass_scraper.py",
- "status": "PENDING_VALIDATION",
+ "status": "PENDING_VALIDATION (breaker) / VALIDATED (Nansen+Dune gating)",
  "defect": "_source_disabled was set on the 3rd failure and never cleared; all 23 call sites gate on _is_disabled BEFORE requesting, so _record_success could never run for a disabled source - a permanent latch per process",
  "evidence_run": {
   "id": 48277927931,
@@ -18,5 +18,38 @@
  "secondary_defect": "the warning is inside the >= threshold branch, so it reprinted on every later failure ('after 3','4','5') - message count over-stated disable events",
  "fix": "cooldown (COPYSIGNAL_DISABLE_COOLDOWN_S default 120s), one warning per transition, success clears the latch, half-open retry on elapsed cooldown, NameError in the end-of-scan summary removed",
  "unit_checked": "2 failures open; 3 disable once; further failures do not reprint; success clears; elapsed cooldown returns False and resets the counter",
- "validation_required": "the next copy-trader run must show a re-enable line or a source used after its first 3 failures - run 48277927931 predates the commit"
+ "validation_required": "the next copy-trader run must show a re-enable line or a source used after its first 3 failures - run 48277927931 predates the commit",
+ "nansen_dune_gating": {
+  "commit": "512a0abc",
+  "status": "VALIDATED",
+  "validating_run": 48277927931,
+  "cited_lines": [
+   "--- Nansen Smart Money: SKIPPED, NANSEN_API_KEY not set ---  (10:22:19Z)",
+   "--- Dune Analytics: SKIPPED, DUNE_API_KEY not set ---  (10:32:46Z)"
+  ],
+  "before": "both printed [ERROR] ... not set",
+  "after": "both print SKIPPED and the pipeline continues; Nansen: 0 picks [EMPTY], Dune: 0 picks [EMPTY]",
+  "log": "193,050 B fetched through the authenticated /commit/<sha>/checks/<job_id>/logs route"
+ },
+ "breaker_baseline_run_48277927931": {
+  "run": "#6949, Success, 28m 05s, head 4b036a35fa44",
+  "cascade": [
+   "[1/20] BTC  [WARN] Source 'binance' disabled after 3 failures",
+   "[4/20] DOGE [WARN] Source 'binance_spot' disabled after 3 failures",
+   "[13/20] PEPE [WARN] Source 'coingecko' disabled after 3 failures"
+  ],
+  "end_of_scan_summary": "Sources disabled: binance, binance_spot, coingecko",
+  "result": [
+   "Scan complete: 19 symbols analyzed, 8 raw signals, 5 picks (deduped)",
+   "Sources used: okx"
+  ],
+  "meaning": "the cascade starts at the FIRST symbol and leaves exactly one source of the ~20 configured; every later symbol analysed okx alone",
+  "also": [
+   "TOTAL: 336 picks (0 open, 336 closed) - the scan produced no open picks",
+   "9 symbols hit [ERROR] DLOB /l2 HTTPSConnectionPool(host='dlob.drift.trade')",
+   "[cme_futures_bridge] Binance Futures ping failed - BINANCE_FUTURES_DISABLED=True"
+  ]
+ },
+ "what_the_next_run_must_show": "either an '[INFO] Source ... cooldown elapsed, retrying' line, or a 'Sources used:' list longer than 'okx' - this run predates 20f92d7bc03a",
+ "updated_at": "2026-12-09T10:38:05Z"
 }
