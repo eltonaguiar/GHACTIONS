@@ -750,7 +750,13 @@ function badge(v){
     GREEN_VERIFIED:'b-green',BY_DESIGN:'b-mut',SKIPPED:'b-mut',NEVER_RAN:'b-mut',STALE:'b-mut',UNVERIFIABLE:'b-mut'};
   return '<span class="badge '+(m[v]||'b-mut')+'">'+esc(v||'—')+'</span>';
 }
+// Two writers publish workflow_state and they disagree on the label: INDEX.json says
+// 'disabled_manually', data/workflows.json (peer-regenerated) says plain 'disabled', and GitHub's API
+// also emits disabled_inactivity / disabled_fork. Normalise once here so a relabel cannot make every
+// disabled workflow vanish from the counts, the filter, or the State column.
+function wstate(r){var s=String(r.workflow_state||'').toLowerCase();return s.indexOf('disabled')===0?'disabled_manually':s;}
 function stateBadge(v){
+ v = v==='disabled'||String(v).indexOf('disabled_')===0 ? 'disabled_manually' : v;
   const m = {active:'b-green',disabled_manually:'b-red',not_in_api:'b-amber'};
   const label = v==='disabled_manually' ? 'disabled' : (v||'—');
   return '<span class="badge '+(m[v]||'b-mut')+'" title="'+(v||'state unknown')+'">'+esc(label)+'</span>';
@@ -898,9 +904,9 @@ function render(){
     if(fE && (w.event_type||'unknown')!==fE) return false;
     if(fC && w.category!==fC) return false;
     const neverRan = !w.last_completed_run || !w.last_completed_run.id;
-    if(fS==='active' && w.workflow_state!=='active') return false;
-    if(fS==='disabled_manually' && w.workflow_state!=='disabled_manually') return false;
-    if(fS==='not_in_api' && w.workflow_state!=='not_in_api') return false;
+    if(fS==='active' && wstate(w)!=='active') return false;
+    if(fS==='disabled_manually' && wstate(w)!=='disabled_manually') return false;
+    if(fS==='not_in_api' && wstate(w)!=='not_in_api') return false;
     if(fS==='norun' && !neverRan) return false;
     if(fS==='red' && !(w.verdict==='RED'||w.verdict==='SILENT_FAILURE')) return false;
     // haslog/nolog require manifest; approximate via last run presence until manifest loads
@@ -1154,9 +1160,9 @@ fetch('eltonaguiar/findtorontoevents_antigravity.ca/_state/validated-fixes.json'
     if (!j || !Array.isArray(j.workflows)) return;
     var rows = j.workflows;
     function sched(r) { return Array.isArray(r.triggers) && r.triggers.indexOf('schedule') >= 0; }
-    var active = rows.filter(function (r) { return String(r.workflow_state) === 'active'; });
-    var disabled = rows.filter(function (r) { return String(r.workflow_state) === 'disabled_manually'; });
-    var notinapi = rows.filter(function (r) { return String(r.workflow_state) === 'not_in_api'; });
+    var active = rows.filter(function (r) { return wstate(r) === 'active'; });
+    var disabled = rows.filter(function (r) { return wstate(r) === 'disabled_manually'; });
+    var notinapi = rows.filter(function (r) { return wstate(r) === 'not_in_api'; });
     var withSched = rows.filter(sched);
     var cost = j.cost_totals || {};
     var pct = function (a, b) { return b ? (100 * a / b).toFixed(1) + '%' : '\u2014'; };

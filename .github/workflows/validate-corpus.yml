@@ -135,6 +135,13 @@ jobs:
           fi
           echo "self-test OK: lost evidence rejected"
 
+      - name: State parity (INDEX.json and data/workflows.json must agree per workflow)
+        # Two published surfaces carry the same fact and are written by different code paths; they diverged
+        # twice today. Label synonyms (disabled / disabled_manually) are normalised, a differing state fails.
+        run: |
+          python3 tools/check_state_parity.py --self-test
+          python3 tools/check_state_parity.py
+
       - name: Artifact counts (fail on lost evidence, warn on growth)
         # Why: the page states how much evidence the corpus holds. Those figures were typed, and by
         # 2026-12-09 every one had drifted - 442 YAML claimed vs 444 held, 416 log folders claimed vs 427,
