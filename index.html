@@ -64,6 +64,27 @@
   .copybtn:hover{color:var(--text)}
   footer{border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;padding:18px 0}
   .small{font-size:12.5px;color:var(--muted)}
+  /* Expandable purpose panel -------------------------------------------- */
+  .twist{background:none;border:1px solid var(--border);color:var(--muted);border-radius:5px;
+    width:18px;height:18px;line-height:1;font-size:11px;cursor:pointer;padding:0;margin-right:6px;
+    vertical-align:middle;transition:transform .12s ease}
+  .twist:hover{color:var(--text);border-color:var(--accent)}
+  .twist[aria-expanded="true"]{transform:rotate(90deg);color:var(--accent);border-color:var(--accent)}
+  tr.detail-row>td{background:var(--panel2);border-top:1px dashed var(--border);padding:14px 16px}
+  .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:18px}
+  .detail h4{margin:0 0 6px;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+  .detail .purpose{font-size:13.5px;line-height:1.55;margin:0}
+  .detail .jobs{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}
+  .detail .jobs th{text-align:left;color:var(--muted);font-weight:500;border-bottom:1px solid var(--border);
+    padding:4px 8px 4px 0;white-space:nowrap}
+  .detail .jobs td{padding:5px 8px 5px 0;border-bottom:1px solid var(--border);vertical-align:top}
+  .detail .jobs tr:last-child td{border-bottom:none}
+  .detail .jobid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text)}
+  .detail .meta{font-size:12.5px;color:var(--muted);line-height:1.7}
+  .detail .meta b{color:var(--text);font-weight:500}
+  .detail .src{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:4px;
+    padding:1px 5px;margin-left:6px;white-space:nowrap}
+  @media(max-width:820px){.detail{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -207,7 +228,7 @@
 <!-- ====================== INVENTORY + FILTERS ====================== -->
 <section id="inventory">
   <h2>Workflow inventory <span class="small" style="font-weight:400">— filterable</span></h2>
-  <p class="small">Source: <code>data/workflows.json</code> (derived from <code>INDEX.json</code>). Click a workflow name to open its <code>meta.json</code>.</p>
+  <p class="small">Source: <code>data/workflows.json</code> (derived from <code>INDEX.json</code>) and <code>data/purpose.json</code> (each workflow's purpose and job list, derived from the stored <code>workflow.yml</code> by <code>tools/build_purpose.py</code>). Click <strong>▸</strong> on a row for that workflow's purpose and each job's purpose; click a workflow name for its <code>meta.json</code>, or the <strong>Last run</strong> column for the run time in America/New_York.</p>
 
   <h3 id="quadrants">What is a quadrant? (Q1–Q4)</h3>
   <p class="small">A quadrant is a <strong>priority score</strong>, not a status. It combines two things we already measured — <strong>how often a workflow fails</strong> and <strong>how often it runs</strong> — to answer one question: <em>which workflow should an agent review first?</em> The purpose is to stop agents from reviewing 442 workflows alphabetically and instead spend quota where a defect costs the most.</p>
@@ -467,7 +488,7 @@ No secrets. A verdict cites a run id and a log line. One writer per database.</p
 </main>
 
 <script>
-const state = {data:null, sortKey:'quad', sortDir:'asc'};
+const state = {data:null, sortKey:'quad', sortDir:'asc', purpose:null, open:new Set()};
 document.querySelectorAll('#tbl thead th.sortable').forEach(th=>{
   th.addEventListener('click',()=>{
     const k=th.dataset.sort;
@@ -490,6 +511,14 @@ fetch('data/workflows.json').then(r=>r.json()).then(j=>{
 }).catch(e=>{
   document.getElementById('cnt').textContent = 'Could not load data/workflows.json — ' + e;
 });
+// Purpose panels: one entry per workflow, derived from the stored workflow.yml
+// (tools/build_purpose.py). Loaded separately so a missing file never blocks the table.
+fetch('data/purpose.json').then(r=>r.ok?r.json():null).then(j=>{
+  if(!j) return;
+  state.purpose = j.workflows || {};
+  document.querySelectorAll('.twist').forEach(b=>{ b.disabled=false; b.title='Show purpose and jobs'; });
+  if(state.data) render();
+}).catch(()=>{});
 
 function init(j){
   const wfs = j.workflows || [];
@@ -502,6 +531,13 @@ function init(j){
   render();
   ['q','fVerdict','fQuad','fEvent','fCat','fState'].forEach(id=>{
     document.getElementById(id).addEventListener('input', render);
+  });
+  // One delegated handler: the twist button expands the row's purpose panel.
+  document.querySelector('#tbl tbody').addEventListener('click', ev=>{
+    const btn = ev.target.closest('button.twist');
+    if(!btn) return;
+    ev.preventDefault();
+    toggleDetail(btn.dataset.slug, btn);
   });
 }
 function fill(id, arr){
@@ -553,6 +589,77 @@ function evCell(w){
   else s += '<span class="badge b-mut">no log</span>';
   return s;
 }
+function estShort(iso){
+  if(!iso) return 'never';
+  const d = new Date(iso);
+  return isNaN(d.getTime()) ? esc(iso) : estFmt(iso);
+}
+const SRC_LABEL = {header_comment:'from the file header comment', derived:'derived from the YAML',
+  job_name:'from job names', steps:'from step names', comment:'from job comments',
+  absent:'YAML not captured', parse_error:'YAML did not parse', empty:'no steps captured'};
+function runnerLabel(r){
+  if(!r) return '';
+  r = String(r);
+  if(r.indexOf('${{') !== -1) return 'label from repo vars';
+  r = r.split('||')[0].trim();
+  return r.length > 22 ? r.slice(0,21) + '…' : r;
+}
+function detailHtml(w){
+  const p = state.purpose && state.purpose[w.slug];
+  const base = 'eltonaguiar/findtorontoevents_antigravity.ca/WORKFLOWS/'+encodeURIComponent(w.slug)+'/';
+  if(!p){
+    return '<div class="detail"><div><p class="purpose">No purpose captured for this entry — '+
+      'it has no stored <code>workflow.yml</code> (residue, retired file, or first-capture gap).</p>'+
+      '<p class="meta">Open <a href="'+base+'meta.json">meta.json</a> for what we do hold.</p></div></div>';
+  }
+  const lr = w.last_completed_run || p.last_run || {};
+  const jobs = (p.jobs||[]);
+  const jobRows = jobs.length ? jobs.map(j=>
+      '<tr><td class="jobid">'+esc(j.id)+'</td>'+
+      '<td>'+esc(j.purpose)+'</td>'+
+      '<td class="small" style="white-space:nowrap">'+(j.steps||0)+' step'+((j.steps===1)?'':'s')+(runnerLabel(j.runs_on)?' · '+esc(runnerLabel(j.runs_on)):'')+'</td></tr>'
+    ).join('') : '<tr><td colspan="3" class="small">no jobs captured</td></tr>';
+  const runLink = lr.id ? 'https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/'+lr.id : '';
+  const crons = (p.crons||[]).length ? (p.crons||[]).map(esc).join(', ') : '—';
+  return '<div class="detail">'+
+    '<div>'+
+      '<h4>Purpose<span class="src">'+esc(SRC_LABEL[p.purpose_source]||p.purpose_source||'')+'</span></h4>'+
+      '<p class="purpose">'+esc(p.purpose)+'</p>'+
+      '<h4 style="margin-top:16px">Jobs ('+jobs.length+')</h4>'+
+      '<table class="jobs"><thead><tr><th>Job</th><th>What it does</th><th>Steps · runner</th></tr></thead>'+
+      '<tbody>'+jobRows+'</tbody></table>'+
+    '</div>'+
+    '<div class="meta">'+
+      '<h4>Facts</h4>'+
+      '<div>Workflow name: <b>'+esc(p.name||w.slug)+'</b></div>'+
+      '<div>Triggers: <b>'+esc((p.triggers||[]).join(', ')||'—')+'</b></div>'+
+      '<div>Cron: <b>'+crons+'</b></div>'+
+      '<div>Latest run: <b>'+(lr.at?estShort(lr.at):'never')+'</b>'+
+        (lr.id?' · <a href="'+runLink+'">#'+esc(lr.id)+'</a>':'')+'</div>'+
+      '<div>Conclusion: <b>'+esc(lr.conclusion||'—')+'</b></div>'+
+      '<div>Avg run time: <b>'+(((w.cost||{}).avg_minutes_per_run!=null)?esc((w.cost||{}).avg_minutes_per_run)+' min/run':'—')+'</b></div>'+
+      '<div style="margin-top:10px"><a href="'+base+'workflow.yml">workflow.yml</a> · '+
+        '<a href="'+base+'meta.json">meta.json</a></div>'+
+    '</div>'+
+  '</div>';
+}
+function toggleDetail(slug, btn){
+  const row = document.querySelector('tr.detail-row[data-detail="'+CSS.escape(slug)+'"]');
+  if(!row) return;
+  const open = row.hasAttribute('hidden');
+  if(open){
+    if(!row.firstElementChild.innerHTML.trim()){
+      const w = ((state.data&&state.data.workflows)||[]).find(x=>x.slug===slug) || {slug:slug};
+      row.firstElementChild.innerHTML = detailHtml(w);
+    }
+    row.removeAttribute('hidden');
+    state.open.add(slug);
+  } else {
+    row.setAttribute('hidden','');
+    state.open.delete(slug);
+  }
+  if(btn) btn.setAttribute('aria-expanded', open?'true':'false');
+}
 function render(){
   const j = state.data; if(!j) return;
   const q = document.getElementById('q').value.toLowerCase();
@@ -592,14 +699,20 @@ function render(){
   });
 
   const tb = document.querySelector('#tbl tbody');
+  const openSet = state.open || new Set();
   tb.innerHTML = rows.map(w=>{
     const lr = w.last_completed_run||{};
     const c = w.cost||{};
     const runs = c.runs!=null?c.runs:'—';
     const fail = c.failure_pct!=null?c.failure_pct:'—';
     const link = 'eltonaguiar/findtorontoevents_antigravity.ca/WORKFLOWS/'+encodeURIComponent(w.slug)+'/meta.json';
-    return '<tr>'+
-      '<td><a href="'+link+'">'+esc(w.slug)+'</a><div class="small">'+esc(w.file||'')+'</div></td>'+
+    const open = openSet.has(w.slug);
+    const main = '<tr data-slug="'+esc(w.slug)+'">'+
+      '<td><button class="twist" type="button" data-slug="'+esc(w.slug)+'"'+
+        ' aria-expanded="'+(open?'true':'false')+'"'+
+        (state.purpose?'':' disabled')+
+        ' title="'+(state.purpose?'Show purpose and jobs':'Loading purpose…')+'">&#9656;</button>'+
+        '<a href="'+link+'">'+esc(w.slug)+'</a><div class="small">'+esc(w.file||'')+'</div></td>'+
       '<td>'+esc(w.category)+'</td>'+
       '<td>'+esc(w.event_type||'unknown')+'</td>'+
       '<td>'+esc(w.priority_quadrant||'Q?')+'</td>'+
@@ -609,6 +722,9 @@ function render(){
       '<td>'+esc(fail)+'</td>'+
       '<td class="small">'+(lr.at?estFmt(lr.at):'never')+'<br>'+esc(lr.conclusion||'')+'</td>'+
       '</tr>';
+    const det = '<tr class="detail-row" data-detail="'+esc(w.slug)+'"'+(open?'':' hidden')+'>'+
+      '<td colspan="9">'+(open?detailHtml(w):'')+'</td></tr>';
+    return main + det;
   }).join('');
 
   const total = (j.workflows||[]).length;
