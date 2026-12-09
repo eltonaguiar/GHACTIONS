@@ -29,5 +29,13 @@
   }
  },
  "verdict": "RED",
- "verdict_note": "new corpus entry - this workflow was the one 'dark' workflow the gate reported (live in Actions, no corpus row). Latest run 48330703533 (2026-12-09T14:59:51Z, dispatch, main) FAILED at step 'Refuse credentials and lint every file' with '::error::refusing to deploy deployed_snapshot/findstocks2_global/api/db_config2.sample.php - configuration stays on the host'. The run one minute earlier (48330485169, 14:58:46Z) succeeded, so the same manual trigger both deploys and is refused depending on payload."
+ "verdict_note": "new corpus entry - this workflow was the one 'dark' workflow the gate reported (live in Actions, no corpus row). Latest run 48330703533 (2026-12-09T14:59:51Z, dispatch, main) FAILED at step 'Refuse credentials and lint every file' with '::error::refusing to deploy deployed_snapshot/findstocks2_global/api/db_config2.sample.php - configuration stays on the host'. The run one minute earlier (48330485169, 14:58:46Z) succeeded, so the same manual trigger both deploys and is refused depending on payload.",
+ "output_chain": {
+  "writes": "deployed_snapshot/**/*.php -> FTP to the host",
+  "on_main": true,
+  "bytes": 0,
+  "non_writer_readers": 0,
+  "state": "none",
+  "detail": "The deploy step is refused before anything is published: run 48330703533 fails at 'Refuse credentials and lint every file' with 'refusing to deploy deployed_snapshot/findstocks2_global/api/db_config2.sample.php - configuration stays on the host'. One minute earlier the same manual trigger succeeded, so the payload decides. No repo artifact and no reader - the output is the remote file tree."
+ }
 }

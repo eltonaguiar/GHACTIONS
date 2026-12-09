@@ -260,3 +260,11 @@ jobs:
 
       - name: Entry point (readme.txt counts must equal INDEX.json)
         run: python3 tools/bake_readme.py --check
+
+      - name: Self-test (the output-chain gate must reject a row with no chain)
+        # Why: on 2026-12-09 five SILENT_FAILURE rows each broke in a different link of
+        # workflow -> file -> reader (empty producer, orphaned file, uncommitted file, dropped bundle).
+        run: python3 tools/check_output_chain.py --self-test
+
+      - name: Output chain (every SILENT_FAILURE/RED/COST_DEFECT says where its output goes)
+        run: python3 tools/check_output_chain.py --check
