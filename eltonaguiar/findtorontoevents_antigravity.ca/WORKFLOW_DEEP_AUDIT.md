@@ -198,3 +198,33 @@ Total ~4.5 GB wasted across branches. ACTION (owner): prune stale branches / sto
 - crypto-winner-scan FLAKY 1/10 (caught exception), daily-miracle-scan 1/10, daily-picks-snapshot 2/10, daily_runs 1/10 — low-runtime flappers.
 - daily-stock-refresh: 7 `##[warning]Import returned HTTP 404` (upstream source missing) — non-fatal warnings.
 - darwin-evolution 8m no cache (minor).
+
+---
+
+## Batch 7 (15) — 2026-12-09
+| workflow | avg | max | fails | cache | realerr | flags |
+|---|---|---|---|---|---|---|
+| db-sync-bidirectional | 1.4 | 2.3 | 0/10 | 0 | 0 | GREEN |
+| db-sync-to-mirror | 2.7 | 3.4 | 1/10 | 0 | 2 | FLAKY(1),REAL_ERR(2) |
+| deals-refresh | 0.4 | 2.9 | 0/10 | 0 | 0 | GREEN |
+| decile-separation-test | 0.7 | 1.5 | 0/10 | 0 | 0 | GREEN |
+| deploy-battleground-ftp | 1.0 | 1.1 | 0/10 | 0 | 2 | REAL_ERR(2) |
+| deploy-findcryptopairs-ftp | 0.9 | 1.2 | 0/10 | 0 | 2 | REAL_ERR(2) |
+| deploy-riseoftheclaw | 4.1 | 7.3 | 0/10 | 0 | 0 | GREEN |
+| deploy-vetted-picks | 3.5 | 4.4 | 0/10 | 0 | 0 | GREEN |
+| discord-bot | 288.9 | 342.2 | 6/10 | 0 | 0 | FLAKY(6),LONG(288.9m),NO_CACHE |
+| discord-heartbeat | 1.6 | 9.7 | 0/10 | 0 | 0 | GREEN |
+| discord_status | 0.9 | 3.1 | 0/10 | 0 | 0 | GREEN |
+| dna-mutation-cycle | 0.6 | 0.8 | 1/10 | 0 | 0 | FLAKY(1) |
+| dna_strategy_pipeline | 6.9 | 17.8 | 0/10 | 36 | 0 | GREEN |
+| dxy-state-update | 1.3 | 2.5 | 0/10 | 4 | 0 | GREEN |
+| dynamic-alpha-engine | 30.0 | 41.1 | 0/10 | 4 | 1 | LONG(30.0m),REAL_ERR(1) |
+
+### Notable
+- discord-bot: last-10 main runs show 6/10 fails, avg 288.9m (max 342.2m), latest cancelled, no cache — HISTORY of the heavy long-runner; consistent with it being disabled (.yml.disabled). Confirms why it was turned off.
+- dynamic-alpha-engine: avg 30.0m (cache present); one FRED `fredgraph` warning (bond_data_fred) — minor upstream.
+- db-sync-to-mirror flaky 1/10; dna-mutation-cycle flaky 1/10 (caught exceptions).
+- deploy-battleground-ftp / deploy-findcryptopairs-ftp: caught-exception logs (benign).
+
+### Clean
+db-sync-bidirectional, deals-refresh, decile-separation-test, deploy-riseoftheclaw, deploy-vetted-picks, discord-heartbeat, discord_status, dna_strategy_pipeline, dxy-state-update — GREEN.
