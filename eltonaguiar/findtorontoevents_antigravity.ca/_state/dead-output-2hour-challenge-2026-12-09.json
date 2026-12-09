@@ -1,0 +1,42 @@
+{
+ "schema": "dead-output/v1",
+ "generated_at": "2026-12-09T11:23:49Z",
+ "workflow": "2hour_challenge.yml",
+ "runs": 6,
+ "minutes": 733,
+ "avg_minutes_per_run": 122.2,
+ "failure_pct": 0.0,
+ "cron": "5 12 * * 1-5 (weekdays 12:05 UTC)",
+ "timeout_minutes": 150,
+ "outputs": [
+  "REAL_CHALLENGE_RESULTS.json",
+  "REAL_CHALLENGE_FINAL.md"
+ ],
+ "producer_works": {
+  "evidence": "committed REAL_CHALLENGE_RESULTS.json carries timestamp 2026-12-08T14:21:56 - 2h16m after the cron, matching the 122-minute runtime"
+ },
+ "consumers": {
+  "repo_files_mentioning_output": "1 (the writer itself: real_2hour_challenge.py)",
+  "live_urls_tried": [
+   "https://findtorontoevents.ca/REAL_CHALLENGE_RESULTS.json",
+   "https://findtorontoevents.ca/REAL_CHALLENGE_FINAL.md",
+   "https://findtorontoevents.ca/2hour_challenge/",
+   "https://findtorontoevents.ca/audit/REAL_CHALLENGE_RESULTS.json"
+  ],
+  "all_status": 404
+ },
+ "duplicate_wiring": {
+  "file": "real_2hour_challenge.yml",
+  "trigger": "workflow_dispatch only",
+  "runs": 0,
+  "detail": "runs the same script and commits the same two files - two entry points, one output, no consumer"
+ },
+ "monthly_cost_estimate_h": 43,
+ "options": [
+  "wire a consumer (page or payload field)",
+  "cut cron weekday -> weekly (~35 h/month saved)",
+  "delete the never-run duplicate real_2hour_challenge.yml"
+ ],
+ "not_changed_because": "the 120-minute loop is an intentional product (a 30m cap killed run #141, hence the 150m timeout); removing it or wiring a consumer is an owner decision",
+ "rule": "Cost without a consumer is not a defect you fix by optimising code - it is a question about whether the output should exist."
+}
