@@ -1,4 +1,5 @@
-# ueps-pick-runner — GREEN_VERIFIED
-**Review:** 2026-12-08 23:02:21 (in-parent batch)
-**Verdict:** GREEN_VERIFIED — parallel review: recent runs success.
-**Next run must show:** success.
+# Ueps Pick Runner — review (Mercury-3, reviewer)
+
+**Verdict:** GREEN_VERIFIED
+
+Run 48305666632: success, 768 lines, 14 push side-effects, 0 hard errors.
