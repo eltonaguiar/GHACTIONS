@@ -80,6 +80,8 @@ jobs:
         run: python3 tools/check_gate_selftests.py --self-test
       - name: Self-test (the trigger sync must reject a meta that contradicts its YAML)
         run: python3 tools/sync_triggers_from_yaml.py --self-test
+      - name: Self-test (the verdict gate must reject an INDEX that contradicts its review)
+        run: python3 tools/check_verdict_consistency.py --self-test
       - name: Self-test (the guard must catch a marker hidden in a JSON string)
         run: |
           set -euo pipefail

@@ -83,7 +83,69 @@ def surface_drift(baseline: dict) -> tuple[list, list, int]:
     return drift, baselined_drift, len(set(site) & set(index))
 
 
-def main() -> int:
+def _set_root(root) -> None:
+    """Repoint the module's globals at another corpus root.
+
+    The gate started with its paths computed at import time, which made it impossible to test: a fixture tree
+    could not be addressed without editing the module. --root exists so the check can be run against a
+    deliberately contradictory tree - without that, "the gate passes" and "the gate cannot see anything" look
+    identical.
+    """
+    global ROOT, CORPUS, INDEX, WF, SITE_DATA
+    ROOT = Path(root).resolve()
+    CORPUS = ROOT / "eltonaguiar" / "findtorontoevents_antigravity.ca"
+    INDEX = CORPUS / "INDEX.json"
+    WF = CORPUS / "WORKFLOWS"
+    SITE_DATA = ROOT / "data" / "workflows.json"
+
+
+def _self_test() -> int:
+    """Prove the gate rejects a contradictory tree and accepts a consistent one.
+
+    Driven as a subprocess: main() reads the module globals, and this test must run on a tree that is not the
+    corpus. Two fixtures, same shape, one field different.
+    """
+    import json as _j, os, tempfile, subprocess as _sp, sys as _sys
+    tmp = tempfile.mkdtemp()
+    corpus = os.path.join(tmp, "eltonaguiar", "findtorontoevents_antigravity.ca")
+    os.makedirs(os.path.join(corpus, "WORKFLOWS", "fixture", "reviews"))
+    with open(os.path.join(corpus, "INDEX.json"), "w") as fh:
+        _j.dump({"workflows": [{"slug": "fixture", "verdict": "GREEN_VERIFIED"}]}, fh)
+    review = os.path.join(corpus, "WORKFLOWS", "fixture", "reviews", "REVIEW.md")
+
+    def run():
+        return _sp.run([_sys.executable, os.path.abspath(__file__), "--root", tmp],
+                       capture_output=True, text=True)
+
+    with open(review, "w") as fh:
+        fh.write("**Verdict:** SILENT_FAILURE\n\nRun 48000000000.\n")
+    bad = run()
+    if bad.returncode == 0:
+        print("::error::self-test: INDEX says GREEN_VERIFIED, the review says SILENT_FAILURE, and the gate passed")
+        return 1
+    with open(review, "w") as fh:
+        fh.write("**Verdict:** GREEN_VERIFIED\n\nPromoted on run 48000000000.\n")
+    ok = run()
+    if ok.returncode != 0:
+        print("::error::self-test: a consistent tree was rejected (rc=%d) %s"
+              % (ok.returncode, ((ok.stdout or "") + (ok.stderr or ""))[-300:]))
+        return 1
+    print("self-test OK: contradictory tree rejected, consistent tree accepted")
+    return 0
+
+
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Fail when INDEX.json's verdict contradicts its review documents.")
+    ap.add_argument("--root", default=str(ROOT))
+    ap.add_argument("--list", action="store_true", help="accepted for compatibility; the summary already prints counts")
+    ap.add_argument("--self-test", action="store_true",
+                    help="prove the gate rejects a contradicting review and accepts a consistent one")
+    a = ap.parse_args(argv)
+    if a.self_test:
+        return _self_test()
+    if a.root != str(ROOT):
+        _set_root(a.root)
     if not INDEX.exists():
         print(f"::error::INDEX.json not found at {INDEX}")
         return 2

@@ -3,14 +3,12 @@
  "measured": {
   "gates": 13,
   "can_fail": 12,
-  "negative_test": 11
+  "negative_test": 12
  },
  "tools": [
-  "refresh_workflow_yaml.py",
-  "check_verdict_consistency.py"
+  "refresh_workflow_yaml.py"
  ],
  "reasons": {
-  "refresh_workflow_yaml.py": "deliberately advisory: a stale stored YAML copy is a work item (run the refresh tool), not a corpus defect. Swallowed with `|| echo ::warning::` on purpose.",
-  "check_verdict_consistency.py": "fails on NEW contradictions and passes on the 24 baselined ones; no negative test in CI yet - add one that breaches the baseline in a temp tree."
+  "refresh_workflow_yaml.py": "deliberately advisory: a stale stored YAML copy is a work item (run the refresh tool), not a corpus defect. Swallowed with `|| echo ::warning::` on purpose."
  }
 }
