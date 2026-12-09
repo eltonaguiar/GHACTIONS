@@ -211,6 +211,16 @@ def main(argv=None) -> int:
         print("  either the verdict is wrong (workflow_call helpers should be BY_DESIGN) or the run record is")
         return 1
 
+    # A gate that cross-checks 8 of 458 rows and reports "0 contradictions" is not checking anything. On 2026-12-09 the
+    # working tree briefly lost 3,235 files (still intact in HEAD) and this gate went from "458 workflows cross-checked,
+    # 22 baselined" to "8 cross-checked, 0 baselined" and STILL exited 0. Coverage is now an assertion: if fewer than
+    # half the INDEX rows have any review text, the corpus's evidence layer is missing and that is the finding.
+    if rows and checked * 2 < len(rows):
+        print(f"::error::only {checked} of {len(rows)} workflows have any review text - the evidence layer is missing, "
+              f"so this run cannot certify verdicts")
+        print("  a coverage floor is enforced (>=50%); restore the review documents or investigate the tree")
+        return 1
+
     new = [c for c in contradictions if c["slug"] not in baseline]
     known = [c for c in contradictions if c["slug"] in baseline]
 
