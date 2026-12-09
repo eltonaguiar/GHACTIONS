@@ -5,13 +5,25 @@ Zero API quota — git protocol only.
 Usage:
   python precheck.py <workflow_slug_or_file>
 """
-import subprocess, sys, os
+import subprocess, sys, os, shutil
 
-GIT = r'C:\Program Files\Git\cmd\git.exe'
-REPO = r'C:/Users/zerou/AppData/Local/hermes/cache/scratch/ghactions_repo'
+GIT = os.environ.get('GIT_BIN') or shutil.which('git') or r'C:\Program Files\Git\cmd\git.exe'
+# The target checkout used to be hardcoded to one agent's scratch clone, which made
+# every check fail on any other host. Resolve it, in order: env override, the known
+# Windows checkout, cwd, cwd's parent.
+_CANDIDATES = [
+    os.environ.get('GHA_TARGET_REPO'),
+    r'C:/Users/zerou/findtorontoevents_antigravity.ca',
+    os.getcwd(),
+    os.path.abspath(os.path.join(os.getcwd(), '..')),
+]
+REPO = next((c for c in _CANDIDATES if c and os.path.isdir(os.path.join(c, '.github', 'workflows'))), None)
+if not REPO:
+    raise SystemExit('target repo not found - set GHA_TARGET_REPO to the findtorontoevents checkout')
 
 def git(*args):
-    r = subprocess.run([GIT, '-C', REPO, *args], capture_output=True, text=True, timeout=60)
+    r = subprocess.run([GIT, '-C', REPO, *args], capture_output=True, text=True,
+                       encoding='utf-8', errors='replace', timeout=60)
     return r.returncode, r.stdout.strip(), r.stderr.strip()
 
 def main():
