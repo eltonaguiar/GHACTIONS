@@ -675,3 +675,9 @@ Log-level re-review (clean signals: ##[error]/Traceback/fatal/ModuleNotFoundErro
 - UPSTREAM: Yahoo Finance `quoteSummary` HTTP 404 ({"result":null,"error":"Not Found"}) — handled per-symbol (run still success). ml-monthly-retrain x2; torontoevent-deploy-riseoftheclaw x1; **picks-now-refresh x211** (heavy data degradation — many symbols not found). Recommend: validate/skip unknown symbols + fail-loud or count skipped symbols.
 - refresh-creator-updates: 'Error 500' hits are source-code echo — BENIGN.
 LESSON (repeat): metric fail%/runtime overstates defects; confirm with log signals before flagging.
+
+## FALSE-SUCCESS SCAN — batch 1 (15 active commit/deploy/data workflows) 2026-12-09
+Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found/ModuleNotFoundError/fatal:/remote: error (comments+echo filtered).
+- 15/15 CLEAN (no false-success). 14 truly clean; worldclass-pipeline's 'ModuleNotFoundError' is a timestamp-PREFIXED comment (# ...) = benign (detector should strip leading timestamp before '# ' check).
+- Caching where expected: worldclass-pipeline 16 cache lines, signal_tracking 10, ueps-pick-runner/winner-pattern-scanner/signal-recorder 4-6. Else no cache but low runtime.
+- Detector improvement: strip leading 'YYYY-..Z ' before deciding a line is a comment.
