@@ -10,19 +10,20 @@
   "main": 42
  },
  "verdicts": {
-  "BY_DESIGN": 36,
-  "NEVER_RAN": 9,
-  "GREEN_VERIFIED": 402,
+  "BY_DESIGN": 39,
+  "NEVER_RAN": 7,
+  "GREEN_VERIFIED": 392,
+  "COST_DEFECT": 1,
   "PROVISIONAL_GREEN": 1,
   "SILENT_FAILURE": 7,
-  "RED": 1,
-  "MASKED": 2
+  "MASKED": 4,
+  "RED": 7
  },
  "final_states": {
-  "COST_ONLY": 2,
-  "ACTIVE_WORK": 80,
-  "STABLE": 346,
-  "ONE_OFF_ARCHIVE": 30
+  "COST_ONLY": 1,
+  "ACTIVE_WORK": 86,
+  "STABLE": 334,
+  "ONE_OFF_ARCHIVE": 37
  },
  "quadrants": {
   "Q4": 223,
@@ -101,7 +102,7 @@
     "workflow_call"
    ],
    "crons": 0,
-   "verdict": "NEVER_RAN",
+   "verdict": "BY_DESIGN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "workflow_call",
@@ -125,9 +126,9 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "last_completed_run conclusion='failure' (verdict=NEVER_RAN); not STABLE",
+   "feature_disabled_note": "last_completed_run conclusion='failure' (verdict=BY_DESIGN); not STABLE",
    "cost": null,
-   "verdict_note": "no runs in window"
+   "verdict_note": "workflow_call helper: invoked as a callee, never runs standalone. Reclassified NEVER_RAN -> BY_DESIGN 2026-12-09; last completed run 2026-12-09T08:59:22Z proves it executes inside a caller."
   },
   {
    "slug": "_schedule-fields",
@@ -1421,8 +1422,8 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
-   "claimed_by": null,
+   "verdict": "COST_DEFECT",
+   "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q3",
@@ -1443,9 +1444,9 @@
     "at": "2026-12-09T21:43:08Z",
     "branch": "main"
    },
-   "final_state": "COST_ONLY",
-   "last_verified_run_id": 48396214860,
-   "feature_disabled_note": "avg 74.3 min/run over 76 runs (5649.0 min total) is a cost defect, not a failure (verdict=GREEN_VERIFIED, last conclusion='success')",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "last_completed_run conclusion='success' (verdict=COST_DEFECT); not STABLE",
    "cost": {
     "minutes": 5649.0,
     "runs": 76,
@@ -1453,7 +1454,7 @@
     "avg_minutes_per_run": 74.3,
     "wasted_minutes": 1540.5
    },
-   "verdict_note": "3 recent schedule runs success; intermittent failures (48091576125, 48064266803) trace to /audit 404 root cause = live_tracker hourly keep_files=false wipe (t_e795051e). P1 blocked."
+   "verdict_note": "COST_DEFECT (was the improvised token 'LONG', which is not in this corpus's vocabulary): durations 84.2/112.6/200.6 min on a 10 */3 * * * (720 min) cadence; 9 failures + 2 cancels in 20 runs; the 200.6-min run (48269989336) burned a third of the cadence before failing. Reclassified 2026-12-09T22:50Z - the note is about duration on a fixed cadence, which is what COST_DEFECT means here."
   },
   {
    "slug": "audit-drift-telemetry",
@@ -3065,7 +3066,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "MASKED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -3095,9 +3096,9 @@
     "at": "2026-12-09T20:34:37Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48398239323,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "last_completed_run conclusion='success' (verdict=MASKED); not STABLE",
    "cost": {
     "minutes": 680.0,
     "runs": 378,
@@ -3105,7 +3106,7 @@
     "avg_minutes_per_run": 1.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "MASKED per two review documents that both state a defect: latest/REVIEW.md cites run 48324681849 - success, 468 lines, but `fatal: pathspec 'claude_gainer_ml/data/' did not match any files` then `Nothing to push` (masked git-add failure; the model data path does not exist and the job still exits success); reviews/REVIEW-EVIDENCE-2026-12-09.md independently states SILENT_FAILURE. INDEX held GREEN_VERIFIED with the note 'in-parent batch review', which is how a batch promotion outran the reviews beside it. Corrected 2026-12-09."
   },
   {
    "slug": "claude-gainer-short-term",
@@ -4007,8 +4008,8 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
-   "claimed_by": null,
+   "verdict": "RED",
+   "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q2",
@@ -4031,7 +4032,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "last_completed_run conclusion='failure' (verdict=GREEN_VERIFIED); not STABLE",
+   "feature_disabled_note": "run 48412095589: '##[warning]commit/push budget 600s is spent - not starting git' -> 'Commit/push budget 600s exhausted before backoff; aborting'.",
    "cost": {
     "minutes": 957.0,
     "runs": 377,
@@ -4039,7 +4040,7 @@
     "avg_minutes_per_run": 2.5,
     "wasted_minutes": 31.2
    },
-   "verdict_note": "gh jobs: tick=success, steps_failed=0 gh log 976 lines, ##[error]=0 exit-fail=0 traceback=0 gh fallback: tracker had not ingested this post-12:21Z run locally at 12:42Z check."
+   "verdict_note": "run 48412095589: '##[warning]commit/push budget 600s is spent - not starting git' -> 'Commit/push budget 600s exhausted before backoff; aborting'."
   },
   {
    "slug": "crypto-ml-tracker",
@@ -4233,7 +4234,7 @@
    ],
    "crons": 2,
    "verdict": "GREEN_VERIFIED",
-   "claimed_by": null,
+   "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
@@ -4264,7 +4265,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "gh jobs: scan-and-track=success, steps_failed=0 gh log 226 lines, ##[error]=0 exit-fail=0 traceback=0 gh fallback (post-tracker run). INDEX semantic note carried: 0 winners/parse masking."
+   "verdict_note": "correction only: the */15 cron is commented out in workflow.yml; live crons are 2 */6 * * * and 2 3 * * 0. Runs at 06:26/12:22/18:17 match. My earlier '16x overdue' was a metric error, not a workflow defect."
   },
   {
    "slug": "daily-feed-summary",
@@ -6232,9 +6233,9 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
-   "claimed_by": null,
-   "workflow_state": "active",
+   "verdict": "BY_DESIGN",
+   "claimed_by": "hermes-deepseek-flash",
+   "workflow_state": "disabled_by_rename",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
@@ -6264,7 +6265,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "file is .github/workflows/discord_status.yml.disabled on main (contents API 404 for the .yml); last scheduled run 2026-12-09T00:49Z. Meta said active/GREEN_VERIFIED - stale."
   },
   {
    "slug": "dispatch-registry-changed",
@@ -8604,8 +8605,8 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
-   "claimed_by": null,
+   "verdict": "MASKED",
+   "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q3",
@@ -8626,9 +8627,9 @@
     "at": "2026-12-09T18:21:54Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48372725131,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "last_completed_run conclusion='success' (verdict=MASKED); not STABLE",
    "cost": {
     "minutes": 56.0,
     "runs": 52,
@@ -8636,7 +8637,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 38.5
    },
-   "verdict_note": "gh jobs: quality=success, steps_failed=0 gh log 1024 lines, ##[error]=0 exit-fail=0 traceback=0 gh fallback (post-tracker run)."
+   "verdict_note": "run 48129000161 (12-08) failed with '10 NEW blocking violation(s) of 89'; run 48372725131 (12-09) prints 'no baseline yet - advisory mode' and '0 NEW blocking violation(s) of 52'. GHACTIONS_LIVE/ is absent from main and the commit step never writes gha_quality_baseline.json, so the blocking gate cannot fire."
   },
   {
    "slug": "gha-queue-audit",
@@ -8693,7 +8694,7 @@
     "workflow_call"
    ],
    "crons": 0,
-   "verdict": "NEVER_RAN",
+   "verdict": "BY_DESIGN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "workflow_call",
@@ -8717,9 +8718,9 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "last_completed_run conclusion='failure' (verdict=NEVER_RAN); not STABLE",
+   "feature_disabled_note": "last_completed_run conclusion='failure' (verdict=BY_DESIGN); not STABLE",
    "cost": null,
-   "verdict_note": "no runs in window"
+   "verdict_note": "workflow_call helper: invoked as a callee, never runs standalone. Reclassified NEVER_RAN -> BY_DESIGN 2026-12-09; last completed run 2026-12-09T09:00:58Z."
   },
   {
    "slug": "gha-skipped-run-gate",
@@ -9275,8 +9276,8 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
-   "claimed_by": null,
+   "verdict": "RED",
+   "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q3",
@@ -9297,9 +9298,9 @@
     "conclusion": "success",
     "id": 48276057930
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48276057930,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "run 47860290193: '[hc-parity] picks=3500 divergent=1 js=0.15s py=0.01s' then exit 1 - a real JS/Python divergence.",
    "cost": {
     "minutes": 6.0,
     "runs": 6,
@@ -9307,7 +9308,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 3.6
    },
-   "verdict_note": "local log 346 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: hc-parity=success Supersedes INDEX failure 47860290193 (2026-12-07). Latest main is workflow_dispatch 2026-12-09 success."
+   "verdict_note": "run 47860290193: '[hc-parity] picks=3500 divergent=1 js=0.15s py=0.01s' then exit 1 - a real JS/Python divergence."
   },
   {
    "slug": "hierarchical-bayes",
@@ -11316,8 +11317,8 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
-   "claimed_by": null,
+   "verdict": "RED",
+   "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
@@ -11338,9 +11339,9 @@
     "at": "2026-12-09T13:09:00Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48308791351,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "run 48229737040: 'Python 3.10 was not found' then 'ERROR: Could not find a version that satisfies the requirement scikit-learn>=1.9.1' -> No matching distribution. requirements demand >=1.9.1 (needs >=3.12) while the job pins 3.10.",
    "cost": {
     "minutes": 16.0,
     "runs": 8,
@@ -11348,7 +11349,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Recovered post-merge (py3.12 + dir guards PR #1711); run 48271117653 succeeded 2026-12-09T09:30:17Z"
+   "verdict_note": "run 48229737040: 'Python 3.10 was not found' then 'ERROR: Could not find a version that satisfies the requirement scikit-learn>=1.9.1' -> No matching distribution. requirements demand >=1.9.1 (needs >=3.12) while the job pins 3.10."
   },
   {
    "slug": "ml-feedback-loop",
@@ -12688,8 +12689,8 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
-   "claimed_by": null,
+   "verdict": "RED",
+   "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q2",
@@ -12712,7 +12713,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "last_completed_run conclusion=None (verdict=GREEN_VERIFIED); not STABLE",
+   "feature_disabled_note": "run 48412215685: 'commit/push budget 360s exhausted before backoff; aborting' - same push-budget defect as crypto-intraday-sim, same minute.",
    "cost": {
     "minutes": 277.0,
     "runs": 194,
@@ -12720,7 +12721,7 @@
     "avg_minutes_per_run": 1.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "run 48412215685: 'commit/push budget 360s exhausted before backoff; aborting' - same push-budget defect as crypto-intraday-sim, same minute."
   },
   {
    "slug": "operator-review-today",
@@ -12838,11 +12839,11 @@
     "at": "2026-11-26T09:37:40Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
+   "final_state": "ONE_OFF_ARCHIVE",
    "last_verified_run_id": 45793728964,
    "feature_disabled_note": "",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: read-only FTP docroot probe from the db-sync-to-mirror 404 investigation, last run 2026-11-26T09:37Z, no cost row. Harmless but inert; keep only if the 404 is still open."
   },
   {
    "slug": "ops-ftp-docroot-test",
@@ -12884,11 +12885,11 @@
     "at": "2026-11-26T19:21:10Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
+   "final_state": "ONE_OFF_ARCHIVE",
    "last_verified_run_id": 45883005741,
    "feature_disabled_note": "",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: workflow_dispatch FTP WRITE probe - uploads a test file into the production docroot then deletes it. Investigation of the db-sync-to-mirror 404, last run 2026-11-26T19:21Z. An interrupted run leaves a stray file on a live web host; no cost row, so it is invisible to every cost/failure analysis. Owner should disable it now that the investigation is closed."
   },
   {
    "slug": "ops-ftp-locate",
@@ -12930,11 +12931,11 @@
     "at": "2026-11-26T09:46:52Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
+   "final_state": "ONE_OFF_ARCHIVE",
    "last_verified_run_id": 45795145735,
    "feature_disabled_note": "",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: read-only docroot locate probe, last run 2026-11-26T09:46Z, no cost row. Inert investigation tool."
   },
   {
    "slug": "ops-ftp-matrix",
@@ -12976,11 +12977,11 @@
     "at": "2026-11-26T09:39:45Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
+   "final_state": "ONE_OFF_ARCHIVE",
    "last_verified_run_id": 45794043665,
    "feature_disabled_note": "",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: read-only credential matrix probe referencing 10 distinct FTP secrets (50webs, GoDaddy, tdotevent). Last run 2026-11-26T09:39Z, no cost row. The credential breadth is the risk, not the read."
   },
   {
    "slug": "ops-ftp-names",
@@ -13022,11 +13023,11 @@
     "at": "2026-11-26T19:28:33Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
+   "final_state": "ONE_OFF_ARCHIVE",
    "last_verified_run_id": 45883908583,
    "feature_disabled_note": "",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: read-only filename probe, last run 2026-11-26T19:28Z, no cost row. Inert."
   },
   {
    "slug": "ops-ftp-php-test",
@@ -13068,11 +13069,11 @@
     "at": "2026-11-26T19:24:54Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
+   "final_state": "ONE_OFF_ARCHIVE",
    "last_verified_run_id": 45883470956,
    "feature_disabled_note": "",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: workflow_dispatch FTP WRITE probe - uploads a trivial .php beside _db_export_tmp.php, fetches it, deletes both. Last run 2026-11-26T19:24Z. Uploading executable code to production to answer a question is a one-off, not a standing tool; no cost row. Owner should disable it."
   },
   {
    "slug": "ops-htaccess-audit",
@@ -13114,11 +13115,11 @@
     "at": "2026-11-26T19:31:49Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
+   "final_state": "ONE_OFF_ARCHIVE",
    "last_verified_run_id": 45884314421,
    "feature_disabled_note": "",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: read-only .htaccess audit across 50webs/GoDaddy hosts, last run 2026-11-26T19:31Z, no cost row. Inert."
   },
   {
    "slug": "ops-laptop-ssh-setup",
@@ -16517,8 +16518,8 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
-   "claimed_by": null,
+   "verdict": "RED",
+   "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
@@ -16539,9 +16540,9 @@
     "at": "2026-12-09T04:44:58Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48230629190,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "run 46578166289: FLIPS 1 > BASELINE 0 -> ##[error]Sign-flip count regressed. Working gate, real regression; fix the resolver, not the baseline.",
    "cost": {
     "minutes": 20.0,
     "runs": 11,
@@ -16549,7 +16550,7 @@
     "avg_minutes_per_run": 1.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "run 46578166289: FLIPS 1 > BASELINE 0 -> ##[error]Sign-flip count regressed. Working gate, real regression; fix the resolver, not the baseline."
   },
   {
    "slug": "signal-engine",
@@ -18864,8 +18865,8 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
-   "claimed_by": null,
+   "verdict": "RED",
+   "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q2",
@@ -18896,7 +18897,7 @@
     "avg_minutes_per_run": 4.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "run 48413935763: torontoevent.net FTP attempt 1/2/3 timed out -> FTP failed after 3 attempts."
   },
   {
    "slug": "torontoevent-goldmine-tracker",

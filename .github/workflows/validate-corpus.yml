@@ -88,18 +88,32 @@ jobs:
         run: python3 tools/sync_triggers_from_yaml.py --self-test
       - name: Self-test (the verdict gate must reject an INDEX that contradicts its review)
         run: python3 tools/check_verdict_consistency.py --self-test
-      - name: Self-test (the guard must catch a marker hidden in a JSON string)
+      - name: Self-test (the guard must catch a real marker and spare a quoted one)
+        # 2026-12-09: the previous version of this step asserted that conflict markers INSIDE A JSON string must
+        # fail the corpus. They must not - a marker inside a parsed string is content, and a real structural marker
+        # makes the file unparseable, which is already reported as INVALID. A peer's claim file documenting a
+        # conflict-marker defect was rejected for quoting "commit 73ce5df9 carried <<<<<<< HEAD markers".
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
           mkdir -p "$tmp/WORKFLOWS/x/latest"
-          printf '{"note": "<<<<<<< HEAD\\nours\\n=======\\ntheirs\\n>>>>>>> b"}' > "$tmp/WORKFLOWS/x/meta.json"
           printf '{"workflows": []}' > "$tmp/INDEX.json"
-          if python3 tools/validate_corpus.py "$tmp"; then
-            echo "::error::validator passed a tree containing conflict markers inside a JSON string"
+          python3 - "$tmp" <<'PY'
+          import json, sys, pathlib
+          root = pathlib.Path(sys.argv[1])
+          (root / "WORKFLOWS" / "x" / "meta.json").write_text(
+              json.dumps({"note": "<<<<<<< HEAD ours ======= theirs >>>>>>> b"}))
+          PY
+          if ! python3 tools/validate_corpus.py "$tmp"; then
+            echo "::error::validator rejected a tree whose JSON merely QUOTES conflict markers"
             exit 1
           fi
-          echo "self-test OK: hidden-marker tree rejected"
+          printf '<<<<<<< HEAD\nours\n=======\ntheirs\n>>>>>>> b\n' > "$tmp/WORKFLOWS/x/REVIEW.md"
+          if python3 tools/validate_corpus.py "$tmp"; then
+            echo "::error::validator passed a tree with a real conflict marker in a markdown file"
+            exit 1
+          fi
+          echo "self-test OK: quoted markers tolerated, real markers rejected"
 
       - name: Verdict consistency (INDEX verdict vs the review document beside it)
         # Why: on 2026-12-09 INDEX.json carried 11 GREEN_VERIFIED verdicts whose own review documents

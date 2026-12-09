@@ -59,6 +59,37 @@ def walk(root):
 CLAIM_DIR = "CLAIMS/"
 
 
+VERDICTS = {
+    "GREEN_VERIFIED", "PROVISIONAL_GREEN", "BY_DESIGN", "NEVER_RAN", "SILENT_FAILURE", "MASKED",
+    "RED", "COST_DEFECT", "SKIPPED",
+}
+
+
+def bad_verdicts(root):
+    """Return [(slug, verdict)] for meta.json files whose verdict is outside the corpus vocabulary.
+
+    Found 2026-12-09: `audit-dashboard` carried the verdict `LONG`, invented for a workflow that runs 84-200 minutes on a
+    720-minute cadence. Every published distribution silently counted it as its own category - a verdict token that no
+    gate knows is worse than a wrong verdict, because nothing downstream can classify it.
+    """
+    out = []
+    base = os.path.join(root, "eltonaguiar", "findtorontoevents_antigravity.ca", "WORKFLOWS")
+    if not os.path.isdir(base):
+        return out
+    for slug in sorted(os.listdir(base)):
+        mp = os.path.join(base, slug, "meta.json")
+        if not os.path.exists(mp):
+            continue
+        try:
+            with open(mp, encoding="utf-8") as fh:
+                v = (json.load(fh) or {}).get("verdict")
+        except Exception:
+            continue
+        if v and v not in VERDICTS:
+            out.append((slug, v))
+    return out
+
+
 def check(root, verbose=False):
     """Return (scanned, bad_json, markers, empty_claims).
 
@@ -71,6 +102,7 @@ def check(root, verbose=False):
     bad_json, markers, empty_claims, scanned = [], [], [], 0
     for path in walk(root):
         rel = os.path.relpath(path, root).replace(os.sep, "/")
+        parsed_json = False
         if rel.endswith(".json"):
             scanned += 1
             try:
@@ -83,6 +115,7 @@ def check(root, verbose=False):
             try:
                 with open(path, encoding="utf-8") as fh:
                     json.load(fh)
+                parsed_json = True
             except Exception as exc:  # noqa: BLE001 - any parse failure is the finding
                 bad_json.append((rel, str(exc)[:200]))
         if rel.endswith(TEXT_EXT):
@@ -92,7 +125,12 @@ def check(root, verbose=False):
             except OSError:
                 continue
             if rel.endswith(".json"):
-                if ANY_MARKER.search(text) or BARE_SEP.search(text):
+                # A JSON file that PARSES cannot contain a structural conflict marker - a marker would make it
+                # unparseable, and that is already reported as INVALID above. Scanning raw text for `<<<<<<<` only
+                # ever matches marker text QUOTED INSIDE A STRING VALUE, which is content: on 2026-12-09 a claim
+                # documenting a conflict-marker defect ("commit 73ce5df9 carried <<<<<<< HEAD markers ...") failed
+                # this gate for quoting the very thing it reported.
+                if not parsed_json and (ANY_MARKER.search(text) or BARE_SEP.search(text)):
                     markers.append(rel)
             elif LINE_MARKER.search(text) or BARE_SEP.search(text):
                 markers.append(rel)
@@ -373,7 +411,14 @@ def main(argv=None):
                 % (drift["lagging"], drift["lag_minutes"])
             )
 
-    if bad_json or markers or (drift is not None and (drift["semantic"] or drift["missing_row"])):
+    vocab = bad_verdicts(root)
+    if vocab:
+        print("verdicts outside the corpus vocabulary: %d" % len(vocab))
+        for slug, v in vocab[:20]:
+            print("  BAD-VERDICT %s: %r (allowed: %s)" % (slug, v, ", ".join(sorted(VERDICTS))))
+        print("  a token no gate knows is worse than a wrong verdict - fix the row, or add the token to VERDICTS")
+
+    if bad_json or markers or vocab or (drift is not None and (drift["semantic"] or drift["missing_row"])):
         print("\nFAILED: corpus corruption detected", file=sys.stderr)
         return 1
     print("\nOK: corpus is internally consistent")
