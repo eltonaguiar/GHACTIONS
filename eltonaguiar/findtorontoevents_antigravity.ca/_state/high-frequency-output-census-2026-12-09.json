@@ -1,0 +1,79 @@
+{
+ "schema": "high-frequency-output-census/v1",
+ "generated_at": "2026-12-09T12:43:23Z",
+ "cohort_size": 18,
+ "zero_consumer_outputs": [
+  {
+   "workflow": "quan-engine-live",
+   "runs_per_day": 48,
+   "output": "quan_engine/data/market_analysis.json",
+   "consumers": 0
+  },
+  {
+   "workflow": "regime-terminal",
+   "runs_per_day": 48,
+   "output": "STOCKS/competition/.regime_cache.json",
+   "consumers": 0
+  },
+  {
+   "workflow": "tv-paper-tpsl-watchdog",
+   "runs_per_day": 48,
+   "output": "nothing",
+   "consumers": 0
+  },
+  {
+   "workflow": "ops-log-audit",
+   "runs_per_day": 48,
+   "shards": 3,
+   "output": "log text only",
+   "consumers": 0,
+   "runner": "self-hosted gx10"
+  }
+ ],
+ "heavily_consumed": [
+  {
+   "workflow": "winner-pattern-scanner",
+   "output": "alpha_engine/data/active_picks.json",
+   "consumers": 4101
+  },
+  {
+   "workflow": "momentum-catcher",
+   "output": "alpha_engine/data/active_picks.json",
+   "consumers": 4101
+  },
+  {
+   "workflow": "now-scanner",
+   "output": "findcryptopairs/now.html",
+   "consumers": 22
+  },
+  {
+   "workflow": "signal-engine",
+   "output": "data/audit_trail.db",
+   "consumers": 19
+  }
+ ],
+ "watchdog_inertness": {
+  "input": {
+   "path": "alpha_engine/data/tv_paper_positions_snapshot.json",
+   "on_main": false,
+   "effect": "guard exits 0 every run - 48/day printing standby mode"
+  },
+  "annotation": {
+   "was": "::warning ::TV paper TP/SL violations detected",
+   "problem": "space before :: - GitHub parses ::warning:: only, so it was plain log text",
+   "counts": {
+    "valid": 0,
+    "malformed": 1
+   },
+   "fixed_in": "eeec7d95f"
+  },
+  "masking": "continue-on-error: true plus 'exit 0' after the warning - a violation leaves the run green; not changed (policy)"
+ },
+ "landed": "eeec7d95f - corrected the annotation to ::warning:: (the one unambiguous bug)",
+ "not_landed": [
+  "produce the snapshot or drop the cron to hourly (48/day of standby)",
+  "let the watchdog fail a run",
+  "give ops-log-audit a persisted output"
+ ],
+ "rule": "a cadence is justified by a consumer, not by a name - trace each committed file to a reader before defending its frequency"
+}
