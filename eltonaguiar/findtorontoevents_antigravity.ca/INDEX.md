@@ -5,7 +5,7 @@ Derived from `WORKFLOWS/*/meta.json` | 458 workflows | 9 shards
 
 Verdicts: BY_DESIGN=38, GREEN_VERIFIED=402, MASKED=2, NEVER_RAN=7, PROVISIONAL_GREEN=1, RED=1, SILENT_FAILURE=7
 
-Final states: ACTIVE_WORK=85, COST_ONLY=2, ONE_OFF_ARCHIVE=30, STABLE=341 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=85, COST_ONLY=2, ONE_OFF_ARCHIVE=37, STABLE=334 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=15, Q4=223, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -437,13 +437,13 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fix-ghost-cards` | 2 | - | - | 45783171827 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `kimi-fetch-movies` | 4 | - | - | 45777044885 | STABLE | 45777044885 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `mysql_dedup_fix` | 4 | - | - | 45783239438 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-docroot-probe` | 4 | - | - | 45793728964 | STABLE | 45793728964 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-docroot-test` | 6 | - | - | 45883005741 | STABLE | 45883005741 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-locate` | 0 | - | - | 45795145735 | STABLE | 45795145735 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-matrix` | 4 | - | - | 45794043665 | STABLE | 45794043665 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-names` | 6 | - | - | 45883908583 | STABLE | 45883908583 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-php-test` | 6 | - | - | 45883470956 | STABLE | 45883470956 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-htaccess-audit` | 0 | - | - | 45884314421 | STABLE | 45884314421 | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-docroot-probe` | 4 | - | - | 45793728964 | ONE_OFF_ARCHIVE | 45793728964 | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-docroot-test` | 6 | - | - | 45883005741 | ONE_OFF_ARCHIVE | 45883005741 | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-locate` | 0 | - | - | 45795145735 | ONE_OFF_ARCHIVE | 45795145735 | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-matrix` | 4 | - | - | 45794043665 | ONE_OFF_ARCHIVE | 45794043665 | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-names` | 6 | - | - | 45883908583 | ONE_OFF_ARCHIVE | 45883908583 | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-php-test` | 6 | - | - | 45883470956 | ONE_OFF_ARCHIVE | 45883470956 | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `ops-htaccess-audit` | 0 | - | - | 45884314421 | ONE_OFF_ARCHIVE | 45884314421 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `pick-flow-snapshot-fast` | 2 | - | - | 45783312535 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `pod-equity-breakout-emit` | 4 | - | - | 45923973282 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `queue-reaper-selftest` | 4 | 8 | 0 | 47993546618 | ACTIVE_WORK | - | - |
