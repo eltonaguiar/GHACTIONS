@@ -95,7 +95,11 @@ jobs:
           set -euo pipefail
           tmp="$(mktemp -d)"
           mkdir -p "$tmp/WORKFLOWS/x/latest"
-          printf '{"workflows": []}' > "$tmp/INDEX.json"
+          # 2026-12-10: the fixture used an empty INDEX, but the index-vs-meta check added later calls a meta.json
+          # with no INDEX row 'MISSING-ROW x' and exits 1. So this self-test has failed on EVERY run since that check
+          # landed - 18 of the last 100 runs failed, and the rest were cancelled. A permanently red step is the most
+          # expensive kind: it trains everyone to read a red corpus as normal. The fixture now carries the row.
+          printf '{"workflows": [{"slug": "x"}]}' > "$tmp/INDEX.json"
           python3 - "$tmp" <<'PY'
           import json, sys, pathlib
           root = pathlib.Path(sys.argv[1])

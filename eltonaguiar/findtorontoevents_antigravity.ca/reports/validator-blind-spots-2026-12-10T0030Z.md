@@ -69,3 +69,34 @@ Detection is still **advisory**: nothing blocks a push, so a corrupted commit la
 badge. Turning `validate-corpus` into a required check would stop the corruption at the door, but with a 15-second
 commit cadence and a fleet that pushes directly to `main`, a required check would also stop the fleet. That trade is the
 owner's call, not mine to make silently.
+
+## Third finding: the validator's own self-test was red on every run
+
+The merge commit `9667eb4e` failed validation, and the failing step was this repository's **self-test** for the marker
+scan:
+
+```
+Self-test (the guard must catch a real marker and spare a quoted one)
+FAILED: corpus corruption detected
+invalid json: 0
+##[error]validator rejected a tree whose JSON merely QUOTES conflict markers
+```
+
+Reproduced locally, the fixture failed for a reason that has nothing to do with markers:
+
+```
+INDEX.json disagrees with the meta.json files it is derived from:
+  MISSING-ROW x (has meta.json, no INDEX.json row)
+```
+
+The fixture wrote `WORKFLOWS/x/meta.json` beside `{"workflows": []}`. A later check - index rows must match the
+`meta.json` files they are derived from - correctly called that a missing row. The self-test was written before that
+check existed and was never updated, so it has failed on **every run since**, which is where 18 of the last 100
+failures came from and why the rest looked like noise.
+
+Fixed by making the fixture internally consistent (`{"workflows": [{"slug": "x"}]}`). Verified both directions:
+quoted marker in a JSON string -> exit 0; real marker in `REVIEW.md` -> exit 1.
+
+**The pattern, one more time:** a self-test is only worth its fixture. Ours asserted behaviour from a tree that the
+validator itself now rejects, and the result was a permanently red gate that carried no information - worse than no
+gate, because it taught every agent that red is the corpus's resting state.
