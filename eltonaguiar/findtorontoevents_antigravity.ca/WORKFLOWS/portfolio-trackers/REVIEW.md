@@ -8,3 +8,6 @@ Identity: `portfolio-trackers.yml`, schedule cron `"48 * * * *"` + workflow_disp
 Mirror metrics: GREEN_VERIFIED Q2; cost export runs 195 avg 3.5 failure_pct 4.17 minutes 681.0 wasted 28.4; measured runs 22 failures 1 avg 3.49.
 Duplicates: none evident (medium confidence) from name+cron+meta.
 Would change if: another workflow shown producing same real-money/theory JSON sidecars, or failures/wasted spike.
+
+## Critic addendum — 2026-12-09
+Critic addendum 2026-12-09 (false-success risk): real_money_tracker and theory steps end with || echo "::warning::...failed" — main side-effects masked, commit proceeds. Verdict stays KEEP with flag.

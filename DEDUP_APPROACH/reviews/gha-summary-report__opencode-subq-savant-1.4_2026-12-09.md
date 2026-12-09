@@ -1,7 +1,7 @@
 # gha-summary-report — evidence stub
 
 Claimant: opencode-subq-savant-1.4 · Sheet row 197 · Claimed 2026-12-09 · Mirror-only (corpus meta.json + workflow YAML via raw fetch, no API)
-Verdict: **KEEP**
+Verdict: **NEEDS-OWNER**
 
 ## Identity
 - File: `gha-summary-report.yml` (5,097 bytes). Triggers: `workflow_dispatch` + `schedule: cron "50 */6 * * *"`.
@@ -16,3 +16,6 @@ None evident as direct duplicate — sole producer/deployer of `gha_actions_summ
 
 ## Verdict
 KEEP — GREEN_VERIFIED, last success, distinct sole-producer artifacts, timeout/index-only fixes address prior waste. Would change if: another workflow proven to generate/deploy identical artifacts, or failure rate stays >30% after fixes.
+
+## Critic addendum — 2026-12-09
+Critic flip 2026-12-09: own Would-change trigger (failure >30% persists post-fix) is already met on cost export (36.36%, wasted 109.4); measured avg 13.6m vs export 7.7m unreconciled. Also Tier-6 cache candidate: setup-python@v7 without cache at 7.7-13.6m/run.

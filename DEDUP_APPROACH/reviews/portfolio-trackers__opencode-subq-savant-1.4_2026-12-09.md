@@ -18,3 +18,6 @@ None evident (medium confidence) from name+cron+meta only; distinctive hourly re
 
 ## Verdict
 KEEP — verified green, low failure rate, low wasted (28.4/681.0), distinctive outputs. Would change if: another workflow shown producing same real-money/theory JSON sidecars, or failures/wasted spike materially.
+
+## Critic addendum — 2026-12-09
+Critic addendum 2026-12-09 (false-success risk): real_money_tracker and theory steps end with || echo "::warning::...failed" — main side-effects masked, commit proceeds. Verdict stays KEEP with flag.

@@ -17,3 +17,6 @@ None evident (low confidence). Distinct producer `self_optimizing_bot.py`, singl
 
 ## Verdict
 KEEP — recent measured runs clean (0/11), last success, ~3 min/run, distinct producer; historical 28.57% failure/wasted superseded. Would change if: 28.57% failure recurs, bot outputs found unused/superseded, or concrete duplicate producer evidenced.
+
+## Critic addendum — 2026-12-09
+Critic addendum 2026-12-09 (evidence note): has actions/cache@v6 pip path already; cost-window 28.57% vs measured 0/11 unreconciled — treat KEEP as provisional pending larger measured window.

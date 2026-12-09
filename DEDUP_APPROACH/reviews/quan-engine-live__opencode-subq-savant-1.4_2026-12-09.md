@@ -18,3 +18,6 @@ None evident from name+cron+meta (low confidence; corpus-wide cron scan not done
 
 ## Verdict
 KEEP — 5/5 parallel-review successes, last success, 3.1 min/run, no evident duplicate. Would change if: failure/wasted climb materially, or corpus scan shows another slug running same `quan_engine.scanner` producer.
+
+## Critic addendum — 2026-12-09
+Critic addendum 2026-12-09 (false-success risk): Push picks to audit trail and Resolve TP/SL outcomes both continue-on-error:true — DB write/resolution failures invisible in conclusion. Verdict stays KEEP with flag; recommend fail-loud on those steps.

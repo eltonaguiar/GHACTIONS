@@ -17,3 +17,6 @@ Verdict: **KEEP**
 
 ## Verdict
 KEEP — green-verified/active, recent success, distinct detection-only producer at 3.1 min/run; historical export waste does not outweigh current verified state. Would change if: post-fix runs regress repeatedly, or evidence shows another `gha-*` workflow already produces same R1–R12 outputs on same cadence.
+
+## Critic addendum — 2026-12-09
+Critic addendum 2026-12-09 (evidence note): cost 20% (n=52) vs measured 0/10 unreconciled; system-python only so no cache question. KEEP provisional pending reconciled window.

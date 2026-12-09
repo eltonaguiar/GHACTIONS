@@ -8,3 +8,6 @@ Identity: `self_optimizing_trading.yml`, schedule cron `'13 */4 * * *'` + push[m
 Mirror metrics: GREEN_VERIFIED runtime_verified Q3; cost export runs 58 avg 3.0 failure_pct 28.57 wasted 50.3; measured runs 11 failures 0 avg 2.85.
 Duplicates: none evident (low confidence); distinct producer/purpose, no other slug in meta.
 Would change if: 28.57% failure recurs in measured runs, outputs found unused/superseded, or concrete duplicate evidenced.
+
+## Critic addendum — 2026-12-09
+Critic addendum 2026-12-09 (evidence note): has actions/cache@v6 pip path already; cost-window 28.57% vs measured 0/11 unreconciled — treat KEEP as provisional pending larger measured window.

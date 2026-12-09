@@ -7,3 +7,6 @@ Evidence: run_id 48215400315 (success 2026-12-09T03:02:07Z main) · log_line: me
 Identity: `refresh-creator-updates.yml`, cron `'39 2 * * *'` daily + dispatch, job `refresh-updates` 30m.
 Metrics: GREEN_VERIFIED Q4; cost runs 8 avg 15.6 wasted 0.0; measured runs 3 failures 0 avg 18.28.
 Duplicates: none evident (low confidence beyond fetched evidence).
+
+## Critic addendum — 2026-12-09
+Critic addendum 2026-12-09 (false-success by design): curl failure and HTTP 5xx/mod_fcgid paths sys.exit(0) — zero failures is definitional, not observed health. Verdict stays KEEP (explicit graceful degradation) with flag.

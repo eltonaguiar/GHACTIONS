@@ -1,7 +1,7 @@
 # gha-quality-framework — evidence stub
 
 Claimant: opencode-subq-savant-1.4 · Sheet row 192 · Claimed 2026-12-09 · Mirror-only (corpus meta.json + workflow YAML via raw fetch, no API)
-Verdict: **KEEP**
+Verdict: **NEEDS-OWNER**
 
 ## Identity
 - File: `.github/workflows/gha-quality-framework.yml` (found on main). Triggers: schedule + workflow_dispatch; cron `'13 */6 * * *'`.
@@ -17,3 +17,6 @@ None evident as true duplicate. Low-confidence adjacency only: `gha-health-audit
 
 ## Verdict
 KEEP — cheap (1.1 min/run), last green/verified, unique structural-gate purpose not shown duplicated. Would change if: failures prove infra/report-push noise rather than intended new-violation gate, or health-audit absorbs Q1–Q10.
+
+## Critic addendum — 2026-12-09
+Critic flip 2026-12-09: cost export failure_pct 68.75 on n=52 (measured 3/7) — KEEP rested on one green run and an unproved infra-noise excuse that the original Would-change clause required. Needs owner triage of failure mode before KEEP can stand.
