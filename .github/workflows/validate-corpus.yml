@@ -113,6 +113,17 @@ jobs:
         # Local and quota-free: 444 rows compared, 0 skipped. Rows without a stored YAML are
         # reported as skipped, never as passing.
         run: python3 tools/check_trigger_consistency.py
+      - name: Stored workflow YAML vs main (report only, daily)
+        # 2026-12-09: 180 of 417 stored copies had drifted from main and the consistency gates could not see it
+        # (a stale record compared against a stale file agrees). Reported, not enforced, because main changes
+        # constantly - three copies went stale within 20 minutes of a refresh - so enforcing it per push would flap.
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          CORPUS_GIT: git
+        run: |
+          python3 tools/refresh_workflow_yaml.py --check || echo "::warning::stored workflow YAML has drifted from main - run tools/refresh_workflow_yaml.py --write"
+
       - name: Triggers derived from YAML (meta.json must match the file it describes)
         # 2026-12-09: the consistency gate above compares meta.json against the STORED yaml, so while both
         # were stale it reported zero mismatches. This one fails when a meta has drifted from its own file,
