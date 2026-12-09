@@ -154,6 +154,46 @@ def index_drift(root):
     return dict(semantic=semantic, missing_row=missing_row, lagging=lagging, lag_minutes=lag_minutes)
 
 
+REVIEW_VERDICT = re.compile(r"\*\*Verdict:\s*([A-Z_]+)\*\*")
+
+
+def review_divergence(root):
+    """Count workflows whose evidence review reaches a different verdict than INDEX.json.
+
+    The review layer is a *mechanical first pass* - the page says so, and these are not confirmed
+    verdicts - so divergence is not a failure. It is, however, the single most load-bearing number
+    about the corpus's own honesty: if reviews keep finding SILENT_FAILURE on workflows the index
+    publishes as GREEN_VERIFIED, then the published assurance is contradicted by evidence already
+    collected. Silence about that is worse than the number.
+    """
+    index_path = os.path.join(root, "INDEX.json")
+    workflows = os.path.join(root, "WORKFLOWS")
+    if not all(os.path.exists(x) for x in (index_path, workflows)):
+        return None
+    with open(index_path, encoding="utf-8") as fh:
+        published = {w.get("slug"): w.get("verdict") for w in json.load(fh).get("workflows", [])}
+    pairs = {}
+    for slug in sorted(os.listdir(workflows)):
+        rdir = os.path.join(workflows, slug, "reviews")
+        if not os.path.isdir(rdir):
+            continue
+        latest = None
+        for name in sorted(os.listdir(rdir)):
+            if not name.endswith(".md"):
+                continue
+            with open(os.path.join(rdir, name), encoding="utf-8", errors="replace") as fh:
+                found = REVIEW_VERDICT.search(fh.read())
+            if found:
+                latest = found.group(1)
+        if latest:
+            pairs[slug] = (latest, published.get(slug))
+    disagree = {k: v for k, v in pairs.items() if v[0] != v[1]}
+    worst = {k: v for k, v in disagree.items() if v[0] == "SILENT_FAILURE" and v[1] in ("GREEN_VERIFIED", "PROVISIONAL_GREEN")}
+    return dict(total=len(pairs), disagree=len(disagree), worst=worst,
+                silent_reviews=sum(1 for v in pairs.values() if v[0] == "SILENT_FAILURE"),
+                silent_index=sum(1 for v in published.values() if v == "SILENT_FAILURE"))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("root", nargs="?", default=".")
@@ -191,6 +231,30 @@ def main(argv=None):
                     "%d `GREEN_VERIFIED` rows cite no run id in `REVIEW.md`, against the corpus "
                     "rule that *a verdict cites a run id and a log line*. These stay "
                     "`GREEN_VERIFIED` until a human records the demotion decision.\n\n" % len(missing)
+                )
+
+    div = review_divergence(root)
+    if div is not None:
+        print(
+            "INFO: evidence reviews disagree with INDEX.json on %d of %d reviewed workflows; "
+            "%d SILENT_FAILURE reviews sit on rows published as GREEN_VERIFIED/PROVISIONAL_GREEN "
+            "(reviews say %d silent failures, INDEX.json says %d). Reviews are a mechanical first "
+            "pass, not confirmed verdicts - promoting them is a recorded decision, not a rebuild."
+            % (div["disagree"], div["total"], len(div["worst"]), div["silent_reviews"], div["silent_index"])
+        )
+        if args.verbose:
+            for slug, (rv, iv) in sorted(div["worst"].items())[:40]:
+                print("  REVIEW-GAP %s: review=%s index=%s" % (slug, rv, iv))
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write(
+                    "\n### Evidence reviews vs published index\n\n"
+                    "| | |\n|---|---|\n"
+                    "| reviewed workflows | %d |\n| verdict disagreements | %d |\n"
+                    "| SILENT_FAILURE reviews on rows published green | **%d** |\n"
+                    "| silent failures: reviews / index | %d / %d |\n\n"
+                    % (div["total"], div["disagree"], len(div["worst"]), div["silent_reviews"], div["silent_index"])
                 )
 
     drift = index_drift(root)
