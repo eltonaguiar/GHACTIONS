@@ -1,640 +1,356 @@
-slug,verdict,class,severity,line,evidence,fix
-2hour_challenge,REVIEW,SWALLOWED_STAGE,P2,66,git add REAL_CHALLENGE_RESULTS.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-2hour_challenge,REVIEW,SWALLOWED_STAGE,P2,67,git add REAL_CHALLENGE_FINAL.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
-_dynamic-runner-template,OK,,,,,
-_schedule-fields,OK,,,,,
-ab_analysis,REVIEW,SWALLOWED_STAGE,P2,126,"[ -f ""$f"" ] && git add ""$f"" || true",`git add ... || true` hides a missing artifact; assert the file exists first
-academic-strategies-daily,OK,,,,,
-actions-failure-guardian,OK,,,,,
-adaptive-trust-tuner,OK,,,,,
-ai-leaderboard-freshness,OK,,,,,
-ai-leaderboard-refresh,OK,,,,,
-ai-leaderboard-refresh-2,FIX,PIN_FLOOR,P1,22,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-ai-leaderboard-refresh-2,FIX,PIN_FLOOR,P1,28,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-ai-leaderboard-refresh-2,FIX,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
-ai-model-portfolios-daily,REVIEW,SWALLOWED_STAGE,P2,138,git add audit_dashboard/data/pf_portfolios.json audit_dashboard/data/pf_portfolio_*.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ai-tournament-pipeline,REVIEW,SWALLOWED_STAGE,P2,307,git add audit_dashboard/data/ai_tournament_model_summary.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ai-tournament-pipeline,REVIEW,SWALLOWED_STAGE,P2,308,git add audit_dashboard/data/tier_rating_algorithms.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ai-tournament-pipeline,REVIEW,SWALLOWED_STAGE,P2,309,git add audit_dashboard/data/ai_tournament_model_diagnostics.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ai-tournament-price-tracker,REVIEW,SWALLOWED_STAGE,P2,89,git add -f audit_dashboard/data/ai_tournament_leaderboard.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ai-tournament-price-tracker,REVIEW,SWALLOWED_STAGE,P2,90,git add audit_dashboard/data/ai_tournament_model_summary.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ai-tournament-price-tracker,REVIEW,SWALLOWED_STAGE,P2,91,git add data/ai_tournament/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ai-tournament-price-tracker,REVIEW,SWALLOWED_STAGE,P2,92,git add audit_dashboard/data/ai_tournament_picks_latest.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-algorithm-competition-refresh,OK,,,,,
-alpha-engine-bond,FIX,PIN_FLOOR,P1,30,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-alpha-engine-bond,FIX,PIN_FLOOR,P1,35,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-alpha-engine-bond,FIX,SWALLOWED_STAGE,P2,73,git add -f alpha_engine/data/active_picks_bond.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-engine-bond,FIX,SWALLOWED_STAGE,P2,74,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-engine-daily-picks,FIX,CANCEL_DEPLOY,P1,43,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-alpha-engine-etf,REVIEW,SWALLOWED_STAGE,P2,76,git add alpha_engine/data/etf_sector_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-engine-etf,REVIEW,SWALLOWED_STAGE,P2,77,git add alpha_engine/data/etf_decay_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-engine-fast,REVIEW,SWALLOWED_STAGE,P2,110,"git add -- ""$_f"" 2>/dev/null || true",`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-engine-live,REVIEW,SWALLOWED_STAGE,P2,912,git add prediction_market_agents/data/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-engine-live,REVIEW,SWALLOWED_STAGE,P2,913,git add copy_trader_intel/data/polymarket_trader_profiles.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-engine-live,REVIEW,SWALLOWED_STAGE,P2,914,git add copy_trader_intel/data/polymarket_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-engine-live,REVIEW,SWALLOWED_STAGE,P2,916,git add -f alpha_engine/data/rf_model.pkl 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-engine-live,REVIEW,SWALLOWED_STAGE,P2,917,git add alpha_engine/data/freshpicks_sent.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-engine-live,REVIEW,SWALLOWED_STAGE,P2,918,git add ml_crypto_predictor/enhanced_models/live_picks/all_picks_log.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-engine-live,REVIEW,SWALLOWED_STAGE,P2,919,git add data/freshpicks_gate_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-engine-live,REVIEW,SWALLOWED_STAGE,P2,920,git add data/audit_trail.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-equity-breakout,REVIEW,SWALLOWED_STAGE,P2,91,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-gainer-capture,REVIEW,SWALLOWED_STAGE,P2,59,git add alpha_engine/data/gainer_capture_picks.json alpha_engine/data/gainer_portfolio_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-quant-stack,REVIEW,SWALLOWED_STAGE,P2,100,git add -A alpha_engine/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-suite-daily-refresh,OK,,,,,
-alpha-trend-catcher,REVIEW,SWALLOWED_STAGE,P2,86,git add alpha_engine/data/trend_catcher_backtest.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-alpha-verify-predictions,OK,,,,,
-alpha-weekly-validation,OK,,,,,
-analyst-tracker,REVIEW,SWALLOWED_STAGE,P2,65,git add predictions/data/*.json predictions/data/*.csv 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-analyst-tracker,REVIEW,SWALLOWED_STAGE,P2,114,git add predictions/data/*.json predictions/data/*.csv 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-anti-overfit-gate,OK,,,,,
-asset-class-freshness-watchdog,OK,,,,,
-asterdex-paper-trading,REVIEW,SWALLOWED_STAGE,P2,152,git add -f trading/data/positions.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-asterdex-paper-trading,REVIEW,SWALLOWED_STAGE,P2,153,git add trading/data/dashboard_data.json trading/data/signals_log.json trading/data/last_run.txt 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-audit-dashboard,FIX,SWALLOWED_STAGE,P2,1051,"git add ""$f"" 2>&1 || true",`git add ... || true` hides a missing artifact; assert the file exists first
-audit-dashboard,FIX,SWALLOWED_STAGE,P2,1063,git add audit_dashboard/data/hybrid_gate_report.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-audit-dashboard,FIX,SWALLOWED_STAGE,P2,1066,[ -f docs/audit_deploy.json ] && git add docs/audit_deploy.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-audit-dashboard,FIX,CANCEL_DEPLOY,P1,72,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-audit-drift-telemetry,OK,,,,,
-audit-frontend-manifest,OK,,,,,
-audit-hourly-update,OK,,,,,
-audit-impact-tracker,REVIEW,SWALLOWED_STAGE,P2,51,git add battleground/data/audit_baseline_20260313.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-audit-impact-tracker,REVIEW,SWALLOWED_STAGE,P2,52,git add battleground/data/audit_impact_results.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-audit-impact-tracker,REVIEW,SWALLOWED_STAGE,P2,53,git add battleground/data/alpha_benchmark_report.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-audit3-denylist-watchdog,OK,,,,,
-audit3-evidence,OK,,,,,
-audit3-health,OK,,,,,
-audit3-ledger,OK,,,,,
-auto-retire-daily,FIX,SWALLOWED_PUSH,P1,80,# 2026-06-21: was `git push ... || true` — a bare silent mask (the exact,A failed push currently exits 0; drop `|| true` or fail on no-remote-change
-auto-shutdown-monitor,OK,,,,,
-automated-reporting,OK,,,,,
-autonomous_trading,REVIEW,SWALLOWED_STAGE,P2,194,git add trading_results.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-autonomous_trading,REVIEW,SWALLOWED_STAGE,P2,195,git add trading_bot.log || true,`git add ... || true` hides a missing artifact; assert the file exists first
-autonomous_trading,REVIEW,SWALLOWED_STAGE,P2,196,git add PERFORMANCE_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
-baby-strat-forward-paper,OK,,,,,
-backfill,REVIEW,SWALLOWED_STAGE,P2,65,"git add audit_trail/ data/ 2>/dev/null || echo ""::warning::git add audit_trail/ data/ failed (nothing staged from those paths)""",`git add ... || true` hides a missing artifact; assert the file exists first
-backfill-features,REVIEW,SWALLOWED_STAGE,P2,68,git add -f alpha_engine/data/closed_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-backtest-and-deploy,OK,,,,,
-backtest-trades-import,OK,,,,,
-backup-verify,OK,,,,,
-battleground-mass-backtest,REVIEW,SWALLOWED_STAGE,P2,107,git add incubator/backtest_results/*.json battleground/data/*.json incubator/config/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-battleground-mass-backtest,REVIEW,SWALLOWED_STAGE,P2,138,git add incubator/backtest_results/*.json battleground/data/*.json incubator/config/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-battleground-mass-backtest-part2,REVIEW,SWALLOWED_STAGE,P2,86,git add incubator/backtest_results/*.json battleground/data/*.json incubator/config/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-battleground-mass-backtest-part2,REVIEW,SWALLOWED_STAGE,P2,87,git add baby_strategies/*.meta.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-battleground-mass-backtest-part2-2,FIX,PIN_FLOOR,P1,33,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-battleground-mass-backtest-part2-2,FIX,PIN_FLOOR,P1,43,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-battleground-mass-backtest-part2-2,FIX,SWALLOWED_STAGE,P2,86,git add incubator/backtest_results/*.json battleground/data/*.json incubator/config/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-battleground-mass-backtest-part2-2,FIX,SWALLOWED_STAGE,P2,87,git add baby_strategies/*.meta.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-battleground-mass-backtest-part2-2,FIX,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
-benchmark-comparison,REVIEW,NO_PERMISSIONS,P2,0,writes to the repo without a permissions block,Declare `permissions: contents: write`
-bestiejob-page-qa,OK,,,,,
-beta-portfolio-refresh,REVIEW,SWALLOWED_STAGE,P2,94,git add audit_dashboard/data/beta_portfolio_status.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-blacklist-reconciler,OK,,,,,
-bond-agent,REVIEW,SWALLOWED_STAGE,P2,319,git add -f non_crypto_agent/data/bond_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-bond-agent,REVIEW,SWALLOWED_STAGE,P2,320,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-branch-large-file-dup-guard,OK,,,,,
-breakout-arena,REVIEW,SWALLOWED_STAGE,P2,76,git add breakout_arena/*/data/*.json audit_trail/data/*.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-bt-backtest-trades-sync,OK,,,,,
-bt-backtest-trades-sync-2,FIX,PIN_FLOOR,P1,51,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-bt-backtest-trades-sync-2,FIX,PIN_FLOOR,P1,54,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-buy-now-analysis,OK,,,,,
-cftc-cot-refresh,OK,,,,,
-check-streamer-status,OK,,,,,
-ci,OK,,,,,
-ci-tests,OK,,,,,
-claude-gainer-ml-live,REVIEW,SWALLOWED_STAGE,P2,144,git add claude_gainer_ml/tracker/ claude_gainer_ml/data/ updates/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-claude-gainer-short-term,REVIEW,SWALLOWED_STAGE,P2,66,git add claude_gainer_ml/tracker/short_term_*.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-claude-gainer-short-term,REVIEW,SWALLOWED_STAGE,P2,67,git add data/freshpicks_gate_state.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-claude-gainer-tracker,REVIEW,SWALLOWED_STAGE,P2,178,git add claude_gainer_ml/tracker/ updates/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-claude-gainer-tracker,REVIEW,SWALLOWED_STAGE,P2,179,git add claude_gainer_ml/models/training_meta.json claude_gainer_ml/models/claude_rf.joblib claude_gainer_ml/models/claude_xgb.joblib claude_gainer_ml/models/claude_scaler.joblib 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-claude-gainer-tracker,REVIEW,SWALLOWED_STAGE,P2,180,git add claude_gainer_ml/data/online_training_data.csv claude_gainer_ml/models/improvement_log.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-claude-gainer-tracker,REVIEW,SWALLOWED_STAGE,P2,181,git add claude_gainer_ml/data/gainer_predictions.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-claude-gainer-tracker,REVIEW,SWALLOWED_STAGE,P2,182,git add data/freshpicks_gate_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-claude-gainer-tracker,REVIEW,SWALLOWED_STAGE,P2,385,git add claude_gainer_ml/models/ claude_gainer_ml/data/online_training_data.csv claude_gainer_ml/data/augmented_real_data.csv claude_gainer_ml/tracker/claude_pick_history.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-claudes-test-portfolios,REVIEW,SWALLOWED_STAGE,P2,90,"git add ""$f"" 2>/dev/null || true",`git add ... || true` hides a missing artifact; assert the file exists first
-clean-ledger-v2-rebuild,OK,,,,,
-clear-channel-command,OK,,,,,
-closed-picks-command,OK,,,,,
-coinglass-scanner,REVIEW,SWALLOWED_STAGE,P2,87,git add coinglass_strategies/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-coinglass-scanner,REVIEW,SWALLOWED_STAGE,P2,88,git add coinglass_strategies/data/reconciled_ids.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-coinglass-scanner,REVIEW,SWALLOWED_STAGE,P2,89,git add -f coinglass_strategies/data/coinglass.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-coinglass-scanner,REVIEW,SWALLOWED_STAGE,P2,90,git add data/audit_trail.db data/audit_trail.db-wal data/audit_trail.db-shm 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-commodities-agent,REVIEW,SWALLOWED_STAGE,P2,189,git add alpha_engine/data/commodity_cot_contrarian_signals.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-conflict-marker-check,OK,,,,,
-consensus-outcome-tracker,OK,,,,,
-contested-pick-checker,OK,,,,,
-continuous-improvement-monitor,OK,,,,,
-conviction-picks,OK,,,,,
-copy-trader-forward-test,REVIEW,SWALLOWED_STAGE,P2,71,git add $TARGET_FILES 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-copy-trader-intelligence,OK,,,,,
-copytrader-tracker,OK,,,,,
-correlation-monitor,OK,,,,,
-cross-aggregator,REVIEW,SWALLOWED_STAGE,P2,234,git add smart_money/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-cross-aggregator,REVIEW,SWALLOWED_STAGE,P2,236,git add data/freshpicks_gate_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-cross-aggregator,REVIEW,SWALLOWED_STAGE,P2,237,git add data/elite_picks.json data/experimental_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-cross-aggregator,REVIEW,SWALLOWED_STAGE,P2,238,git add data/dna_master_picks.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-cross-aggregator,REVIEW,SWALLOWED_STAGE,P2,239,git add data/audit_trail.db data/audit_trail.db-wal data/audit_trail.db-shm 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-cross-aggregator,REVIEW,SWALLOWED_STAGE,P2,240,git add cross_aggregation/data/super_signals.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-cross-aggregator,REVIEW,SWALLOWED_STAGE,P2,241,git add cross_aggregation/data/consensus_outcomes.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-cross-aggregator,REVIEW,SWALLOWED_STAGE,P2,242,git add cross_aggregation/data/forward_test_results.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-cross-aggregator,REVIEW,SWALLOWED_STAGE,P2,243,git add cross_aggregation/data/beta_score_tracker.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-cross-db-audit,OK,,,,,
-crypto-intraday-sim,OK,,,,,
-crypto-ml-tracker,REVIEW,SWALLOWED_STAGE,P2,69,git add -A crypto_gainer_ml/tracker/ updates/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-crypto-ohlcv-refresh,OK,,,,,
-crypto-smart-picks,REVIEW,SWALLOWED_STAGE,P2,126,git add alpha_engine/data/crypto_portfolio_backtest.json alpha_engine/data/crypto_smart_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-crypto-test-portfolios,OK,,,,,
-crypto-winner-scan,OK,,,,,
-daily-feed-summary,OK,,,,,
-daily-miracle-scan,OK,,,,,
-daily-picks-snapshot,OK,,,,,
-daily-prices-yf-refresh,OK,,,,,
-daily-scrutiny-engine,OK,,,,,
-daily-stock-refresh,OK,,,,,
-daily-top-picks-filter,OK,,,,,
-daily_runs,OK,,,,,
-darwin-evolution,REVIEW,SWALLOWED_STAGE,P2,92,git add genome/data/*.json genome/results/revival_*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-dashboard-pick-trader,OK,,,,,
-data-pipeline-test,OK,,,,,
-db-backup-email,FIX,CANCEL_DEPLOY,P1,22,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-db-credentials-test,OK,,,,,
-db-freshness-guardian,OK,,,,,
-db-password-leak-guard,OK,,,,,
-db-sync-bidirectional,FIX,CANCEL_DEPLOY,P1,37,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-db-sync-to-mirror,FIX,CANCEL_DEPLOY,P1,35,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-deals-refresh,OK,,,,,
-decile-separation-test,OK,,,,,
-deploy-alpha-dashboard,OK,,,,,
-deploy-battleground-ftp,FIX,CANCEL_DEPLOY,P1,22,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-deploy-bestiejob-page,OK,,,,,
-deploy-competition-to-site,OK,,,,,
-deploy-fc-api-env-godaddy,OK,,,,,
-deploy-fc-api-hotfix,OK,,,,,
-deploy-fc-frontend,OK,,,,,
-deploy-findcryptopairs-ftp,FIX,CANCEL_DEPLOY,P1,22,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-deploy-friendtracker,OK,,,,,
-deploy-fte-events-json,OK,,,,,
-deploy-fte-index,OK,,,,,
-deploy-fte-integrations,OK,,,,,
-deploy-movies-status-oracle,OK,,,,,
-deploy-movieshows-all,OK,,,,,
-deploy-movieshows2,OK,,,,,
-deploy-movieshows3-hotfix,OK,,,,,
-deploy-pages,FIX,PIN_FLOOR,P1,27,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-deploy-pages,FIX,PIN_FLOOR,P1,85,uses: actions/upload-pages-artifact@v3,Bump to v5 (fleet floor for this action)
-deploy-pages,FIX,PIN_FLOOR,P1,98,uses: actions/deploy-pages@v4,Bump to v5 (fleet floor for this action)
-deploy-riseoftheclaw,FIX,SWALLOWED_STAGE,P2,245,git add KIMI_RISEOFTHECLAW/data/*.json riseoftheclaw/data/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-deploy-riseoftheclaw,FIX,SWALLOWED_STAGE,P2,246,git add KIMI_RISEOFTHECLAW/data/rf_model.pkl 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-deploy-riseoftheclaw,FIX,SWALLOWED_STAGE,P2,247,git add data/freshpicks_gate_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-deploy-riseoftheclaw,FIX,CANCEL_DEPLOY,P1,49,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-deploy-vetted-picks,REVIEW,SWALLOWED_STAGE,P2,58,git add signal_aggregator/data/master_picks_tracker.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-deploy-vetted-picks,REVIEW,SWALLOWED_STAGE,P2,59,git add signal_aggregator/data/master_picks_history.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-discord-bot,OK,,,,,
-discord-heartbeat,OK,,,,,
-discord-token-selftest,OK,,,,,
-discord_status,OK,,,,,
-dispatch-registry-changed,OK,,,,,
-dna-mutation-cycle,OK,,,,,
-dna_strategy_pipeline,REVIEW,SWALLOWED_STAGE,P2,320,git add -f battleground/data/dna_factory.db battleground/data/dna_factory_registry.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-dna_strategy_pipeline,REVIEW,SWALLOWED_STAGE,P2,404,git add -f battleground/data/dna_factory.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-dxy-state-update,REVIEW,SWALLOWED_STAGE,P2,71,git add alpha_engine/data/dxy_state.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-dynamic-alpha-engine,OK,,,,,
-dynamic-universe,OK,,,,,
-edge-decay-check,OK,,,,,
-edge-stability-daily,OK,,,,,
-edge-stability-refresh,OK,,,,,
-ema-retracement-scan,OK,,,,,
-enhanced-ml-crypto,OK,,,,,
-eq-forward-tracker,OK,,,,,
-equities-agent,OK,,,,,
-etf-agent,OK,,,,,
-etf-bond-scanner,REVIEW,SWALLOWED_STAGE,P2,114,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-etf-bond-scanner,REVIEW,SWALLOWED_STAGE,P2,115,git add alpha_engine/data/scanner_output/active_picks_etf.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-etf-bond-scanner,REVIEW,SWALLOWED_STAGE,P2,217,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-etf-bond-scanner,REVIEW,SWALLOWED_STAGE,P2,218,git add alpha_engine/data/active_picks_bond.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-etf-bond-scanner,REVIEW,SWALLOWED_STAGE,P2,219,git add alpha_engine/data/scanner_output/active_picks_bond.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-etf-forward-tracker,OK,,,,,
-etf-trend-forward-month-end,OK,,,,,
-f821-gate,OK,,,,,
-fast-stocks-competition,OK,,,,,
-fast-stocks-competition-2,FIX,PIN_FLOOR,P1,35,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-fast-stocks-competition-2,FIX,PIN_FLOOR,P1,39,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-fast-stocks-competition-2,FIX,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
-fast-variants-master,FIX,PIN_FLOOR,P1,38,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-fast-variants-master,FIX,PIN_FLOOR,P1,42,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-fast-variants-master,FIX,PIN_FLOOR,P1,67,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-fast-variants-master,FIX,PIN_FLOOR,P1,71,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-fast-variants-master,FIX,PIN_FLOOR,P1,98,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-fast-variants-master,FIX,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
-fc-crypto-pro,REVIEW,SWALLOWED_STAGE,P2,50,git add data/fc_crypto_pro_picks.json battleground/data/active_picks.json battleground/data/closed_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-feature-signals-hourly,REVIEW,SWALLOWED_STAGE,P2,44,git add alpha_engine/data/feature_signals.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-feature-stability-check,OK,,,,,
-feed-health,FIX,CANCEL_DEPLOY,P1,12,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-fetch-movies,OK,,,,,
-fetch-movies-v3,OK,,,,,
-fix-battleground,OK,,,,,
-fix-ghost-cards,FIX,CANCEL_DEPLOY,P1,10,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-forex-agent,OK,,,,,
-forex-smart-picks,REVIEW,SWALLOWED_STAGE,P2,50,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-forward-benchmark-ledger,REVIEW,SWALLOWED_STAGE,P2,108,git add audit_dashboard/data/benchmark_prices.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-forward-benchmark-ledger,REVIEW,SWALLOWED_STAGE,P2,109,git add audit_dashboard/data/forward_clock.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-forward-benchmark-ledger,REVIEW,SWALLOWED_STAGE,P2,110,git add reports/pick_excess_returns.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-forward-benchmark-ledger,REVIEW,SWALLOWED_STAGE,P2,111,[ -f state/forward_test/ledger.jsonl ] && git add state/forward_test/ledger.jsonl || true,`git add ... || true` hides a missing artifact; assert the file exists first
-forward-ledger-sync,OK,,,,,
-forward-observations-ingest,OK,,,,,
-forward-signal-scanner,OK,,,,,
-forward-test-daily,FIX,PIN_FLOOR,P1,27,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-forward-test-daily,FIX,PIN_FLOOR,P1,37,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-forward-test-daily,FIX,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
-forward-test-new-strategies,REVIEW,SWALLOWED_STAGE,P2,89,git add -f alpha_engine/data/new_strategy_forward_results.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-forward-tracking-v2,OK,,,,,
-forward_test,REVIEW,SWALLOWED_STAGE,P2,115,git add results/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-forward_test,REVIEW,SWALLOWED_STAGE,P2,116,git add alpha_engine/data/survivor_backtest_results.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-fred-macro-refresh,OK,,,,,
-full-site-js-errors,OK,,,,,
-full-suite-timing,OK,,,,,
-funding-rate-collector,OK,,,,,
-futures-agent,OK,,,,,
-fx-cost-overlap,REVIEW,SWALLOWED_STAGE,P2,110,git add reports/cost_measurement_forex/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-gainer-predictor,OK,,,,,
-gate-config-emit,OK,,,,,
-genome-daily-pipeline,REVIEW,SWALLOWED_STAGE,P2,272,git add genome/active_picks.json genome/data/ genome/data/dna_winner_picks.json genome/data/macd_mutation_picks.json genome/data/pumpwatch_mutation_picks.json genome/data/signal_engine_mutation_picks.,`git add ... || true` hides a missing artifact; assert the file exists first
-genome-evolution,REVIEW,NO_PERMISSIONS,P2,0,writes to the repo without a permissions block,Declare `permissions: contents: write`
-gha-failure-digest,OK,,,,,
-gha-health-audit,OK,,,,,
-gha-job-census,OK,,,,,
-gha-quality-framework,OK,,,,,
-gha-queue-audit,REVIEW,SWALLOWED_STAGE,P2,117,git add -f reports/gha_queue_audit.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-gha-scan-job,OK,,,,,
-gha-skipped-run-gate,OK,,,,,
-gha-stale-workflows-audit,OK,,,,,
-gha-summary-report,OK,,,,,
-gha-workflow-audit,OK,,,,,
-gha-workflow-census,OK,,,,,
-ghcopilot-paper-monitor,OK,,,,,
-goldmine-tracker,OK,,,,,
-growth-stock-screener-daily,OK,,,,,
-guard-bare-git-add,OK,,,,,
-guard-ops-workflows,OK,,,,,
-h004-backtest,REVIEW,SWALLOWED_STAGE,P2,130,git add reports/h004_inventory_roll_yield_*.json reports/hypothesis_registry.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-h103-forward-logger,OK,,,,,
-hc-parity,OK,,,,,
-hierarchical-bayes,OK,,,,,
-hindsight-learner,REVIEW,SWALLOWED_STAGE,P2,70,git add -f alpha_engine/data/hindsight_log.json alpha_engine/data/winner_analysis.json alpha_engine/data/winner_history.json alpha_engine/data/winner_patterns.json alpha_engine/data/hindsight/ 2>/dev/,`git add ... || true` hides a missing artifact; assert the file exists first
-hoffman-tracker,OK,,,,,
-honest-kill-switch,OK,,,,,
-hourly-master-picks,REVIEW,SWALLOWED_STAGE,P2,76,git add signal_aggregator/data/consensus_output.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-hourly-master-picks,REVIEW,SWALLOWED_STAGE,P2,77,git add signal_aggregator/data/master_picks_tracker.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-hourly-master-picks,REVIEW,SWALLOWED_STAGE,P2,78,git add signal_aggregator/data/master_picks_history.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-hourly-master-picks,REVIEW,SWALLOWED_STAGE,P2,79,git add signal_aggregator/data/last_sent_cache.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-hub-sync,OK,,,,,
-hypothesis-registry-guard,OK,,,,,
-hyro-bridge-regen,OK,,,,,
-hyro-daily,OK,,,,,
-incidents-enhancements-nightly,OK,,,,,
-incubator-pipeline,OK,,,,,
-incubator-strategies,OK,,,,,
-index-creator-content,OK,,,,,
-insider-trades-refresh,OK,,,,,
-kalshi-snapshot,OK,,,,,
-kimi-feb172026-live,REVIEW,SWALLOWED_STAGE,P2,386,git add KIMI_FEB172026/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-kimi-feb172026-live,REVIEW,SWALLOWED_STAGE,P2,387,git add data/freshpicks_gate_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-kimi-feb172026-live,REVIEW,SWALLOWED_STAGE,P2,390,git add -f KIMI_FEB172026/data/audit_trail_*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-kimi-feb172026-live,REVIEW,SWALLOWED_STAGE,P2,391,git add -f KIMI_FEB172026/data/forward_test_*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-kimi-feb172026-live,REVIEW,SWALLOWED_STAGE,P2,392,git add -f KIMI_FEB172026/logs/*.log 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-kimi-fetch-movies,OK,,,,,
-kimi-goldmine-collector,OK,,,,,
-live-monitor-refresh,OK,,,,,
-live_spike_trading,REVIEW,SWALLOWED_STAGE,P2,143,git add spike_trading_results.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-live_spike_trading,REVIEW,SWALLOWED_STAGE,P2,144,git add LIVE_TRADING_RESULTS.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
-live_spike_trading,REVIEW,SWALLOWED_STAGE,P2,145,git add data/spike_trader_active.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-live_tracker,OK,,,,,
-live_trading,REVIEW,SWALLOWED_STAGE,P2,80,git add trading_results.json trading_bot.log 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-live_trading_canada,REVIEW,SWALLOWED_STAGE,P2,91,git add trading_results.json trading_bot.log performance_history.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-low-score-tracker,OK,,,,,
-luxalgo-signals,REVIEW,SWALLOWED_STAGE,P2,44,git add -f battleground/data/luxalgo_active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-luxalgo-signals,REVIEW,SWALLOWED_STAGE,P2,45,git add -f battleground/data/luxalgo_closed_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-luxalgo-signals,REVIEW,SWALLOWED_STAGE,P2,70,"git add ""$f"" 2>/dev/null || true",`git add ... || true` hides a missing artifact; assert the file exists first
-luxalgo-signals,REVIEW,SWALLOWED_STAGE,P2,73,git add -f battleground/data/luxalgo_active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-luxalgo-signals,REVIEW,SWALLOWED_STAGE,P2,74,git add -f battleground/data/luxalgo_closed_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-macd-rsi-m048-shadow-daily,OK,,,,,
-market_beating,REVIEW,SWALLOWED_STAGE,P2,113,git add signals_database.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-market_beating,REVIEW,SWALLOWED_STAGE,P2,114,git add validation_results.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-market_beating,REVIEW,SWALLOWED_STAGE,P2,115,git add tweak_history.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-market_beating,REVIEW,SWALLOWED_STAGE,P2,116,git add OPTIMIZATION_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
-market_beating,REVIEW,SWALLOWED_STAGE,P2,117,git add MARKET_BEATING_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
-market_beating,REVIEW,SWALLOWED_STAGE,P2,118,git add market_beating_bot.log || true,`git add ... || true` hides a missing artifact; assert the file exists first
-masking-policy-lint,OK,,,,,
-master-automation-scheduler,REVIEW,SWALLOWED_STAGE,P2,194,git add signal_aggregator/consensus_output.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-master-automation-scheduler,REVIEW,SWALLOWED_STAGE,P2,195,git add signal_aggregator/consensus_filtered.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-master-automation-scheduler,REVIEW,SWALLOWED_STAGE,P2,196,git add signal_aggregator/data/master_picks_tracker.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-master-automation-scheduler,REVIEW,SWALLOWED_STAGE,P2,197,git add signal_aggregator/data/master_picks_history.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-master-picks-health,OK,,,,,
-mega-mutation-tracker,OK,,,,,
-meme-scanner,REVIEW,SWALLOWED_STAGE,P2,138,git add data/meme_scanner_active.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-meme-scanner-v2,OK,,,,,
-mercury2-retrain,REVIEW,SWALLOWED_STAGE,P2,47,git add mercury2/models/ mercury2/data/training_summary.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-mercury2-retrain,REVIEW,SWALLOWED_STAGE,P2,48,git add ml_battleground/retrain_trigger.json ml_battleground/baseline_metrics.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-mercury2-scan,REVIEW,SWALLOWED_STAGE,P2,78,git add mercury2/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-mercury2-scan,REVIEW,SWALLOWED_STAGE,P2,79,git add data/audit_trail.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-mercury2-scan,REVIEW,SWALLOWED_STAGE,P2,80,git add ml_battleground/retrain_trigger.json ml_battleground/baseline_metrics.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-meta-strategy,REVIEW,SWALLOWED_STAGE,P2,184,git add -f meta_strategy/data/ battleground/data/combo_metrics.json genome/data/unified_strategy_catalog.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-mirror-site,OK,,,,,
-missed-opportunity-scan,REVIEW,SWALLOWED_STAGE,P2,44,git add -f alpha_engine/data/missed_gainers_log.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-missed-opportunity-scan,REVIEW,SWALLOWED_STAGE,P2,45,git add -f alpha_engine/data/wrong_guesses_log.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-missed-opportunity-scan,REVIEW,SWALLOWED_STAGE,P2,46,git add -f alpha_engine/data/hourly_improvement_report.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-battleground-a,FIX,PIN_FLOOR,P1,22,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-ml-battleground-a,FIX,PIN_FLOOR,P1,26,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-ml-battleground-a,FIX,SWALLOWED_STAGE,P2,51,git add ml_battleground/system_a_filter/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-battleground-a,FIX,SWALLOWED_STAGE,P2,52,git add data/audit_trail.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-battleground-a,FIX,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
-ml-battleground-abc-pilots,FIX,PIN_FLOOR,P1,18,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-ml-battleground-abc-pilots,FIX,PIN_FLOOR,P1,22,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-ml-battleground-abc-pilots,FIX,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
-ml-battleground-b,FIX,PIN_FLOOR,P1,22,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-ml-battleground-b,FIX,PIN_FLOOR,P1,26,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-ml-battleground-b,FIX,SWALLOWED_STAGE,P2,51,git add ml_battleground/system_b_regime/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-battleground-b,FIX,SWALLOWED_STAGE,P2,52,git add data/audit_trail.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-battleground-b,FIX,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
-ml-battleground-c,FIX,PIN_FLOOR,P1,22,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-ml-battleground-c,FIX,PIN_FLOOR,P1,26,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-ml-battleground-c,FIX,SWALLOWED_STAGE,P2,51,git add ml_battleground/system_c_deeplearn/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-battleground-c,FIX,SWALLOWED_STAGE,P2,52,git add data/audit_trail.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-battleground-c,FIX,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
-ml-battleground-f,REVIEW,SWALLOWED_STAGE,P2,242,git add ml_battleground/system_f_clawsofdoom/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-battleground-retrain,REVIEW,SWALLOWED_STAGE,P2,45,git add ml_battleground/system_a_filter/models/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-battleground-retrain,REVIEW,SWALLOWED_STAGE,P2,46,git add ml_battleground/system_b_regime/models/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-battleground-retrain,REVIEW,SWALLOWED_STAGE,P2,47,git add ml_battleground/system_c_deeplearn/models/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-battleground-retrain,REVIEW,SWALLOWED_STAGE,P2,48,git add ml_battleground/retrain_summary.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-feedback-loop,REVIEW,SWALLOWED_STAGE,P2,69,git add ml_battleground/drift_state/ ml_battleground/retrain_trigger.json ml_battleground/baseline_metrics.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-feedback-retrain,OK,,,,,
-ml-forward-test,REVIEW,SWALLOWED_STAGE,P2,70,git add ml_crypto_predictor/enhanced_models/live_picks/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-gatekeeper-ab-bootstrap,FIX,PIN_FLOOR,P1,29,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-ml-gatekeeper-ab-bootstrap,FIX,PIN_FLOOR,P1,38,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-ml-gatekeeper-train-ab,OK,,,,,
-ml-health-monitor,OK,,,,,
-ml-model-autotraining,REVIEW,SWALLOWED_STAGE,P2,403,git add signal_aggregator/models/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-model-autotraining,REVIEW,SWALLOWED_STAGE,P2,404,git add forward_testing/models/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-model-autotraining,REVIEW,SWALLOWED_STAGE,P2,405,git add risk_management/models/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-model-autotraining,REVIEW,SWALLOWED_STAGE,P2,406,git add alpha_engine/data/model_metadata_*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-model-autotraining,REVIEW,SWALLOWED_STAGE,P2,410,git add reports/ml_training_report.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-model-autotraining,REVIEW,SWALLOWED_STAGE,P2,411,git add reports/shap_summary_*.png 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-model-autotraining,REVIEW,SWALLOWED_STAGE,P2,412,git add reports/shap_summary_*.txt 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-model-autotraining,REVIEW,SWALLOWED_STAGE,P2,413,git add reports/shap_summary_*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-monthly-retrain,REVIEW,SWALLOWED_STAGE,P2,68,git add ml_battleground/ mercury2/models/ mercury2/data/ ml_crypto_predictor/enhanced_models/models/ ml_crypto_predictor/enhanced_models/results/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-ml-staleness-watchdog,OK,,,,,
-ml-strategy-reviver,REVIEW,SWALLOWED_STAGE,P2,72,git add -f alpha_engine/data/ml_reviver_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-model-picks-emission,OK,,,,,
-momentum-catcher,REVIEW,SWALLOWED_STAGE,P2,105,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-momentum-scanner,REVIEW,SWALLOWED_STAGE,P2,59,git add genome/data/momentum_scalp_picks.json genome/data/top_gainers_scan.json genome/data/tracked_live_picks.json genome/data/tracked_picks_chatwithit_entry.md genome/data/momentum_scalp_chatwithit_,`git add ... || true` hides a missing artifact; assert the file exists first
-momentum-tracker,REVIEW,SWALLOWED_STAGE,P2,61,git add alpha_engine/data/momentum_tracker_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-momentum-tracker,REVIEW,SWALLOWED_STAGE,P2,62,git add alpha_engine/data/momentum_tracker_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-money-ready-registry-gate,OK,,,,,
-money-ready-snapshot,OK,,,,,
-monthly-calibrator-refit,REVIEW,SWALLOWED_STAGE,P2,62,git add alpha_engine/data/confidence_calibrators.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-monthly-calibrator-refit,REVIEW,SWALLOWED_STAGE,P2,63,git add reports/calibrator_refit_*.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
-monthly-tournament,OK,,,,,
-multi-asset-scanner,REVIEW,SWALLOWED_STAGE,P2,99,git add -A -- alpha_engine/data copy_trader_intel/data 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-mutation-analysis-report,OK,,,,,
-mutation-lab,OK,,,,,
-mutation-lifecycle-runner,OK,,,,,
-mysql-q001-sync,FIX,PIN_FLOOR,P1,20,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-mysql-q001-sync,FIX,PIN_FLOOR,P1,26,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-mysql-q001-sync,FIX,SWALLOWED_STAGE,P2,62,git add reports/mysql_q001_sync_*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-mysql-q001-sync,FIX,SWALLOWED_PUSH,P1,65,"git push origin main || echo ""Push failed — report is local""",A failed push currently exits 0; drop `|| true` or fail on no-remote-change
-mysql-stale-picks-resolver,OK,,,,,
-mysql-trading-sync,OK,,,,,
-mysql_dedup_fix,OK,,,,,
-news-video-healthcheck,OK,,,,,
-no-stale-db-passwords,OK,,,,,
-non-crypto-ab-test,OK,,,,,
-now-scanner,REVIEW,SWALLOWED_STAGE,P2,115,git add findcryptopairs/now.html rapid_fire_data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-obi-snapshot,OK,,,,,
-operator-review-today,OK,,,,,
-ops-ftp-docroot-probe,OK,,,,,
-ops-ftp-docroot-test,OK,,,,,
-ops-ftp-locate,OK,,,,,
-ops-ftp-matrix,OK,,,,,
-ops-ftp-names,OK,,,,,
-ops-ftp-php-test,OK,,,,,
-ops-htaccess-audit,OK,,,,,
-ops-log-audit,OK,,,,,
-optimize-score-thresholds,OK,,,,,
-outcome-resolver,REVIEW,SWALLOWED_STAGE,P2,207,git add -f alpha_engine/data/closed_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-outcome-resolver,REVIEW,SWALLOWED_STAGE,P2,208,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-outcome-resolver,REVIEW,SWALLOWED_STAGE,P2,209,git add -f alpha_engine/data/expired_picks_archive.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-outcome-resolver,REVIEW,SWALLOWED_STAGE,P2,210,git add -f rapid_fire_data/closed_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-outcome-resolver,REVIEW,SWALLOWED_STAGE,P2,211,git add -f rapid_fire_data/now_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-outcome-resolver,REVIEW,SWALLOWED_STAGE,P2,212,git add -f quan_engine/data/active_signals.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-outcome-resolver,REVIEW,SWALLOWED_STAGE,P2,213,git add -f quan_engine/data/quan_engine.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-outcome-resolver,REVIEW,SWALLOWED_STAGE,P2,214,git add -f claude_gainer_ml/tracker/claude_live_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-overnight-mutations,REVIEW,NO_PERMISSIONS,P2,0,writes to the repo without a permissions block,Declare `permissions: contents: write`
-panel-filename-guard,OK,,,,,
-paper-pilot-daily,OK,,,,,
-paper-trading,FIX,PIN_FLOOR,P1,20,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-paper-trading,FIX,PIN_FLOOR,P1,30,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-paper-trading,FIX,SWALLOWED_STAGE,P2,93,git add paper_trading/data/ data/audit_trail.db data/audit_trail.db-wal data/audit_trail.db-shm 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-paper-trading,FIX,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
-parquet-ingest,REVIEW,SWALLOWED_STAGE,P2,42,git add data/parquet/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-pead-shadow-collector,REVIEW,SWALLOWED_STAGE,P2,70,git add alpha_engine/data/pead_shadow_log.jsonl || true,`git add ... || true` hides a missing artifact; assert the file exists first
-pead-shadow-collector,REVIEW,SWALLOWED_STAGE,P2,75,git add data/earnings/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-peer-claim-verification,OK,,,,,
-penny-skyrocket-runner,OK,,,,,
-penny-stock-picks,OK,,,,,
-php52-compat-lint,OK,,,,,
-php52-gate,OK,,,,,
-pick-data-quality-gate,OK,,,,,
-pick-flow-snapshot-fast,OK,,,,,
-pick-flow-snapshot-fast-2,FIX,PIN_FLOOR,P1,19,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-pick-flow-snapshot-fast-2,FIX,PIN_FLOOR,P1,24,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-pick-flow-snapshot-fast-2,FIX,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
-pick-funnel-nightly,REVIEW,SWALLOWED_STAGE,P2,104,"[ -e ""$f"" ] && git add ""$f"" || echo ""skip (absent): $f""",`git add ... || true` hides a missing artifact; assert the file exists first
-pick-monitor-30min,REVIEW,SWALLOWED_STAGE,P2,51,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-pick-monitor-30min,REVIEW,SWALLOWED_STAGE,P2,52,git add -f alpha_engine/data/pick_monitor_report.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-pick-monitor-30min,REVIEW,SWALLOWED_STAGE,P2,53,git add -f alpha_engine/data/price_validation_log.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-picks-now-live-pnl,OK,,,,,
-picks-now-refresh,FIX,CANCEL_DEPLOY,P1,0,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-picks_dispatch,OK,,,,,
-poc-picks-checkpoint,REVIEW,SWALLOWED_STAGE,P2,55,git add reports/POC_CHECKPOINT_VERDICT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
-pod-emission-audit,OK,,,,,
-pod-equity-breakout-emit,OK,,,,,
-pod-h201-forward-clock,REVIEW,SWALLOWED_STAGE,P2,71,git add reports/pods/forward/*.jsonl reports/pods/forward/*_anchor.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-polymarket-signals,REVIEW,SWALLOWED_STAGE,P2,87,git add alpha_engine/data/prediction_market_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-polymarket-signals,REVIEW,SWALLOWED_STAGE,P2,88,git add alpha_engine/data/prediction_market_whales.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-polymarket-signals,REVIEW,SWALLOWED_STAGE,P2,89,git add copy_trader_intel/data/polymarket_trader_profiles.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-polymarket-signals,REVIEW,SWALLOWED_STAGE,P2,90,git add copy_trader_intel/data/polymarket_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-populate-alpha-macro-daily,OK,,,,,
-portfolio-tracker,OK,,,,,
-portfolio-trackers,REVIEW,SWALLOWED_STAGE,P2,49,git add -f audit_dashboard/data/theory_tracker.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-pre-spike-scan,REVIEW,SWALLOWED_STAGE,P2,48,git add STOCKS/scanners/data/pre_spike_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-pre-spike-scan,REVIEW,SWALLOWED_STAGE,P2,49,git add STOCKS/competition/forward_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-prediction-market-agents,REVIEW,SWALLOWED_STAGE,P2,71,git add prediction_market_agents/data/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-prediction-market-agents,REVIEW,SWALLOWED_STAGE,P2,72,git add alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-prediction-market-agents,REVIEW,SWALLOWED_STAGE,P2,73,git add alpha_engine/data/pm_macro_expansion_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-prediction-market-agents,REVIEW,SWALLOWED_STAGE,P2,74,git add copy_trader_intel/data/polymarket_trader_profiles.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-prediction-market-agents,REVIEW,SWALLOWED_STAGE,P2,75,git add copy_trader_intel/data/polymarket_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-prediction-quality-tracker,REVIEW,SWALLOWED_STAGE,P2,56,git add -f alpha_engine/data/prediction_quality_history.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-protected-path-guard,OK,,,,,
-proven-strategies-scanner,REVIEW,SWALLOWED_STAGE,P2,132,git add alpha_engine/data/active_picks.json alpha_engine/data/rsi_cap_picks.json alpha_engine/data/beaten_majors_picks.json alpha_engine/data/rel_strength_picks.json proven_strategies/data/proven_stra,`git add ... || true` hides a missing artifact; assert the file exists first
-provenance-verify,REVIEW,SWALLOWED_STAGE,P2,149,git add reports/provenance/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-prune-strategy-performance,REVIEW,SWALLOWED_STAGE,P2,81,git add -f alpha_engine/data/strategy_performance.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-qa-market-validation,OK,,,,,
-quan-engine-live,REVIEW,SWALLOWED_STAGE,P2,105,git add quan_engine/data/active_signals.json quan_engine/data/market_analysis.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-quan-engine-live,REVIEW,SWALLOWED_STAGE,P2,106,git add quan_engine/data/*.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-quan-engine-live,REVIEW,SWALLOWED_STAGE,P2,107,git add quan_engine/data/quan_engine.db || true,`git add ... || true` hides a missing artifact; assert the file exists first
-quant-auditor-deep-nightly,OK,,,,,
-quant-auditor-fast-pr,OK,,,,,
-queue-reaper-selftest,OK,,,,,
-quick-guess-ml,REVIEW,SWALLOWED_STAGE,P2,87,"git add ""$TARGET"" -f 2>/dev/null || true",`git add ... || true` hides a missing artifact; assert the file exists first
-rapid-validation-claudecode_feb152026,FIX,CANCEL_DEPLOY,P1,23,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-real_2hour_challenge,REVIEW,SWALLOWED_STAGE,P2,55,git add REAL_CHALLENGE_RESULTS.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-real_2hour_challenge,REVIEW,SWALLOWED_STAGE,P2,56,git add REAL_CHALLENGE_FINAL.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
-realtime-challenge,OK,,,,,
-recommended-portfolio,OK,,,,,
-refresh-creator-updates,OK,,,,,
-refresh-top-movies,OK,,,,,
-regime-detector,OK,,,,,
-regime-terminal,REVIEW,SWALLOWED_STAGE,P2,63,"git add regime_terminal/data/regime_state.json || echo ""No regime_state.json changes""",`git add ... || true` hides a missing artifact; assert the file exists first
-regime-terminal,REVIEW,SWALLOWED_STAGE,P2,64,"git add regime_terminal/data/active_signals.json || echo ""No active_signals.json changes""",`git add ... || true` hides a missing artifact; assert the file exists first
-regime-terminal,REVIEW,SWALLOWED_STAGE,P2,65,"git add STOCKS/competition/.regime_cache.json || echo ""No regime_cache.json changes""",`git add ... || true` hides a missing artifact; assert the file exists first
-regime-terminal,REVIEW,SWALLOWED_STAGE,P2,66,"git add alpha_engine/data/hmm_regime.json || echo ""No hmm_regime.json changes""",`git add ... || true` hides a missing artifact; assert the file exists first
-research-orchestrator,REVIEW,SWALLOWED_STAGE,P2,132,git add research/ swarm_runs/research_*_p1_* swarm_runs/research_*_p2_* swarm_runs/research_*_p5_* swarm_runs/briefing_research_*.md audit_dashboard/research_index.html 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-resolver-step5-6-backfill,OK,,,,,
-resolver-step7-apply,REVIEW,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
-riseoftheclaw-weekly-backtest,FIX,CANCEL_DEPLOY,P1,16,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-robust-edge-miner,OK,,,,,
-rsi5070-forward-snapshot,REVIEW,SWALLOWED_STAGE,P2,204,git add audit_dashboard/data/crypto_rsi5070_us_forward_status.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-rsi5070-forward-snapshot,REVIEW,SWALLOWED_STAGE,P2,205,git add audit_dashboard/data/entry_conditions_forward.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-runner-smoke-test,OK,,,,,
-runner-smoke-test-linux,OK,,,,,
-schedule-guard-gate,OK,,,,,
-schema-drift-audit,OK,,,,,
-schema-drift-watchdog,OK,,,,,
-scrape-events,OK,,,,,
-sec-edgar-fetch,OK,,,,,
-secret-rotation-check,OK,,,,,
-secret-rotation-reminder,OK,,,,,
-secret-scan,OK,,,,,
-self_optimizing_trading,REVIEW,SWALLOWED_STAGE,P2,162,git add trading_results.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-self_optimizing_trading,REVIEW,SWALLOWED_STAGE,P2,163,git add trading_bot.log || true,`git add ... || true` hides a missing artifact; assert the file exists first
-self_optimizing_trading,REVIEW,SWALLOWED_STAGE,P2,164,git add performance_history.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-self_optimizing_trading,REVIEW,SWALLOWED_STAGE,P2,165,git add PERFORMANCE_DASHBOARD.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
-send-accountability-reminders,FIX,CANCEL_DEPLOY,P1,21,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-sidecar-status-update,OK,,,,,
-sign-coherence-gate,OK,,,,,
-signal-engine,REVIEW,SWALLOWED_STAGE,P2,67,git add -f crypto_signal_engine/data/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-signal-engine,REVIEW,SWALLOWED_STAGE,P2,68,git add data/audit_trail.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-signal-engine,REVIEW,SWALLOWED_STAGE,P2,69,git add -f crypto_signal_engine/data/models/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-signal-engine,REVIEW,SWALLOWED_STAGE,P2,70,git add -f crypto_signal_engine/data/models/*.txt 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-signal-integrator,OK,,,,,
-signal-quality-monitor,REVIEW,SWALLOWED_STAGE,P2,243,git add reports/quality/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-signal-recorder,REVIEW,SWALLOWED_STAGE,P2,76,git add signal_recorder/data/ hub/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-signal_tracking,REVIEW,SWALLOWED_STAGE,P2,103,git add signals_database.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-signal_tracking,REVIEW,SWALLOWED_STAGE,P2,104,git add validation_results.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-signal_tracking,REVIEW,SWALLOWED_STAGE,P2,105,git add tweak_history.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-signal_tracking,REVIEW,SWALLOWED_STAGE,P2,106,git add OPTIMIZATION_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
-simulation-picks-resolver,OK,,,,,
-skyrocket-detector,REVIEW,SWALLOWED_STAGE,P2,62,git add -f skyrocket_detector/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-sleeve-daily,OK,,,,,
-smart-money-tracker,OK,,,,,
-smart-picks-tracker,OK,,,,,
-social-prediction-tracker,OK,,,,,
-social_investigation,REVIEW,SWALLOWED_STAGE,P2,107,git add social_traders.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-social_investigation,REVIEW,SWALLOWED_STAGE,P2,108,git add SOCIAL_TRADER_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
-social_investigation,REVIEW,SWALLOWED_STAGE,P2,109,git add SOCIAL_MEDIA_INVESTIGATION_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
-specialized-scanners,REVIEW,SWALLOWED_STAGE,P2,72,git add alpha_engine/data/rocket_picks.json alpha_engine/data/short_dominant_picks.json alpha_engine/data/tsmom_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-spike-scanner,OK,,,,,
-sports-betting-refresh,OK,,,,,
-sports-data-snapshots,OK,,,,,
-sports-forensics-weekly,OK,,,,,
-sports-prediction-market-sync,REVIEW,SWALLOWED_STAGE,P2,50,git add $FILES 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-sports-smoke-and-e2e,FIX,CANCEL_DEPLOY,P1,52,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-spy-data-refresh,OK,,,,,
-stale-branch-cleanup,OK,,,,,
-statistical_validation,REVIEW,SWALLOWED_STAGE,P2,113,git add statistical_validation.log || true,`git add ... || true` hides a missing artifact; assert the file exists first
-statistical_validation,REVIEW,SWALLOWED_STAGE,P2,114,git add STATISTICAL_VALIDATION_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
-stock-picks-writer,OK,,,,,
-stocks-daily,OK,,,,,
-stocks-daily-stocksunify,REVIEW,SWALLOWED_STAGE,P2,50,git add STOCKSUNIFY/data/daily-stocks.json STOCKSUNIFY/data/picks-archive || true,`git add ... || true` hides a missing artifact; assert the file exists first
-stocksunify2-ledger-port,OK,,,,,
-stocksunify2-pull,OK,,,,,
-strategy-exploration,OK,,,,,
-strategy-forward-tester,REVIEW,SWALLOWED_STAGE,P2,55,git add alpha_engine/data/forward_tests/ tools/data/ alpha_engine/data/*.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-strategy-funnel-hourly,OK,,,,,
-strategy-health-monitor,OK,,,,,
-strategy-health-report,OK,,,,,
-strategy-hub-db-publish,OK,,,,,
-strategy-perf-by-class-rebuild,OK,,,,,
-strategy-performance-no-regression,OK,,,,,
-strategy-tribunal,FIX,SWALLOWED_STAGE,P2,58,git add reports/strategy_tribunal_*.json audit_trail/data/emitter_audit.json audit_dashboard/data/strategy_tribunal_latest.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-strategy-tribunal,FIX,SWALLOWED_PUSH,P1,64,# A naive `git push || echo skip` was losing to the high-frequency,A failed push currently exits 0; drop `|| true` or fail on no-remote-change
-sustained-gainer-scan,REVIEW,SWALLOWED_STAGE,P2,58,git add alpha_engine/data/sustained_gainer_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-swarm-janitor,OK,,,,,
-swarm-pick-review,OK,,,,,
-swarm-sync-v2,OK,,,,,
-swing_screener_daily,OK,,,,,
-system-health-check,REVIEW,SWALLOWED_STAGE,P2,290,git add reports/health/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-taste-profile-scan,FIX,CANCEL_DEPLOY,P1,16,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-test-fast,OK,,,,,
-test-portfolios,OK,,,,,
-top-gainers-scan,REVIEW,SWALLOWED_STAGE,P2,62,git add STOCKS/scanners/data/top_gainers_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-top-gainers-scan,REVIEW,SWALLOWED_STAGE,P2,63,git add STOCKS/competition/forward_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-torontoevent-algorithm-refresh,OK,,,,,
-torontoevent-backtest-and-deploy,OK,,,,,
-torontoevent-backtest-and-deploy-roocode,FIX,PIN_FLOOR,P1,33,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
-torontoevent-backtest-and-deploy-roocode,FIX,PIN_FLOOR,P1,43,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
-torontoevent-deploy-competition,OK,,,,,
-torontoevent-deploy-live-monitor,OK,,,,,
-torontoevent-deploy-riseoftheclaw,FIX,CANCEL_DEPLOY,P1,27,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-torontoevent-goldmine-tracker,OK,,,,,
-torontoevent-rapid-validation,FIX,CANCEL_DEPLOY,P1,12,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
-torontoevent-spike-scanner,OK,,,,,
-track-quick-picks,OK,,,,,
-traditional-test-portfolios,OK,,,,,
-tribunal-runtime-gate,OK,,,,,
-tv-paper-tpsl-watchdog,OK,,,,,
-tv-strategy-scanner,OK,,,,,
-ueps-pick-runner,OK,,,,,
-ueps_smoke_tests,OK,,,,,
-universe-expander,OK,,,,,
-update-creator-news,OK,,,,,
-validate-hf-asset-class,OK,,,,,
-validation-gates,OK,,,,,
-value_resolver_quarterly,OK,,,,,
-value_screener_weekly,OK,,,,,
-verification-tests,OK,,,,,
-verified-pilot-daily,REVIEW,SWALLOWED_STAGE,P2,75,git add -f verified_strategies/paper_pilot/faber_taa_paper_log.jsonl || true,`git add ... || true` hides a missing artifact; assert the file exists first
-verified-pilot-daily,REVIEW,SWALLOWED_STAGE,P2,76,git add verified_strategies/paper_pilot/faber_taa_positions.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-verified-pilot-daily,REVIEW,SWALLOWED_STAGE,P2,77,git add verified_strategies/paper_pilot/forex_carry_g10_state.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-verified-pilot-daily,REVIEW,SWALLOWED_STAGE,P2,78,git add -f verified_strategies/paper_pilot/forex_carry_g10_paper_log.jsonl || true,`git add ... || true` hides a missing artifact; assert the file exists first
-verified-pilot-daily,REVIEW,SWALLOWED_STAGE,P2,79,git add verified_strategies/paper_pilot/etf_dual_momentum_state.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-verified-pilot-daily,REVIEW,SWALLOWED_STAGE,P2,80,git add verified_strategies/paper_pilot/crypto_wf_hyro_state.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-verified-pilot-daily,REVIEW,SWALLOWED_STAGE,P2,81,git add reports/faber_forward_stats_latest.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-verified-pilot-daily,REVIEW,SWALLOWED_STAGE,P2,82,git add reports/pilot_forward_dashboard.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-verified-pilot-daily,REVIEW,SWALLOWED_STAGE,P2,83,git add reports/pilot_forward_summary.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-verified-pilot-daily,REVIEW,SWALLOWED_STAGE,P2,84,git add reports/verified_pilots_daily_latest.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-verified-pilot-daily,REVIEW,SWALLOWED_STAGE,P2,85,git add reports/etf_forward_stats_latest.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-verified-pilot-daily,REVIEW,SWALLOWED_STAGE,P2,86,git add audit_dashboard/data/verified_edge_status.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-verified-pilot-daily,REVIEW,SWALLOWED_STAGE,P2,87,git add audit_dashboard/data/strategy_admissibility.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
-volatile-alt-scanner,REVIEW,SWALLOWED_STAGE,P2,60,git add alpha_engine/data/volatile_alt_picks.json alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-walk-forward-backtest,REVIEW,SWALLOWED_STAGE,P2,104,git add alpha_engine/data/institutional_backtest_report.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-walk-forward-backtest,REVIEW,SWALLOWED_STAGE,P2,105,git add alpha_engine/data/wf_audit_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-walk-forward-backtest,REVIEW,SWALLOWED_STAGE,P2,106,git add alpha_engine/data/forex_walk_forward_results.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-walkforward-gate,OK,,,,,
-weekly-filter,OK,,,,,
-weekly-scorecard,REVIEW,SWALLOWED_STAGE,P2,71,git add reports/weekly_scorecard/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
-weekly-stock-simulation,OK,,,,,
-weekly-strategy-scorecard,REVIEW,SWALLOWED_STAGE,P2,57,git add tools/data/strategy_prover_results.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-weekly-strategy-scorecard,REVIEW,SWALLOWED_STAGE,P2,58,git add tools/data/prover_log.txt 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-weekly-strategy-scorecard,REVIEW,SWALLOWED_STAGE,P2,59,git add tools/data/drift_report.txt 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-weekly-strategy-scorecard,REVIEW,SWALLOWED_STAGE,P2,60,"git add ""updates/${DATE_F}-strategy-scorecard.md"" 2>/dev/null || true",`git add ... || true` hides a missing artifact; assert the file exists first
-weekly-strategy-scorecard,REVIEW,NO_PERMISSIONS,P2,0,writes to the repo without a permissions block,Declare `permissions: contents: write`
-weekly_score_quartile_spread,OK,,,,,
-what-worked-insights,REVIEW,SWALLOWED_STAGE,P2,47,git add -f alpha_engine/data/what_worked.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-winner-pattern-scanner,REVIEW,SWALLOWED_STAGE,P2,62,git add -f alpha_engine/data/precursor_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-winner-pattern-scanner,REVIEW,SWALLOWED_STAGE,P2,63,git add -f alpha_engine/data/precursor_history.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-winner-pattern-scanner,REVIEW,SWALLOWED_STAGE,P2,64,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
-won-pnl-contradiction-backfill,OK,,,,,
-workflow-lint,OK,,,,,
-worldclass-intelligence,OK,,,,,
-worldclass-pipeline,OK,,,,,
-wsl-runner-manager,OK,,,,,
+slug,kind,class,severity,line,evidence,fix
+alpha-engine-daily-picks,active,CANCEL_DEPLOY,P1,43,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+audit-dashboard,active,CANCEL_DEPLOY,P1,72,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+db-backup-email,active,CANCEL_DEPLOY,P1,22,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+db-sync-bidirectional,active,CANCEL_DEPLOY,P1,37,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+db-sync-to-mirror,active,CANCEL_DEPLOY,P1,35,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+deploy-battleground-ftp,active,CANCEL_DEPLOY,P1,22,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+deploy-findcryptopairs-ftp,active,CANCEL_DEPLOY,P1,22,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+deploy-riseoftheclaw,active,CANCEL_DEPLOY,P1,49,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+feed-health,active,CANCEL_DEPLOY,P1,12,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+fix-ghost-cards,active,CANCEL_DEPLOY,P1,10,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+picks-now-refresh,active,CANCEL_DEPLOY,P1,0,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+rapid-validation-claudecode_feb152026,active,CANCEL_DEPLOY,P1,23,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+riseoftheclaw-weekly-backtest,active,CANCEL_DEPLOY,P1,16,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+send-accountability-reminders,active,CANCEL_DEPLOY,P1,21,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+sports-smoke-and-e2e,active,CANCEL_DEPLOY,P1,52,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+taste-profile-scan,active,CANCEL_DEPLOY,P1,16,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+torontoevent-deploy-riseoftheclaw,active,CANCEL_DEPLOY,P1,27,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+torontoevent-rapid-validation,active,CANCEL_DEPLOY,P1,12,cancel-in-progress: true on a deploy workflow,Set false; a later run kills an in-flight deploy
+resolver-step7-apply,active,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
+benchmark-comparison,active,NO_PERMISSIONS,P2,0,writes to the repo without a permissions block,Declare `permissions: contents: write`
+genome-evolution,active,NO_PERMISSIONS,P2,0,writes to the repo without a permissions block,Declare `permissions: contents: write`
+overnight-mutations,active,NO_PERMISSIONS,P2,0,writes to the repo without a permissions block,Declare `permissions: contents: write`
+weekly-strategy-scorecard,active,NO_PERMISSIONS,P2,0,writes to the repo without a permissions block,Declare `permissions: contents: write`
+2hour_challenge,active,SWALLOWED_STAGE,P2,66,git add REAL_CHALLENGE_RESULTS.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+2hour_challenge,active,SWALLOWED_STAGE,P2,67,git add REAL_CHALLENGE_FINAL.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ab_analysis,active,SWALLOWED_STAGE,P2,126,"[ -f ""$f"" ] && git add ""$f"" || true",`git add ... || true` hides a missing artifact; assert the file exists first
+ai-model-portfolios-daily,active,SWALLOWED_STAGE,P2,138,git add audit_dashboard/data/pf_portfolios.json audit_dashboard/data/pf_portfolio_*.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ai-tournament-pipeline,active,SWALLOWED_STAGE,P2,307,git add audit_dashboard/data/ai_tournament_model_summary.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ai-tournament-pipeline,active,SWALLOWED_STAGE,P2,308,git add audit_dashboard/data/tier_rating_algorithms.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ai-tournament-pipeline,active,SWALLOWED_STAGE,P2,309,git add audit_dashboard/data/ai_tournament_model_diagnostics.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ai-tournament-price-tracker,active,SWALLOWED_STAGE,P2,89,git add -f audit_dashboard/data/ai_tournament_leaderboard.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ai-tournament-price-tracker,active,SWALLOWED_STAGE,P2,90,git add audit_dashboard/data/ai_tournament_model_summary.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ai-tournament-price-tracker,active,SWALLOWED_STAGE,P2,91,git add data/ai_tournament/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ai-tournament-price-tracker,active,SWALLOWED_STAGE,P2,92,git add audit_dashboard/data/ai_tournament_picks_latest.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-engine-etf,active,SWALLOWED_STAGE,P2,76,git add alpha_engine/data/etf_sector_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-engine-etf,active,SWALLOWED_STAGE,P2,77,git add alpha_engine/data/etf_decay_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-engine-fast,active,SWALLOWED_STAGE,P2,110,"git add -- ""$_f"" 2>/dev/null || true",`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-engine-live,active,SWALLOWED_STAGE,P2,912,git add prediction_market_agents/data/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-engine-live,active,SWALLOWED_STAGE,P2,913,git add copy_trader_intel/data/polymarket_trader_profiles.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-engine-live,active,SWALLOWED_STAGE,P2,914,git add copy_trader_intel/data/polymarket_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-engine-live,active,SWALLOWED_STAGE,P2,916,git add -f alpha_engine/data/rf_model.pkl 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-engine-live,active,SWALLOWED_STAGE,P2,917,git add alpha_engine/data/freshpicks_sent.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-engine-live,active,SWALLOWED_STAGE,P2,918,git add ml_crypto_predictor/enhanced_models/live_picks/all_picks_log.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-engine-live,active,SWALLOWED_STAGE,P2,919,git add data/freshpicks_gate_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-engine-live,active,SWALLOWED_STAGE,P2,920,git add data/audit_trail.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-equity-breakout,active,SWALLOWED_STAGE,P2,91,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-gainer-capture,active,SWALLOWED_STAGE,P2,59,git add alpha_engine/data/gainer_capture_picks.json alpha_engine/data/gainer_portfolio_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-quant-stack,active,SWALLOWED_STAGE,P2,100,git add -A alpha_engine/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-trend-catcher,active,SWALLOWED_STAGE,P2,86,git add alpha_engine/data/trend_catcher_backtest.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+analyst-tracker,active,SWALLOWED_STAGE,P2,65,git add predictions/data/*.json predictions/data/*.csv 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+analyst-tracker,active,SWALLOWED_STAGE,P2,114,git add predictions/data/*.json predictions/data/*.csv 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+asterdex-paper-trading,active,SWALLOWED_STAGE,P2,152,git add -f trading/data/positions.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+asterdex-paper-trading,active,SWALLOWED_STAGE,P2,153,git add trading/data/dashboard_data.json trading/data/signals_log.json trading/data/last_run.txt 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+audit-dashboard,active,SWALLOWED_STAGE,P2,1051,"git add ""$f"" 2>&1 || true",`git add ... || true` hides a missing artifact; assert the file exists first
+audit-dashboard,active,SWALLOWED_STAGE,P2,1063,git add audit_dashboard/data/hybrid_gate_report.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+audit-dashboard,active,SWALLOWED_STAGE,P2,1066,[ -f docs/audit_deploy.json ] && git add docs/audit_deploy.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+audit-impact-tracker,active,SWALLOWED_STAGE,P2,51,git add battleground/data/audit_baseline_20260313.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+audit-impact-tracker,active,SWALLOWED_STAGE,P2,52,git add battleground/data/audit_impact_results.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+audit-impact-tracker,active,SWALLOWED_STAGE,P2,53,git add battleground/data/alpha_benchmark_report.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+autonomous_trading,active,SWALLOWED_STAGE,P2,194,git add trading_results.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+autonomous_trading,active,SWALLOWED_STAGE,P2,195,git add trading_bot.log || true,`git add ... || true` hides a missing artifact; assert the file exists first
+autonomous_trading,active,SWALLOWED_STAGE,P2,196,git add PERFORMANCE_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
+backfill,active,SWALLOWED_STAGE,P2,65,"git add audit_trail/ data/ 2>/dev/null || echo ""::warning::git add audit_trail/ data/ failed (nothing staged from those paths)""",`git add ... || true` hides a missing artifact; assert the file exists first
+backfill-features,active,SWALLOWED_STAGE,P2,68,git add -f alpha_engine/data/closed_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+battleground-mass-backtest,active,SWALLOWED_STAGE,P2,107,git add incubator/backtest_results/*.json battleground/data/*.json incubator/config/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+battleground-mass-backtest,active,SWALLOWED_STAGE,P2,138,git add incubator/backtest_results/*.json battleground/data/*.json incubator/config/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+battleground-mass-backtest-part2,active,SWALLOWED_STAGE,P2,86,git add incubator/backtest_results/*.json battleground/data/*.json incubator/config/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+battleground-mass-backtest-part2,active,SWALLOWED_STAGE,P2,87,git add baby_strategies/*.meta.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+beta-portfolio-refresh,active,SWALLOWED_STAGE,P2,94,git add audit_dashboard/data/beta_portfolio_status.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+bond-agent,active,SWALLOWED_STAGE,P2,319,git add -f non_crypto_agent/data/bond_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+bond-agent,active,SWALLOWED_STAGE,P2,320,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+breakout-arena,active,SWALLOWED_STAGE,P2,76,git add breakout_arena/*/data/*.json audit_trail/data/*.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+claude-gainer-ml-live,active,SWALLOWED_STAGE,P2,144,git add claude_gainer_ml/tracker/ claude_gainer_ml/data/ updates/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+claude-gainer-short-term,active,SWALLOWED_STAGE,P2,66,git add claude_gainer_ml/tracker/short_term_*.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+claude-gainer-short-term,active,SWALLOWED_STAGE,P2,67,git add data/freshpicks_gate_state.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+claude-gainer-tracker,active,SWALLOWED_STAGE,P2,178,git add claude_gainer_ml/tracker/ updates/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+claude-gainer-tracker,active,SWALLOWED_STAGE,P2,179,git add claude_gainer_ml/models/training_meta.json claude_gainer_ml/models/claude_rf.joblib claude_gainer_ml/models/claude_xgb.joblib claude_gainer_ml/models/claude_scaler.joblib 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+claude-gainer-tracker,active,SWALLOWED_STAGE,P2,180,git add claude_gainer_ml/data/online_training_data.csv claude_gainer_ml/models/improvement_log.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+claude-gainer-tracker,active,SWALLOWED_STAGE,P2,181,git add claude_gainer_ml/data/gainer_predictions.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+claude-gainer-tracker,active,SWALLOWED_STAGE,P2,182,git add data/freshpicks_gate_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+claude-gainer-tracker,active,SWALLOWED_STAGE,P2,385,git add claude_gainer_ml/models/ claude_gainer_ml/data/online_training_data.csv claude_gainer_ml/data/augmented_real_data.csv claude_gainer_ml/tracker/claude_pick_history.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+claudes-test-portfolios,active,SWALLOWED_STAGE,P2,90,"git add ""$f"" 2>/dev/null || true",`git add ... || true` hides a missing artifact; assert the file exists first
+coinglass-scanner,active,SWALLOWED_STAGE,P2,87,git add coinglass_strategies/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+coinglass-scanner,active,SWALLOWED_STAGE,P2,88,git add coinglass_strategies/data/reconciled_ids.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+coinglass-scanner,active,SWALLOWED_STAGE,P2,89,git add -f coinglass_strategies/data/coinglass.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+coinglass-scanner,active,SWALLOWED_STAGE,P2,90,git add data/audit_trail.db data/audit_trail.db-wal data/audit_trail.db-shm 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+commodities-agent,active,SWALLOWED_STAGE,P2,189,git add alpha_engine/data/commodity_cot_contrarian_signals.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+copy-trader-forward-test,active,SWALLOWED_STAGE,P2,71,git add $TARGET_FILES 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+cross-aggregator,active,SWALLOWED_STAGE,P2,234,git add smart_money/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+cross-aggregator,active,SWALLOWED_STAGE,P2,236,git add data/freshpicks_gate_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+cross-aggregator,active,SWALLOWED_STAGE,P2,237,git add data/elite_picks.json data/experimental_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+cross-aggregator,active,SWALLOWED_STAGE,P2,238,git add data/dna_master_picks.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+cross-aggregator,active,SWALLOWED_STAGE,P2,239,git add data/audit_trail.db data/audit_trail.db-wal data/audit_trail.db-shm 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+cross-aggregator,active,SWALLOWED_STAGE,P2,240,git add cross_aggregation/data/super_signals.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+cross-aggregator,active,SWALLOWED_STAGE,P2,241,git add cross_aggregation/data/consensus_outcomes.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+cross-aggregator,active,SWALLOWED_STAGE,P2,242,git add cross_aggregation/data/forward_test_results.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+cross-aggregator,active,SWALLOWED_STAGE,P2,243,git add cross_aggregation/data/beta_score_tracker.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+crypto-ml-tracker,active,SWALLOWED_STAGE,P2,69,git add -A crypto_gainer_ml/tracker/ updates/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+crypto-smart-picks,active,SWALLOWED_STAGE,P2,126,git add alpha_engine/data/crypto_portfolio_backtest.json alpha_engine/data/crypto_smart_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+darwin-evolution,active,SWALLOWED_STAGE,P2,92,git add genome/data/*.json genome/results/revival_*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+deploy-riseoftheclaw,active,SWALLOWED_STAGE,P2,245,git add KIMI_RISEOFTHECLAW/data/*.json riseoftheclaw/data/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+deploy-riseoftheclaw,active,SWALLOWED_STAGE,P2,246,git add KIMI_RISEOFTHECLAW/data/rf_model.pkl 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+deploy-riseoftheclaw,active,SWALLOWED_STAGE,P2,247,git add data/freshpicks_gate_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+deploy-vetted-picks,active,SWALLOWED_STAGE,P2,58,git add signal_aggregator/data/master_picks_tracker.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+deploy-vetted-picks,active,SWALLOWED_STAGE,P2,59,git add signal_aggregator/data/master_picks_history.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+dna_strategy_pipeline,active,SWALLOWED_STAGE,P2,320,git add -f battleground/data/dna_factory.db battleground/data/dna_factory_registry.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+dna_strategy_pipeline,active,SWALLOWED_STAGE,P2,404,git add -f battleground/data/dna_factory.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+dxy-state-update,active,SWALLOWED_STAGE,P2,71,git add alpha_engine/data/dxy_state.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+etf-bond-scanner,active,SWALLOWED_STAGE,P2,114,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+etf-bond-scanner,active,SWALLOWED_STAGE,P2,115,git add alpha_engine/data/scanner_output/active_picks_etf.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+etf-bond-scanner,active,SWALLOWED_STAGE,P2,217,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+etf-bond-scanner,active,SWALLOWED_STAGE,P2,218,git add alpha_engine/data/active_picks_bond.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+etf-bond-scanner,active,SWALLOWED_STAGE,P2,219,git add alpha_engine/data/scanner_output/active_picks_bond.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+fc-crypto-pro,active,SWALLOWED_STAGE,P2,50,git add data/fc_crypto_pro_picks.json battleground/data/active_picks.json battleground/data/closed_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+feature-signals-hourly,active,SWALLOWED_STAGE,P2,44,git add alpha_engine/data/feature_signals.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+forex-smart-picks,active,SWALLOWED_STAGE,P2,50,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+forward-benchmark-ledger,active,SWALLOWED_STAGE,P2,108,git add audit_dashboard/data/benchmark_prices.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+forward-benchmark-ledger,active,SWALLOWED_STAGE,P2,109,git add audit_dashboard/data/forward_clock.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+forward-benchmark-ledger,active,SWALLOWED_STAGE,P2,110,git add reports/pick_excess_returns.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+forward-benchmark-ledger,active,SWALLOWED_STAGE,P2,111,[ -f state/forward_test/ledger.jsonl ] && git add state/forward_test/ledger.jsonl || true,`git add ... || true` hides a missing artifact; assert the file exists first
+forward-test-new-strategies,active,SWALLOWED_STAGE,P2,89,git add -f alpha_engine/data/new_strategy_forward_results.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+forward_test,active,SWALLOWED_STAGE,P2,115,git add results/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+forward_test,active,SWALLOWED_STAGE,P2,116,git add alpha_engine/data/survivor_backtest_results.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+fx-cost-overlap,active,SWALLOWED_STAGE,P2,110,git add reports/cost_measurement_forex/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+genome-daily-pipeline,active,SWALLOWED_STAGE,P2,272,git add genome/active_picks.json genome/data/ genome/data/dna_winner_picks.json genome/data/macd_mutation_picks.json genome/data/pumpwatch_mutation_picks.json genome/data/signal_engine_mutation_picks.,`git add ... || true` hides a missing artifact; assert the file exists first
+gha-queue-audit,active,SWALLOWED_STAGE,P2,117,git add -f reports/gha_queue_audit.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+h004-backtest,active,SWALLOWED_STAGE,P2,130,git add reports/h004_inventory_roll_yield_*.json reports/hypothesis_registry.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+hindsight-learner,active,SWALLOWED_STAGE,P2,70,git add -f alpha_engine/data/hindsight_log.json alpha_engine/data/winner_analysis.json alpha_engine/data/winner_history.json alpha_engine/data/winner_patterns.json alpha_engine/data/hindsight/ 2>/dev/,`git add ... || true` hides a missing artifact; assert the file exists first
+hourly-master-picks,active,SWALLOWED_STAGE,P2,76,git add signal_aggregator/data/consensus_output.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+hourly-master-picks,active,SWALLOWED_STAGE,P2,77,git add signal_aggregator/data/master_picks_tracker.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+hourly-master-picks,active,SWALLOWED_STAGE,P2,78,git add signal_aggregator/data/master_picks_history.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+hourly-master-picks,active,SWALLOWED_STAGE,P2,79,git add signal_aggregator/data/last_sent_cache.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+kimi-feb172026-live,active,SWALLOWED_STAGE,P2,386,git add KIMI_FEB172026/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+kimi-feb172026-live,active,SWALLOWED_STAGE,P2,387,git add data/freshpicks_gate_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+kimi-feb172026-live,active,SWALLOWED_STAGE,P2,390,git add -f KIMI_FEB172026/data/audit_trail_*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+kimi-feb172026-live,active,SWALLOWED_STAGE,P2,391,git add -f KIMI_FEB172026/data/forward_test_*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+kimi-feb172026-live,active,SWALLOWED_STAGE,P2,392,git add -f KIMI_FEB172026/logs/*.log 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+live_spike_trading,active,SWALLOWED_STAGE,P2,143,git add spike_trading_results.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+live_spike_trading,active,SWALLOWED_STAGE,P2,144,git add LIVE_TRADING_RESULTS.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
+live_spike_trading,active,SWALLOWED_STAGE,P2,145,git add data/spike_trader_active.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+live_trading,active,SWALLOWED_STAGE,P2,80,git add trading_results.json trading_bot.log 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+live_trading_canada,active,SWALLOWED_STAGE,P2,91,git add trading_results.json trading_bot.log performance_history.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+luxalgo-signals,active,SWALLOWED_STAGE,P2,44,git add -f battleground/data/luxalgo_active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+luxalgo-signals,active,SWALLOWED_STAGE,P2,45,git add -f battleground/data/luxalgo_closed_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+luxalgo-signals,active,SWALLOWED_STAGE,P2,70,"git add ""$f"" 2>/dev/null || true",`git add ... || true` hides a missing artifact; assert the file exists first
+luxalgo-signals,active,SWALLOWED_STAGE,P2,73,git add -f battleground/data/luxalgo_active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+luxalgo-signals,active,SWALLOWED_STAGE,P2,74,git add -f battleground/data/luxalgo_closed_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+market_beating,active,SWALLOWED_STAGE,P2,113,git add signals_database.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+market_beating,active,SWALLOWED_STAGE,P2,114,git add validation_results.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+market_beating,active,SWALLOWED_STAGE,P2,115,git add tweak_history.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+market_beating,active,SWALLOWED_STAGE,P2,116,git add OPTIMIZATION_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
+market_beating,active,SWALLOWED_STAGE,P2,117,git add MARKET_BEATING_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
+market_beating,active,SWALLOWED_STAGE,P2,118,git add market_beating_bot.log || true,`git add ... || true` hides a missing artifact; assert the file exists first
+master-automation-scheduler,active,SWALLOWED_STAGE,P2,194,git add signal_aggregator/consensus_output.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+master-automation-scheduler,active,SWALLOWED_STAGE,P2,195,git add signal_aggregator/consensus_filtered.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+master-automation-scheduler,active,SWALLOWED_STAGE,P2,196,git add signal_aggregator/data/master_picks_tracker.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+master-automation-scheduler,active,SWALLOWED_STAGE,P2,197,git add signal_aggregator/data/master_picks_history.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+meme-scanner,active,SWALLOWED_STAGE,P2,138,git add data/meme_scanner_active.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+mercury2-retrain,active,SWALLOWED_STAGE,P2,47,git add mercury2/models/ mercury2/data/training_summary.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+mercury2-retrain,active,SWALLOWED_STAGE,P2,48,git add ml_battleground/retrain_trigger.json ml_battleground/baseline_metrics.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+mercury2-scan,active,SWALLOWED_STAGE,P2,78,git add mercury2/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+mercury2-scan,active,SWALLOWED_STAGE,P2,79,git add data/audit_trail.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+mercury2-scan,active,SWALLOWED_STAGE,P2,80,git add ml_battleground/retrain_trigger.json ml_battleground/baseline_metrics.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+meta-strategy,active,SWALLOWED_STAGE,P2,184,git add -f meta_strategy/data/ battleground/data/combo_metrics.json genome/data/unified_strategy_catalog.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+missed-opportunity-scan,active,SWALLOWED_STAGE,P2,44,git add -f alpha_engine/data/missed_gainers_log.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+missed-opportunity-scan,active,SWALLOWED_STAGE,P2,45,git add -f alpha_engine/data/wrong_guesses_log.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+missed-opportunity-scan,active,SWALLOWED_STAGE,P2,46,git add -f alpha_engine/data/hourly_improvement_report.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-battleground-f,active,SWALLOWED_STAGE,P2,242,git add ml_battleground/system_f_clawsofdoom/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-battleground-retrain,active,SWALLOWED_STAGE,P2,45,git add ml_battleground/system_a_filter/models/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-battleground-retrain,active,SWALLOWED_STAGE,P2,46,git add ml_battleground/system_b_regime/models/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-battleground-retrain,active,SWALLOWED_STAGE,P2,47,git add ml_battleground/system_c_deeplearn/models/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-battleground-retrain,active,SWALLOWED_STAGE,P2,48,git add ml_battleground/retrain_summary.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-feedback-loop,active,SWALLOWED_STAGE,P2,69,git add ml_battleground/drift_state/ ml_battleground/retrain_trigger.json ml_battleground/baseline_metrics.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-forward-test,active,SWALLOWED_STAGE,P2,70,git add ml_crypto_predictor/enhanced_models/live_picks/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-model-autotraining,active,SWALLOWED_STAGE,P2,403,git add signal_aggregator/models/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-model-autotraining,active,SWALLOWED_STAGE,P2,404,git add forward_testing/models/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-model-autotraining,active,SWALLOWED_STAGE,P2,405,git add risk_management/models/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-model-autotraining,active,SWALLOWED_STAGE,P2,406,git add alpha_engine/data/model_metadata_*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-model-autotraining,active,SWALLOWED_STAGE,P2,410,git add reports/ml_training_report.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-model-autotraining,active,SWALLOWED_STAGE,P2,411,git add reports/shap_summary_*.png 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-model-autotraining,active,SWALLOWED_STAGE,P2,412,git add reports/shap_summary_*.txt 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-model-autotraining,active,SWALLOWED_STAGE,P2,413,git add reports/shap_summary_*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-monthly-retrain,active,SWALLOWED_STAGE,P2,68,git add ml_battleground/ mercury2/models/ mercury2/data/ ml_crypto_predictor/enhanced_models/models/ ml_crypto_predictor/enhanced_models/results/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-strategy-reviver,active,SWALLOWED_STAGE,P2,72,git add -f alpha_engine/data/ml_reviver_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+momentum-catcher,active,SWALLOWED_STAGE,P2,105,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+momentum-scanner,active,SWALLOWED_STAGE,P2,59,git add genome/data/momentum_scalp_picks.json genome/data/top_gainers_scan.json genome/data/tracked_live_picks.json genome/data/tracked_picks_chatwithit_entry.md genome/data/momentum_scalp_chatwithit_,`git add ... || true` hides a missing artifact; assert the file exists first
+momentum-tracker,active,SWALLOWED_STAGE,P2,61,git add alpha_engine/data/momentum_tracker_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+momentum-tracker,active,SWALLOWED_STAGE,P2,62,git add alpha_engine/data/momentum_tracker_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+monthly-calibrator-refit,active,SWALLOWED_STAGE,P2,62,git add alpha_engine/data/confidence_calibrators.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+monthly-calibrator-refit,active,SWALLOWED_STAGE,P2,63,git add reports/calibrator_refit_*.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
+multi-asset-scanner,active,SWALLOWED_STAGE,P2,99,git add -A -- alpha_engine/data copy_trader_intel/data 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+now-scanner,active,SWALLOWED_STAGE,P2,115,git add findcryptopairs/now.html rapid_fire_data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+outcome-resolver,active,SWALLOWED_STAGE,P2,207,git add -f alpha_engine/data/closed_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+outcome-resolver,active,SWALLOWED_STAGE,P2,208,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+outcome-resolver,active,SWALLOWED_STAGE,P2,209,git add -f alpha_engine/data/expired_picks_archive.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+outcome-resolver,active,SWALLOWED_STAGE,P2,210,git add -f rapid_fire_data/closed_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+outcome-resolver,active,SWALLOWED_STAGE,P2,211,git add -f rapid_fire_data/now_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+outcome-resolver,active,SWALLOWED_STAGE,P2,212,git add -f quan_engine/data/active_signals.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+outcome-resolver,active,SWALLOWED_STAGE,P2,213,git add -f quan_engine/data/quan_engine.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+outcome-resolver,active,SWALLOWED_STAGE,P2,214,git add -f claude_gainer_ml/tracker/claude_live_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+parquet-ingest,active,SWALLOWED_STAGE,P2,42,git add data/parquet/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+pead-shadow-collector,active,SWALLOWED_STAGE,P2,70,git add alpha_engine/data/pead_shadow_log.jsonl || true,`git add ... || true` hides a missing artifact; assert the file exists first
+pead-shadow-collector,active,SWALLOWED_STAGE,P2,75,git add data/earnings/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+pick-funnel-nightly,active,SWALLOWED_STAGE,P2,104,"[ -e ""$f"" ] && git add ""$f"" || echo ""skip (absent): $f""",`git add ... || true` hides a missing artifact; assert the file exists first
+pick-monitor-30min,active,SWALLOWED_STAGE,P2,51,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+pick-monitor-30min,active,SWALLOWED_STAGE,P2,52,git add -f alpha_engine/data/pick_monitor_report.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+pick-monitor-30min,active,SWALLOWED_STAGE,P2,53,git add -f alpha_engine/data/price_validation_log.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+poc-picks-checkpoint,active,SWALLOWED_STAGE,P2,55,git add reports/POC_CHECKPOINT_VERDICT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
+pod-h201-forward-clock,active,SWALLOWED_STAGE,P2,71,git add reports/pods/forward/*.jsonl reports/pods/forward/*_anchor.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+polymarket-signals,active,SWALLOWED_STAGE,P2,87,git add alpha_engine/data/prediction_market_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+polymarket-signals,active,SWALLOWED_STAGE,P2,88,git add alpha_engine/data/prediction_market_whales.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+polymarket-signals,active,SWALLOWED_STAGE,P2,89,git add copy_trader_intel/data/polymarket_trader_profiles.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+polymarket-signals,active,SWALLOWED_STAGE,P2,90,git add copy_trader_intel/data/polymarket_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+portfolio-trackers,active,SWALLOWED_STAGE,P2,49,git add -f audit_dashboard/data/theory_tracker.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+pre-spike-scan,active,SWALLOWED_STAGE,P2,48,git add STOCKS/scanners/data/pre_spike_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+pre-spike-scan,active,SWALLOWED_STAGE,P2,49,git add STOCKS/competition/forward_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+prediction-market-agents,active,SWALLOWED_STAGE,P2,71,git add prediction_market_agents/data/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+prediction-market-agents,active,SWALLOWED_STAGE,P2,72,git add alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+prediction-market-agents,active,SWALLOWED_STAGE,P2,73,git add alpha_engine/data/pm_macro_expansion_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+prediction-market-agents,active,SWALLOWED_STAGE,P2,74,git add copy_trader_intel/data/polymarket_trader_profiles.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+prediction-market-agents,active,SWALLOWED_STAGE,P2,75,git add copy_trader_intel/data/polymarket_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+prediction-quality-tracker,active,SWALLOWED_STAGE,P2,56,git add -f alpha_engine/data/prediction_quality_history.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+proven-strategies-scanner,active,SWALLOWED_STAGE,P2,132,git add alpha_engine/data/active_picks.json alpha_engine/data/rsi_cap_picks.json alpha_engine/data/beaten_majors_picks.json alpha_engine/data/rel_strength_picks.json proven_strategies/data/proven_stra,`git add ... || true` hides a missing artifact; assert the file exists first
+provenance-verify,active,SWALLOWED_STAGE,P2,149,git add reports/provenance/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+prune-strategy-performance,active,SWALLOWED_STAGE,P2,81,git add -f alpha_engine/data/strategy_performance.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+quan-engine-live,active,SWALLOWED_STAGE,P2,105,git add quan_engine/data/active_signals.json quan_engine/data/market_analysis.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+quan-engine-live,active,SWALLOWED_STAGE,P2,106,git add quan_engine/data/*.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+quan-engine-live,active,SWALLOWED_STAGE,P2,107,git add quan_engine/data/quan_engine.db || true,`git add ... || true` hides a missing artifact; assert the file exists first
+quick-guess-ml,active,SWALLOWED_STAGE,P2,87,"git add ""$TARGET"" -f 2>/dev/null || true",`git add ... || true` hides a missing artifact; assert the file exists first
+real_2hour_challenge,active,SWALLOWED_STAGE,P2,55,git add REAL_CHALLENGE_RESULTS.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+real_2hour_challenge,active,SWALLOWED_STAGE,P2,56,git add REAL_CHALLENGE_FINAL.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
+regime-terminal,active,SWALLOWED_STAGE,P2,63,"git add regime_terminal/data/regime_state.json || echo ""No regime_state.json changes""",`git add ... || true` hides a missing artifact; assert the file exists first
+regime-terminal,active,SWALLOWED_STAGE,P2,64,"git add regime_terminal/data/active_signals.json || echo ""No active_signals.json changes""",`git add ... || true` hides a missing artifact; assert the file exists first
+regime-terminal,active,SWALLOWED_STAGE,P2,65,"git add STOCKS/competition/.regime_cache.json || echo ""No regime_cache.json changes""",`git add ... || true` hides a missing artifact; assert the file exists first
+regime-terminal,active,SWALLOWED_STAGE,P2,66,"git add alpha_engine/data/hmm_regime.json || echo ""No hmm_regime.json changes""",`git add ... || true` hides a missing artifact; assert the file exists first
+research-orchestrator,active,SWALLOWED_STAGE,P2,132,git add research/ swarm_runs/research_*_p1_* swarm_runs/research_*_p2_* swarm_runs/research_*_p5_* swarm_runs/briefing_research_*.md audit_dashboard/research_index.html 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+rsi5070-forward-snapshot,active,SWALLOWED_STAGE,P2,204,git add audit_dashboard/data/crypto_rsi5070_us_forward_status.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+rsi5070-forward-snapshot,active,SWALLOWED_STAGE,P2,205,git add audit_dashboard/data/entry_conditions_forward.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+self_optimizing_trading,active,SWALLOWED_STAGE,P2,162,git add trading_results.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+self_optimizing_trading,active,SWALLOWED_STAGE,P2,163,git add trading_bot.log || true,`git add ... || true` hides a missing artifact; assert the file exists first
+self_optimizing_trading,active,SWALLOWED_STAGE,P2,164,git add performance_history.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+self_optimizing_trading,active,SWALLOWED_STAGE,P2,165,git add PERFORMANCE_DASHBOARD.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
+signal-engine,active,SWALLOWED_STAGE,P2,67,git add -f crypto_signal_engine/data/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+signal-engine,active,SWALLOWED_STAGE,P2,68,git add data/audit_trail.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+signal-engine,active,SWALLOWED_STAGE,P2,69,git add -f crypto_signal_engine/data/models/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+signal-engine,active,SWALLOWED_STAGE,P2,70,git add -f crypto_signal_engine/data/models/*.txt 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+signal-quality-monitor,active,SWALLOWED_STAGE,P2,243,git add reports/quality/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+signal-recorder,active,SWALLOWED_STAGE,P2,76,git add signal_recorder/data/ hub/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+signal_tracking,active,SWALLOWED_STAGE,P2,103,git add signals_database.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+signal_tracking,active,SWALLOWED_STAGE,P2,104,git add validation_results.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+signal_tracking,active,SWALLOWED_STAGE,P2,105,git add tweak_history.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+signal_tracking,active,SWALLOWED_STAGE,P2,106,git add OPTIMIZATION_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
+skyrocket-detector,active,SWALLOWED_STAGE,P2,62,git add -f skyrocket_detector/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+social_investigation,active,SWALLOWED_STAGE,P2,107,git add social_traders.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+social_investigation,active,SWALLOWED_STAGE,P2,108,git add SOCIAL_TRADER_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
+social_investigation,active,SWALLOWED_STAGE,P2,109,git add SOCIAL_MEDIA_INVESTIGATION_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
+specialized-scanners,active,SWALLOWED_STAGE,P2,72,git add alpha_engine/data/rocket_picks.json alpha_engine/data/short_dominant_picks.json alpha_engine/data/tsmom_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+sports-prediction-market-sync,active,SWALLOWED_STAGE,P2,50,git add $FILES 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+statistical_validation,active,SWALLOWED_STAGE,P2,113,git add statistical_validation.log || true,`git add ... || true` hides a missing artifact; assert the file exists first
+statistical_validation,active,SWALLOWED_STAGE,P2,114,git add STATISTICAL_VALIDATION_REPORT.md || true,`git add ... || true` hides a missing artifact; assert the file exists first
+stocks-daily-stocksunify,active,SWALLOWED_STAGE,P2,50,git add STOCKSUNIFY/data/daily-stocks.json STOCKSUNIFY/data/picks-archive || true,`git add ... || true` hides a missing artifact; assert the file exists first
+strategy-forward-tester,active,SWALLOWED_STAGE,P2,55,git add alpha_engine/data/forward_tests/ tools/data/ alpha_engine/data/*.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+strategy-tribunal,active,SWALLOWED_STAGE,P2,58,git add reports/strategy_tribunal_*.json audit_trail/data/emitter_audit.json audit_dashboard/data/strategy_tribunal_latest.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+sustained-gainer-scan,active,SWALLOWED_STAGE,P2,58,git add alpha_engine/data/sustained_gainer_state.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+system-health-check,active,SWALLOWED_STAGE,P2,290,git add reports/health/ 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+top-gainers-scan,active,SWALLOWED_STAGE,P2,62,git add STOCKS/scanners/data/top_gainers_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+top-gainers-scan,active,SWALLOWED_STAGE,P2,63,git add STOCKS/competition/forward_picks.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+verified-pilot-daily,active,SWALLOWED_STAGE,P2,75,git add -f verified_strategies/paper_pilot/faber_taa_paper_log.jsonl || true,`git add ... || true` hides a missing artifact; assert the file exists first
+verified-pilot-daily,active,SWALLOWED_STAGE,P2,76,git add verified_strategies/paper_pilot/faber_taa_positions.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+verified-pilot-daily,active,SWALLOWED_STAGE,P2,77,git add verified_strategies/paper_pilot/forex_carry_g10_state.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+verified-pilot-daily,active,SWALLOWED_STAGE,P2,78,git add -f verified_strategies/paper_pilot/forex_carry_g10_paper_log.jsonl || true,`git add ... || true` hides a missing artifact; assert the file exists first
+verified-pilot-daily,active,SWALLOWED_STAGE,P2,79,git add verified_strategies/paper_pilot/etf_dual_momentum_state.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+verified-pilot-daily,active,SWALLOWED_STAGE,P2,80,git add verified_strategies/paper_pilot/crypto_wf_hyro_state.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+verified-pilot-daily,active,SWALLOWED_STAGE,P2,81,git add reports/faber_forward_stats_latest.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+verified-pilot-daily,active,SWALLOWED_STAGE,P2,82,git add reports/pilot_forward_dashboard.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+verified-pilot-daily,active,SWALLOWED_STAGE,P2,83,git add reports/pilot_forward_summary.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+verified-pilot-daily,active,SWALLOWED_STAGE,P2,84,git add reports/verified_pilots_daily_latest.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+verified-pilot-daily,active,SWALLOWED_STAGE,P2,85,git add reports/etf_forward_stats_latest.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+verified-pilot-daily,active,SWALLOWED_STAGE,P2,86,git add audit_dashboard/data/verified_edge_status.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+verified-pilot-daily,active,SWALLOWED_STAGE,P2,87,git add audit_dashboard/data/strategy_admissibility.json || true,`git add ... || true` hides a missing artifact; assert the file exists first
+volatile-alt-scanner,active,SWALLOWED_STAGE,P2,60,git add alpha_engine/data/volatile_alt_picks.json alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+walk-forward-backtest,active,SWALLOWED_STAGE,P2,104,git add alpha_engine/data/institutional_backtest_report.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+walk-forward-backtest,active,SWALLOWED_STAGE,P2,105,git add alpha_engine/data/wf_audit_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+walk-forward-backtest,active,SWALLOWED_STAGE,P2,106,git add alpha_engine/data/forex_walk_forward_results.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+weekly-scorecard,active,SWALLOWED_STAGE,P2,71,git add reports/weekly_scorecard/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+weekly-strategy-scorecard,active,SWALLOWED_STAGE,P2,57,git add tools/data/strategy_prover_results.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+weekly-strategy-scorecard,active,SWALLOWED_STAGE,P2,58,git add tools/data/prover_log.txt 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+weekly-strategy-scorecard,active,SWALLOWED_STAGE,P2,59,git add tools/data/drift_report.txt 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+weekly-strategy-scorecard,active,SWALLOWED_STAGE,P2,60,"git add ""updates/${DATE_F}-strategy-scorecard.md"" 2>/dev/null || true",`git add ... || true` hides a missing artifact; assert the file exists first
+what-worked-insights,active,SWALLOWED_STAGE,P2,47,git add -f alpha_engine/data/what_worked.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+winner-pattern-scanner,active,SWALLOWED_STAGE,P2,62,git add -f alpha_engine/data/precursor_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+winner-pattern-scanner,active,SWALLOWED_STAGE,P2,63,git add -f alpha_engine/data/precursor_history.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+winner-pattern-scanner,active,SWALLOWED_STAGE,P2,64,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ai-leaderboard-refresh-2,disabled,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
+battleground-mass-backtest-part2-2,disabled,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
+fast-stocks-competition-2,disabled,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
+fast-variants-master,disabled,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
+forward-test-daily,disabled,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
+ml-battleground-a,retired,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
+ml-battleground-abc-pilots,retired,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
+ml-battleground-b,retired,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
+ml-battleground-c,retired,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
+paper-trading,retired,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
+pick-flow-snapshot-fast-2,disabled,NEVER_RAN,P2,0,"dispatch-only, no recorded run",Prove it once manually or delete
+ai-leaderboard-refresh-2,disabled,PIN_FLOOR,P1,22,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+ai-leaderboard-refresh-2,disabled,PIN_FLOOR,P1,28,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+alpha-engine-bond,disabled,PIN_FLOOR,P1,30,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+alpha-engine-bond,disabled,PIN_FLOOR,P1,35,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+battleground-mass-backtest-part2-2,disabled,PIN_FLOOR,P1,33,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+battleground-mass-backtest-part2-2,disabled,PIN_FLOOR,P1,43,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+bt-backtest-trades-sync-2,draft,PIN_FLOOR,P1,51,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+bt-backtest-trades-sync-2,draft,PIN_FLOOR,P1,54,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+deploy-pages,disabled,PIN_FLOOR,P1,27,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+deploy-pages,disabled,PIN_FLOOR,P1,85,uses: actions/upload-pages-artifact@v3,Bump to v5 (fleet floor for this action)
+deploy-pages,disabled,PIN_FLOOR,P1,98,uses: actions/deploy-pages@v4,Bump to v5 (fleet floor for this action)
+fast-stocks-competition-2,disabled,PIN_FLOOR,P1,35,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+fast-stocks-competition-2,disabled,PIN_FLOOR,P1,39,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+fast-variants-master,disabled,PIN_FLOOR,P1,38,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+fast-variants-master,disabled,PIN_FLOOR,P1,42,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+fast-variants-master,disabled,PIN_FLOOR,P1,67,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+fast-variants-master,disabled,PIN_FLOOR,P1,71,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+fast-variants-master,disabled,PIN_FLOOR,P1,98,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+forward-test-daily,disabled,PIN_FLOOR,P1,27,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+forward-test-daily,disabled,PIN_FLOOR,P1,37,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+ml-battleground-a,retired,PIN_FLOOR,P1,22,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+ml-battleground-a,retired,PIN_FLOOR,P1,26,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+ml-battleground-abc-pilots,retired,PIN_FLOOR,P1,18,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+ml-battleground-abc-pilots,retired,PIN_FLOOR,P1,22,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+ml-battleground-b,retired,PIN_FLOOR,P1,22,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+ml-battleground-b,retired,PIN_FLOOR,P1,26,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+ml-battleground-c,retired,PIN_FLOOR,P1,22,- uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+ml-battleground-c,retired,PIN_FLOOR,P1,26,- uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+ml-gatekeeper-ab-bootstrap,disabled,PIN_FLOOR,P1,29,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+ml-gatekeeper-ab-bootstrap,disabled,PIN_FLOOR,P1,38,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+mysql-q001-sync,disabled,PIN_FLOOR,P1,20,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+mysql-q001-sync,disabled,PIN_FLOOR,P1,26,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+paper-trading,retired,PIN_FLOOR,P1,20,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+paper-trading,retired,PIN_FLOOR,P1,30,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+pick-flow-snapshot-fast-2,disabled,PIN_FLOOR,P1,19,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+pick-flow-snapshot-fast-2,disabled,PIN_FLOOR,P1,24,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+torontoevent-backtest-and-deploy-roocode,disabled,PIN_FLOOR,P1,33,uses: actions/checkout@v6,Bump to v7 (fleet floor for this action)
+torontoevent-backtest-and-deploy-roocode,disabled,PIN_FLOOR,P1,43,uses: actions/setup-python@v6,Bump to v7 (fleet floor for this action)
+mysql-q001-sync,disabled,SWALLOWED_PUSH,P1,65,"git push origin main || echo ""Push failed — report is local""",A failed push currently exits 0; drop `|| true` or fail on no-remote-change
+alpha-engine-bond,disabled,SWALLOWED_STAGE,P2,73,git add -f alpha_engine/data/active_picks_bond.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+alpha-engine-bond,disabled,SWALLOWED_STAGE,P2,74,git add -f alpha_engine/data/active_picks.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+battleground-mass-backtest-part2-2,disabled,SWALLOWED_STAGE,P2,86,git add incubator/backtest_results/*.json battleground/data/*.json incubator/config/*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+battleground-mass-backtest-part2-2,disabled,SWALLOWED_STAGE,P2,87,git add baby_strategies/*.meta.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-battleground-a,retired,SWALLOWED_STAGE,P2,51,git add ml_battleground/system_a_filter/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-battleground-a,retired,SWALLOWED_STAGE,P2,52,git add data/audit_trail.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-battleground-b,retired,SWALLOWED_STAGE,P2,51,git add ml_battleground/system_b_regime/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-battleground-b,retired,SWALLOWED_STAGE,P2,52,git add data/audit_trail.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-battleground-c,retired,SWALLOWED_STAGE,P2,51,git add ml_battleground/system_c_deeplearn/data/ || true,`git add ... || true` hides a missing artifact; assert the file exists first
+ml-battleground-c,retired,SWALLOWED_STAGE,P2,52,git add data/audit_trail.db 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+mysql-q001-sync,disabled,SWALLOWED_STAGE,P2,62,git add reports/mysql_q001_sync_*.json 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
+paper-trading,retired,SWALLOWED_STAGE,P2,93,git add paper_trading/data/ data/audit_trail.db data/audit_trail.db-wal data/audit_trail.db-shm 2>/dev/null || true,`git add ... || true` hides a missing artifact; assert the file exists first
