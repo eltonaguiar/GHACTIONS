@@ -1,10 +1,33 @@
 {
- "schema": "gha-coverage/v1",
- "captured_at": "2026-12-08T23:12:00Z",
- "repo": "eltonaguiar/findtorontoevents_antigravity.ca",
- "total_workflows": 442,
- "by_category": {"scheduled": 341, "main": 36, "dispatch": 44, "residue": 21},
- "by_verdict": {"GREEN_VERIFIED": 426, "RED": 8, "SKIPPED": 3, "BY_DESIGN": 4, "SILENT_FAILURE": 1},
- "evidence_captured": {"logs": 0, "run_json": 0, "reviews": 0},
- "note": "Scaffold pass only: static facts + last completed run. Logs are captured by the collector pass and MUST be redacted before commit (DESIGN.md §5)."
+  "schema": "gha-coverage/v1",
+  "captured_at": "2026-12-09T01:05:00Z",
+  "repo": "eltonaguiar/findtorontoevents_antigravity.ca",
+  "inventory": {
+    "files_discovered": 442,
+    "active_yaml": 421,
+    "disabled": 15,
+    "retired": 5,
+    "draft": 1,
+    "note": "442 includes residue (.disabled/.retired/.draft). 421 is the active denominator."
+  },
+  "total_workflows": 442,
+  "by_category": {"scheduled": 341, "main": 36, "dispatch": 44, "residue": 21},
+  "by_verdict": {"PROVISIONAL_GREEN": 418, "RED": 8, "COST_DEFECT": 7, "GREEN_VERIFIED": 2, "BY_DESIGN": 4, "SKIPPED": 2, "SILENT_FAILURE": 1},
+  "evidence_captured": {
+    "log_files": 873,
+    "workflow_folders_with_logs": 410,
+    "run_folders": 432,
+    "pull_request_folders": 39,
+    "workflow_yml": 0,
+    "run_json": 0,
+    "reviews_scaffold": 5,
+    "evidence_grade_reviews_on_main": 0
+  },
+  "gaps": [
+    "job code (workflow.yml) not extracted into corpus (0/442)",
+    "run/job JSON not persisted (0)",
+    "evidence-grade reviews on main: 0 (418 provisional-green are run conclusions, not reviews)",
+    "expired logs (API 410) are unverified, not passing"
+  ],
+  "note": "Replaces the 2026-12-08 scaffold file that reported logs=0/reviews=0 while 426 workflows were labelled GREEN_VERIFIED. Counts here are derived from INDEX.json + the artifact tree; regenerate, do not hand-edit."
 }

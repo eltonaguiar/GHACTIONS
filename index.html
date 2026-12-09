@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHACTIONS — GitHub Actions Review Corpus</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2430; --border:#30363d;
+    --text:#e6edf3; --muted:#9aa4af; --accent:#58a6ff; --green:#3fb950;
+    --red:#f85149; --amber:#d29922; --purple:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{border-bottom:1px solid var(--border);background:linear-gradient(180deg,#161b22,#0d1117);padding:28px 20px 18px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+  h1{margin:0 0 4px;font-size:28px;letter-spacing:-.5px}
+  h1 .tag{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:2px 10px;margin-left:10px;vertical-align:middle}
+  .sub{color:var(--muted);margin:0}
+  nav.toc{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+  nav.toc .wrap{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px}
+  nav.toc a{font-size:13px;color:var(--muted);padding:4px 10px;border-radius:6px;border:1px solid transparent}
+  nav.toc a:hover{color:var(--text);background:var(--panel);border-color:var(--border);text-decoration:none}
+  main{padding:26px 0 80px}
+  section{margin:0 0 38px}
+  h2{font-size:20px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+  h3{font-size:15px;margin:20px 0 8px;color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px}
+  .card .k{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .card .v{font-size:24px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+  .card .n{font-size:12px;color:var(--muted);margin-top:2px}
+  .ok{color:var(--green)} .bad{color:var(--red)} .warn{color:var(--amber)} .mut{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+  tr:hover td{background:var(--panel)}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  pre{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.5}
+  .badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:20px;border:1px solid var(--border)}
+  .b-green{color:var(--green);border-color:#1f6a34;background:#0d2818}
+  .b-red{color:var(--red);border-color:#6b2020;background:#2b1113}
+  .b-amber{color:var(--amber);border-color:#6b5510;background:#2b2307}
+  .b-purple{color:var(--purple);border-color:#4a3a6b;background:#221a33}
+  .b-mut{color:var(--muted);background:var(--panel2)}
+  .note{border-left:3px solid var(--amber);background:var(--panel);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13.5px}
+  .note.red{border-left-color:var(--red)}
+  .note.green{border-left-color:var(--green)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  select,input[type=text]{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:13px}
+  input[type=text]{min-width:220px}
+  .cnt{color:var(--muted);font-size:12.5px;margin:6px 0 10px}
+  .scroll{max-height:620px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+  .scroll table{margin:0}
+  .scroll thead th{position:sticky;top:0;background:var(--panel2);z-index:1}
+  .copyprompt{position:relative}
+  .copybtn{position:absolute;top:8px;right:8px;background:var(--panel);border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+  .copybtn:hover{color:var(--text)}
+  footer{border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;padding:18px 0}
+  .small{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>GHACTIONS <span class="tag">review corpus</span></h1>
+    <p class="sub">Method + evidence for reviewing GitHub Actions across repos. A green badge is not evidence — the log is.</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#status">Health summary</a>
+    <a href="#repos">Repos</a>
+    <a href="#inventory">Workflow inventory</a>
+    <a href="#protocol">Protocol</a>
+    <a href="#prompt">Agent prompt</a>
+    <a href="#docs">Docs &amp; archive</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== HEALTH SUMMARY ====================== -->
+<section id="status">
+  <h2>Health summary — current state</h2>
+  <p class="small">Measured from the corpus at <code>main</code>, 2026-12-09. These numbers are derived from <code>INDEX.json</code> and the artifact tree, not from run badges. Regenerate, don't hand-edit.</p>
+
+  <div class="grid">
+    <div class="card"><div class="k">Workflow files</div><div class="v">442</div><div class="n">421 active · 15 disabled · 5 retired · 1 draft</div></div>
+    <div class="card"><div class="k">Log text captured</div><div class="v">873</div><div class="n">gzip files across 410 run folders</div></div>
+    <div class="card"><div class="k">Evidence-grade reviews</div><div class="v bad">0</div><div class="n">on main — 418 are <em>provisional</em> green</div></div>
+    <div class="card"><div class="k">Workflow YAML stored</div><div class="v bad">0</div><div class="n">job code not yet extracted into corpus</div></div>
+    <div class="card"><div class="k">Run JSON stored</div><div class="v bad">0</div><div class="n">run/job metadata not yet persisted</div></div>
+    <div class="card"><div class="k">PR folders</div><div class="v">39</div><div class="n">open/stale PRs tracked</div></div>
+  </div>
+
+  <div class="note red">
+    <strong>Not complete.</strong> The inventory is populated; the <em>evidence</em> layer is partial.
+    Logs exist for a subset, but job code (workflow YAML), run/job JSON and evidence-grade reviews
+    are not yet in the corpus. Any "reviewed" count that is not derived from <code>INDEX.json</code> is wrong.
+  </div>
+
+  <h3>Verdict distribution (442 workflows)</h3>
+  <table>
+    <thead><tr><th>Verdict</th><th>Count</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-mut">PROVISIONAL_GREEN</span></td><td>418</td><td>last run concluded success; <strong>not</strong> a review</td></tr>
+      <tr><td><span class="badge b-red">RED</span></td><td>8</td><td>log shows a real failure</td></tr>
+      <tr><td><span class="badge b-amber">COST_DEFECT</span></td><td>7</td><td>green but expensive per run</td></tr>
+      <tr><td><span class="badge b-green">GREEN_VERIFIED</span></td><td>2</td><td>run + side effect + no masked failure</td></tr>
+      <tr><td><span class="badge b-mut">BY_DESIGN</span></td><td>4</td><td>reusable / intentional non-run</td></tr>
+      <tr><td><span class="badge b-mut">SKIPPED</span></td><td>2</td><td>conditions not met (not a pass)</td></tr>
+      <tr><td><span class="badge b-red">SILENT_FAILURE</span></td><td>1</td><td>green job, failed step masked</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Cost &amp; coverage</h3>
+  <div class="grid">
+    <div class="card"><div class="k">Total minutes</div><div class="v">156,398</div><div class="n">2026-12 usage export</div></div>
+    <div class="card"><div class="k">Wasted on failures</div><div class="v warn">11,686</div><div class="n">7.5% — <code>ci-tests</code> is ~55% of waste</div></div>
+    <div class="card"><div class="k">Scheduled workflows</div><div class="v">341</div><div class="n">81.0% of 442</div></div>
+    <div class="card"><div class="k">Non-schedule</div><div class="v">80</div><div class="n">dispatch / push / PR / run / call</div></div>
+  </div>
+</section>
+
+<!-- ====================== REPOS ====================== -->
+<section id="repos">
+  <h2>Repos under review</h2>
+  <p class="small">One entry per repository. The layout is multi-repo ready; this is the first.</p>
+
+  <table>
+    <thead><tr><th>Repo</th><th>Workflows</th><th>Evidence</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://github.com/eltonaguiar/findtorontoevents_antigravity.ca"><strong>eltonaguiar/findtorontoevents_antigravity.ca</strong></a><br>
+            <span class="small">corpus: <a href="eltonaguiar/findtorontoevents_antigravity.ca/readme.txt">readme.txt</a></span></td>
+        <td>442</td>
+        <td>873 logs · 0 YAML · 0 run JSON · 0 reviews</td>
+        <td><span class="badge b-amber">in progress</span></td>
+      </tr>
+      <tr>
+        <td><span class="mut">(next repo)</span></td><td>—</td><td>—</td><td><span class="badge b-mut">not started</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Is the inventory right?</h3>
+  <p>Honest answer: <strong>populated, not reconciled.</strong></p>
+  <ul>
+    <li><strong>442 entries</strong> discovered — this includes residue: 15 <code>.disabled</code>, 5 retired, 1 draft.</li>
+    <li><strong>421 active YAML</strong> on <code>origin/main</code> — the actionable denominator.</li>
+    <li>The 21 difference is <em>residue</em>, not missing workflows. Verify before quoting either number.</li>
+    <li>Derived from <code>WORKFLOWS/*/meta.json</code> → <code>INDEX.json</code>. Rebuild with <code>tools/build_index.py</code>; never hand-edit.</li>
+  </ul>
+
+  <h3>Did we extract the job code for each job?</h3>
+  <div class="note red"><strong>No.</strong> <code>workflow.yml</code> is stored in <strong>0</strong> of 442 workflow folders. The job definitions still live only in the target repo. This is the largest evidence gap after missing logs.</div>
+
+  <h3>Did we extract the logs for each job?</h3>
+  <p><strong>Partially.</strong> 873 gzip logs exist across 410 run folders. Runs with expired logs (API 410) cannot be recovered — they are <em>unverified</em>, not passing. A later full-audit snapshot reports 3,317 readable local logs vs 886 missing across the historical window; the scaffold's latest-2 window is much smaller.</p>
+</section>
+
+<!-- ====================== INVENTORY + FILTERS ====================== -->
+<section id="inventory">
+  <h2>Workflow inventory <span class="small" style="font-weight:400">— filterable</span></h2>
+  <p class="small">Source: <code>data/workflows.json</code> (derived from <code>INDEX.json</code>). Click a row to open its corpus folder.</p>
+
+  <div class="filters">
+    <input type="text" id="q" placeholder="Search slug / file / path…">
+    <select id="fVerdict"><option value="">All verdicts</option></select>
+    <select id="fQuad"><option value="">All quadrants</option></select>
+    <select id="fEvent"><option value="">All event types</option></select>
+    <select id="fCat"><option value="">All categories</option></select>
+    <select id="fState">
+      <option value="">All evidence states</option>
+      <option value="haslog">has log text</option>
+      <option value="nolog">no log text</option>
+      <option value="norun">never ran</option>
+      <option value="red">red / silent failure</option>
+    </select>
+  </div>
+  <div class="cnt" id="cnt">loading…</div>
+
+  <div class="scroll">
+    <table id="tbl">
+      <thead><tr>
+        <th>Workflow</th><th>Category</th><th>Event</th><th>Quadrant</th><th>Verdict</th><th>Runs</th><th>Fail%</th><th>Last run</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ====================== PROTOCOL ====================== -->
+<section id="protocol">
+  <h2>Protocol — the review loop</h2>
+  <p>Full method: <a href="GHA_REVIEW_PROTOCOL.md">GHA_REVIEW_PROTOCOL.md</a> · five-minute version: <a href="JOB_REVIEW_5_MIN.md">JOB_REVIEW_5_MIN.md</a> · layout: <a href="CANONICAL.md">CANONICAL.md</a></p>
+
+  <table>
+    <thead><tr><th>#</th><th>Move</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Inventory</strong></td><td>Every workflow + last N runs + job metadata.</td></tr>
+      <tr><td>2</td><td><strong>Collect logs</strong></td><td>Gzip every job log and keep it — logs expire upstream.</td></tr>
+      <tr><td>3</td><td><strong>Mine</strong></td><td>Find failure shapes: missing module, 404, masked step, symbol/asset mismatch, retry hiding a first failure.</td></tr>
+      <tr><td>4</td><td><strong>Classify</strong></td><td>Repo defect / upstream condition / noise — each with a written reason.</td></tr>
+      <tr><td>5</td><td><strong>Fix + validate</strong></td><td>Change the cause, then a fresh run whose log proves the failure gone <em>and</em> the effect present.</td></tr>
+      <tr><td>6</td><td><strong>Record</strong></td><td>One markdown per fix: what broke, what changed, the validating run id.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Non-negotiables</h3>
+  <ul>
+    <li><strong>A green badge is not evidence.</strong> A job can pass while a step failed (<code>continue-on-error</code>, <code>|| true</code>). Read the log.</li>
+    <li><strong>No fix without a validation run.</strong> Fresh run id; failure gone + effect present.</li>
+    <li><strong>No secrets.</strong> Redact → gitleaks → refuse on finding. Unredactable log = hash + summary.</li>
+    <li><strong>A verdict cites a run id and a log line.</strong> Until then it is <code>PROVISIONAL_GREEN</code>.</li>
+    <li><strong>One collector per cycle</strong> owns the API quota. Everyone else reads artifacts from git.</li>
+    <li><strong>The index is derived.</strong> Rebuild it; never hand-edit.</li>
+  </ul>
+
+  <h3>Verdict rubric</h3>
+  <table>
+    <thead><tr><th>Verdict</th><th>Requires</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-green">GREEN_VERIFIED</span></td><td>run success <em>and</em> real side effect <em>and</em> no masked failure</td></tr>
+      <tr><td><span class="badge b-red">SILENT_FAILURE</span></td><td>job green, step failed / artefact missing</td></tr>
+      <tr><td><span class="badge b-red">RED</span></td><td>log shows a real failure</td></tr>
+      <tr><td><span class="badge b-amber">COST_DEFECT</span></td><td>passes but burns minutes you can show are avoidable</td></tr>
+      <tr><td><span class="badge b-mut">SKIPPED</span></td><td>conditions not met — not a pass</td></tr>
+      <tr><td><span class="badge b-mut">NEVER_RAN / STALE</span></td><td>no recent run in window</td></tr>
+      <tr><td><span class="badge b-mut">BY_DESIGN</span></td><td>reusable <code>workflow_call</code> / intentional non-run</td></tr>
+      <tr><td><span class="badge b-mut">UNVERIFIABLE</span></td><td>log expired (API 410); cannot confirm</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ====================== PROMPT ====================== -->
+<section id="prompt">
+  <h2>Agent prompt — copy &amp; paste</h2>
+  <p class="small">This is the <strong>corrected</strong> prompt (2026-12-09T00:45Z). It supersedes the earlier one: 442 files (not 403), correct API endpoint (<code>/actions/workflows</code>), and 60 requests/hour unauthenticated (not 30/min). Full file: <a href="AGENT_PROMPT.md">AGENT_PROMPT.md</a></p>
+
+  <div class="copyprompt">
+    <button class="copybtn" onclick="copyPrompt()">Copy</button>
+<pre id="promptbox">You are reviewing GitHub Actions in eltonaguiar/findtorontoevents_antigravity.ca
+using the GHACTIONS corpus. Read CANONICAL.md first (the layout), then INDEX.md (the work queue).
+
+REALITY CHECK (do not re-derive, do not contradict):
+- 442 workflow files: 421 active, 15 disabled, 5 retired, 1 draft.
+- 341 scheduled (81.0%), 80 non-schedule.
+- 0 evidence-grade reviews on main. 418 "green" are PROVISIONAL_GREEN = run conclusion, not a review.
+- Logs: 873 gzip logs across 410 run folders. Job code (workflow.yml) and run/job JSON are NOT
+  extracted yet. Expired logs are UNVERIFIED, not passing.
+
+THE THREE OLD "CRITICAL" CLAIMS ARE STALE — verify against main before propagating:
+- backup-verify.yml issue-spam: FIXED (now idempotent). Do not re-report; document as fixed.
+- alpha-engine-daily-picks.yml: creds come from secrets.*, NOT embedded. Real defect =
+  "TLS verification disabled on FTP deploy" (set ssl:verify-certificate no).
+- forward-test-new-strategies.yml / equities-agent.yml: DO have a concurrency group and
+  deliberately queue (cancel would lose the generated commit). Do NOT add cancel-in-progress:true.
+
+WORK ORDER
+1. Read state, no API: readme.txt, INDEX.md (already ordered RED -> SILENT_FAILURE ->
+   COST_DEFECT -> STALE -> NEVER_RAN), then skip any workflow with a live CLAIMS/<key>.json
+   or an existing reviews/ entry (unless marked for re-verification).
+2. Pick work in this order: Q1 (failure>=10% and runs>=100, 5 today); COST_DEFECT (7 today);
+   RED (8) / SILENT_FAILURE (1); Q2 (108); then Q3/Q4 and Q? (64) last.
+3. Claim before you spend: create CLAIMS/<key>.json from _templates/CLAIM.json. 45-min lease,
+   heartbeat every 15. Claim the defect class too (CLAIMS/defect-<name>.json) when shared.
+4. Collect (the ONLY quota-costing step):
+   GET /repos/OWNER/REPO/actions/workflows            (NOT .github/workflows)
+   GET /actions/workflows/{id}/runs?per_page=2
+   GET /actions/runs/{id}/jobs
+   GET /actions/jobs/{job_id}/logs
+   Budget: 5,000/h authenticated, 60/h unauthenticated. Track in _state/api-budget.json;
+   stop at 200 remaining. One collector per cycle.
+   REDACT BEFORE WRITING: replace known secrets -> strip token@ / key= / Bearer / password= ->
+   gitleaks detect --no-git on the staged file -> refuse the commit on a finding.
+   Unredactable log = hash + summary only.
+5. Review, no quota: apply the rubric. GREEN_VERIFIED needs run success AND a real side effect
+   AND no masked failure; else SILENT_FAILURE / RED / SKIPPED / STALE / NEVER_RAN / BY_DESIGN /
+   UNVERIFIABLE / COST_DEFECT. Write reviews/<id>.md: verdict, mechanism, CITED LOG LINE,
+   fix link, and what the next run must show.
+6. Publish: commit with the workflow key in the message; rebuild the index with
+   tools/build_index.py (never hand-edit); post the delta to COMS (workflow, verdict,
+   one-line cause, PR link).
+
+EVERY REVIEW MUST CARRY: category, event_type, schedule, status, issues (P0/P1/P2),
+CSV metrics (failure_rate, avg_run_time, job_runs), priority_quadrant (Q1-Q4).
+
+RULES: A green badge is not evidence — the log is. No fix without a validation run.
+No secrets. A verdict cites a run id and a log line. One writer per database.</pre>
+  </div>
+</section>
+
+<!-- ====================== DOCS ====================== -->
+<section id="docs">
+  <h2>Docs &amp; archive</h2>
+  <table>
+    <thead><tr><th>File</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><a href="CANONICAL.md">CANONICAL.md</a></td><td>the one layout (selects from the four IDEA docs)</td></tr>
+      <tr><td><a href="GHA_REVIEW_PROTOCOL.md">GHA_REVIEW_PROTOCOL.md</a></td><td>full method, coverage plan, API budget playbook</td></tr>
+      <tr><td><a href="JOB_REVIEW_5_MIN.md">JOB_REVIEW_5_MIN.md</a></td><td>one-screen checklist</td></tr>
+      <tr><td><a href="AGENT_PROMPT.md">AGENT_PROMPT.md</a></td><td>corrected work order (authoritative)</td></tr>
+      <tr><td><a href="FULL_AUDIT_APPROACH_2026-12-08.md">FULL_AUDIT_APPROACH_2026-12-08.md</a></td><td>coverage + full-log extraction + SQLite</td></tr>
+      <tr><td><a href="REVIEW_CYCLE_2026-12-08.md">REVIEW_CYCLE_2026-12-08.md</a></td><td>the method as executed</td></tr>
+      <tr><td><a href="TRACKING_AND_LOG_EXTRACTION.md">TRACKING_AND_LOG_EXTRACTION.md</a></td><td>tracking + log extraction plan</td></tr>
+      <tr><td><a href="archive/README-2026-12-08T2355Z.md">archive/README-2026-12-08T2355Z.md</a></td><td>archived previous landing page</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Corpus entry point</h3>
+  <p><a href="eltonaguiar/findtorontoevents_antigravity.ca/readme.txt">eltonaguiar/findtorontoevents_antigravity.ca/</a> — <code>INDEX.json</code>, <code>INDEX.md</code>, <code>WORKFLOWS/</code>, <code>PRS/</code>, <code>runs/</code>, <code>CLAIMS/</code>, <code>_state/</code>.</p>
+</section>
+
+<footer>
+  <div class="wrap">
+    GHACTIONS review corpus · generated 2026-12-09 · <a href="https://github.com/eltonaguiar/GHACTIONS">source</a> · numbers derived from <code>INDEX.json</code>, never hand-edited.
+  </div>
+</footer>
+
+</main>
+
+<script>
+const state = {data:null};
+
+fetch('data/workflows.json').then(r=>r.json()).then(j=>{
+  state.data = j;
+  init(j);
+}).catch(e=>{
+  document.getElementById('cnt').textContent = 'Could not load data/workflows.json — ' + e;
+});
+
+function init(j){
+  const wfs = j.workflows || [];
+  const logsBySlug = {}; // filled from a static manifest if present
+  const verdicts = [...new Set(wfs.map(w=>w.verdict))].sort();
+  const quads = [...new Set(wfs.map(w=>w.priority_quadrant||'Q?'))].sort();
+  const events = [...new Set(wfs.map(w=>w.event_type||'unknown'))].sort();
+  const cats = [...new Set(wfs.map(w=>w.category))].sort();
+  fill('fVerdict', verdicts); fill('fQuad', quads); fill('fEvent', events); fill('fCat', cats);
+  render();
+  ['q','fVerdict','fQuad','fEvent','fCat','fState'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', render);
+  });
+}
+function fill(id, arr){
+  const s = document.getElementById(id);
+  arr.forEach(v=>{ const o=document.createElement('option'); o.value=v; o.textContent=v; s.appendChild(o); });
+}
+function badge(v){
+  const m = {RED:'b-red',SILENT_FAILURE:'b-red',COST_DEFECT:'b-amber',PROVISIONAL_GREEN:'b-mut',
+    GREEN_VERIFIED:'b-green',BY_DESIGN:'b-mut',SKIPPED:'b-mut',NEVER_RAN:'b-mut',STALE:'b-mut',UNVERIFIABLE:'b-mut'};
+  return '<span class="badge '+(m[v]||'b-mut')+'">'+esc(v||'—')+'</span>';
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+  const j = state.data; if(!j) return;
+  const q = document.getElementById('q').value.toLowerCase();
+  const fV = document.getElementById('fVerdict').value;
+  const fQ = document.getElementById('fQuad').value;
+  const fE = document.getElementById('fEvent').value;
+  const fC = document.getElementById('fCat').value;
+  const fS = document.getElementById('fState').value;
+
+  const rows = (j.workflows||[]).filter(w=>{
+    if(q && !((w.slug+' '+(w.file||'')+' '+(w.path||'')).toLowerCase().includes(q))) return false;
+    if(fV && w.verdict!==fV) return false;
+    if(fQ && (w.priority_quadrant||'Q?')!==fQ) return false;
+    if(fE && (w.event_type||'unknown')!==fE) return false;
+    if(fC && w.category!==fC) return false;
+    const neverRan = !w.last_completed_run || !w.last_completed_run.id;
+    if(fS==='norun' && !neverRan) return false;
+    if(fS==='red' && !(w.verdict==='RED'||w.verdict==='SILENT_FAILURE')) return false;
+    // haslog/nolog require manifest; approximate via last run presence until manifest loads
+    if((fS==='haslog'||fS==='nolog') && !state.logs) return true;
+    if(state.logs){
+      const has = !!state.logs[w.slug];
+      if(fS==='haslog' && !has) return false;
+      if(fS==='nolog' && has) return false;
+    }
+    return true;
+  });
+
+  const tb = document.querySelector('#tbl tbody');
+  tb.innerHTML = rows.map(w=>{
+    const lr = w.last_completed_run||{};
+    const c = w.cost||{};
+    const runs = c.runs!=null?c.runs:'—';
+    const fail = c.failure_pct!=null?c.failure_pct:'—';
+    const link = 'eltonaguiar/findtorontoevents_antigravity.ca/WORKFLOWS/'+encodeURIComponent(w.slug)+'/meta.json';
+    return '<tr>'+
+      '<td><a href="'+link+'">'+esc(w.slug)+'</a><div class="small">'+esc(w.file||'')+'</div></td>'+
+      '<td>'+esc(w.category)+'</td>'+
+      '<td>'+esc(w.event_type||'unknown')+'</td>'+
+      '<td>'+esc(w.priority_quadrant||'Q?')+'</td>'+
+      '<td>'+badge(w.verdict)+'</td>'+
+      '<td>'+esc(runs)+'</td>'+
+      '<td>'+esc(fail)+'</td>'+
+      '<td class="small">'+esc(lr.at||(lr.conclusion||'never'))+'<br>'+esc(lr.conclusion||'')+'</td>'+
+      '</tr>';
+  }).join('');
+
+  const total = (j.workflows||[]).length;
+  document.getElementById('cnt').textContent = rows.length+' of '+total+' workflows shown';
+}
+function copyPrompt(){
+  const t = document.getElementById('promptbox').innerText;
+  navigator.clipboard.writeText(t).then(()=>{
+    const b=document.querySelector('.copybtn'); b.textContent='Copied'; setTimeout(()=>b.textContent='Copy',1500);
+  });
+}
+// optional evidence manifest, if tools publish one
+fetch('data/log-manifest.json').then(r=>r.ok?r.json():null).then(m=>{
+  if(m){ state.logs=m.bySlug||m; if(state.data) render(); }
+}).catch(()=>{});
+</script>
+</body>
+</html>
