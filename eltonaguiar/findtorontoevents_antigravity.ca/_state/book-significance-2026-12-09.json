@@ -1,0 +1,78 @@
+{
+ "schema": "book-significance/v1",
+ "generated_at": "2026-12-09T11:58:19Z",
+ "payload_generated_at": "2026-12-09T11:33:23.708945+00:00",
+ "construction": {
+  "V": "picks.recent_closed[*].pnl_pct (percent per closed pick)",
+  "N": "3500 closed rows, 19 sources, 5 with n>=30",
+  "weight": "equal weight per pick, no compounding, no costs",
+  "test": "one-sample t against zero, two-sided",
+  "bonferroni": {
+   "tests": 5,
+   "alpha": 0.05,
+   "threshold_abs_t": 2.58
+  },
+  "independence_caveat": "picks overlap in symbol/time; effective N < 3500; t/sqrt2 is the half-sample sensitivity"
+ },
+ "per_source": [
+  {
+   "source": "ml_bg_system_f",
+   "n": 201,
+   "mean_pp": -2.27,
+   "t": -5.68,
+   "t_half": -4.02,
+   "survives": true
+  },
+  {
+   "source": "kimi_riseoftheclaw",
+   "n": 1793,
+   "mean_pp": -0.43,
+   "t": -3.72,
+   "t_half": -2.63,
+   "survives": true
+  },
+  {
+   "source": "crypto_signal_engine",
+   "n": 78,
+   "mean_pp": -0.67,
+   "t": -2.37,
+   "t_half": -1.67,
+   "survives": false
+  },
+  {
+   "source": "luxalgo_filters",
+   "n": 1186,
+   "mean_pp": -0.02,
+   "t": -0.21,
+   "t_half": -0.15,
+   "survives": false
+  },
+  {
+   "source": "battleground",
+   "n": 103,
+   "mean_pp": 0.13,
+   "t": 0.75,
+   "t_half": 0.53,
+   "survives": false
+  }
+ ],
+ "aggregate": {
+  "n": 3500,
+  "mean_pp": -0.328,
+  "sd": 4.45,
+  "t": -4.36,
+  "t_half": -3.08,
+  "verdict": "significantly negative, survives multiplicity and half-N"
+ },
+ "costs": {
+  "field": "after_cost_net_per_trade",
+  "populated_rows": "0 of 3500",
+  "consequence": "every published figure is gross of fees/spread/slippage; costs can only deepen a negative book"
+ },
+ "corrections_to_my_own_earlier_work": [
+  "I described battleground as 'the only source above 50% WR' and implied it was the good one; at n=103 t=+0.75 it is indistinguishable from a coin flip",
+  "All my earlier per-source means were descriptive - this is the first statement that says whether they differ from zero"
+ ],
+ "answer": "NO - negative expectancy at n=3500 before costs, and the cost field is empty on every row",
+ "rule": "a mean without a test is an anecdote with a decimal point - quote n, mean and multiplicity-corrected |t| together"
+}
