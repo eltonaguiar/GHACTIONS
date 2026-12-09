@@ -67,6 +67,11 @@ def expected(root):
         "c-ext-rev": fmt(rev["review_docs"]),
         "c-ext-rev-quote": fmt(rev["quotes_log"]),
         "c-ext-rev-rubric": fmt(rev["meets_rubric"]),
+        # Three of the five numbers in this sentence were hand-typed and had drifted
+        # (433/404/418 against an actual 436/418/432) while the two beside them were baked.
+        "c-def-rev-docs": fmt(rev["review_docs"]),
+        "c-def-rev-runid": fmt(rev["cites_run_id"]),
+        "c-def-rev-verdict": fmt(rev["states_verdict"]),
         "c-def-rev-quote": fmt(rev["quotes_log"]),
         "c-def-rev-rubric": fmt(rev["meets_rubric"]),
         "c-note-yaml": fmt(art["workflow_yaml"]),
