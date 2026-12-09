@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 458 workflows | 9 shards
 
-Verdicts: BY_DESIGN=35, GREEN_VERIFIED=407, NEVER_RAN=9, PROVISIONAL_GREEN=1, RED=1, SILENT_FAILURE=5
+Verdicts: BY_DESIGN=35, GREEN_VERIFIED=406, NEVER_RAN=9, PROVISIONAL_GREEN=1, RED=1, SILENT_FAILURE=6
 
-Final states: ACTIVE_WORK=82, COST_ONLY=2, ONE_OFF_ARCHIVE=30, STABLE=344 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=83, COST_ONLY=2, ONE_OFF_ARCHIVE=30, STABLE=343 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=15, Q4=223, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -22,6 +22,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `blacklist-reconciler` | 1 | 17 | 0 | 48228893278 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `claude-gainer-tracker` | 4 | 155 | 0 | 48309772019 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48285387294 | ACTIVE_WORK | - | - |
+| SILENT_FAILURE | Q2 | schedule | `meme-scanner-v2` | 7 | 1,205 | 0 | 48341531244 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48292246878 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48157445404 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48301182003 | COST_ONLY | - | - |
@@ -215,7 +216,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `master-picks-health` | 5 | 51 | 0 | 48221271100 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `mega-mutation-tracker` | 0 | 311 | 0 | 48339613018 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q4 | schedule | `meme-scanner` | 7 | 172 | 0 | 48339215862 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q2 | schedule | `meme-scanner-v2` | 7 | 1,205 | 0 | 48341531244 | STABLE | 48341531244 | - |
 | GREEN_VERIFIED | Q? | schedule | `mercury2-retrain` | 4 | 16 | 0 | 47599266309 | STABLE | 47599266309 | - |
 | GREEN_VERIFIED | Q4 | schedule | `mercury2-scan` | 0 | 577 | 0 | 48340830677 | STABLE | 48340830677 | - |
 | GREEN_VERIFIED | Q2 | schedule | `meta-strategy` | 2 | 994 | 0 | 48334686732 | STABLE | 48334686732 | - |

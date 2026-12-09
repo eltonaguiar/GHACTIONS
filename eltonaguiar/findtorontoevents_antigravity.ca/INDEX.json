@@ -12,15 +12,15 @@
  "verdicts": {
   "BY_DESIGN": 35,
   "NEVER_RAN": 9,
-  "GREEN_VERIFIED": 407,
+  "GREEN_VERIFIED": 406,
   "PROVISIONAL_GREEN": 1,
-  "SILENT_FAILURE": 5,
+  "SILENT_FAILURE": 6,
   "RED": 1
  },
  "final_states": {
   "COST_ONLY": 2,
-  "ACTIVE_WORK": 82,
-  "STABLE": 344,
+  "ACTIVE_WORK": 83,
+  "STABLE": 343,
   "ONE_OFF_ARCHIVE": 30
  },
  "quadrants": {
@@ -10787,7 +10787,7 @@
     "workflow_dispatch"
    ],
    "crons": 3,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -10823,9 +10823,9 @@
     "at": "2026-12-09T15:51:42Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48341531244,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "re-read 48395660326 (2026-12-09, main, success): prints 'Data Freshness: CRITICAL', 'Win Rate: 4.6%', 'Avg P&L: -0.437%' over 152 signals and exits 0. The alert step is 'if: failure()', so a parseable CRITICAL never reaches it, and every call ends with '|| echo' which swallows failures. Fix: fail/alert when Data Freshness != OK and drop the blanket '|| echo' on the stats call.",
    "cost": {
     "minutes": 1205.0,
     "runs": 1174,
@@ -10833,7 +10833,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "re-read 48395660326 (2026-12-09, main, success): prints 'Data Freshness: CRITICAL', 'Win Rate: 4.6%', 'Avg P&L: -0.437%' over 152 signals and exits 0. The alert step is 'if: failure()', so a parseable CRITICAL never reaches it, and every call ends with '|| echo' which swallows failures. Fix: fail/alert when Data Freshness != OK and drop the blanket '|| echo' on the stats call."
   },
   {
    "slug": "mercury2-retrain",

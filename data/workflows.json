@@ -31,10 +31,10 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 407,
+  "GREEN_VERIFIED": 406,
   "BY_DESIGN": 35,
   "NEVER_RAN": 9,
-  "SILENT_FAILURE": 5,
+  "SILENT_FAILURE": 6,
   "PROVISIONAL_GREEN": 1,
   "RED": 1
  },
@@ -10105,8 +10105,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "re-read 48395660326 (2026-12-09, main, success): prints 'Data Freshness: CRITICAL', 'Win Rate: 4.6%', 'Avg P&L: -0.437%' over 152 signals and exits 0. The alert step is 'if: failure()', so a parseable CRITICAL never reaches it, and every call ends with '|| echo' which swallows failures. Fix: fail/alert when Data Freshness != OK and drop the blanket '|| echo' on the stats call.",
    "workflow_state": "active"
   },
   {

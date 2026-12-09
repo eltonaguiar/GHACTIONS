@@ -50,8 +50,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "in-parent batch review",
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "re-read 48395660326 (2026-12-09, main, success): prints 'Data Freshness: CRITICAL', 'Win Rate: 4.6%', 'Avg P&L: -0.437%' over 152 signals and exits 0. The alert step is 'if: failure()', so a parseable CRITICAL never reaches it, and every call ends with '|| echo' which swallows failures. Fix: fail/alert when Data Freshness != OK and drop the blanket '|| echo' on the stats call.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 36,
@@ -83,5 +83,13 @@
     "evidence": "WORKFLOWS/meme-scanner-v2/workflow.yml:56"
    }
   ]
+ },
+ "output_chain": {
+  "writes": "none in-repo - the workflow triggers scan/resolve/stats endpoints and prints their JSON",
+  "on_main": false,
+  "bytes": 0,
+  "non_writer_readers": 0,
+  "state": "none",
+  "detail": "Probe/trigger, not a producer: the scanner runs server-side and this job only calls it. Its output is the printed statistics, including the CRITICAL freshness marker it does not act on."
  }
 }
