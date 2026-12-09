@@ -1,0 +1,36 @@
+{
+ "schema": "queue-stability/v1",
+ "generated_at": "2026-12-09T12:22:39Z",
+ "workflow": "audit-dashboard.yml",
+ "run": 48269989336,
+ "measured": {
+  "cron_interval_min": 180,
+  "current_run_elapsed_min": 180,
+  "job_elapsed_min": 91,
+  "ftp_deploy_step_elapsed_min": 43,
+  "previous_run_total_min": 261,
+  "queue_wait_min": 89,
+  "job_timeout_min": 145
+ },
+ "rho": {
+  "range": "1.00 - 1.45",
+  "basis": "service 180-261 min vs arrival 180 min"
+ },
+ "consequence": {
+  "verdict": "unstable - backlog grows ~3.6 runs/day at the 261-min case",
+  "queue_cap": "queue: max allows 100 pending, each ~3h",
+  "explains": [
+   "89-min queue wait for the 09:22 tick",
+   "e2e59c6995 has no build yet (the in-flight run began 10:51, before the 11:17 commit)",
+   "today's 42-min payload age is luck, not steady state"
+  ]
+ },
+ "fixes": [
+  "cadence 10 */6 * * * -> arrival 360 vs 261 worst case = rho 0.72, stable with ~99 min slack",
+  "shrink service time below 180 min - FTP step is 43 min for 3 targets; publish dashboard_data.json first or drop a redundant target",
+  "NOT cancel-in-progress: true - would kill a 3h run mid-deploy and leave sites inconsistent"
+ ],
+ "not_changed": "cron left alone - 3-hourly-that-cannot-keep-up vs 6-hourly-that-can is a freshness policy decision",
+ "watch_for": "job timeout at 145 min (~13:16Z) would fail with a truncated deploy, publishing to some targets and not others",
+ "rule": "a producer whose service time meets or exceeds its cron interval is not slow, it is unstable - compute rho before adding a schedule or a target"
+}
