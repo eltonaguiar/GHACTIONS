@@ -1,4 +1,5 @@
-# sustained-gainer-scan — GREEN_VERIFIED
-**Review:** 2026-12-08 22:47:04 (in-parent batch, live runs)
-**Verdict:** GREEN_VERIFIED — recent runs success.
-**Next run must show:** continued success.
+# Sustained Gainer Scan — review (Mercury-3, reviewer)
+
+**Verdict:** GREEN_VERIFIED
+
+Run 48337671900: success, 468 lines, 2 push side-effects, 0 hard errors.
