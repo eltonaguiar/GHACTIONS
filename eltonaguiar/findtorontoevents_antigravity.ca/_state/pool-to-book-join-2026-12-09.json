@@ -1,0 +1,53 @@
+{
+ "schema": "pool-to-book-join/v1",
+ "generated_at": "2026-12-09T12:25:35Z",
+ "payload_generated_at": "2026-12-09T11:33:23.708945+00:00",
+ "join": {
+  "active_sources": 85,
+  "closed_sources": 19,
+  "overlap": 18,
+  "active_rows_with_closed_history": 910,
+  "pct_with_history": 18.3,
+  "active_rows_without_any_closed": 4050,
+  "pct_without": 81.7
+ },
+ "largest_unresolved": {
+  "source": "inverse_mutations",
+  "active_rows": 2487,
+  "closed_rows": 0,
+  "note": "half the pool, zero resolved under either spelling"
+ },
+ "inversion": {
+  "kimi_riseoftheclaw": {
+   "active": 61,
+   "closed": 1793
+  },
+  "luxalgo_filters": {
+   "active": 16,
+   "closed": 1186
+  },
+  "share_of_book": "2979/3500 = 85%",
+  "share_of_pool": "77/4960 = 1.6%"
+ },
+ "label_drift": {
+  "producer": "alpha_engine/inverse_loser_mutations.py:245 -> source_system='inverse_loser_mutation' (singular)",
+  "display_sites": [
+   "audit_trail/dashboard_generator.py:4111",
+   "alpha_engine/feed_health_monitor.py:26"
+  ],
+  "consumer_keyed_on_singular": "alpha_engine/auto_dna_mutator.py:393 (mutation kill/promote loop)",
+  "consequence": "a payload row labelled inverse_mutations cannot be traced to the code that wrote it by name"
+ },
+ "answers": {
+  "output_reaches_audit": "yes - 4960 active, 3500 closed",
+  "value_establishable": "for 18.3% of displayed rows; for 81.7% pf/sharpe/n/wr do not exist",
+  "is_it_a_book": "18 sources resolve; two decide the result; neither is what the page displays",
+  "keep_or_modify": "make the display's emitters resolve - 67 sources emit and never close"
+ },
+ "fixes_not_landed": [
+  "emit one label (rename 2 consumer sites or change line 245) - touches the payload label",
+  "require resolution before display / show ungraded sources as shadow",
+  "report the join on the page: 'X% of displayed rows come from sources with a resolved history'"
+ ],
+ "rule": "join the pool to the book by source before calling a dashboard a track record"
+}
