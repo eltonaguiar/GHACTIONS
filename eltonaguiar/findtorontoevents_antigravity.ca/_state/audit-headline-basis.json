@@ -1,0 +1,50 @@
+{
+ "schema": "audit-headline-basis/v1",
+ "generated_at": "2026-12-09T10:09:14Z",
+ "generated_by": "hermes audit loop, read from the live payload findtorontoevents.ca/audit/data/dashboard_data.json (no API)",
+ "what_this_is": "the /audit headline pnl number, the four figures the payload publishes alongside it, and the fact that only the first reaches the page",
+ "payload_field": "summary.pnl_headline",
+ "primary_basis": "rolling-100 compounded equal-weight (bounded) -- 'last 100 resolved trades, 10% per-trade cap; the headline' (payload's own basis_notes)",
+ "snapshots": [
+  {
+   "generated_at": "2026-12-08T15:06:08Z",
+   "rolling_100_compounded_ew": 250.18,
+   "raw_additive_sum": -1613.98,
+   "full_ledger_compounded_ew": -99.0,
+   "full_ledger_compounded_ew_pre_floor": -100.0,
+   "annualized_geomean": -99.9,
+   "closed": 15967,
+   "excluded_from_headline": 6300
+  },
+  {
+   "generated_at": "2026-12-09T09:47:36Z",
+   "rolling_100_compounded_ew": -11.25,
+   "raw_additive_sum": -2096.46,
+   "full_ledger_compounded_ew": -99.0,
+   "full_ledger_compounded_ew_pre_floor": -100.0,
+   "annualized_geomean": -99.9,
+   "closed": 17546,
+   "excluded_from_headline": 7961
+  }
+ ],
+ "the_two_facts": [
+  "the headline is a 100-trade window: it moved +250.18% -> -11.25% in 18h41m on the same metric and the same basis",
+  "the full ledger is stable and catastrophic: compounded -99.0% (floored at -99, pre-floor -100.0), annualized geomean -99.9%, additive sum -2,096.46%"
+ ],
+ "disclosure_gap": {
+  "payload_in_html": true,
+  "rendered_on_page": false,
+  "evidence": "the live page inlines dashboard_data.json, so 'rolling-100' (3x), 'additive' (7x) and 'basis' (23x) appear in the raw HTML; in the rendered text the only 'rolling' is about walk-forward 30-day windows and the only 'compound' is about a score>=40 filter and ROIC. 'full_ledger' appears 0 times in the HTML.",
+  "consequence": "a reader sees a headline percent with no statement that it is a 100-trade bounded window, and never sees that the full ledger is -99%"
+ },
+ "excluded_share": {
+  "2026-12-09": {
+   "closed": 17546,
+   "excluded_from_headline": 7961,
+   "pct": 45.4,
+   "integrity_excluded": 6173
+  }
+ },
+ "proposed_fix": "render summary.pnl_headline.primary_basis and summary.pnl_headline.values.full_ledger_compounded_ew next to the headline, plus summary.closed_excluded_from_headline and its share. All four numbers already exist in the payload the page is built from; the change is template-only.",
+ "rule": "A headline return is not a track record unless its window and its full-ledger counterpart are both on the same screen."
+}
