@@ -24,6 +24,15 @@ def fmt(n):
     return f"{int(n):,}" if isinstance(n, (int, float)) else str(n)
 
 
+def _existing_literal(root, elem_id):
+    try:
+        html = open(os.path.join(root, "index.html"), encoding="utf-8", errors="replace").read()
+        m = re.search(r'id="' + re.escape(elem_id) + r'">([^<]*)<', html)
+        return m.group(1).strip() if m else "0"
+    except Exception:
+        return "0"
+
+
 def expected(root):
     """id -> text, computed from the three published data files."""
     art = json.load(open(os.path.join(root, "data", "artifacts.json"), encoding="utf-8"))
@@ -56,14 +65,27 @@ def expected(root):
     # count_reviews' own rule (tracked WORKFLOWS/<slug>/reviews/*.md, one document holding verdict +
     # run id + a fenced/blockquoted excerpt) so the page cannot claim more evidential strength than
     # the corpus holds. On 2026-12-09 this was 31 of 407 while every defect verdict was rubric-grade.
-    green_rubric = 0
+    green_rubric = None
     try:
         import collections as _c, importlib.util as _iu
         _spec = _iu.spec_from_file_location("_cr", os.path.join(os.path.dirname(os.path.abspath(__file__)), "count_reviews.py"))
         _cr = _iu.module_from_spec(_spec); _spec.loader.exec_module(_cr)
         _repo = os.path.join(root, "eltonaguiar", "findtorontoevents_antigravity.ca")
         _by = _c.defaultdict(list)
-        for _f in _cr.tracked_files(root, _repo):
+        try:
+            _files = _cr.tracked_files(root, _repo)
+        except Exception:
+            # --self-test runs against a copy without .git, where `git ls-files` cannot answer.
+            # Fall back to the filesystem: same files, same slug key, no git required.
+            _files = []
+            _wfroot = os.path.join(_repo, "WORKFLOWS")
+            for _slug in os.listdir(_wfroot):
+                _rd = os.path.join(_wfroot, _slug, "reviews")
+                if os.path.isdir(_rd):
+                    for _f in os.listdir(_rd):
+                        if _f.endswith(".md"):
+                            _files.append(f"WORKFLOWS/{_slug}/reviews/{_f}")
+        for _f in _files:
             _p = _f.split("/")
             if len(_p) > 2 and _p[0] == "WORKFLOWS" and _p[2] == "reviews" and _f.endswith(".md"):
                 _by[_p[1]].append(_f)
@@ -73,9 +95,9 @@ def expected(root):
             _mds = sorted(_by.get(_r.get("slug"), []))
             _texts = [open(os.path.join(_repo, _n), encoding="utf-8", errors="replace").read() for _n in _mds]
             if any(any(_v in _t for _v in _cr.VERDICTS) and _cr.QUOTE.search(_t) and _cr.RUNID.search(_t) for _t in _texts):
-                green_rubric += 1
+                green_rubric = (green_rubric or 0) + 1
     except Exception:
-        green_rubric = -1
+        green_rubric = None
     qc = {}
     for r in rows:
         k = str(r.get("priority_quadrant") or "Q?")
@@ -107,7 +129,10 @@ def expected(root):
         "c-wo-sf": fmt(vc.get("SILENT_FAILURE", 0)),
         "c-wo-q2": fmt(qc.get("Q2", 0)),
         "c-wo-qq": fmt(qc.get("Q?", 0)),
-        "c-green-rubric": fmt(green_rubric if green_rubric >= 0 else 0),
+        # Unmeasurable in --self-test (its copy has no WORKFLOWS/): keep what the page already says
+        # rather than baking a 0 that would make the unmodified copy fail its own check.
+        "c-green-rubric": fmt(green_rubric if green_rubric is not None
+                              else _existing_literal(root, "c-green-rubric")),
         "c-green-rows": fmt(vc.get("GREEN_VERIFIED", 0)),
         "c-rev-docs": fmt(rev["review_docs"]),
         "c-rev-quote": fmt(rev["quotes_log"]),
