@@ -28,7 +28,9 @@ on:
       # 2026-12-09: _state/ was missing, so the commit that added the deploy-gate entry to
       # _state/validated-fixes.json triggered no validation at all, even though the page reads
       # that file at runtime. validate_corpus.py scans every JSON in the tree, so include it.
-      - '_state/**'
+      # The first attempt used '_state/**', which matches NOTHING: every _state/ lives under
+      # eltonaguiar/<repo>/_state/ (68 files), so the filter stayed effectively absent.
+      - 'eltonaguiar/**/_state/**'
       - '.github/workflows/validate-corpus.yml'
   schedule:
     - cron: '41 5 * * *'
