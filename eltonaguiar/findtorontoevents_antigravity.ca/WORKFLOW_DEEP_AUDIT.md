@@ -95,3 +95,12 @@ alpha-gainer-capture / alpha-verify-predictions / audit-impact-tracker (push-ret
 
 ### Benign (echoed)
 autonomous_trading / backfill / automated-reporting (branch push info), backfill-features (BINANCE_FUTURES_DISABLED), backtest-and-deploy (`Skipped <sym> fetch failed`), backup-verify (::warning echo).
+
+---
+
+## CORRECTIONS from independent 2nd-opinion (subagents, 2026-12-09)
+Two batch-1 flags were WRONG and are retracted:
+- **alpha-engine-daily-picks** — 'Cache save failed ... pyarrow/fastparquet' is a **shell COMMENT** (line starts with `#`), present in all checked runs, not a runtime failure. Verdict: BENIGN. NOT a caching defect. (Retract earlier 'cache-save broken'.)
+- **alpha-engine-live** — uses **setup-python `cache: 'pip'`** (pip caching IS present; log-grep for the literal word 'cache' missed it). Timeout 120m; avg ~35m → **PERF_OK**. Minor optional: add actions/cache for heavier deps. (Retract earlier 'NO_CACHE/perf opportunity' framing.)
+
+Method lesson: log-grep counts overcount benign echoed/comment text and undercount framework-level caching (setup-python cache:). Treat grep hits as leads, confirm against the YAML + surrounding line before calling a defect.
