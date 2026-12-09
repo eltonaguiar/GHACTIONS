@@ -71,6 +71,13 @@ jobs:
       # reported as EMPTY-CLAIM, not fatal. This step proves the exemption did not weaken the check itself.
       - name: Self-test (empty claims tolerated, corrupt JSON still fails)
         run: python3 tools/validate_corpus.py --self-test
+      # 2026-12-09: a gate can be decorative three ways - never invoked, invoked behind `|| echo` so it cannot
+      # fail, or with its negative path never exercised. This measures all three and fails on a gate that
+      # cannot fail, unless the tool is baselined in tools/gate_selftest_baseline.json with a reason.
+      - name: Gate posture (each gate runs, can fail, and has a negative test)
+        run: python3 tools/check_gate_selftests.py --check
+      - name: Self-test (the gate-posture check must flag a swallowed gate)
+        run: python3 tools/check_gate_selftests.py --self-test
       - name: Self-test (the guard must catch a marker hidden in a JSON string)
         run: |
           set -euo pipefail
