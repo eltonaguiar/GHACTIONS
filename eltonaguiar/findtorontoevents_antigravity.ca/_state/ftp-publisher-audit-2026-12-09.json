@@ -1,0 +1,58 @@
+{
+ "schema": "ftp-publisher-audit/v1",
+ "generated_at": "2026-12-09T10:26:03Z",
+ "question": "does the repo have a fan-in hazard - many workflows publishing to one site with no mutual exclusion?",
+ "answer": "no. The surface looked dangerous (64 FTP publishers, 15 naming the site root, 33 sharing an identical concurrency key) but it is inert for four separately-verified reasons.",
+ "population": {
+  "ftp_publishers": 64,
+  "naming_site_root": 15,
+  "committing_to_git": 244,
+  "touching_active_picks": 46,
+  "touching_the_payload": 21
+ },
+ "why_not_a_hazard": [
+  {
+   "reason": "the concurrency key includes the workflow name",
+   "detail": "33 workflows use group `${{ github.workflow }}-${{ github.ref }}`, which serializes a workflow against itself and never against the other 63. That is a real gap in intent, but see the next three points for why nothing exploits it.",
+   "mechanism_to_close_it_if_ever_needed": "a literal group shared by N workflows requires `queue: max` in every member - tests/test_concurrency_queue_policy.py and scripts/concurrency_queue_lint.py both enforce exactly that, so a shared deploy lock can be added guard-compliantly"
+  },
+  {
+   "reason": "no root-wide --delete",
+   "detail": "the only `--delete`/`rm -rf` hits are cleanup of dedicated temp dirs (`_sync_dumps`, `$SYNC_SCRIPT_DIR`) after upload, not mirror-deletes of the docroot. An earlier count in this cycle treated them as --delete and was wrong."
+  },
+  {
+   "reason": "path equality is not target equality",
+   "detail": "`cd /findtorontoevents.ca` exists on BOTH hosts because each FTP server has its own chroot. `torontoevent-deploy-competition` publishes the same 8 competition files as the 50webs pair but to GoDaddy (FTPGODADDYHOST_TE_DOTNET). Only same-host overlap counts."
+  },
+  {
+   "reason": "the one big same-host overlap is a pipeline, not a race",
+   "detail": "`deploy-competition-to-site` (1,013 runs, 1,454 min) is push-triggered on `STOCKS/competition/**`, so it publishes what `algorithm-competition-refresh` commits. Generator -> publisher is the design."
+  }
+ ],
+ "real_same_host_same_file_overlaps": [
+  {
+   "files": "STOCKS/competition/*.json + STOCKS/algorithm-competition.html",
+   "publishers": [
+    "algorithm-competition-refresh",
+    "deploy-competition-to-site"
+   ],
+   "verdict": "pipeline - generator commits, publisher deploys; refresh is workflow_dispatch only"
+  },
+  {
+   "files": "index.html",
+   "publishers": [
+    "deploy-fte-index",
+    "deploy-fte-integrations",
+    "fix-ghost-cards"
+   ],
+   "verdict": "negligible - 18 runs / 0 runs / 0 runs, and deploy-fte-index verifies by sha256 readback against the live URL and exits non-zero on mismatch, so a lost race is detected rather than silent"
+  }
+ ],
+ "already_handled_do_not_reopen": {
+  "workflow": "algorithm-competition-refresh",
+  "state": "cron commented out deliberately",
+  "reason_recorded_in_the_file": "the backtester it exists for, STOCKS/competition/run_competition.py, is NOT on main - lost in the 2026-05-23 history strip (INCIDENT #126), surviving only in findtorontoevents_antigravity.ca-archive-2026-05-23. The old `if [ -f ... ]` guard made every scheduled run a green no-op that still held a runner slot, and the missing results file then skipped the slim-JSON and FTP steps too: three green steps publishing nothing. A hard preflight now fails a dispatch in seconds.",
+  "action": "do not revive by uncommenting the schedule; restore the script from the pre-strip archive first, as the header says"
+ },
+ "rule": "Before claiming a fan-in collision, establish (host, path, filename) equality - and check whether one workflow's trigger IS the other's publish event."
+}
