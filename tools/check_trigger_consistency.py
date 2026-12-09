@@ -28,16 +28,26 @@ means "nothing fires"; the trigger set is still compared everywhere, since that 
 Exit 0 when every comparable row agrees; 1 with an ::error:: per mismatch. Rows with no stored YAML
 or an unparsable `on:` block are reported as skipped, never as passing.
 """
-import json, re, sys, pathlib
+import argparse, json, re, sys, pathlib
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-REPO = ROOT / "eltonaguiar" / "findtorontoevents_antigravity.ca"
+DEFAULT_ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def paths(root):
+    """Resolve (root, repo) for a corpus tree.
+
+    --root exists so a self-test can point the check at a throwaway tree. Without it the only
+    way to prove this gate catches a mismatch would be to corrupt the real corpus first, which
+    is how a "gate" becomes a thing nobody dares run.
+    """
+    root = pathlib.Path(root).resolve()
+    return root, root / "eltonaguiar" / "findtorontoevents_antigravity.ca"
 
 ON_KEY = re.compile(r"""^\s*(?:'on'|"on"|on|'true'|"true"|true)\s*:""", re.I)
 
 
-def load_index():
-    data = json.loads((REPO / "INDEX.json").read_text(encoding="utf-8"))
+def load_index(repo):
+    data = json.loads((repo / "INDEX.json").read_text(encoding="utf-8"))
     rows = data.get("workflows") if isinstance(data, dict) else data
     return rows or []
 
@@ -96,11 +106,16 @@ def parse_on(text):
 
 
 def main():
-    rows = load_index()
+    ap = argparse.ArgumentParser(description="INDEX triggers vs stored workflow YAML")
+    ap.add_argument("--root", default=str(DEFAULT_ROOT),
+                    help="corpus root (default: the repo this tool lives in)")
+    args = ap.parse_args()
+    _, repo = paths(args.root)
+    rows = load_index(repo)
     mismatches, skipped, checked = [], [], 0
     for row in rows:
         slug = row.get("slug")
-        wf = REPO / "WORKFLOWS" / slug / "latest" / "workflow.yml"
+        wf = repo / "WORKFLOWS" / slug / "latest" / "workflow.yml"
         if not wf.exists():
             skipped.append((slug, "no stored workflow.yml"))
             continue

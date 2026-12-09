@@ -74,3 +74,36 @@ jobs:
         # A document that itself states GREEN_VERIFIED is not flagged, even when it quotes the earlier
         # defect verdict, so a corrected review passes without special handling.
         run: python3 tools/check_verdict_consistency.py
+      - name: Self-test (the trigger gate must reject a record that contradicts its own YAML)
+        # A gate that has never failed is indistinguishable from one that cannot fail. This builds a
+        # throwaway corpus whose INDEX claims triggers ["push"] while the YAML beside it also carries a
+        # schedule, and requires the check to exit non-zero. --root exists for exactly this.
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          d="$tmp/eltonaguiar/findtorontoevents_antigravity.ca"
+          mkdir -p "$d/WORKFLOWS/x/latest"
+          printf "name: X\n'on':\n  push:\n  schedule:\n    - cron: '0 * * * *'\n" > "$d/WORKFLOWS/x/latest/workflow.yml"
+          printf '{"workflows": [{"slug": "x", "triggers": ["push"], "crons": 0, "workflow_state": "active"}]}' > "$d/INDEX.json"
+          if python3 tools/check_trigger_consistency.py --root "$tmp"; then
+            echo "::error::trigger gate passed a record whose triggers contradict the YAML beside it"
+            exit 1
+          fi
+          echo "self-test OK: contradictory record rejected"
+
+      - name: Trigger consistency (INDEX triggers vs the workflow YAML stored beside it)
+        # Why: build_index.py does not parse YAML - it copies triggers/crons out of each
+        # WORKFLOWS/<slug>/meta.json. The index therefore inherits the record and stays internally
+        # consistent while contradicting the artifact it describes. On 2026-12-09 that hid the fact
+        # that ci-tests - the largest cost item in the corpus, 14,106 min and 8,567 wasted on
+        # failures - carries 'on: schedule: cron: 17 */4 * * *' while its record said crons 0 and no
+        # schedule. The workflow holding ~55% of estate waste was filed as non-scheduled.
+        #
+        # The parser accepts 'on', "on", on, 'true', "true" and true as the key, because YAML 1.1
+        # turns bare 'on' into boolean True and 31 stored files carry the quoted form; a ^on: regex
+        # finds no block in those and reports a plainly present trigger as missing. Comments are
+        # stripped before counting crons so a disabled schedule cannot inflate the count.
+        #
+        # Local and quota-free: 444 rows compared, 0 skipped. Rows without a stored YAML are
+        # reported as skipped, never as passing.
+        run: python3 tools/check_trigger_consistency.py
