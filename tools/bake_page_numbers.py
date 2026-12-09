@@ -210,6 +210,12 @@ def expected(root):
         "c-guard-sched": fmt(sum(1 for r in rows if (r.get("event_type") or "") == "schedule")),
         "c-guard-schedpct": "%.1f" % (100.0 * sum(1 for r in rows if (r.get("event_type") or "") == "schedule") / max(1, len(rows))),
         "c-guard-pr": fmt(_pr_folder_count(root)),
+        # "scheduled" is THREE numbers depending on the field: category==scheduled 341, triggers contains schedule
+        # 346, event_type==schedule 349. Eight rows carry a schedule trigger AND another primary event (ci-tests is
+        # push), so category picks one and event_type picks another. Each is now published with its definition.
+        "c-guard-schedonly": fmt(sum(1 for r in rows if str(r.get("category")) == "scheduled")),
+        "c-guard-schedmix": fmt(sum(1 for r in rows if (r.get("event_type") or "") == "schedule")
+                                 - sum(1 for r in rows if str(r.get("category")) == "scheduled")),
         # --- verdict distribution: a static table so no-JS readers stop seeing "loading..." ---
         "c-v-total": fmt(len(rows)),
         # Derived from the data, not a fixed list. On 2026-12-09 the table rendered six verdicts and a Total of 458
