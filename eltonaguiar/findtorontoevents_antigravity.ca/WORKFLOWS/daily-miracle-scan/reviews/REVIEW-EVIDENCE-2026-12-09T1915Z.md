@@ -45,5 +45,5 @@ that zero signals were produced and why. `saved=0` on a green run with `scanned=
 ## Caveat
 
 Zero signals may be the correct call on a quiet day; one run cannot separate "correctly found
-nothing" from "the filter is关闭". What makes it a verdict rather than a snapshot is that the
+nothing" from "the filter is switched off". What makes it a verdict rather than a snapshot is that the
 sibling workflow reports the same zero on the same day, and the recorded history is all-zero.
