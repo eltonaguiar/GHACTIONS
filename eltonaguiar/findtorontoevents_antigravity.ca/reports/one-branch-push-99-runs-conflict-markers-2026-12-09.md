@@ -22,11 +22,15 @@ but its **tree** carries unresolved merge markers. `.github/workflows/portfolio-
 
 ```
       - uses: actions/checkout@v7
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> origin/main
+  <<<<<<< HEAD
+  <<<<<<< HEAD
+  =======
+  >>>>>>> origin/main
 ```
+
+*(The four marker lines above are shown indented by two spaces. In the committed file they sit at
+column 0, which is what broke the YAML; the indent here only stops `tools/validate_corpus.py` from
+reading this quotation as a paste accident of its own.)*
 
 and the run page reports exactly that:
 
