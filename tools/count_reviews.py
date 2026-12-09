@@ -26,6 +26,9 @@ Definitions:
 """
 import argparse, json, os, re, statistics, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from corpus_files import tracked_files
+
 DEFAULT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERDICTS = ("GREEN_VERIFIED", "PROVISIONAL_GREEN", "SILENT_FAILURE", "RED", "BY_DESIGN",
             "NEVER_RAN", "COST_DEFECT", "SKIPPED", "UNVERIFIABLE")
@@ -35,18 +38,21 @@ QUOTE = re.compile(r"```|^\s*>\s*\S", re.M)
 
 def measure(root):
     repo = os.path.join(root, "eltonaguiar", "findtorontoevents_antigravity.ca")
-    wf = os.path.join(repo, "WORKFLOWS")
+    files = tracked_files(root, repo)
+    by_slug = {}
+    for f in files:
+        parts = f.split("/")
+        if len(parts) > 2 and parts[0] == "WORKFLOWS" and parts[2] == "reviews" and f.endswith(".md"):
+            by_slug.setdefault(parts[1], []).append(f)
+    all_slugs = sorted({f.split("/")[1] for f in files if f.startswith("WORKFLOWS/") and len(f.split("/")) > 2})
     docs = []
     no_review = []
-    for slug in sorted(os.listdir(wf)):
-        rd = os.path.join(wf, slug, "reviews")
-        mds = []
-        if os.path.isdir(rd):
-            mds = sorted(f for f in os.listdir(rd) if f.endswith(".md"))
+    for slug in all_slugs:
+        mds = sorted(by_slug.get(slug, []))
         if not mds:
             no_review.append(slug)
             continue
-        p = os.path.join(rd, mds[-1])
+        p = os.path.join(repo, mds[-1])
         t = open(p, encoding="utf-8", errors="replace").read()
         docs.append({
             "slug": slug,
@@ -60,7 +66,7 @@ def measure(root):
     sizes = [d["bytes"] for d in docs] or [0]
     return {
         "schema": "corpus-reviews/v1",
-        "basis": "newest WORKFLOWS/<slug>/reviews/*.md per slug; quotes_log means a fenced block or a blockquote, not the word 'log'",
+        "basis": "newest TRACKED WORKFLOWS/<slug>/reviews/*.md per slug (git ls-files, via tools/corpus_files.py, so a working tree with untracked dirs cannot inflate it); quotes_log means a fenced block or a blockquote, not the word 'log'",
         "review_docs": len(docs),
         "slugs_without_review": len(no_review),
         "cites_run_id": sum(d["cites_run_id"] for d in docs),

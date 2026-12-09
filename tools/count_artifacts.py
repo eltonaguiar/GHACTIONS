@@ -24,52 +24,12 @@ Counting rules, stated because a count without a definition is not a number:
   slugs             directories under WORKFLOWS/
   index_rows        rows in INDEX.json (the corpus population, not the file count)
 """
-import argparse, json, os, subprocess, sys
+import argparse, json, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from corpus_files import tracked_files
 
 DEFAULT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-
-def git_exe():
-    """Find a usable git.
-
-    On this Windows host `git` on PATH resolves to a wrapper that raises PermissionError, while the real
-    binary is at the standard install path; on a CI runner plain `git` is correct. Try in that order and
-    remember the first that answers, so the tool behaves the same everywhere.
-    """
-    for cand in (os.environ.get("CORPUS_GIT"), "git", r"C:\Program Files\Git\cmd\git.exe"):
-        if not cand:
-            continue
-        try:
-            r = subprocess.run([cand, "--version"], capture_output=True, text=True, timeout=60)
-            if r.returncode == 0:
-                return cand
-        except (OSError, subprocess.SubprocessError):
-            continue
-    raise SystemExit("no working git binary found (set CORPUS_GIT)")
-
-
-def tracked_files(root, repo):
-    """Return the paths git tracks under `repo`, relative to the corpus root.
-
-    Counting the working tree is wrong, and this tool learned it the hard way: the first version counted
-    PRS/* directories on disk and reported 39, while the published corpus held 1 - 38 of those folders
-    existed only in a local working tree and had never been committed. CI caught it with
-    "pr_folders recorded 39 measured 1". A figure on a published page must describe what was published,
-    so every count below is over `git ls-files`, never over os.walk.
-    """
-    rel = os.path.relpath(repo, root)
-    r = subprocess.run([git_exe(), "-C", root, "ls-files", "-z", "--", rel],
-                       capture_output=True, text=True, timeout=600)
-    if r.returncode != 0:
-        raise SystemExit("git ls-files failed in " + root + ": " + (r.stderr or "").strip()[:200])
-    out = []
-    for p in r.stdout.split("\0"):
-        if not p:
-            continue
-        q = p.replace("\\", "/")
-        i = q.find(rel.replace("\\", "/") + "/")
-        out.append(q[i + len(rel) + 1:] if i >= 0 else q)
-    return out
 
 
 def measure(REPO, ROOT):
