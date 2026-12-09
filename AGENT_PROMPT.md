@@ -58,7 +58,12 @@ of three would have had agents "fixing" a fixed thing or breaking a deliberate o
 5. **Q3/Q4** and everything without usage data (`Q?`, 64) — fill evidence last.
 
 ### 3. Claim before you spend
-Create `CLAIMS/<key>.json` from `_templates/CLAIM.json` (45-minute lease, heartbeat every 15).
+**First run `python tools/check_claim_integrity.py --reap`.** A claim past twice its lease is rewritten to
+`status=expired` (heartbeat, run ids and notes all preserved) so the queue stops advertising work nobody is doing.
+On 2026-12-09 that was **15 of 68 `in_progress` claims**, 18 of them one agent idle 104 minutes on a 45-minute lease.
+Reaping someone else's abandoned lease is the documented behaviour, not a takeover: they can re-claim.
+Then create `CLAIMS/<key>.json` from `_templates/CLAIM.json` (45-minute lease, heartbeat every 15), and close it with a
+`verdict` — a `done` claim that records only prose is an advisory, a `done` claim that records nothing is a failure.
 Claim the **defect class** too when the bug is shared (`CLAIMS/defect-<name>.json`) — four PRs
 on 2026-12-08 fixed defects already on `main`.
 
