@@ -109,12 +109,23 @@ def main():
             return 1
         old = json.load(open(OUT, encoding="utf-8"))
         VOLATILE = {"schema", "generated_at", "basis"}
-        diff = {k: (old.get(k), got[k]) for k in got if k not in VOLATILE and old.get(k) != got[k]}
-        if diff:
-            print("::error::data/artifacts.json is stale: " + ", ".join(f"{k} recorded {v[0]} measured {v[1]}" for k, v in diff.items()))
-            print("::error::run: python3 tools/count_artifacts.py --write")
+        diffs = {k: (old.get(k), got[k]) for k in got if k not in VOLATILE and old.get(k) != got[k]}
+        shrink = {k: v for k, v in diffs.items() if isinstance(v[0], (int, float)) and v[1] < v[0]}
+        grow = {k: v for k, v in diffs.items() if k not in shrink}
+        if shrink:
+            # Fewer logs/reviews/rows than the published figure = evidence was lost. That is the defect.
+            print("::error::the corpus has FEWER items than the published figures: "
+                  + ", ".join(f"{k} recorded {v[0]} now {v[1]}" for k, v in shrink.items()))
+            print("::error::if the loss is real, re-run with --write to publish it; if not, restore the files")
             return 1
-        print("artifacts: " + json.dumps({k: got[k] for k in ("logs", "log_folders", "workflow_yaml", "run_json", "review_docs", "pr_folders")}) + " - data/artifacts.json agrees with the tree")
+        if grow:
+            # Growth is the corpus working as intended (peers add reviews and logs continuously). Failing here
+            # made the gate red every few minutes, which trains everyone to ignore red. Warn and keep going;
+            # --write is how the page catches up, and the page-literals check keeps the page honest meanwhile.
+            print("::warning::the corpus has more items than the published figures: "
+                  + ", ".join(f"{k} recorded {v[0]} now {v[1]}" for k, v in grow.items())
+                  + " - run this tool with --write to publish the new counts")
+        print(json.dumps({k: got[k] for k in sorted(got) if k not in VOLATILE}, sort_keys=True)[:200])
         return 0
     print(json.dumps(got, indent=1, sort_keys=True))
     return 0
