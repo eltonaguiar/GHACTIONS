@@ -288,3 +288,37 @@ db-sync-bidirectional, deals-refresh, decile-separation-test, deploy-riseofthecl
 
 ### Clean
 forex-agent, forex-smart-picks, forward-test-new-strategies, forward-tracking-v2, forward_test, funding-rate-collector, futures-agent, gate-config-emit — GREEN.
+
+---
+
+## Batch 10 (15) — 2026-12-09
+| workflow | avg | max | fails | cache | realerr | flags |
+|---|---|---|---|---|---|---|
+| genome-daily-pipeline | 26.8 | 31.4 | 1/10 | 12 | 2 | FLAKY(1),LONG(26.8m),REAL_ERR(5) |
+| genome-evolution | 22.0 | 38.3 | 0/10 | 0 | 0 | LONG(22.0m),NO_CACHE |
+| gha-failure-digest | 1.1 | 1.3 | 0/10 | 0 | 2 | REAL_ERR(2) |
+| gha-health-audit | 1.9 | 3.9 | 0/10 | 0 | 0 | GREEN |
+| gha-quality-framework | 1.8 | 8.0 | 3/10 | 0 | 0 | FLAKY(3) |
+| gha-queue-audit | 1.9 | 8.1 | 0/10 | 6 | 0 | GREEN |
+| gha-stale-workflows-audit | 3.1 | 3.9 | 0/10 | 0 | 0 | GREEN |
+| gha-summary-report | 10.8 | 37.9 | 2/10 | 0 | 0 | FLAKY(2),NO_CACHE |
+| gha-workflow-audit | 4.8 | 5.6 | 0/10 | 0 | 0 | GREEN |
+| gha-workflow-census | 1.6 | 6.7 | 0/10 | 0 | 0 | GREEN |
+| ghcopilot-paper-monitor | 1.0 | 1.2 | 0/10 | 0 | 0 | GREEN |
+| goldmine-tracker | 0.4 | 2.6 | 0/10 | 0 | 0 | GREEN |
+| growth-stock-screener-daily | 2.9 | 3.9 | 0/10 | 0 | 0 | GREEN |
+| h004-backtest | 1.5 | 3.5 | 0/10 | 4 | 0 | GREEN |
+| h103-forward-logger | 14.9 | 77.7 | 2/10 | 4 | 0 | FLAKY(2) |
+
+### Real
+- genome-daily-pipeline: LATEST RUN = failure (1/10), avg 26.8m — FTP 530 / exchange-block family (PR #1840 target). Confirmed still failing on main.
+- gha-failure-digest: `##[error]Commit/push budget 360s exhausted before backoff` — push contention (same family as gha-summary-report).
+- h103-forward-logger: FLAKY 2/10, max 77.7m (long outlier) — investigate the slow/failed runs.
+- gha-quality-framework: FLAKY 3/10 (known Q8 false-positive on reusable-call jobs + others).
+- gha-summary-report: FLAKY 2/10, NO cache, 10.8m (push-contention family).
+
+### Perf / minor
+- genome-evolution avg 22.0m NO cache — caching opportunity.
+
+### Clean
+gha-health-audit, gha-queue-audit, gha-stale-workflows-audit, gha-workflow-audit, gha-workflow-census, ghcopilot-paper-monitor, goldmine-tracker, growth-stock-screener-daily, h004-backtest.
