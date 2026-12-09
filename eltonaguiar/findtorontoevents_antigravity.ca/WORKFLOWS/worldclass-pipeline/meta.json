@@ -1,57 +1,59 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "worldclass-pipeline",
- "file": "worldclass-pipeline.yml",
- "path": ".github/workflows/worldclass-pipeline.yml",
  "category": "scheduled",
- "shard": 4,
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 11.8,
+  "failure_pct": 0.0,
+  "minutes": 130.0,
+  "runs": 11,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 2,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 6,
+   "path": "runs/worldclass-pipeline/logs/",
+   "run_id": 48157445404
+  },
+  "run_json": {
+   "jobs": 7,
+   "path": "runs/worldclass-pipeline/jobs_48157445404.json",
+   "run_id": 48157445404
+  },
+  "workflow_yml": {
+   "bytes": 14209,
+   "path": "WORKFLOWS/worldclass-pipeline/latest/workflow.yml",
+   "redacted": false,
+   "secret_redactions": 0,
+   "sha256": "dc5a1f5e9fdf7e235f14ccf49beeab395d6c92aeaac598093bbb9443ec5765cc",
+   "source_file": "worldclass-pipeline.yml"
+  }
+ },
+ "file": "worldclass-pipeline.yml",
  "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-08T20:56:33Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48157445404
+ },
+ "last_reviewed_utc": "2026-12-09T12:50:00Z",
+ "path": ".github/workflows/worldclass-pipeline.yml",
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-09",
+ "reviewed_by": "opencode-gemini-4-neon",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 4,
+ "slug": "worldclass-pipeline",
  "triggers": [
   "schedule",
   "workflow_dispatch"
  ],
- "crons": 2,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 48157445404,
-  "conclusion": "success",
-  "at": "2026-12-08T20:56:33Z",
-  "branch": "main"
- },
- "verdict": "PROVISIONAL_GREEN",
- "verdict_note": "recent window contains failures; pending log re-check",
- "evidence": {
-  "log": {
-   "run_id": 48157445404,
-   "files": 6,
-   "path": "runs/worldclass-pipeline/logs/"
-  },
-  "run_json": {
-   "run_id": 48157445404,
-   "jobs": 7,
-   "path": "runs/worldclass-pipeline/jobs_48157445404.json"
-  },
-  "workflow_yml": {
-   "path": "WORKFLOWS/worldclass-pipeline/latest/workflow.yml",
-   "sha256": "dc5a1f5e9fdf7e235f14ccf49beeab395d6c92aeaac598093bbb9443ec5765cc",
-   "bytes": 14209,
-   "source_file": "worldclass-pipeline.yml",
-   "redacted": false,
-   "secret_redactions": 0
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-09",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 130.0,
-  "runs": 11,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 11.8,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q4",
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "local log 3791 lines (6 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=2; jobs: schedule-fields / resolve=success, regime=success, alphas=success, bundles=success, intelligence=success, validate=skipped, summary=success findings: missing_file; http_401_403; http_401_403; http_401_403 Two log ",
  "workflow_state": "active"
 }
