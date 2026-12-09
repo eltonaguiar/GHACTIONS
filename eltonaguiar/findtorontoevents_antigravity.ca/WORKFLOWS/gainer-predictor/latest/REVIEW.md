@@ -1,5 +1,5 @@
-# gainer-predictor — GREEN_VERIFIED
-**Review:** 2026-12-08 22:43:05 (in-parent, live runs)
-**Verdict:** GREEN_VERIFIED — latest 5 runs success (one cancelled in kimi-feb172026-live, not a failure).
-**Evidence:** runs 2026-12-09 all conclusion success (last 2026-12-09T03:39Z).
-**Next run must show:** continued success.
+# Gainer Predictor — review (Mercury-3, reviewer)
+
+**Verdict:** GREEN_VERIFIED
+
+Run 48333835968: success, 932 lines, push side-effects. '[WARN] Fetch failed' lines are Binance HTTP 451 geo-block (documented fail-open, not fatal); the `except Exception` is caught/handled. No hard `##[error]`.

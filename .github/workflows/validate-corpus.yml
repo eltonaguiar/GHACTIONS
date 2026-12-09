@@ -65,6 +65,29 @@ jobs:
           python-version: '3.12'
       - name: Validate corpus integrity
         run: python3 tools/validate_corpus.py .
+      # 2026-12-09: ten CLAIMS/*.json files were committed EMPTY (an agent creates the lease file, then writes the
+      # lease into it; both steps get committed). The gate failed the whole corpus on JSON that was mid-creation,
+      # across several different agents, and the same class had been failing since the morning. Empty claims are now
+      # reported as EMPTY-CLAIM, not fatal. This step proves the exemption did not weaken the check itself.
+      - name: Self-test (empty claims tolerated, corrupt JSON still fails)
+        run: python3 tools/validate_corpus.py --self-test
+      # 2026-12-09: a gate can be decorative three ways - never invoked, invoked behind `|| echo` so it cannot
+      # fail, or with its negative path never exercised. This measures all three and fails on a gate that
+      # cannot fail, unless the tool is baselined in tools/gate_selftest_baseline.json with a reason.
+      - name: Gate posture (each gate runs, can fail, and has a negative test)
+        run: python3 tools/check_gate_selftests.py --check
+      - name: Self-test (the gate-posture check must flag a swallowed gate)
+        run: python3 tools/check_gate_selftests.py --self-test
+      # 2026-12-09: I published a 48/day workflow list containing 'sustained-momentum', which does not exist.
+      # Any line enumerating 3+ backticked slug-shaped tokens must name a workflow that is in INDEX.json.
+      - name: Report slug check (a named workflow must exist)
+        run: python3 tools/check_report_slugs.py
+      - name: Self-test (the slug check must reject a fabricated name)
+        run: python3 tools/check_report_slugs.py --self-test
+      - name: Self-test (the trigger sync must reject a meta that contradicts its YAML)
+        run: python3 tools/sync_triggers_from_yaml.py --self-test
+      - name: Self-test (the verdict gate must reject an INDEX that contradicts its review)
+        run: python3 tools/check_verdict_consistency.py --self-test
       - name: Self-test (the guard must catch a marker hidden in a JSON string)
         run: |
           set -euo pipefail
@@ -133,7 +156,7 @@ jobs:
         env:
           CORPUS_GIT: git
         run: |
-          python3 tools/refresh_workflow_yaml.py --check || echo "::warning::stored workflow YAML has drifted from main - run tools/refresh_workflow_yaml.py --write"
+          python3 tools/refresh_workflow_yaml.py --check
 
       - name: Triggers derived from YAML (meta.json must match the file it describes)
         # 2026-12-09: the consistency gate above compares meta.json against the STORED yaml, so while both
@@ -268,3 +291,6 @@ jobs:
 
       - name: Output chain (every SILENT_FAILURE/RED/COST_DEFECT says where its output goes)
         run: python3 tools/check_output_chain.py --check
+
+      - name: Self-test (the stored-YAML gate must reject a copy that disagrees with main)
+        run: python3 tools/refresh_workflow_yaml.py --self-test

@@ -31,10 +31,11 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 405,
-  "BY_DESIGN": 36,
-  "NEVER_RAN": 9,
-  "SILENT_FAILURE": 6,
+  "GREEN_VERIFIED": 402,
+  "BY_DESIGN": 38,
+  "NEVER_RAN": 7,
+  "SILENT_FAILURE": 7,
+  "MASKED": 2,
   "PROVISIONAL_GREEN": 1,
   "RED": 1
  },
@@ -112,8 +113,8 @@
    "triggers": [
     "workflow_call"
    ],
-   "verdict": "NEVER_RAN",
-   "verdict_note": "no runs in window",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "workflow_call helper: invoked as a callee, never runs standalone. Reclassified NEVER_RAN -> BY_DESIGN 2026-12-09; last completed run 2026-12-09T08:59:22Z proves it executes inside a caller.",
    "workflow_state": "active"
   },
   {
@@ -7833,8 +7834,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "numpy fix confirmed (requirements caps <2.5, setup-python 3.12 for scoring); bybit 403 fallback non-blocking. Corpus workflow.yml stale vs live (MACD/Pumpwatch steps deleted on main).",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "re-read 48371911012 (2026-12-09T18:17Z, schedule, main, SUCCESS): the deploy-to-ftp job ends at 18:40:36Z with '##[error]FTPError: 530 Login authentication failed' (530 = not logged in) followed by 'Post job cleanup'. YAML carries continue-on-error on the tdotevent.ca deploy, so the run is green while one of two hosts did not receive the data. Log is 905,184 lines / 147.5 MB - the error sits 900k lines deep, which is why it went unnoticed.",
    "workflow_state": "active"
   },
   {
@@ -8128,8 +8129,8 @@
    "triggers": [
     "workflow_call"
    ],
-   "verdict": "NEVER_RAN",
-   "verdict_note": "no runs in window",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "workflow_call helper: invoked as a callee, never runs standalone. Reclassified NEVER_RAN -> BY_DESIGN 2026-12-09; last completed run 2026-12-09T09:00:58Z.",
    "workflow_state": "active"
   },
   {
@@ -10106,7 +10107,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "re-read 48395660326 (2026-12-09, main, success): prints 'Data Freshness: CRITICAL', 'Win Rate: 4.6%', 'Avg P&L: -0.437%' over 152 signals and exits 0. The alert step is 'if: failure()', so a parseable CRITICAL never reaches it, and every call ends with '|| echo' which swallows failures. Fix: fail/alert when Data Freshness != OK and drop the blanket '|| echo' on the stats call.",
+   "verdict_note": "re-read 48395660326 (2026-12-09, main, success): prints 'Data Freshness: CRITICAL', 'Win Rate: 4.6%', 'Avg P&L: -0.437%' over 152 signals and exits 0. The alert step is 'if: failure()', so a parseable CRITICAL never reaches it, and every call ends with '|| echo' which swallows failures. Fix: fail/alert when Data Freshness != OK and drop the blanket '|| echo' on the stats call. Schedule delivery re-measured 21:05Z: 156.3 runs/day over 300 paginated runs (151 in the last 24h) vs 176/day asked = 89%, not the 56% an earlier one-page count implied.",
    "workflow_state": "active"
   },
   {
@@ -11338,7 +11339,7 @@
   },
   {
    "category": "scheduled",
-   "claimed_by": null,
+   "claimed_by": "hermes-deepseek-flash",
    "cost": {
     "minutes": 1016.0,
     "runs": 395,
@@ -11374,8 +11375,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict": "MASKED",
+   "verdict_note": "run 48401610974 (schedule, head 691b271a) concluded success while step 8 'Build variation portfolios' raised TypeError: float() argument ... not 'NoneType' at copy_trader_intel/variation_portfolio_builder.py:187 (dict.get default does not apply to a present-but-None key) and logged ##[error]Process completed with exit code 1. All six steps are continue-on-error:true and no aggregate step can fail, so the run is green and the commit step pushed partial output. Code fix carded as kanban t_8f5d7bf5. Supersedes GREEN_VERIFIED.",
    "workflow_state": "active"
   },
   {
@@ -11976,7 +11977,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: read-only FTP docroot probe from the db-sync-to-mirror 404 investigation, last run 2026-11-26T09:37Z, no cost row. Harmless but inert; keep only if the 404 is still open.",
    "workflow_state": "active"
   },
   {
@@ -12019,7 +12020,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: workflow_dispatch FTP WRITE probe - uploads a test file into the production docroot then deletes it. Investigation of the db-sync-to-mirror 404, last run 2026-11-26T19:21Z. An interrupted run leaves a stray file on a live web host; no cost row, so it is invisible to every cost/failure analysis. Owner should disable it now that the investigation is closed.",
    "workflow_state": "active"
   },
   {
@@ -12062,7 +12063,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: read-only docroot locate probe, last run 2026-11-26T09:46Z, no cost row. Inert investigation tool.",
    "workflow_state": "active"
   },
   {
@@ -12105,7 +12106,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: read-only credential matrix probe referencing 10 distinct FTP secrets (50webs, GoDaddy, tdotevent). Last run 2026-11-26T09:39Z, no cost row. The credential breadth is the risk, not the read.",
    "workflow_state": "active"
   },
   {
@@ -12148,7 +12149,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: read-only filename probe, last run 2026-11-26T19:28Z, no cost row. Inert.",
    "workflow_state": "active"
   },
   {
@@ -12191,7 +12192,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: workflow_dispatch FTP WRITE probe - uploads a trivial .php beside _db_export_tmp.php, fetches it, deletes both. Last run 2026-11-26T19:24Z. Uploading executable code to production to answer a question is a one-off, not a standing tool; no cost row. Owner should disable it.",
    "workflow_state": "active"
   },
   {
@@ -12234,7 +12235,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: read-only .htaccess audit across 50webs/GoDaddy hosts, last run 2026-11-26T19:31Z, no cost row. Inert.",
    "workflow_state": "active"
   },
   {
@@ -12964,7 +12965,7 @@
   },
   {
    "category": "scheduled",
-   "claimed_by": null,
+   "claimed_by": "hermes-deepseek-flash",
    "cost": {
     "minutes": 11.0,
     "runs": 11,
@@ -13001,8 +13002,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "MASKED",
+   "verdict_note": "run 48313091589 (schedule, success) printed \"passed\": false / \"FAIL — pick-data-quality gate (501 rows)\" with missing_provenance_pct 89.62 vs cap 30.0, and the job concluded green: python|tee swallowed the exit code (no pipefail) and the \"Fail if gate failed\" step only emitted ::warning::. Fix PR #1829 makes rc truthful, annotates ::error::, and enforces via vars.PICK_QUALITY_ENFORCE=1. Supersedes reviews/REVIEW-EVIDENCE-2026-12-09.md (GREEN_VERIFIED, run 48070233323).",
    "workflow_state": "active"
   },
   {

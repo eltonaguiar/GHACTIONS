@@ -224,11 +224,48 @@ def element_re(i):
     return re.compile(r'(<[a-zA-Z]+[^>]*\bid="' + re.escape(i) + r'"[^>]*>)(.*?)(</[a-zA-Z]+>)', re.S)
 
 
-def main_check(root):
-    """Return 0 when every baked literal matches the data, 1 when any is stale (silent)."""
+MANIFEST = os.path.join("data", "page_manifest.json")
+
+
+def _manifest_path(root):
+    return os.path.join(root, MANIFEST)
+
+
+def write_manifest(root, want):
+    """Record exactly what --bake wrote, so --check can tell a hand-edit from a concurrent commit.
+
+    `c-green-rubric` is recomputed live by importing count_reviews.py, so any peer adding a qualifying review
+    document moves the live value and invalidates a page baked minutes earlier. That is not drift, it is somebody
+    else's commit. The manifest makes drift mean "the HTML disagrees with what was written" (fatal) and staleness
+    mean "the data moved since the bake" (warning).
+    """
+    import json as _j
+    os.makedirs(os.path.dirname(_manifest_path(root)), exist_ok=True)
+    with open(_manifest_path(root), "w", encoding="utf-8", newline="\n") as f:
+        _j.dump({"literals": want, "count": len(want)}, f, indent=1, sort_keys=True, ensure_ascii=False)
+        f.write("\n")
+
+
+def read_manifest(root):
+    import json as _j
+    try:
+        with open(_manifest_path(root), encoding="utf-8") as f:
+            return (_j.load(f) or {}).get("literals")
+    except Exception:
+        return None
+
+
+def main_check(root, strict=False):
+    """Return 1 when the HTML disagrees with what was baked into it.
+
+    With a manifest: HTML vs manifest is a hand-edit (fatal); manifest vs live data is the data moving after the
+    bake (warning, exit 0) unless strict. Without a manifest: fall back to HTML vs live, the original behaviour.
+    """
     page = os.path.join(root, "index.html")
     html = open(page, encoding="utf-8", newline="").read()
-    want = expected(root)
+    live = expected(root)
+    baked = read_manifest(root)
+    want = baked if baked else live
     stale = []
     for i, v in want.items():
         m = element_re(i).search(html)
@@ -237,7 +274,21 @@ def main_check(root):
         cur = re.sub(r"\s+", " ", m.group(2)).strip()
         if cur != v:
             stale.append((i, cur[:60], v[:60]))
-    return 1 if stale else 0
+    if stale:
+        for i, cur, v in stale[:12]:
+            print(f"::error::baked literal is stale - #{i}: page says {cur!r}, baked value is {v!r}")
+        print(f"::error::{len(stale)} baked literal(s) disagree with data/page_manifest.json"
+              f"{'' if baked else ' (no manifest: compared against live data)'} - run --bake")
+        return 1
+    if baked:
+        moved = {i: (baked.get(i), v) for i, v in live.items() if i in baked and baked[i] != v}
+        if moved:
+            print("::warning::the data moved after this page was baked (not drift, not this commit's fault)"
+                  " - re-bake to publish: " +
+                  ", ".join(f"#{i} {a!r}->{b!r}" for i, (a, b) in list(moved.items())[:6]))
+            if strict:
+                return 1
+    return 0
 
 
 def main():
@@ -245,6 +296,8 @@ def main():
     ap.add_argument("--bake", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--root", default=DEFAULT_ROOT)
+    ap.add_argument("--strict", action="store_true",
+                    help="with --check: also fail when the data moved after the bake (default: warn)")
     ap.add_argument("--self-test", action="store_true",
                     help="prove --check fails on a drifted literal, in a temp copy; runs anywhere")
     a = ap.parse_args()
@@ -294,10 +347,11 @@ def main():
         for i, v in want.items():
             html = element_re(i).sub(lambda m, v=v: m.group(1) + v + m.group(3), html, count=1)
         open(page, "w", encoding="utf-8", newline="").write(html)   # preserve existing line endings verbatim
-        print(f"baked {len(want)} literals into index.html")
+        write_manifest(a.root, want)
+        print(f"baked {len(want)} literals into index.html (manifest: data/page_manifest.json)")
         return 0
     if a.check:
-        return 1 if stale else 0
+        return main_check(a.root, strict=getattr(a, "strict", False))
     if False:
         if stale:
             for i, cur, v in stale[:12]:

@@ -1,784 +1,1123 @@
 {
- "scanned": 445,
- "cancel_cascade_count": 91,
- "push_trigger_writer_count": 23,
+ "schema": "cancel-cascade-audit-accurate/v1",
+ "generated_at": "2026-12-09",
+ "source": "origin/main (clean worktree), comment-strip + PyYAML + real concurrency + real run-script scan",
+ "note": "Replaces earlier raw-regex CANCEL_CASCADE_AUDIT which matched comments/names.",
+ "scan_root_clean_origin_main": "C:\\Users\\zerou\\diag\\wt-scan-target",
+ "cancel_cascade_count": 40,
+ "push_trigger_writer_count": 18,
+ "scheduled_writers_with_cancel_in_progress_true_per_ref": [],
+ "scheduled_nonwriters_count": 40,
+ "in_both_accurate_lists": [],
+ "my_verified_merged_cancel_to_false_14": [
+  "auto-shutdown-monitor",
+  "backup-verify",
+  "bt-backtest-trades-sync",
+  "check-streamer-status",
+  "daily_runs",
+  "db-backup-email",
+  "db-sync-bidirectional",
+  "db-sync-to-mirror",
+  "edge-decay-check",
+  "feed-health",
+  "gha-stale-workflows-audit",
+  "hierarchical-bayes",
+  "hoffman-tracker",
+  "index-creator-content"
+ ],
  "cancel_cascade": [
   {
-   "slug": "ci-tests",
-   "path": ".github/workflows/ci-tests.yml",
-   "scheduled": true,
-   "writer": true,
-   "risk": "HIGH"
-  },
-  {
-   "slug": "gha-stale-workflows-audit",
-   "path": ".github/workflows/gha-stale-workflows-audit.yml",
-   "scheduled": true,
-   "writer": true,
-   "risk": "HIGH"
-  },
-  {
-   "slug": "guard-bare-git-add",
-   "path": ".github/workflows/guard-bare-git-add.yml",
-   "scheduled": true,
-   "writer": true,
-   "risk": "HIGH"
-  },
-  {
-   "slug": "master-automation-scheduler",
-   "path": ".github/workflows/master-automation-scheduler.yml",
-   "scheduled": true,
-   "writer": true,
-   "risk": "HIGH"
-  },
-  {
-   "slug": "picks-now-refresh",
-   "path": ".github/workflows/picks-now-refresh.yml",
-   "scheduled": true,
-   "writer": true,
-   "risk": "HIGH"
-  },
-  {
-   "slug": "secret-scan",
-   "path": ".github/workflows/secret-scan.yml",
-   "scheduled": true,
-   "writer": true,
-   "risk": "HIGH"
-  },
-  {
-   "slug": "sports-smoke-and-e2e",
-   "path": ".github/workflows/sports-smoke-and-e2e.yml",
-   "scheduled": true,
-   "writer": true,
-   "risk": "HIGH"
-  },
-  {
-   "slug": "bestiejob-page-qa",
-   "path": ".github/workflows/bestiejob-page-qa.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "ci",
-   "path": ".github/workflows/ci.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "clear-channel-command",
-   "path": ".github/workflows/clear-channel-command.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "closed-picks-command",
-   "path": ".github/workflows/closed-picks-command.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "conflict-marker-check",
-   "path": ".github/workflows/conflict-marker-check.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "db-credentials-test",
-   "path": ".github/workflows/db-credentials-test.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "db-password-leak-guard",
-   "path": ".github/workflows/db-password-leak-guard.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "discord-token-selftest.yml.disabled",
-   "path": ".github/workflows/discord-token-selftest.yml.disabled",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "discord_status.yml.disabled",
-   "path": ".github/workflows/discord_status.yml.disabled",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "f821-gate",
-   "path": ".github/workflows/f821-gate.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "fix-ghost-cards",
-   "path": ".github/workflows/fix-ghost-cards.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "masking-policy-lint",
-   "path": ".github/workflows/masking-policy-lint.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "money-ready-registry-gate",
-   "path": ".github/workflows/money-ready-registry-gate.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "mysql_dedup_fix",
-   "path": ".github/workflows/mysql_dedup_fix.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "no-stale-db-passwords",
-   "path": ".github/workflows/no-stale-db-passwords.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "panel-filename-guard",
-   "path": ".github/workflows/panel-filename-guard.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "php52-compat-lint",
-   "path": ".github/workflows/php52-compat-lint.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "quant-auditor-fast-pr",
-   "path": ".github/workflows/quant-auditor-fast-pr.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "strategy-performance-no-regression",
-   "path": ".github/workflows/strategy-performance-no-regression.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "test-fast",
-   "path": ".github/workflows/test-fast.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "tribunal-runtime-gate",
-   "path": ".github/workflows/tribunal-runtime-gate.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "ueps_smoke_tests",
-   "path": ".github/workflows/ueps_smoke_tests.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "validation-gates",
-   "path": ".github/workflows/validation-gates.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "verification-tests",
-   "path": ".github/workflows/verification-tests.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "workflow-lint",
-   "path": ".github/workflows/workflow-lint.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "workflow-pythonpath-guard",
-   "path": ".github/workflows/workflow-pythonpath-guard.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "wsl-runner-manager",
-   "path": ".github/workflows/wsl-runner-manager.yml",
-   "scheduled": false,
-   "writer": false,
-   "risk": "LOW"
-  },
-  {
-   "slug": "alpha-engine-daily-picks",
-   "path": ".github/workflows/alpha-engine-daily-picks.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
-  },
-  {
    "slug": "audit-drift-telemetry",
-   "path": ".github/workflows/audit-drift-telemetry.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "auto-shutdown-monitor",
-   "path": ".github/workflows/auto-shutdown-monitor.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "backup-verify",
-   "path": ".github/workflows/backup-verify.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "bt-backtest-trades-sync",
-   "path": ".github/workflows/bt-backtest-trades-sync.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L18 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L19 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "cftc-cot-refresh",
-   "path": ".github/workflows/cftc-cot-refresh.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L18 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L19 cancel-in-progress: true"
+   ]
   },
   {
-   "slug": "check-streamer-status",
-   "path": ".github/workflows/check-streamer-status.yml",
+   "slug": "ci-tests",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "ci-tests-${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.sha || github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L122 group: ci-tests-${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.sh",
+    "L139 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "cross-db-audit",
-   "path": ".github/workflows/cross-db-audit.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "daily-stock-refresh.yml.disabled",
-   "path": ".github/workflows/disabled/daily-stock-refresh.yml.disabled",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "daily_runs",
-   "path": ".github/workflows/daily_runs.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "db-backup-email",
-   "path": ".github/workflows/db-backup-email.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "db-sync-bidirectional",
-   "path": ".github/workflows/db-sync-bidirectional.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "db-sync-to-mirror",
-   "path": ".github/workflows/db-sync-to-mirror.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L23 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L24 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "deals-refresh",
-   "path": ".github/workflows/deals-refresh.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "discord-heartbeat.yml.disabled",
-   "path": ".github/workflows/discord-heartbeat.yml.disabled",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "edge-decay-check",
-   "path": ".github/workflows/edge-decay-check.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "feed-health",
-   "path": ".github/workflows/feed-health.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L21 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L22 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "full-site-js-errors",
-   "path": ".github/workflows/full-site-js-errors.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "full-site-js-errors-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L40 group: full-site-js-errors-${{ github.ref }}",
+    "L41 cancel-in-progress: true"
+   ]
   },
   {
-   "slug": "hierarchical-bayes",
-   "path": ".github/workflows/hierarchical-bayes.yml",
+   "slug": "guard-bare-git-add",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "hoffman-tracker",
-   "path": ".github/workflows/hoffman-tracker.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "index-creator-content",
-   "path": ".github/workflows/index-creator-content.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "guard-bare-git-add-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L41 group: guard-bare-git-add-${{ github.ref }}",
+    "L42 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "insider-trades-refresh",
-   "path": ".github/workflows/insider-trades-refresh.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L22 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L23 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "live-monitor-refresh",
-   "path": ".github/workflows/live-monitor-refresh.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L13 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L14 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "master-picks-health",
-   "path": ".github/workflows/master-picks-health.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L19 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L20 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "ml-health-monitor",
-   "path": ".github/workflows/ml-health-monitor.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L11 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L12 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "mutation-analysis-report",
-   "path": ".github/workflows/mutation-analysis-report.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L14 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L15 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "news-video-healthcheck",
-   "path": ".github/workflows/news-video-healthcheck.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L13 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L14 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "pick-data-quality-gate",
-   "path": ".github/workflows/pick-data-quality-gate.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L32 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L33 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "picks_dispatch",
-   "path": ".github/workflows/picks_dispatch.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L15 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L16 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "rapid-validation-CLAUDECODE_Feb152026",
-   "path": ".github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L22 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L23 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "refresh-creator-updates",
-   "path": ".github/workflows/refresh-creator-updates.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L13 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L14 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "regime-detector",
-   "path": ".github/workflows/regime-detector.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L24 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L25 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "riseoftheclaw-weekly-backtest",
-   "path": ".github/workflows/riseoftheclaw-weekly-backtest.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L15 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L16 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "schema-drift-audit",
-   "path": ".github/workflows/schema-drift-audit.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L12 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L13 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "schema-drift-watchdog",
-   "path": ".github/workflows/schema-drift-watchdog.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L18 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L19 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "sec-edgar-fetch",
-   "path": ".github/workflows/sec-edgar-fetch.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L15 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L16 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "secret-rotation-reminder",
-   "path": ".github/workflows/secret-rotation-reminder.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L24 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L25 cancel-in-progress: true"
+   ]
+  },
+  {
+   "slug": "secret-scan",
+   "scheduled": true,
+   "writer": false,
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L42 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L43 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "send-accountability-reminders",
-   "path": ".github/workflows/send-accountability-reminders.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L20 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L21 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "simulation-picks-resolver",
-   "path": ".github/workflows/simulation-picks-resolver.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L9 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L10 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "smart-money-tracker",
-   "path": ".github/workflows/smart-money-tracker.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L15 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L16 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "spike-scanner",
-   "path": ".github/workflows/spike-scanner.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "sports-forensics-weekly",
-   "path": ".github/workflows/sports-forensics-weekly.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L10 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L11 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "stale-branch-cleanup",
-   "path": ".github/workflows/stale-branch-cleanup.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L26 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L27 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "strategy-health-report",
-   "path": ".github/workflows/strategy-health-report.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L12 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L13 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "taste-profile-scan",
-   "path": ".github/workflows/taste-profile-scan.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L15 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L16 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "torontoevent-deploy-riseoftheclaw",
-   "path": ".github/workflows/torontoevent-deploy-riseoftheclaw.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L27 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L28 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "torontoevent-rapid-validation",
-   "path": ".github/workflows/torontoevent-rapid-validation.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L11 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L12 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "torontoevent-spike-scanner",
-   "path": ".github/workflows/torontoevent-spike-scanner.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "track-quick-picks.yml.disabled",
-   "path": ".github/workflows/disabled/track-quick-picks.yml.disabled",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L10 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L11 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "tv-paper-tpsl-watchdog",
-   "path": ".github/workflows/tv-paper-tpsl-watchdog.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L39 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L40 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "update-creator-news",
-   "path": ".github/workflows/update-creator-news.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L10 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L11 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "validate-hf-asset-class",
-   "path": ".github/workflows/validate-hf-asset-class.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "walkforward-gate",
-   "path": ".github/workflows/walkforward-gate.yml",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
-  },
-  {
-   "slug": "weekly-stock-simulation.yml.disabled",
-   "path": ".github/workflows/disabled/weekly-stock-simulation.yml.disabled",
-   "scheduled": true,
-   "writer": false,
-   "risk": "MED"
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L37 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L38 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "weekly_score_quartile_spread",
-   "path": ".github/workflows/weekly_score_quartile_spread.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L14 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L15 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "worldclass-intelligence",
-   "path": ".github/workflows/worldclass-intelligence.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L20 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L21 cancel-in-progress: true"
+   ]
   },
   {
    "slug": "worldclass-pipeline",
-   "path": ".github/workflows/worldclass-pipeline.yml",
    "scheduled": true,
    "writer": false,
-   "risk": "MED"
+   "pushed_trigger": false,
+   "pushed_paths_filtered": false,
+   "concurrency": "workflow",
+   "cancel_true": true,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [],
+   "cancel_evidence": [
+    "L30 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L31 cancel-in-progress: true"
+   ]
   }
  ],
  "push_trigger_writer": [
   {
-   "slug": "fix-battleground",
-   "path": ".github/workflows/fix-battleground.yml",
-   "scheduled": false,
-   "risk": "HIGH"
-  },
-  {
-   "slug": "guard-bare-git-add",
-   "path": ".github/workflows/guard-bare-git-add.yml",
-   "scheduled": true,
-   "risk": "HIGH"
-  },
-  {
    "slug": "ab_analysis",
-   "path": ".github/workflows/ab_analysis.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": false,
+   "groups": [
+    "ab-analysis"
+   ],
+   "writer_evidence": [
+    "git commit -m \"chore: A/B analysis + zero-PnL audit refresh [skip ci]\"",
+    "bash .github/scripts/safe_push.sh"
+   ],
+   "cancel_evidence": [
+    "L36 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "audit-frontend-manifest",
-   "path": ".github/workflows/audit-frontend-manifest.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [
+    "git commit -m \"chore: refresh audit frontend manifest [skip ci]\"",
+    "bash .github/scripts/safe_push.sh"
+   ],
+   "cancel_evidence": [
+    "L24 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L25 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "autonomous_trading",
-   "path": ".github/workflows/autonomous_trading.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [
+    "git commit -m \" Auto: Trading cycle complete - $TIMESTAMP",
+    "bash .github/scripts/safe_push.sh"
+   ],
+   "cancel_evidence": [
+    "L25 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L28 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "baby-strat-forward-paper",
-   "path": ".github/workflows/baby-strat-forward-paper.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": false,
+   "groups": [
+    "baby-strat-forward-${{ github.event_name }}"
+   ],
+   "writer_evidence": [
+    "git commit -m \"chore: refresh real forward baby picks [skip ci]\"",
+    "bash .github/scripts/safe_push.sh && break"
+   ],
+   "cancel_evidence": [
+    "L33 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "backtest-and-deploy",
-   "path": ".github/workflows/backtest-and-deploy.yml",
    "scheduled": true,
-   "risk": "LOW"
-  },
-  {
-   "slug": "battle_test.yml.retired",
-   "path": ".github/workflows/battle_test.yml.retired",
-   "scheduled": true,
-   "risk": "LOW"
-  },
-  {
-   "slug": "ci-tests",
-   "path": ".github/workflows/ci-tests.yml",
-   "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": true,
+   "groups": [
+    "auto-commit-main-${{ github.workflow }}"
+   ],
+   "writer_evidence": [
+    "git commit -m \"data: Auto-update backtest results $(date -u '+%Y-%m-%d %H:%M UTC') [skip ci]\"",
+    "bash .github/scripts/safe_push.sh && break"
+   ],
+   "cancel_evidence": [
+    "L48 group: auto-commit-main-${{ github.workflow }}",
+    "L49 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "claudes-test-portfolios",
-   "path": ".github/workflows/claudes-test-portfolios.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": false,
+   "groups": [
+    "claudes-test"
+   ],
+   "writer_evidence": [
+    "git commit -m \"chore(claudes-test): update portfolio state [skip ci]\"",
+    "bash .github/scripts/safe_push.sh && break"
+   ],
+   "cancel_evidence": [
+    "L15 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "dna_strategy_pipeline",
-   "path": ".github/workflows/dna_strategy_pipeline.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": false,
+   "groups": [
+    "dna-strategy"
+   ],
+   "writer_evidence": [
+    "git commit -m \"Update active picks - $(date -u +%Y-%m-%d_%H:%M:%S UTC) [${{ steps.gen.outputs.regime }}] [skip ci]\"",
+    "bash .github/scripts/safe_push.sh",
+    "git commit -m \"DNA Factory registry update $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]\""
+   ],
+   "cancel_evidence": [
+    "L49 cancel-in-progress: false"
+   ]
+  },
+  {
+   "slug": "fix-battleground",
+   "scheduled": false,
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [
+    "git commit -m \"Update battleground from main\"",
+    "git push origin HEAD:gh-pages --force"
+   ],
+   "cancel_evidence": [
+    "L15 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L16 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "gate-config-emit",
-   "path": ".github/workflows/gate-config-emit.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": false,
+   "groups": [
+    "gate-config-emit"
+   ],
+   "writer_evidence": [
+    "git commit -m \"chore(gates): regenerate gate_config.json [skip ci]\"",
+    "bash .github/scripts/safe_push.sh"
+   ],
+   "cancel_evidence": [
+    "L22 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "genome-daily-pipeline",
-   "path": ".github/workflows/genome-daily-pipeline.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": false,
+   "groups": [
+    "genome-daily"
+   ],
+   "writer_evidence": [
+    "git commit -m \"Update DNA picks $(date +%Y-%m-%d-%H:%M) [skip ci]\"",
+    "if bash .github/scripts/safe_push.sh; then"
+   ],
+   "cancel_evidence": [
+    "L22 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "incidents-enhancements-nightly",
-   "path": ".github/workflows/incidents-enhancements-nightly.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": false,
+   "groups": [
+    "incidents-enhancements"
+   ],
+   "writer_evidence": [
+    "git commit -m \"chore(incidents): nightly render $(date -u +%Y-%m-%d) [skip ci]\"",
+    "bash .github/scripts/safe_push.sh"
+   ],
+   "cancel_evidence": [
+    "L19 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "live_tracker",
-   "path": ".github/workflows/live_tracker.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [
+    "git commit -m \"Live picks update: $(date -u '+%Y-%m-%d %H:%M UTC') [skip ci]\"",
+    "if bash .github/scripts/safe_push.sh; then"
+   ],
+   "cancel_evidence": [
+    "L19 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L22 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "market_beating",
-   "path": ".github/workflows/market_beating.yml",
    "scheduled": true,
-   "risk": "LOW"
-  },
-  {
-   "slug": "protected-path-guard",
-   "path": ".github/workflows/protected-path-guard.yml",
-   "scheduled": false,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [
+    "git diff --cached --quiet || git commit -m \"$COMMIT_MSG [skip ci]\" || echo \"No changes to commit\"",
+    "bash .github/scripts/safe_push.sh"
+   ],
+   "cancel_evidence": [
+    "L23 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L24 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "provenance-verify",
-   "path": ".github/workflows/provenance-verify.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": true,
+   "groups": [
+    "auto-commit-main-${{ github.workflow }}"
+   ],
+   "writer_evidence": [
+    "git commit -m \"chore(provenance): chain n=${N} head=${HEAD_SHA:0:16} [skip ci]\"",
+    "bash .github/scripts/safe_push.sh"
+   ],
+   "cancel_evidence": [
+    "L63 group: auto-commit-main-${{ github.workflow }}",
+    "L64 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "qa-market-validation",
-   "path": ".github/workflows/qa-market-validation.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [
+    "bash .github/scripts/safe_commit_push.sh \\"
+   ],
+   "cancel_evidence": [
+    "L35 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L42 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "self_optimizing_trading",
-   "path": ".github/workflows/self_optimizing_trading.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [
+    "git diff --cached --quiet || git commit -m \" Auto: Self-optimized trading cycle - $TIMESTAMP",
+    "bash .github/scripts/safe_push.sh"
+   ],
+   "cancel_evidence": [
+    "L23 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L24 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "signal_tracking",
-   "path": ".github/workflows/signal_tracking.yml",
    "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [
+    "git diff --cached --quiet || git commit -m \" Auto: Signal tracking & validation - $TIMESTAMP",
+    "bash .github/scripts/safe_push.sh"
+   ],
+   "cancel_evidence": [
+    "L23 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L26 cancel-in-progress: false"
+   ]
   },
   {
    "slug": "torontoevent-backtest-and-deploy",
-   "path": ".github/workflows/torontoevent-backtest-and-deploy.yml",
    "scheduled": true,
-   "risk": "LOW"
-  },
-  {
-   "slug": "torontoevent-backtest-and-deploy-ROOCODE.yml.disabled",
-   "path": ".github/workflows/disabled/torontoevent-backtest-and-deploy-ROOCODE.yml.disabled",
-   "scheduled": true,
-   "risk": "LOW"
+   "writer": true,
+   "pushed_trigger": true,
+   "pushed_paths_filtered": true,
+   "concurrency": "workflow",
+   "cancel_true": false,
+   "per_ref_group": true,
+   "groups": [
+    "${{ github.workflow }}-${{ github.ref }}"
+   ],
+   "writer_evidence": [
+    "git commit -m \"data: Auto-update backtest results $(date -u '+%Y-%m-%d %H:%M UTC') [skip ci]\"",
+    "bash .github/scripts/safe_push.sh && break"
+   ],
+   "cancel_evidence": [
+    "L36 group: ${{ github.workflow }}-${{ github.ref }}",
+    "L37 cancel-in-progress: false"
+   ]
   }
  ]
 }

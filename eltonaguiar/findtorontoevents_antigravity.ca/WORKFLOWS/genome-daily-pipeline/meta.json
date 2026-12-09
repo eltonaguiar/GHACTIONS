@@ -51,8 +51,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "numpy fix confirmed (requirements caps <2.5, setup-python 3.12 for scoring); bybit 403 fallback non-blocking. Corpus workflow.yml stale vs live (MACD/Pumpwatch steps deleted on main).",
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "re-read 48371911012 (2026-12-09T18:17Z, schedule, main, SUCCESS): the deploy-to-ftp job ends at 18:40:36Z with '##[error]FTPError: 530 Login authentication failed' (530 = not logged in) followed by 'Post job cleanup'. YAML carries continue-on-error on the tdotevent.ca deploy, so the run is green while one of two hosts did not receive the data. Log is 905,184 lines / 147.5 MB - the error sits 900k lines deep, which is why it went unnoticed.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 12,
@@ -70,5 +70,13 @@
   "avg_minutes": 26.0,
   "flags": [],
   "findings": []
+ },
+ "output_chain": {
+  "writes": "genome data -> FTP to findtorontoevents.ca and tdotevent.ca",
+  "on_main": true,
+  "bytes": 0,
+  "non_writer_readers": 0,
+  "state": "partial-api",
+  "detail": "First host deploy reports success; the tdotevent.ca deploy fails with FTP 530 under continue-on-error, so one of two surfaces is silently missing the data. Log 147.5 MB / 905,184 lines."
  }
 }

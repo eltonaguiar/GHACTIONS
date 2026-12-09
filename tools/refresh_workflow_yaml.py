@@ -64,17 +64,66 @@ def blob_sha(data):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
+def _self_test():
+    """Prove --check rejects a stored copy that disagrees with the source, and accepts one that matches.
+
+    The gate compares the corpus's stored workflow.yml against a sparse clone of main. That clone is network I/O,
+    which is why this gate had no negative test: the fixture path is injected through WFY_SELFTEST_SRC, and the
+    test drives this file as a subprocess so module state is not shared with a real run.
+    """
+    import subprocess as _sp, sys as _sys
+    tmp = tempfile.mkdtemp(prefix="wfy-self-")
+    source = os.path.join(tmp, "source")
+    corpus = os.path.join(tmp, "corpus")
+    os.makedirs(os.path.join(source, ".github", "workflows"))
+    os.makedirs(os.path.join(corpus, WORKFLOWS, "fixture", "latest"))
+    with open(os.path.join(source, ".github", "workflows", "fixture.yml"), "w") as fh:
+        fh.write("name: fixture\non: push\n")
+    with open(os.path.join(corpus, WORKFLOWS, "fixture", "meta.json"), "w") as fh:
+        json.dump({"slug": "fixture", "file": ".github/workflows/fixture.yml"}, fh)
+    stored = os.path.join(corpus, WORKFLOWS, "fixture", "latest", "workflow.yml")
+
+    def run():
+        return _sp.run([_sys.executable, os.path.abspath(__file__), "--root", corpus, "--check"],
+                       capture_output=True, text=True,
+                       env=dict(os.environ, WFY_SELFTEST_SRC=source))
+
+    with open(stored, "w") as fh:
+        fh.write("name: fixture\non: schedule\n")   # disagrees with the source tree
+    bad = run()
+    if bad.returncode == 0:
+        print("::error::self-test: a stored workflow.yml that disagrees with main passed --check")
+        return 1
+    with open(stored, "w") as fh:
+        fh.write("name: fixture\non: push\n")       # matches the source tree
+    ok = run()
+    if ok.returncode != 0:
+        print("::error::self-test: a matching stored copy was rejected (rc=%d) %s"
+              % (ok.returncode, ((ok.stdout or "") + (ok.stderr or ""))[-300:]))
+        return 1
+    print("self-test OK: drifted copy rejected, matching copy accepted")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--keep-clone", action="store_true")
+    ap.add_argument("--self-test", action="store_true",
+                    help="prove --check rejects a stored copy that disagrees with the source tree")
     a = ap.parse_args()
+    if a.self_test:
+        return _self_test()
+    # WFY_SELFTEST_SRC substitutes a fixture tree for the sparse clone so the negative path can run offline.
+    # Unset in normal use, where the clone is the only source of truth.
+    override = os.environ.get("WFY_SELFTEST_SRC")
+    git = None if override else git_exe()
     git = git_exe()
     tmp = tempfile.mkdtemp(prefix="wfclone-")
     try:
-        src = sparse_clone(os.path.join(tmp, "repo"), git)
+        src = override or sparse_clone(os.path.join(tmp, "repo"), git)
         same = stale = missing = 0
         refreshed = []
         wdir = os.path.join(a.root, WORKFLOWS)

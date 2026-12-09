@@ -39,7 +39,36 @@ def main():
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--root", default=ROOT)
+    ap.add_argument("--self-test", action="store_true",
+                    help="prove --check rejects a meta.json whose triggers contradict its own workflow.yml")
     a = ap.parse_args()
+    if a.self_test:
+        # main() reads sys.argv, so the negative test drives this same file as a subprocess against a temp tree.
+        import tempfile, subprocess as _sp, sys as _sys
+        tmp = tempfile.mkdtemp()
+        wd = os.path.join(tmp, "eltonaguiar", "findtorontoevents_antigravity.ca", "WORKFLOWS", "fixture")
+        os.makedirs(os.path.join(wd, "latest"))
+        with open(os.path.join(wd, "latest", "workflow.yml"), "w") as fh:
+            fh.write("name: fixture\non:\n  schedule:\n    - cron: '0 1 * * *'\n  workflow_dispatch:\n")
+        def run_check():
+            return _sp.run([_sys.executable, os.path.abspath(__file__), "--root", tmp, "--check"],
+                           capture_output=True, text=True)
+        with open(os.path.join(wd, "meta.json"), "w") as fh:
+            json.dump({"slug": "fixture", "triggers": ["schedule", "workflow_dispatch"], "crons": 1}, fh)
+        ok = run_check()
+        if ok.returncode != 0:
+            print("::error::self-test: a meta.json that agrees with its workflow.yml was rejected (rc=%d) %s"
+                  % (ok.returncode, ((ok.stdout or "")+(ok.stderr or ""))[-300:]))
+            return 1
+        with open(os.path.join(wd, "meta.json"), "w") as fh:
+            json.dump({"slug": "fixture", "triggers": ["push"], "crons": 0}, fh)
+        bad = run_check()
+        if bad.returncode == 0:
+            print("::error::self-test: a meta.json whose triggers contradict its workflow.yml passed the gate")
+            return 1
+        print("self-test OK: agreeing fixture passes, contradicting fixture rejected")
+        return 0
+
     ctc = load_parser()
     wdir = os.path.join(a.root, "eltonaguiar", "findtorontoevents_antigravity.ca", "WORKFLOWS")
     drift, noyaml, parsed = [], [], 0

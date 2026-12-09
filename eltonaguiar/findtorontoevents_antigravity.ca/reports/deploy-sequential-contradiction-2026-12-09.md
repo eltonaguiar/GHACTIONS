@@ -71,3 +71,31 @@ partial success into the norm. `ci-tests` on main at 18:45Z is green with these 
 
 My earlier note said both interpretations were live and I would not pick one. I did not have to: the
 repository picked the better one within the hour.
+
+---
+
+## RESOLVED 21:15Z — main chose "parallel", and ci-tests is green
+
+Observed while monitoring run `48396214860`: the deploy step is now named
+
+```
+Deploy to all 3 FTP sites (parallel, per-target verified)
+```
+
+where on 2026-12-09T19:00Z it still read `(sequential, per-target verified)`. The step body contains
+`ThreadPoolExecutor` and a `max_workers` cap, so the parallel branch of the contradiction was taken deliberately, and
+the name now matches the code — which was the third of the three options I listed (revert the pool / update name and
+comment / update the assertion).
+
+`ci-tests` on `main` is **green** at 20:23:33Z (`9ae47d9e`) and 20:07:44Z (`40eafece`), so
+`test_deploy_step_runs_sequentially` — the only remaining red at W#193 — no longer fails. **I did not determine which
+side moved** (the assertion relaxed, or the code reverted and re-parallelised); the test file is not at the top level
+of `tests/` and locating it is not worth the quota. What is established: the name matches the implementation, the
+guard passes, and a green `ci-tests` on a commit that contains the parallel step.
+
+## What remains worth watching
+
+The original concern was real and is not answered by the rename: **parallel FTP makes partial success the normal
+case** — one host slow, two done, run green. The step name now claims "per-target verified", which is the mitigation.
+The verification to ask for is not "did the pool run" but "does a per-target failure make the run red". That question
+belongs to whoever owns the step, and the answer is in its exit path, not its name.

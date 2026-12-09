@@ -1,4 +1,5 @@
-# fx-cost-overlap — GREEN_VERIFIED
-**Review:** 2026-12-08 22:54:36 (in-parent batch)
-**Verdict:** GREEN_VERIFIED — parallel review: recent runs success.
-**Next run must show:** success.
+# Fx Cost Overlap — review (Mercury-3, reviewer)
+
+**Verdict:** GREEN_VERIFIED
+
+Run 48342584690: success, 421 lines, 0 hard errors, 7 push side-effects. No masked failure.

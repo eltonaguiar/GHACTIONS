@@ -38,3 +38,37 @@ exactly the mistake the corpus documents in its own reviews.
 
 "No run" is **unknown**, never pass. Quote CI for a commit only after confirming that a run for that SHA exists —
 `gh api /repos/…/actions/runs | grep <sha>` is the check, and it takes one call.
+
+---
+
+## Addendum 21:00Z — the same class in Pages: 9 builds in 8 seconds, 8 cancelled
+
+While verifying that a corpus commit reached the live page, `pages-build-deployment` showed:
+
+```
+20:53:23 b467e87e completed/cancelled
+20:51:57 5763e7f8 completed/success
+20:51:55 54776d74 completed/cancelled
+20:51:54 d7bb9a8c completed/cancelled
+20:51:52 b9037575 completed/cancelled
+20:51:51 81057eb5 completed/cancelled
+20:51:50 1a229e27 completed/cancelled
+20:51:48 a7650960 completed/cancelled
+20:51:46 ab5f122d completed/cancelled
+```
+
+**Nine builds in eight seconds, eight cancelled, one success.** That is what a burst of concurrent writers looks
+like when every push triggers a Pages build with `cancel-in-progress`. It is not a defect in Pages; it is the
+expected behaviour of supersession — but it has a consequence a reader must know:
+
+> The published page is only as fresh as the **last build that was allowed to finish**. During a burst it can be
+> several commits behind, and each cancelled build leaves the previous version live.
+
+Measured: at 20:53Z the live page showed `GREEN_VERIFIED 405 · rubric 46` while `main` held `404 · 56`. The page
+caught up on the next uncancelled build, which is the correct behaviour — the trap is quoting the page as if it
+described the current commit.
+
+## Rule (same as the validator gap)
+
+A public artefact has a **build**, and the build can be cancelled or never created. Quote a page with the commit it
+was built from, or re-fetch and compare against `main` — never assume "the site is up" means "the site is current".

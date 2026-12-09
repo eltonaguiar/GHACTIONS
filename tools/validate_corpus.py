@@ -56,12 +56,30 @@ def walk(root):
             yield os.path.join(dirpath, name)
 
 
+CLAIM_DIR = "CLAIMS/"
+
+
 def check(root, verbose=False):
-    bad_json, markers, scanned = [], [], 0
+    """Return (scanned, bad_json, markers, empty_claims).
+
+    An EMPTY file under CLAIMS/ is reported separately from corrupt JSON. Claims are leases: an agent creates the
+    file, then writes the lease into it, and both steps get committed. A validator that happens to run on the
+    commit between them sees `Expecting value: line 1 column 1 (char 0)` and fails the whole corpus gate - which is
+    what happened at 21:20:21Z to ten claim files across several agents, none of which was corrupt. A claim being
+    created is not corpus corruption; a NON-EMPTY file that will not parse is.
+    """
+    bad_json, markers, empty_claims, scanned = [], [], [], 0
     for path in walk(root):
-        rel = os.path.relpath(path, root)
+        rel = os.path.relpath(path, root).replace(os.sep, "/")
         if rel.endswith(".json"):
             scanned += 1
+            try:
+                size = os.path.getsize(path)
+            except OSError:
+                size = -1
+            if size == 0 and CLAIM_DIR in rel:
+                empty_claims.append(rel)
+                continue
             try:
                 with open(path, encoding="utf-8") as fh:
                     json.load(fh)
@@ -78,7 +96,7 @@ def check(root, verbose=False):
                     markers.append(rel)
             elif LINE_MARKER.search(text) or BARE_SEP.search(text):
                 markers.append(rel)
-    return scanned, bad_json, markers
+    return scanned, bad_json, markers, empty_claims
 
 
 def green_verified_without_run_id(root):
@@ -237,18 +255,52 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("root", nargs="?", default=".")
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--self-test", action="store_true",
+                    help="prove an empty CLAIMS file is tolerated and a corrupt one still fails")
     args = ap.parse_args(argv)
+    if args.self_test:
+        import tempfile
+        tmp = tempfile.mkdtemp()
+        os.makedirs(os.path.join(tmp, "eltonaguiar", "r", "CLAIMS"), exist_ok=True)
+        open(os.path.join(tmp, "eltonaguiar", "r", "CLAIMS", "empty.json"), "w").close()
+        rc_clean = main([tmp])
+        if rc_clean != 0:
+            print("::error::self-test: an empty CLAIMS file failed the gate (rc=%d)" % rc_clean)
+            return 1
+        with open(os.path.join(tmp, "eltonaguiar", "r", "CLAIMS", "broken.json"), "w") as fh:
+            fh.write("{ this is not json")
+        rc_broken = main([tmp])
+        if rc_broken == 0:
+            print("::error::self-test: a corrupt CLAIMS file passed the gate - loosening removed the check")
+            return 1
+        with open(os.path.join(tmp, "eltonaguiar", "r", "CLAIMS", "broken.json"), "w") as fh:
+            fh.write('{"ok": true}')
+        with open(os.path.join(tmp, "eltonaguiar", "r", "not_a_claim.json"), "w") as fh:
+            fh.write("{ nope")
+        rc_outside = main([tmp])
+        if rc_outside == 0:
+            print("::error::self-test: a corrupt JSON outside CLAIMS/ passed - the exemption is too wide")
+            return 1
+        print("self-test OK: empty claim tolerated, corrupt claim fails, corrupt non-claim fails")
+        return 0
 
     root = os.path.abspath(args.root)
     if not os.path.isdir(root):
         print("not a directory: %s" % root, file=sys.stderr)
         return 2
 
-    scanned, bad_json, markers = check(root, args.verbose)
+    scanned, bad_json, markers, empty_claims = check(root, args.verbose)
     print("json files scanned: %d" % scanned)
     print("invalid json: %d" % len(bad_json))
     for rel, err in bad_json:
         print("  INVALID %s: %s" % (rel, err))
+    if empty_claims:
+        print(
+            "empty claim files: %d (created before their lease was written - not corruption, not a failure)"
+            % len(empty_claims)
+        )
+        for rel in empty_claims[:20]:
+            print("  EMPTY-CLAIM %s" % rel)
     print("files with conflict markers: %d" % len(markers))
     for rel in markers:
         print("  MARKER %s" % rel)
