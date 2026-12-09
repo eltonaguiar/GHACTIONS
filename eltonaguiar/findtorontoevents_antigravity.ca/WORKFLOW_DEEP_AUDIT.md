@@ -668,3 +668,10 @@ Scheduled-workflow sweep COMPLETE at metrics level: 336/336. Batches 14-24 are m
 
 ## weekly-stock-simulation failure root cause (run 48003882263)
 Data source URL returns HTTP 404 'Object not found!' -> batch 0 aborts ('0 combos tested, run is not a complete simulation'). Real upstream/data-path break; fix the 404 source URL. (log-verified)
+
+## LOG-DETAIL BACKFILL — risk rows from metrics-only batches (2026-12-09)
+Log-level re-review (clean signals: ##[error]/Traceback/fatal/ModuleNotFoundError/HTTP4-5xx; echo+comment filtered) of 16 risk rows:
+- 13/16 CLEAN at log level (0 real error signals) — their metric flags were 1/10 flappers with no error text. (money-ready-snapshot, monthly-tournament, riseoftheclaw-weekly-backtest, sidecar-status-update, sign-coherence-gate, stocksunify2-ledger-port, torontoevent-algorithm-refresh, traditional-test-portfolios, taste-profile-scan, value_screener_weekly, walk-forward-backtest, weekly-scorecard)
+- UPSTREAM: Yahoo Finance `quoteSummary` HTTP 404 ({"result":null,"error":"Not Found"}) — handled per-symbol (run still success). ml-monthly-retrain x2; torontoevent-deploy-riseoftheclaw x1; **picks-now-refresh x211** (heavy data degradation — many symbols not found). Recommend: validate/skip unknown symbols + fail-loud or count skipped symbols.
+- refresh-creator-updates: 'Error 500' hits are source-code echo — BENIGN.
+LESSON (repeat): metric fail%/runtime overstates defects; confirm with log signals before flagging.
