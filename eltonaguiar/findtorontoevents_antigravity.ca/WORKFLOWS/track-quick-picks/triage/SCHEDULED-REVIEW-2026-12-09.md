@@ -4,7 +4,7 @@
 - **Runs / fail% / avg:** None / None / None min
 - **Last run:** never · - · branch `-` · conclusion `never in sample`
 - **Code (workflow.yml):** held
-- **Logs held:** 2 · **sweep severity:** SUSPECT
+- **Logs held:** 4 · **sweep severity:** SUSPECT
 - **Top signatures:** http_404:2
 - **Longest measured job:** 0.0 min
 - **Static defect codes:** CANCEL_CASCADE, RESIDUE_FILE

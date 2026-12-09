@@ -56,7 +56,9 @@ def main():
         lg = longrun.get(slug, {})
         residue = (w.get("file") or "").endswith(RESIDUE)
         has_yaml = yml.is_file()
-        has_log = (logman.get(slug) or 0) > 0 or sw.get("logs")
+        run_dir = RUNS / slug
+        log_files = sum(1 for _ in run_dir.rglob("*.log.gz")) if run_dir.is_dir() else 0
+        has_log = log_files > 0
         concl = (lr.get("conclusion") or "never").lower()
         sev = sw.get("severity") or "NOT_SWEPT"
 
@@ -109,7 +111,7 @@ def main():
             action = "OPTIMIZE - long average runtime; cache/split/cap"
         elif sev == "CONDITION":
             action = "MONITOR - rate-limit/auth/timeout only"
-        elif "NO_PIP_CACHE" in codes:
+        elif "PIP_NO_CACHE" in codes:
             action = "CACHE - add pip cache"
         else:
             action = "OK - no action in window"
@@ -123,7 +125,7 @@ def main():
             "last_run": lr.get("id"), "last_at": lr.get("at"), "last_branch": lr.get("branch"),
             "conclusion": concl,
             "has_yaml": has_yaml, "has_log": has_log,
-            "logs": logman.get(slug) or sw.get("logs") or 0,
+            "logs": log_files,
             "sweep_severity": sev,
             "signatures": sw.get("hits") or {},
             "max_job_min": round((lg.get("max_job_seconds") or 0) / 60, 1),
@@ -171,6 +173,10 @@ def main():
          "`WORKFLOWS/<slug>/triage/SCHEDULED-REVIEW-2026-12-09.md`.", "",
          "This is a **mechanical review**: it confirms what evidence exists and what to do next. "
          "It is not a verdict that a workflow works.", "",
+         "Notes on counts: `INDEX.json` has two scheduled numbers - `counts.scheduled` **341** "
+         "(by *category*) and `event_types.schedule` **348** (by *event type*). They are different "
+         "taxonomies, not a contradiction; this review uses **348**. 'Logs held' is the actual "
+         "`*.log.gz` count on disk, not the older log manifest.", "",
          "## Actions", "", "| Action | Count |", "|---|---|"]
     for k, v in by_action.most_common():
         L.append(f"| {k} | {v} |")
@@ -180,7 +186,7 @@ def main():
     L += ["", "## Evidence coverage", "",
           f"- With workflow YAML: **{sum(1 for r in rows if r['has_yaml'])}/{len(rows)}**",
           f"- With at least one log: **{sum(1 for r in rows if r['has_log'])}/{len(rows)}**",
-          f"- With a completed run: **{sum(1 for r in rows if r['conclusion'] not in ('never', 'skipped'))}/{len(rows)}**",
+          f"- With a completed run: **{sum(1 for r in rows if r['last_run'] and r['conclusion'] not in ('never', 'never in sample', 'skipped', ''))}/{len(rows)}**",
           f"- Long-run (avg >= 30 min or job >= 30 min): **{sum(1 for r in rows if 'LONG_RUN' in r['flags'])}**",
           f"- No pip cache: **{sum(1 for r in rows if 'NO_PIP_CACHE' in r['flags'])}**", ""]
     for name in ["FIX", "REVIEW", "INSPECT", "RE-RUN", "CHECK", "COLLECT"]:

@@ -4,7 +4,7 @@
 - **Runs / fail% / avg:** 8 / 0.0 / 2.4 min
 - **Last run:** 48229697398 · 2026-12-09T04:37:40Z · branch `main` · conclusion `success`
 - **Code (workflow.yml):** held
-- **Logs held:** 2 · **sweep severity:** SUSPECT
+- **Logs held:** 3 · **sweep severity:** SUSPECT
 - **Top signatures:** http_404:1
 - **Longest measured job:** 0.0 min
 - **Static defect codes:** -

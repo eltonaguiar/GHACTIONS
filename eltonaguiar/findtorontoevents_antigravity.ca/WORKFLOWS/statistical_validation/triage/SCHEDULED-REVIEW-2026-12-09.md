@@ -4,7 +4,7 @@
 - **Runs / fail% / avg:** 8 / 0.0 / 2.8 min
 - **Last run:** 48198692142 · 2026-12-09T00:51:52Z · branch `main` · conclusion `success`
 - **Code (workflow.yml):** held
-- **Logs held:** 2 · **sweep severity:** CONDITION
+- **Logs held:** 3 · **sweep severity:** CONDITION
 - **Top signatures:** timeout:3, rate_limited:1
 - **Longest measured job:** 0.0 min
 - **Static defect codes:** PIP_NO_CACHE

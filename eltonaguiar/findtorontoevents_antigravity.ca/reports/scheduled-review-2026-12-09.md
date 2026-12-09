@@ -4,12 +4,15 @@ All **348** scheduled workflows reviewed mechanically: log presence, run status,
 
 This is a **mechanical review**: it confirms what evidence exists and what to do next. It is not a verdict that a workflow works.
 
+Notes on counts: `INDEX.json` has two scheduled numbers - `counts.scheduled` **341** (by *category*) and `event_types.schedule` **348** (by *event type*). They are different taxonomies, not a contradiction; this review uses **348**. 'Logs held' is the actual `*.log.gz` count on disk, not the older log manifest.
+
 ## Actions
 
 | Action | Count |
 |---|---|
-| OK | 134 |
 | MONITOR | 73 |
+| OK | 68 |
+| CACHE | 66 |
 | REVIEW | 63 |
 | INSPECT | 44 |
 | FIX | 23 |
@@ -31,7 +34,7 @@ This is a **mechanical review**: it confirms what evidence exists and what to do
 
 - With workflow YAML: **348/348**
 - With at least one log: **342/348**
-- With a completed run: **347/348**
+- With a completed run: **340/348**
 - Long-run (avg >= 30 min or job >= 30 min): **12**
 - No pip cache: **175**
 

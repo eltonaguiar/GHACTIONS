@@ -11,4 +11,4 @@
 - **Flags:** NO_PIP_CACHE
 
 ## Next action
-**OK - no action in window**
+**CACHE - add pip cache**

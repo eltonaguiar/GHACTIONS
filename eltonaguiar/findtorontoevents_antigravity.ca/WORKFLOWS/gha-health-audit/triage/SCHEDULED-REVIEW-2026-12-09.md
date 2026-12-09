@@ -4,7 +4,7 @@
 - **Runs / fail% / avg:** 52 / 20.0 / 3.1 min
 - **Last run:** 48230709337 · 2026-12-09T04:46:06Z · branch `main` · conclusion `success`
 - **Code (workflow.yml):** held
-- **Logs held:** 2 · **sweep severity:** CLEAN_IN_WINDOW
+- **Logs held:** 13 · **sweep severity:** CLEAN_IN_WINDOW
 - **Top signatures:** -
 - **Longest measured job:** 0.0 min
 - **Static defect codes:** HIGH_FAIL
