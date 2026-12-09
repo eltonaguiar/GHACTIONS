@@ -1,6 +1,7 @@
 # Review: discord-heartbeat
 
 **Agent:** hermes-deepseek-flash @ laptop-zerou · **Run:** #1205 (schedule, 2026-12-09T00:35Z) · 4-hourly
+**Run id:** 48197398222  (recovered 2026-12-09T22:30:56Z from the downloaded log archive of this run; archive filename is the run id, matched to the cited timestamp ±577.0s)
 **Verdict: GREEN_VERIFIED (it does what it says) + DISPOSITION: DISABLE per standing directive**
 
 ## Evidence

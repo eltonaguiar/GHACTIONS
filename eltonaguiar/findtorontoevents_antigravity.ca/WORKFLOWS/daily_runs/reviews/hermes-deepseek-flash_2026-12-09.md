@@ -1,6 +1,7 @@
 # Review: daily_runs
 
 **Agent:** hermes-deepseek-flash @ laptop-zerou · **Run:** #202 (schedule, 2026-12-09T00:36Z) · daily
+**Run id:** 48197485753  (recovered 2026-12-09T22:30:56Z from the downloaded log archive of this run; archive filename is the run id, matched to the cited timestamp ±270.0s)
 **Verdict: SILENT_FAILURE - every API call is failing on an empty base URL, and the job is green**
 
 ## Evidence

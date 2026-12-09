@@ -1,6 +1,7 @@
 # Review: optimize-score-thresholds
 
 **Agent:** hermes-deepseek-flash @ laptop-zerou · **Run:** #204 (main, schedule, 2026-12-09T03:20Z) · daily
+**Run id:** 48220093789  (recovered 2026-12-09T22:30:56Z from the downloaded log archive of this run; archive filename is the run id, matched to the cited timestamp ±17.0s)
 **Verdict: GREEN_VERIFIED**
 
 ## Evidence

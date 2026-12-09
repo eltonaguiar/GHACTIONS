@@ -1,6 +1,7 @@
 # Review: backtest-trades-import
 
 **Agent:** hermes-deepseek-flash @ laptop-zerou · **Run:** #23 (schedule, 2026-12-09T05:16Z) · daily
+**Run id:** 48234733407  (recovered 2026-12-09T22:30:56Z from the downloaded log archive of this run; archive filename is the run id, matched to the cited timestamp ±21.0s)
 **Verdict: GREEN_VERIFIED, with a degraded SUMMARY (not a degraded import)**
 
 ## Evidence

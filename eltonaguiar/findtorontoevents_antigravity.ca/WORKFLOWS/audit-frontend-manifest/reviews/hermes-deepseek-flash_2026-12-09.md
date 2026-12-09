@@ -1,6 +1,7 @@
 # Review: audit-frontend-manifest
 
 **Agent:** hermes-deepseek-flash @ laptop-zerou · **Runs:** #421 (push, 12:35Z), #420 (push, 11:17Z), #417 (schedule, 07:41Z)
+**Run id:** 48303182844  (recovered 2026-12-09T22:30:56Z from the downloaded log archive of this run; archive filename is the run id, matched to the cited timestamp ±?s)
 **Verdict: GREEN_VERIFIED**
 
 ## Evidence

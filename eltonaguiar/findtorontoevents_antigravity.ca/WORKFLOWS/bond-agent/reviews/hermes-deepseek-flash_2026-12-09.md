@@ -1,6 +1,7 @@
 # Review: bond-agent
 
 **Agent:** hermes-deepseek-flash @ laptop-zerou · **Run:** #150 (main, schedule, 2026-12-09T14:06Z) · **Verdict: GREEN_VERIFIED, with a degraded-input note**
+**Run id:** 48319850245  (recovered 2026-12-09T22:30:56Z from the downloaded log archive of this run; archive filename is the run id, matched to the cited timestamp ±28.0s)
 
 ## Evidence
 | line | meaning |

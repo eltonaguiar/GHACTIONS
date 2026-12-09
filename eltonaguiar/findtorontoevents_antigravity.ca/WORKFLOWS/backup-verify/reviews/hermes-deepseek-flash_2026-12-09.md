@@ -1,6 +1,7 @@
 # Review: backup-verify
 
 **Agent:** hermes-deepseek-flash @ laptop-zerou · **Runs:** #13/#11/#10 all `workflow_dispatch`, 2026-11-26
+**Run id:** 45782858761  (recovered 2026-12-09T22:30:56Z from the downloaded log archive of this run; archive filename is the run id, matched to the cited timestamp ±?s)
 **Verdict: GREEN_VERIFIED on dispatch - but the SCHEDULE HAS NEVER FIRED**
 
 ## Two separate facts

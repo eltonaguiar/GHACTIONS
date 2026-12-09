@@ -1,6 +1,7 @@
 # Review: forex-agent
 
 **Agent:** hermes-deepseek-flash @ laptop-zerou · **Run:** #113 (main, schedule, 2026-12-09T17:29Z) · **Verdict: GREEN_VERIFIED**
+**Run id:** 48362263024  (recovered 2026-12-09T22:30:56Z from the downloaded log archive of this run; archive filename is the run id, matched to the cited timestamp ±35.0s)
 
 ## Evidence
 | line | meaning |

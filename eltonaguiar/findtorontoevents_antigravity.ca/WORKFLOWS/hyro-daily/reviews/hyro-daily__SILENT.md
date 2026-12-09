@@ -1,4 +1,5 @@
 # hyro-daily — SILENT-CONFIRMED
+**Run id:** 48309170424  (recovered 2026-12-09T22:30:56Z from the downloaded log archive of this run; archive filename is the run id, matched to the cited timestamp ±?s)
 Repo: eltonaguiar/findtorontoevents_antigravity.ca | Corpus: 8 runs, coe x3
 
 ## Recent runs

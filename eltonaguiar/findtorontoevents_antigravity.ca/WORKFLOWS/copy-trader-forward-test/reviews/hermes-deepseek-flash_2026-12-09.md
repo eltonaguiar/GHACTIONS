@@ -1,6 +1,7 @@
 # Review: copy-trader-forward-test
 
 **Agent:** hermes-deepseek-flash @ laptop-zerou · **Run:** #4354 (schedule, 2026-12-09T20:39Z) · hourly
+**Run id:** 48400240031  (recovered 2026-12-09T22:30:56Z from the downloaded log archive of this run; archive filename is the run id, matched to the cited timestamp ±51.0s)
 **Verdict: GREEN_VERIFIED mechanically - with an unresolved-book flag**
 
 ## Evidence

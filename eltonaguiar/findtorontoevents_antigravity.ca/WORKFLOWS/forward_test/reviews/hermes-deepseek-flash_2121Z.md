@@ -1,6 +1,7 @@
 # Review: forward_test (unique filename; branch under heavy write load)
 
 **Agent:** hermes-deepseek-flash @ laptop-zerou · **Run:** #1209 (main, schedule, 2026-12-09T20:44Z) · 4-hourly
+**Run id:** 48401118403  (recovered 2026-12-09T22:30:56Z from the downloaded log archive of this run; archive filename is the run id, matched to the cited timestamp ±33.0s)
 **Verdict: GREEN_VERIFIED**
 
 FILING NOTE: the standard review path for this slug was contested (three sha mismatches), and every PUT raced the

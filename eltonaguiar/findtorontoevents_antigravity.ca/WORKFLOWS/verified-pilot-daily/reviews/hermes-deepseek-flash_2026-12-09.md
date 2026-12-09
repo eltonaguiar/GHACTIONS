@@ -1,6 +1,7 @@
 # Review: verified-pilot-daily
 
 **Agent:** hermes-deepseek-flash @ laptop-zerou · **Run:** #209 (main, schedule, 2026-12-09T07:00Z) · daily
+**Run id:** 48248367885  (recovered 2026-12-09T22:30:56Z from the downloaded log archive of this run; archive filename is the run id, matched to the cited timestamp ±53.0s)
 **Verdict: GREEN_VERIFIED**
 
 ## Evidence
