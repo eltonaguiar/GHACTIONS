@@ -1,0 +1,34 @@
+{
+ "schema": "surface-parity/v1",
+ "generated_at": "2026-12-09T12:30:02Z",
+ "surfaces": {
+  "data_workflows_json": {
+   "built": "151f86bf 04:35",
+   "GREEN_VERIFIED": 354,
+   "SILENT_FAILURE": 14,
+   "COST_DEFECT": 3,
+   "role": "the page renders this"
+  },
+  "INDEX_json": {
+   "reconciled": "eb935ffa 05:01",
+   "GREEN_VERIFIED": 364,
+   "SILENT_FAILURE": 7,
+   "COST_DEFECT": 0,
+   "role": "the corpus declares this"
+  },
+  "agree": [
+   "BY_DESIGN 18",
+   "NEVER_RAN 4",
+   "PROVISIONAL_GREEN 46",
+   "RED 5"
+  ]
+ },
+ "landed": "b6257180 - surface_drift() compares verdicts per slug across both files and fails on any difference not baselined",
+ "self_correction": "first version printed '444 page/index verdicts agree' while 10 were baselined as differing; now prints compared and baselined-as-drifted counts plus a ::warning::",
+ "proof": {
+  "positive": "baseline in place -> exit 0",
+  "negative": "cross-aggregator removed from baseline -> exit 1 with page=SILENT_FAILURE index=GREEN_VERIFIED"
+ },
+ "not_done": "drift is gated, not resolved - rebuilding data/workflows.json would publish the 10 unverified promotions; reverting INDEX.json is the alternative; same owner decision as the 11 review contradictions",
+ "rule": "every surface that renders a number must be gated against the source of that number - and a summary must report the baselined count, never print 'agree' over known disagreements"
+}
