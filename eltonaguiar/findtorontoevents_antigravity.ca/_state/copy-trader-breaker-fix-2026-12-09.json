@@ -51,5 +51,29 @@
   ]
  },
  "what_the_next_run_must_show": "either an '[INFO] Source ... cooldown elapsed, retrying' line, or a 'Sources used:' list longer than 'okx' - this run predates 20f92d7bc03a",
- "updated_at": "2026-12-09T10:38:05Z"
+ "updated_at": "2026-12-09T11:14:56Z",
+ "validation": {
+  "status": "VALIDATED at message level",
+  "run": 48286534990,
+  "started": "2026-12-09T10:58:07Z",
+  "commit_landed": "2026-12-09T10:37Z (20f92d7bc03a) - this run is the first copy-trader run after it",
+  "before": [
+   "[1/20] BTC  [WARN] Source 'binance' disabled after 3 failures",
+   "[4/20] DOGE [WARN] Source 'binance_spot' disabled after 3 failures",
+   "[13/20] PEPE [WARN] Source 'coingecko' disabled after 3 failures",
+   "[17/20] NEAR [WARN] Source 'coingecko' disabled after 4 failures",
+   "[18/20] FIL  [WARN] Source 'coingecko' disabled after 5 failures"
+  ],
+  "after": [
+   "[1/20] BTC  [WARN] Source 'binance' disabled for 120s after 3 failures",
+   "[4/20] DOGE [WARN] Source 'binance_spot' disabled for 120s after 3 failures",
+   "[17/20] NEAR [WARN] Source 'coingecko' disabled for 120s after 3 failures"
+  ],
+  "what_changed_measurably": [
+   "the message states a duration ('disabled for 120s'), i.e. the cooldown path is live, not the latch",
+   "coingecko appears ONCE, not three times (the pre-fix run printed it at 13/20, 17/20 and 18/20 because the print sat inside the >= branch) - one warning per transition, as designed"
+  ],
+  "still_open": "the run was mid-flight at capture, so the end-of-scan 'Sources used:' line has not printed. The remaining question is whether a source is actually retried after 120 s and appears in that line; that needs the completed run.",
+  "honesty": "the coingecko trip moved from 13/20 to 17/20 between runs. That could be the retry/cooldown or just different upstream luck - not claimed as evidence."
+ }
 }
