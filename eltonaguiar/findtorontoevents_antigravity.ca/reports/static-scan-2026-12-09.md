@@ -1,58 +1,48 @@
-# Static rule scan - 2026-12-09
+# Static rule scan - 2026-12-09 (CORRECTED)
 
-Deterministic scan of **441 workflow files**. Every finding carries a file and line, so it can be checked
-without re-running anything. This exists because LLM review batches in this cycle returned structurally valid JSON
-with **empty `notes` on every row** and verdicts contradicted by the files they claimed to have read:
+This supersedes the first version of this report, which overstated three results. The rule engine was unchanged;
+the classification was wrong. Corrections are listed first because the previous numbers were merged and may have
+been quoted.
 
-| batch claimed | file reality |
-|---|---|
-| `PIN_FLOOR 0 - all actions/* usages are version-pinned` | 38 below-floor pins across 17 workflows |
-| `MISSING_GATE 0 - all || true patterns are intentional` | 285 swallowed git operations |
-| `CONCURRENCY 1` | 18 deploy workflows with cancel-in-progress: true |
+## What the first version got wrong
 
-## Totals
+| first version claimed | corrected | why |
+|---|---|---|
+| 38 below-floor pins, P1 | **0 active**, 38 in residue | every one sits in a `.yml.disabled` / retired / draft file;
+| | | the pin test globs `*.yml`, so it correctly never sees them |
+| 3 swallowed `git push` | **0 active** | two hits were *comments* describing the pattern that was removed;
+| | | the third is in a disabled file. The scanner now skips comment lines |
+| 285 swallowed git ops | 282, **270 active** | unchanged in substance, but the activeness split was missing |
 
-- FIX (has a P1): **37**
-- REVIEW (P2 only): **122**
-- OK: **282**
+## Current findings, split by whether the file actually runs
 
-| class | count | severity | meaning |
-|---|---|---|---|
-| SWALLOWED_STAGE | 282 | P2 | `git add ... || true` - a missing artifact cannot fail the job |
-| PIN_FLOOR | 38 | P1 | `actions/*@vN` below the fleet floor for that action |
-| CANCEL_DEPLOY | 18 | P1 | `cancel-in-progress: true` on a workflow that deploys/pushes |
-| SWALLOWED_PUSH | 3 | P1 | `git push ... || true` - a failed publish exits 0 |
-| NEVER_RAN | 12 | P2 | dispatch-only, no recorded run |
-| NO_PERMISSIONS | 4 | P2 | writes to the repo without a permissions block |
+| class | total | active | severity | meaning |
+|---|---|---|---|---|
+| SWALLOWED_STAGE | 282 | **270** | P2 | `git add … || true` - a missing artifact cannot fail the job |
+| CANCEL_DEPLOY | 18 | **18** | P1 | `cancel-in-progress: true` on a deploying workflow |
+| PIN_FLOOR | 38 | **0** | P2 | below-floor pin - residue only, nothing live |
+| NEVER_RAN | 12 | **1** | P2 | dispatch-only, no recorded run |
+| NO_PERMISSIONS | 4 | **4** | P2 | repo writes without a `permissions:` block |
+| SWALLOWED_PUSH | 1 | **0** | - | none live |
 
-## Pin floor is per action, not a blanket major
+## The one class that is genuinely active and P1: cancel-on-deploy
 
-`tests/test_action_pin_baseline.py` holds a `MIN_MAJOR` map. The floor for each action is therefore the highest
-major actually in use in this corpus, not a single number:
+18 active workflows set `cancel-in-progress: true` while their job set deploys or pushes. Observed impact is small
+but real - 9 cancelled runs across 4 workflows in the retained history:
 
 ```
-checkout            floor v7   418 at v7   19 at v6   <- 19 violations
-setup-python        floor v7   364 at v7   17 at v6   <- 17 violations
-upload-artifact     floor v6    65 at v6              <- correctly current
-download-artifact   floor v8     7 at v8
+audit-dashboard                    2 / 12
+deploy-riseoftheclaw               3 / 50
+torontoevent-deploy-riseoftheclaw  3 / 26
+fix-ghost-cards                    1 / 2
 ```
 
-Treating `v7` as universal would flag `upload-artifact@v6` (correct) as broken, which is the failure mode this
-scan was rebuilt to avoid.
+A cancellation during an FTP/rsync deploy can leave a half-published site, so the setting is worth flipping on
+those four even though the rate is low.
 
-## The three swallowed pushes (highest value)
+## Reading this correctly
 
-- `auto-retire-daily:80` - # 2026-06-21: was `git push ... || true` — a bare silent mask (the exact
-- `mysql-q001-sync:65` - git push origin main || echo "Push failed — report is local"
-- `strategy-tribunal:64` - # A naive `git push || echo skip` was losing to the high-frequency
-
-## Method
-
-Rules are grep-level: `|| true` on a git add/push, pin major vs the per-action floor,
-`cancel-in-progress` in a workflow matching ftp/rsync/scp/lftp, `timeout-minutes` vs the last run's `duration_s`
-from `meta.json`, dispatch-only with no `last_completed_run`, and commit/push without a `permissions:` block.
-No network, no API, ~1s for the whole corpus.
-
-A rule scan is not a review: it proves a pattern is present, not that it is wrong. `git add ... || true` is a
-legitimate idiom when the artifact is optional, which is why it is P2 and the push variant is P1.
+A rule scan proves a pattern is present, not that it is harmful. The activeness column matters more than the
+severity: 38 pins and 12 never-ran files look alarming until you see that 37 of them are residue that no runner
+will ever load. Quote the **active** column, never the total.
 
