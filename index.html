@@ -414,14 +414,14 @@
 <!-- ============== SCHEDULED FLEET: LIVE API + LOG VERDICTS ============== -->
 <section id="schedlog">
   <h2>Scheduled fleet — live API + per-run log verdicts <span class="small" style="font-weight:400">— 2026-12-09 12:45Z</span></h2>
-  <p class="small">Every <strong>active</strong> workflow that carries a <code>cron</code>, resolved from <code>actions/runs?event=schedule&amp;branch=main</code>, then <strong>its latest run log downloaded and read</strong> (not just its conclusion). A green conclusion with <code>##[error]</code> or a traceback in the log is counted as <em>green with errors</em>: the run succeeded and the defect still happened. Rows whose log came back under 1.2&nbsp;KB are marked <em>no log content</em> — the run is green, but nothing in the log proves work was done, so they stay on the follow-up list rather than being called clean.</p>
+  <p class="small">Counts come from a real YAML parse of each workflow's <code>on.schedule</code> (PyYAML, not a regex — a comment that mentions "cron" is not a schedule). Every <strong>active</strong> workflow that carries a <code>cron</code>, resolved from <code>actions/runs?event=schedule&amp;branch=main</code>, then <strong>its latest run log downloaded and read</strong> (not just its conclusion). A green conclusion with <code>##[error]</code> or a traceback in the log is counted as <em>green with errors</em>: the run succeeded and the defect still happened. Rows whose log came back under 1.2&nbsp;KB are marked <em>no log content</em> — the run is green, but nothing in the log proves work was done, so they stay on the follow-up list rather than being called clean.</p>
 
   <div class="grid">
     <div class="card"><div class="k">Scheduled (cron) workflows</div><div class="v" id="sl-total">—</div><div class="n"><span id="sl-active">—</span> active · rest disabled</div></div>
     <div class="card"><div class="k">Green, log shows work</div><div class="v ok" id="sl-green">—</div><div class="n">&gt; 1.2 KB of log, no error line</div></div>
     <div class="card"><div class="k">Green with errors in log</div><div class="v bad" id="sl-err">—</div><div class="n">conclusion success, defect still logged</div></div>
     <div class="card"><div class="k">Failed last main run</div><div class="v bad" id="sl-fail">—</div><div class="n">log read for each one</div></div>
-    <div class="card"><div class="k">No log content</div><div class="v warn" id="sl-nolog">—</div><div class="n">green but nothing to read — follow-up</div></div>
+    <div class="card"><div class="k">In flight</div><div class="v mut" id="sl-flight">—</div><div class="n">running at read time; no verdict yet</div></div>
     <div class="card"><div class="k">Never ran on main</div><div class="v warn" id="sl-never">—</div><div class="n">cron present, no scheduled run on main</div></div>
   </div>
 
@@ -433,7 +433,6 @@
       <option value="">All classes</option>
       <option value="FAILED">Failed</option>
       <option value="GREEN_WITH_ERRORS">Green with errors</option>
-      <option value="NO_LOG_CONTENT">No log content</option>
       <option value="NEVER_RAN_ON_MAIN_SCHEDULE">Never ran on main</option>
       <option value="IN_FLIGHT">In flight</option>
       <option value="GREEN">Green</option>
@@ -1068,7 +1067,7 @@ fetch('data/scheduled_log_review.json').then(r=>r.ok?r.json():null).then(j=>{
   set('sl-total', j.total);
   set('sl-active', rows.filter(r=>r.state==='active').length);
   set('sl-green', c.GREEN||0); set('sl-err', c.GREEN_WITH_ERRORS||0);
-  set('sl-fail', c.FAILED||0); set('sl-nolog', c.NO_LOG_CONTENT||0);
+  set('sl-fail', c.FAILED||0); set('sl-flight', c.IN_FLIGHT||0);
   set('sl-never', c.NEVER_RAN_ON_MAIN_SCHEDULE||0);
   const bad = rows.filter(r=>r.class==='FAILED'||r.class==='GREEN_WITH_ERRORS');
   document.getElementById('sl-note').innerHTML =

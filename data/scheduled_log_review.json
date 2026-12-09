@@ -1,17 +1,16 @@
 {
- "schema": "scheduled-log-review/v1",
- "as_of": "2026-12-09T12:45Z",
- "source": "actions/runs?event=schedule&branch=main + per-workflow logs",
+ "schema": "scheduled-log-review/v2",
+ "as_of": "2026-12-09T13:20Z",
+ "source": "PyYAML parse of every workflow's on.schedule + actions/runs?event=schedule&branch=main + per-run logs (gh run view --log)",
  "counts": {
   "IN_FLIGHT": 16,
-  "NEVER_RAN_ON_MAIN_SCHEDULE": 4,
-  "NO_LOG_CONTENT": 129,
-  "GREEN": 176,
-  "DISABLED": 12,
-  "FAILED": 4,
-  "GREEN_WITH_ERRORS": 4
+  "GREEN_WITH_ERRORS": 8,
+  "GREEN": 301,
+  "DISABLED": 4,
+  "NEVER_RAN_ON_MAIN_SCHEDULE": 2,
+  "FAILED": 4
  },
- "total": 345,
+ "total": 335,
  "rows": [
   {
    "slug": "2hour_challenge",
@@ -30,16 +29,6 @@
    "log": null
   },
   {
-   "slug": "_schedule-fields",
-   "path": ".github/workflows/_schedule-fields.yml",
-   "name": "_schedule-fields (reusable)",
-   "state": "active",
-   "crons": [],
-   "class": "NEVER_RAN_ON_MAIN_SCHEDULE",
-   "last_run": null,
-   "log": null
-  },
-  {
    "slug": "ab_analysis",
    "path": ".github/workflows/ab_analysis.yml",
    "name": "A/B Analysis + Zero-PnL Audit",
@@ -47,16 +36,18 @@
    "crons": [
     "16 5 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN_WITH_ERRORS",
    "last_run": {
     "id": 48235971526,
     "utc": "2026-12-09T05:26:02Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
-    "errors": []
+    "bytes": 66917,
+    "lines": 596,
+    "errors": [
+     "Traceback (most recent call last):"
+    ]
    }
   },
   {
@@ -67,15 +58,15 @@
    "crons": [
     "11 13 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48068495132,
     "utc": "2026-12-08T13:17:13Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 128973,
+    "lines": 938,
     "errors": []
    }
   },
@@ -127,15 +118,15 @@
    "crons": [
     "50 4 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48231982553,
     "utc": "2026-12-09T04:54:31Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 157304,
+    "lines": 1157,
     "errors": []
    }
   },
@@ -147,15 +138,15 @@
    "crons": [
     "56 22 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48181795771,
     "utc": "2026-12-08T22:57:22Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 90387,
+    "lines": 717,
     "errors": []
    }
   },
@@ -179,29 +170,17 @@
    "crons": [
     "41 23 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48189462274,
     "utc": "2026-12-08T23:43:52Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 527,
-    "lines": 1,
+    "bytes": 509039,
+    "lines": 4794,
     "errors": []
    }
-  },
-  {
-   "slug": "algorithm-competition-refresh",
-   "path": ".github/workflows/algorithm-competition-refresh.yml",
-   "name": "Algorithm Competition Refresh",
-   "state": "disabled_manually",
-   "crons": [
-    "41 10 * * 0"
-   ],
-   "class": "DISABLED",
-   "last_run": null,
-   "log": null
   },
   {
    "slug": "alpha-engine-daily-picks",
@@ -212,15 +191,15 @@
     "14 22 * * 1-5",
     "14 5 * * 0"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48174734009,
     "utc": "2026-12-08T22:17:23Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 152166,
+    "lines": 1261,
     "errors": []
    }
   },
@@ -284,15 +263,15 @@
    "crons": [
     "54 22 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48181497298,
     "utc": "2026-12-08T22:55:34Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 52775,
+    "lines": 447,
     "errors": []
    }
   },
@@ -384,15 +363,15 @@
    "crons": [
     "20 6 * * 1"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47766413831,
     "utc": "2026-12-07T06:46:16Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 60422,
+    "lines": 519,
     "errors": []
    }
   },
@@ -419,18 +398,17 @@
    "name": "anti-overfit-gate",
    "state": "active",
    "crons": [
-    "a PR that touches the validation or",
     "41 5 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48238620926,
     "utc": "2026-12-09T05:46:53Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 38965,
+    "lines": 396,
     "errors": []
    }
   },
@@ -442,15 +420,15 @@
    "crons": [
     "15 13 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48069154186,
     "utc": "2026-12-08T13:20:54Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 527,
-    "lines": 1,
+    "bytes": 33045,
+    "lines": 317,
     "errors": []
    }
   },
@@ -499,15 +477,15 @@
    "crons": [
     "42 */6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48247732745,
     "utc": "2026-12-09T06:56:14Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 504,
-    "lines": 1,
+    "bytes": 54250,
+    "lines": 535,
     "errors": []
    }
   },
@@ -599,15 +577,15 @@
    "crons": [
     "41 5 * * 1"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47758436650,
     "utc": "2026-12-07T05:43:44Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 37499,
+    "lines": 360,
     "errors": []
    }
   },
@@ -619,15 +597,15 @@
    "crons": [
     "20 5,17 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48236393029,
     "utc": "2026-12-09T05:29:26Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 42843,
+    "lines": 425,
     "errors": []
    }
   },
@@ -776,15 +754,15 @@
    "crons": [
     "34 4 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48230600811,
     "utc": "2026-12-09T04:43:17Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 40319,
+    "lines": 385,
     "errors": []
    }
   },
@@ -798,15 +776,15 @@
     "54 14,16,18,20 * * 1-5",
     "54 */4 * * 0,6"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48248348787,
     "utc": "2026-12-09T07:00:43Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 504,
-    "lines": 1,
+    "bytes": 131454,
+    "lines": 1180,
     "errors": []
    }
   },
@@ -818,15 +796,15 @@
    "crons": [
     "3 5 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48234733407,
     "utc": "2026-12-09T05:16:17Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 59019,
+    "lines": 616,
     "errors": []
    }
   },
@@ -870,15 +848,15 @@
    "crons": [
     "10 6 1 * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 46591557410,
     "utc": "2026-12-01T06:34:56Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 39425,
+    "lines": 392,
     "errors": []
    }
   },
@@ -890,15 +868,15 @@
    "crons": [
     "18 4 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48228893278,
     "utc": "2026-12-09T04:29:45Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 110041,
+    "lines": 838,
     "errors": []
    }
   },
@@ -910,15 +888,15 @@
    "crons": [
     "1 14 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48077264176,
     "utc": "2026-12-08T14:05:06Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 527,
-    "lines": 1,
+    "bytes": 70997,
+    "lines": 639,
     "errors": []
    }
   },
@@ -930,15 +908,15 @@
    "crons": [
     "19 6 * * 0"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47618362785,
     "utc": "2026-12-06T06:31:46Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 134863,
+    "lines": 996,
     "errors": []
    }
   },
@@ -970,15 +948,15 @@
    "crons": [
     "24 4 * * 0"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47608382340,
     "utc": "2026-12-06T04:28:25Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 43912,
+    "lines": 448,
     "errors": []
    }
   },
@@ -990,15 +968,15 @@
    "crons": [
     "33 */6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48246831223,
     "utc": "2026-12-09T06:49:41Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 44477,
+    "lines": 400,
     "errors": []
    }
   },
@@ -1010,15 +988,15 @@
    "crons": [
     "35 12 * * 6"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47520692610,
     "utc": "2026-12-05T12:38:01Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 26510,
+    "lines": 264,
     "errors": []
    }
   },
@@ -1346,15 +1324,15 @@
    "crons": [
     "42 0,6,12,18 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48247584138,
     "utc": "2026-12-09T06:55:09Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 527,
-    "lines": 1,
+    "bytes": 49040,
+    "lines": 415,
     "errors": []
    }
   },
@@ -1386,15 +1364,15 @@
    "crons": [
     "7 6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48243887877,
     "utc": "2026-12-09T06:27:29Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 38700,
+    "lines": 319,
     "errors": []
    }
   },
@@ -1500,7 +1478,6 @@
    "name": "Crypto Winner Scanner  Auto Scan",
    "state": "active",
    "crons": [
-    "*/15 * * * *",
     "2 */6 * * *",
     "2 3 * * 0"
    ],
@@ -1544,15 +1521,15 @@
    "crons": [
     "1 23 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48183150280,
     "utc": "2026-12-08T23:05:19Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 8257,
+    "lines": 91,
     "errors": []
    }
   },
@@ -1565,15 +1542,15 @@
     "2 22 * * 1-5",
     "2 5 * * 1"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48173484452,
     "utc": "2026-12-08T22:10:41Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 11398,
+    "lines": 115,
     "errors": []
    }
   },
@@ -1645,15 +1622,15 @@
    "crons": [
     "10 0 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48197485753,
     "utc": "2026-12-09T00:36:09Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 53391,
+    "lines": 485,
     "errors": []
    }
   },
@@ -1725,15 +1702,15 @@
    "crons": [
     "32 4 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48230581157,
     "utc": "2026-12-09T04:43:07Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 73205,
+    "lines": 574,
     "errors": []
    }
   },
@@ -1806,15 +1783,15 @@
     "41 14 * * 1",
     "41 14 1 * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47844994805,
     "utc": "2026-12-07T14:41:58Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 21973,
+    "lines": 228,
     "errors": []
    }
   },
@@ -1826,15 +1803,15 @@
    "crons": [
     "47 6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48248108284,
     "utc": "2026-12-09T06:59:03Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 504,
-    "lines": 1,
+    "bytes": 32820,
+    "lines": 311,
     "errors": []
    }
   },
@@ -1933,7 +1910,7 @@
     "conclusion": "failure"
    },
    "log": null,
-   "defect": "TypeError: '>' not supported between instances of 'NoneType' and 'int' (Traceback in run 48235246880)"
+   "defect": "TypeError: '>' not supported between instances of 'NoneType' and 'int'"
   },
   {
    "slug": "dna_strategy_pipeline",
@@ -1959,15 +1936,15 @@
    "crons": [
     "54 13 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48075614417,
     "utc": "2026-12-08T13:56:20Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 59559,
+    "lines": 479,
     "errors": []
    }
   },
@@ -2035,15 +2012,15 @@
    "crons": [
     "18 1 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48204312816,
     "utc": "2026-12-09T01:22:42Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 37940,
+    "lines": 364,
     "errors": []
    }
   },
@@ -2055,15 +2032,15 @@
    "crons": [
     "29 0 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48198968784,
     "utc": "2026-12-09T00:46:10Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 116790,
+    "lines": 899,
     "errors": []
    }
   },
@@ -2116,15 +2093,15 @@
    "crons": [
     "47 5 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48239044536,
     "utc": "2026-12-09T05:50:15Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 33447,
+    "lines": 332,
     "errors": []
    }
   },
@@ -2137,15 +2114,15 @@
     "14 13 * * 1-5",
     "14 21 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48163557291,
     "utc": "2026-12-08T21:17:50Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 64646,
+    "lines": 527,
     "errors": []
    }
   },
@@ -2157,15 +2134,15 @@
    "crons": [
     "22 14 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48081775779,
     "utc": "2026-12-08T14:28:16Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 56285,
+    "lines": 520,
     "errors": []
    }
   },
@@ -2178,15 +2155,15 @@
     "29 13 * * 1-5",
     "29 14 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48083053019,
     "utc": "2026-12-08T14:34:40Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 145723,
+    "lines": 1211,
     "errors": []
    }
   },
@@ -2198,15 +2175,15 @@
    "crons": [
     "43 5 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48238645740,
     "utc": "2026-12-09T05:47:04Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 36065,
+    "lines": 352,
     "errors": []
    }
   },
@@ -2218,29 +2195,17 @@
    "crons": [
     "40 22 * * 2-6"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48179345675,
     "utc": "2026-12-08T22:43:05Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 48378,
+    "lines": 448,
     "errors": []
    }
-  },
-  {
-   "slug": "fast-stocks-competition",
-   "path": ".github/workflows/fast-stocks-competition.yml",
-   "name": "Fast Stocks Competition  High Frequency Scanner",
-   "state": "disabled_manually",
-   "crons": [
-    "0 14,18 * * 1-5"
-   ],
-   "class": "DISABLED",
-   "last_run": null,
-   "log": null
   },
   {
    "slug": "fc-crypto-pro",
@@ -2292,15 +2257,15 @@
    "crons": [
     "23 6 * * 1"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47766421999,
     "utc": "2026-12-07T06:46:19Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 48588,
+    "lines": 432,
     "errors": []
    }
   },
@@ -2412,15 +2377,15 @@
    "crons": [
     "37 5 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48238109281,
     "utc": "2026-12-09T05:42:54Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 55317,
+    "lines": 491,
     "errors": []
    }
   },
@@ -2432,15 +2397,15 @@
    "crons": [
     "41 */6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48247582570,
     "utc": "2026-12-09T06:55:08Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 63242,
+    "lines": 677,
     "errors": []
    }
   },
@@ -2472,15 +2437,15 @@
    "crons": [
     "43 */6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48247677722,
     "utc": "2026-12-09T06:55:49Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 526,
-    "lines": 1,
+    "bytes": 34862,
+    "lines": 327,
     "errors": []
    }
   },
@@ -2584,15 +2549,15 @@
    "crons": [
     "42 0 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48200171864,
     "utc": "2026-12-09T00:54:21Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 35329,
+    "lines": 337,
     "errors": []
    }
   },
@@ -2606,15 +2571,15 @@
     "59 22 * * 1-5",
     "59 22 * * 0"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48182207795,
     "utc": "2026-12-08T22:59:57Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 58598,
+    "lines": 514,
     "errors": []
    }
   },
@@ -2626,17 +2591,20 @@
    "crons": [
     "48 13 * * 1-5",
     "56 13 * * 1-5",
-    "52 14 * * 1-5"
+    "52 14 * * 1-5",
+    "57 14 * * 1-5",
+    "54 15 * * 1-5",
+    "58 15 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48100804769,
     "utc": "2026-12-08T16:01:51Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 39000,
+    "lines": 380,
     "errors": []
    }
   },
@@ -2668,15 +2636,15 @@
    "crons": [
     "2 5 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48233984414,
     "utc": "2026-12-09T05:10:30Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 30846,
+    "lines": 309,
     "errors": []
    }
   },
@@ -2704,15 +2672,15 @@
    "crons": [
     "45 6 * * 0"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47619831989,
     "utc": "2026-12-06T06:49:32Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 65650,
+    "lines": 604,
     "errors": []
    }
   },
@@ -2847,15 +2815,15 @@
    "crons": [
     "9 5 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48235175214,
     "utc": "2026-12-09T05:19:49Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 26008,
+    "lines": 260,
     "errors": []
    }
   },
@@ -2867,15 +2835,15 @@
    "crons": [
     "50 */6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48248163958,
     "utc": "2026-12-09T06:59:28Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 504,
-    "lines": 1,
+    "bytes": 45938,
+    "lines": 401,
     "errors": []
    }
   },
@@ -2887,15 +2855,15 @@
    "crons": [
     "17 6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48244800260,
     "utc": "2026-12-09T06:34:24Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 35559,
+    "lines": 352,
     "errors": []
    }
   },
@@ -2969,15 +2937,15 @@
    "crons": [
     "28 14 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48082785215,
     "utc": "2026-12-08T14:33:18Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 154911,
+    "lines": 1094,
     "errors": []
    }
   },
@@ -3009,15 +2977,15 @@
    "crons": [
     "9 6 * * 1"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47764827921,
     "utc": "2026-12-07T06:34:24Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 71053,
+    "lines": 669,
     "errors": []
    }
   },
@@ -3029,15 +2997,15 @@
    "crons": [
     "25 14 1 * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 46668893278,
     "utc": "2026-12-01T14:34:12Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 526,
-    "lines": 1,
+    "bytes": 47089,
+    "lines": 416,
     "errors": []
    }
   },
@@ -3056,7 +3024,7 @@
     "conclusion": "failure"
    },
    "log": null,
-   "defect": "[hc-parity] picks=3500 divergent=1 -> exit code 1 (gate fails on a single divergence)"
+   "defect": "[hc-parity] picks=3500 divergent=1 -> exit code 1"
   },
   {
    "slug": "hierarchical-bayes",
@@ -3066,15 +3034,15 @@
    "crons": [
     "19 2 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48213306927,
     "utc": "2026-12-09T02:28:02Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 52599,
+    "lines": 449,
     "errors": []
    }
   },
@@ -3126,15 +3094,15 @@
    "crons": [
     "49 */12 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48200433633,
     "utc": "2026-12-09T00:56:07Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 71968,
+    "lines": 657,
     "errors": []
    }
   },
@@ -3186,15 +3154,15 @@
    "crons": [
     "27 5 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48237193382,
     "utc": "2026-12-09T05:35:36Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 40552,
+    "lines": 403,
     "errors": []
    }
   },
@@ -3206,15 +3174,15 @@
    "crons": [
     "2 13 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48066859280,
     "utc": "2026-12-08T13:08:08Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 34358,
+    "lines": 348,
     "errors": []
    }
   },
@@ -3226,15 +3194,15 @@
    "crons": [
     "51 4 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48232055297,
     "utc": "2026-12-09T04:55:07Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 49728,
+    "lines": 450,
     "errors": []
    }
   },
@@ -3246,15 +3214,15 @@
    "crons": [
     "51 6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48248174719,
     "utc": "2026-12-09T06:59:33Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 504,
-    "lines": 1,
+    "bytes": 74009,
+    "lines": 711,
     "errors": []
    }
   },
@@ -3286,15 +3254,15 @@
    "crons": [
     "47 3 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48224265013,
     "utc": "2026-12-09T03:53:20Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 314367,
+    "lines": 3568,
     "errors": []
    }
   },
@@ -3306,15 +3274,15 @@
    "crons": [
     "59 11 * * 1"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47817207793,
     "utc": "2026-12-07T12:09:48Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 526,
-    "lines": 1,
+    "bytes": 71381,
+    "lines": 555,
     "errors": []
    }
   },
@@ -3530,15 +3498,15 @@
    "crons": [
     "19 23 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48186290771,
     "utc": "2026-12-08T23:23:56Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 60874,
+    "lines": 520,
     "errors": []
    }
   },
@@ -3570,7 +3538,8 @@
    "crons": [
     "11 * * * *",
     "2 */4 * * *",
-    "43 3 * * *"
+    "43 3 * * *",
+    "47 0 * * 0"
    ],
    "class": "GREEN",
    "last_run": {
@@ -3663,15 +3632,15 @@
    "crons": [
     "33 2 * * 0"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47599266309,
     "utc": "2026-12-06T02:38:32Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 63903,
+    "lines": 589,
     "errors": []
    }
   },
@@ -3857,15 +3826,15 @@
    "crons": [
     "41 19 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48145297760,
     "utc": "2026-12-08T19:42:52Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 388467,
+    "lines": 2155,
     "errors": []
    }
   },
@@ -3897,15 +3866,15 @@
    "crons": [
     "35 */6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48247214910,
     "utc": "2026-12-09T06:52:29Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 143554,
+    "lines": 1093,
     "errors": []
    }
   },
@@ -3917,15 +3886,15 @@
    "crons": [
     "51 4 1 * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 46579478199,
     "utc": "2026-12-01T04:57:37Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 495496,
+    "lines": 4282,
     "errors": []
    }
   },
@@ -3937,15 +3906,15 @@
    "crons": [
     "35 13 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48072341550,
     "utc": "2026-12-08T13:38:24Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 35056,
+    "lines": 313,
     "errors": []
    }
   },
@@ -3977,15 +3946,15 @@
    "crons": [
     "26 1 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48204853860,
     "utc": "2026-12-09T01:26:29Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 38907,
+    "lines": 394,
     "errors": []
    }
   },
@@ -4077,16 +4046,18 @@
    "crons": [
     "34 7 1 * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN_WITH_ERRORS",
    "last_run": {
     "id": 46601399642,
     "utc": "2026-12-01T07:48:25Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
-    "errors": []
+    "bytes": 40283,
+    "lines": 350,
+    "errors": [
+     "Traceback (most recent call last):"
+    ]
    }
   },
   {
@@ -4097,15 +4068,15 @@
    "crons": [
     "54 6 1 * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 46595792290,
     "utc": "2026-12-01T07:07:14Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 45827,
+    "lines": 425,
     "errors": []
    }
   },
@@ -4139,15 +4110,15 @@
    "crons": [
     "13 6 * * 1"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47765094555,
     "utc": "2026-12-07T06:36:23Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 41551,
+    "lines": 408,
     "errors": []
    }
   },
@@ -4179,15 +4150,15 @@
    "crons": [
     "13 5 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48235504304,
     "utc": "2026-12-09T05:22:19Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 29176,
+    "lines": 282,
     "errors": []
    }
   },
@@ -4199,15 +4170,15 @@
    "crons": [
     "25 4 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48229697398,
     "utc": "2026-12-09T04:36:03Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 183678,
+    "lines": 1257,
     "errors": []
    }
   },
@@ -4239,15 +4210,15 @@
    "crons": [
     "3 15 * * 1,4"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47851454656,
     "utc": "2026-12-07T15:13:46Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 31521,
+    "lines": 296,
     "errors": []
    }
   },
@@ -4259,7 +4230,8 @@
    "crons": [
     "1 13 * * 1-5",
     "14 19 * * 1-5",
-    "14 1 * * 1-5"
+    "14 1 * * 1-5",
+    "14 7 * * 1-5"
    ],
    "class": "GREEN",
    "last_run": {
@@ -4319,8 +4291,7 @@
    "name": "Operator Review \u2014 Manual Candidates daily snapshot",
    "state": "active",
    "crons": [
-    "19 7 * * *",
-    "30 7 * * * (UTC)"
+    "19 7 * * *"
    ],
    "class": "GREEN",
    "last_run": {
@@ -4362,15 +4333,15 @@
    "crons": [
     "3 3 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48220093789,
     "utc": "2026-12-09T03:20:14Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 68985,
+    "lines": 649,
     "errors": []
    }
   },
@@ -4402,15 +4373,15 @@
    "crons": [
     "55 2 * * 6"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47470436966,
     "utc": "2026-12-05T02:56:37Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 56059,
+    "lines": 505,
     "errors": []
    }
   },
@@ -4422,15 +4393,15 @@
    "crons": [
     "31 13 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48072083602,
     "utc": "2026-12-08T13:36:58Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 527,
-    "lines": 1,
+    "bytes": 42097,
+    "lines": 379,
     "errors": []
    }
   },
@@ -4462,15 +4433,15 @@
    "crons": [
     "11 22 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48174052135,
     "utc": "2026-12-08T22:13:41Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 202761,
+    "lines": 1167,
     "errors": []
    }
   },
@@ -4482,15 +4453,15 @@
    "crons": [
     "18 6 * * 1"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47766262727,
     "utc": "2026-12-07T06:45:11Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 527,
-    "lines": 1,
+    "bytes": 129117,
+    "lines": 1007,
     "errors": []
    }
   },
@@ -4502,15 +4473,15 @@
    "crons": [
     "34 14 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48083820849,
     "utc": "2026-12-08T14:38:30Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 527,
-    "lines": 1,
+    "bytes": 55630,
+    "lines": 457,
     "errors": []
    }
   },
@@ -4542,15 +4513,15 @@
    "crons": [
     "22 13 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48070233323,
     "utc": "2026-12-08T13:26:49Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 33042,
+    "lines": 323,
     "errors": []
    }
   },
@@ -4562,15 +4533,15 @@
    "crons": [
     "36 4 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48230830162,
     "utc": "2026-12-09T04:45:07Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 72871,
+    "lines": 683,
     "errors": []
    }
   },
@@ -4650,15 +4621,15 @@
    "crons": [
     "1 5 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48234366438,
     "utc": "2026-12-09T05:13:30Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 33361,
+    "lines": 336,
     "errors": []
    }
   },
@@ -4670,15 +4641,15 @@
    "crons": [
     "20 22 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48175668034,
     "utc": "2026-12-08T22:22:31Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 527,
-    "lines": 1,
+    "bytes": 61477,
+    "lines": 506,
     "errors": []
    }
   },
@@ -4710,15 +4681,15 @@
    "crons": [
     "7 21 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48162490043,
     "utc": "2026-12-08T21:12:16Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 527,
-    "lines": 1,
+    "bytes": 39731,
+    "lines": 368,
     "errors": []
    }
   },
@@ -4870,15 +4841,15 @@
    "crons": [
     "7 3 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48220139839,
     "utc": "2026-12-09T03:20:34Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 31555,
+    "lines": 316,
     "errors": []
    }
   },
@@ -4930,15 +4901,15 @@
    "crons": [
     "40 6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48247567271,
     "utc": "2026-12-09T06:55:02Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 47929,
+    "lines": 484,
     "errors": []
    }
   },
@@ -5030,15 +5001,15 @@
    "crons": [
     "39 2 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48215400315,
     "utc": "2026-12-09T02:43:49Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 18773,
+    "lines": 191,
     "errors": []
    }
   },
@@ -5050,16 +5021,18 @@
    "crons": [
     "44 */6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN_WITH_ERRORS",
    "last_run": {
     "id": 48247785972,
     "utc": "2026-12-09T06:56:37Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 504,
-    "lines": 1,
-    "errors": []
+    "bytes": 38558,
+    "lines": 380,
+    "errors": [
+     "##[error]Process completed with exit code 1."
+    ]
    }
   },
   {
@@ -5071,15 +5044,15 @@
     "30 20 * * 1-5",
     "43 14 * * 0"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48155285813,
     "utc": "2026-12-08T20:34:20Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 64013,
+    "lines": 611,
     "errors": []
    }
   },
@@ -5111,15 +5084,15 @@
    "crons": [
     "29 6 * * 6"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47489801687,
     "utc": "2026-12-05T06:36:27Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 102735,
+    "lines": 902,
     "errors": []
    }
   },
@@ -5131,15 +5104,15 @@
    "crons": [
     "39 3 * * 0"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47604582637,
     "utc": "2026-12-06T03:42:05Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 74474,
+    "lines": 673,
     "errors": []
    }
   },
@@ -5151,15 +5124,15 @@
    "crons": [
     "41 */12 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48200043614,
     "utc": "2026-12-09T00:53:29Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 42985,
+    "lines": 427,
     "errors": []
    }
   },
@@ -5191,15 +5164,15 @@
    "crons": [
     "40 3 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48223507758,
     "utc": "2026-12-09T03:47:15Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 527,
-    "lines": 1,
+    "bytes": 29957,
+    "lines": 281,
     "errors": []
    }
   },
@@ -5232,15 +5205,15 @@
     "58 4 * * *",
     "58 3 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48233234297,
     "utc": "2026-12-09T05:04:36Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 270434,
+    "lines": 2788,
     "errors": []
    }
   },
@@ -5253,15 +5226,15 @@
     "6 13 * * 1-5",
     "6 6 * * 0"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48068142167,
     "utc": "2026-12-08T13:15:17Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 527,
-    "lines": 1,
+    "bytes": 11408,
+    "lines": 119,
     "errors": []
    }
   },
@@ -5291,18 +5264,17 @@
    "name": "Secret Rotation Reminder",
    "state": "active",
    "crons": [
-    "creates a GitHub Issue on the 1st of every month reminding",
     "6 9 1 * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 46615989161,
     "utc": "2026-12-01T09:23:36Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 32756,
+    "lines": 261,
     "errors": []
    }
   },
@@ -5314,15 +5286,15 @@
    "crons": [
     "41 4 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48231245240,
     "utc": "2026-12-09T04:48:28Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 131044,
+    "lines": 828,
     "errors": []
    }
   },
@@ -5386,15 +5358,15 @@
    "crons": [
     "33 4 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48230629190,
     "utc": "2026-12-09T04:43:30Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 42133,
+    "lines": 431,
     "errors": []
    }
   },
@@ -5508,15 +5480,15 @@
    "crons": [
     "29 23 * * 6"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47582996177,
     "utc": "2026-12-05T23:32:43Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 51246,
+    "lines": 416,
     "errors": []
    }
   },
@@ -5548,15 +5520,15 @@
    "crons": [
     "17 22 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48175495637,
     "utc": "2026-12-08T22:21:34Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 527,
-    "lines": 1,
+    "bytes": 42409,
+    "lines": 467,
     "errors": []
    }
   },
@@ -5682,66 +5654,6 @@
    }
   },
   {
-   "slug": "sports-betting-refresh",
-   "path": ".github/workflows/sports-betting-refresh.yml",
-   "name": "Sports Betting  Odds Refresh & Auto-Settle",
-   "state": "disabled_manually",
-   "crons": [
-    "59 15,18,21,0,3 * * *"
-   ],
-   "class": "DISABLED",
-   "last_run": null,
-   "log": null
-  },
-  {
-   "slug": "sports-data-snapshots",
-   "path": ".github/workflows/sports-data-snapshots.yml",
-   "name": "Sports data snapshots",
-   "state": "disabled_manually",
-   "crons": [
-    "59,14,29,44 * * * *"
-   ],
-   "class": "DISABLED",
-   "last_run": null,
-   "log": null
-  },
-  {
-   "slug": "sports-forensics-weekly",
-   "path": ".github/workflows/sports-forensics-weekly.yml",
-   "name": "Sports Forensics Weekly",
-   "state": "disabled_manually",
-   "crons": [
-    "19 6 * * 1"
-   ],
-   "class": "DISABLED",
-   "last_run": null,
-   "log": null
-  },
-  {
-   "slug": "sports-prediction-market-sync",
-   "path": ".github/workflows/sports-prediction-market-sync.yml",
-   "name": "Sports Prediction Market Sync",
-   "state": "disabled_manually",
-   "crons": [
-    "38 14,20 * * *"
-   ],
-   "class": "DISABLED",
-   "last_run": null,
-   "log": null
-  },
-  {
-   "slug": "sports-smoke-and-e2e",
-   "path": ".github/workflows/sports-smoke-and-e2e.yml",
-   "name": "Sports endpoint smoke + Playwright",
-   "state": "disabled_manually",
-   "crons": [
-    "37 * * * *"
-   ],
-   "class": "DISABLED",
-   "last_run": null,
-   "log": null
-  },
-  {
    "slug": "spy-data-refresh",
    "path": ".github/workflows/spy-data-refresh.yml",
    "name": "SPY 20d Return Refresh",
@@ -5749,15 +5661,15 @@
    "crons": [
     "43 6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48247684304,
     "utc": "2026-12-09T06:55:52Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 502,
-    "lines": 1,
+    "bytes": 41121,
+    "lines": 386,
     "errors": []
    }
   },
@@ -5769,15 +5681,15 @@
    "crons": [
     "31 6 * * 1"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47767203345,
     "utc": "2026-12-07T06:52:07Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 10151,
+    "lines": 184,
     "errors": []
    }
   },
@@ -5789,15 +5701,15 @@
    "crons": [
     "23 0 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48198692142,
     "utc": "2026-12-09T00:44:20Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 135850,
+    "lines": 958,
     "errors": []
    }
   },
@@ -5809,15 +5721,15 @@
    "crons": [
     "30 13 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48071740825,
     "utc": "2026-12-08T13:35:06Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 30145,
+    "lines": 298,
     "errors": []
    }
   },
@@ -5829,15 +5741,15 @@
    "crons": [
     "41 21 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48168721757,
     "utc": "2026-12-08T21:45:11Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 54231,
+    "lines": 552,
     "errors": []
    }
   },
@@ -5849,15 +5761,15 @@
    "crons": [
     "32 21 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48167206819,
     "utc": "2026-12-08T21:36:57Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 54523,
+    "lines": 587,
     "errors": []
    }
   },
@@ -5869,15 +5781,15 @@
    "crons": [
     "24 21 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48165250113,
     "utc": "2026-12-08T21:26:41Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 526,
-    "lines": 1,
+    "bytes": 39554,
+    "lines": 372,
     "errors": []
    }
   },
@@ -5889,15 +5801,15 @@
    "crons": [
     "14 13 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48068507310,
     "utc": "2026-12-08T13:17:17Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 109210,
+    "lines": 860,
     "errors": []
    }
   },
@@ -6021,15 +5933,15 @@
    "crons": [
     "3 13 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48069991033,
     "utc": "2026-12-08T13:25:29Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 35444,
+    "lines": 350,
     "errors": []
    }
   },
@@ -6041,15 +5953,15 @@
    "crons": [
     "53 14 * * 5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47359422876,
     "utc": "2026-12-04T14:57:14Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 37067,
+    "lines": 383,
     "errors": []
    }
   },
@@ -6081,15 +5993,15 @@
    "crons": [
     "12 4 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48228026559,
     "utc": "2026-12-09T04:22:45Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 30195,
+    "lines": 296,
     "errors": []
    }
   },
@@ -6101,15 +6013,15 @@
    "crons": [
     "48 3 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48224142044,
     "utc": "2026-12-09T03:52:19Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 142670,
+    "lines": 1141,
     "errors": []
    }
   },
@@ -6141,15 +6053,15 @@
    "crons": [
     "11 14 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48079703570,
     "utc": "2026-12-08T14:17:41Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 149671,
+    "lines": 1056,
     "errors": []
    }
   },
@@ -6181,15 +6093,15 @@
    "crons": [
     "42 3 * * 0"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47604729582,
     "utc": "2026-12-06T03:43:59Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 527,
-    "lines": 1,
+    "bytes": 271616,
+    "lines": 2419,
     "errors": []
    }
   },
@@ -6221,29 +6133,17 @@
    "crons": [
     "34,4 13-19 * * 1-5"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48143989333,
     "utc": "2026-12-08T19:36:07Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 33280,
+    "lines": 329,
     "errors": []
    }
-  },
-  {
-   "slug": "torontoevent-algorithm-refresh",
-   "path": ".github/workflows/torontoevent-algorithm-refresh.yml",
-   "name": "[torontoevent.net] Algorithm Competition Refresh",
-   "state": "disabled_manually",
-   "crons": [
-    "58 10 * * 0"
-   ],
-   "class": "DISABLED",
-   "last_run": null,
-   "log": null
   },
   {
    "slug": "torontoevent-backtest-and-deploy",
@@ -6255,15 +6155,15 @@
     "7-59/15 14-21 * * 1-5",
     "22 */4 * * 0,6"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48245801992,
     "utc": "2026-12-09T06:41:56Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 159178,
+    "lines": 1415,
     "errors": []
    }
   },
@@ -6357,7 +6257,8 @@
    "crons": [
     "43 13 * * 1-5",
     "43 19 * * 1-5",
-    "43 1 * * 1-5"
+    "43 1 * * 1-5",
+    "43 7 * * 1-5"
    ],
    "class": "GREEN",
    "last_run": {
@@ -6479,15 +6380,15 @@
    "crons": [
     "35 6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48246977165,
     "utc": "2026-12-09T06:50:43Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 44987,
+    "lines": 437,
     "errors": []
    }
   },
@@ -6499,15 +6400,15 @@
    "crons": [
     "35 7 1 */3 *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 36830228505,
     "utc": "2026-10-01T07:25:25Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 90335,
+    "lines": 683,
     "errors": []
    }
   },
@@ -6519,15 +6420,15 @@
    "crons": [
     "27 6 * * 1"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47766735411,
     "utc": "2026-12-07T06:48:41Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 165779,
+    "lines": 1151,
     "errors": []
    }
   },
@@ -6539,15 +6440,15 @@
    "crons": [
     "53 6 * * *"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 48248367885,
     "utc": "2026-12-09T07:00:50Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 509,
-    "lines": 1,
+    "bytes": 65267,
+    "lines": 636,
     "errors": []
    }
   },
@@ -6579,29 +6480,17 @@
    "crons": [
     "15 8 * * 0"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47627377988,
     "utc": "2026-12-06T08:20:33Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 65802,
+    "lines": 543,
     "errors": []
    }
-  },
-  {
-   "slug": "walkforward-gate",
-   "path": ".github/workflows/walkforward-gate.yml",
-   "name": "walkforward-gate",
-   "state": "active",
-   "crons": [
-    "informational (continue-on-error: true) so"
-   ],
-   "class": "NEVER_RAN_ON_MAIN_SCHEDULE",
-   "last_run": null,
-   "log": null
   },
   {
    "slug": "weekly-filter",
@@ -6611,15 +6500,15 @@
    "crons": [
     "1 6 * * 1"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47764312717,
     "utc": "2026-12-07T06:30:36Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 52034,
+    "lines": 446,
     "errors": []
    }
   },
@@ -6631,15 +6520,15 @@
    "crons": [
     "17 6 * * 1"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47765395069,
     "utc": "2026-12-07T06:38:43Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 54675,
+    "lines": 515,
     "errors": []
    }
   },
@@ -6651,15 +6540,15 @@
    "crons": [
     "11 0 * * 0"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47588823239,
     "utc": "2026-12-06T00:38:18Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 42621,
+    "lines": 403,
     "errors": []
    }
   },
@@ -6671,15 +6560,15 @@
    "crons": [
     "49 14 * * 1"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN",
    "last_run": {
     "id": 47846940429,
     "utc": "2026-12-07T14:51:44Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
+    "bytes": 37389,
+    "lines": 350,
     "errors": []
    }
   },
@@ -6756,16 +6645,19 @@
     "45 20 * * 1-5",
     "8 15 * * 0"
    ],
-   "class": "NO_LOG_CONTENT",
+   "class": "GREEN_WITH_ERRORS",
    "last_run": {
     "id": 48157445404,
     "utc": "2026-12-08T20:45:42Z",
     "conclusion": "success"
    },
    "log": {
-    "bytes": 528,
-    "lines": 1,
-    "errors": []
+    "bytes": 513010,
+    "lines": 3737,
+    "errors": [
+     "Traceback (most recent call last):",
+     "Traceback (most recent call last):"
+    ]
    }
   }
  ]
