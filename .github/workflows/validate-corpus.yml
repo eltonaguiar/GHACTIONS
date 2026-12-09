@@ -199,3 +199,14 @@ jobs:
         # corpus's own rubric. The claim understated the gap by roughly 5x, on the page whose stated
         # purpose is evidence. This step keeps the measured figures honest as documents are added.
         run: python3 tools/count_reviews.py --check
+      - name: Self-test (the page-literal check must reject a drifted number)
+        # The test lives in the tool, not in shell: a temp-copy + perturb + re-check that runs identically on
+        # Windows and Ubuntu, so it can be verified locally before it is trusted in CI.
+        run: python3 tools/bake_page_numbers.py --self-test
+
+      - name: Page literals (the no-JS fallback must equal the data)
+        # Why: the page derives its figures in JS and keeps static literals for no-JS readers. Machines do not
+        # run JS, so the crawler that feeds this project's own agent prompts was reading "873 logs - 0 YAML -
+        # 0 reviews" and "433 review documents, 3 quote a log line" long after those numbers changed. A stale
+        # fallback is worse than none, because nothing can tell it apart from current text.
+        run: python3 tools/bake_page_numbers.py --check
