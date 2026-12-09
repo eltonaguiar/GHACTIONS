@@ -211,7 +211,7 @@
   "Waste is failure_pct x minutes per workflow; ci-tests is 72.8% of it, not ~55%.",
   "A workflow can be the #2 cost centre while being 0% failure and Q4. Cost review must not depend on failure rate."
  ],
- "updated_at": "2026-12-09T10:05:55Z",
+ "updated_at": "2026-12-09T10:12:02Z",
  "queue_latency": {
   "definition": "queue latency = run.created_at -> job.started_at. It is NOT run duration: the API sets run_started_at at creation, so `updated_at - run_started_at` = queue + execution.",
   "measured_same_job_audit_dashboard_generate_and_deploy": [
@@ -253,5 +253,79 @@
   },
   "why_it_matters": "a job whose timeout-minutes starts at job start can sit 2.5 h before its budget even begins. audit-dashboard holds its `dashboard-publish` concurrency group during that wait, so the 09:22Z run stayed `pending` past 10:05Z: an entire 3-hourly cycle with no verdict, and the 3 h freshness tripwire then fires on lateness rather than on a data defect.",
   "rule": "Report queue latency separately from execution time, and never derive capacity conclusions from the export's queue column."
+ },
+ "frequency_measured": {
+  "method": "observed from the Actions API: scheduled runs sorted by created_at, rate = count / (last-first). Not from the usage export, whose window has no dates.",
+  "meme_scanner_v2": {
+   "scheduled_runs_sampled": 99,
+   "span_days": 0.64,
+   "runs_per_day": 153.6,
+   "corpus_claim": "the inventory audit says 'highest computed rates are 96/day (tv-paper-tpsl-watchdog, crypto-winner-scan)' - understated by 60%",
+   "gap_histogram_sec": {
+    "<60": 6,
+    "60-300": 12,
+    "300-660": 54,
+    "660+": 26
+   },
+   "duplicate_instant_pairs": "6 of 98 consecutive pairs are under 60 s apart (20:29:17->20:29:19, 00:45:50->00:45:53, ...) and all succeed: duplicate triggers, not retries",
+   "cost": "mean 1.01 min/run, 100 min over 99 runs = 1.7 h per day - the run-count leader is NOT the capacity problem"
+  },
+  "tv_paper_tpsl_watchdog": {
+   "runs_per_day": 88.7,
+   "gap_median_min": 15.0,
+   "cron": "4x/hour = 96/day theoretical"
+  },
+  "realtime_challenge": {
+   "runs_per_day": 92.5,
+   "gap_median_min": 15.1,
+   "cron": "every 15 min = 96/day theoretical"
+  },
+  "discord_bot_occupancy": {
+   "method": "job-level: jobs[0].started_at -> completed_at, 6 consecutive runs",
+   "jobs": [
+    [
+     "07 17:57",
+     "07 23:38",
+     341.4
+    ],
+    [
+     "07 23:38",
+     "08 05:20",
+     341.5
+    ],
+    [
+     "08 05:20",
+     "08 11:02",
+     342.1
+    ],
+    [
+     "08 11:02",
+     "08 16:44",
+     342.0
+    ],
+    [
+     "08 16:44",
+     "08 22:26",
+     341.8
+    ],
+    [
+     "08 22:33",
+     "09 03:10",
+     276.9
+    ]
+   ],
+   "overlapping_consecutive_jobs": "0 of 5",
+   "span_h": 33.2,
+   "busy_h": 33.1,
+   "occupancy_pct": 99.7,
+   "average_concurrent_slots": 1.0,
+   "note": "each job ends at its own `timeout 20400` (5 h 40 m), i.e. it is killed by design each cycle, and the self-restart hands off with zero gap",
+   "caution": "a run-level calculation gives 149.9% coverage and looks like 1.5 slots. That is the queue-time conflation: run duration includes time waiting for a runner. Job-level is the only correct occupancy measure."
+  },
+  "two_axes": {
+   "run_noise": "meme-scanner-v2 at 153.6 runs/day with 6% duplicate-instant pairs is the busiest workflow but costs 1.7 h/day",
+   "capacity": "discord-bot holds exactly 1.00 of 20 slots (99.7% of wall clock) and audit-dashboard runs 100-200 min per fire with 0.1-155.6 min of queue in front of it",
+   "rule": "reduce frequency on the noise axis and duration/occupancy on the capacity axis; quoting one number for 'busiest' hides which problem you have"
+  }
  }
 }
