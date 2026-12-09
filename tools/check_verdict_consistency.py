@@ -194,6 +194,23 @@ def main(argv=None) -> int:
                 }
             )
 
+    # A row declared NEVER_RAN that carries a completed run is self-contradictory. Found 2026-12-09 on two
+    # workflow_call helpers whose last_completed_run was minutes old; they had been filed NEVER_RAN because they
+    # never run *standalone*, which is what BY_DESIGN is for.
+    never_ran_with_run = []
+    for w in rows:
+        if w.get("verdict") != "NEVER_RAN":
+            continue
+        at = (w.get("last_completed_run") or {}).get("at")
+        if at:
+            never_ran_with_run.append((w.get("slug"), at, w.get("event_type")))
+    if never_ran_with_run:
+        print(f"::error::{len(never_ran_with_run)} row(s) are verdict NEVER_RAN but carry a completed run:")
+        for slug, at, ev in never_ran_with_run:
+            print(f"  NEVER_RAN-with-run {slug}: last_completed_run.at={at} event_type={ev}")
+        print("  either the verdict is wrong (workflow_call helpers should be BY_DESIGN) or the run record is")
+        return 1
+
     new = [c for c in contradictions if c["slug"] not in baseline]
     known = [c for c in contradictions if c["slug"] in baseline]
 
