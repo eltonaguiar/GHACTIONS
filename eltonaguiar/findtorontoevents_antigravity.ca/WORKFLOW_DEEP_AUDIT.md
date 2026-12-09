@@ -322,3 +322,32 @@ forex-agent, forex-smart-picks, forward-test-new-strategies, forward-tracking-v2
 
 ### Clean
 gha-health-audit, gha-queue-audit, gha-stale-workflows-audit, gha-workflow-audit, gha-workflow-census, ghcopilot-paper-monitor, goldmine-tracker, growth-stock-screener-daily, h004-backtest.
+
+---
+
+## Batch 11 (15) — 2026-12-09
+| workflow | avg | max | fails | cache | realerr | flags |
+|---|---|---|---|---|---|---|
+| hc-parity | 1.5 | 7.1 | 1/10 | 0 | 0 | FLAKY(1) |
+| hierarchical-bayes | 1.2 | 1.4 | 0/10 | 0 | 0 | GREEN |
+| hindsight-learner | 3.6 | 4.1 | 0/10 | 0 | 0 | GREEN |
+| hoffman-tracker | 1.2 | 6.6 | 0/10 | 0 | 0 | GREEN |
+| honest-kill-switch | 1.7 | 6.3 | 0/10 | 0 | 0 | GREEN |
+| hourly-master-picks | 0.9 | 1.2 | 0/10 | 0 | 0 | GREEN |
+| hub-sync | 0.9 | 1.1 | 0/10 | 0 | 0 | GREEN |
+| hyro-bridge-regen | 1.0 | 1.2 | 0/10 | 0 | 1 | REAL_ERR(1) |
+| hyro-daily | 3.6 | 4.7 | 0/10 | 0 | 0 | GREEN |
+| incidents-enhancements-nightly | 1.5 | 2.7 | 0/10 | 4 | 0 | GREEN |
+| incubator-pipeline | 5.7 | 7.3 | 0/10 | 0 | 0 | NO_CACHE |
+| incubator-strategies | 1.1 | 1.4 | 0/10 | 0 | 0 | GREEN |
+| index-creator-content | 5.3 | 6.5 | 1/10 | 0 | 0 | FLAKY(1),NO_CACHE |
+| insider-trades-refresh | 5.3 | 13.3 | 1/10 | 0 | 0 | FLAKY(1),NO_CACHE |
+| kalshi-snapshot | 1.1 | 3.1 | 0/10 | 0 | 0 | GREEN |
+
+### Minor / flaky
+- hc-parity 1/10; index-creator-content 1/10 (no cache); insider-trades-refresh 1/10 (no cache) — low-runtime flappers.
+- incubator-pipeline 5.7m no cache (minor).
+- hyro-bridge-regen 'realerr' is a timestamped comment (# ModuleNotFoundError…) — BENIGN.
+
+### Clean
+hierarchical-bayes, hindsight-learner, hoffman-tracker, honest-kill-switch, hourly-master-picks, hub-sync, hyro-daily, incidents-enhancements-nightly, incubator-strategies, kalshi-snapshot.
