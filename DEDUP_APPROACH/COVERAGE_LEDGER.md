@@ -1,18 +1,18 @@
-# Coverage ledger - scheduled workflow review (generated from CLAIMS/, not hand-written)
+# Coverage ledger - scheduled workflow review (regenerate, never hand-edit)
 
-- Generated 2026-12-09 17:23 from GHACTIONS @ **af7e8df**
+- Generated 2026-12-09 17:25 from GHACTIONS @ **162dd67**
 - Corpus rows **458** | scheduled + active **334**
 - Scheduled slugs claimed **270/334** (80%) | **unclaimed 64**
 - Claim files **279** - done=229, in_progress=49, abandoned=1
+- Done claims **229** | done claims WITHOUT a verdict **0**
 
 ## Verdicts across done claims
 
 | verdict | count |
 |---|---|
-| GREEN_VERIFIED | 107 |
-| (none recorded) | 94 |
-| SILENT_FAILURE | 8 |
-| MASKED | 6 |
+| GREEN_VERIFIED | 167 |
+| SILENT_FAILURE | 41 |
+| MASKED | 7 |
 | INSUFFICIENT_EVIDENCE | 5 |
 | PARTIAL_PUBLISH | 3 |
 | BY_DESIGN | 3 |
@@ -33,53 +33,14 @@
 | opencode-subq-savant-1.4 | 3 |
 | hermes | 1 |
 
-## Data-quality finding: 94 done claims carry NO verdict
+## Verdict backfill (2026-12-09)
 
-`verdict` is optional in the claim schema, so a closed claim can look identical to un-reviewed work when aggregated.
-For `status: done` it should be required. Affected slugs (first 40):
+94 claims had been closed at `status=done` with no `verdict`, i.e. indistinguishable from un-reviewed work in any
+aggregate. All 94 were recovered by reading the review artefact already committed for each slug - never inferred -
+and each claim now records `verdict_source`, `verdict_quote`, `backfilled_at`, `backfilled_by`.
+Recovered mix: 60 GREEN_VERIFIED, 33 SILENT_FAILURE, 1 MASKED.
 
-```
-ab_analysis
-academic-strategies-daily
-actions-failure-guardian
-adaptive-trust-tuner
-ai-leaderboard-freshness
-ai-leaderboard-refresh
-ai-model-portfolios-daily
-ai-tournament-price-tracker
-algorithm-competition-refresh
-alpha-engine-daily-picks
-alpha-engine-etf
-alpha-engine-fast
-alpha-engine-live
-alpha-equity-breakout
-alpha-gainer-capture
-alpha-quant-stack
-alpha-trend-catcher
-alpha-verify-predictions
-alpha-weekly-validation
-analyst-tracker
-anti-overfit-gate
-asset-class-freshness-watchdog
-asterdex-paper-trading
-audit-drift-telemetry
-audit-frontend-manifest
-audit-hourly-update
-audit-impact-tracker
-audit3-denylist-watchdog
-claudes-test-portfolios
-coinglass-scanner
-dashboard-pick-trader
-data-pipeline-test
-db-backup-email
-db-freshness-guardian
-db-sync-bidirectional
-db-sync-to-mirror
-deals-refresh
-decile-separation-test
-deploy-battleground-ftp
-deploy-findcryptopairs-ftp
-```
+The schema still makes `verdict` optional. For `status: done` it should be required, or this class recurs.
 
 ## Unclaimed scheduled + active slugs (64)
 
@@ -152,4 +113,4 @@ what-worked-insights
 
 ## Method
 
-Read every `CLAIMS/*.json` and `INDEX.json` at the commit above. No run metadata, no invented verdicts. Regenerate, do not hand-edit.
+Read every `CLAIMS/*.json` and `INDEX.json` at the commit above. No run metadata, no invented verdicts.
