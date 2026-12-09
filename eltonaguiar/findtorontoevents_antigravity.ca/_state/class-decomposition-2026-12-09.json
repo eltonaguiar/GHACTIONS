@@ -1,0 +1,98 @@
+{
+ "schema": "class-decomposition/v1",
+ "generated_at": "2026-12-09T12:27:35Z",
+ "payload_generated_at": "2026-12-09T11:33:23.708945+00:00",
+ "construction": {
+  "V": "picks.recent_closed[*].pnl_pct",
+  "weight": "equal per pick, no compounding, no costs",
+  "test": "t vs zero"
+ },
+ "classes": [
+  {
+   "class": "CRYPTO",
+   "active": 4397,
+   "closed": 1914,
+   "mean_pp": -0.64,
+   "t": -6.33,
+   "wr": 0.362
+  },
+  {
+   "class": "EQUITY",
+   "active": 247,
+   "closed": 796,
+   "mean_pp": 0.06,
+   "t": 0.28,
+   "wr": 0.455
+  },
+  {
+   "class": "FOREX",
+   "active": 190,
+   "closed": 158,
+   "mean_pp": -0.01,
+   "t": -0.12,
+   "wr": 0.316
+  },
+  {
+   "class": "ETF",
+   "active": 35,
+   "closed": 591,
+   "mean_pp": 0.03,
+   "t": 0.29,
+   "wr": 0.44
+  },
+  {
+   "class": "BOND",
+   "active": 17,
+   "closed": 36,
+   "mean_pp": -0.13,
+   "t": -0.84,
+   "wr": 0.389
+  },
+  {
+   "class": "COMMODITY",
+   "active": 62,
+   "closed": 5,
+   "mean_pp": 1.59,
+   "t": 1.17,
+   "wr": 0.6
+  },
+  {
+   "class": "FUTURES",
+   "active": 10,
+   "closed": 0
+  },
+  {
+   "class": "SPORTS",
+   "active": 2,
+   "closed": 0
+  },
+  {
+   "class": "ALL",
+   "active": 4960,
+   "closed": 3500,
+   "mean_pp": -0.328,
+   "t": -4.36
+  }
+ ],
+ "readings": [
+  "CRYPTO is the entire result - t=-6.33 on n=1914; the aggregate -4.36 is crypto diluted",
+  "EQUITY (n=796, t=0.28) and ETF (n=591, t=0.29) are exactly zero, not slightly positive - and zero before costs is negative after",
+  "FOREX n=158 t=-0.12 with a 31.6% win rate - wins seldom and just enough to break even before costs",
+  "COMMODITY +1.59pp rests on 5 rows; FUTURES and SPORTS have none"
+ ],
+ "resolved_source_share": {
+  "FOREX": 56.3,
+  "EQUITY": 32.4,
+  "COMMODITY": 29.0,
+  "ETF": 17.1,
+  "CRYPTO": 15.9,
+  "BOND": 0.0,
+  "FUTURES": 0.0
+ },
+ "answers": {
+  "crypto_profitable": "no - n=1914, -0.64 pp, t=-6.33",
+  "equity_etf_forex": "not false but not true - large samples at zero, before costs",
+  "commodity_futures_bonds": "no evidence exists - 5, 0 and 36 rows; BOND and FUTURES display only sources that never resolve"
+ },
+ "rule": "a flat class is not a safe class - n in the hundreds with |t|<0.3 is a precise result, and zero before costs is negative after them"
+}
