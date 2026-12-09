@@ -104,3 +104,35 @@ Two batch-1 flags were WRONG and are retracted:
 - **alpha-engine-live** — uses **setup-python `cache: 'pip'`** (pip caching IS present; log-grep for the literal word 'cache' missed it). Timeout 120m; avg ~35m → **PERF_OK**. Minor optional: add actions/cache for heavier deps. (Retract earlier 'NO_CACHE/perf opportunity' framing.)
 
 Method lesson: log-grep counts overcount benign echoed/comment text and undercount framework-level caching (setup-python cache:). Treat grep hits as leads, confirm against the YAML + surrounding line before calling a defect.
+
+---
+
+## Batch 4 (15) — 2026-12-09  (filter excludes echoed/comment lines from error counts)
+| workflow | avg | max | fails | cache | realerr | flags |
+|---|---|---|---|---|---|---|
+| beta-portfolio-refresh | 1.1 | 2.9 | 0/10 | 0 | 1 | REAL_ERR(1) |
+| blacklist-reconciler | 1.9 | 2.5 | 0/10 | 0 | 1 | REAL_ERR(1) |
+| bond-agent | 1.0 | 1.6 | 0/10 | 0 | 1 | REAL_ERR(1) |
+| branch-large-file-dup-guard | 12.7 | 18.4 | 1/10 | 0 | 1 | FLAKY(1/10),NO_CACHE,REAL_ERR(1) |
+| breakout-arena | 1.2 | 1.5 | 0/10 | 0 | 0 | GREEN |
+| bt-backtest-trades-sync | 3.4 | 7.0 | 0/10 | 0 | 2 | REAL_ERR(2) |
+| buy-now-analysis | 1.2 | 4.6 | 0/10 | 0 | 0 | GREEN |
+| cftc-cot-refresh | 3.3 | 21.9 | 0/10 | 0 | 0 | GREEN |
+| check-streamer-status | 2.3 | 2.9 | 0/10 | 0 | 0 | GREEN |
+| claude-gainer-ml-live | 3.0 | 6.9 | 0/10 | 4 | 1 | REAL_ERR(1) |
+| claude-gainer-short-term | 1.3 | 1.4 | 0/10 | 4 | 0 | GREEN |
+| claude-gainer-tracker | 5.2 | 19.6 | 2/10 | 4 | 1 | FLAKY(2/10),REAL_ERR(1) |
+| claudes-test-portfolios | 2.1 | 2.4 | 0/10 | 0 | 2 | REAL_ERR(3) |
+| clean-ledger-v2-rebuild | 2.6 | 2.9 | 0/10 | 0 | 0 | GREEN |
+| coinglass-scanner | 3.3 | 3.8 | 0/10 | 0 | 2 | REAL_ERR(2) |
+
+### Real issues
+- branch-large-file-dup-guard: LATEST RUN = failure (exit code 1), 1/10, 12.7m — investigate (the guard tripped; is it a real duplicate or a false trip?).
+- bond-agent: `FRED_API_KEY rejected (HTTP 400 Bad Request)` — FRED API key invalid/rotated; fix secret.
+- claude-gainer-tracker: FLAKY 2/10 — intermittent failure, logs show a caught exception (verify cause).
+
+### Caught-exception logs (verify; runs still success — likely handled, treat as leads)
+claude-gainer-ml-live, claudes-test-portfolios, bt-backtest-trades-sync (pymysql OperationalError), beta-portfolio-refresh, coinglass-scanner (coingecko rate-limit WARN).
+
+### Benign
+blacklist-reconciler (token preflight 403 rate-limit, bypassed by design).
