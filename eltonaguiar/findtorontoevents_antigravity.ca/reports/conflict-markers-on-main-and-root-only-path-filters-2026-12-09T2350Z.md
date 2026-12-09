@@ -1,5 +1,12 @@
 # Four files on main with conflict markers - and the gate that could not see them
 
+> **Correction, 2026-12-10T00:30Z:** this note attributed the blindness to `conflict-marker-check` in
+> `findtorontoevents_antigravity.ca`. **Wrong repository** - these files live in this corpus repo, whose own
+> `validate-corpus.yml` does detect them. The real reasons it did not stop them are in
+> `reports/validator-blind-spots-2026-12-10T0030Z.md`: `CLAIMS` was absent from `push.paths` (57.3% of commits started
+> no validation) and 78% of the runs that did start were cancelled. PR #1845 remains a valid fix for the *other*
+> repository's nested-file blindness, but it was not the cause here.
+
 **Measured 2026-12-09T23:50Z on `origin/main`.**
 
 ## The corruption
