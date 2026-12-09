@@ -32,6 +32,11 @@
   .card .k{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
   .card .v{font-size:24px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
   .card .n{font-size:12px;color:var(--muted);margin-top:2px}
+  .cardfilter{cursor:pointer;transition:border-color .12s}
+  .cardfilter:hover{border-color:var(--accent)}
+  .cardfilter:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .cardfilter.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .cardfilter.on .k::after{content:' · filtered';color:var(--accent)}
   .ok{color:var(--green)} .bad{color:var(--red)} .warn{color:var(--amber)} .mut{color:var(--muted)}
   table{width:100%;border-collapse:collapse;font-size:13.5px}
   th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
@@ -428,6 +433,14 @@
     <div class="card"><div class="k">Failed last run</div><div class="v bad" id="sl-fail">—</div><div class="n">log read for each one</div></div>
     <div class="card"><div class="k">Failed earlier today</div><div class="v warn" id="sl-prior">—</div><div class="n">failure in the 7 h window, later run green</div></div>
     <div class="card"><div class="k">No run on main / in flight</div><div class="v mut"><span id="sl-never">—</span> / <span id="sl-flight">—</span></div><div class="n">never fired · running at read time</div></div>
+    <div class="card cardfilter" data-slclass="GREEN_WITH_ERRORS" role="button" tabindex="0" title="Filter the fleet table to these rows">
+      <div class="k">Masked step</div><div class="v bad" id="sl-masked">—</div>
+      <div class="n">run concluded success, defect still in the log · <span id="sl-masked-static">—</span> carry <code>continue-on-error</code> in YAML</div>
+    </div>
+    <div class="card cardfilter" data-slclass="SKIPPED" role="button" tabindex="0" title="Filter the fleet table to these rows">
+      <div class="k">Skipped runs</div><div class="v warn" id="sl-skipped">—</div>
+      <div class="n">condition or cancel kept the job from running — not a pass</div>
+    </div>
   </div>
 
   <div class="note" id="sl-note">Loading…</div>
@@ -993,6 +1006,8 @@ const FIX = {
 };
 fetch('data/static-defects.json').then(r=>r.json()).then(d=>{
   defects=d;
+  const ce=document.getElementById('sl-masked-static');
+  if(ce) ce.textContent=((d.by_code||{}).CONTINUE_ON_ERROR||'—');
   const codes=[...new Set(d.findings.flatMap(x=>x.codes))].sort();
   const sel=document.getElementById('dCode');
   codes.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
@@ -1081,6 +1096,7 @@ fetch('data/scheduled_log_review.json').then(r=>r.ok?r.json():null).then(j=>{
   set('sl-green', c.GREEN||0); set('sl-err', c.GREEN_WITH_ERRORS||0);
   set('sl-fail', c.FAILED||0); set('sl-flight', c.IN_FLIGHT||0); set('sl-prior', c.WORKFLOWS_WITH_A_FAILURE_IN_WINDOW||0);
   set('sl-never', c.NO_RUN_ON_MAIN||0);
+  set('sl-masked', c.GREEN_WITH_ERRORS||0); set('sl-skipped', c.SKIPPED||0);
   const bad = rows.filter(r=>r.class==='FAILED'||r.class==='STALE_FAILURE'||r.class==='GREEN_WITH_ERRORS');
   document.getElementById('sl-note').innerHTML =
     'Read the log of every green run as well as every failing one. '+
@@ -1119,6 +1135,20 @@ fetch('data/scheduled_log_review.json').then(r=>r.ok?r.json():null).then(j=>{
   }
   document.getElementById('slq').addEventListener('input',render);
   document.getElementById('slClass').addEventListener('change',render);
+  // The masked-step and skipped-run cards are filters: each one sets the class
+  // select to its own count and scrolls to the rows it just counted, so the
+  // number on the card and the rows in the table cannot disagree.
+  document.querySelectorAll('.cardfilter[data-slclass]').forEach(function(card){
+    function go(){
+      document.querySelectorAll('.cardfilter').forEach(function(c){ c.classList.remove('on'); });
+      card.classList.add('on');
+      document.getElementById('slClass').value = card.dataset.slclass;
+      render();
+      document.getElementById('sltbl').scrollIntoView({block:'nearest'});
+    }
+    card.addEventListener('click', go);
+    card.addEventListener('keydown', function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); go(); } });
+  });
   render();
 }).catch(()=>{});
 </script>
