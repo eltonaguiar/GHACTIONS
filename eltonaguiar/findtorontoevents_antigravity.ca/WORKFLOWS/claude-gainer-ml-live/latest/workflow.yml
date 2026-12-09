@@ -1,0 +1,171 @@
+name: Claude Gainer ML  Live Scanner
+
+on:
+  schedule:
+    - cron: '23,53 * * * *'  # Every 30 min (was 4h  bottleneck for FC-PRO)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'scan or validate-only'
+        required: false
+        default: 'scan'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Writer: schedule and manual runs commit generated data; a cancelled run loses that
+  # output and reports "cancelled" (neither green nor red). Queue instead.
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ github.token }}
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v7
+        with:
+          update-environment: true
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r claude_gainer_ml/requirements.txt
+
+      - name: Run live scanner
+        id: scanner
+        run: |
+          cd claude_gainer_ml
+          if ! ls models/*.joblib >/dev/null 2>&1; then
+            echo "::warning::No model .joblib files in claude_gainer_ml/models/ — scanner SKIPPED (scanner_ran=false, reason=no_models). Fail-open by design: job stays green but this run is a NO-OP. Status recorded in updates/data/antigravity_ml_performance.json."
+            echo "scanner_ran=false" >> "$GITHUB_OUTPUT"
+            echo "reason=no_models" >> "$GITHUB_OUTPUT"
+            python3 -c "
+          import json, os, datetime
+          p = '../updates/data/antigravity_ml_performance.json'
+          os.makedirs(os.path.dirname(p), exist_ok=True)
+          try:
+              d = json.load(open(p))
+          except Exception:
+              d = {}
+          d['scanner_ran'] = False
+          d['reason'] = 'no_models'
+          d['scanner_skip_ts'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          json.dump(d, open(p, 'w'), indent=2)
+          print('NO-OP recorded in ' + p + ': scanner_ran=false reason=no_models')
+          "
+            exit 0
+          fi
+          echo "scanner_ran=true" >> "$GITHUB_OUTPUT"
+          echo "reason=" >> "$GITHUB_OUTPUT"
+          python live_scanner.py --top 200 --max-picks 10 --no-discord
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+
+      - name: Sync active picks + scorecard + history into dashboard JSON
+        run: |
+          mkdir -p updates/data
+          python3 -c "
+          import json, os
+
+          picks_path = 'claude_gainer_ml/tracker/claude_live_picks.json'
+          perf_src   = 'claude_gainer_ml/tracker/claude_performance.json'
+          perf_path  = 'updates/data/antigravity_ml_performance.json'
+          hist_path  = 'updates/data/antigravity_ml_pick_history.json'
+
+          if not os.path.exists(picks_path) or not os.path.exists(perf_path):
+              print(f'Missing files: picks={os.path.exists(picks_path)} perf={os.path.exists(perf_path)}')
+              exit(0)
+
+          picks_data = json.load(open(picks_path))
+          perf_data  = json.load(open(perf_path))
+
+          # 1) Sync active picks
+          active = [p for p in picks_data.get('picks', []) if p.get('status') == 'ACTIVE']
+          perf_data['active_picks'] = active
+          perf_data['last_run'] = picks_data.get('updated_at', perf_data.get('last_run', ''))
+
+          # 1b) Scanner run status (visible no-op gating — from step `scanner` outputs)
+          scanner_ran = '${{ steps.scanner.outputs.scanner_ran }}' == 'true'
+          perf_data['scanner_ran'] = scanner_ran
+          if scanner_ran:
+              perf_data.pop('reason', None)
+          else:
+              perf_data['reason'] = '${{ steps.scanner.outputs.reason }}' or 'no_models'
+
+          # 2) Build scorecard from claude_performance.json
+          if os.path.exists(perf_src):
+              cp = json.load(open(perf_src))
+              resolved = [p for p in picks_data.get('picks', []) if p.get('status') == 'RESOLVED']
+              expired = len([p for p in resolved if p.get('exit_reason') == 'TIME_EXIT'])
+              perf_data['scorecard'] = {
+                  'total_picks':    cp.get('total_picks', 0),
+                  'tp_hits':        cp.get('total_wins', 0),
+                  'sl_hits':        cp.get('total_losses', 0),
+                  'expired':        expired,
+                  'win_rate':       cp.get('win_rate', 0),
+                  'total_pnl_pct':  cp.get('total_pnl_pct', 0),
+                  'profit_factor':  cp.get('profit_factor', 0),
+                  'avg_win_pct':    cp.get('avg_win_pct', 0),
+                  'avg_loss_pct':   cp.get('avg_loss_pct', 0),
+                  'sharpe_ratio':   cp.get('sharpe_ratio', 0),
+              }
+              print(f'Scorecard synced: {cp.get(\"total_picks\",0)} picks, {cp.get(\"win_rate\",0)}% WR')
+          else:
+              print(f'No claude_performance.json found at {perf_src}')
+
+          json.dump(perf_data, open(perf_path, 'w'), indent=2)
+          print(f'Synced {len(active)} active picks into {perf_path}')
+
+          # 3) Sync resolved pick history
+          resolved = [p for p in picks_data.get('picks', []) if p.get('status') == 'RESOLVED']
+          history = [{
+              'symbol':      p.get('symbol', ''),
+              'entry_price': p.get('entry_price', 0),
+              'exit_reason': p.get('exit_reason', ''),
+              'pnl_pct':     p.get('pnl_pct', 0),
+              'entry_time':  p.get('entry_time', ''),
+              'confidence':  p.get('confidence', ''),
+          } for p in resolved]
+          json.dump(history, open(hist_path, 'w'), indent=2)
+          print(f'Wrote {len(history)} resolved picks to {hist_path}')
+          "
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add claude_gainer_ml/tracker/ claude_gainer_ml/data/ updates/data/ || true
+          git diff --staged --quiet || git commit -m "Claude Gainer ML scan $(date -u '+%Y-%m-%d %H:%M UTC') [skip ci]"
+          bash .github/scripts/safe_push.sh
+
+      - name: Notify sandbox on failure
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_SANDBOX: ${{ secrets.DISCORD_WEBHOOK_SANDBOX }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_SANDBOX" ]; then
+            echo "No DISCORD_WEBHOOK_SANDBOX set, skipping failure notification"
+            exit 0
+          fi
+          TS=$(date -u +'%Y-%m-%d %H:%M UTC')
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          curl -s -H "Content-Type: application/json" \
+            -d "{\"embeds\":[{\"title\":\"❌ Claude Gainer ML Live Scanner FAILED\",\"description\":\"**Time:** ${TS}\\n[View Run](${RUN_URL})\",\"color\":15548997,\"footer\":{\"text\":\"Sandbox Failure Monitor\"}}]}" \
+            "$DISCORD_WEBHOOK_SANDBOX" || true
+
+      - name: Notify ML channel on failure
+        if: failure()
+        env:
+          DISCORD_ML_CHANNEL: ${{ secrets.DISCORD_ML_CHANNEL }}
+        run: |
+          curl -s -H "Content-Type: application/json" \
+            -d "{\"embeds\": [{\"title\": \"\\u274c ML Job FAILED: ${{ github.workflow }}\", \"description\": \"Job: ${{ github.job }}\\nRun: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\\nBranch: ${{ github.ref_name }}\", \"color\": 15158332, \"timestamp\": \"$(date -u +%%Y-%%m-%%dT%%H:%%M:%%SZ)\"}]}" \
+            "$DISCORD_ML_CHANNEL" || true
+

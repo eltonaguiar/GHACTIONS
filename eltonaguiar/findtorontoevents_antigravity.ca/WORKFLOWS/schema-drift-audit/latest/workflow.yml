@@ -1,0 +1,35 @@
+name: Schema Drift Audit
+
+on:
+  schedule:
+    - cron: '40 3 * * *'   # 03:00 UTC nightly
+  workflow_dispatch:       # allow manual trigger
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  schema-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: pip install pymysql
+
+      - name: Run schema drift check
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASS_STOCKS: ${{ secrets.DB_PASS_STOCKS }}
+          DB_NAME: ejaguiar1_stocks
+        run: python tools/db_schema_snapshot.py --check
+
+# re-registered 2026-05-23 after stripped-history reset (4aaa6ff848f)

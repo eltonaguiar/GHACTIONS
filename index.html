@@ -81,6 +81,7 @@
     <a href="#repos">Repos</a>
     <a href="#inventory">Workflow inventory</a>
     <a href="#quadrants">Quadrants</a>
+    <a href="#sweep">Schedule sweep</a>
     <a href="#protocol">Protocol</a>
     <a href="#prompt">Agent prompt</a>
     <a href="#docs">Docs &amp; archive</a>
@@ -98,7 +99,7 @@
     <div class="card"><div class="k">Workflow files</div><div class="v">442</div><div class="n">421 active · 15 disabled · 5 retired · 1 draft</div></div>
     <div class="card"><div class="k">Log text captured</div><div class="v">873</div><div class="n">gzip files across 410 run folders</div></div>
     <div class="card"><div class="k">Evidence-grade reviews</div><div class="v bad">0</div><div class="n">on main — 418 are <em>provisional</em> green</div></div>
-    <div class="card"><div class="k">Workflow YAML stored</div><div class="v bad">0</div><div class="n">job code not yet extracted into corpus</div></div>
+    <div class="card"><div class="k">Workflow YAML stored</div><div class="v ok">442</div><div class="n">job code extracted · sha256 in meta.json</div></div>
     <div class="card"><div class="k">Run JSON stored</div><div class="v bad">0</div><div class="n">run/job metadata not yet persisted</div></div>
     <div class="card"><div class="k">PR folders</div><div class="v">39</div><div class="n">open/stale PRs tracked</div></div>
   </div>
@@ -182,7 +183,7 @@
       <tr><td>Workflows inventoried</td><td>442 / 442</td><td>includes 21 residue; 421 active</td></tr>
       <tr><td>Runs sampled (latest N)</td><td>latest-2 window</td><td>not full history; a snapshot, not an archive</td></tr>
       <tr><td>Job metadata stored (run/job JSON)</td><td class="bad">0</td><td><strong>not persisted</strong> — cannot re-derive per-job conclusions offline</td></tr>
-      <tr><td>Workflow YAML stored (job code)</td><td class="bad">0</td><td><strong>not extracted</strong> — job definitions live only in the target repo</td></tr>
+      <tr><td>Workflow YAML stored (job code)</td><td class="ok">442 / 442</td><td>sha256 + bytes in <code>meta.json</code>; secret literals redacted</td></tr>
       <tr><td>Log text retained</td><td>873 files / 410 folders</td><td>expired logs missing → <em>unverified</em>; does not prove full extraction</td></tr>
       <tr><td>Findings mined from logs</td><td>364 (earlier pass)</td><td>lead, not verdict; not yet re-run against current logs</td></tr>
       <tr><td>Evidence-grade reviews</td><td class="bad">0 on main</td><td>418 provisional-green are conclusions only</td></tr>
@@ -191,7 +192,7 @@
   </table>
 
   <h3>Did we extract the job code for each job?</h3>
-  <div class="note red"><strong>No.</strong> <code>workflow.yml</code> is stored in <strong>0</strong> of 442 workflow folders. The job definitions still live only in the target repo. This is the largest evidence gap after missing logs.</div>
+  <div class="note green"><strong>Yes — now 442/442.</strong> Every workflow's YAML (job definitions) is stored at <code>WORKFLOWS/&lt;slug&gt;/latest/workflow.yml</code>, with <code>sha256</code> + bytes recorded in <code>meta.json.evidence.workflow_yml</code>. Extracted from <code>origin/main@92f20c3</code>. Hardcoded-secret literals are redacted before publishing; the only genuine hit on an older local copy was already fixed upstream.</div>
 
   <h3>Did we extract the logs for each job?</h3>
   <p><strong>Partially.</strong> 873 gzip logs exist across 410 run folders. Runs with expired logs (API 410) cannot be recovered — they are <em>unverified</em>, not passing. A later full-audit snapshot reports 3,317 readable local logs vs 886 missing across the historical window; the scaffold's latest-2 window is much smaller.</p>
@@ -276,6 +277,53 @@
         <th class="sortable" data-sort="runs">Runs<span class="arrow">↕</span></th>
         <th class="sortable" data-sort="fail">Fail%<span class="arrow">↕</span></th>
         <th class="sortable" data-sort="last" title="last completed run, America/New_York">Last run (EST/EDT)<span class="arrow">↕</span></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ====================== SWEEP ====================== -->
+<section id="sweep">
+  <h2>Schedule &amp; long-run sweep <span class="small" style="font-weight:400">— mechanical, 2026-12-09</span></h2>
+  <p class="small">Scanned the retained gzip logs of every <strong>schedule-triggered</strong> workflow plus every <strong>high-run</strong> (≥50 runs) and <strong>long-run</strong> (avg ≥30 min/run) workflow. Counts-only: <strong>no raw log lines are published</strong> and no GitHub API was used. A clean scan is <em>not</em> a verdict — it means no signature matched inside the logs we hold.</p>
+
+  <div class="grid">
+    <div class="card"><div class="k">Workflows swept</div><div class="v">365</div><div class="n">of 348 scheduled · 154 high-run · 9 long-run</div></div>
+    <div class="card"><div class="k">FAIL</div><div class="v bad">14</div><div class="n">traceback / import error</div></div>
+    <div class="card"><div class="k">SUSPECT</div><div class="v warn">109</div><div class="n">failed step / 404 / DB error</div></div>
+    <div class="card"><div class="k">CONDITION</div><div class="v warn">65</div><div class="n">rate-limit / auth / timeout</div></div>
+    <div class="card"><div class="k">Clean in window</div><div class="v ok">155</div><div class="n">no signature in held logs</div></div>
+    <div class="card"><div class="k">Unverified</div><div class="v mut">22</div><div class="n">no log retained</div></div>
+  </div>
+
+  <div class="note">
+    Signature totals: <code>http_404</code> 1,572 · <code>http_401_403</code> 1,199 · <code>timeout</code> 738 · <code>rate_limited</code> 124 · <code>file_not_found</code> 117 · <code>failed_step</code> 48 · <code>db_error</code> 35 · <code>traceback</code> 29 · <code>module_not_found</code> 19.
+    Full list: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/schedule-sweep-2026-12-09.md">report</a> · <a href="data/schedule-sweep.json">JSON</a>.
+    The 14 FAIL workflows are the immediate worklist.
+  </div>
+
+  <div class="filters">
+    <input type="text" id="sq" placeholder="Search workflow…">
+    <select id="sSev">
+      <option value="">All severities</option>
+      <option value="FAIL">FAIL only</option>
+      <option value="SUSPECT">SUSPECT</option>
+      <option value="CONDITION">CONDITION</option>
+      <option value="CLEAN_IN_WINDOW">clean in window</option>
+      <option value="UNVERIFIED">unverified</option>
+    </select>
+    <select id="sLong">
+      <option value="">All durations</option>
+      <option value="1">long-run only (avg ≥30 min)</option>
+      <option value="2">heavy only (≥1000 min total)</option>
+    </select>
+  </div>
+  <div class="cnt" id="scnt">loading…</div>
+  <div class="scroll">
+    <table id="stbl">
+      <thead><tr>
+        <th>Severity</th><th>Workflow</th><th>Event</th><th>Q</th><th>Runs</th><th>Fail%</th><th>Avg min</th><th>Total min</th><th>Logs</th><th>Top signatures</th>
       </tr></thead>
       <tbody></tbody>
     </table>
@@ -573,6 +621,47 @@ document.getElementById('chips').addEventListener('click', e=>{
   if(!a.dataset.st) document.getElementById('fState').value='';
   render();
 });
+let sweep=null;
+fetch('data/schedule-sweep.json').then(r=>r.json()).then(d=>{ sweep=d; renderSweep(); }).catch(()=>{});
+['sq','sSev','sLong'].forEach(id=>{
+  const el=document.getElementById(id); if(el) el.addEventListener('input', renderSweep);
+});
+function sevBadge(s){
+  const m={FAIL:'b-red',SUSPECT:'b-amber',CONDITION:'b-amber',CLEAN_IN_WINDOW:'b-green',UNVERIFIED:'b-mut'};
+  return '<span class="badge '+(m[s]||'b-mut')+'">'+esc(s)+'</span>';
+}
+function renderSweep(){
+  if(!sweep) return;
+  const q=(document.getElementById('sq').value||'').toLowerCase();
+  const sev=document.getElementById('sSev').value;
+  const lng=document.getElementById('sLong').value;
+  const order={FAIL:0,SUSPECT:1,CONDITION:2,CLEAN_IN_WINDOW:3,UNVERIFIED:4};
+  let rows=(sweep.workflows||[]).filter(w=>{
+    if(q && !w.slug.toLowerCase().includes(q)) return false;
+    if(sev && w.severity!==sev) return false;
+    if(lng==='1' && !w.long_run) return false;
+    if(lng==='2' && !w.heavy) return false;
+    return true;
+  });
+  rows.sort((a,b)=> (order[a.severity]-order[b.severity]) || ((b.runs||0)-(a.runs||0)));
+  const tb=document.querySelector('#stbl tbody');
+  tb.innerHTML=rows.map(w=>{
+    const tops=Object.entries(w.hits||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>k+':'+v).join(', ')||'—';
+    return '<tr>'+
+      '<td>'+sevBadge(w.severity)+'</td>'+
+      '<td>'+esc(w.slug)+'</td>'+
+      '<td>'+esc(w.event_type||'')+'</td>'+
+      '<td>'+esc(w.quadrant||'')+'</td>'+
+      '<td>'+esc(w.runs)+'</td>'+
+      '<td>'+esc(w.failure_pct==null?'—':w.failure_pct)+'</td>'+
+      '<td>'+esc(w.avg_minutes==null?'—':w.avg_minutes)+'</td>'+
+      '<td>'+esc(w.minutes==null?'—':w.minutes)+'</td>'+
+      '<td>'+esc(w.logs)+'</td>'+
+      '<td class="small">'+esc(tops)+'</td>'+
+      '</tr>';
+  }).join('');
+  document.getElementById('scnt').textContent=rows.length+' of '+(sweep.workflows||[]).length+' swept workflows shown';
+}
 function copyPrompt(){
   const t = document.getElementById('promptbox').innerText;
   navigator.clipboard.writeText(t).then(()=>{
