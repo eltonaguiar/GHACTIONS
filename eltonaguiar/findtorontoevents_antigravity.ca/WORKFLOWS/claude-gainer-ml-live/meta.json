@@ -77,5 +77,13 @@
     "evidence": "WORKFLOWS/claude-gainer-ml-live/workflow.yml:46"
    }
   ]
+ },
+ "output_chain": {
+  "writes": "claude_gainer_ml/tracker/claude_live_picks.json",
+  "on_main": true,
+  "bytes": 148,
+  "non_writer_readers": 21,
+  "state": "empty-producer",
+  "detail": "148 bytes holding an empty picks array, read by 21 files (shared/active_pick_watchdog.py, alpha_engine/feed_health_monitor.py and others). The workflow also commits updates/data/antigravity_ml_performance.json (4,531 B, 2 readers). 21 readers consume an empty producer, so every downstream count that trusts it is counting nothing. The job warns 'No model .joblib files - scanner SKIPPED' and continues, which is the masked step."
  }
 }
