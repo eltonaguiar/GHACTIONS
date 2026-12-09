@@ -142,3 +142,28 @@ jobs:
         # 5,839 logs, 444 YAML files, 414 run JSON pairs and 447 review documents. Measuring is cheap;
         # noticing drift by eye is not. This fails the build rather than letting the page publish a stale count.
         run: python3 tools/count_artifacts.py --check
+      - name: Self-test (the inline-block gate must reject a new oversized block)
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          d="$tmp/eltonaguiar/findtorontoevents_antigravity.ca"
+          mkdir -p "$d/WORKFLOWS/x/latest" "$tmp/tools"
+          { printf 'name: X\non: push\njobs:\n  j:\n    runs-on: ubuntu-latest\n    steps:\n      - name: big\n        run: |\n';
+            for i in $(seq 1 300); do printf '          echo line%s\n' "$i"; done; } > "$d/WORKFLOWS/x/latest/workflow.yml"
+          if python3 tools/check_inline_blocks.py --root "$tmp"; then
+            echo "::error::inline gate passed a 300-line run block with no baseline"
+            exit 1
+          fi
+          echo "self-test OK: oversized inline block rejected"
+
+      - name: Inline block size (workflow code that no Python gate can see)
+        # Why: the estate carries 28,068 lines inside `run:` blocks across the corpus, 4,571 of them
+        # python-ish. f821-gate.yml and ruff both glob `**.py`, which does not match a YAML run block, so
+        # the largest single program in the deploy path - 815 lines in audit-dashboard.yml's
+        # "Deploy to all 3 FTP sites" step, the step that takes ~62 minutes and pushes that group's
+        # utilisation to >= 1 - is un-linted, un-importable and un-testable.
+        #
+        # This does not refactor a live FTP deploy. It measures the debt and stops it growing: blocks over
+        # 250 lines are baselined with a reason, a new oversized block fails the build, and a baselined
+        # block that grows more than 10% fails too.
+        run: python3 tools/check_inline_blocks.py
