@@ -1,0 +1,130 @@
+name: QA Market Validation
+
+# Validates published open-pick PnL against independent market data feeds
+# (tools/qa_ledger.py). RED = any CRITICAL flag (unpriced, UNVERIFIED_ZERO,
+# mismatch, out-of-bounds). Fails the build to stop unvalidated PnL from
+# reaching the dashboard.
+#
+# Run: hourly + on push touching the ledger/QA files.
+
+on:
+  schedule:
+    - cron: '13 * * * *'        # every hour
+  push:
+    branches: [main]
+    paths:
+      - tools/qa_ledger.py
+      - audit_dashboard/data/picks_now_live_pnl.json
+      - .github/workflows/qa-market-validation.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Writer: this run commits generated data. cancel-in-progress: false keeps a
+  # RUNNING commit from being cut off mid-flight. It does NOT preserve a pending
+  # run: the pending slot defaults to `queue: single`, so a newer trigger cancels
+  # and REPLACES the pending run (zero jobs, no failure reported, output silently
+  # dropped). Accepted here because the replacement runs on a newer commit and
+  # supersedes this one's output; add `queue: max` if every trigger must land.
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  qa-validation:
+    name: QA Market Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install pandas numpy requests pymysql
+
+      # This gate validates the PUBLISHED snapshot. When the scheduled run is
+      # queued behind the other ~40 cron workflows, actions/checkout checks out
+      # the headSha captured at run creation — a copy of
+      # audit_dashboard/data/picks_now_live_pnl.json that is routinely older than
+      # the freshest one already pushed to main (and occasionally regressed by
+      # aggregate sweep commits such as "chore: refresh real forward baby picks",
+      # which re-publish a previous hour's generated_at). That produced
+      # STALE_SNAPSHOT failures even though a fresh snapshot exists on main (e.g.
+      # run 47161939601: 140 min old > 90 min limit while origin carried a
+      # 30-min-old snapshot). Adopt the freshest copy from origin/main when it is
+      # newer, so the gate measures the actual published artifact instead of a
+      # stale checkout race.
+      - name: Use freshest published snapshot
+        run: |
+          git fetch --quiet --depth=1 origin main || exit 0
+          git show FETCH_HEAD:audit_dashboard/data/picks_now_live_pnl.json > /tmp/freshest_picks.json 2>/dev/null || exit 0
+          python - <<'EOF'
+          import json, shutil
+          from datetime import datetime, timezone
+          def age_min(p):
+              try:
+                  gen = datetime.fromisoformat(str(json.load(open(p))["generated_at"]).replace("Z", "+00:00"))
+                  if gen.tzinfo is None:
+                      gen = gen.replace(tzinfo=timezone.utc)
+                  return (datetime.now(timezone.utc) - gen).total_seconds() / 60.0
+              except Exception:
+                  return float("inf")
+          if age_min("/tmp/freshest_picks.json") < age_min("audit_dashboard/data/picks_now_live_pnl.json"):
+              shutil.copy("/tmp/freshest_picks.json", "audit_dashboard/data/picks_now_live_pnl.json")
+              print("Adopted freshest published picks snapshot from origin/main")
+          EOF
+
+      - name: Run QA ledger
+        run: python tools/qa_ledger.py
+        env:
+          DB_PASS_STOCKS: ${{ secrets.DB_PASS_STOCKS || secrets.MYSQL_PASSWORD }}
+          DB_STOCKS_PASSWORD: ${{ secrets.DB_PASS_STOCKS || secrets.MYSQL_PASSWORD || secrets.DB_STOCKS_PASSWORD }}
+          # Equity quote-chain credentials (alpha_engine/equity_price_failover.py).
+          # The chain has 7 adapters, but adapters 2-6 return None immediately
+          # when their key is unset — leaving only Stooq (its anonymous endpoint
+          # is blocked from GitHub-runner IPs) and yfinance (documented as flaky
+          # in GHA in that module's own docstring). That is exactly how run
+          # 43688541491 produced "fetch_quote(<ticker>): ALL 7 sources failed"
+          # for every single equity ticker and failed the gate. Without these
+          # keys this job cannot validate PnL, so it fails every hour forever.
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY || secrets.FINNHUB }}
+          FINNHUB: ${{ secrets.FINNHUB_API_KEY || secrets.FINNHUB }}
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+          ALPHA_VANTAGE_API_KEY: ${{ secrets.ALPHA_VANTAGE_API_KEY }}
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+
+      # The artifact is the dashboard's only record of this gate, and the job that
+      # writes it otherwise dies with the runner: the committed copy was 6 days
+      # stale (n_picks 4390 vs 183 printed) while the panel looked fine. Commit it
+      # even when the gate is red -- a red gate's flags are exactly what the panel
+      # should show.
+      # Commit lock pattern: use safe_commit_push.sh with index-only mode disabled
+      # (shallow checkout, small artifact) + exponential backoff + jitter + pull-rebase
+      # loop. This replaces the custom inline retry loop which had fixed 3 attempts
+      # and no jitter, causing thundering-herd collisions on the hourly cron pack.
+      - name: Commit the QA artifact
+        if: always()
+        env:
+          MAX_TOTAL_SECONDS: "300"
+          SAFE_COMMIT_INITIAL_JITTER_MAX: "15"
+          GIT_NET_TIMEOUT: "90"
+          TOKEN_FOR_PUSH: ${{ secrets.GH_PAT || github.token }}
+        run: |
+          A=audit_dashboard/data/qa_market_validation.json
+          [ -f "$A" ] || { echo "no artifact"; exit 0; }
+          
+          bash .github/scripts/safe_commit_push.sh \
+            "chore(qa): market validation snapshot [skip ci]" \
+            "$A"

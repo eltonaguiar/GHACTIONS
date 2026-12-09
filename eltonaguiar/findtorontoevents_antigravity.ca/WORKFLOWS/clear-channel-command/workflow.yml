@@ -1,0 +1,81 @@
+# Manual Discord channel clear (workflow_dispatch only — no cron).
+# Honest-red on Discord 403 is intentional: the bot often can *post* via webhook
+# but lacks MANAGE_MESSAGES to delete. That grant is external (Discord channel
+# Permissions → bot role → Manage Messages). Repo/CI cannot grant it. Do not
+# soft-green or skip-gate this; digests should see ::error naming MANAGE_MESSAGES.
+name: Clear Channel Command
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Channel to clear (master_picks, freshpicks, etc.)'
+        required: true
+        default: 'freshpicks'
+        type: choice
+        options:
+          - master_picks
+          - freshpicks
+          - general
+          - notifications
+          - sandbox
+      limit:
+        description: 'Max messages to delete (1-100)'
+        required: false
+        default: '100'
+        type: string
+
+env:
+  PYTHONUNBUFFERED: 1
+  SKIP_CONFIRM: true
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  clear-channel:
+    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          update-environment: true
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          pip install requests
+      
+      - name: Clear Channel
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_MASTER_PICKS: ${{ secrets.DISCORD_MASTER_PICKS }}
+          DISCORD_FRESHPICKS: ${{ secrets.DISCORD_FRESHPICKS }}
+          DISCORD_GENERAL: ${{ secrets.DISCORD_GENERAL }}
+          DISCORD_NOTIFICATIONS: ${{ secrets.DISCORD_NOTIFICATIONS }}
+          DISCORD_SANDBOX: ${{ secrets.DISCORD_SANDBOX }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python signal_aggregator/clear_channel_command.py ${{ github.event.inputs.channel }} ${{ github.event.inputs.limit || '100' }}
+      
+      - name: Log result
+        if: always()
+        run: |
+          echo "Clear channel command completed at $(date -u +"%Y-%m-%d %H:%M UTC")"
+          if [ "${{ job.status }}" != "success" ]; then
+            echo "::error::clear-channel-command job failed — if the Clear Channel step hit Discord 403, grant MANAGE_MESSAGES to the bot on the target channel (Discord UI). Repo cannot grant Discord permissions."
+            {
+              echo "### clear-channel-command — operator handoff"
+              echo ""
+              echo "- External: Discord bot role needs **Manage Messages** on the target channel."
+              echo "- Prior evidence: run \`45875893722\` — \`#freshpicks\` channel \`1476311595977150779\` returned 403 on bulk-delete (0/100 deleted)."
+              echo "- Repo/CI cannot grant Discord perms; re-dispatch after the grant."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+

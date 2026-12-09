@@ -1,0 +1,49 @@
+name: Master-Picks Health Score
+
+on:
+  schedule:
+    # Every 4 hours at minute 30
+    - cron: '54 */4 * * *'
+  workflow_dispatch:
+
+env:
+  PYTHONUNBUFFERED: 1
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# 2026-11-16 least-privilege (S3 batch): explicit token scopes
+permissions:
+  contents: read
+
+jobs:
+  send-health-score:
+    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          update-environment: true
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          pip install requests
+      
+      - name: Send Health Score to Discord
+        env:
+          DISCORD_MASTER_PICKS: ${{ secrets.DISCORD_MASTER_PICKS }}
+        run: |
+          python signal_aggregator/send_health_score.py
+      
+      - name: Log result
+        if: always()
+        run: |
+          echo "Health score update completed at $(date -u +"%Y-%m-%d %H:%M UTC")"
+
