@@ -48,3 +48,15 @@ ERROR -> CAUSE CHEAT SHEET:
   malformed JSON / mangled quotes   -> you tried to paste a huge array; switch to 1-row writes.
   "no values"/empty                 -> values=[] ; must be a non-empty 2D array.
   404/permission                    -> wrong spreadsheet_id or tab name; must be 'GH ACTions'.
+
+
+=== CONFIRMED WORKING PATTERN (agent-verified 2026-12-09) ===
+An agent filled ReviewedAt(Q) for 8 rows using exactly this, one row at a time, all verified:
+  UPDATE_SPREADSHEET_VALUES:
+    spreadsheet_id = "19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMoM"
+    range           = "'GH ACtions'!Q{row}:Q{row}"      # KEEP the single quotes around the tab name
+    value_input_option = "USER_ENTERED"
+    values          = [["2026-12-09"]]                   # exactly len==range rows
+  then GET_SPREADSHEET ranges=["'GH ACtions'!Q{row}:Q{row}"] and confirm formattedValue.
+PITFALL: missing single quote around 'GH ACtions' in the range -> 400 error on that row. The tab
+name in A1 notation MUST be quoted because it contains a space.
