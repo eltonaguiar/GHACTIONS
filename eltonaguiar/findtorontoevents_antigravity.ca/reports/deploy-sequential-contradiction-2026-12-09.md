@@ -52,3 +52,22 @@ the suite; attribution may not.
 Not done: the two stale comments inside the workflow are left for their owner. Editing them
 here would be a cosmetic change in the same file a 12-hour-lost-update has already bitten
 twice today.
+
+---
+
+## RESOLVED UPSTREAM — measured 2026-12-09T20:20Z
+
+The contradiction is closed, and by the stronger of the two readings. On `main` today:
+
+- the step is now named **`Deploy to all 3 FTP sites (parallel, per-target verified)`** — the name was
+  changed to match the parallel reality rather than the pool being reverted;
+- `test_deploy_step_runs_sequentially` **no longer exists**. `tools/tests/test_audit_deploy_per_target.py`
+  (8,884 B) now holds 13 tests, among them `test_every_target_attributes_its_own_failure`,
+  `test_critical_payload_is_published_before_the_bulk_deploy` and `test_failed_target_emits_a_named_error`.
+
+So the invariant was restated from "the deploy must be sequential" (which the code no longer was) to "each
+target must attribute its own failure" — which is what actually protects against a slow host turning
+partial success into the norm. `ci-tests` on main at 18:45Z is green with these tests present.
+
+My earlier note said both interpretations were live and I would not pick one. I did not have to: the
+repository picked the better one within the hour.
