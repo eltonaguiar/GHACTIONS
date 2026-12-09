@@ -54,7 +54,7 @@ older run are committed.
 ## 4. Consequence in the aggregator
 
 Its three live breakout inputs are empty, so `cross-aggregator` logs `Could not load ...breakout_arena/...` once per
-approach per run and aggregates from mercial inputs only (`mercury2`, `battleground`, `coinglass`). The warnings
+approach per run and aggregates from the three inputs that do load (`mercury2`, `battleground`, `coinglass`). The warnings
 are accurate; the pipeline above them is not producing.
 
 ## Fix order
