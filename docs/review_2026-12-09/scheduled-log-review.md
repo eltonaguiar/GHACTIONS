@@ -1,57 +1,51 @@
-# Workflow fleet review v4 — verified against peers and re-read (2026-12-09T14:05Z)
+# Workflow fleet review v5 — two defects fixed and verified on main (2026-12-09T14:35Z)
 
-Repo `eltonaguiar/findtorontoevents_antigravity.ca`. Population: all 434 workflow files (389 active / 45 disabled at 13:50Z), triggers from a PyYAML parse of `on:`. Evidence per workflow: its latest `branch=main` run and **that run's log, read**, requiring a *content-bearing* error line (exception name, path, HTTP status) — not the bare `Traceback (most recent call last):` header, which another seat measured to be content-free in 13 of 13 cases.
+Repo `eltonaguiar/findtorontoevents_antigravity.ca`. Population: all 434 workflow files (389 active / 45 disabled), triggers from a PyYAML parse of `on:`. Evidence: each workflow's latest `branch=main` run and **that run's log, read**, requiring a content-bearing error line (exception name, path, HTTP status) — not the bare `Traceback` header.
 
 ## Counts
 
-- **GREEN**: 352
-- **GREEN_WITH_ERRORS**: 7
+- **GREEN**: 354
+- **GREEN_WITH_ERRORS**: 5
 - **FAILED**: 1
 - **STALE_FAILURE**: 1
-- **CANCELLED**: 0
 - **SKIPPED**: 2
 - **NO_RUN_ON_MAIN**: 9
 - **IN_FLIGHT**: 17
 - **DISABLED**: 45
-- workflows with a failure earlier in the 7 h window: 9
 
-## Defects, with the line that proves them
+## Fixed in this pass (was 2 of the green-with-errors set)
 
-- `claude-gainer-tracker` — **FAILED** — run 48300841128 @ 2026-12-09T12:22:06Z
-  - log: `Step 9 'Fail on swallowed scanner/retrain failures' -> no .joblib models in claude_gainer_ml/models/, reason=no_models`
-  - cause: the workflow's own gate turns the NO-OP into red; the scanner has no models · action: retrain/commit models, or fix the training path
-- `branch-large-file-dup-guard` — **STALE_FAILURE** — run 48213939782 @ 2026-12-09T02:32:39Z
-  - log: `latest main run failed at 02:32Z (workflow_dispatch), no newer run`
-  - cause: 12h stale red, not re-run since · action: re-run before judging
-- `ab_analysis` — **GREEN_WITH_ERRORS** — run 48277590561 @ 2026-12-09T10:05:59Z
-  - log: `ERROR: .../audit_dashboard/data/dashboard_data.json missing (step then prints 'verify_system_pf non-fatal' and exits 0)`
-  - cause: dashboard_data.json is gitignored and never fetched; verification never ran · action: PR #1796 adds the fetch step
-- `alpha-engine-fast` — **GREEN_WITH_ERRORS** — run 48301073973 @ 2026-12-09T12:23:26Z
-  - log: `[novel/vrp_signal] Error: The truth value of a DataFrame is ambiguous (x2) + coinmetrics 403 circuit-breaker`
-  - cause: two novel signals crash on a pandas truthiness check; coinmetrics geoblocked · action: code fix: use .empty / .any()
-- `feature-signals-hourly` — **GREEN_WITH_ERRORS** — run 48262131434 @ 2026-12-09T08:34:30Z
-  - log: `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit) -> 'No data retrieved. Exiting.' exit 0`
-  - cause: both funding-rate sources dead; script exits 0 · action: external feed / needs provider fallback
-- `genome-daily-pipeline` — **GREEN_WITH_ERRORS** — run 48300979674 @ 2026-12-09T12:22:54Z
-  - log: `error:The Amazon CloudFront distribution is configured to block access from your country`
-  - cause: data downloads blocked by CDN geo policy · action: external; needs a mirror
-- `refresh-top-movies` — **GREEN_WITH_ERRORS** — run 48305849815 @ 2026-12-09T12:50:48Z
-  - log: `##[error]Process completed with exit code 1. under continue-on-error (L65)`
-  - cause: a step fails outright, masked by continue-on-error · action: remove the mask or name the failure
-- `validation-gates` — **GREEN_WITH_ERRORS** — run 48245607758 @ 2026-12-09T06:40:28Z
-  - log: `FileNotFoundError: dashboard_data.json not found at .../audit_dashboard/data/dashboard_data.json`
-  - cause: same missing gitignored payload; the audit step skips itself · action: PR #1796 adds the fetch step
-- `worldclass-intelligence` — **GREEN_WITH_ERRORS** — run 48292246878 @ 2026-12-09T11:31:30Z
-  - log: `403 Client Error: Forbidden, 3 retries then continue`
-  - cause: an upstream endpoint blocks the runner · action: external; add backoff/skip
+### `validation-gates` — the audit could never run, for two stacked reasons
 
-## Withdrawn from my 13:20Z set (3)
+| run | what the log said | what it meant |
+|---|---|---|
+| 48245607758 | `FileNotFoundError: dashboard_data.json not found at .../audit_dashboard/data/dashboard_data.json` | the payload is gitignored and this workflow never fetched it |
+| 48318576360 | `run_anti_overfit_audit.py: error: provide at least one source_system or --top N` | after the fetch landed, argparse still rejected the call: `--json` alone is not a valid invocation |
+| 48320341998 | `##[warning]audit exited 120` | with `--top 50` the audit ran and printed its JSON, then exited 120: Python's closed-pipe exit code from `| head -50` |
+| **48321305102** | per-source PBO/Sharpe JSON, no warning, **rc=0** | fixed |
 
-- `gha-failure-digest` — by design
-- `monthly-calibrator-refit` — earlier traceback-only citation was content-free
-- `worldclass-pipeline` — data noise, not a defect
+PRs: **#1796** (fetch step), **#1801** (`--top 50`, capture to a file, `rc=$?` from the audit, then `head`; truthful warning). Both merged; verified on `da30490d`.
 
-## Peer cross-checks
+Note: **#1799** carried the same `--top` change but the run block on main reverted to its original form after that merge — main carries the merge commit yet not the edit. That is why #1801 re-applies it against current main; the history alone was not evidence.
+
+### `ab_analysis` — verification that never verified
+
+Run 48277590561 printed `ERROR: .../dashboard_data.json missing` and then `verify_system_pf non-fatal` — green, zero verification. After #1796, run 48319803457 shows the step actually working: `targets=1 ... dash_pf=3.39 ... verdict counts: {'DB_MISSING': 1}`. The fetch fixed the blocker **and immediately exposed the next one**: `copy_trader_clones` has dashboard stats but no DB stats.
+
+## Still green with errors (5)
+
+- `alpha-engine-fast` — run 48301073973: `[novel/vrp_signal] Error: The truth value of a DataFrame is ambiguous (x2) + coinmetrics 403 circuit-breaker` — cause: two novel signals crash on a pandas truthiness check; coinmetrics geoblocked — action: code fix: use .empty / .any()
+- `feature-signals-hourly` — run 48262131434: `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit) -> 'No data retrieved. Exiting.' exit 0` — cause: both funding-rate sources dead; script exits 0 — action: external feed / needs provider fallback
+- `genome-daily-pipeline` — run 48300979674: `error:The Amazon CloudFront distribution is configured to block access from your country` — cause: data downloads blocked by CDN geo policy — action: external; needs a mirror
+- `refresh-top-movies` — run 48305849815: `##[error]Process completed with exit code 1. under continue-on-error (L65)` — cause: a step fails outright, masked by continue-on-error — action: remove the mask or name the failure
+- `worldclass-intelligence` — run 48292246878: `403 Client Error: Forbidden, 3 retries then continue` — cause: an upstream endpoint blocks the runner — action: external; add backoff/skip
+
+## Still failed / stale (2)
+
+- `claude-gainer-tracker` — FAILED — run 48300841128: `Step 9 'Fail on swallowed scanner/retrain failures' -> no .joblib models in claude_gainer_ml/models/, reason=no_models`
+- `branch-large-file-dup-guard` — STALE_FAILURE — run 48213939782: `latest main run failed at 02:32Z (workflow_dispatch), no newer run`
+
+## Peer cross-checks (unchanged from v4)
 
 - dna-mutation-cycle TypeError (NoneType > int) at alpha_engine/dna_mutation_engine.py:106 is fixed — **CONFIRMED on main** — L107 and L462 now read (t.get('pnl_pct') or 0) > 0
 - ml-battleground-retrain scikit-learn>=1.9.1 was unsatisfiable on Python 3.10 and is fixed — **CONFIRMED on main** — workflow now pins python-version '3.12' with a comment citing the pip error
@@ -59,18 +53,8 @@ Repo `eltonaguiar/findtorontoevents_antigravity.ca`. Population: all 434 workflo
 - live workflow state is 434 total / 385 active / 49 disabled — **REFUTED at 13:50Z** — actions/workflows: 434 total / 389 active / 45 disabled_manually
 - hc-parity failed with divergent=1 — **SUPERSEDED** — latest main run 48276057930 success
 
-## Where my numbers stand
-
-- 434 files / 389 active / 45 disabled is what `actions/workflows` returns at 13:50Z; a peer note claiming 385/49 is refuted by that call (timestamped, re-checkable).
-- The 129 "no log content" rows from my first pass remain withdrawn: they were my own API quota, and all 129 re-read at 32-131 KB.
-- The 117 zero-job failures at 10:44-10:48Z remain excluded: branch runs on `fix/forward-trackers-20261209` from a YAML break fixed by `c947f361`.
-
-## Fix opened
-
-PR #1796 — `ci: fetch dashboard_data.json before the steps that read it`. Two workflows (`ab_analysis`, `validation-gates`) read a gitignored, hourly-generated payload without fetching it; twelve others already fetch it from `https://findtorontoevents.ca/audit/data/dashboard_data.json` (verified HTTP 200 / 30,037,254 B).
-
 ## Limits
 
 - One log per workflow (latest main run), not history.
-- `STALE_FAILURE` means the latest main run is red but 12 h old and has not re-run since; it is not counted as a live failure.
-- Measurement only except PR #1796; no other workflow file was touched.
+- `STALE_FAILURE` = latest main run is red but 12 h old and has not re-run since; not counted as live.
+- Two PRs merged in this pass (#1796, #1801); no other workflow file was touched.

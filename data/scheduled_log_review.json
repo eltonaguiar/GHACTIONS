@@ -1,13 +1,13 @@
 {
  "schema": "workflow-fleet-review/v4",
- "as_of": "2026-12-09T14:05Z",
+ "as_of": "2026-12-09T14:35Z",
  "source": "PyYAML trigger parse of all 434 workflow files + latest main run per workflow (actions/runs) + its log read (gh run view --log)",
  "counts": {
   "IN_FLIGHT": 17,
   "NO_RUN_ON_MAIN": 9,
-  "GREEN_WITH_ERRORS": 7,
-  "GREEN": 352,
+  "GREEN": 354,
   "DISABLED": 45,
+  "GREEN_WITH_ERRORS": 5,
   "STALE_FAILURE": 1,
   "FAILED": 1,
   "SKIPPED": 2,
@@ -85,7 +85,7 @@
    "crons": [
     "16 5 * * *"
    ],
-   "class": "GREEN_WITH_ERRORS",
+   "class": "GREEN",
    "last_run": {
     "id": 48277590561,
     "utc": "2026-12-09T10:05:59Z",
@@ -99,10 +99,11 @@
      "Traceback (most recent call last):"
     ]
    },
-   "evidence": "ERROR: .../audit_dashboard/data/dashboard_data.json missing (step then prints 'verify_system_pf non-fatal' and exits 0)",
-   "root_cause": "dashboard_data.json is gitignored and never fetched; verification never ran",
-   "action": "PR #1796 adds the fetch step",
-   "evidence_verified": "log read 2026-12-09T14:05Z"
+   "evidence": "FIXED and verified: `# verify_system_pf: targets=1 ... Dash_pf=3.39 ... verdict counts: {'DB_MISSING': 1}` \u2014 the verification now runs and immediately surfaces the DB side missing for copy_trader_clones",
+   "root_cause": "the step read a gitignored payload that was never fetched, so it printed 'dashboard_data.json missing' and exited 0 without verifying anything",
+   "action": "PR #1796 merged; verified run 48319803457. Next defect exposed: copy_trader_clones has no DB stats",
+   "evidence_verified": "log read 2026-12-09T14:05Z",
+   "resolved": true
   },
   {
    "slug": "academic-strategies-daily",
@@ -10159,7 +10160,7 @@
     "workflow_dispatch"
    ],
    "crons": [],
-   "class": "GREEN_WITH_ERRORS",
+   "class": "GREEN",
    "last_run": {
     "id": 48245607758,
     "utc": "2026-12-09T06:40:28Z",
@@ -10173,10 +10174,11 @@
      "Traceback (most recent call last):"
     ]
    },
-   "evidence": "FileNotFoundError: dashboard_data.json not found at .../audit_dashboard/data/dashboard_data.json",
-   "root_cause": "same missing gitignored payload; the audit step skips itself",
-   "action": "PR #1796 adds the fetch step",
-   "evidence_verified": "log read 2026-12-09T14:05Z"
+   "evidence": "FIXED and verified on main: the anti-overfit audit now runs (per-source PBO/Sharpe JSON in the log, rc=0) instead of FileNotFoundError/argparse-exit-2",
+   "root_cause": "two defects in one line: the gitignored payload was never fetched, and `--json` had neither a source_system nor --top, so the tool always exited 2; `| head -50` then added Python's closed-pipe exit 120",
+   "action": "PR #1796 + #1801 merged; verified run 48321305102 on da30490d",
+   "evidence_verified": "log read 2026-12-09T14:05Z",
+   "resolved": true
   },
   {
    "slug": "value_resolver_quarterly",
@@ -10704,6 +10706,37 @@
    "claim": "hc-parity failed with divergent=1",
    "verdict": "SUPERSEDED",
    "evidence": "latest main run 48276057930 success"
+  }
+ ],
+ "fixes": [
+  {
+   "pr": 1796,
+   "sha": "830b9bd14221d327e9b15afacd1c41a90688fffb",
+   "title": "fetch dashboard_data.json before the steps that read it"
+  },
+  {
+   "pr": 1799,
+   "sha": "4888dea62128102157f68d2fa4be529672626984",
+   "title": "--top 50 + truthful warning (superseded: the run block was overwritten on main)"
+  },
+  {
+   "pr": 1801,
+   "sha": "da30490dd5630374a16bfa232c5afe5d3d9bca12",
+   "title": "--top 50 + no pipe into head; verified green with real audit output"
+  }
+ ],
+ "verified_runs": [
+  {
+   "workflow": "validation-gates",
+   "run": 48321305102,
+   "sha": "da30490d",
+   "result": "success; audit emitted per-source PBO/Sharpe, no warning"
+  },
+  {
+   "workflow": "ab_analysis",
+   "run": 48319803457,
+   "sha": "af3b24e0",
+   "result": "success; verify_system_pf targets=1, DB_MISSING surfaced"
   }
  ]
 }

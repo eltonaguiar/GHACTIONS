@@ -414,7 +414,7 @@
       <thead><tr><th>Workflow</th><th>Event</th><th>Q</th><th>Runs</th><th>Avg min</th><th>Fail%</th><th>Defect codes</th></tr></thead>
 <!-- ============== SCHEDULED FLEET: LIVE API + LOG VERDICTS ============== -->
 <section id="schedlog">
-  <h2>Workflow fleet — live API + per-run log verdicts <span class="small" style="font-weight:400">— scheduled first, re-verified 2026-12-09 14:05Z</span></h2>
+  <h2>Workflow fleet — live API + per-run log verdicts <span class="small" style="font-weight:400">— scheduled first, re-verified 2026-12-09 14:35Z</span></h2>
   <p class="small">Counts come from a real YAML parse of each workflow's <code>on.schedule</code> (PyYAML, not a regex — a comment that mentions "cron" is not a schedule). Every <strong>active</strong> workflow that carries a <code>cron</code>, resolved from <code>actions/runs?event=schedule&amp;branch=main</code>, then <strong>its latest run log downloaded and read</strong> (not just its conclusion). A green conclusion with <code>##[error]</code> or a traceback in the log is counted as <em>green with errors</em>: the run succeeded and the defect still happened. Rows whose log came back under 1.2&nbsp;KB are marked <em>no log content</em> — the run is green, but nothing in the log proves work was done, so they stay on the follow-up list rather than being called clean.</p>
 
   <div class="grid">
@@ -1080,6 +1080,7 @@ fetch('data/scheduled_log_review.json').then(r=>r.ok?r.json():null).then(j=>{
     bad.map(r=>'<code>'+r.slug+'</code>').join(', ')+
     '. Full data: <a href="data/scheduled_log_review.json">data/scheduled_log_review.json</a>.'+
     ((j.withdrawn&&j.withdrawn.length)? '<br><strong>Withdrawn from my earlier set:</strong> '+j.withdrawn.map(w=>'<code>'+w.slug+'</code> ('+w.reason+')').join(' · '):'')+
+    ((j.fixes&&j.fixes.length)? '<br><strong>Fixes opened and verified on main:</strong><ul class="small">'+j.fixes.map(f=>'<li>#'+f.pr+' — '+f.title).join('')+'</ul>'+((j.verified_runs||[]).map(v=>'<li class="small">'+v.workflow+' run '+v.run+' on <code>'+v.sha+'</code>: '+v.result+'</li>').join('')):'')+
     ((j.cross_checks&&j.cross_checks.length)? '<br><strong>Peer cross-checks:</strong><ul class="small">'+j.cross_checks.map(c=>'<li>'+c.claim+' — <strong>'+c.verdict+'</strong> ('+c.evidence+')</li>').join('')+'</ul>':'');
   const order={FAILED:0,STALE_FAILURE:1,GREEN_WITH_ERRORS:1,CANCELLED:2,SKIPPED:3,NO_RUN_ON_MAIN:4,IN_FLIGHT:5,GREEN:6,DISABLED:7};
   function badge(cl){
