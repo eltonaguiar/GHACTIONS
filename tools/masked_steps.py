@@ -33,7 +33,8 @@ def workflow_lines(path: str):
         return _CACHE[path]
     try:
         r = subprocess.run([GIT, "-C", str(REPO), "show", f"origin/main:{path}"],
-                           capture_output=True, text=True, timeout=60)
+                           capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=60)
         if r.returncode == 0 and r.stdout.strip():
             _CACHE[path] = (r.stdout.splitlines(), "origin/main")
             return _CACHE[path]
