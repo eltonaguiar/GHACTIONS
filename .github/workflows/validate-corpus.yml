@@ -107,17 +107,17 @@ jobs:
         # Local and quota-free: 444 rows compared, 0 skipped. Rows without a stored YAML are
         # reported as skipped, never as passing.
         run: python3 tools/check_trigger_consistency.py
-      - name: Self-test (the artifact counter must reject a stale figure)
-        # Same discipline as the trigger gate: prove the check can fail before trusting it to pass.
-        # The counter reads `git ls-files`, so the fixture must be a real repository - and the mutation
-        # that should be caught has to be COMMITTED, because untracked files are deliberately ignored
-        # (counting a working tree is what overstated PR folders 39x in the first place).
+      - name: Self-test (the artifact counter must reject LOST evidence)
+        # Both counters now fail on shrinkage and only warn on growth: peers add reviews and logs continuously, so
+        # growth is the corpus working, while a published figure exceeding the tree means evidence disappeared.
+        # This fixture therefore REMOVES a committed log and requires a non-zero exit.
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
           d="$tmp/eltonaguiar/findtorontoevents_antigravity.ca"
           mkdir -p "$d/runs/x/logs" "$d/WORKFLOWS/x/latest" "$tmp/data"
           printf 'x' > "$d/runs/x/logs/1_2.log.gz"
+          printf 'x' > "$d/runs/x/logs/3_4.log.gz"
           printf 'name: x\n' > "$d/WORKFLOWS/x/latest/workflow.yml"
           git -C "$tmp" init -q
           git -C "$tmp" config user.email selftest@example.invalid
@@ -126,16 +126,16 @@ jobs:
           git -C "$tmp" commit -qm base
           python3 tools/count_artifacts.py --write --root "$tmp"
           python3 tools/count_artifacts.py --check --root "$tmp"
-          printf 'x' > "$d/runs/x/logs/3_4.log.gz"
+          rm "$d/runs/x/logs/3_4.log.gz"
           git -C "$tmp" add -A
-          git -C "$tmp" commit -qm second
+          git -C "$tmp" commit -qm loss
           if python3 tools/count_artifacts.py --check --root "$tmp"; then
-            echo "::error::artifact check passed after the tracked tree gained a log file"
+            echo "::error::artifact check passed after a tracked log was removed"
             exit 1
           fi
-          echo "self-test OK: stale count rejected"
+          echo "self-test OK: lost evidence rejected"
 
-      - name: Artifact counts (data/artifacts.json must match the tree)
+      - name: Artifact counts (fail on lost evidence, warn on growth)
         # Why: the page states how much evidence the corpus holds. Those figures were typed, and by
         # 2026-12-09 every one had drifted - 442 YAML claimed vs 444 held, 416 log folders claimed vs 427,
         # and the repos row still said "873 logs - 0 YAML - 0 run JSON - 0 reviews" about a corpus with
