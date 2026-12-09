@@ -35,8 +35,11 @@ def main():
 
     corpus = {w["path"] for w in json.loads(CORPUS_INDEX.read_text(encoding="utf-8"))["workflows"]}
     live = live_workflows(a.repo, a.snapshot)
-    dark = sorted(w["path"] for w in live
-                  if not w["path"].startswith("dynamic/") and w["path"] not in corpus)
+    unknown = [w for w in live
+               if not w["path"].startswith("dynamic/") and w["path"] not in corpus]
+    # A disabled dark workflow is intentionally parked, not a gap. Only ACTIVE dark fails.
+    dark = sorted(w["path"] for w in unknown if w.get("state") != "disabled_manually")
+    parked = sorted(w["path"] for w in unknown if w.get("state") == "disabled_manually")
     dynamic = sorted(w["path"] for w in live if w["path"].startswith("dynamic/"))
     residue = sorted(p for p in corpus if p not in {w["path"] for w in live})
 
@@ -44,14 +47,18 @@ def main():
              f"Repo: `{a.repo}`  ",
              f"Live workflows: **{len(live)}**  ",
              f"Corpus entries: **{len(corpus)}**  ",
-             f"Dark (live, no corpus entry): **{len(dark)}**  ",
+             f"Dark ACTIVE (live, no corpus entry): **{len(dark)}**  ",
+             f"Dark but disabled (parked): **{len(parked)}**  ",
              f"GitHub-managed dynamic (ignored): **{len(dynamic)}**  ",
              f"Corpus-only (residue/renamed): **{len(residue)}**", ""]
     if dark:
-        lines += ["## FAIL — live but no YAML in corpus", ""]
+        lines += ["## FAIL — active but no YAML in corpus", ""]
         lines += [f"- `{p}`" for p in dark]
     else:
-        lines += ["## PASS", "", "Every non-dynamic live workflow has a corpus entry."]
+        lines += ["## PASS", "", "Every active non-dynamic workflow has a corpus entry."]
+    if parked:
+        lines += ["", "## Parked (disabled, no corpus entry — acceptable)", ""]
+        lines += [f"- `{p}`" for p in parked]
     if dynamic:
         lines += ["", "## Ignored (not YAML)", ""] + [f"- `{p}`" for p in dynamic]
     lines += ["", "Exit code is 1 when `dark` is non-empty, so this can gate CI."]

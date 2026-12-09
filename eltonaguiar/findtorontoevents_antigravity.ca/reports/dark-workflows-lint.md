@@ -3,11 +3,17 @@
 Repo: `eltonaguiar/findtorontoevents_antigravity.ca`  
 Live workflows: **434**  
 Corpus entries: **442**  
-Dark (live, no corpus entry): **11**  
+Dark ACTIVE (live, no corpus entry): **2**  
+Dark but disabled (parked): **9**  
 GitHub-managed dynamic (ignored): **4**  
 Corpus-only (residue/renamed): **23**
 
-## FAIL — live but no YAML in corpus
+## FAIL — active but no YAML in corpus
+
+- `.github/workflows/prereg-denominator-guard.yml`
+- `.github/workflows/workflow-pythonpath-guard.yml`
+
+## Parked (disabled, no corpus entry — acceptable)
 
 - `.github/workflows/db-secret-scan.yml`
 - `.github/workflows/mermaid-test-deploy.yml`
@@ -16,10 +22,8 @@ Corpus-only (residue/renamed): **23**
 - `.github/workflows/ops-laptop-ssh-tunnel.yml`
 - `.github/workflows/ops-laptop-wsl-addkey.yml`
 - `.github/workflows/ops-laptop-wsl-probe.yml`
-- `.github/workflows/prereg-denominator-guard.yml`
 - `.github/workflows/queue-probe-max.yml`
 - `.github/workflows/queue-probe-single.yml`
-- `.github/workflows/workflow-pythonpath-guard.yml`
 
 ## Ignored (not YAML)
 
