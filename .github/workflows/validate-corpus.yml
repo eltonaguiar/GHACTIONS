@@ -19,6 +19,11 @@ on:
     paths:
       - 'INDEX.json'
       - 'INDEX.md'
+      # 2026-12-09: index.html was missing, so a commit that changed only the page's prose
+      # triggered no validation at all -- including the "Page literals" step, whose entire
+      # job is to compare that page's no-JS fallbacks against data/*.json. Caught when a
+      # one-line page edit produced no validator run. The page is the artifact; validate it.
+      - 'index.html'
       - 'WORKFLOWS/**'
       - 'data/**'
       - 'tools/**'
