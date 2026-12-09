@@ -31,11 +31,11 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 404,
+  "GREEN_VERIFIED": 405,
   "BY_DESIGN": 35,
   "NEVER_RAN": 9,
   "SILENT_FAILURE": 7,
-  "PROVISIONAL_GREEN": 2,
+  "PROVISIONAL_GREEN": 1,
   "RED": 1
  },
  "workflows": [
@@ -3469,7 +3469,7 @@
    "slug": "copilot",
    "triggers": [],
    "verdict": "BY_DESIGN",
-   "verdict_note": "GitHub-managed workflow: created by the platform (Copilot / Dependabot / Pages / dependency graph), never a YAML file in this repository. Listed so the inventory reconciles with /actions/workflows; there is no job code to extract and nothing to review.",
+   "verdict_note": "GitHub-managed (dynamic/copilot): no YAML in the repository, nothing to extract or fix. BY_DESIGN confirmed; review document added 2026-12-09 so the row is not a silent zero.",
    "workflow_state": "active"
   },
   {
@@ -12543,7 +12543,7 @@
    "slug": "pages-build-deployment",
    "triggers": [],
    "verdict": "BY_DESIGN",
-   "verdict_note": "GitHub-managed workflow: created by the platform (Copilot / Dependabot / Pages / dependency graph), never a YAML file in this repository. Listed so the inventory reconciles with /actions/workflows; there is no job code to extract and nothing to review.",
+   "verdict_note": "GitHub-managed (dynamic/pages): no YAML in the repository. Its effect is observable - every corpus push produced a Pages run concluding success and the live page carried that commit's numbers (checked with a cache-buster). BY_DESIGN; review document added 2026-12-09.",
    "workflow_state": "active"
   },
   {
@@ -18929,8 +18929,8 @@
     "push",
     "pull_request"
    ],
-   "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "gh jobs: guard=success, steps_failed=0 gh log 578 lines, ##[error]=0 exit-fail=0 traceback=0 gh fallback (post-tracker run).",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "re-read 48367252514 (2026-12-09T17:54Z, push, main): 'repo-package-as-script guard: 642 invocation(s) checked, 0 violation(s)'. The tool exits 1 on violations (return 1 if result['violations'] else 0) and tests/test_workflow_pythonpath.py proves the failure path on the real repo (test_real_repository_guard_fails_when_pythonpath_is_stripped). A counted population plus a demonstrated failure mode = GREEN_VERIFIED. Watch: if the invocation count falls to 0 the enumeration broke, not the repo.",
    "workflow_state": "active"
   },
   {
