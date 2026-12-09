@@ -133,9 +133,13 @@
   </div>
 
   <div class="note red">
-    <strong>Not complete.</strong> The inventory is populated; the <em>evidence</em> layer is partial.
-    Logs exist for a subset, but job code (workflow YAML), run/job JSON and evidence-grade reviews
-    are not yet in the corpus. Any "reviewed" count that is not derived from <code>INDEX.json</code> is wrong.
+    <strong>Complete in two layers, honest about the third.</strong> Job code is fully extracted
+    (<span id="c-note-yaml">444</span> of <span id="c-note-rows">444</span> rows carry a stored <code>workflow.yml</code>)
+    and run/job metadata exists for <span id="c-note-runj">414</span> collected runs.
+    The partial layer is <em>evidence</em>: <span id="c-note-revs">436</span> review documents exist, but only
+    <span id="c-note-quote">44</span> quote a log line and <span id="c-note-rubric">24</span> meet this corpus's rubric
+    (verdict + run id + cited excerpt). Expired logs (API 410) are unverified, never passing.
+    Any "reviewed" count not derived from <code>data/reviews.json</code> or <code>INDEX.json</code> is wrong.
   </div>
 
   <h3>Definitions &amp; scope (so the numbers can't be misread)</h3>
@@ -1209,6 +1213,9 @@ fetch('eltonaguiar/findtorontoevents_antigravity.ca/_state/validated-fixes.json'
     set('c-rev-docs', fmt(v.review_docs));
     set('c-rev-quote', fmt(v.quotes_log));
     set('c-rev-rubric', fmt(v.meets_rubric));
+    set('c-note-revs', fmt(v.review_docs));
+    set('c-note-quote', fmt(v.quotes_log));
+    set('c-note-rubric', fmt(v.meets_rubric));
     set('c-ext-rev', fmt(v.review_docs));
     set('c-ext-rev-quote', fmt(v.quotes_log));
     set('c-ext-rev-rubric', fmt(v.meets_rubric));
@@ -1221,6 +1228,9 @@ fetch('eltonaguiar/findtorontoevents_antigravity.ca/_state/validated-fixes.json'
   fetch('data/artifacts.json', {cache: 'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
     if (!a) return;
     set('c-art-logs', fmt(a.logs));
+    set('c-note-yaml', fmt(a.workflow_yaml));
+    set('c-note-rows', fmt(a.index_rows));
+    set('c-note-runj', fmt(a.run_json));
     set('c-measured', a.generated_at ? a.generated_at.replace('T',' ').replace('Z',' UTC') : 'unknown');
     set('c-art-folders', fmt(a.log_folders));
     set('c-art-yaml', fmt(a.workflow_yaml));
