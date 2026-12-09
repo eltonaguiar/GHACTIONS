@@ -1,6 +1,6 @@
 {
  "schema": "gha-validated-fixes/v1",
- "generated_at": "2026-12-09T18:01:14Z",
+ "generated_at": "2026-12-09T18:40:36Z",
  "generated_by": "hermes audit loop",
  "purpose": "the corpus reported 'Failure reproduced / validated fix: 0 recorded'. These are fixes with a real validation run and a cited log line -- the two things that class requires. Nothing here is a stub.",
  "entries": [
@@ -134,6 +134,23 @@
     "run 48368037975 completed/success (17:57)",
     "commit 39084080 files: ['meta_strategy/data/meta_strategy.db', 'meta_strategy/data/swarm_weights.json']",
     "combo_metrics committed: False"
+   ]
+  },
+  {
+   "workflow": "ci-tests",
+   "slug": "ci-tests",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "main's ci-tests was red from 17:42Z with three distinct defects stacked: (a) 4 failures - the equity/ETF failover wiring merged at 16:23 was missing from tools/live_pnl_tracker.py again (a lost update), so fetch_price returned 'yfinance failed' where the tests demand 'yfinance+equity_failover failed'; (b) 8 errors - all ERROR-at-setup in tools/tests/test_audit_deploy_per_target.py, because the deploy_code fixture asserted lines[0] was the heredoc opener and a wall-clock comment had been inserted above it; (c) 1 latent failure the fixture bug had been hiding - test_deploy_step_runs_sequentially banned ThreadPoolExecutor outright and asserted two string counts from an implementation that no longer exists.",
+   "fix": [
+    "8ea2d1ba restore the 049e4259 content of tools/live_pnl_tracker.py (verified: the two versions differ by exactly the failover probe and the drift comparison, nothing else)",
+    "54895ebb deploy_code fixture locates the single heredoc opener instead of assuming line 0, and asserts there is exactly one",
+    "54ecfde8 replace the serialisation ban with the guarantee that survived the 2026-12-09 parallelisation: audit-deploy-target-failed must be present, and a ThreadPoolExecutor (if present) must come with Lock"
+   ],
+   "validation_run": "48373575514",
+   "validation": "success on both matrix legs - 10710 passed, 470 skipped, 87 deselected, 2 xfailed, 1 xpassed, and no FAILURES or ERRORS section at all. The push run 48373540178 on the same commit also succeeded. Main was last green at 16:26 (scheduled gate); the three defects above account for the gap.",
+   "cited_log_line": [
+    "= 10710 passed, 470 skipped, 87 deselected, 2 xfailed, 1 xpassed, 4 warnings in 426.93s (0:07:06) =",
+    "= 10710 passed, 470 skipped, 87 deselected, 2 xfailed, 1 xpassed, 9 warnings in 643.84s (0:10:43) ="
    ]
   }
  ],
