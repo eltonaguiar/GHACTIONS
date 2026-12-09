@@ -100,7 +100,8 @@ def main():
             print("::error::data/reviews.json missing - run tools/count_reviews.py --write")
             return 1
         old = json.load(open(out, encoding="utf-8"))
-        diff = {k: (old.get(k), got[k]) for k in got if k != "schema" and old.get(k) != got[k]}
+        VOLATILE = {"schema", "generated_at", "basis"}
+        diff = {k: (old.get(k), got[k]) for k in got if k not in VOLATILE and old.get(k) != got[k]}
         if diff:
             print("::error::data/reviews.json is stale: " + ", ".join(f"{k} recorded {v[0]} measured {v[1]}" for k, v in diff.items()))
             return 1

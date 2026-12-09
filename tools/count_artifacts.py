@@ -108,7 +108,8 @@ def main():
             print("::error::data/artifacts.json is missing - run tools/count_artifacts.py --write")
             return 1
         old = json.load(open(OUT, encoding="utf-8"))
-        diff = {k: (old.get(k), got[k]) for k in got if k != "schema" and old.get(k) != got[k]}
+        VOLATILE = {"schema", "generated_at", "basis"}
+        diff = {k: (old.get(k), got[k]) for k in got if k not in VOLATILE and old.get(k) != got[k]}
         if diff:
             print("::error::data/artifacts.json is stale: " + ", ".join(f"{k} recorded {v[0]} measured {v[1]}" for k, v in diff.items()))
             print("::error::run: python3 tools/count_artifacts.py --write")
