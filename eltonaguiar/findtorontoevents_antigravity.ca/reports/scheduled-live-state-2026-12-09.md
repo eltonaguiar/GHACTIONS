@@ -1,20 +1,20 @@
 # Scheduled workflows - latest live state (2026-12-09)
 
-One batched pass: **11 API calls** for **348** scheduled workflows (runs are fetched 100 at a time, latest run kept per workflow), instead of one call each.
+One batched pass: **41 API calls** for **349** scheduled workflows (runs are fetched 100 at a time, latest run kept per workflow), instead of one call each.
 
 | Signal | Count |
 |---|---|
-| Scheduled workflows in corpus | 348 |
-| With a main-branch run found | 213 |
-| In progress at capture | 12 |
-| Last run changed since corpus | 213 |
+| Scheduled workflows in corpus | 349 |
+| With a main-branch run found | 224 |
+| In progress at capture | 7 |
+| Last run changed since corpus | 179 |
 
 ## Latest main-branch conclusion
 
 | Conclusion | Count |
 |---|---|
-| success | 199 |
-| none | 147 |
+| success | 215 |
+| none | 132 |
 | failure | 2 |
 
 ## Not successful (2)
@@ -24,11 +24,10 @@ One batched pass: **11 API calls** for **348** scheduled workflows (runs are fet
 | `claude-gainer-tracker` | failure | 48300841128 | 2026-12-09T12:55 | - |
 | `strategy-exploration` | failure | 48301777551 | 2026-12-09T12:54 | - |
 
-## No main-branch scheduled run found (135)
+## No main-branch scheduled run found (125)
 
 Could be disabled, never run, or only run on another branch.
 
-- `ab_analysis` (latest on none)
 - `academic-strategies-daily` (latest on none)
 - `ai-leaderboard-freshness` (latest on none)
 - `ai-model-portfolios-daily` (latest on none)
@@ -55,7 +54,6 @@ Could be disabled, never run, or only run on another branch.
 - `bt-backtest-trades-sync` (latest on none)
 - `bt-backtest-trades-sync-2` (latest on none)
 - `cftc-cot-refresh` (latest on none)
-- `cross-db-audit` (latest on none)
 - `daily-miracle-scan` (latest on none)
 - `daily-picks-snapshot` (latest on none)
 - `daily-stock-refresh` (latest on none)
@@ -65,7 +63,6 @@ Could be disabled, never run, or only run on another branch.
 - `discord-bot` (latest on none)
 - `discord-heartbeat` (latest on none)
 - `discord_status` (latest on none)
-- `dna-mutation-cycle` (latest on none)
 - `dxy-state-update` (latest on none)
 - `edge-stability-daily` (latest on none)
 - `edge-stability-refresh` (latest on none)
@@ -84,26 +81,21 @@ Could be disabled, never run, or only run on another branch.
 - `gate-config-emit` (latest on none)
 - `genome-evolution` (latest on none)
 - `gha-stale-workflows-audit` (latest on none)
-- `gha-workflow-audit` (latest on none)
 - `growth-stock-screener-daily` (latest on none)
 - `h004-backtest` (latest on none)
 - `h103-forward-logger` (latest on none)
-- `hc-parity` (latest on none)
 - `hierarchical-bayes` (latest on none)
 - `hyro-bridge-regen` (latest on none)
-- `hyro-daily` (latest on none)
 - `incidents-enhancements-nightly` (latest on none)
 - `index-creator-content` (latest on none)
 - `insider-trades-refresh` (latest on none)
 - `macd-rsi-m048-shadow-daily` (latest on none)
 - `master-picks-health` (latest on none)
 - `mercury2-retrain` (latest on none)
-- `ml-battleground-retrain` (latest on none)
 - `ml-gatekeeper-train-ab` (latest on none)
 - `ml-monthly-retrain` (latest on none)
 - `ml-staleness-watchdog` (latest on none)
 - `model-picks-emission` (latest on none)
-- `monthly-calibrator-refit` (latest on none)
 - `monthly-tournament` (latest on none)
 - `mutation-analysis-report` (latest on none)
 - `mutation-lifecycle-runner` (latest on none)
@@ -131,7 +123,6 @@ Could be disabled, never run, or only run on another branch.
 - `scrape-events` (latest on none)
 - `sec-edgar-fetch` (latest on none)
 - `secret-rotation-reminder` (latest on none)
-- `secret-scan` (latest on none)
 - `send-accountability-reminders` (latest on none)
 - `sign-coherence-gate` (latest on none)
 - `simulation-picks-resolver` (latest on none)
@@ -152,7 +143,6 @@ Could be disabled, never run, or only run on another branch.
 - `top-gainers-scan` (latest on none)
 - `torontoevent-algorithm-refresh` (latest on none)
 - `torontoevent-backtest-and-deploy-roocode` (latest on none)
-- `torontoevent-backtest-and-deploy` (latest on none)
 - `track-quick-picks` (latest on none)
 - `value_resolver_quarterly` (latest on none)
 - `value_screener_weekly` (latest on none)
@@ -167,7 +157,6 @@ Could be disabled, never run, or only run on another branch.
 ## TODO
 
 - [ ] **2hour_challenge** - watch in-progress run 48301182003
-- [ ] **ab_analysis** - no main run: confirm enabled/needed
 - [ ] **academic-strategies-daily** - no main run: confirm enabled/needed
 - [ ] **ai-leaderboard-freshness** - no main run: confirm enabled/needed
 - [ ] **ai-model-portfolios-daily** - no main run: confirm enabled/needed
@@ -198,24 +187,18 @@ Could be disabled, never run, or only run on another branch.
 - [ ] **cftc-cot-refresh** - no main run: confirm enabled/needed
 - [ ] **claude-gainer-tracker** - fix failing run 48300841128 (failure)
 - [ ] **copy-trader-intelligence** - watch in-progress run 48307037163
-- [ ] **cross-db-audit** - no main run: confirm enabled/needed
-- [ ] **crypto-ohlcv-refresh** - watch in-progress run 48306862824
 - [ ] **daily-miracle-scan** - no main run: confirm enabled/needed
 - [ ] **daily-picks-snapshot** - no main run: confirm enabled/needed
 - [ ] **daily-stock-refresh** - no main run: confirm enabled/needed
 - [ ] **daily_runs** - no main run: confirm enabled/needed
-- [ ] **darwin-evolution** - watch in-progress run 48306162806
 - [ ] **db-backup-email** - no main run: confirm enabled/needed
 - [ ] **deals-refresh** - no main run: confirm enabled/needed
 - [ ] **discord-bot** - no main run: confirm enabled/needed
 - [ ] **discord-heartbeat** - no main run: confirm enabled/needed
 - [ ] **discord_status** - no main run: confirm enabled/needed
-- [ ] **dna-mutation-cycle** - no main run: confirm enabled/needed
 - [ ] **dxy-state-update** - no main run: confirm enabled/needed
-- [ ] **dynamic-alpha-engine** - watch in-progress run 48303723360
 - [ ] **edge-stability-daily** - no main run: confirm enabled/needed
 - [ ] **edge-stability-refresh** - no main run: confirm enabled/needed
-- [ ] **enhanced-ml-crypto** - watch in-progress run 48305234754
 - [ ] **eq-forward-tracker** - no main run: confirm enabled/needed
 - [ ] **equities-agent** - no main run: confirm enabled/needed
 - [ ] **etf-agent** - no main run: confirm enabled/needed
@@ -224,7 +207,6 @@ Could be disabled, never run, or only run on another branch.
 - [ ] **etf-trend-forward-month-end** - no main run: confirm enabled/needed
 - [ ] **feature-stability-check** - no main run: confirm enabled/needed
 - [ ] **forward-ledger-sync** - no main run: confirm enabled/needed
-- [ ] **forward-signal-scanner** - watch in-progress run 48305852016
 - [ ] **full-site-js-errors** - no main run: confirm enabled/needed
 - [ ] **funding-rate-collector** - no main run: confirm enabled/needed
 - [ ] **futures-agent** - no main run: confirm enabled/needed
@@ -232,14 +214,12 @@ Could be disabled, never run, or only run on another branch.
 - [ ] **gate-config-emit** - no main run: confirm enabled/needed
 - [ ] **genome-evolution** - no main run: confirm enabled/needed
 - [ ] **gha-stale-workflows-audit** - no main run: confirm enabled/needed
-- [ ] **gha-workflow-audit** - no main run: confirm enabled/needed
 - [ ] **growth-stock-screener-daily** - no main run: confirm enabled/needed
 - [ ] **h004-backtest** - no main run: confirm enabled/needed
 - [ ] **h103-forward-logger** - no main run: confirm enabled/needed
-- [ ] **hc-parity** - no main run: confirm enabled/needed
 - [ ] **hierarchical-bayes** - no main run: confirm enabled/needed
 - [ ] **hyro-bridge-regen** - no main run: confirm enabled/needed
-- [ ] **hyro-daily** - no main run: confirm enabled/needed
+- [ ] **hyro-daily** - watch in-progress run 48309170424
 - [ ] **incidents-enhancements-nightly** - no main run: confirm enabled/needed
 - [ ] **index-creator-content** - no main run: confirm enabled/needed
 - [ ] **insider-trades-refresh** - no main run: confirm enabled/needed
@@ -247,12 +227,10 @@ Could be disabled, never run, or only run on another branch.
 - [ ] **master-picks-health** - no main run: confirm enabled/needed
 - [ ] **mercury2-retrain** - no main run: confirm enabled/needed
 - [ ] **mirror-site** - watch in-progress run 48303640601
-- [ ] **ml-battleground-retrain** - no main run: confirm enabled/needed
 - [ ] **ml-gatekeeper-train-ab** - no main run: confirm enabled/needed
 - [ ] **ml-monthly-retrain** - no main run: confirm enabled/needed
 - [ ] **ml-staleness-watchdog** - no main run: confirm enabled/needed
 - [ ] **model-picks-emission** - no main run: confirm enabled/needed
-- [ ] **monthly-calibrator-refit** - no main run: confirm enabled/needed
 - [ ] **monthly-tournament** - no main run: confirm enabled/needed
 - [ ] **mutation-analysis-report** - no main run: confirm enabled/needed
 - [ ] **mutation-lifecycle-runner** - no main run: confirm enabled/needed
@@ -272,6 +250,7 @@ Could be disabled, never run, or only run on another branch.
 - [ ] **pod-h201-forward-clock** - no main run: confirm enabled/needed
 - [ ] **populate-alpha-macro-daily** - no main run: confirm enabled/needed
 - [ ] **prune-strategy-performance** - no main run: confirm enabled/needed
+- [ ] **qa-market-validation** - watch in-progress run 48309693456
 - [ ] **refresh-creator-updates** - no main run: confirm enabled/needed
 - [ ] **regime-detector** - no main run: confirm enabled/needed
 - [ ] **research-orchestrator** - no main run: confirm enabled/needed
@@ -280,12 +259,10 @@ Could be disabled, never run, or only run on another branch.
 - [ ] **scrape-events** - no main run: confirm enabled/needed
 - [ ] **sec-edgar-fetch** - no main run: confirm enabled/needed
 - [ ] **secret-rotation-reminder** - no main run: confirm enabled/needed
-- [ ] **secret-scan** - no main run: confirm enabled/needed
 - [ ] **send-accountability-reminders** - no main run: confirm enabled/needed
 - [ ] **sign-coherence-gate** - no main run: confirm enabled/needed
 - [ ] **simulation-picks-resolver** - no main run: confirm enabled/needed
 - [ ] **sleeve-daily** - no main run: confirm enabled/needed
-- [ ] **social-prediction-tracker** - watch in-progress run 48306951542
 - [ ] **stale-branch-cleanup** - no main run: confirm enabled/needed
 - [ ] **statistical_validation** - no main run: confirm enabled/needed
 - [ ] **stock-picks-writer** - no main run: confirm enabled/needed
@@ -303,9 +280,7 @@ Could be disabled, never run, or only run on another branch.
 - [ ] **top-gainers-scan** - no main run: confirm enabled/needed
 - [ ] **torontoevent-algorithm-refresh** - no main run: confirm enabled/needed
 - [ ] **torontoevent-backtest-and-deploy-roocode** - no main run: confirm enabled/needed
-- [ ] **torontoevent-backtest-and-deploy** - no main run: confirm enabled/needed
 - [ ] **track-quick-picks** - no main run: confirm enabled/needed
-- [ ] **ueps-pick-runner** - watch in-progress run 48305666632
 - [ ] **value_resolver_quarterly** - no main run: confirm enabled/needed
 - [ ] **value_screener_weekly** - no main run: confirm enabled/needed
 - [ ] **walk-forward-backtest** - no main run: confirm enabled/needed

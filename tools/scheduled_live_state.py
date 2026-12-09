@@ -137,8 +137,13 @@ def main():
         for r in bad:
             L.append(f"| `{r['slug']}` | {r['new_conclusion']} | {r['new_id']} | {str(r['new_at'])[:16]} | {','.join(map(str,r['in_progress'])) or '-'} |")
     if no_main:
-        L += ["", f"## No main-branch scheduled run found ({len(no_main)})", "",
-              "Could be disabled, never run, or only run on another branch.", ""]
+        L += ["", f"## No main-branch run found ({len(no_main)})", "",
+              "Expected for several classes, not necessarily a problem:",
+              "- `pull_request`-triggered workflows: the run's head branch is the PR branch, never `main`.",
+              "- disabled workflows (no runs while disabled) and residue files not registered in Actions.",
+              "- workflows whose latest run on `main` is older than the fetched run window.",
+              "- `gh-pages`: checked 2026-12-09 - it carries no `.github/workflows` at all, so nothing runs from it.",
+              ""]
         L += [f"- `{r['slug']}` (latest on {r['latest_any_branch'] or 'none'})" for r in no_main]
     L += ["", "## TODO", ""]
     for r in rows:
