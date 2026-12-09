@@ -1,0 +1,86 @@
+{
+ "schema": "display-to-evidence/v1",
+ "generated_at": "2026-12-09T12:09:52Z",
+ "payload_generated_at": "2026-12-09T11:33:23.708945+00:00",
+ "population": {
+  "V": "picks.recent_closed[*].pnl_pct",
+  "N": 3500,
+  "test": "t vs zero",
+  "bonferroni_abs_t": 2.58
+ },
+ "rows": [
+  {
+   "pick": "ETHUSDT SHORT",
+   "source": "polymarket_signals",
+   "n": 2,
+   "mean_pp": 0.75,
+   "t": 0.27,
+   "verdict": "nothing"
+  },
+  {
+   "pick": "AMZN SHORT",
+   "source": "regime_terminal",
+   "n": 0,
+   "verdict": "no closed history - unknowable"
+  },
+  {
+   "pick": "ADBE LONG",
+   "source": "ueps",
+   "n": 0,
+   "verdict": "no closed history - unknowable"
+  },
+  {
+   "pick": "USDJPY=X SHORT",
+   "source": "non_crypto_consensus",
+   "n": 0,
+   "verdict": "no closed history - unknowable"
+  },
+  {
+   "pick": "ZW=F LONG",
+   "source": "non_crypto_consensus",
+   "n": 0,
+   "verdict": "no closed history - unknowable"
+  },
+  {
+   "pick": "USDCHF=X SHORT",
+   "source": "non_crypto_consensus",
+   "n": 0,
+   "verdict": "no closed history - unknowable"
+  },
+  {
+   "pick": "XLV LONG",
+   "source": "kimi_riseoftheclaw",
+   "n": 1793,
+   "mean_pp": -0.43,
+   "t": -3.72,
+   "verdict": "significantly negative"
+  },
+  {
+   "pick": "BNBUSDT SHORT",
+   "source": "aggregated_picks",
+   "n": 5,
+   "mean_pp": 10.13,
+   "t": 1.99,
+   "verdict": "n=5, not significant"
+  },
+  {
+   "pick": "PA=F SHORT",
+   "source": "commodity_carry_momo",
+   "n": 0,
+   "verdict": "no closed history - unknowable"
+  }
+ ],
+ "summary": {
+  "no_closed_history": 6,
+  "significantly_negative_source": 1,
+  "sample_too_small": 2,
+  "positive_and_significant": 0
+ },
+ "rotation": "the displayed set changed between payload builds (AAPL/CT=F -> ADBE/ZW=F), churning among sources that mostly have no resolved history",
+ "book_context": {
+  "n": 3500,
+  "mean_pp": -0.328,
+  "t": -4.36
+ },
+ "rule": "a pick from a source with no resolved history is a hypothesis, not a position; a pick from a source with t<-2.58 is a warning the page prints as a recommendation"
+}
