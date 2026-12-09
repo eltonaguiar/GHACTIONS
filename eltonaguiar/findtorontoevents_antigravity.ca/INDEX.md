@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 458 workflows | 9 shards
 
-Verdicts: BY_DESIGN=36, GREEN_VERIFIED=405, NEVER_RAN=9, PROVISIONAL_GREEN=1, RED=1, SILENT_FAILURE=6
+Verdicts: BY_DESIGN=36, GREEN_VERIFIED=404, NEVER_RAN=9, PROVISIONAL_GREEN=1, RED=1, SILENT_FAILURE=7
 
 Final states: ACTIVE_WORK=83, COST_ONLY=2, ONE_OFF_ARCHIVE=30, STABLE=343 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -19,6 +19,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
+| SILENT_FAILURE | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48334108382 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `blacklist-reconciler` | 1 | 17 | 0 | 48228893278 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `claude-gainer-tracker` | 4 | 155 | 0 | 48309772019 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48285387294 | ACTIVE_WORK | - | - |
@@ -30,7 +31,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |
 | BY_DESIGN | Q2 | schedule | `tv-paper-tpsl-watchdog` | 2 | 701 | 0 | 48340524866 | STABLE | 48340524866 | - |
 | GREEN_VERIFIED | Q3 | schedule | `audit-dashboard` | 7 | 5,649 | 1,540 | 48301631632 | COST_ONLY | - | - |
-| GREEN_VERIFIED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48334108382 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `qa-market-validation` | 2 | 2,177 | 242 | 48333282685 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `copy-trader-intelligence` | 0 | 6,750 | 144 | 48330152609 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `regime-terminal` | 1 | 1,248 | 117 | 48339469481 | STABLE | 48339469481 | - |
