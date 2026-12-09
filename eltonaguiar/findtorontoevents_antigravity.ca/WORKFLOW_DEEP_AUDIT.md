@@ -136,3 +136,32 @@ claude-gainer-ml-live, claudes-test-portfolios, bt-backtest-trades-sync (pymysql
 
 ### Benign
 blacklist-reconciler (token preflight 403 rate-limit, bypassed by design).
+
+---
+
+## Batch 5 (15) — 2026-12-09
+| workflow | avg | max | fails | cache | realerr | flags |
+|---|---|---|---|---|---|---|
+| commodities-agent | 1.8 | 3.2 | 0/10 | 0 | 0 | GREEN |
+| consensus-outcome-tracker | 1.1 | 1.3 | 0/10 | 0 | 0 | GREEN |
+| contested-pick-checker | 0.7 | 1.0 | 0/10 | 0 | 0 | GREEN |
+| continuous-improvement-monitor | 1.7 | 2.6 | 0/10 | 4 | 0 | GREEN |
+| conviction-picks | 1.0 | 1.1 | 0/10 | 0 | 0 | GREEN |
+| copy-trader-forward-test | 7.3 | 10.8 | 0/10 | 0 | 0 | NO_CACHE |
+| copy-trader-intelligence | 26.6 | 35.3 | 0/10 | 0 | 0 | LONG(26.6m),NO_CACHE |
+| copytrader-tracker | 0.9 | 1.1 | 0/10 | 0 | 0 | GREEN |
+| correlation-monitor | 3.9 | 22.4 | 1/10 | 4 | 0 | FLAKY(1) |
+| cross-aggregator | 2.2 | 2.8 | 0/10 | 4 | 0 | GREEN |
+| cross-db-audit | 1.1 | 2.9 | 0/10 | 0 | 0 | GREEN |
+| crypto-intraday-sim | 3.8 | 14.1 | 1/10 | 0 | 0 | FLAKY(1) |
+| crypto-ml-tracker | 1.0 | 1.2 | 0/10 | 4 | 0 | GREEN |
+| crypto-ohlcv-refresh | 9.2 | 12.4 | 0/10 | 4 | 0 | GREEN |
+| crypto-smart-picks | 1.2 | 1.9 | 0/10 | 0 | 0 | GREEN |
+
+### Notes
+- Mostly GREEN. copy-trader-intelligence avg 26.6m NO cache — KNOWN scrape-bound (95% is scrape step; owner flagged ALREADY_OPTIMIZED, waste 2.1%); caching not the lever.
+- correlation-monitor FLAKY 1/10; crypto-intraday-sim FLAKY 1/10 (known: data-commit index-only path, PR #1834 in review).
+- copy-trader-forward-test 7.3m no cache (minor).
+
+### Follow-up
+- branch-large-file-dup-guard failed run 48213939782: initial grep only hit runner-provisioning lines; needs a step-scoped read (`gh run view --log-failed`) to capture the real exit-1 cause.
