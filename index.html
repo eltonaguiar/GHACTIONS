@@ -108,6 +108,7 @@
     <a href="#quadrants">Quadrants</a>
     <a href="#sweep">Schedule sweep</a>
     <a href="#defects">Defects</a>
+    <a href="#schedlog">Scheduled fleet (logs)</a>
     <a href="#longrun">Long runs</a>
     <a href="#protocol">Protocol</a>
     <a href="#prompt">Agent prompt</a>
@@ -410,6 +411,39 @@
   <div class="scroll">
     <table id="dtbl">
       <thead><tr><th>Workflow</th><th>Event</th><th>Q</th><th>Runs</th><th>Avg min</th><th>Fail%</th><th>Defect codes</th></tr></thead>
+<!-- ============== SCHEDULED FLEET: LIVE API + LOG VERDICTS ============== -->
+<section id="schedlog">
+  <h2>Scheduled fleet — live API + per-run log verdicts <span class="small" style="font-weight:400">— 2026-12-09 12:45Z</span></h2>
+  <p class="small">Every <strong>active</strong> workflow that carries a <code>cron</code>, resolved from <code>actions/runs?event=schedule&amp;branch=main</code>, then <strong>its latest run log downloaded and read</strong> (not just its conclusion). A green conclusion with <code>##[error]</code> or a traceback in the log is counted as <em>green with errors</em>: the run succeeded and the defect still happened. Rows whose log came back under 1.2&nbsp;KB are marked <em>no log content</em> — the run is green, but nothing in the log proves work was done, so they stay on the follow-up list rather than being called clean.</p>
+
+  <div class="grid">
+    <div class="card"><div class="k">Scheduled (cron) workflows</div><div class="v" id="sl-total">—</div><div class="n"><span id="sl-active">—</span> active · rest disabled</div></div>
+    <div class="card"><div class="k">Green, log shows work</div><div class="v ok" id="sl-green">—</div><div class="n">&gt; 1.2 KB of log, no error line</div></div>
+    <div class="card"><div class="k">Green with errors in log</div><div class="v bad" id="sl-err">—</div><div class="n">conclusion success, defect still logged</div></div>
+    <div class="card"><div class="k">Failed last main run</div><div class="v bad" id="sl-fail">—</div><div class="n">log read for each one</div></div>
+    <div class="card"><div class="k">No log content</div><div class="v warn" id="sl-nolog">—</div><div class="n">green but nothing to read — follow-up</div></div>
+    <div class="card"><div class="k">Never ran on main</div><div class="v warn" id="sl-never">—</div><div class="n">cron present, no scheduled run on main</div></div>
+  </div>
+
+  <div class="note" id="sl-note">Loading…</div>
+
+  <div class="filters">
+    <input type="text" id="slq" placeholder="Search workflow…">
+    <select id="slClass">
+      <option value="">All classes</option>
+      <option value="FAILED">Failed</option>
+      <option value="GREEN_WITH_ERRORS">Green with errors</option>
+      <option value="NO_LOG_CONTENT">No log content</option>
+      <option value="NEVER_RAN_ON_MAIN_SCHEDULE">Never ran on main</option>
+      <option value="IN_FLIGHT">In flight</option>
+      <option value="GREEN">Green</option>
+      <option value="DISABLED">Disabled</option>
+    </select>
+  </div>
+
+  <div class="scroll">
+    <table id="sltbl">
+      <thead><tr><th>Class</th><th>Workflow</th><th>Cron</th><th>Last main run (UTC)</th><th>Log</th><th>Evidence</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -1024,6 +1058,53 @@ function copyPrompt(){
 // optional evidence manifest, if tools publish one
 fetch('data/log-manifest.json').then(r=>r.ok?r.json():null).then(m=>{
   if(m){ state.logs=m.bySlug||m; if(state.data) render(); }
+}).catch(()=>{});
+
+// ---- scheduled fleet: live API + per-run log verdicts -------------------
+fetch('data/scheduled_log_review.json').then(r=>r.ok?r.json():null).then(j=>{
+  if(!j) { const n=document.getElementById('sl-note'); if(n) n.textContent='data/scheduled_log_review.json missing'; return; }
+  const rows=j.rows||[], c=j.counts||{};
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.textContent=v;};
+  set('sl-total', j.total);
+  set('sl-active', rows.filter(r=>r.state==='active').length);
+  set('sl-green', c.GREEN||0); set('sl-err', c.GREEN_WITH_ERRORS||0);
+  set('sl-fail', c.FAILED||0); set('sl-nolog', c.NO_LOG_CONTENT||0);
+  set('sl-never', c.NEVER_RAN_ON_MAIN_SCHEDULE||0);
+  const bad = rows.filter(r=>r.class==='FAILED'||r.class==='GREEN_WITH_ERRORS');
+  document.getElementById('sl-note').innerHTML =
+    'Read the log of every green run as well as every failing one. '+
+    '<strong>'+bad.length+'</strong> rows carry a defect that the conclusion alone would hide: '+
+    bad.map(r=>'<code>'+r.slug+'</code>').join(', ')+
+    '. Full data: <a href="data/scheduled_log_review.json">data/scheduled_log_review.json</a>.';
+  const order={FAILED:0,GREEN_WITH_ERRORS:1,NEVER_RAN_ON_MAIN_SCHEDULE:2,NO_LOG_CONTENT:3,IN_FLIGHT:4,GREEN:5,DISABLED:6};
+  function badge(cl){
+    const map={FAILED:'b-red',GREEN_WITH_ERRORS:'b-red',NO_LOG_CONTENT:'b-amber',NEVER_RAN_ON_MAIN_SCHEDULE:'b-amber',IN_FLIGHT:'b-mut',GREEN:'b-green',DISABLED:'b-mut'};
+    return '<span class="badge '+(map[cl]||'b-mut')+'">'+cl.replace(/_/g,' ').toLowerCase()+'</span>';
+  }
+  function render(){
+    const q=(document.getElementById('slq').value||'').toLowerCase();
+    const cl=document.getElementById('slClass').value;
+    let rs=rows.filter(r=>{
+      if(q && !(r.slug+' '+(r.name||'')).toLowerCase().includes(q)) return false;
+      if(cl && r.class!==cl) return false;
+      return true;
+    });
+    rs.sort((a,b)=>(order[a.class]-order[b.class]) || a.slug.localeCompare(b.slug));
+    document.querySelector('#sltbl tbody').innerHTML = rs.slice(0,400).map(r=>{
+      const lr=r.last_run||{}, lg=r.log||{};
+      const ev = r.defect ? r.defect : ((lg.errors&&lg.errors.length)?lg.errors[0]:(lg.bytes?lg.bytes+' B / '+lg.lines+' lines':'—'));
+      return '<tr><td>'+badge(r.class)+'</td>'+
+        '<td><code>'+r.slug+'</code></td>'+
+        '<td class="small">'+((r.crons||[]).join('<br>')||'—')+'</td>'+
+        '<td class="small">'+(lr.utc?lr.utc.replace('T',' ').replace('Z',''):'—')+
+          (lr.id?' <a class="small" target="_blank" rel="noopener" href="https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/'+lr.id+'">run</a>':'')+'</td>'+
+        '<td class="small">'+(lg.bytes?lg.bytes+' B':'—')+'</td>'+
+        '<td class="small">'+(ev||'—').toString().slice(0,220)+'</td></tr>';
+    }).join('');
+  }
+  document.getElementById('slq').addEventListener('input',render);
+  document.getElementById('slClass').addEventListener('change',render);
+  render();
 }).catch(()=>{});
 </script>
 <script>
