@@ -76,6 +76,7 @@
     <a href="#status">Health summary</a>
     <a href="#repos">Repos</a>
     <a href="#inventory">Workflow inventory</a>
+    <a href="#quadrants">Quadrants</a>
     <a href="#protocol">Protocol</a>
     <a href="#prompt">Agent prompt</a>
     <a href="#docs">Docs &amp; archive</a>
@@ -167,7 +168,42 @@
 <!-- ====================== INVENTORY + FILTERS ====================== -->
 <section id="inventory">
   <h2>Workflow inventory <span class="small" style="font-weight:400">— filterable</span></h2>
-  <p class="small">Source: <code>data/workflows.json</code> (derived from <code>INDEX.json</code>). Click a row to open its corpus folder.</p>
+  <p class="small">Source: <code>data/workflows.json</code> (derived from <code>INDEX.json</code>). Click a workflow name to open its <code>meta.json</code>.</p>
+
+  <h3 id="quadrants">What is a quadrant? (Q1–Q4)</h3>
+  <p class="small">A quadrant is a <strong>priority score</strong>, not a status. It combines two things we already measured — <strong>how often a workflow fails</strong> and <strong>how often it runs</strong> — to answer one question: <em>which workflow should an agent review first?</em> The purpose is to stop agents from reviewing 442 workflows alphabetically and instead spend quota where a defect costs the most.</p>
+
+  <table style="max-width:760px">
+    <thead><tr><th></th><th>runs ≥ 100 (hot)</th><th>runs &lt; 100 (cold)</th></tr></thead>
+    <tbody>
+      <tr>
+        <th>failure ≥ 10%</th>
+        <td><span class="badge b-red">Q1</span> <strong>review first</strong><br><span class="small">fails a lot <em>and</em> runs often — most wasted minutes + most risk. 5 today.</span></td>
+        <td><span class="badge b-amber">Q3</span> <strong>investigate</strong><br><span class="small">fails, but rarely runs — cheap to check, low blast radius. 15 today.</span></td>
+      </tr>
+      <tr>
+        <th>failure &lt; 10%</th>
+        <td><span class="badge b-purple">Q2</span> <strong>maintain / watch cost</strong><br><span class="small">reliable but busy — a silent failure here is expensive. 108 today.</span></td>
+        <td><span class="badge b-mut">Q4</span> <strong>fill evidence last</strong><br><span class="small">healthy and cold — lowest priority. 250 today.</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small"><strong>Q?</strong> = no usable usage data (64 today): disabled/draft residue, <code>workflow_call</code> helpers, or no runs in the window. It is <em>unknown</em>, not safe — do not treat it as Q4.</p>
+  <div class="note">
+    <strong>Important:</strong> a quadrant says <em>where to look</em>, not <em>whether it works</em>. Q2/Q4 still need a log-backed verdict; Q1 just means "open this before the others."
+    Quadrants are derived from CSV usage export (failure % + run count) and stored in each <code>meta.json</code> as <code>priority_quadrant</code>.
+  </div>
+
+  <h3>Other columns</h3>
+  <table style="max-width:760px">
+    <tbody>
+      <tr><td><strong>Event</strong></td><td>what triggers the workflow: <code>schedule</code> (cron), <code>workflow_dispatch</code>, <code>push</code>, <code>pull_request</code>, <code>workflow_run</code>, <code>workflow_call</code>. 341 are scheduled (81%).</td></tr>
+      <tr><td><strong>Category</strong></td><td>coarse bucket: <code>scheduled</code>, <code>main</code>, <code>dispatch</code>, <code>residue</code> (disabled/retired/draft files).</td></tr>
+      <tr><td><strong>Verdict</strong></td><td>evidence state, not priority — <code>PROVISIONAL_GREEN</code> means the last run concluded success but no log review exists yet. Only <code>GREEN_VERIFIED</code> means reviewed.</td></tr>
+      <tr><td><strong>Evidence</strong></td><td>how many gzip log files we hold for this workflow. "no log" = logs expired/not collected → unverified.</td></tr>
+      <tr><td><strong>Runs / Fail%</strong></td><td>from the usage export for the window; used to compute the quadrant.</td></tr>
+    </tbody>
+  </table>
 
   <div class="filters">
     <input type="text" id="q" placeholder="Search slug / file / path…">
@@ -197,7 +233,7 @@
   <div class="scroll">
     <table id="tbl">
       <thead><tr>
-        <th>Workflow</th><th>Category</th><th>Event</th><th>Quadrant</th><th>Verdict</th><th>Evidence</th><th>Runs</th><th>Fail%</th><th>Last run</th>
+        <th>Workflow</th><th>Category</th><th title="What triggers it">Event</th><th title="Priority score: failure% x run count. Q1 review first, Q4 last">Quadrant</th><th title="Evidence state — PROVISIONAL_GREEN is not a review">Verdict</th><th title="gzip log files held for this workflow">Evidence</th><th>Runs</th><th>Fail%</th><th>Last run</th>
       </tr></thead>
       <tbody></tbody>
     </table>
