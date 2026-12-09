@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T09:57:57Z",
+ "updated_at": "2026-12-09T10:19:03Z",
  "core": {
   "limit": 5000,
   "used": 5000,
@@ -29,5 +29,17 @@
   "reset_utc": "2026-12-09T09:43:58Z",
   "cause": "355-run phantom enumeration + 30-run job joins + per-run log zips"
  },
- "headroom_rule": "stop at 200 remaining so the last action can be reversed. This run reached 0 and could not verify two fixes."
+ "headroom_rule": "stop at 200 remaining so the last action can be reversed. This run reached 0 and could not verify two fixes.",
+ "exhaustions": [
+  {
+   "at": "2026-12-09T10:19:03Z",
+   "observed": "core remaining 0/5000 (gh api rate_limit); first 403 at 10:18:51Z on GET /actions/runs/48277927931",
+   "who": "hermes desktop-081g9oh - my last window used ~20 calls (12 of them /runs/{id}/jobs for the discord-bot occupancy measurement)",
+   "note": "not attributable to one consumer: the token is shared and the 4,992 reading at 09:43Z drained in 35 min",
+   "reset": "GitHub core resets on the hour; expect recovery ~11:00Z",
+   "blocked": "copy-trader-intelligence dispatch run 48277927931 validation (Nansen/Dune SKIPPED lines) cannot be read until quota returns",
+   "workaround": "everything else this cycle was done with zero API: corpus JSON in git, workflow YAML in WORKFLOWS/*/latest/, and plain https reads of findtorontoevents.ca"
+  }
+ ],
+ "hard_rule": "stop at 200 remaining. At 0 the loop loses its ability to close a validation, which is the one thing the protocol forbids doing on faith."
 }
