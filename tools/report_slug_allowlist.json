@@ -1,0 +1,23 @@
+{
+ "note": "Tokens that are not workflows but legitimately appear inside a 3+ slug enumeration. Each needs a reason. branch-only = exists on a side branch, so INDEX.json cannot know it; job-name = a job inside a workflow, quoted from a log.",
+ "allowed": [
+  "strategy-permutation",
+  "quality-scoring",
+  "deploy-to-ftp",
+  "predict-and-track",
+  "weekly-retrain",
+  "swarmmethodquality-v4",
+  "gha-runtime-qa",
+  "consult-webchat"
+ ],
+ "reasons": {
+  "strategy-permutation": "job name quoted from a workflow's steps, not a workflow",
+  "quality-scoring": "job name quoted from a workflow's steps",
+  "deploy-to-ftp": "job name quoted from a workflow's steps",
+  "predict-and-track": "job name quoted from a workflow's steps",
+  "weekly-retrain": "job name quoted from a workflow's steps",
+  "swarmmethodquality-v4": "dark workflow: exists on a side branch, no YAML on main",
+  "gha-runtime-qa": "dark workflow: branch-only",
+  "consult-webchat": "dark workflow: branch-only"
+ }
+}

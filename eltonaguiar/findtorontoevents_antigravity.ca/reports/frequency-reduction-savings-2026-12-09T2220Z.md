@@ -59,10 +59,11 @@ For each of the 78, ask one question: **does this workflow's input change more t
 * `meme-scanner-v2` at 176/day: its own log says the data is CRITICAL - cutting to hourly would reduce 176 runs to 24 and
   change nothing about what a stale feed can report.
 
-The 15 identical 48/day scanners (`winner-pattern-scanner`, `sustained-gainer-scan`, `regime-terminal`, `quan-engine-live`,
-`polymarket-signals`, `ops-log-audit`, `now-scanner`, `momentum-catcher`, `deploy-riseoftheclaw`, `crypto-intraday-sim`,
-`cross-aggregator`, `claudes-test-portfolios`, `alpha-quant-stack`, `signal-engine`, `sustained-momentum`) are the same
-decision repeated 15 times and should be decided together, not one at a time.
+The **14** workflows at exactly 48/day — generated from the parse, not typed — are `alpha-gainer-capture`,
+`alpha-quant-stack`, `claudes-test-portfolios`, `cross-aggregator`, `crypto-intraday-sim`, `deploy-riseoftheclaw`,
+`momentum-catcher`, `now-scanner`, `ops-log-audit`, `polymarket-signals`, `quan-engine-live`, `regime-terminal`,
+`sustained-gainer-scan`, `winner-pattern-scanner`. `signal-engine` sits just above them at **49/day**
+(`39,9 * * * *`). They are the same decision repeated fourteen times and should be decided together, not one at a time.
 
 ---
 
