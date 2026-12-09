@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 444 workflows | 8 shards
 
-Verdicts: BY_DESIGN=18, COST_DEFECT=3, GREEN_VERIFIED=354, NEVER_RAN=4, PROVISIONAL_GREEN=46, RED=5, SILENT_FAILURE=14
+Verdicts: BY_DESIGN=18, GREEN_VERIFIED=364, NEVER_RAN=4, PROVISIONAL_GREEN=46, RED=5, SILENT_FAILURE=7
 
 Quadrants: Q1=5, Q2=108, Q3=15, Q4=251, Q?=65 - Q1 = failure>=10% and runs>=100 (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data
 
@@ -21,20 +21,10 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | RED | Q2 | schedule | `meta-strategy` | 2 | 994 | 0 | 48227817513 | - |
 | SILENT_FAILURE | Q4 | schedule | `blacklist-reconciler` | 1 | 17 | 0 | 48228893278 | - |
 | SILENT_FAILURE | Q4 | schedule | `claude-gainer-tracker` | 4 | 155 | 0 | 48227455587 | - |
-| SILENT_FAILURE | Q2 | schedule | `cross-aggregator` | 2 | 1,344 | 0 | 48230085415 | - |
 | SILENT_FAILURE | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48217117577 | - |
 | SILENT_FAILURE | Q4 | schedule | `crypto-smart-picks` | 1 | 134 | 0 | 48215586099 | - |
 | SILENT_FAILURE | Q4 | schedule | `daily-miracle-scan` | 4 | 6 | 0 | 48183150280 | - |
 | SILENT_FAILURE | Q4 | schedule | `daily-picks-snapshot` | 0 | 7 | 0 | 48173484452 | - |
-| SILENT_FAILURE | Q2 | schedule | `dashboard-pick-trader` | 3 | 224 | 0 | 48223365730 | - |
-| SILENT_FAILURE | Q4 | schedule | `forward-signal-scanner` | 3 | 616 | 0 | 48215885296 | - |
-| SILENT_FAILURE | Q4 | schedule | `hyro-daily` | 5 | 33 | 0 | 48066859280 | - |
-| SILENT_FAILURE | Q4 | schedule | `master-picks-health` | 5 | 51 | 0 | 48221271100 | - |
-| SILENT_FAILURE | Q4 | schedule | `monthly-calibrator-refit` | 3 | 1 | 0 | 46601399642 | - |
-| SILENT_FAILURE | Q2 | schedule | `mysql-trading-sync` | 0 | 711 | 0 | 48224885721 | - |
-| COST_DEFECT | Q2 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48213606048 | - |
-| COST_DEFECT | Q4 | schedule | `dynamic-alpha-engine` | 2 | 3,205 | 0 | 48213667810 | - |
-| COST_DEFECT | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 48222099705 | - |
 | BY_DESIGN | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48223421576 | - |
 | BY_DESIGN | Q4 | schedule | `discord-bot` | 7 | 11,338 | 0 | 48197059481 | - |
 | BY_DESIGN | Q4 | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | - |
@@ -67,6 +57,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `alpha-engine-daily-picks` | 7 | 22 | 0 | 48174734009 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-engine-etf` | 4 | 125 | 0 | 48198899987 | - |
 | GREEN_VERIFIED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 48220621648 | - |
+| GREEN_VERIFIED | Q2 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48261990742 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-equity-breakout` | 6 | 11 | 0 | 48181497298 | - |
 | GREEN_VERIFIED | Q2 | schedule | `alpha-gainer-capture` | 3 | 789 | 0 | 48227997787 | - |
 | GREEN_VERIFIED | Q2 | schedule | `alpha-quant-stack` | 4 | 402 | 0 | 48230443813 | - |
@@ -111,6 +102,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `conviction-picks` | 2 | 211 | 0 | 48224680280 | - |
 | GREEN_VERIFIED | Q2 | schedule | `copy-trader-forward-test` | 6 | 1,384 | 0 | 48223146187 | - |
 | GREEN_VERIFIED | Q4 | schedule | `copytrader-tracker` | 6 | 131 | 0 | 48215453203 | - |
+| GREEN_VERIFIED | Q2 | schedule | `cross-aggregator` | 2 | 1,344 | 0 | 48272701664 | - |
 | GREEN_VERIFIED | Q2 | schedule | `crypto-ml-tracker` | 0 | 311 | 0 | 48224534038 | - |
 | GREEN_VERIFIED | Q4 | schedule | `crypto-ohlcv-refresh` | 7 | 360 | 0 | 48200628258 | - |
 | GREEN_VERIFIED | Q4 | schedule | `crypto-test-portfolios` | 2 | 398 | 0 | 48229759824 | - |
@@ -119,6 +111,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `daily-top-picks-filter` | 0 | 208 | 0 | 48229031663 | - |
 | GREEN_VERIFIED | Q4 | schedule | `daily_runs` | 3 | 16 | 0 | 48197485753 | - |
 | GREEN_VERIFIED | Q2 | schedule | `darwin-evolution` | 3 | 1,800 | 0 | 48224184234 | - |
+| GREEN_VERIFIED | Q2 | schedule | `dashboard-pick-trader` | 3 | 224 | 0 | 48273819896 | - |
 | GREEN_VERIFIED | Q4 | schedule | `data-pipeline-test` | 7 | 163 | 0 | 48197148077 | - |
 | GREEN_VERIFIED | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 48230581157 | - |
 | GREEN_VERIFIED | Q4 | schedule | `db-sync-bidirectional` | 6 | 16 | 0 | 48022268297 | - |
@@ -132,6 +125,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `dna-mutation-cycle` | 1 | 8 | 0 | 47993024759 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dna_strategy_pipeline` | 6 | 583 | 0 | 48229784114 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dxy-state-update` | 5 | 13 | 0 | 48075614417 | - |
+| GREEN_VERIFIED | Q4 | schedule | `dynamic-alpha-engine` | 2 | 3,205 | 0 | 48262150868 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dynamic-universe` | 0 | 113 | 0 | 48228022131 | - |
 | GREEN_VERIFIED | Q4 | schedule | `edge-decay-check` | 0 | 6 | 0 | 48008970665 | - |
 | GREEN_VERIFIED | Q4 | schedule | `edge-stability-daily` | 2 | 17 | 0 | 48204312816 | - |
@@ -149,6 +143,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `forex-smart-picks` | 6 | 49 | 0 | 48079182403 | - |
 | GREEN_VERIFIED | Q4 | schedule | `forward-ledger-sync` | 6 | 28 | 0 | 47995963795 | - |
 | GREEN_VERIFIED | Q4 | schedule | `forward-observations-ingest` | 5 | 55 | 0 | 48200028339 | - |
+| GREEN_VERIFIED | Q4 | schedule | `forward-signal-scanner` | 3 | 616 | 0 | 48264338732 | - |
 | GREEN_VERIFIED | Q4 | schedule | `forward-test-new-strategies` | 4 | 50 | 0 | 48200095495 | - |
 | GREEN_VERIFIED | Q2 | schedule | `forward-tracking-v2` | 0 | 494 | 0 | 48230371640 | - |
 | GREEN_VERIFIED | Q4 | schedule | `forward_test` | 1 | 95 | 0 | 48200068026 | - |
@@ -176,6 +171,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `hourly-master-picks` | 6 | 214 | 0 | 48224089917 | - |
 | GREEN_VERIFIED | Q2 | schedule | `hub-sync` | 1 | 197 | 0 | 48227526441 | - |
 | GREEN_VERIFIED | Q4 | schedule | `hyro-bridge-regen` | 5 | 11 | 0 | 47994965620 | - |
+| GREEN_VERIFIED | Q4 | schedule | `hyro-daily` | 5 | 33 | 0 | 48268948879 | - |
 | GREEN_VERIFIED | Q4 | schedule | `incidents-enhancements-nightly` | 6 | 15 | 0 | 47990156376 | - |
 | GREEN_VERIFIED | Q4 | schedule | `incubator-pipeline` | 7 | 47 | 0 | 48005896449 | - |
 | GREEN_VERIFIED | Q4 | schedule | `incubator-strategies` | 1 | 103 | 0 | 48227968068 | - |
@@ -192,6 +188,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `luxalgo-signals` | 1 | 403 | 0 | 48223502985 | - |
 | GREEN_VERIFIED | Q4 | schedule | `macd-rsi-m048-shadow-daily` | 1 | 16 | 0 | 48186290771 | - |
 | GREEN_VERIFIED | Q2 | schedule | `market_beating` | 0 | 313 | 0 | 48216183226 | - |
+| GREEN_VERIFIED | Q4 | schedule | `master-picks-health` | 5 | 51 | 0 | 48221271100 | - |
 | GREEN_VERIFIED | Q2 | schedule | `mega-mutation-tracker` | 0 | 311 | 0 | 48230698396 | - |
 | GREEN_VERIFIED | Q2 | schedule | `meme-scanner` | 7 | 172 | 0 | 48227485530 | - |
 | GREEN_VERIFIED | Q2 | schedule | `meme-scanner-v2` | 7 | 1,205 | 0 | 48230950903 | - |
@@ -200,7 +197,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `mirror-site` | 5 | 959 | 0 | 48198704625 | - |
 | GREEN_VERIFIED | Q2 | schedule | `missed-opportunity-scan` | 6 | 202 | 0 | 48229260008 | - |
 | GREEN_VERIFIED | Q2 | schedule | `ml-battleground-f` | 1 | 237 | 0 | 48230327363 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ml-battleground-retrain` | 0 | 16 | 0 | 48229737040 | - |
+| GREEN_VERIFIED | Q4 | schedule | `ml-battleground-retrain` | 0 | 16 | 0 | 48271117653 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ml-feedback-loop` | 3 | 39 | 0 | 48197826798 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ml-feedback-retrain` | 2 | 26 | 0 | 48197510617 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ml-forward-test` | 7 | 93 | 0 | 48200663502 | - |
@@ -212,12 +209,14 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `momentum-catcher` | 6 | 623 | 0 | 48228010700 | - |
 | GREEN_VERIFIED | Q4 | schedule | `momentum-scanner` | 0 | 75 | 0 | 48200043992 | - |
 | GREEN_VERIFIED | Q2 | schedule | `momentum-tracker` | 4 | 230 | 0 | 48224780235 | - |
+| GREEN_VERIFIED | Q4 | schedule | `monthly-calibrator-refit` | 3 | 1 | 0 | 48268953966 | - |
 | GREEN_VERIFIED | Q4 | schedule | `monthly-tournament` | 3 | 1 | 0 | 46595792290 | - |
 | GREEN_VERIFIED | Q2 | schedule | `multi-asset-scanner` | 5 | 1,016 | 0 | 48228103578 | - |
 | GREEN_VERIFIED | Q4 | schedule | `mutation-analysis-report` | 1 | 1 | 0 | 47765094555 | - |
 | GREEN_VERIFIED | Q4 | schedule | `mutation-lab` | 6 | 899 | 0 | 48223017852 | - |
 | GREEN_VERIFIED | Q4 | schedule | `mutation-lifecycle-runner` | 3 | 8 | 0 | 47993237375 | - |
 | GREEN_VERIFIED | Q4 | schedule | `mysql-stale-picks-resolver` | 7 | 19 | 0 | 48229697398 | - |
+| GREEN_VERIFIED | Q2 | schedule | `mysql-trading-sync` | 0 | 711 | 0 | 48266125085 | - |
 | GREEN_VERIFIED | Q4 | schedule | `news-video-healthcheck` | 3 | 2 | 0 | 47851454656 | - |
 | GREEN_VERIFIED | Q4 | schedule | `non-crypto-ab-test` | 3 | 45 | 0 | 48203738625 | - |
 | GREEN_VERIFIED | Q2 | schedule | `now-scanner` | 3 | 1,588 | 0 | 48225599910 | - |
@@ -291,6 +290,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `stocks-daily` | 5 | 12 | 0 | 48168721757 | - |
 | GREEN_VERIFIED | Q4 | schedule | `stocks-daily-stocksunify` | 4 | 12 | 0 | 48167206819 | - |
 | GREEN_VERIFIED | Q4 | schedule | `stocksunify2-pull` | 0 | 24 | 0 | 48068507310 | - |
+| GREEN_VERIFIED | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 48259309757 | - |
 | GREEN_VERIFIED | Q4 | schedule | `strategy-forward-tester` | 4 | 160 | 0 | 48216131772 | - |
 | GREEN_VERIFIED | Q2 | schedule | `strategy-funnel-hourly` | 6 | 453 | 0 | 48230073454 | - |
 | GREEN_VERIFIED | Q4 | schedule | `strategy-health-monitor` | 2 | 123 | 0 | 48230603828 | - |
