@@ -141,13 +141,198 @@ def triggers_of(doc):
     return sorted(on.keys()), crons
 
 
+# --------------------------------------------------------------- cron phrasing
+_DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+_MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def _field_values(spec, lo, hi, names=None):
+    """Expand one cron field into the set of values it matches."""
+    out = set()
+    for part in str(spec).split(","):
+        part = part.strip()
+        if not part:
+            continue
+        step = 1
+        if "/" in part:
+            part, _, step_s = part.partition("/")
+            step = int(step_s)
+        if part in ("*", "?"):
+            a, b = lo, hi
+        elif "-" in part:
+            a_s, _, b_s = part.partition("-")
+            a, b = int(a_s), int(b_s)
+        else:
+            v = int(part)
+            a = b = v
+        if names and a == b and 0 <= a < len(names):
+            out.add(a)
+        for v in range(a, b + 1, step):
+            out.add(v)
+    return out
+
+
+def _ord(n):
+    return "%d%s" % (n, "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th"))
+
+
+def cron_explain(expr):
+    """Turn a cron line into (phrase, detail, runs_per_day).
+
+    Handles both GitHub's 5-field and 6-field (leading seconds) forms by
+    simulating a week of minutes instead of guessing at the phrase grammar -
+    the counts and example times come from the same walk the runner does.
+    """
+    expr = " ".join(str(expr).split())
+    fields = expr.split(" ")
+    if len(fields) not in (5, 6):
+        return {"expr": expr, "phrase": "unrecognised cron (%d fields)" % len(fields),
+                "detail": "", "per_day": None, "times": []}
+    if len(fields) == 5:
+        sec_spec, min_spec, hour_spec, dom_spec, mon_spec, dow_spec = "0", *fields
+    else:
+        sec_spec, min_spec, hour_spec, dom_spec, mon_spec, dow_spec = fields
+    try:
+        secs = sorted(_field_values(sec_spec, 0, 59))
+        mins = _field_values(min_spec, 0, 59)
+        hours = _field_values(hour_spec, 0, 23)
+        doms = _field_values(dom_spec, 1, 31)
+        mons = _field_values(mon_spec, 1, 12)
+        dows = _field_values(dow_spec, 0, 6)
+    except (ValueError, TypeError):
+        return {"expr": expr, "phrase": "unrecognised cron", "detail": "", "per_day": None, "times": []}
+
+    # ---- phrase -------------------------------------------------------
+    all_min = min_spec in ("*", "*/1")
+    all_hour = hour_spec in ("*", "*/1")
+    all_dom = dom_spec in ("*", "*/1")
+    all_mon = mon_spec in ("*", "*/1")
+    all_dow = dow_spec in ("*", "*/1")
+    sec_txt = ""
+    if not (sec_spec == "0" or sec_spec == ""):
+        if len(secs) == 1:
+            sec_txt = ":%02d" % secs[0]
+        else:
+            sec_txt = " (seconds %s)" % ", ".join(str(x) for x in secs[:6])
+
+    # how often, ignoring the calendar
+    if all_min and all_hour:
+        cadence = "every minute" if sec_txt else "every minute"
+    elif all_hour and not all_min:
+        if min_spec.startswith("*/"):
+            cadence = "every %s minutes" % min_spec[2:]
+        elif "/" in min_spec and "-" in min_spec:
+            cadence = "every %s minutes" % min_spec.split("/")[1]
+        elif len(mins) == 1:
+            cadence = "every hour"
+        else:
+            cadence = "%d times an hour" % len(mins)
+    elif hour_spec.startswith("*/") and not all_hour:
+        cadence = "every %s hours" % hour_spec[2:]
+    elif len(hours) == 1 and len(mins) == 1:
+        cadence = "once a day"
+    elif len(hours) == 1:
+        cadence = "%d times a day" % len(mins)
+    elif len(mins) == 1:
+        cadence = "%d times a day (every %d h)" % (len(hours), max(1, 24 // len(hours)))
+    else:
+        cadence = "%d times a day" % (len(hours) * len(mins))
+
+    # when, as a clock time
+    if all_min and all_hour:
+        when = ("at second%s %s" % ("s" if len(secs) > 1 else "", ", ".join(str(x) for x in secs[:6]))) if sec_txt else ""
+    elif len(hours) == 1 and len(mins) == 1:
+        when = "at %02d:%02d%s" % (sorted(hours)[0], sorted(mins)[0], sec_txt)
+    elif len(hours) == 1:
+        when = "at %02d:%s%s" % (sorted(hours)[0],
+                                 "/".join("%02d" % m for m in sorted(mins)[:6]), sec_txt)
+    elif "/" in min_spec and "-" in min_spec:
+        when = "starting at :%02d%s" % (sorted(mins)[0], sec_txt)
+    elif len(mins) == 1:
+        when = "at :%02d%s" % (sorted(mins)[0], sec_txt)
+    elif len(mins) <= 6:
+        when = "at " + ", ".join(":%02d" % m for m in sorted(mins))
+    else:
+        when = ""
+
+    # calendar qualifier
+    cal = ""
+    if not all_dow:
+        if dows == set(range(0, 5)):
+            cal = "Sun–Thu"
+        elif dows == set(range(1, 6)):
+            cal = "Mon–Fri"
+        elif dows == {0, 6}:
+            cal = "on weekends"
+        elif len(dows) <= 3:
+            cal = "on " + "/".join(_DAY_NAMES[d] for d in sorted(dows))
+        else:
+            cal = "%d days a week" % len(dows)
+    if not all_dom:
+        if len(doms) == 1:
+            cal = (cal + "; " if cal else "") + "on the %s of the month" % _ord(next(iter(doms)))
+        elif len(doms) <= 4:
+            cal = (cal + "; " if cal else "") + "on the " + ", ".join(_ord(d) for d in sorted(doms))
+    if not all_mon:
+        names = ", ".join(_MONTH_NAMES[m - 1] for m in sorted(mons)) if len(mons) <= 4 else "%d months" % len(mons)
+        cal = (cal + "; " if cal else "") + "in " + names
+
+    phrase = cadence
+    if when:
+        phrase += " " + when
+    if cal:
+        phrase += ", " + cal
+    phrase = phrase[0].upper() + phrase[1:] if phrase else phrase
+
+    # ---- simulate a week for the honest counts and example times -------
+    import datetime as _dt
+    start = _dt.datetime(2026, 1, 5, 0, 0, 0)  # a Monday, UTC
+    times, total = [], 0
+    per_day_hits = {}
+    for day in range(7):
+        day_start = start + _dt.timedelta(days=day)
+        weekday = (day_start.weekday() + 1) % 7          # cron: 0 = Sunday
+        day_ok = (weekday in dows)
+        count = 0
+        for hour in sorted(hours):
+            for minute in sorted(mins):
+                if (minute not in mins) or (hour not in hours):
+                    continue
+                if not day_ok:
+                    continue
+                count += max(len(secs), 1)
+                if len(times) < 8:
+                    for sec in secs[:2] if len(secs) > 1 else secs:
+                        times.append("%02d:%02d:%02d" % (hour, minute, sec))
+        per_day_hits[day] = count
+        total += count
+    total = sum(per_day_hits.values())
+    seen, uniq = set(), []
+    for t in times:
+        if t not in seen:
+            seen.add(t)
+            uniq.append(t)
+    per_day = total / 7.0
+    if total and per_day < 1:
+        rate = "%d runs/week" % total
+    elif total % 7 == 0:
+        n = total // 7
+        rate = "%d run%s/day" % (n, "" if n == 1 else "s")
+    else:
+        rate = "%.1f runs/day" % per_day
+    return {"expr": expr, "phrase": phrase,
+            "detail": "UTC; %s; e.g. %s" % (rate, ", ".join(uniq[:4]) or "—"),
+            "per_day": round(per_day, 2), "times": uniq}
+
+
 def build_one(slug, row):
     wf_path = os.path.join(WORKFLOWS, slug, "workflow.yml")
     if not os.path.exists(wf_path):
         return {"slug": slug, "name": row.get("file") or slug,
                 "purpose": "workflow YAML not captured for this entry (residue or removed file).",
                 "purpose_source": "absent", "triggers": row.get("triggers") or [],
-                "crons": [], "jobs": []}
+                "crons": [], "cron_explained": [], "jobs": []}
     raw = open(wf_path, encoding="utf-8", errors="replace").read()
     try:
         doc = yaml.safe_load(raw) or {}
@@ -155,7 +340,7 @@ def build_one(slug, row):
         return {"slug": slug, "name": row.get("file") or slug,
                 "purpose": "workflow YAML did not parse: " + str(exc)[:160],
                 "purpose_source": "parse_error", "triggers": row.get("triggers") or [],
-                "crons": [], "jobs": []}
+                "crons": [], "cron_explained": [], "jobs": []}
     if not isinstance(doc, dict):
         doc = {}
     name = doc.get("name") or row.get("file") or slug
@@ -218,6 +403,7 @@ def build_one(slug, row):
         "purpose_source": source,
         "triggers": trig or (row.get("triggers") or []),
         "crons": crons,
+        "cron_explained": [cron_explain(c) for c in crons],
         "jobs": jobs,
         "last_run": {"at": lr.get("at"), "conclusion": lr.get("conclusion"), "id": lr.get("id")},
     }
