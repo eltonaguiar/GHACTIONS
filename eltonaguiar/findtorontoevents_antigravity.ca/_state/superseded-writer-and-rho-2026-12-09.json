@@ -1,0 +1,34 @@
+{
+ "schema": "superseded-writer-and-rho/v1",
+ "generated_at": "2026-12-09T12:32:48Z",
+ "superseded": {
+  "workflow": "resolver-step7-apply.yml",
+  "commit": "5c2a7dc2a",
+  "purpose": "manual active_picks_sync APPLY writer (Resolver Plan step 7, Stage B)",
+  "executed_instead_by": "audit-dashboard step 22 'Active picks sync (LIVE ...)' - comment: Stage B (2026-05-18): flip to live writer, dry-run 6 days, user-approved",
+  "runs": 0,
+  "risk": "a second APPLY writer against production MySQL reachable by dispatch; cannot reopen a closed row (OPEN/ACTIVE guard) but can append the same transition to closed_picks.json alongside the scheduled writer",
+  "landed": "header note SUPERSEDED, DO NOT RUN with evidence and caveat; file kept as the record of Stage B"
+ },
+ "rho_comparison": [
+  {
+   "workflow": "gainer-predictor",
+   "cron_min": 60,
+   "median_run_min": 14.6,
+   "max_min": 16.8,
+   "n": 10,
+   "rho": 0.24,
+   "verdict": "healthy"
+  },
+  {
+   "workflow": "audit-dashboard",
+   "cron_min": 180,
+   "run_min": "180-261",
+   "rho": "1.00-1.45",
+   "verdict": "unstable"
+  }
+ ],
+ "calibration": "gainer's 11-minute in-flight run at 12:32 is normal - 14.6 min is its median; two 0.0-minute 'failures' in the window are branch-push start-ups, not execution failures",
+ "owed": "0b8386b0e7 validation - run 48300733413 should reach Validate proof-protocol metadata ~12:36Z",
+ "rule": "measure the distribution before calling a run slow; a 0.0-minute run is a startup failure, never a job that ran and failed"
+}
