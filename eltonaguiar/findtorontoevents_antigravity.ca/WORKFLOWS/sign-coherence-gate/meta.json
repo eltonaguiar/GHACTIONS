@@ -70,5 +70,13 @@
   "flags": [],
   "findings": []
  },
- "reviewed_by": "hermes-deepseek-flash"
+ "reviewed_by": "hermes-deepseek-flash",
+ "output_chain": {
+  "writes": "reports/sign_coherence_<YYYY-MM-DD>.json",
+  "on_main": true,
+  "bytes": 0,
+  "non_writer_readers": 19,
+  "state": "none",
+  "detail": "75 dated snapshot(s) committed on main; 19 non-writer file(s) reference the name. The job commits the snapshot and prints the flip count to the step summary, but no committed code reads the JSON back, so the finding lives in a file nobody consumes unless a human opens it."
+ }
 }
