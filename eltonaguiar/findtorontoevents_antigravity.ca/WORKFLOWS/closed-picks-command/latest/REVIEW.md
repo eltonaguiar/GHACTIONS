@@ -1,4 +1,4 @@
 # closed-picks-command — PROVISIONAL_GREEN
-**Review:** 2026-12-08 23:02:21 (in-parent batch)
-**Verdict:** PROVISIONAL_GREEN — recent window contains failures; pending log re-check.
-**Next run must show:** success.
+**Review:** 2026-12-08 23:19:11 (wave-3 child log-level evidence)
+**Verdict:** PROVISIONAL_GREEN — disabled_manually; older runs failed numpy then succeeded; no future runs while disabled.
+**Next run must show:** re-enable + green run.

@@ -10,13 +10,13 @@
   "main": 36
  },
  "verdicts": {
-  "BY_DESIGN": 24,
+  "BY_DESIGN": 18,
   "NEVER_RAN": 4,
-  "GREEN_VERIFIED": 369,
+  "GREEN_VERIFIED": 354,
   "COST_DEFECT": 3,
-  "PROVISIONAL_GREEN": 30,
-  "RED": 5,
-  "SILENT_FAILURE": 7
+  "PROVISIONAL_GREEN": 44,
+  "SILENT_FAILURE": 14,
+  "RED": 5
  },
  "quadrants": {
   "Q4": 251,
@@ -1550,7 +1550,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -1563,7 +1563,7 @@
     "branch": "main"
    },
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "only workflow_dispatch runs (no schedule event despite cron)"
   },
   {
    "slug": "battle_test",
@@ -1577,7 +1577,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "schedule",
@@ -1590,7 +1590,7 @@
     "branch": "main"
    },
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "retired .yml; last runs 2026-06-13; no live runtime evidence"
   },
   {
    "slug": "battleground-mass-backtest",
@@ -1602,7 +1602,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "workflow_dispatch",
@@ -1615,7 +1615,7 @@
     "branch": "main"
    },
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "green run but results never persist: sweep JSON 404 on main (gitignored staging, git add masked || true); run 45782875832 'Passed 130/869' but no commit"
   },
   {
    "slug": "battleground-mass-backtest-part2",
@@ -1627,7 +1627,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "disabled_manually",
    "event_type": "workflow_dispatch",
@@ -1640,7 +1640,7 @@
     "branch": "main"
    },
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "disabled_manually; last run 2026-11-26 output landed but cannot verify while disabled"
   },
   {
    "slug": "battleground-mass-backtest-part2-2",
@@ -1652,7 +1652,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "BY_DESIGN",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "workflow_dispatch",
@@ -1665,7 +1665,7 @@
     "branch": null
    },
    "cost": null,
-   "verdict_note": "residue disabled/retired/draft file (not_in_api); not a registered workflow"
+   "verdict_note": "disabled file not in API; zero runs"
   },
   {
    "slug": "benchmark-comparison",
@@ -1775,7 +1775,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -1794,7 +1794,7 @@
     "avg_minutes_per_run": 2.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "all 5 green runs print KILL_CONFIRMED 0/RESURRECTION 0/MUTATE 0, committed blacklist_reconciliation.json rows all null live metrics; cross-check never runs"
   },
   {
    "slug": "bond-agent",
@@ -1935,7 +1935,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "BY_DESIGN",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "schedule",
@@ -1948,7 +1948,7 @@
     "branch": null
    },
    "cost": null,
-   "verdict_note": "residue disabled/retired/draft file (not_in_api); not a registered workflow"
+   "verdict_note": "draft file not in API; zero runs"
   },
   {
    "slug": "buy-now-analysis",
@@ -2186,7 +2186,7 @@
     "workflow_dispatch"
    ],
    "crons": 3,
-   "verdict": "PROVISIONAL_GREEN",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -2205,7 +2205,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "recent window contains failures; pending log re-check"
+   "verdict_note": "green runs contain '[ERROR] No training data available' + 'Retraining failed' masked by || echo; push runs 48102280209/48100753812 failed"
   },
   {
    "slug": "claudes-test-portfolios",
@@ -2326,7 +2326,7 @@
     "branch": "main"
    },
    "cost": null,
-   "verdict_note": "recent window contains failures; pending log re-check"
+   "verdict_note": "disabled_manually; older runs failed numpy then succeeded; no future runs while disabled"
   },
   {
    "slug": "coinglass-scanner",
@@ -2371,7 +2371,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -2390,7 +2390,7 @@
     "avg_minutes_per_run": 2.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "5/5 green but 'Quality picks: 0' every run; COT pilot (continue-on-error) only emitter"
   },
   {
    "slug": "conflict-marker-check",
@@ -2660,7 +2660,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -2679,7 +2679,7 @@
     "avg_minutes_per_run": 2.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "green but score constant 0.0/100 HIGH_RISK every run; degenerate metric"
   },
   {
    "slug": "cross-aggregator",
@@ -2725,7 +2725,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -2744,7 +2744,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "green runs log 'WARNING No strategy column' matched=0 orphaned_live=1065; audit JSON 404 on main (artifact only)"
   },
   {
    "slug": "crypto-intraday-sim",
@@ -2853,7 +2853,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -2872,7 +2872,7 @@
     "avg_minutes_per_run": 1.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "green runs log 'coingecko_adv_fetcher requests not installed - skip' Wrote 0 symbols; liquidity gate runs on empty cache"
   },
   {
    "slug": "crypto-test-portfolios",
@@ -2917,7 +2917,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -2936,7 +2936,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "4/5 runs 0 winners; pair count 600+ claim vs 115 scanned; parse masking"
   },
   {
    "slug": "daily-feed-summary",
@@ -2949,7 +2949,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -2968,7 +2968,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "green deploys but Stocks/Crypto/Forex all 0"
   },
   {
    "slug": "daily-miracle-scan",
@@ -2981,7 +2981,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -3000,7 +3000,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "green runs but API body all stages FAILED (Schema/Resolve/Learning/Scanner/Dashboard) masked by continue-on-error + || true"
   },
   {
    "slug": "daily-picks-snapshot",
@@ -3013,7 +3013,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -3032,7 +3032,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "all green runs print 0 picks across crypto/forex/stock & 0 high-conviction; 4 steps continue-on-error with || true"
   },
   {
    "slug": "daily-prices-yf-refresh",
@@ -3109,7 +3109,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "BY_DESIGN",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "schedule",
@@ -3122,7 +3122,7 @@
     "branch": null
    },
    "cost": null,
-   "verdict_note": "residue disabled/retired/draft file (not_in_api); not a registered workflow"
+   "verdict_note": "disabled file; not_in_api; zero runs"
   },
   {
    "slug": "daily-top-picks-filter",
@@ -4025,7 +4025,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "BY_DESIGN",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "push",
@@ -4038,7 +4038,7 @@
     "branch": null
    },
    "cost": null,
-   "verdict_note": "residue disabled/retired/draft file (not_in_api); not a registered workflow"
+   "verdict_note": "disabled file; not_in_api; zero runs"
   },
   {
    "slug": "deploy-riseoftheclaw",
@@ -4147,7 +4147,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "disabled_manually",
    "event_type": "schedule",
@@ -4166,7 +4166,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "manually disabled now; pre-disable runs green"
   },
   {
    "slug": "discord-token-selftest",
@@ -4178,7 +4178,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "disabled_manually",
    "event_type": "workflow_dispatch",
@@ -4197,7 +4197,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "manually disabled now; pre-disable runs green"
   },
   {
    "slug": "discord_status",
@@ -12860,7 +12860,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "BY_DESIGN",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "schedule",
@@ -12873,7 +12873,7 @@
     "branch": null
    },
    "cost": null,
-   "verdict_note": "residue disabled/retired/draft file (not_in_api); not a registered workflow"
+   "verdict_note": "disabled file; not_in_api; zero runs"
   },
   {
    "slug": "traditional-test-portfolios",
@@ -13493,7 +13493,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "BY_DESIGN",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "schedule",
@@ -13506,7 +13506,7 @@
     "branch": null
    },
    "cost": null,
-   "verdict_note": "residue disabled/retired/draft file (not_in_api); not a registered workflow"
+   "verdict_note": "disabled file; not_in_api; zero runs"
   },
   {
    "slug": "weekly-strategy-scorecard",

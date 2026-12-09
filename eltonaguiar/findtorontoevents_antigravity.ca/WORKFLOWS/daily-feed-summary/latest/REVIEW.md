@@ -1,4 +1,4 @@
-# daily-feed-summary — GREEN_VERIFIED
-**Review:** 2026-12-08 23:02:21 (in-parent batch)
-**Verdict:** GREEN_VERIFIED — parallel review: recent runs success.
-**Next run must show:** success.
+# daily-feed-summary — PROVISIONAL_GREEN
+**Review:** 2026-12-08 23:19:11 (wave-3 child log-level evidence)
+**Verdict:** PROVISIONAL_GREEN — green deploys but Stocks/Crypto/Forex all 0.
+**Next run must show:** non-degenerate output.
