@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 442 workflows | 8 shards
 
-Verdicts: BY_DESIGN=7, COST_DEFECT=3, GREEN_VERIFIED=78, PROVISIONAL_GREEN=334, RED=10, SILENT_FAILURE=8, SKIPPED=2
+Verdicts: BY_DESIGN=7, COST_DEFECT=3, GREEN_VERIFIED=85, PROVISIONAL_GREEN=334, RED=4, SILENT_FAILURE=7, SKIPPED=2
 
 Quadrants: Q1=5, Q2=108, Q3=15, Q4=251, Q?=63 - Q1 = failure>=10% and runs>=100 (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data
 
@@ -17,11 +17,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | claim |
 |---|---|---|---|---|---|---|---|---|
-| RED | Q3 | schedule | `audit-dashboard` | 7 | 5,649 | 1,540 | 48128876395 | - |
-| RED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48168663555 | - |
-| RED | Q2 | schedule | `regime-terminal` | 1 | 1,248 | 117 | 48167495169 | - |
 | RED | Q3 | schedule | `money-ready-snapshot` | 7 | 55 | 11 | 48168237110 | - |
-| SILENT_FAILURE | Q1 | schedule | `db-freshness-guardian` | 6 | 322 | 36 | 48168663358 | - |
 | SILENT_FAILURE | Q2 | schedule | `cross-aggregator` | 2 | 1,344 | 0 | 48168557919 | - |
 | SILENT_FAILURE | Q2 | schedule | `dashboard-pick-trader` | 3 | 224 | 0 | 48168016310 | - |
 | SILENT_FAILURE | Q4 | schedule | `forward-signal-scanner` | 3 | 616 | 0 | 48157678394 | - |
@@ -36,12 +32,16 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48058495308 | - |
 | BY_DESIGN | Q4 | schedule | `discord-bot` | 7 | 11,338 | 0 | 48058483743 | - |
 | BY_DESIGN | Q4 | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | - |
+| GREEN_VERIFIED | Q3 | schedule | `audit-dashboard` | 7 | 5,649 | 1,540 | 48128876395 | - |
+| GREEN_VERIFIED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48168663555 | - |
 | GREEN_VERIFIED | Q1 | schedule | `qa-market-validation` | 2 | 2,177 | 242 | 48164839503 | - |
 | GREEN_VERIFIED | Q2 | schedule | `copy-trader-intelligence` | 0 | 6,750 | 144 | 48159134342 | - |
+| GREEN_VERIFIED | Q2 | schedule | `regime-terminal` | 1 | 1,248 | 117 | 48167495169 | - |
 | GREEN_VERIFIED | Q3 | schedule | `gha-summary-report` | 2 | 301 | 109 | 48160140991 | - |
 | GREEN_VERIFIED | Q2 | schedule | `quan-engine-live` | 6 | 1,182 | 95 | 48163442698 | - |
 | GREEN_VERIFIED | Q1 | schedule | `backfill` | 2 | 409 | 64 | 48165446148 | - |
 | GREEN_VERIFIED | Q3 | schedule | `gha-quality-framework` | 5 | 56 | 38 | 48160131098 | - |
+| GREEN_VERIFIED | Q1 | schedule | `db-freshness-guardian` | 6 | 322 | 36 | 48168663358 | - |
 | GREEN_VERIFIED | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | 48167950661 | - |
 | GREEN_VERIFIED | Q2 | schedule | `portfolio-trackers` | 0 | 681 | 28 | 48169770491 | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-riseoftheclaw` | 6 | 1,693 | 18 | 48162439918 | - |
@@ -364,12 +364,12 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | claim |
 |---|---|---|---|---|---|---|---|---|
 | RED | Q1 | pull_request | `ci-tests` | 4 | 14,106 | 8,567 | 48179949229 | - |
-| RED | Q2 | pull_request | `protected-path-guard` | 0 | 1,102 | 48 | 48170491911 | - |
-| RED | Q2 | pull_request | `db-password-leak-guard` | 5 | 598 | 0 | 48169718837 | - |
 | RED | Q4 | push | `torontoevent-deploy-live-monitor` | 0 | 2 | 0 | 48164839549 | - |
 | GREEN_VERIFIED | Q1 | pull_request | `workflow-lint` | 4 | 818 | 126 | 48169718543 | - |
+| GREEN_VERIFIED | Q2 | pull_request | `protected-path-guard` | 0 | 1,102 | 48 | 48170491911 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `panel-filename-guard` | 3 | 673 | 30 | 48169718216 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `verification-tests` | 2 | 647 | 3 | 48168663422 | - |
+| GREEN_VERIFIED | Q2 | pull_request | `db-password-leak-guard` | 5 | 598 | 0 | 48169718837 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `validation-gates` | 4 | 371 | 0 | 48168361737 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `walkforward-gate` | 5 | 173 | 0 | 48168361681 | - |
 | PROVISIONAL_GREEN | Q2 | push | `ci` | 6 | 2,029 | 11 | 48168767540 | - |
@@ -405,12 +405,12 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | claim |
 |---|---|---|---|---|---|---|---|---|
 | RED | Q3 | workflow_dispatch | `wsl-runner-manager` | 2 | 6 | 4 | 48168243155 | - |
-| RED | Q3 | workflow_dispatch | `clear-channel-command` | 1 | 6 | 3 | 48072975550 | - |
 | SKIPPED | Q4 | workflow_dispatch | `queue-reaper-selftest` | 4 | 8 | 0 | 47993546618 | - |
 | BY_DESIGN | Q? | workflow_call | `_dynamic-runner-template` | 4 | - | - | - | - |
 | BY_DESIGN | Q? | workflow_call | `_schedule-fields` | 5 | - | - | - | - |
 | BY_DESIGN | Q? | workflow_call | `gha-scan-job` | 0 | - | - | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `resolver-step7-apply` | 3 | - | - | - | - |
+| GREEN_VERIFIED | Q3 | workflow_dispatch | `clear-channel-command` | 1 | 6 | 3 | 48072975550 | - |
 | PROVISIONAL_GREEN | Q? | workflow_dispatch | `ai-leaderboard-refresh` | 7 | - | - | 45782798864 | - |
 | PROVISIONAL_GREEN | Q? | workflow_dispatch | `battleground-mass-backtest` | 4 | - | - | 45782875832 | - |
 | PROVISIONAL_GREEN | Q? | workflow_dispatch | `battleground-mass-backtest-part2` | 1 | - | - | 45782869582 | - |

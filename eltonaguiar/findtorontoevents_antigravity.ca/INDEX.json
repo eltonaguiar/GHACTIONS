@@ -11,11 +11,11 @@
  },
  "verdicts": {
   "BY_DESIGN": 7,
-  "GREEN_VERIFIED": 78,
+  "GREEN_VERIFIED": 85,
   "PROVISIONAL_GREEN": 334,
   "COST_DEFECT": 3,
-  "RED": 10,
-  "SILENT_FAILURE": 8,
+  "RED": 4,
+  "SILENT_FAILURE": 7,
   "SKIPPED": 2
  },
  "quadrants": {
@@ -968,12 +968,12 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-08",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48128876395,
     "conclusion": "success",
@@ -987,7 +987,7 @@
     "avg_minutes_per_run": 74.3,
     "wasted_minutes": 1540.5
    },
-   "verdict_note": "UnboundLocalError pp_price on every intrabar resolution; 1 separate 404 on live payload"
+   "verdict_note": "3 recent schedule runs success; intermittent failures (48091576125, 48064266803) trace to /audit 404 root cause = live_tracker hourly keep_files=false wipe (t_e795051e). P1 blocked."
   },
   {
    "slug": "audit-drift-telemetry",
@@ -2282,12 +2282,12 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "workflow_dispatch",
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-08",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48072975550,
     "conclusion": "failure",
@@ -2301,7 +2301,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 3.0
    },
-   "verdict_note": "Discord bot lacks MANAGE_MESSAGES in channel 1476311595977150779; repo cannot grant it"
+   "verdict_note": "runs green-with-warning; PERM_MANAGE_MESSAGES=false on #freshpicks -> OWNER_ACTION_REQUIRED (P1) still open for Discord grant."
   },
   {
    "slug": "closed-picks-command",
@@ -3353,12 +3353,12 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q1",
-   "reviewed_at": "2026-12-08",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48168663358,
     "conclusion": "failure",
@@ -3372,7 +3372,7 @@
     "avg_minutes_per_run": 1.3,
     "wasted_minutes": 36.5
    },
-   "verdict_note": "WON written by outcome_resolver at :47 after the :04 standardiser; PR #1661 improves the message"
+   "verdict_note": "schedule runs green (latest 48219910476 success); 02:57 push failure was genuine Freshness verdict RED (DB stale at that moment) - guard firing as designed, not a defect."
   },
   {
    "slug": "db-password-leak-guard",
@@ -3384,12 +3384,12 @@
     "pull_request"
    ],
    "crons": 0,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "pull_request",
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-08",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48169718837,
     "conclusion": "success",
@@ -3403,7 +3403,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "guard published the 9 legacy DB passwords it polices, and echoed matches"
+   "verdict_note": "runs green; real side effect verified (blocks new hardcoded DB passwords via DB_PASSWORDS_JSON secret). run 48220419955 success, scan of PR #1726 found no new DB password literals."
   },
   {
    "slug": "db-sync-bidirectional",
@@ -5709,12 +5709,12 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-08",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48168663555,
     "conclusion": "failure",
@@ -5728,7 +5728,7 @@
     "avg_minutes_per_run": 26.0,
     "wasted_minutes": 253.9
    },
-   "verdict_note": "numpy>=2.5.5 needs py3.12; jobs bumped"
+   "verdict_note": "numpy fix confirmed (requirements caps <2.5, setup-python 3.12 for scoring); bybit 403 fallback non-blocking. Corpus workflow.yml stale vs live (MACD/Pumpwatch steps deleted on main)."
   },
   {
    "slug": "genome-evolution",
@@ -9958,12 +9958,12 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "pull_request",
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-08",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48170491911,
     "conclusion": "failure",
@@ -9977,7 +9977,7 @@
     "avg_minutes_per_run": 1.4,
     "wasted_minutes": 47.7
    },
-   "verdict_note": "1 workflow bug fixed; 14 reds were true positives"
+   "verdict_note": "fixed #1725 (base unbound + PYTHONPATH dup), verified run 48220671416 SUCCESS"
   },
   {
    "slug": "proven-strategies-scanner",
@@ -10495,12 +10495,12 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-08",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48167495169,
     "conclusion": "success",
@@ -10514,7 +10514,7 @@
     "avg_minutes_per_run": 3.2,
     "wasted_minutes": 117.1
    },
-   "verdict_note": "commit step overran timeout-minutes: 5 on unbounded git pull --rebase"
+   "verdict_note": "10 recent schedule runs all success; SAFE_PUSH_BUDGET_SEC=240 fix confirmed in yaml. P3."
   },
   {
    "slug": "research-orchestrator",
@@ -12704,7 +12704,7 @@
    "workflow_state": "active",
    "event_type": "push",
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-08",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48164839549,
     "conclusion": "success",
@@ -12718,7 +12718,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "FreeCrypto+Finnhub API keys committed as literals x2 and FTP-published"
+   "verdict_note": "P0 key leak (literals in db_config.php via FTP, in logs). Fix merged; rotation pending."
   },
   {
    "slug": "torontoevent-deploy-riseoftheclaw",
