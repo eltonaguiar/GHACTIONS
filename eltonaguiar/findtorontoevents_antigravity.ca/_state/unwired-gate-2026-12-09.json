@@ -1,0 +1,33 @@
+{
+ "schema": "unwired-gate/v1",
+ "generated_at": "2026-12-09T11:40:26Z",
+ "workflow": "qa-market-validation.yml",
+ "commit": "65b346de3a",
+ "claimed": "Fails the build to stop unvalidated PnL from reaching the dashboard",
+ "verified": {
+  "workflows_referencing_it": "only itself",
+  "dashboard_generator_qa_refs": 0,
+  "audit_dashboard_needs_or_workflow_run": "none"
+ },
+ "output": {
+  "file": "audit_dashboard/data/qa_market_validation.json",
+  "writers": [
+   "tools/qa_ledger.py"
+  ],
+  "readers": [],
+  "behaviour": "overwritten every run - an hourly overwrite accumulates no history"
+ },
+ "cost": {
+  "runs": 222,
+  "minutes": 2177,
+  "avg_minutes_per_run": 9.8,
+  "cron": "2 * * * *"
+ },
+ "landed": "comment correction only (65b346de3a) - the header now states the truth and lists the checks",
+ "not_landed_because": "making it a real gate changes publishing policy; dropping the cron is the alternative and both are the owner's call",
+ "options": [
+  "wire it: dashboard build fails/skips when the latest ledger run is RED",
+  "make it cheap: daily cron, since the artifact is overwritten and unread"
+ ],
+ "rule": "A comment that describes a control is not the control. Grep for needs:/workflow_run/a consumer before trusting it."
+}
