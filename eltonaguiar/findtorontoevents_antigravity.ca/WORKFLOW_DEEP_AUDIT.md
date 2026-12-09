@@ -665,3 +665,6 @@ live-monitor-refresh, live_tracker, live_trading_canada, low-score-tracker, luxa
 
 ## MILESTONE 2026-12-09
 Scheduled-workflow sweep COMPLETE at metrics level: 336/336. Batches 14-24 are metrics-only (durations/fails/conclusions) because shared auth REST was starved; LOG-LEVEL pass (cache/errors/false-success) for those is the remaining work, now possible with auth restored.
+
+## weekly-stock-simulation failure root cause (run 48003882263)
+Data source URL returns HTTP 404 'Object not found!' -> batch 0 aborts ('0 combos tested, run is not a complete simulation'). Real upstream/data-path break; fix the 404 source URL. (log-verified)
