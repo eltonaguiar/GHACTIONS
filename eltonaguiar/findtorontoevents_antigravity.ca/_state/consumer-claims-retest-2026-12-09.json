@@ -1,0 +1,103 @@
+{
+ "schema": "consumer-claims-retest/v1",
+ "generated_at": "2026-12-09T12:52:47Z",
+ "method": {
+  "scope": "GitHub code search across the whole repo",
+  "pattern": "exact filename with quotes",
+  "why": "a negative from a sparse checkout is not a negative"
+ },
+ "claims": [
+  {
+   "file": "qa_market_validation.json",
+   "refs": 6,
+   "consumers": 0,
+   "verdict": "CONFIRMED no consumer",
+   "refs_detail": [
+    "tools/qa_ledger.py writer",
+    "updates x2 prose",
+    "docs/GITHUB_ACTIONS_INVENTORY_2026-05-15.md",
+    "its own .bak",
+    "its own workflow"
+   ]
+  },
+  {
+   "file": "REAL_CHALLENGE_RESULTS.json",
+   "refs": 8,
+   "consumers": 0,
+   "verdict": "CONFIRMED no page reads it",
+   "refs_detail": [
+    "real_2hour_challenge.py writer",
+    "2hour_challenge.yml",
+    "real_2hour_challenge.yml",
+    "GHACTIONS_LIVE metadata",
+    "docs"
+   ]
+  },
+  {
+   "file": "tv_paper_positions_snapshot",
+   "refs": 4,
+   "consumers": 3,
+   "creators": 0,
+   "verdict": "CONFIRMED never created"
+  },
+  {
+   "file": "quan_engine/data/market_analysis.json",
+   "verdict": "REFUTED 2026-12-09 wakeup 142",
+   "consumers": 2
+  },
+  {
+   "file": "STOCKS/competition/.regime_cache.json",
+   "verdict": "REFUTED 2026-12-09 wakeup 142",
+   "consumers": 2
+  }
+ ],
+ "qa_market_validation_reassessment": {
+  "detector_can_fire": {
+   "evidence": "tools/qa_ledger_selftest.py asserts rc==1 for MISMATCH, PRICE_DIVERGENCE, STALE_SNAPSHOT, SELF_INCONSISTENT, UNPRICED, QUARANTINE_LEAK",
+   "conclusion": "zero flags is meaningful silence"
+  },
+  "currently_passing": {
+   "samples": 12,
+   "window": "2026-12-06T00:48Z..2026-12-09T12:25Z",
+   "n_picks": "182-183",
+   "flag_counts": {
+    "total": 0,
+    "critical": 0
+   }
+  },
+  "alarm_is_wired": {
+   "step": "run: python tools/qa_ledger.py (bare, no || true, no continue-on-error)",
+   "artifact_commit": "if: always()"
+  },
+  "one_red_never_ran": {
+   "run": 48284355539,
+   "jobs": 0,
+   "interpretation": "startup failure, not a flag"
+  },
+  "recent_green": [
+   "48300069126 12:17 success",
+   "48293740104 11:40 success",
+   "48288807369 11:11 success"
+  ],
+  "revised_defect": "the red channel is weak - one red among 442 workflows in an estate where 27% of audit-dashboard runs fail, and no needs: link to the publish it validates",
+  "cheap_improvement": "surface 'market validation: 183 picks, 0 flags, checked HH:MM' on the page, or wire needs: so a red ledger blocks the publish - both owner decisions, both channel fixes, neither a cadence cut"
+ },
+ "three_silences": [
+  {
+   "kind": "detector cannot fire",
+   "meaning": "dead check",
+   "action": "prove it fires first"
+  },
+  {
+   "kind": "detector fires clean",
+   "meaning": "data passing",
+   "action": "keep it"
+  },
+  {
+   "kind": "red nobody sees",
+   "meaning": "works but no audience",
+   "action": "fix the channel, never the cadence"
+  }
+ ],
+ "rule": "a clean result from a proven detector is an asset; from an unproven detector it is an absence of information - and a gate without a negative test is indistinguishable from a disabled gate"
+}
