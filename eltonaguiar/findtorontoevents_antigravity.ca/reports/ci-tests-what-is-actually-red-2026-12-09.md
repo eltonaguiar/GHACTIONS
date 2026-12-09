@@ -106,3 +106,25 @@ Measured over the last 50 runs:
 
 So: push cancellation is design; the **real** signal is the 16 pull_request failures, and the
 corpus's "60.73% failure" is that PR population, not a broken main.
+
+
+## Wakeup 5b — the other two dominant PR failures are NOT the same defect
+
+Checked main directly (`git/trees/main?recursive=1`): **444 workflow files, 15 `.disabled`**, and
+every artifact the two failing tests assert is present —
+`daily-stock-refresh.yml.disabled`, `track-quick-picks.yml.disabled`, `fetch-movies-v3.yml`,
+`fetch-movies.yml` (only `kimi-fetch-movies.yml` is absent, which that test already handles).
+
+So unlike the pythonpath test, these two **pass on main**:
+
+| test | fails on main? | verdict |
+|---|---|---|
+| `test_real_repository_guard_fails_when_pythonpath_is_stripped` | **YES** (fixed, 87669c43) | stale premise — asserted a bug existed |
+| `test_only_one_daily_movie_database_schedule_remains` | no | legitimate estate invariant; PRs that change movie schedules must update it |
+| `test_retired_workflows_are_not_scanned` | no | legitimate estate invariant (needs ≥1 `.disabled` on disk) |
+| `test_retired_daily_refresh_and_quick_picks_exist` | no | asserts two specific `.disabled` files exist |
+
+**Conclusion:** only one of the three was a defect. The other two are the estate enforcing its own
+contract — a PR that retires a workflow or moves a schedule *should* have to update the invariant.
+That is a coupling cost, not a bug, and it should not be "fixed" by synthesising fixtures; doing so
+would stop the repo from noticing when someone retires a workflow without saying so.

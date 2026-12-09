@@ -1,4 +1,4 @@
-# meta-strategy — PROVISIONAL_GREEN
-**Review:** 2026-12-08 22:47:04 (in-parent batch, live runs)
-**Verdict:** PROVISIONAL_GREEN — recent runs success with 1+ prior failure in window (PROVISIONAL pending log re-check).
-**Next run must show:** continued success.
+# meta-strategy — RED
+**Review:** 2026-12-08 22:51:14 (wave-2 child evidence)
+**Verdict:** RED — one live failure in window: run 48197292055 (schedule), 4/5 recent runs success.
+**Next run must show:** full success on schedule; investigate why 48197292055 failed.
