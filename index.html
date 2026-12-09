@@ -1240,7 +1240,7 @@ fetch('eltonaguiar/findtorontoevents_antigravity.ca/_state/validated-fixes.json'
      logs, and the repos row still read "873 logs - 0 YAML - 0 run JSON - 0 reviews" about a corpus
      holding 5,839 logs, 444 YAML files, 414 run JSON pairs and 447 review documents. */
   /* The evidence layer is measured by tools/count_reviews.py, not asserted. The page used to claim
-     "86 review stubs" each citing a log line; measured, 433 documents exist and 3 quote a log line.
+     "86 review stubs" each citing a log line; on the first measurement (2026-12-09) 433 documents existed and 3 quoted a log line; the figure now lives in data/reviews.json and is baked, never restated here.
      A corpus whose whole purpose is evidence must not overstate its own. */
   fetch('data/reviews.json', {cache: 'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
     if (!v) return;
