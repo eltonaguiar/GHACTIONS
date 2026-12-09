@@ -150,18 +150,10 @@
     </tbody>
   </table>
 
-  <h3>Verdict distribution (442 workflows)</h3>
+  <h3>Verdict distribution <span class="small" id="vcount" style="font-weight:400"></span></h3>
   <table>
     <thead><tr><th>Verdict</th><th>Count</th><th>Meaning</th></tr></thead>
-    <tbody>
-      <tr><td><span class="badge b-mut">PROVISIONAL_GREEN</span></td><td>418</td><td>last run concluded success; <strong>not</strong> a review</td></tr>
-      <tr><td><span class="badge b-red">RED</span></td><td>8</td><td>log shows a real failure</td></tr>
-      <tr><td><span class="badge b-amber">COST_DEFECT</span></td><td>7</td><td>green but expensive per run</td></tr>
-      <tr><td><span class="badge b-green">GREEN_VERIFIED</span></td><td>2</td><td>run + side effect + no masked failure</td></tr>
-      <tr><td><span class="badge b-mut">BY_DESIGN</span></td><td>4</td><td>reusable / intentional non-run</td></tr>
-      <tr><td><span class="badge b-mut">SKIPPED</span></td><td>2</td><td>conditions not met (not a pass)</td></tr>
-      <tr><td><span class="badge b-red">SILENT_FAILURE</span></td><td>1</td><td>green job, failed step masked</td></tr>
-    </tbody>
+    <tbody id="vtable"><tr><td colspan="3" class="small">loading from data/workflows.json…</td></tr></tbody>
   </table>
 
   <h3>Cost &amp; coverage</h3>
@@ -624,8 +616,31 @@ function updateHeaders(){
   });
 }
 
+const VMEANING = {
+  PROVISIONAL_GREEN:'last run concluded success; not a review',
+  GREEN_VERIFIED:'run + side effect + no masked failure',
+  RED:'log shows a real failure',
+  SILENT_FAILURE:'green job with a failed step masked',
+  COST_DEFECT:'green but expensive per run',
+  BY_DESIGN:'reusable / intentional non-run',
+  SKIPPED:'conditions not met (not a pass)',
+  NEVER_RAN:'no run in the window',
+  STALE:'no recent run',
+  UNVERIFIABLE:'log expired (API 410)'
+};
+const VBADGE = {RED:'b-red',SILENT_FAILURE:'b-red',COST_DEFECT:'b-amber',PROVISIONAL_GREEN:'b-mut',
+  GREEN_VERIFIED:'b-green',BY_DESIGN:'b-mut',SKIPPED:'b-mut',NEVER_RAN:'b-mut',STALE:'b-mut',UNVERIFIABLE:'b-mut'};
+function renderVerdicts(j){
+  const v = j.verdicts || {};
+  const rows = Object.entries(v).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('vtable').innerHTML = rows.map(([k,n])=>
+    '<tr><td><span class="badge '+(VBADGE[k]||'b-mut')+'">'+esc(k)+'</span></td><td>'+n+
+    '</td><td>'+esc(VMEANING[k]||'')+'</td></tr>').join('');
+  document.getElementById('vcount').textContent = '· '+rows.reduce((s,r)=>s+r[1],0)+' workflows';
+}
 fetch('data/workflows.json').then(r=>r.json()).then(j=>{
   state.data = j;
+  renderVerdicts(j);
   init(j);
 }).catch(e=>{
   document.getElementById('cnt').textContent = 'Could not load data/workflows.json — ' + e;
