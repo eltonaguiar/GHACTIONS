@@ -693,3 +693,9 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 - **audit-dashboard (run 48396214860, success)**: sklearn GradientBoosting raises `ValueError: y contains 1 class after sample_weight trimmed classes with zero weights, while a minimum of 2 classes are required` — an ML training step errors but the job stays green (false-success-ish). Guard: skip training when the label slice has <2 classes. (Plus its known flaky/long 141m + parallel-FTP/timeout issues.)
 - analyst-tracker: 'Nothing to push - local HEAD matches origin/main' = BENIGN (no changes).
 - Others clean: alpha-gainer-capture, alpha-quant-stack, alpha-trend-catcher, alpha-verify-predictions, alpha-weekly-validation, anti-overfit-gate, asset-class-freshness-watchdog, asterdex-paper-trading, audit-drift-telemetry, audit-frontend-manifest, audit-hourly-update, audit-impact-tracker, audit3-denylist-watchdog.
+
+## FALSE-SUCCESS SCAN — batch 4 (15) 2026-12-09
+- 15/15 CLEAN. audit3-ledger's 'ModuleNotFoundError' hit = timestamped comment (# ...) benign; backfill 'Nothing to push' benign.
+- Note: auto-shutdown-monitor latest run now clean (earlier pymysql TypeError was on an older run).
+- Caching present: autonomous_trading 6, baby-strat-forward-paper 6, backfill 4, backtest-and-deploy 4.
+- Clean: audit3-evidence/health/ledger, auto-retire-daily, auto-shutdown-monitor, automated-reporting, autonomous_trading, baby-strat-forward-paper, backfill, backfill-features, backtest-and-deploy, backtest-trades-import, backup-verify, battle_test, benchmark-comparison.
