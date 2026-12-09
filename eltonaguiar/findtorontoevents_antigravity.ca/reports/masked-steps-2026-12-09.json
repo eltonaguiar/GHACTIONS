@@ -1,57 +1,61 @@
 {
  "generated_at": "2026-12-09",
- "workflows_with_masked_steps": 54,
- "masked_steps": 240,
- "annotated_steps": 51,
+ "workflows_with_masked_steps": 50,
+ "masked_steps": 191,
+ "annotated_steps": 43,
  "by_class": {
-  "other": 138,
-  "writer": 13,
-  "fetch": 72,
-  "deploy": 15,
+  "other": 105,
+  "fetch": 68,
+  "deploy": 8,
+  "writer": 8,
   "notify": 2
  },
- "high_risk_count": 28,
+ "yaml_source": {
+  "origin/main": 417,
+  "corpus_snapshot": 27
+ },
+ "high_risk_count": 16,
  "by_workflow": {
   "ab_analysis": [
    {
     "step": "Run Zero-PnL Detector",
-    "line": 61,
+    "line": 72,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Run A/B Analysis",
-    "line": 73,
+    "line": 84,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Run correlation-regime-shift sidecar",
-    "line": 77,
+    "line": 88,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Run commodity carry-momentum factor sidecar",
-    "line": 81,
+    "line": 92,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Fetch CFTC COT positioning (free Socrata feed)",
-    "line": 85,
+    "line": 96,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Verify all Tier-2 winners DB vs dashboard PF/WR/n",
-    "line": 97,
+    "line": 108,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Run CT=F friction-adjusted ROR MC + DSR gate",
-    "line": 109,
+    "line": 120,
     "class": "other",
     "risk": "MED"
    }
@@ -80,200 +84,10 @@
     "risk": "MED"
    }
   ],
-  "alpha-engine-live": [
-   {
-    "step": "Capture PM odds history + lead/lag report",
-    "line": 373,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Run LunarCrush social sentiment",
-    "line": 384,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Run CryptoPanic + F&G signals",
-    "line": 394,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "ML Training Accelerator",
-    "line": 615,
-    "class": "writer",
-    "risk": "HIGH"
-   },
-   {
-    "step": "Auto DNA Mutator (mutate before kill)",
-    "line": 787,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Track Smart Picks performance",
-    "line": 818,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Compute institutional cycle metrics",
-    "line": 826,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Verify audit sources staleness",
-    "line": 833,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Pipeline Health Monitor",
-    "line": 837,
-    "class": "other",
-    "risk": "MED"
-   }
-  ],
   "analyst-tracker": [
    {
     "step": "Install Crawl4AI browser",
     "line": 48,
-    "class": "other",
-    "risk": "MED"
-   }
-  ],
-  "audit-dashboard": [
-   {
-    "step": "Auto-regenerate predictable + scanner AI-Challenge picks",
-    "line": 149,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Fetch stock prices (server-side)",
-    "line": 217,
-    "class": "fetch",
-    "risk": "LOW"
-   },
-   {
-    "step": "Run pre-scanners in parallel (regime flip, regime detection, funding rate, BTC breakout)",
-    "line": 227,
-    "class": "writer",
-    "risk": "HIGH"
-   },
-   {
-    "step": "Run research sidecars (Agent C external-research \u2014 4 academically-backed)",
-    "line": 359,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Run COT paper pilot (cot_positioning + CT=F SHADOW state tracker)",
-    "line": 370,
-    "class": "writer",
-    "risk": "HIGH"
-   },
-   {
-    "step": "Run Crypto paper pilot (mega_mutation CRYPTO SHADOW forward-tracker)",
-    "line": 385,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Run COT Step 7 risk-of-ruin Monte Carlo (cot_positioning + CT=F at $5k/$10k/$25k tiers)",
-    "line": 411,
-    "class": "writer",
-    "risk": "HIGH"
-   },
-   {
-    "step": "Effective-N reporter (Newey-West autocorrelation correction per Renaissance + Two Sigma R3",
-    "line": 426,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Run Hyro QuanBridge (refresh regime + ensemble + risk gate)",
-    "line": 474,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Run Hyro pick performance validator (signal strength scoring)",
-    "line": 479,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Run Hyro enhanced scoring (technical indicators on picks)",
-    "line": 503,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Run technical analyzer",
-    "line": 531,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Run non-crypto consensus engine",
-    "line": 536,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Enhance non-crypto picks with TA + whale validation",
-    "line": 541,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Run contrarian consensus scanner",
-    "line": 546,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Run ML Gatekeeper (pick quality scoring)",
-    "line": 566,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Run ML Consensus (multi-system agreement)",
-    "line": 578,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Accumulate A/B history (INCIDENT#134 \u2014 durable A/B data)",
-    "line": 583,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "ML metrics summary (gatekeeper + audit consensus artifacts)",
-    "line": 587,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Reconcile canonical PF registry vs /audit verdict",
-    "line": 832,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Non-crypto pick class audit (counts + mirror diff)",
-    "line": 850,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Run system trend detector",
-    "line": 878,
     "class": "other",
     "risk": "MED"
    }
@@ -297,7 +111,7 @@
   "baby-strat-forward-paper": [
    {
     "step": "Run incubator strategies (Chronos-Bolt, FundingRate, OI-Divergence, SMC-FVG)",
-    "line": 73,
+    "line": 84,
     "class": "other",
     "risk": "MED"
    }
@@ -336,86 +150,50 @@
   ],
   "copy-trader-intelligence": [
    {
-    "step": "Step 1: Track performance of existing picks (resolve TP/SL/expiry)",
-    "line": 63,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Step 2b: Refresh highscore + clone picks (auto-generates from trader databases)",
-    "line": 81,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Step 2c: Stamp pick freshness (created_at/expires_at)",
-    "line": 87,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
     "step": "Step 4: Update portfolios",
-    "line": 115,
+    "line": 131,
     "class": "writer",
     "risk": "HIGH"
-   },
-   {
-    "step": "Run technical analysis on active picks",
-    "line": 129,
-    "class": "other",
-    "risk": "MED"
    }
   ],
   "cross-aggregator": [
    {
     "step": "Smart Money equity scan",
-    "line": 55,
+    "line": 56,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Push signal aggregator picks to audit trail",
-    "line": 202,
+    "line": 204,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Forward-test top picks",
-    "line": 214,
+    "line": 216,
     "class": "other",
     "risk": "MED"
    }
   ],
   "crypto-winner-scan": [
    {
-    "step": "Scan 600+ crypto pairs",
-    "line": 28,
-    "class": "fetch",
-    "risk": "LOW"
-   },
-   {
     "step": "Resolve past signals",
-    "line": 53,
+    "line": 62,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Print leaderboard",
-    "line": 76,
+    "line": 87,
     "class": "fetch",
     "risk": "LOW"
    }
   ],
   "daily-miracle-scan": [
    {
-    "step": "Run daily scan orchestrator",
-    "line": 19,
-    "class": "fetch",
-    "risk": "LOW"
-   },
-   {
     "step": "Verify miracle dashboard",
-    "line": 53,
+    "line": 64,
     "class": "fetch",
     "risk": "LOW"
    }
@@ -423,19 +201,19 @@
   "daily-picks-snapshot": [
    {
     "step": "Verify crypto picks",
-    "line": 41,
+    "line": 48,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Verify momentum picks",
-    "line": 59,
+    "line": 66,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Verify recent wins",
-    "line": 82,
+    "line": 89,
     "class": "fetch",
     "risk": "LOW"
    }
@@ -451,85 +229,47 @@
   "deals-refresh": [
    {
     "step": "Verify birthday freebies",
-    "line": 43,
+    "line": 52,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Verify free today",
-    "line": 71,
+    "line": 80,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Verify Canadian deals",
-    "line": 93,
+    "line": 102,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Verify deals page loads",
-    "line": 129,
+    "line": 138,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Verify search functionality",
-    "line": 141,
+    "line": 150,
     "class": "fetch",
     "risk": "LOW"
    }
   ],
-  "deploy-alpha-dashboard": [
-   {
-    "step": "Deploy to findtorontoevents.ca (50webs) via FTP",
-    "line": 57,
-    "class": "deploy",
-    "risk": "HIGH"
-   },
-   {
-    "step": "Deploy to torontoevent.net via FTP",
-    "line": 109,
-    "class": "deploy",
-    "risk": "HIGH"
-   }
-  ],
   "deploy-battleground-ftp": [
    {
-    "step": "Deploy battleground to findtorontoevents.ca (50webs) via FTP",
-    "line": 34,
-    "class": "deploy",
-    "risk": "HIGH"
-   },
-   {
-    "step": "Deploy battleground to torontoevent.net via FTP",
-    "line": 100,
-    "class": "deploy",
-    "risk": "HIGH"
-   },
-   {
     "step": "Verify URLs",
-    "line": 161,
+    "line": 184,
     "class": "deploy",
     "risk": "HIGH"
    }
   ],
   "deploy-findcryptopairs-ftp": [
    {
-    "step": "Deploy findcryptopairs to findtorontoevents.ca (50webs) via FTP",
-    "line": 34,
-    "class": "deploy",
-    "risk": "HIGH"
-   },
-   {
-    "step": "Deploy findcryptopairs to torontoevent.net via FTP",
-    "line": 97,
-    "class": "deploy",
-    "risk": "HIGH"
-   },
-   {
     "step": "Verify URLs",
-    "line": 152,
+    "line": 172,
     "class": "fetch",
     "risk": "LOW"
    }
@@ -537,7 +277,7 @@
   "genome-daily-pipeline": [
    {
     "step": "Deploy to tdotevent.ca",
-    "line": 313,
+    "line": 316,
     "class": "deploy",
     "risk": "HIGH"
    }
@@ -560,26 +300,6 @@
     "line": 71,
     "class": "writer",
     "risk": "HIGH"
-   }
-  ],
-  "hyro-daily": [
-   {
-    "step": "Hyro filter (live dashboard \u2192 hyrotrader_picks.json)",
-    "line": 29,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Materialize hyrotrader closed picks from journal (for pf_registry)",
-    "line": 38,
-    "class": "other",
-    "risk": "MED"
-   },
-   {
-    "step": "Hyro backtest (expanded symbols \u00d7 strategies, LONG-only)",
-    "line": 46,
-    "class": "other",
-    "risk": "MED"
    }
   ],
   "live-monitor-refresh": [
@@ -641,7 +361,7 @@
   "live_spike_trading": [
    {
     "step": "Export spike picks to audit-readable JSON",
-    "line": 100,
+    "line": 123,
     "class": "writer",
     "risk": "HIGH"
    }
@@ -649,13 +369,13 @@
   "mega-mutation-tracker": [
    {
     "step": "Bridge genome OPEN picks \u2192 at_raw_picks",
-    "line": 59,
+    "line": 60,
     "class": "writer",
     "risk": "HIGH"
    },
    {
     "step": "Sync to MySQL (audit page)",
-    "line": 67,
+    "line": 68,
     "class": "writer",
     "risk": "HIGH"
    }
@@ -663,37 +383,37 @@
   "meme-scanner": [
    {
     "step": "Scan meme coins",
-    "line": 24,
+    "line": 33,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Resolve past signals",
-    "line": 46,
+    "line": 55,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Record daily snapshot",
-    "line": 65,
+    "line": 74,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Print stats",
-    "line": 71,
+    "line": 80,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Export meme picks to audit-readable JSON",
-    "line": 94,
+    "line": 103,
     "class": "writer",
     "risk": "HIGH"
    },
    {
     "step": "Commit meme scanner JSON export",
-    "line": 133,
+    "line": 142,
     "class": "writer",
     "risk": "HIGH"
    }
@@ -701,37 +421,37 @@
   "meme-scanner-v2": [
    {
     "step": "Health Check",
-    "line": 69,
+    "line": 71,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Scan meme coins",
-    "line": 81,
+    "line": 83,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Resolve past signals",
-    "line": 137,
+    "line": 139,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Record daily snapshot",
-    "line": 178,
+    "line": 180,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Print stats",
-    "line": 185,
+    "line": 187,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Alert on issues",
-    "line": 227,
+    "line": 229,
     "class": "notify",
     "risk": "LOW"
    }
@@ -759,37 +479,37 @@
   "multi-asset-scanner": [
    {
     "step": "Step 1a: Run multi-asset copytrader scraper (forex/futures/stocks/commodities)",
-    "line": 42,
+    "line": 43,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Step 1b: Run CTA strategy replicator (academically-verified strategies)",
-    "line": 46,
+    "line": 47,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Step 2: Score all multi-asset strategies",
-    "line": 50,
+    "line": 51,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Step 3: Build variation portfolios (conservative/moderate/aggressive/scalper/swing)",
-    "line": 54,
+    "line": 55,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Step 4: Bridge  merge multi-asset + CTA picks into alpha engine active_picks",
-    "line": 58,
+    "line": 59,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Step 5: Quality monitor  validate non-crypto pick quality",
-    "line": 62,
+    "line": 63,
     "class": "other",
     "risk": "MED"
    }
@@ -813,13 +533,13 @@
   "quan-engine-live": [
    {
     "step": "Push picks to audit trail",
-    "line": 74,
+    "line": 80,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Resolve TP/SL outcomes",
-    "line": 82,
+    "line": 88,
     "class": "other",
     "risk": "MED"
    }
@@ -843,19 +563,19 @@
   "sec-edgar-fetch": [
    {
     "step": "Detect insider clusters",
-    "line": 70,
+    "line": 73,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Fetch 13F filings (weekly)",
-    "line": 86,
+    "line": 89,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Check conviction picks (multi-fund overlap)",
-    "line": 103,
+    "line": 106,
     "class": "fetch",
     "risk": "LOW"
    }
@@ -863,25 +583,25 @@
   "smart-money-tracker": [
    {
     "step": "Run Insider tracker",
-    "line": 125,
+    "line": 128,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Run WSB sentiment tracker",
-    "line": 152,
+    "line": 155,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Update showdown standings",
-    "line": 218,
+    "line": 221,
     "class": "writer",
     "risk": "HIGH"
    },
    {
     "step": "Generate snapshot",
-    "line": 236,
+    "line": 239,
     "class": "fetch",
     "risk": "LOW"
    }
@@ -1290,12 +1010,6 @@
     "line": 624,
     "class": "fetch",
     "risk": "LOW"
-   },
-   {
-    "step": "Update custom sports picks (UFC/Tennis/Golf)",
-    "line": 686,
-    "class": "writer",
-    "risk": "HIGH"
    }
   ],
   "sports-data-snapshots": [
@@ -1354,14 +1068,8 @@
   ],
   "torontoevent-deploy-riseoftheclaw": [
    {
-    "step": "Deploy to findtorontoevents.ca (50webs) via FTP",
-    "line": 233,
-    "class": "deploy",
-    "risk": "HIGH"
-   },
-   {
     "step": "Verify deployment",
-    "line": 335,
+    "line": 355,
     "class": "deploy",
     "risk": "HIGH"
    }
@@ -1383,13 +1091,13 @@
   "ueps-pick-runner": [
    {
     "step": "Run UEPS pickers",
-    "line": 80,
+    "line": 95,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Upload ueps_picks artifact",
-    "line": 128,
+    "line": 143,
     "class": "other",
     "risk": "MED"
    }
@@ -1431,13 +1139,13 @@
   "verification-tests": [
    {
     "step": "Run the consistency guards",
-    "line": 223,
+    "line": 225,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Measure the test tree (collect-only, nothing executed)",
-    "line": 237,
+    "line": 239,
     "class": "other",
     "risk": "MED"
    }
@@ -1453,109 +1161,103 @@
   "worldclass-intelligence": [
    {
     "step": "Initialize intelligence tables",
-    "line": 54,
+    "line": 57,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "HMM Regime Detection + Hurst Exponent",
-    "line": 61,
+    "line": 64,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Macro Intelligence (VIX + Cross-Asset)",
-    "line": 69,
+    "line": 72,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Meta-Labeling + Kelly Fractions + Alpha Decay",
-    "line": 77,
+    "line": 80,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "WorldQuant 101 Alphas",
-    "line": 85,
+    "line": 88,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Compute Kelly fractions (server-side)",
-    "line": 93,
+    "line": 96,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Compute Alpha Decay + Online Weights",
-    "line": 112,
+    "line": 115,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Signal Bundle Consolidation",
-    "line": 132,
+    "line": 135,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "FinBERT Sentiment Analysis",
-    "line": 140,
+    "line": 143,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "CUSUM Change-Point Detection",
-    "line": 151,
+    "line": 154,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Bayesian Hyperparameter Optimization",
-    "line": 162,
+    "line": 165,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Congressional Trading Tracker",
-    "line": 174,
+    "line": 177,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Options Flow / Gamma Exposure",
-    "line": 185,
-    "class": "fetch",
-    "risk": "LOW"
-   },
-   {
-    "step": "On-Chain Crypto Analytics",
-    "line": 196,
+    "line": 188,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Portfolio Optimizer (Black-Litterman + Risk Parity)",
-    "line": 207,
+    "line": 215,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Transfer Entropy Causal Analysis",
-    "line": 218,
+    "line": 226,
     "class": "fetch",
     "risk": "LOW"
    },
    {
     "step": "Purged Walk-Forward Validation",
-    "line": 229,
+    "line": 237,
     "class": "other",
     "risk": "MED"
    },
    {
     "step": "Intelligence Dashboard Summary",
-    "line": 238,
+    "line": 246,
     "class": "fetch",
     "risk": "LOW"
    }
