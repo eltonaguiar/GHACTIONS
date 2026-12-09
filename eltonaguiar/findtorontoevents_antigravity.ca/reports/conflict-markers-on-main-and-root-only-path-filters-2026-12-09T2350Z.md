@@ -93,6 +93,19 @@ This is a third shape of the same disease this corpus has been fixing all day:
 `*.ext` -> `**/*.ext` for py / php / js / json / yaml / yml / md, in **both** the `push` and `pull_request` filters.
 `!docs/**` and `branches: ['**']` unchanged; no scan logic touched. PR **#1845**.
 
-**Still needs its validation run:** the next commit touching a nested `.json` must produce a run whose log says
-`OK - no conflict markers in tracked files.`, and a deliberately-broken test branch must produce the `::error::` line.
-Until then this is a proposed fix, not a verified one.
+**Validated on canary branches** (2026-12-09T22:52Z) - same marker content, three placements:
+
+| branch | filter | run | conclusion |
+|---|---|---|---|
+| nested marker, old filter | root-only `*.json` | **no run created** | blind |
+| nested marker, fixed filter | `**/*.json` | `48424719154` | **failure** |
+| root marker, old filter | root-only `*.json` | `48424718135` | **failure** |
+
+``` 
+canary_nested/proof.json:2:<<<<<<< HEAD
+canary_nested/proof.json:4:=======
+canary_nested/proof.json:6:>>>>>>> abcdef0
+```
+
+The gate names the nested file and exits 1 once the filter reaches it. The fix is in PR #1845 and is **not yet merged**,
+so `main` still carries the root-only filters until it lands.
