@@ -125,11 +125,11 @@
 
   <div class="grid">
     <div class="card"><div class="k">Workflow files</div><div class="v" id="c-hero-total">442</div><div class="n"><span id="c-hero-sub">400 active · 19 disabled · 23 not in Actions (of 442)</span> &mdash; <span id="c-hero-src">measured by <code>tools/workflow_audit.py</code></span> on 2026-12-09. <strong>The population moves:</strong> the live API reported 385 active / 49 disabled the same day, so quote this with a timestamp.</div></div>
-    <div class="card"><div class="k">Log text captured</div><div class="v">5,839</div><div class="n">gzip files across 416 workflow folders</div></div>
+    <div class="card"><div class="k">Log text captured</div><div class="v" id="c-art-logs">5,839</div><div class="n">gzip files across <span id="c-art-folders">416</span> workflow folders</div></div>
     <div class="card"><div class="k">Review stubs</div><div class="v warn">86</div><div class="n">cited log line each · human confirmation pending</div></div>
-    <div class="card"><div class="k">Workflow YAML stored</div><div class="v ok">442</div><div class="n">job code extracted · sha256 in meta.json</div></div>
-    <div class="card"><div class="k">Run JSON stored</div><div class="v ok">414</div><div class="n">run + job metadata per workflow</div></div>
-    <div class="card"><div class="k">PR folders</div><div class="v">39</div><div class="n">open/stale PRs tracked</div></div>
+    <div class="card"><div class="k">Workflow YAML stored</div><div class="v ok" id="c-art-yaml">442</div><div class="n">job code extracted · sha256 in meta.json</div></div>
+    <div class="card"><div class="k">Run JSON stored</div><div class="v ok" id="c-art-runj">414</div><div class="n">run + job metadata per collected run</div></div>
+    <div class="card"><div class="k">PR folders</div><div class="v" id="c-art-prs">39</div><div class="n">open/stale PRs tracked</div></div>
   </div>
 
   <div class="note red">
@@ -143,7 +143,7 @@
     <tbody>
       <tr><td><strong>442 files</strong></td><td>Every <code>.yml</code>, <code>.disabled</code>, <code>.draft</code> and retired entry found in <code>.github/workflows/</code> at the capture commit. Includes residue.</td></tr>
       <tr><td><strong>Active, disabled, not-in-Actions</strong></td><td><span id="c-def-nums">442 corpus entries decompose as <strong>400 live-active + 19 live-disabled + 23 not in Actions</strong></span> (no longer existing as workflows). There is no single "active" constant: workflows are disabled and deleted during a day, so the actionable denominator is this triple <em>at a stated time</em>, never a bare number.</td></tr>
-      <tr><td><strong>5,839 logs</strong></td><td>Gzip log files retained locally, spread over 416 workflow folders. <strong>Presence ≠ completeness</strong>: expired logs (API 410) are missing and count as <em>unverified</em>, never as passing.</td></tr>
+      <tr><td><strong id="c-def-logs">5,839 logs</strong></td><td>Gzip log files retained locally, spread over 416 workflow folders. <strong>Presence ≠ completeness</strong>: expired logs (API 410) are missing and count as <em>unverified</em>, never as passing.</td></tr>
       <tr><td><strong>86 review stubs</strong></td><td>Mechanical first pass for the 19 FAIL + 67 SUSPECT workflows: each cites a redacted log line and states what the next run must show. They are <em>not</em> confirmed verdicts. 418 <code>PROVISIONAL_GREEN</code> remain run conclusions only.</td></tr>
       <tr><td><strong>Cost</strong></td><td>Minutes from the <strong>2026-12 usage export</strong> (window stated in <code>meta.json.cost</code>). <em>Wasted</em> = failing-run minutes, i.e. <code>failure_pct × minutes</code> attribution. Not wall-clock, not billed $.</td></tr>
       <tr><td><strong>39 PR folders</strong></td><td>Pull-request <em>references</em> only. Open/merged/validated state is not captured yet — do not infer that a fix exists.</td></tr>
@@ -178,8 +178,8 @@
       <tr>
         <td><a href="https://github.com/eltonaguiar/findtorontoevents_antigravity.ca"><strong>eltonaguiar/findtorontoevents_antigravity.ca</strong></a><br>
             <span class="small">corpus: <a href="eltonaguiar/findtorontoevents_antigravity.ca/readme.txt">readme.txt</a></span></td>
-        <td>442</td>
-        <td>873 logs · 0 YAML · 0 run JSON · 0 reviews</td>
+        <td id="c-repo-wf">442</td>
+        <td id="c-repo-evidence">873 logs · 0 YAML · 0 run JSON · 0 reviews</td>
         <td><span class="badge b-amber">in progress</span></td>
       </tr>
       <tr>
@@ -1189,6 +1189,25 @@ fetch('eltonaguiar/findtorontoevents_antigravity.ca/_state/validated-fixes.json'
         'not the category bucket.';
       line.setAttribute('data-derived', '1');
     }
+  }).catch(function () { /* fallback: the static literals above remain */ });
+
+  /* Artifact counts are a fact about the tree, so they are measured by tools/count_artifacts.py and
+     published as data/artifacts.json, then rendered here. They were hand-typed before and every one had
+     drifted: the page said 442 YAML files when WORKFLOWS/ held 444, said 416 log folders when 427 carry
+     logs, and the repos row still read "873 logs - 0 YAML - 0 run JSON - 0 reviews" about a corpus
+     holding 5,839 logs, 444 YAML files, 414 run JSON pairs and 447 review documents. */
+  fetch('data/artifacts.json', {cache: 'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
+    if (!a) return;
+    set('c-art-logs', fmt(a.logs));
+    set('c-art-folders', fmt(a.log_folders));
+    set('c-art-yaml', fmt(a.workflow_yaml));
+    set('c-art-runj', fmt(a.run_json));
+    set('c-art-prs', fmt(a.pr_folders));
+    set('c-repo-wf', fmt(a.index_rows));
+    var ev = document.getElementById('c-repo-evidence');
+    if (ev) { ev.textContent = fmt(a.logs) + ' logs \u00b7 ' + fmt(a.workflow_yaml) + ' YAML \u00b7 ' + fmt(a.run_json) + ' run JSON \u00b7 ' + fmt(a.review_docs) + ' review docs'; ev.setAttribute('data-derived', '1'); }
+    var dl = document.getElementById('c-def-logs');
+    if (dl) { dl.textContent = fmt(a.logs) + ' logs'; dl.setAttribute('data-derived', '1'); }
   }).catch(function () { /* fallback: the static literals above remain */ });
 })();
 </script>
