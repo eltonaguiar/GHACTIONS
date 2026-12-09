@@ -1,0 +1,42 @@
+{
+ "schema": "all-masked-workflow/v1",
+ "generated_at": "2026-12-09T11:37:54Z",
+ "workflow": "darwin-evolution.yml",
+ "cron": "49 * * * *",
+ "hours_in_window": 30.0,
+ "real_work": {
+  "commit": "0cbb7a78f",
+  "at": "2026-12-09T10:58Z",
+  "insertions": 8819,
+  "deletions": 8069,
+  "files": 6,
+  "largest": "genome/data/mape_archive.json 14,814 lines",
+  "verdict": "not a touched timestamp - real evolution output"
+ },
+ "consumed": {
+  "payload_sources": [
+   {
+    "source": "mape_evolver",
+    "median_age_d": 0.2
+   },
+   {
+    "source": "dna_winner_picks",
+    "median_age_d": 0.3
+   }
+  ]
+ },
+ "masking": {
+  "compute_steps": 7,
+  "masked_steps": 7,
+  "pattern": "|| echo \"... failed (non-fatal)\"",
+  "consequence": "every evolver can crash and the run stays green; || echo returns 0"
+ },
+ "only_failure_signal": "final `git commit` is unguarded - if nothing changed the run goes red",
+ "meaning_of_green": "green = at least one JSON file changed; it does not mean any evolver succeeded",
+ "why_failure_rate_is_zero": "the 7 failable things are masked; the one thing that turns it red is a no-change condition that never occurs while the archive churns",
+ "correction_to_my_cost_report": "darwin-evolution was listed as a no-output candidate - wrong on both counts (output is genome/data/*.json, diff-verified; two files feed the payload). Remaining candidate: qa-market-validation only.",
+ "rules": [
+  "a workflow that cannot fail cannot be ranked by failure rate - classify all-masked workflows separately",
+  "|| echo 'non-fatal' is a silent failure by construction; use job-level continue-on-error so the runner records it"
+ ]
+}
