@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T09:34:23Z",
+ "updated_at": "2026-12-09T09:57:57Z",
  "core": {
   "limit": 5000,
   "used": 5000,
@@ -7,13 +7,14 @@
   "reset_epoch": 1796809438,
   "reset_utc": "2026-12-09T09:43:58Z"
  },
- "status": "EXHAUSTED",
+ "status": "HEALTHY_AFTER_RESET",
  "by": "hermes audit loop, wakeup 96",
  "what_consumed_it": "the 355-run phantom list (4 list pages + 10 job checks), 30-run job joins, per-run log zips, and the audit-dashboard step billing \u2014 ~700 core calls in one hour",
  "rule_for_next_collector": "the corpus protocol says stop at 200 remaining to reserve headroom to reverse the last action. This run went to 0 and therefore could not verify two pending fixes (ci-tests on 3fd29160, copy-trader 09:53). Reserve headroom.",
  "free_alternatives": {
-  "raw_file_reads": "raw.githubusercontent.com is NOT the REST API and does not consume core quota",
-  "git_push_pull": "git protocol over HTTPS does not consume REST core quota"
+  "raw_file_reads": "raw.githubusercontent.com does not consume core quota",
+  "usage_export": "_state/usage/2026-12/*.csv answers cost questions with zero calls",
+  "git": "git fetch/push over HTTPS is not the REST API"
  },
  "pending_verification": [
   "ci-tests run on 3fd29160f731 (should exercise tests/test_push_with_cadence_backoff.py against the exit-3 change)",
@@ -22,5 +23,11 @@
  "killed_thread_this_cycle": [
   "ci-tests run state",
   "copy-trader 09:53 result"
- ]
+ ],
+ "last_exhaustion": {
+  "at": "2026-12-09T09:34:23Z",
+  "reset_utc": "2026-12-09T09:43:58Z",
+  "cause": "355-run phantom enumeration + 30-run job joins + per-run log zips"
+ },
+ "headroom_rule": "stop at 200 remaining so the last action can be reversed. This run reached 0 and could not verify two fixes."
 }

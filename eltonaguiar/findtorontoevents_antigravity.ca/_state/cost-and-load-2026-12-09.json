@@ -1,0 +1,190 @@
+{
+ "schema": "gha-cost-and-load/v1",
+ "generated_at": "2026-12-09T09:57:46Z",
+ "generated_by": "hermes audit loop, derived from _state/usage/2026-12/*.csv (no API calls)",
+ "source_files": {
+  "window_a": "workflow_minutes_a.csv",
+  "window_b": "workflow_minutes_b.csv",
+  "failure": "workflow_failure_b.csv"
+ },
+ "windows": {
+  "note": "the corpus records window as '2026-12 export (windows A+B)' with NO dates. A total with no dates has no rate, so minutes/day and utilisation cannot be derived from it. Only the live concurrency probe can answer load.",
+  "A": {
+   "minutes": 48595,
+   "runs": 13573,
+   "workflows": 364,
+   "min_per_run": 3.58
+  },
+  "B": {
+   "minutes": 157170,
+   "runs": 42280,
+   "workflows": 387,
+   "min_per_run": 3.717
+  }
+ },
+ "index_reconciliation": {
+  "INDEX_cost_totals_minutes": 156398,
+  "window_b_sum_minutes": 157170,
+  "difference_minutes": 772,
+  "INDEX_workflows_with_cost": 378,
+  "window_b_rows": 387,
+  "explanation": "INDEX excludes 9 rows present in the export (residue/disabled). Quote the export sum with its window, or INDEX with its filter -- never mix."
+ },
+ "waste": {
+  "recomputed_minutes": 11773,
+  "share_of_window_b_pct": 7.49,
+  "correction": "the page states 'ci-tests is ~55% of waste'; measured share is 72.8%",
+  "top": [
+   {
+    "workflow": ".github/workflows/ci-tests.yml",
+    "wasted_minutes": 8566.6,
+    "share_of_all_waste_pct": 72.8,
+    "failure_pct": 60.73,
+    "minutes": 14106.0,
+    "runs": 849.0
+   },
+   {
+    "workflow": ".github/workflows/audit-dashboard.yml",
+    "wasted_minutes": 1540.5,
+    "share_of_all_waste_pct": 13.1,
+    "failure_pct": 27.27,
+    "minutes": 5649.0,
+    "runs": 76.0
+   },
+   {
+    "workflow": ".github/workflows/genome-daily-pipeline.yml",
+    "wasted_minutes": 253.9,
+    "share_of_all_waste_pct": 2.2,
+    "failure_pct": 13.04,
+    "minutes": 1947.0,
+    "runs": 75.0
+   },
+   {
+    "workflow": ".github/workflows/qa-market-validation.yml",
+    "wasted_minutes": 241.9,
+    "share_of_all_waste_pct": 2.1,
+    "failure_pct": 11.11,
+    "minutes": 2177.0,
+    "runs": 222.0
+   },
+   {
+    "workflow": ".github/workflows/copy-trader-intelligence.yml",
+    "wasted_minutes": 143.8,
+    "share_of_all_waste_pct": 1.2,
+    "failure_pct": 2.13,
+    "minutes": 6750.0,
+    "runs": 252.0
+   },
+   {
+    "workflow": ".github/workflows/workflow-lint.yml",
+    "wasted_minutes": 125.6,
+    "share_of_all_waste_pct": 1.1,
+    "failure_pct": 15.35,
+    "minutes": 818.0,
+    "runs": 808.0
+   }
+  ]
+ },
+ "top_by_minutes": [
+  {
+   "workflow": ".github/workflows/ci-tests.yml",
+   "minutes": 14106.0,
+   "runs": 849.0,
+   "min_per_run": 16.61,
+   "share_pct": 8.97
+  },
+  {
+   "workflow": ".github/workflows/discord-bot.yml",
+   "minutes": 11338.0,
+   "runs": 33.0,
+   "min_per_run": 343.58,
+   "share_pct": 7.21
+  },
+  {
+   "workflow": ".github/workflows/copy-trader-intelligence.yml",
+   "minutes": 6750.0,
+   "runs": 252.0,
+   "min_per_run": 26.79,
+   "share_pct": 4.29
+  },
+  {
+   "workflow": ".github/workflows/alpha-engine-fast.yml",
+   "minutes": 6103.0,
+   "runs": 206.0,
+   "min_per_run": 29.63,
+   "share_pct": 3.88
+  },
+  {
+   "workflow": ".github/workflows/audit-dashboard.yml",
+   "minutes": 5649.0,
+   "runs": 76.0,
+   "min_per_run": 74.33,
+   "share_pct": 3.59
+  },
+  {
+   "workflow": ".github/workflows/alpha-engine-live.yml",
+   "minutes": 5620.0,
+   "runs": 106.0,
+   "min_per_run": 53.02,
+   "share_pct": 3.58
+  },
+  {
+   "workflow": ".github/workflows/gainer-predictor.yml",
+   "minutes": 5291.0,
+   "runs": 374.0,
+   "min_per_run": 14.15,
+   "share_pct": 3.37
+  },
+  {
+   "workflow": ".github/workflows/baby-strat-forward-paper.yml",
+   "minutes": 4009.0,
+   "runs": 199.0,
+   "min_per_run": 20.15,
+   "share_pct": 2.55
+  },
+  {
+   "workflow": ".github/workflows/dynamic-alpha-engine.yml",
+   "minutes": 3205.0,
+   "runs": 97.0,
+   "min_per_run": 33.04,
+   "share_pct": 2.04
+  },
+  {
+   "workflow": ".github/workflows/torontoevent-deploy-riseoftheclaw.yml",
+   "minutes": 2833.0,
+   "runs": 641.0,
+   "min_per_run": 4.42,
+   "share_pct": 1.8
+  }
+ ],
+ "top10_share_of_minutes_pct": 41.3,
+ "finding_persistent_bot": {
+  "workflow": ".github/workflows/discord-bot.yml",
+  "minutes": 11338.0,
+  "runs": 33.0,
+  "min_per_run": 343.58,
+  "share_of_all_minutes_pct": 7.21,
+  "failure_pct": 0.0,
+  "design": "name 'Discord Bot  Persistent'; timeout-minutes 355; step `timeout 20400 python discord_bot.py` (5h40m); then a `Self-restart -> dispatch new run` step calling `gh workflow run discord-bot.yml` with `if: always()`.",
+  "why_no_metric_sees_it": "failure 0%, verdict BY_DESIGN, quadrant Q4 ('fill evidence last'). A quadrant computed from failure% x runs is blind to per-run cost, so the #2 workflow by minutes is filed where nobody reviews cost.",
+  "estate_effect": "one self-redispatching 5h50m job holds ~1 of the 20 hosted-runner concurrency slots continuously (~5% of total capacity) and is 7.2% of all runner-minutes.",
+  "recommendation": "move the bot to a host that is not the CI queue (VM/worker), or accept and budget the permanent slot explicitly."
+ },
+ "load_evidence": {
+  "live_probe_2026-12-09T09_55Z": {
+   "in_progress": 19,
+   "queued": 5,
+   "runner_cap_public_repo": 20,
+   "observed": "audit-dashboard run 48269989336 sat pending 33 min after its 09:22Z schedule"
+  },
+  "phantom_runs_2026-12-09": {
+   "count": 355,
+   "note": "one branch push produced 355 failing runs in 4m19s; they occupy queue slots and are attributed to 355 different workflows. See data/phantom-runs-2026-12-09.json"
+  }
+ },
+ "rules": [
+  "Never quote 156,398 (or 157,170) without its window; the window has no dates.",
+  "Waste is failure_pct x minutes per workflow; ci-tests is 72.8% of it, not ~55%.",
+  "A workflow can be the #2 cost centre while being 0% failure and Q4. Cost review must not depend on failure rate."
+ ]
+}
