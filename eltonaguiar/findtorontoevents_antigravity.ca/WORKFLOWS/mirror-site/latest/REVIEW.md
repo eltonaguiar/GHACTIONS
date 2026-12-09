@@ -1,4 +1,5 @@
-# mirror-site — GREEN_VERIFIED
-**Review:** 2026-12-08 23:02:21 (in-parent batch)
-**Verdict:** GREEN_VERIFIED — parallel review: recent runs success.
-**Next run must show:** success.
+# Mirror Site — review (Mercury-3, reviewer)
+
+**Verdict:** GREEN_VERIFIED
+
+Run 48303640601: success, 14867 lines, 0 hard errors/##[error]. Long-run (959 min) mirror deploy; no masked failure.
