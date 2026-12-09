@@ -1,0 +1,33 @@
+{
+ "schema": "phantom-and-method/v1",
+ "generated_at": "2026-12-09T11:30:58Z",
+ "phantom_instance": {
+  "workflow": "conflict-marker-check",
+  "run": 48284726250,
+  "conclusion": "failure",
+  "jobs": 0,
+  "head": "73ce5df93dc4",
+  "branch": "fix/forward-trackers-20261209",
+  "event": "push",
+  "signature": "0 jobs, no log, red badge - definition-level error on the branch copy, not a job failure",
+  "main_copy_parses": true,
+  "main_bytes": 3405,
+  "vector": "conflict-marker-check accepts push on copilot/** and codebuff/** as well as main"
+ },
+ "pr_filter_check": {
+  "pr_run": 48278172788,
+  "branch": "fix/gha-suspect-defects-20261209",
+  "jobs": 1,
+  "conclusion": "success",
+  "meaning": "matching paths still run after the pull_request paths filter",
+  "run_number_delta": "conflict-marker-check 10358 -> 10359 in one hour vs ~4.4/h implied historically - suggestive, not conclusive"
+ },
+ "method_trap": {
+  "wrong": "keyword grep for schedule|push|pull_request in page text",
+  "produced": "'schedule' for a schedule-guard-gate run",
+  "contradiction": "that workflow declares no schedule trigger (pull_request, push, workflow_dispatch only)",
+  "correct": "read the 'Triggered via <event>' line; corrected results are push, pull request, pull request",
+  "rule": "a workflow cannot be triggered by an event it does not declare - a keyword match that contradicts the YAML proves the read was wrong"
+ },
+ "rule_phantom": "a failure with 0 jobs and no log is a definition-level error, not a job failure - exclude it from fail rates and never count it as a gate catch"
+}
