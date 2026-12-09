@@ -1,6 +1,6 @@
 {
  "schema": "gha-validated-fixes/v1",
- "generated_at": "2026-12-09T16:47:24Z",
+ "generated_at": "2026-12-09T18:01:14Z",
  "generated_by": "hermes audit loop",
  "purpose": "the corpus reported 'Failure reproduced / validated fix: 0 recorded'. These are fixes with a real validation run and a cited log line -- the two things that class requires. Nothing here is a stub.",
  "entries": [
@@ -116,6 +116,24 @@
     "tests/test_panel_derived_prices.py::test_varying_price_multiple_is_refused PASSED [ 66%]",
     "tests/test_safe_commit_push.py::test_index_only_fetch_is_shallow PASSED  [ 80%]",
     "= 10655 passed, 470 skipped, 87 deselected, 2 xfailed, 1 xpassed, 4 warnings in 476.50s (0:07:56) ="
+   ]
+  },
+  {
+   "workflow": "meta-strategy",
+   "slug": "meta-strategy",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "every run committed battleground/data/combo_metrics.json: 65,796 B rewritten each time at ~28 runs/day (cron '8 * * * *' plus '56 5,11,17,23'), ~1.8 MB/day of git history, with zero readers. Verified absent from 3,204 py/js/sh files, audit_dashboard/index.html (1.46 MB), template.html, hc_filter.js and dashboard_generator.py, and no other workflow publishes it.",
+   "fix": [
+    "eff8696 (2026-12-09T16:45) dropped it from the git add line",
+    "that edit was then reverted by a concurrent bot commit - see reports/lost-update-revert-2026-12-09.md",
+    "re-applied via the contents API as blob 28fcc272 (17:22)"
+   ],
+   "validation_run": "48368037975",
+   "validation": "the 17:57 scheduled run (cron '56 5,11,17,23') succeeded and produced commit 39084080 at 17:59 with exactly two files: meta_strategy/data/meta_strategy.db and meta_strategy/data/swarm_weights.json. battleground/data/combo_metrics.json is not in the commit.",
+   "cited_log_line": [
+    "run 48368037975 completed/success (17:57)",
+    "commit 39084080 files: ['meta_strategy/data/meta_strategy.db', 'meta_strategy/data/swarm_weights.json']",
+    "combo_metrics committed: False"
    ]
   }
  ],
