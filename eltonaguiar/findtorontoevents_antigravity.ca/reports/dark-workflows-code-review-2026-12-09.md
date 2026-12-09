@@ -60,3 +60,30 @@ Total: **2 keep/merge, 8 delete, 2 disable-or-delete.**
   should be a deliberate owner decision, not an automated one.
 - **Not deleted**: the two guard branches (`fix/family-trials-binding`,
   `fix/workflow-pythonpath-v2`) — they hold the two keepers.
+
+## Still to do (blocked / owner action)
+
+**1. Disable `ops-arm64-fleet-validation` (id 431352262).**
+`db-secret-scan` is already `disabled_manually`. The ARM64 one is still `active` with no
+YAML anywhere. Blocked right now by the GitHub REST rate limit (0 remaining, resets
+2026-12-09 20:42 EST). Command:
+
+```
+gh workflow disable 431352262 --repo eltonaguiar/findtorontoevents_antigravity.ca
+```
+
+**2. Merge the two guards.** Do **not** cherry-pick only the YAML — their dependencies are
+not on `main`:
+
+| Workflow | Missing dependency on `main` |
+|---|---|
+| `prereg-denominator-guard.yml` | `tests/test_prereg_family_trials_binding.py` |
+| `workflow-pythonpath-guard.yml` | `tools/check_workflow_pythonpath.py`, `tests/test_workflow_pythonpath.py` |
+
+The clean move is to open a PR **from the existing branches** (`fix/family-trials-binding`,
+`fix/workflow-pythonpath-v2`) so the authors and dependency files travel with the workflow.
+Copying just the YAML would produce a red workflow on `main`.
+
+**3. Run the new gate.** `python tools/check_dark_workflows.py` exits 1 on any live
+workflow with no corpus entry; output at `reports/dark-workflows-lint.md` (currently
+11 dark → exit 1, as expected). Wire it to a weekly schedule once the dark set is cleared.
