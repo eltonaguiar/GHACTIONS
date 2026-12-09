@@ -24,7 +24,7 @@ Counting rules, stated because a count without a definition is not a number:
   slugs             directories under WORKFLOWS/
   index_rows        rows in INDEX.json (the corpus population, not the file count)
 """
-import argparse, json, os, sys
+import argparse, datetime, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from corpus_files import tracked_files
@@ -70,6 +70,7 @@ def measure(REPO, ROOT):
             pass
     return {
         "schema": "corpus-artifacts/v1",
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "repo": "eltonaguiar/findtorontoevents_antigravity.ca",
         "basis": "git-tracked files only - counts describe the published corpus, not a local working tree",
         "logs": logs,

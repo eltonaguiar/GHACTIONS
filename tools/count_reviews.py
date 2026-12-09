@@ -24,7 +24,7 @@ Definitions:
   quotes_log          a fenced block (```) or a blockquote line (>) - an actual excerpt, not the word "log"
   meets_rubric        states_verdict AND cites_run_id AND quotes_log
 """
-import argparse, json, os, re, statistics, sys
+import argparse, datetime, json, os, re, statistics, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from corpus_files import tracked_files
@@ -66,6 +66,7 @@ def measure(root):
     sizes = [d["bytes"] for d in docs] or [0]
     return {
         "schema": "corpus-reviews/v1",
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "basis": "newest TRACKED WORKFLOWS/<slug>/reviews/*.md per slug (git ls-files, via tools/corpus_files.py, so a working tree with untracked dirs cannot inflate it); quotes_log means a fenced block or a blockquote, not the word 'log'",
         "review_docs": len(docs),
         "slugs_without_review": len(no_review),

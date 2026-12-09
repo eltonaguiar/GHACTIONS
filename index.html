@@ -147,7 +147,7 @@
       <tr><td><strong id="c-def-rev">Review documents</strong></td><td><strong>Measured 2026-12-09:</strong> 433 documents exist, 404 cite a run id, 418 state a verdict — but only <strong id="c-def-rev-quote">3</strong> quote a log line and only <strong id="c-def-rev-rubric">2</strong> meet the rubric this corpus sets (<em>a verdict cites a run id and a log line</em>). The earlier claim that each of these cites a redacted log line was wrong for 430 of them. They are <em>not</em> confirmed verdicts.</td></tr>
       <tr><td><strong>Cost</strong></td><td>Minutes from the <strong>2026-12 usage export</strong> (window stated in <code>meta.json.cost</code>). <em>Wasted</em> = failing-run minutes, i.e. <code>failure_pct × minutes</code> attribution. Not wall-clock, not billed $.</td></tr>
       <tr><td><strong>39 PR folders</strong></td><td>Pull-request <em>references</em> only. Open/merged/validated state is not captured yet — do not infer that a fix exists.</td></tr>
-      <tr><td><strong>Freshness</strong></td><td>Derived from <code>INDEX.json</code> at <code>main</code>; regenerate with <code>tools/build_index.py</code>. Page last built from commit <code>9d4b4bb</code> (2026-12-09).</td></tr>
+      <tr><td><strong>Freshness</strong></td><td>Derived from <code>INDEX.json</code> at <code>main</code>; regenerate with <code>tools/build_index.py</code>. Artifact and review figures measured at <span id="c-measured">the last corpus rebuild</span>. A page cannot cite the commit that contains it — it is rebuilt after that commit, so the old "page last built from <code>9d4b4bb</code>" line was stale by construction.</td></tr>
     </tbody>
   </table>
   <p class="small" id="c-decomp-line">Derived at load from <code>data/workflows.json</code>.</p>
@@ -1216,6 +1216,7 @@ fetch('eltonaguiar/findtorontoevents_antigravity.ca/_state/validated-fixes.json'
   fetch('data/artifacts.json', {cache: 'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
     if (!a) return;
     set('c-art-logs', fmt(a.logs));
+    set('c-measured', a.generated_at ? a.generated_at.replace('T',' ').replace('Z',' UTC') : 'unknown');
     set('c-art-folders', fmt(a.log_folders));
     set('c-art-yaml', fmt(a.workflow_yaml));
     set('c-art-runj', fmt(a.run_json));
