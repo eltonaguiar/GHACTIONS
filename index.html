@@ -129,7 +129,7 @@
     <div class="card"><div class="k">Review stubs</div><div class="v warn">86</div><div class="n">cited log line each · human confirmation pending</div></div>
     <div class="card"><div class="k">Workflow YAML stored</div><div class="v ok" id="c-art-yaml">442</div><div class="n">job code extracted · sha256 in meta.json</div></div>
     <div class="card"><div class="k">Run JSON stored</div><div class="v ok" id="c-art-runj">414</div><div class="n">run + job metadata per collected run</div></div>
-    <div class="card"><div class="k">PR folders</div><div class="v" id="c-art-prs">39</div><div class="n">open/stale PRs tracked</div></div>
+    <div class="card"><div class="k">PR folders</div><div class="v" id="c-art-prs">39</div><div class="n">tracked in the published corpus <span class="mut" id="c-art-prs-note"></span></div></div>
   </div>
 
   <div class="note red">
@@ -1203,6 +1203,8 @@ fetch('eltonaguiar/findtorontoevents_antigravity.ca/_state/validated-fixes.json'
     set('c-art-yaml', fmt(a.workflow_yaml));
     set('c-art-runj', fmt(a.run_json));
     set('c-art-prs', fmt(a.pr_folders));
+    var pn = document.getElementById('c-art-prs-note');
+    if (pn) { pn.textContent = '(git-tracked only - a working tree can hold uncommitted folders)'; pn.setAttribute('data-derived', '1'); }
     set('c-repo-wf', fmt(a.index_rows));
     var ev = document.getElementById('c-repo-evidence');
     if (ev) { ev.textContent = fmt(a.logs) + ' logs \u00b7 ' + fmt(a.workflow_yaml) + ' YAML \u00b7 ' + fmt(a.run_json) + ' run JSON \u00b7 ' + fmt(a.review_docs) + ' review docs'; ev.setAttribute('data-derived', '1'); }

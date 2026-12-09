@@ -24,46 +24,81 @@ Counting rules, stated because a count without a definition is not a number:
   slugs             directories under WORKFLOWS/
   index_rows        rows in INDEX.json (the corpus population, not the file count)
 """
-import argparse, json, os, sys
+import argparse, json, os, subprocess, sys
 
 DEFAULT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def measure(REPO):
-    runs = os.path.join(REPO, "runs")
-    wf = os.path.join(REPO, "WORKFLOWS")
-    logs = 0
-    log_folders = 0
+def git_exe():
+    """Find a usable git.
+
+    On this Windows host `git` on PATH resolves to a wrapper that raises PermissionError, while the real
+    binary is at the standard install path; on a CI runner plain `git` is correct. Try in that order and
+    remember the first that answers, so the tool behaves the same everywhere.
+    """
+    for cand in (os.environ.get("CORPUS_GIT"), "git", r"C:\Program Files\Git\cmd\git.exe"):
+        if not cand:
+            continue
+        try:
+            r = subprocess.run([cand, "--version"], capture_output=True, text=True, timeout=60)
+            if r.returncode == 0:
+                return cand
+        except (OSError, subprocess.SubprocessError):
+            continue
+    raise SystemExit("no working git binary found (set CORPUS_GIT)")
+
+
+def tracked_files(root, repo):
+    """Return the paths git tracks under `repo`, relative to the corpus root.
+
+    Counting the working tree is wrong, and this tool learned it the hard way: the first version counted
+    PRS/* directories on disk and reported 39, while the published corpus held 1 - 38 of those folders
+    existed only in a local working tree and had never been committed. CI caught it with
+    "pr_folders recorded 39 measured 1". A figure on a published page must describe what was published,
+    so every count below is over `git ls-files`, never over os.walk.
+    """
+    rel = os.path.relpath(repo, root)
+    r = subprocess.run([git_exe(), "-C", root, "ls-files", "-z", "--", rel],
+                       capture_output=True, text=True, timeout=600)
+    if r.returncode != 0:
+        raise SystemExit("git ls-files failed in " + root + ": " + (r.stderr or "").strip()[:200])
+    out = []
+    for p in r.stdout.split("\0"):
+        if not p:
+            continue
+        q = p.replace("\\", "/")
+        i = q.find(rel.replace("\\", "/") + "/")
+        out.append(q[i + len(rel) + 1:] if i >= 0 else q)
+    return out
+
+
+def measure(REPO, ROOT):
+    files = tracked_files(ROOT, REPO)
+    logs = log_folders_set = 0
+    logfold = set()
     run_json, jobs_json = set(), set()
-    for dp, _, fs in os.walk(REPO):
-        for f in fs:
-            low = f.lower()
-            if low.endswith((".gz", ".log")):
-                logs += 1
-            elif f.startswith("run_") and low.endswith(".json"):
-                run_json.add(f)
-            elif f.startswith("jobs_") and low.endswith(".json"):
-                jobs_json.add(f)
-    if os.path.isdir(runs):
-        for slug in os.listdir(runs):
-            d = os.path.join(runs, slug, "logs")
-            if os.path.isdir(d) and any(f.lower().endswith((".gz", ".log")) for f in os.listdir(d)):
-                log_folders += 1
-    yaml = review_docs = slugs = 0
-    if os.path.isdir(wf):
-        for slug in os.listdir(wf):
-            d = os.path.join(wf, slug)
-            if not os.path.isdir(d):
-                continue
-            slugs += 1
-            if os.path.exists(os.path.join(d, "latest", "workflow.yml")):
+    yaml = review_docs = 0
+    slugs, prfolders = set(), set()
+    for f in files:
+        low = f.lower()
+        parts = f.split("/")
+        if low.endswith((".gz", ".log")):
+            logs += 1
+            if parts[0] == "runs" and len(parts) > 3 and parts[2] == "logs":
+                logfold.add(parts[1])
+        if parts[0] == "WORKFLOWS" and len(parts) > 2:
+            slugs.add(parts[1])
+            if f.endswith("latest/workflow.yml"):
                 yaml += 1
-            rd = os.path.join(d, "reviews")
-            if os.path.isdir(rd):
-                for dp, _, fs in os.walk(rd):
-                    review_docs += len([f for f in fs if f.lower().endswith((".md", ".json"))])
-    prs = os.path.join(REPO, "PRS")
-    pr_folders = len([x for x in os.listdir(prs) if os.path.isdir(os.path.join(prs, x))]) if os.path.isdir(prs) else 0
+            if "/reviews/" in f and low.endswith((".md", ".json")):
+                review_docs += 1
+        base = parts[-1]
+        if base.startswith("run_") and low.endswith(".json"):
+            run_json.add(base)
+        if base.startswith("jobs_") and low.endswith(".json"):
+            jobs_json.add(base)
+        if parts[0] == "PRS" and len(parts) > 2:
+            prfolders.add(parts[1])
     index_rows = 0
     ip = os.path.join(REPO, "INDEX.json")
     if os.path.exists(ip):
@@ -76,14 +111,15 @@ def measure(REPO):
     return {
         "schema": "corpus-artifacts/v1",
         "repo": "eltonaguiar/findtorontoevents_antigravity.ca",
+        "basis": "git-tracked files only - counts describe the published corpus, not a local working tree",
         "logs": logs,
-        "log_folders": log_folders,
+        "log_folders": len(logfold),
         "workflow_yaml": yaml,
         "run_json": len(run_json),
         "jobs_json": len(jobs_json),
         "review_docs": review_docs,
-        "pr_folders": pr_folders,
-        "slugs": slugs,
+        "pr_folders": len(prfolders),
+        "slugs": len(slugs),
         "index_rows": index_rows,
     }
 
@@ -98,7 +134,7 @@ def main():
     ROOT = os.path.abspath(a.root)
     REPO = os.path.join(ROOT, "eltonaguiar", "findtorontoevents_antigravity.ca")
     OUT = os.path.join(ROOT, "data", "artifacts.json")
-    got = measure(REPO)
+    got = measure(REPO, ROOT)
     if a.write:
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
         with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
