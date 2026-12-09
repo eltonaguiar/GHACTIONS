@@ -84,6 +84,7 @@
   "bytes": 148,
   "non_writer_readers": 21,
   "state": "empty-producer",
-  "detail": "148 bytes holding an empty picks array, read by 21 files (shared/active_pick_watchdog.py, alpha_engine/feed_health_monitor.py and others). The workflow also commits updates/data/antigravity_ml_performance.json (4,531 B, 2 readers). 21 readers consume an empty producer, so every downstream count that trusts it is counting nothing. The job warns 'No model .joblib files - scanner SKIPPED' and continues, which is the masked step."
+  "detail": "148 bytes holding an empty picks array (total_active 0, picks: []), read by 21 files (shared/active_pick_watchdog.py, alpha_engine/feed_health_monitor.py and others). TIMELINE, because 'empty' is a snapshot and not yet a fault: the last run completed 2026-12-09T22:26Z, and the three .joblib models plus this picks file were committed at 23:16:03Z (528fefed758) - after that run. The skip branch ('No model .joblib files - scanner SKIPPED') may have been correct when it last executed. If the next run still commits picks: [] with the models present, the skip is a real defect; if it fills, this row was stale. 21 readers consume the file either way.",
+  "recheck": "first claude-gainer-ml-live run after 2026-12-09T23:16:03Z"
  }
 }
