@@ -111,11 +111,58 @@ def parse_on(text):
     return trig, crons
 
 
+def event_type_rule(row, trig):
+    """The recorded primary event must actually be one of the triggers the YAML declares.
+
+    `event_type` is the corpus's *primary* trigger label (ci-tests is `push` even though it also has a cron), so it
+    cannot be derived mechanically from the trigger set - but it must be a member of that set. On 2026-12-09 three
+    rows declared `event_type: schedule` while their stored YAML had the cron commented out and only workflow_dispatch
+    live (`algorithm-competition-refresh`, `torontoevent-algorithm-refresh` commented theirs; `poc-picks-checkpoint`
+    retired two dated crons). The trigger comparison above passed the whole time because it never looked at
+    event_type - the corpus counted three retired crons as live scheduled work for as long as nobody summed the column.
+
+    Returns (et, sorted(trig)) on a contradiction, else None. Empty / unknown labels are not judged: "unknown" is an
+    admission of ignorance, and failing it would push agents to invent a value.
+    """
+    et = str(row.get("event_type") or "").strip()
+    if not et or et == "unknown":
+        return None
+    if et not in trig:
+        return (et, sorted(trig))
+    return None
+
+
+def _self_test():
+    ok = [
+        ({"event_type": "schedule"}, {"schedule", "workflow_dispatch"}),
+        ({"event_type": "push"}, {"push", "schedule"}),
+        ({"event_type": "unknown"}, {"workflow_dispatch"}),
+        ({}, {"workflow_dispatch"}),
+    ]
+    bad = [
+        ({"event_type": "schedule"}, {"workflow_dispatch"}),
+        ({"event_type": "workflow_run"}, {"push"}),
+    ]
+    for row, trig in ok:
+        if event_type_rule(row, trig) is not None:
+            print(f"::error::self-test: {row} against {sorted(trig)} should be accepted")
+            return 1
+    for row, trig in bad:
+        if event_type_rule(row, trig) is None:
+            print(f"::error::self-test: {row} against {sorted(trig)} should be rejected")
+            return 1
+    print("self-test OK: a primary event absent from the YAML triggers is rejected; unknown and absent labels are not judged")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="INDEX triggers vs stored workflow YAML")
     ap.add_argument("--root", default=str(DEFAULT_ROOT),
                     help="corpus root (default: the repo this tool lives in)")
+    ap.add_argument("--self-test", action="store_true", help="prove the event_type rule rejects a contradiction")
     args = ap.parse_args()
+    if args.self_test:
+        return _self_test()
     _, repo = paths(args.root)
     rows = load_index(repo)
     mismatches, skipped, checked = [], [], 0
@@ -134,6 +181,10 @@ def main():
         idx_set = set(raw) if isinstance(raw, list) else ({raw} if raw else set())
         if idx_set != trig:
             mismatches.append((slug, sorted(idx_set), sorted(trig), "triggers"))
+            continue
+        bad_et = event_type_rule(row, trig)
+        if bad_et:
+            mismatches.append((slug, f"event_type={bad_et[0]}", f"triggers={bad_et[1]}", "event_type"))
             continue
         if str(row.get("workflow_state") or "").lower() == "active":
             n = row.get("crons")

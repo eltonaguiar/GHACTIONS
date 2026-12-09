@@ -161,6 +161,10 @@ jobs:
         # Local and quota-free: 444 rows compared, 0 skipped. Rows without a stored YAML are
         # reported as skipped, never as passing.
         run: python3 tools/check_trigger_consistency.py
+      - name: Trigger gate self-test (event_type rule)
+        # The gate compared triggers and crons but never event_type, so three rows could declare a schedule whose
+        # cron is commented out in their own YAML (fixed 2026-12-09). This proves the new rule rejects that.
+        run: python3 tools/check_trigger_consistency.py --self-test
       - name: Stored workflow YAML vs main (report only, daily)
         # 2026-12-09: 180 of 417 stored copies had drifted from main and the consistency gates could not see it
         # (a stale record compared against a stale file agrees). Reported, not enforced, because main changes
