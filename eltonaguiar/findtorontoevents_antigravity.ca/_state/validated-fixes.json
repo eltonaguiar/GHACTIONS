@@ -1,6 +1,6 @@
 {
  "schema": "gha-validated-fixes/v1",
- "generated_at": "2026-12-09T15:46:28Z",
+ "generated_at": "2026-12-09T16:12:23Z",
  "generated_by": "hermes audit loop",
  "purpose": "the corpus reported 'Failure reproduced / validated fix: 0 recorded'. These are fixes with a real validation run and a cited log line -- the two things that class requires. Nothing here is a stub.",
  "entries": [
@@ -84,6 +84,21 @@
    "validation": "success -- the gate printed the skip line and BOTH FTP steps concluded 'skipped'. The complementary cases are also on record: 48332454011 chose deploy on 'super_signals.json differs from the live copy', the 15:28Z run chose deploy on 'updates/index.html differs...', and dispatch 48331116609 skipped the gate entirely and deployed both targets.",
    "cited_log_line": [
     "skip: every sentinel artefact already matches the live copy"
+   ]
+  },
+  {
+   "workflow": "outcome-resolver",
+   "slug": "outcome-resolver",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "The stale-pick resolver worked the wrong table. Its commit message read 'resolved 0 picks' on 153 of 153 runs since 2026-12-03 while every run concluded success, and audit_dashboard/data/db_health.json reported trading_picks open_count 107,601 against active_count 53 (tier red, 'downstream panels inherit this corruption'). Cause: the step called tools/resolve_stale_open_picks.py --execute with no --table, so it used the default at_raw_picks (1,015 live rows) and never touched trading_picks (107,706).",
+   "fix": [
+    "712b949b8b -- loop over both tables (at_raw_picks, trading_picks) with the same batch budget"
+   ],
+   "validation_run": "48344872742",
+   "validation": "workflow_dispatch run, success. Step 'MySQL stale live picks (OPEN+ACTIVE hold window)': at_raw_picks total live 1015 / 3 batches / Resolved 0; trading_picks total live 107706 / 31 batches / Resolved 4,920, stopping at the --max-batches 30 cap. Draining the remainder takes ~22 hourly runs at that rate.",
+   "cited_log_line": [
+    "[INFO] Mode: EXECUTE | table=trading_picks | batch_size=500 | max_batches=30",
+    "Resolved:         4920"
    ]
   }
  ],
