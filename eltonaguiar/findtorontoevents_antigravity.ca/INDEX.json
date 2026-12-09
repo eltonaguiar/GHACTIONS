@@ -12,15 +12,15 @@
  "verdicts": {
   "BY_DESIGN": 35,
   "NEVER_RAN": 9,
-  "GREEN_VERIFIED": 405,
+  "GREEN_VERIFIED": 404,
   "PROVISIONAL_GREEN": 2,
-  "SILENT_FAILURE": 6,
+  "SILENT_FAILURE": 7,
   "RED": 1
  },
  "final_states": {
   "COST_ONLY": 2,
-  "ACTIVE_WORK": 84,
-  "STABLE": 342,
+  "ACTIVE_WORK": 85,
+  "STABLE": 341,
   "ONE_OFF_ARCHIVE": 30
  },
  "quadrants": {
@@ -20360,7 +20360,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -20382,9 +20382,9 @@
     "conclusion": "success",
     "id": 48157445404
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48157445404,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "re-read 48157445404 (2026-12-08T20:45Z on main): logs '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data' while concluding success, under continue-on-error:8. The macro POST succeeds later, so the run has one working side effect and one failed one. Earlier note claiming module_not_found x7 does not reproduce (0 hits). branch=main, not the 0-job branch run.",
    "cost": {
     "minutes": 130.0,
     "runs": 11,
@@ -20392,7 +20392,7 @@
     "avg_minutes_per_run": 11.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-read 48157445404 (2026-12-08T20:45Z on main, success): ~5GB download, regime detection (hurst 0.590), 'Macro data saved to API successfully' - a real side effect outside the runner; 0 '|| true'. Disclosed warnings kept: VIX fetch failed (float() on a Series) and hmmlearn not converging, so the regime ran without a volatility input. Earlier 'latest run' was a 0-job startup failure on fix/forward-trackers-20261209 - read branch=main."
+   "verdict_note": "re-read 48157445404 (2026-12-08T20:45Z on main): logs '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data' while concluding success, under continue-on-error:8. The macro POST succeeds later, so the run has one working side effect and one failed one. Earlier note claiming module_not_found x7 does not reproduce (0 hits). branch=main, not the 0-job branch run."
   },
   {
    "slug": "wsl-runner-manager",

@@ -51,3 +51,11 @@ fix the class named above, then confirm the marker is absent from the NEXT run's
 
 - logs read: 57 (27973 lines) from `runs/worldclass-pipeline/logs/`
 - judged from log text, not from the run conclusion (see GHA_REVIEW_PROTOCOL.md)
+
+---
+
+**CORRECTION 2026-12-09T20:05Z:** the mechanism above (`module_not_found x7`) does not reproduce in the
+current run 48157445404 — measured `module_not_found` 0, `ModuleNotFoundError` 0, `No module named` 0.
+The verdict SILENT_FAILURE stands on different evidence: `[utils] ERROR: POST ingest_regime: Error —
+Missing market data` on a run that concluded success, under `continue-on-error: 8`. See
+REVIEW-EVIDENCE-2026-12-09T1945Z.md.
