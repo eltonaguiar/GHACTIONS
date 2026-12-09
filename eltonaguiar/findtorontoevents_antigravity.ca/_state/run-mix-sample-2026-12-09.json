@@ -1,0 +1,91 @@
+{
+ "schema": "run-mix-sample/v1",
+ "generated_at": "2026-12-09T13:16:19Z",
+ "window": {
+  "runs": 300,
+  "from": "2026-12-09T12:29:36Z",
+  "to": "2026-12-09T13:14:09Z",
+  "minutes": 44,
+  "runs_per_hour": 405
+ },
+ "mix": {
+  "schedule": 149,
+  "pull_request": 85,
+  "push": 51,
+  "workflow_run": 8,
+  "workflow_dispatch": 6,
+  "dynamic": 1
+ },
+ "code_triggered_share_pct": 45.3,
+ "commits": {
+  "distinct": 96,
+  "mean_runs_per_commit": 3.1,
+  "workflow_touching_commit_runs": "10-16",
+  "examples": {
+   "1446e8b8e": 16,
+   "26c62980d": 14,
+   "7f85a6db8": 13,
+   "18c7d0bb9": 11,
+   "5782ed680": 10,
+   "353d1e90e": 10
+  }
+ },
+ "push_traffic": {
+  "distinct_commits": 19,
+  "window_minutes": 44,
+  "minutes_per_commit": 2.3,
+  "character": "fix(gha)/test(gha)/feat hygiene - agent fix loop"
+ },
+ "hypotheses_rejected": [
+  {
+   "claim": "the guards are unfiltered",
+   "result": "12 of 14 carry tight paths: filters (workflow-lint on .github/workflows/**, f821 on **.py, pythonpath-guard on .github/workflows/**); none match hourly data-JSON commits"
+  },
+  {
+   "claim": "every commit is evaluated twice by push and PR",
+   "result": "only 6 (commit, workflow) pairs ran under both events, all Workflow lint - 2% of runs, not systemic"
+  }
+ ],
+ "defect_found": {
+  "duplicate_commits": [
+   {
+    "sha": "b8823172c",
+    "at": "13:12:05Z"
+   },
+   {
+    "sha": "7f85a6db8",
+    "at": "13:12:46Z"
+   }
+  ],
+  "identical_file_effects": {
+   "deals-refresh.yml": "+7/-1",
+   "tests/test_cron_collision.py": "+154",
+   "updates/2026-12-09-cron-collision-guard-and-deals-fix.md": "+80"
+  },
+  "cost": "~25 runner starts and two identical CI evaluations for a change that landed once",
+  "class": "agent coordination, not workflow configuration"
+ },
+ "levers": [
+  {
+   "name": "guard consolidation",
+   "effect": "N runner startups -> 1 per commit, every check kept",
+   "blocker": "separate required-check badges - merge policy decision, not changed here"
+  },
+  {
+   "name": "agent coordination / claim lock",
+   "effect": "prevents duplicate commits like b8823172c/7f85a6db8",
+   "blocker": "process, not config"
+  },
+  {
+   "name": "concurrency keyed on sha for guards",
+   "effect": "would have collapsed the 6 push/PR duplicates",
+   "blocker": "a cancelled run may read as a failed required check - needs merge policy first"
+  }
+ ],
+ "rules": [
+  "state the window before quoting a share",
+  "a config-shaped hypothesis needs a config check - three examples are not a pattern",
+  "cost per commit is the unit that matters - the mean hides a bimodal distribution",
+  "two agents pushing the same fix is a scheduling defect that bills in runner starts"
+ ]
+}
