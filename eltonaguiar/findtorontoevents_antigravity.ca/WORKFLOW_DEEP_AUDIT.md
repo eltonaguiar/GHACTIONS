@@ -1,0 +1,40 @@
+# WORKFLOW DEEP AUDIT (caching / perf / false-success) — batch 1 (15) — 2026-12-09
+Reviewer: hermes-deepseek-flash-psc. Source of truth: live GitHub runs (branch=main, last 10) + run logs.
+
+Method: for each workflow — last 10 main runs (conclusion, duration), fail/skip counts, and latest-run log
+grep for cache lines, skip strings, and error/exception lines. FALSE_SUCCESS? = run concluded success but log
+contains error/exception text (must then be triaged: echoed script warnings/retry messages are BENIGN; real
+Traceback/FTPError/HTTP errors are defects or upstream). Durations that parsed absurdly large (queued/skipped
+runs with null started_at) are noted as parse-junk and ignored.
+
+| workflow | avg(min) | max(min) | fails | skips | cacheLines | errLines | flags |
+|---|---|---|---|---|---|---|---|
+| 2hour_challenge | 110.4 | 126.5 | 2/10 | 0 | 5 | 217 | FLAKY(2/10),LONG(110.4m),FALSE_SUCCESS?(217err) |
+| ab_analysis | 2.3 | 5.3 | 0/10 | 0 | 0 | 3 | FALSE_SUCCESS?(3err) |
+| academic-strategies-daily | 5.5 | 6.5 | 0/10 | 0 | 5 | 52 | FALSE_SUCCESS?(52err) |
+| actions-failure-guardian | 2.6 | 3.7 | 0/10 | 0 | 0 | 0 | GREEN |
+| adaptive-trust-tuner | 1.2 | 5.2 | 0/10 | 0 | 0 | 0 | GREEN |
+| ai-leaderboard-freshness | 2.7 | 3.2 | 0/10 | 0 | 0 | 3 | FALSE_SUCCESS?(3err) |
+| ai-model-portfolios-daily | 3.1 | 9.3 | 0/10 | 0 | 0 | 0 | GREEN |
+| ai-tournament-pipeline | 243764.8 | 277077.1 | 0/10 | 1 | 0 | 0 | LONG(243764.8m),NO_CACHE,SKIPS(1) |
+| ai-tournament-price-tracker | 22.4 | 29.5 | 0/10 | 0 | 0 | 1091 | LONG(22.4m),NO_CACHE,FALSE_SUCCESS?(1091err) |
+| algorithm-competition-refresh | 31170.6 | 280527.8 | 0/10 | 0 | 0 | 2 | LONG(31170.6m),NO_CACHE,FALSE_SUCCESS?(2err) |
+| alpha-engine-daily-picks | 2.7 | 3.1 | 0/10 | 0 | 5 | 8 | FALSE_SUCCESS?(8err) |
+| alpha-engine-etf | 2.0 | 2.8 | 0/10 | 0 | 5 | 6 | FALSE_SUCCESS?(6err) |
+| alpha-engine-fast | 23.8 | 32.8 | 0/10 | 0 | 5 | 125 | LONG(23.8m),FALSE_SUCCESS?(125err) |
+| alpha-engine-live | 45.4 | 60.6 | 0/10 | 0 | 0 | 0 | LONG(45.4m),NO_CACHE |
+| alpha-equity-breakout | 1.2 | 1.7 | 0/10 | 0 | 5 | 3 | FALSE_SUCCESS?(3err) |
+
+## Real issues (actionable)
+- alpha-engine-live: avg ~45 min, NO actions/cache (0 cache lines) — perf/caching opportunity. [2nd-opinion child verifying]
+- alpha-engine-daily-picks: 'Cache save failed ... pyarrow/fastparquet' in log — cache save likely broken for parquet. [2nd-opinion child verifying]
+- 2hour_challenge: avg ~110 min, 2/10 fails, 217 err lines — Binance HTTP 451 geo-block (upstream) + very long runtime.
+- ai-tournament-price-tracker: avg ~22 min, NO cache, ~1091 '[SKIP] price fetch failed all sources' — many symbols skipped due to upstream price-fetch failures.
+- alpha-engine-fast: avg ~24 min (cache present) — long but caching in use.
+
+## Benign (echoed warnings, not defects)
+- academic-strategies-daily (pip `|| echo ::warning`), ab_analysis / ai-leaderboard-freshness / algorithm-competition-refresh (push-retry + fetch-failed echoes), alpha-engine-etf/daily-picks/fast (BINANCE_FUTURES_DISABLED=True notices), alpha-equity-breakout (rebase-retry echoes).
+
+## Method note
+This is LOG-LEVEL review (durations + log greps), deeper than the earlier artifact-conclusion pass. Remaining
+~321 scheduled workflows to cover in subsequent batches.
