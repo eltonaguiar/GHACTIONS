@@ -51,6 +51,31 @@ def expected(root):
     vc = {}
     for r in rows:
         vc[str(r.get("verdict"))] = vc.get(str(r.get("verdict")), 0) + 1
+
+    # How many GREEN_VERIFIED rows actually carry a rubric-grade review? Measured with
+    # count_reviews' own rule (tracked WORKFLOWS/<slug>/reviews/*.md, one document holding verdict +
+    # run id + a fenced/blockquoted excerpt) so the page cannot claim more evidential strength than
+    # the corpus holds. On 2026-12-09 this was 31 of 407 while every defect verdict was rubric-grade.
+    green_rubric = 0
+    try:
+        import collections as _c, importlib.util as _iu
+        _spec = _iu.spec_from_file_location("_cr", os.path.join(os.path.dirname(os.path.abspath(__file__)), "count_reviews.py"))
+        _cr = _iu.module_from_spec(_spec); _spec.loader.exec_module(_cr)
+        _repo = os.path.join(root, "eltonaguiar", "findtorontoevents_antigravity.ca")
+        _by = _c.defaultdict(list)
+        for _f in _cr.tracked_files(root, _repo):
+            _p = _f.split("/")
+            if len(_p) > 2 and _p[0] == "WORKFLOWS" and _p[2] == "reviews" and _f.endswith(".md"):
+                _by[_p[1]].append(_f)
+        for _r in rows:
+            if str(_r.get("verdict")) != "GREEN_VERIFIED":
+                continue
+            _mds = sorted(_by.get(_r.get("slug"), []))
+            _texts = [open(os.path.join(_repo, _n), encoding="utf-8", errors="replace").read() for _n in _mds]
+            if any(any(_v in _t for _v in _cr.VERDICTS) and _cr.QUOTE.search(_t) and _cr.RUNID.search(_t) for _t in _texts):
+                green_rubric += 1
+    except Exception:
+        green_rubric = -1
     qc = {}
     for r in rows:
         k = str(r.get("priority_quadrant") or "Q?")
@@ -82,6 +107,8 @@ def expected(root):
         "c-wo-sf": fmt(vc.get("SILENT_FAILURE", 0)),
         "c-wo-q2": fmt(qc.get("Q2", 0)),
         "c-wo-qq": fmt(qc.get("Q?", 0)),
+        "c-green-rubric": fmt(green_rubric if green_rubric >= 0 else 0),
+        "c-green-rows": fmt(vc.get("GREEN_VERIFIED", 0)),
         "c-rev-docs": fmt(rev["review_docs"]),
         "c-rev-quote": fmt(rev["quotes_log"]),
         "c-rev-rubric": fmt(rev["meets_rubric"]),
