@@ -66,3 +66,32 @@ This is LOG-LEVEL review (durations + log greps), deeper than the earlier artifa
 
 ### Benign (echoed)
 alpha-gainer-capture / alpha-verify-predictions / audit-impact-tracker (push-retry echoes), alpha-quant-stack (BINANCE_FUTURES_DISABLED), anti-overfit-gate / asset-class-freshness-watchdog / audit-hourly-update (::warning echoes).
+
+---
+
+## Batch 3 (15) — 2026-12-09
+| workflow | avg | max | fails | skips | cache | err | flags |
+|---|---|---|---|---|---|---|---|
+| audit3-evidence | 2.5 | 12.3 | 0/10 | 0 | 0 | 0 | GREEN |
+| audit3-health | 0.7 | 1.4 | 0/10 | 0 | 0 | 0 | GREEN |
+| audit3-ledger | 2.8 | 5.5 | 0/10 | 0 | 0 | 8 | ERR?(8) |
+| auto-retire-daily | 0.6 | 0.8 | 0/10 | 0 | 0 | 0 | GREEN |
+| auto-shutdown-monitor | 0.9 | 1.0 | 0/10 | 0 | 0 | 1 | ERR?(1) |
+| automated-reporting | 2.7 | 6.1 | 0/10 | 0 | 0 | 1 | ERR?(1) |
+| autonomous_trading | 3.2 | 5.0 | 0/10 | 0 | 6 | 13 | ERR?(13) |
+| baby-strat-forward-paper | 17.3 | 26.5 | 0/10 | 0 | 0 | 0 | LONG(17.3m),NO_CACHE |
+| backfill | 12.2 | 26.5 | 0/10 | 0 | 4 | 3 | ERR?(3) |
+| backfill-features | 1.8 | 3.0 | 0/10 | 0 | 0 | 4 | ERR?(4) |
+| backtest-and-deploy | 4.8 | 8.9 | 0/10 | 0 | 0 | 6 | ERR?(6) |
+| backtest-trades-import | 1.6 | 3.9 | 1/10 | 0 | 0 | 2 | FLAKY(1/10),ERR?(2) |
+| backup-verify | 0.7 | 1.0 | 0/10 | 0 | 0 | 1 | ERR?(1) |
+| battle_test | None | None | 0/10 | 0 | 0 | 0 | GREEN |
+| benchmark-comparison | 0.6 | 0.7 | 0/10 | 0 | 0 | 0 | GREEN |
+
+### Real issues
+- auto-shutdown-monitor: REAL `TypeError: pymysql.connections.Connection() got multiple values` in log yet run concludes success — masked code bug (false-success). Investigate the pymysql connect call.
+- backtest-trades-import: FLAKY 1/10 + `OperationalError: (3024, 'Query execution was interrupted')` — DB statement timeout; raise timeout / optimize query.
+- baby-strat-forward-paper: avg 17.3m, NO actions/cache — perf opportunity.
+
+### Benign (echoed)
+autonomous_trading / backfill / automated-reporting (branch push info), backfill-features (BINANCE_FUTURES_DISABLED), backtest-and-deploy (`Skipped <sym> fetch failed`), backup-verify (::warning echo).
