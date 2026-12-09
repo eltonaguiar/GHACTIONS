@@ -165,3 +165,36 @@ blacklist-reconciler (token preflight 403 rate-limit, bypassed by design).
 
 ### Follow-up
 - branch-large-file-dup-guard failed run 48213939782: initial grep only hit runner-provisioning lines; needs a step-scoped read (`gh run view --log-failed`) to capture the real exit-1 cause.
+
+---
+
+## Batch 6 (15) — 2026-12-09
+| workflow | avg | max | fails | cache | realerr | flags |
+|---|---|---|---|---|---|---|
+| crypto-test-portfolios | 8.1 | 10.6 | 0/10 | 4 | 0 | GREEN |
+| crypto-winner-scan | 1.1 | 8.7 | 1/10 | 0 | 1 | FLAKY(1),REAL_ERR(1) |
+| daily-feed-summary | 0.5 | 0.7 | 0/10 | 0 | 0 | GREEN |
+| daily-miracle-scan | 0.2 | 0.3 | 1/10 | 0 | 0 | FLAKY(1) |
+| daily-picks-snapshot | 0.1 | 0.2 | 2/10 | 0 | 0 | FLAKY(2) |
+| daily-prices-yf-refresh | 1.9 | 2.6 | 0/10 | 0 | 0 | GREEN |
+| daily-scrutiny-engine | 2.8 | 3.1 | 0/10 | 4 | 0 | GREEN |
+| daily-stock-refresh | 0.4 | 0.4 | 0/10 | 0 | 2 | REAL_ERR(7) |
+| daily-top-picks-filter | 4.0 | 5.9 | 0/10 | 4 | 0 | GREEN |
+| daily_runs | 1.7 | 5.6 | 1/10 | 0 | 0 | FLAKY(1) |
+| darwin-evolution | 8.0 | 9.8 | 0/10 | 0 | 0 | NO_CACHE |
+| dashboard-pick-trader | 1.1 | 1.9 | 0/10 | 0 | 0 | GREEN |
+| data-pipeline-test | 4.8 | 6.6 | 0/10 | 0 | 0 | GREEN |
+| db-backup-email | 2.0 | 2.6 | 0/10 | 0 | 1 | REAL_ERR(1) |
+| db-freshness-guardian | 0.7 | 0.8 | 0/10 | 4 | 0 | GREEN |
+
+### RESOLVED: branch-large-file-dup-guard failure (run 48213939782) — WORKING AS DESIGNED
+The guard legitimately fails (`FAIL_ON_FINDINGS: true`) because it found duplicated LARGE blobs across non-main branches:
+- coinglass_strategies/data/coinglass.db ~71 MB x 21 branches (~1423 MB) + more copies on other branches
+- meta_strategy/data/meta_strategy.db 24.66 MB x 29 branches (~691 MB)
+- alpha_engine/data/expired_picks_archive.json 44.65 MB x 8; docs/strategy_hub/all_trades.json 37 MB x 7; strategies_hub.json 47 MB x 5
+Total ~4.5 GB wasted across branches. ACTION (owner): prune stale branches / stop committing .db and large json to non-main branches (gitignore + git rm --cached + gc). Do NOT weaken the guard — the failure is correct.
+
+### Minor / flaky
+- crypto-winner-scan FLAKY 1/10 (caught exception), daily-miracle-scan 1/10, daily-picks-snapshot 2/10, daily_runs 1/10 — low-runtime flappers.
+- daily-stock-refresh: 7 `##[warning]Import returned HTTP 404` (upstream source missing) — non-fatal warnings.
+- darwin-evolution 8m no cache (minor).
