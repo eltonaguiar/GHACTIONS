@@ -38,3 +38,31 @@ runs with null started_at) are noted as parse-junk and ignored.
 ## Method note
 This is LOG-LEVEL review (durations + log greps), deeper than the earlier artifact-conclusion pass. Remaining
 ~321 scheduled workflows to cover in subsequent batches.
+
+---
+
+## Batch 2 (15) — 2026-12-09
+| workflow | avg(min) | max(min) | fails | skips | cache | err | flags |
+|---|---|---|---|---|---|---|---|
+| alpha-gainer-capture | 1.6 | 5.6 | 0/10 | 0 | 4 | 1 | ERR?(1) |
+| alpha-quant-stack | 0.9 | 1.0 | 0/10 | 0 | 0 | 1 | ERR?(1) |
+| alpha-trend-catcher | 1.5 | 4.7 | 0/10 | 0 | 4 | 0 | GREEN |
+| alpha-verify-predictions | 0.8 | 1.1 | 0/10 | 0 | 0 | 2 | ERR?(2) |
+| alpha-weekly-validation | 1.2 | 1.9 | 0/10 | 0 | 4 | 0 | GREEN |
+| analyst-tracker | 5.2 | 16.9 | 0/10 | 0 | 4 | 0 | GREEN |
+| anti-overfit-gate | 1.3 | 1.6 | 0/10 | 0 | 0 | 2 | ERR?(2) |
+| asset-class-freshness-watchdog | 0.6 | 0.7 | 0/10 | 0 | 0 | 1 | ERR?(1) |
+| asterdex-paper-trading | 1.0 | 1.3 | 0/10 | 0 | 0 | 14 | ERR?(14) |
+| audit-dashboard | 141.3 | 260.8 | 4/10 | 0 | 4 | 632 | FLAKY(4/10),LONG(141.3m),ERR?(632) |
+| audit-drift-telemetry | 0.9 | 1.3 | 0/10 | 0 | 0 | 0 | GREEN |
+| audit-frontend-manifest | 0.7 | 1.3 | 0/10 | 0 | 0 | 0 | GREEN |
+| audit-hourly-update | 0.9 | 1.1 | 0/10 | 0 | 0 | 1 | ERR?(1) |
+| audit-impact-tracker | 2.4 | 5.9 | 0/10 | 0 | 4 | 4 | ERR?(4) |
+| audit3-denylist-watchdog | 0.6 | 0.7 | 0/10 | 0 | 0 | 0 | GREEN |
+
+### Real issues
+- audit-dashboard: FLAKY 4/10 + LONG avg 141.3m (max 260.8m) — matches the known parallel-FTP-deploy + timeout problem; highest-priority fix.
+- asterdex-paper-trading: repeated '[ERROR] Klines fetch failed for <sym>: HTTP Error' (14 lines) but run success — upstream data failures handled (false-success-ish); consider failing/skip-counting loudly.
+
+### Benign (echoed)
+alpha-gainer-capture / alpha-verify-predictions / audit-impact-tracker (push-retry echoes), alpha-quant-stack (BINANCE_FUTURES_DISABLED), anti-overfit-gate / asset-class-freshness-watchdog / audit-hourly-update (::warning echoes).
