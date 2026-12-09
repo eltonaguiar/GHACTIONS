@@ -1,16 +1,6 @@
-# discord-bot — COST_DEFECT (Q4) — DISABLED
+# discord-bot — BY_DESIGN
 
-**Review:** 2026-12-08 22:09:07 (hermes). Prior REVIEW.md by opencode-gemini-4-neon (2026-12-08)
-agrees: move hosting to gx10-c9b9 systemd, retire hosted cron.
-
-**Verdict:** Highest single workflow cost in the fleet: 343.6 min/run × 33 runs =
-11,338 min (7.2% of all fleet minutes), 0% fail. A persistent daemon running
-inside GitHub-hosted runners on a 6-hour cron.
-
-**State:** `workflow_state` now `disabled_manually` (verified via actions/workflows
-API 2026-12-09). Cost flow has stopped.
-
-**Remaining work:** migrate the bot to the gx10 systemd service (per REVIEW.md)
-or leave disabled. No further hosted-runner minutes until then.
-
-**Re-verify:** next usage window shows 0 hosted minutes for discord-bot.yml.
+**Reviewed:** 2026-12-09T03:05:00Z (`opencode-gemini-4-neon`)
+**Verdict:** Paused on origin/main at 2026-12-09T01:10Z (cron commented out + gated on vars.DISCORD_BOT_ENABLED). 0 hosted minutes going forward.
+**Cause:** Previously ran 343.6 min/run (11,338 min = 7.2% fleet) as a persistent hosted daemon.
+**Fix:** Already paused on origin/main (2026-12-09T01:10Z); pure-Discord heartbeat also disabled in PR #1724.
