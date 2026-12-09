@@ -183,12 +183,21 @@
       <option value="red">red / silent failure</option>
     </select>
   </div>
+  <div class="filters" id="chips">
+    <a href="#" data-q="" data-v="" data-quad="Q1" class="badge b-red">Q1 · 5</a>
+    <a href="#" data-q="" data-v="RED" class="badge b-red">RED · 8</a>
+    <a href="#" data-q="" data-v="SILENT_FAILURE" class="badge b-red">silent failure · 1</a>
+    <a href="#" data-q="" data-v="COST_DEFECT" class="badge b-amber">cost defect · 7</a>
+    <a href="#" data-q="" data-st="nolog" class="badge b-mut">no log text</a>
+    <a href="#" data-q="" data-st="norun" class="badge b-mut">never ran</a>
+    <a href="#" data-q="" class="badge b-mut">reset</a>
+  </div>
   <div class="cnt" id="cnt">loading…</div>
 
   <div class="scroll">
     <table id="tbl">
       <thead><tr>
-        <th>Workflow</th><th>Category</th><th>Event</th><th>Quadrant</th><th>Verdict</th><th>Runs</th><th>Fail%</th><th>Last run</th>
+        <th>Workflow</th><th>Category</th><th>Event</th><th>Quadrant</th><th>Verdict</th><th>Evidence</th><th>Runs</th><th>Fail%</th><th>Last run</th>
       </tr></thead>
       <tbody></tbody>
     </table>
@@ -358,6 +367,16 @@ function badge(v){
   return '<span class="badge '+(m[v]||'b-mut')+'">'+esc(v||'—')+'</span>';
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function evCell(w){
+  const n = state.logs ? (state.logs[w.slug]||0) : null;
+  const reviewed = state.reviews && state.reviews[w.slug];
+  let s = '';
+  if(reviewed) s += '<span class="badge b-green">review</span> ';
+  if(n===null) s += '<span class="mut">—</span>';
+  else if(n>0) s += '<span class="badge b-purple">'+n+' log'+(n>1?'s':'')+'</span>';
+  else s += '<span class="badge b-mut">no log</span>';
+  return s;
+}
 function render(){
   const j = state.data; if(!j) return;
   const q = document.getElementById('q').value.toLowerCase();
@@ -399,6 +418,7 @@ function render(){
       '<td>'+esc(w.event_type||'unknown')+'</td>'+
       '<td>'+esc(w.priority_quadrant||'Q?')+'</td>'+
       '<td>'+badge(w.verdict)+'</td>'+
+      '<td>'+evCell(w)+'</td>'+
       '<td>'+esc(runs)+'</td>'+
       '<td>'+esc(fail)+'</td>'+
       '<td class="small">'+esc(lr.at||(lr.conclusion||'never'))+'<br>'+esc(lr.conclusion||'')+'</td>'+
@@ -408,6 +428,18 @@ function render(){
   const total = (j.workflows||[]).length;
   document.getElementById('cnt').textContent = rows.length+' of '+total+' workflows shown';
 }
+document.getElementById('chips').addEventListener('click', e=>{
+  const a=e.target.closest('a[data-q],a[data-v],a[data-quad],a[data-st]'); if(!a) return;
+  e.preventDefault();
+  document.getElementById('q').value = a.dataset.q||'';
+  document.getElementById('fVerdict').value = a.dataset.v||'';
+  document.getElementById('fQuad').value = a.dataset.quad||'';
+  document.getElementById('fState').value = a.dataset.st||'';
+  if(!a.dataset.v) document.getElementById('fVerdict').value='';
+  if(!a.dataset.quad) document.getElementById('fQuad').value='';
+  if(!a.dataset.st) document.getElementById('fState').value='';
+  render();
+});
 function copyPrompt(){
   const t = document.getElementById('promptbox').innerText;
   navigator.clipboard.writeText(t).then(()=>{
