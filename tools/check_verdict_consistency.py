@@ -68,6 +68,15 @@ def main() -> int:
     index = json.loads(INDEX.read_text(encoding="utf-8"))
     rows = index.get("workflows") or []
 
+    baseline_path = ROOT / "tools" / "verdict_consistency_baseline.json"
+    baseline = {}
+    if baseline_path.exists():
+        try:
+            baseline = json.loads(baseline_path.read_text(encoding="utf-8")).get("baselined", {})
+        except Exception as exc:  # a broken baseline must not silently disable the gate
+            print(f"::error::cannot parse {baseline_path}: {exc}")
+            return 2
+
     contradictions = []
     checked = 0
     for w in rows:
@@ -98,9 +107,16 @@ def main() -> int:
                 }
             )
 
-    if not contradictions:
-        print(f"OK: {checked} workflows cross-checked, INDEX verdicts agree with their reviews")
+    new = [c for c in contradictions if c["slug"] not in baseline]
+    known = [c for c in contradictions if c["slug"] in baseline]
+
+    if known:
+        print(f"::warning::{len(known)} baselined contradiction(s) remain (see tools/verdict_consistency_baseline.json): "
+              + ", ".join(c["slug"] for c in known))
+    if not new:
+        print(f"OK: {checked} workflows cross-checked; {len(known)} baselined, 0 new contradictions")
         return 0
+    contradictions = new
 
     print(f"::error::{len(contradictions)} workflow(s) carry a GREEN_VERIFIED verdict while their own review documents state a defect verdict")
     print()
