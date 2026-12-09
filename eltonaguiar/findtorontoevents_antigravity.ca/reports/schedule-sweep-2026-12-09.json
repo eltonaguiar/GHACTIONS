@@ -12,25 +12,67 @@
   "swept": 365
  },
  "severity": {
-  "FAIL": 14,
-  "SUSPECT": 112,
-  "CONDITION": 66,
-  "CLEAN_IN_WINDOW": 165,
-  "UNVERIFIED": 8
+  "FAIL": 19,
+  "SUSPECT": 137,
+  "CONDITION": 62,
+  "CLEAN_IN_WINDOW": 141,
+  "UNVERIFIED": 6
  },
  "signature_totals": {
-  "http_404": 1471,
-  "http_401_403": 1094,
-  "timeout": 705,
-  "rate_limited": 120,
-  "file_not_found": 93,
-  "failed_step": 46,
-  "db_error": 32,
-  "traceback": 23,
-  "module_not_found": 18,
-  "permission": 7
+  "http_401_403": 12203,
+  "http_404": 7847,
+  "timeout": 4722,
+  "rate_limited": 760,
+  "file_not_found": 670,
+  "failed_step": 208,
+  "db_error": 101,
+  "permission": 93,
+  "traceback": 87,
+  "module_not_found": 65
  },
  "workflows": [
+  {
+   "slug": "meme-scanner-v2",
+   "event_type": "schedule",
+   "crons": 3,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 1174,
+   "failure_pct": 0.0,
+   "minutes": 1205.0,
+   "avg_minutes": 1.0,
+   "wasted_minutes": 0.0,
+   "logs": 36,
+   "severity": "FAIL",
+   "long_run": false,
+   "heavy": true,
+   "hits": {
+    "traceback": 3
+   }
+  },
+  {
+   "slug": "copy-trader-intelligence",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 252,
+   "failure_pct": 2.13,
+   "minutes": 6750.0,
+   "avg_minutes": 26.8,
+   "wasted_minutes": 143.8,
+   "logs": 25,
+   "severity": "FAIL",
+   "long_run": false,
+   "heavy": true,
+   "hits": {
+    "http_401_403": 24,
+    "http_404": 31,
+    "traceback": 5,
+    "failed_step": 5,
+    "timeout": 19
+   }
+  },
   {
    "slug": "master-automation-scheduler",
    "event_type": "schedule",
@@ -42,13 +84,14 @@
    "minutes": 275.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 8.7,
-   "logs": 2,
+   "logs": 57,
    "severity": "FAIL",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "module_not_found": 2,
-    "http_404": 4
+    "module_not_found": 25,
+    "http_404": 50,
+    "failed_step": 1
    }
   },
   {
@@ -62,13 +105,13 @@
    "minutes": 711.0,
    "avg_minutes": 3.7,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "FAIL",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "module_not_found": 3,
-    "http_404": 141
+    "module_not_found": 17,
+    "http_404": 799
    }
   },
   {
@@ -82,18 +125,64 @@
    "minutes": 5620.0,
    "avg_minutes": 53.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 14,
    "severity": "FAIL",
    "long_run": true,
    "heavy": true,
    "hits": {
-    "http_404": 17,
-    "http_401_403": 7,
-    "timeout": 41,
-    "db_error": 2,
-    "file_not_found": 8,
-    "traceback": 8,
-    "rate_limited": 3
+    "http_404": 80,
+    "http_401_403": 45,
+    "timeout": 162,
+    "db_error": 9,
+    "file_not_found": 36,
+    "traceback": 36,
+    "rate_limited": 12
+   }
+  },
+  {
+   "slug": "backfill",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q1",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 106,
+   "failure_pct": 15.62,
+   "minutes": 409.0,
+   "avg_minutes": 3.9,
+   "wasted_minutes": 63.9,
+   "logs": 19,
+   "severity": "FAIL",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "traceback": 2,
+    "timeout": 5,
+    "db_error": 3,
+    "http_404": 12,
+    "failed_step": 1
+   }
+  },
+  {
+   "slug": "validation-gates",
+   "event_type": "pull_request",
+   "crons": 0,
+   "quadrant": "Q4",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 81,
+   "failure_pct": 0.0,
+   "minutes": 371.0,
+   "avg_minutes": 4.6,
+   "wasted_minutes": 0.0,
+   "logs": 41,
+   "severity": "FAIL",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "timeout": 236,
+    "failed_step": 1,
+    "traceback": 1,
+    "file_not_found": 2,
+    "http_404": 2
    }
   },
   {
@@ -107,18 +196,20 @@
    "minutes": 5649.0,
    "avg_minutes": 74.3,
    "wasted_minutes": 1540.5,
-   "logs": 1,
+   "logs": 9,
    "severity": "FAIL",
    "long_run": true,
    "heavy": true,
    "hits": {
-    "http_404": 17,
-    "rate_limited": 1,
-    "timeout": 31,
-    "http_401_403": 4,
-    "traceback": 2,
-    "module_not_found": 1,
-    "db_error": 1
+    "http_404": 90,
+    "rate_limited": 26,
+    "timeout": 532,
+    "http_401_403": 35,
+    "traceback": 12,
+    "module_not_found": 5,
+    "db_error": 5,
+    "failed_step": 2,
+    "file_not_found": 1
    }
   },
   {
@@ -132,13 +223,13 @@
    "minutes": 136.0,
    "avg_minutes": 3.8,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "FAIL",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_401_403": 1,
-    "module_not_found": 1
+    "http_401_403": 3,
+    "module_not_found": 2
    }
   },
   {
@@ -152,7 +243,7 @@
    "minutes": 129.0,
    "avg_minutes": 4.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "FAIL",
    "long_run": false,
    "heavy": false,
@@ -173,15 +264,17 @@
    "minutes": 753.0,
    "avg_minutes": 37.6,
    "wasted_minutes": 0.0,
-   "logs": 1,
+   "logs": 8,
    "severity": "FAIL",
    "long_run": true,
    "heavy": false,
    "hits": {
-    "http_404": 2,
-    "rate_limited": 1,
-    "timeout": 4,
-    "traceback": 1
+    "http_404": 6,
+    "rate_limited": 4,
+    "timeout": 16,
+    "traceback": 4,
+    "file_not_found": 3,
+    "failed_step": 5
    }
   },
   {
@@ -195,7 +288,7 @@
    "minutes": 28.0,
    "avg_minutes": 2.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "FAIL",
    "long_run": false,
    "heavy": false,
@@ -214,16 +307,17 @@
    "minutes": 130.0,
    "avg_minutes": 11.8,
    "wasted_minutes": 0.0,
-   "logs": 14,
+   "logs": 57,
    "severity": "FAIL",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_401_403": 18,
-    "module_not_found": 3,
-    "traceback": 6,
-    "db_error": 6,
-    "file_not_found": 4
+    "http_401_403": 42,
+    "module_not_found": 7,
+    "traceback": 14,
+    "db_error": 14,
+    "failed_step": 2,
+    "file_not_found": 8
    }
   },
   {
@@ -237,13 +331,13 @@
    "minutes": 20.0,
    "avg_minutes": 2.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "FAIL",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "traceback": 3,
-    "db_error": 3
+    "traceback": 4,
+    "db_error": 4
    }
   },
   {
@@ -257,7 +351,7 @@
    "minutes": 11.0,
    "avg_minutes": 1.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "FAIL",
    "long_run": false,
    "heavy": false,
@@ -277,14 +371,36 @@
    "minutes": 39.0,
    "avg_minutes": 4.9,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 8,
    "severity": "FAIL",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_401_403": 6,
-    "traceback": 1,
-    "module_not_found": 1
+    "http_401_403": 12,
+    "traceback": 2,
+    "module_not_found": 2
+   }
+  },
+  {
+   "slug": "ai-model-portfolios-daily",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q4",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 6,
+   "failure_pct": 0.0,
+   "minutes": 30.0,
+   "avg_minutes": 5.0,
+   "wasted_minutes": 0.0,
+   "logs": 4,
+   "severity": "FAIL",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "traceback": 2,
+    "failed_step": 2,
+    "http_404": 8,
+    "http_401_403": 6
    }
   },
   {
@@ -338,18 +454,38 @@
    "minutes": 14106.0,
    "avg_minutes": 16.6,
    "wasted_minutes": 8566.6,
-   "logs": 2,
+   "logs": 60,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "http_404": 12,
-    "timeout": 54,
-    "file_not_found": 2,
-    "rate_limited": 14,
-    "http_401_403": 18,
-    "permission": 4,
-    "failed_step": 2
+    "timeout": 1106,
+    "http_404": 612,
+    "rate_limited": 310,
+    "http_401_403": 990,
+    "permission": 84,
+    "file_not_found": 14,
+    "failed_step": 36
+   }
+  },
+  {
+   "slug": "workflow-lint",
+   "event_type": "pull_request",
+   "crons": 0,
+   "quadrant": "Q1",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 808,
+   "failure_pct": 15.35,
+   "minutes": 818.0,
+   "avg_minutes": 1.0,
+   "wasted_minutes": 125.6,
+   "logs": 40,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "failed_step": 7,
+    "timeout": 28
    }
   },
   {
@@ -363,14 +499,14 @@
    "minutes": 1627.0,
    "avg_minutes": 2.4,
    "wasted_minutes": 6.2,
-   "logs": 1,
+   "logs": 72,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "http_404": 1,
-    "rate_limited": 1,
-    "timeout": 3
+    "http_404": 40,
+    "rate_limited": 42,
+    "timeout": 122
    }
   },
   {
@@ -384,14 +520,34 @@
    "minutes": 2833.0,
    "avg_minutes": 4.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 35,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "http_404": 18,
-    "http_401_403": 24,
-    "timeout": 9
+    "http_401_403": 193,
+    "http_404": 146,
+    "failed_step": 5,
+    "timeout": 69
+   }
+  },
+  {
+   "slug": "panel-filename-guard",
+   "event_type": "pull_request",
+   "crons": 0,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 512,
+   "failure_pct": 4.52,
+   "minutes": 673.0,
+   "avg_minutes": 1.3,
+   "wasted_minutes": 30.4,
+   "logs": 39,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "failed_step": 1
    }
   },
   {
@@ -405,13 +561,13 @@
    "minutes": 1016.0,
    "avg_minutes": 2.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 27,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "http_404": 6,
-    "failed_step": 3,
+    "http_404": 50,
+    "failed_step": 25,
     "http_401_403": 2
    }
   },
@@ -426,15 +582,38 @@
    "minutes": 1693.0,
    "avg_minutes": 4.3,
    "wasted_minutes": 18.3,
-   "logs": 3,
+   "logs": 32,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "http_404": 40,
-    "http_401_403": 45,
-    "rate_limited": 5,
-    "timeout": 5
+    "http_404": 217,
+    "http_401_403": 261,
+    "rate_limited": 29,
+    "timeout": 31
+   }
+  },
+  {
+   "slug": "regime-terminal",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "RED",
+   "runs": 389,
+   "failure_pct": 9.38,
+   "minutes": 1248.0,
+   "avg_minutes": 3.2,
+   "wasted_minutes": 117.1,
+   "logs": 34,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": true,
+   "hits": {
+    "http_404": 2,
+    "http_401_403": 26,
+    "rate_limited": 2,
+    "timeout": 7,
+    "failed_step": 7
    }
   },
   {
@@ -448,12 +627,14 @@
    "minutes": 1376.0,
    "avg_minutes": 3.5,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 31,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "http_404": 1
+    "http_401_403": 10,
+    "timeout": 2,
+    "http_404": 3
    }
   },
   {
@@ -467,13 +648,14 @@
    "minutes": 875.0,
    "avg_minutes": 2.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 30,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 3,
-    "timeout": 6
+    "http_404": 25,
+    "timeout": 50,
+    "failed_step": 1
    }
   },
   {
@@ -487,12 +669,14 @@
    "minutes": 1182.0,
    "avg_minutes": 3.1,
    "wasted_minutes": 94.6,
-   "logs": 4,
+   "logs": 34,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "failed_step": 2
+    "http_401_403": 9,
+    "http_404": 10,
+    "failed_step": 5
    }
   },
   {
@@ -506,12 +690,53 @@
    "minutes": 2768.0,
    "avg_minutes": 7.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 32,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "http_404": 3
+    "http_404": 25,
+    "http_401_403": 12,
+    "timeout": 2
+   }
+  },
+  {
+   "slug": "alpha-gainer-capture",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 379,
+   "failure_pct": 0.0,
+   "minutes": 789.0,
+   "avg_minutes": 2.1,
+   "wasted_minutes": 0.0,
+   "logs": 30,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_401_403": 2,
+    "http_404": 1
+   }
+  },
+  {
+   "slug": "claude-gainer-short-term",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 379,
+   "failure_pct": 0.0,
+   "minutes": 749.0,
+   "avg_minutes": 2.0,
+   "wasted_minutes": 0.0,
+   "logs": 32,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_404": 1
    }
   },
   {
@@ -525,14 +750,16 @@
    "minutes": 1161.0,
    "avg_minutes": 3.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 31,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "rate_limited": 4,
-    "http_404": 10,
-    "timeout": 3
+    "timeout": 32,
+    "rate_limited": 8,
+    "http_404": 20,
+    "http_401_403": 12,
+    "failed_step": 1
    }
   },
   {
@@ -546,12 +773,12 @@
    "minutes": 680.0,
    "avg_minutes": 1.8,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 30,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 3
+    "http_404": 27
    }
   },
   {
@@ -565,36 +792,75 @@
    "minutes": 1588.0,
    "avg_minutes": 4.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 32,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "http_404": 3,
-    "rate_limited": 4,
-    "timeout": 11,
-    "http_401_403": 1
+    "http_404": 27,
+    "rate_limited": 30,
+    "timeout": 83,
+    "http_401_403": 3
    }
   },
   {
-   "slug": "copy-trader-intelligence",
+   "slug": "crypto-intraday-sim",
    "event_type": "schedule",
    "crons": 1,
    "quadrant": "Q2",
    "verdict": "PROVISIONAL_GREEN",
-   "runs": 252,
-   "failure_pct": 2.13,
-   "minutes": 6750.0,
-   "avg_minutes": 26.8,
-   "wasted_minutes": 143.8,
-   "logs": 1,
+   "runs": 377,
+   "failure_pct": 3.26,
+   "minutes": 957.0,
+   "avg_minutes": 2.5,
+   "wasted_minutes": 31.2,
+   "logs": 31,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "file_not_found": 27,
+    "timeout": 33,
+    "failed_step": 4
+   }
+  },
+  {
+   "slug": "gainer-predictor",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 374,
+   "failure_pct": 0.0,
+   "minutes": 5291.0,
+   "avg_minutes": 14.1,
+   "wasted_minutes": 0.0,
+   "logs": 37,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "http_401_403": 1,
     "http_404": 2,
-    "timeout": 1
+    "timeout": 2
+   }
+  },
+  {
+   "slug": "verification-tests",
+   "event_type": "pull_request",
+   "crons": 0,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 371,
+   "failure_pct": 0.51,
+   "minutes": 647.0,
+   "avg_minutes": 1.7,
+   "wasted_minutes": 3.3,
+   "logs": 30,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "failed_step": 4
    }
   },
   {
@@ -608,12 +874,72 @@
    "minutes": 322.0,
    "avg_minutes": 1.3,
    "wasted_minutes": 36.5,
-   "logs": 3,
+   "logs": 23,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
     "failed_step": 9
+   }
+  },
+  {
+   "slug": "analyst-tracker",
+   "event_type": "schedule",
+   "crons": 2,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 241,
+   "failure_pct": 0.0,
+   "minutes": 541.0,
+   "avg_minutes": 2.2,
+   "wasted_minutes": 0.0,
+   "logs": 58,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_404": 10,
+    "http_401_403": 769
+   }
+  },
+  {
+   "slug": "deploy-battleground-ftp",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 228,
+   "failure_pct": 0.0,
+   "minutes": 265.0,
+   "avg_minutes": 1.2,
+   "wasted_minutes": 0.0,
+   "logs": 26,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "timeout": 144,
+    "http_404": 4
+   }
+  },
+  {
+   "slug": "qa-market-validation",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q1",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 222,
+   "failure_pct": 11.11,
+   "minutes": 2177.0,
+   "avg_minutes": 9.8,
+   "wasted_minutes": 241.9,
+   "logs": 27,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": true,
+   "hits": {
+    "timeout": 28,
+    "failed_step": 4
    }
   },
   {
@@ -627,13 +953,14 @@
    "minutes": 222.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 27,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 6,
-    "timeout": 3
+    "http_404": 38,
+    "failed_step": 1,
+    "timeout": 19
    }
   },
   {
@@ -647,12 +974,56 @@
    "minutes": 809.0,
    "avg_minutes": 3.9,
    "wasted_minutes": 0.0,
-   "logs": 4,
+   "logs": 73,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 6
+    "http_404": 68,
+    "timeout": 4
+   }
+  },
+  {
+   "slug": "alpha-engine-fast",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 206,
+   "failure_pct": 0.0,
+   "minutes": 6103.0,
+   "avg_minutes": 29.6,
+   "wasted_minutes": 0.0,
+   "logs": 24,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": true,
+   "hits": {
+    "http_404": 17,
+    "http_401_403": 87,
+    "timeout": 176,
+    "file_not_found": 18
+   }
+  },
+  {
+   "slug": "signal-recorder",
+   "event_type": "schedule",
+   "crons": 2,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 202,
+   "failure_pct": 0.0,
+   "minutes": 749.0,
+   "avg_minutes": 3.7,
+   "wasted_minutes": 0.0,
+   "logs": 23,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_404": 22,
+    "failed_step": 2,
+    "http_401_403": 2
    }
   },
   {
@@ -666,14 +1037,15 @@
    "minutes": 4009.0,
    "avg_minutes": 20.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 25,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "http_401_403": 4,
-    "http_404": 3,
-    "rate_limited": 6
+    "http_401_403": 24,
+    "rate_limited": 36,
+    "timeout": 1,
+    "http_404": 3
    }
   },
   {
@@ -687,14 +1059,14 @@
    "minutes": 674.0,
    "avg_minutes": 3.4,
    "wasted_minutes": 14.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_401_403": 7,
-    "http_404": 1,
-    "rate_limited": 1
+    "http_401_403": 46,
+    "http_404": 17,
+    "rate_limited": 3
    }
   },
   {
@@ -708,14 +1080,36 @@
    "minutes": 1210.0,
    "avg_minutes": 6.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "http_404": 4,
-    "timeout": 2,
-    "db_error": 2
+    "http_404": 32,
+    "timeout": 16,
+    "db_error": 18,
+    "http_401_403": 3,
+    "rate_limited": 1
+   }
+  },
+  {
+   "slug": "portfolio-trackers",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 195,
+   "failure_pct": 4.17,
+   "minutes": 681.0,
+   "avg_minutes": 3.5,
+   "wasted_minutes": 28.4,
+   "logs": 25,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "timeout": 6,
+    "failed_step": 4
    }
   },
   {
@@ -729,13 +1123,13 @@
    "minutes": 494.0,
    "avg_minutes": 2.5,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 8,
-    "http_401_403": 1
+    "http_404": 55,
+    "http_401_403": 14
    }
   },
   {
@@ -749,12 +1143,32 @@
    "minutes": 277.0,
    "avg_minutes": 1.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
     "timeout": 4,
+    "failed_step": 1
+   }
+  },
+  {
+   "slug": "momentum-tracker",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 193,
+   "failure_pct": 0.0,
+   "minutes": 230.0,
+   "avg_minutes": 1.2,
+   "wasted_minutes": 0.0,
+   "logs": 24,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_401_403": 3,
     "failed_step": 1
    }
   },
@@ -769,15 +1183,36 @@
    "minutes": 1800.0,
    "avg_minutes": 9.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "http_404": 4,
-    "rate_limited": 3,
-    "timeout": 9,
-    "http_401_403": 15
+    "http_404": 37,
+    "rate_limited": 18,
+    "timeout": 52,
+    "http_401_403": 59
+   }
+  },
+  {
+   "slug": "mega-mutation-tracker",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 192,
+   "failure_pct": 0.0,
+   "minutes": 311.0,
+   "avg_minutes": 1.6,
+   "wasted_minutes": 0.0,
+   "logs": 23,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "rate_limited": 15,
+    "http_404": 2,
+    "http_401_403": 4
    }
   },
   {
@@ -791,14 +1226,14 @@
    "minutes": 451.0,
    "avg_minutes": 2.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 2,
-    "rate_limited": 2,
-    "timeout": 6
+    "http_404": 16,
+    "rate_limited": 16,
+    "timeout": 48
    }
   },
   {
@@ -812,15 +1247,15 @@
    "minutes": 715.0,
    "avg_minutes": 3.7,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 20,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 6,
-    "rate_limited": 4,
-    "timeout": 11,
-    "http_401_403": 1
+    "http_404": 27,
+    "rate_limited": 17,
+    "timeout": 47,
+    "http_401_403": 2
    }
   },
   {
@@ -834,7 +1269,7 @@
    "minutes": 280.0,
    "avg_minutes": 1.5,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -854,15 +1289,15 @@
    "minutes": 453.0,
    "avg_minutes": 2.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 2,
-    "rate_limited": 3,
-    "timeout": 6,
-    "http_401_403": 1
+    "http_404": 16,
+    "rate_limited": 19,
+    "timeout": 48,
+    "http_401_403": 3
    }
   },
   {
@@ -876,13 +1311,32 @@
    "minutes": 577.0,
    "avg_minutes": 3.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 3,
-    "http_401_403": 1
+    "http_404": 19,
+    "http_401_403": 6
+   }
+  },
+  {
+   "slug": "picks-now-live-pnl",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 191,
+   "failure_pct": 0.0,
+   "minutes": 775.0,
+   "avg_minutes": 4.1,
+   "wasted_minutes": 0.0,
+   "logs": 23,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_404": 1
    }
   },
   {
@@ -896,12 +1350,14 @@
    "minutes": 209.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 1,
+   "logs": 21,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 1
+    "http_404": 16,
+    "timeout": 8,
+    "failed_step": 2
    }
   },
   {
@@ -915,12 +1371,33 @@
    "minutes": 413.0,
    "avg_minutes": 2.7,
    "wasted_minutes": 0.0,
-   "logs": 4,
+   "logs": 41,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 2,
+    "rate_limited": 10,
+    "http_404": 2
+   }
+  },
+  {
+   "slug": "enhanced-ml-crypto",
+   "event_type": "schedule",
+   "crons": 2,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 139,
+   "failure_pct": 0.0,
+   "minutes": 893.0,
+   "avg_minutes": 6.4,
+   "wasted_minutes": 0.0,
+   "logs": 15,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_401_403": 26,
+    "http_404": 3,
     "rate_limited": 1
    }
   },
@@ -935,34 +1412,35 @@
    "minutes": 304.0,
    "avg_minutes": 2.5,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 19,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 6,
-    "rate_limited": 3,
-    "timeout": 35
+    "http_404": 26,
+    "rate_limited": 14,
+    "timeout": 145,
+    "http_401_403": 1
    }
   },
   {
-   "slug": "backfill",
+   "slug": "strategy-hub-db-publish",
    "event_type": "schedule",
    "crons": 1,
-   "quadrant": "Q1",
+   "quadrant": "Q2",
    "verdict": "PROVISIONAL_GREEN",
-   "runs": 106,
-   "failure_pct": 15.62,
-   "minutes": 409.0,
-   "avg_minutes": 3.9,
-   "wasted_minutes": 63.9,
-   "logs": 2,
+   "runs": 119,
+   "failure_pct": 0.0,
+   "minutes": 235.0,
+   "avg_minutes": 2.0,
+   "wasted_minutes": 0.0,
+   "logs": 23,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 2,
-    "timeout": 2
+    "http_404": 10,
+    "http_401_403": 15
    }
   },
   {
@@ -976,14 +1454,14 @@
    "minutes": 371.0,
    "avg_minutes": 3.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 17,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 3,
-    "rate_limited": 3,
-    "timeout": 9
+    "http_404": 15,
+    "rate_limited": 11,
+    "timeout": 33
    }
   },
   {
@@ -997,14 +1475,14 @@
    "minutes": 313.0,
    "avg_minutes": 3.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 17,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 3,
-    "rate_limited": 5,
-    "timeout": 9,
+    "http_404": 11,
+    "rate_limited": 12,
+    "timeout": 30,
     "http_401_403": 2
    }
   },
@@ -1019,14 +1497,15 @@
    "minutes": 124.0,
    "avg_minutes": 1.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "failed_step": 11,
-    "rate_limited": 2,
-    "http_404": 1
+    "failed_step": 36,
+    "rate_limited": 6,
+    "http_401_403": 2,
+    "http_404": 2
    }
   },
   {
@@ -1040,12 +1519,13 @@
    "minutes": 616.0,
    "avg_minutes": 6.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 30,
+    "http_404": 105,
+    "http_401_403": 1,
     "timeout": 2
    }
   },
@@ -1060,17 +1540,17 @@
    "minutes": 3205.0,
    "avg_minutes": 33.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 34,
    "severity": "SUSPECT",
    "long_run": true,
    "heavy": true,
    "hits": {
-    "http_404": 6,
-    "http_401_403": 8,
-    "timeout": 31,
-    "db_error": 4,
-    "file_not_found": 2,
-    "rate_limited": 1
+    "http_404": 31,
+    "http_401_403": 60,
+    "timeout": 190,
+    "db_error": 31,
+    "file_not_found": 14,
+    "rate_limited": 4
    }
   },
   {
@@ -1084,13 +1564,13 @@
    "minutes": 97.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 2,
-    "http_401_403": 2
+    "http_404": 7,
+    "http_401_403": 7
    }
   },
   {
@@ -1104,12 +1584,13 @@
    "minutes": 356.0,
    "avg_minutes": 3.7,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 3
+    "http_401_403": 5,
+    "http_404": 11
    }
   },
   {
@@ -1123,15 +1604,15 @@
    "minutes": 696.0,
    "avg_minutes": 7.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 4,
-    "http_401_403": 388,
-    "rate_limited": 2,
-    "timeout": 2
+    "http_404": 15,
+    "timeout": 7,
+    "http_401_403": 1358,
+    "rate_limited": 7
    }
   },
   {
@@ -1145,12 +1626,12 @@
    "minutes": 117.0,
    "avg_minutes": 1.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 2
+    "http_404": 6
    }
   },
   {
@@ -1164,13 +1645,13 @@
    "minutes": 90.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 17,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 1,
-    "db_error": 1
+    "http_404": 8,
+    "db_error": 3
    }
   },
   {
@@ -1184,14 +1665,15 @@
    "minutes": 173.0,
    "avg_minutes": 2.3,
    "wasted_minutes": 0.0,
-   "logs": 1,
+   "logs": 24,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 1,
-    "rate_limited": 1,
-    "timeout": 3
+    "timeout": 54,
+    "http_404": 16,
+    "rate_limited": 19,
+    "failed_step": 1
    }
   },
   {
@@ -1205,12 +1687,37 @@
    "minutes": 1947.0,
    "avg_minutes": 26.0,
    "wasted_minutes": 253.9,
-   "logs": 3,
+   "logs": 49,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "failed_step": 3
+    "failed_step": 9,
+    "file_not_found": 9,
+    "http_401_403": 7059,
+    "http_404": 3507,
+    "rate_limited": 12,
+    "timeout": 2
+   }
+  },
+  {
+   "slug": "mutation-lab",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q4",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 66,
+   "failure_pct": 0.0,
+   "minutes": 899.0,
+   "avg_minutes": 13.6,
+   "wasted_minutes": 0.0,
+   "logs": 122,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "timeout": 3,
+    "failed_step": 1
    }
   },
   {
@@ -1224,13 +1731,13 @@
    "minutes": 155.0,
    "avg_minutes": 2.6,
    "wasted_minutes": 0.0,
-   "logs": 5,
+   "logs": 34,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 3,
-    "timeout": 3
+    "http_404": 12,
+    "timeout": 12
    }
   },
   {
@@ -1244,15 +1751,15 @@
    "minutes": 176.0,
    "avg_minutes": 3.0,
    "wasted_minutes": 50.3,
-   "logs": 2,
+   "logs": 12,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 3,
-    "rate_limited": 5,
-    "timeout": 9,
-    "http_401_403": 3
+    "http_404": 9,
+    "rate_limited": 10,
+    "timeout": 24,
+    "http_401_403": 5
    }
   },
   {
@@ -1266,13 +1773,13 @@
    "minutes": 583.0,
    "avg_minutes": 10.4,
    "wasted_minutes": 0.0,
-   "logs": 14,
+   "logs": 86,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 162,
-    "http_401_403": 277
+    "http_404": 371,
+    "http_401_403": 623
    }
   },
   {
@@ -1286,12 +1793,12 @@
    "minutes": 235.0,
    "avg_minutes": 4.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 11,
+    "http_404": 23,
     "http_401_403": 2,
     "rate_limited": 2
    }
@@ -1307,14 +1814,15 @@
    "minutes": 165.0,
    "avg_minutes": 3.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 13,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 3,
-    "rate_limited": 3,
-    "timeout": 9
+    "http_404": 8,
+    "rate_limited": 8,
+    "timeout": 24,
+    "http_401_403": 1
    }
   },
   {
@@ -1328,13 +1836,13 @@
    "minutes": 56.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 38.5,
-   "logs": 4,
+   "logs": 12,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 34,
-    "failed_step": 3
+    "timeout": 61,
+    "failed_step": 6
    }
   },
   {
@@ -1348,14 +1856,14 @@
    "minutes": 175.0,
    "avg_minutes": 3.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 2,
-    "rate_limited": 2,
-    "timeout": 6
+    "http_404": 4,
+    "rate_limited": 4,
+    "timeout": 12
    }
   },
   {
@@ -1369,12 +1877,13 @@
    "minutes": 95.0,
    "avg_minutes": 1.9,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "db_error": 1
+    "db_error": 2,
+    "http_401_403": 1
    }
   },
   {
@@ -1388,7 +1897,45 @@
    "minutes": 140.0,
    "avg_minutes": 2.9,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 9,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_404": 3
+   }
+  },
+  {
+   "slug": "live_trading_canada",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q4",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 49,
+   "failure_pct": 0.0,
+   "minutes": 90.0,
+   "avg_minutes": 1.8,
+   "wasted_minutes": 0.0,
+   "logs": 9,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_404": 2
+   }
+  },
+  {
+   "slug": "specialized-scanners",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q4",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 49,
+   "failure_pct": 0.0,
+   "minutes": 184.0,
+   "avg_minutes": 3.8,
+   "wasted_minutes": 0.0,
+   "logs": 10,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1407,14 +1954,15 @@
    "minutes": 636.0,
    "avg_minutes": 13.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 4,
-    "rate_limited": 2,
-    "timeout": 6
+    "http_404": 8,
+    "rate_limited": 5,
+    "timeout": 12,
+    "http_401_403": 3
    }
   },
   {
@@ -1428,7 +1976,7 @@
    "minutes": 55.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1447,12 +1995,12 @@
    "minutes": 301.0,
    "avg_minutes": 7.7,
    "wasted_minutes": 109.4,
-   "logs": 2,
+   "logs": 9,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 9,
+    "timeout": 11,
     "failed_step": 2
    }
   },
@@ -1467,7 +2015,7 @@
    "minutes": 959.0,
    "avg_minutes": 30.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "SUSPECT",
    "long_run": true,
    "heavy": false,
@@ -1488,7 +2036,7 @@
    "minutes": 156.0,
    "avg_minutes": 4.9,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1509,7 +2057,7 @@
    "minutes": 56.0,
    "avg_minutes": 2.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1528,7 +2076,7 @@
    "minutes": 54.0,
    "avg_minutes": 2.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1549,7 +2097,7 @@
    "minutes": 365.0,
    "avg_minutes": 15.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1570,7 +2118,7 @@
    "minutes": 40.0,
    "avg_minutes": 1.8,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1590,7 +2138,7 @@
    "minutes": 50.0,
    "avg_minutes": 2.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1612,7 +2160,7 @@
    "minutes": 56.0,
    "avg_minutes": 3.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1633,12 +2181,12 @@
    "minutes": 30.0,
    "avg_minutes": 1.7,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 2,
+    "http_404": 3,
     "http_401_403": 1,
     "rate_limited": 1
    }
@@ -1654,12 +2202,12 @@
    "minutes": 56.0,
    "avg_minutes": 3.5,
    "wasted_minutes": 0.0,
-   "logs": 3,
+   "logs": 10,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 2,
+    "timeout": 4,
     "http_401_403": 21,
     "http_404": 10,
     "db_error": 4
@@ -1676,12 +2224,12 @@
    "minutes": 30.0,
    "avg_minutes": 2.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 2
+    "http_404": 3
    }
   },
   {
@@ -1695,12 +2243,12 @@
    "minutes": 74.0,
    "avg_minutes": 6.2,
    "wasted_minutes": 12.3,
-   "logs": 2,
+   "logs": 6,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 8,
+    "http_404": 16,
     "timeout": 1
    }
   },
@@ -1715,14 +2263,34 @@
    "minutes": 30.0,
    "avg_minutes": 2.7,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 8,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 1,
-    "rate_limited": 1,
-    "timeout": 3
+    "http_404": 2,
+    "rate_limited": 2,
+    "timeout": 6
+   }
+  },
+  {
+   "slug": "money-ready-snapshot",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q3",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 11,
+   "failure_pct": 20.0,
+   "minutes": 55.0,
+   "avg_minutes": 5.0,
+   "wasted_minutes": 11.0,
+   "logs": 5,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "timeout": 3,
+    "failed_step": 1
    }
   },
   {
@@ -1736,7 +2304,7 @@
    "minutes": 28.0,
    "avg_minutes": 3.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1757,7 +2325,7 @@
    "minutes": 24.0,
    "avg_minutes": 2.7,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1778,7 +2346,7 @@
    "minutes": 21.0,
    "avg_minutes": 2.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1800,7 +2368,7 @@
    "minutes": 31.0,
    "avg_minutes": 3.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1821,7 +2389,7 @@
    "minutes": 24.0,
    "avg_minutes": 2.7,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1842,7 +2410,7 @@
    "minutes": 48.0,
    "avg_minutes": 6.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1864,7 +2432,7 @@
    "minutes": 17.0,
    "avg_minutes": 2.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1885,7 +2453,7 @@
    "minutes": 19.0,
    "avg_minutes": 2.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1905,7 +2473,7 @@
    "minutes": 37.0,
    "avg_minutes": 4.6,
    "wasted_minutes": 15.9,
-   "logs": 3,
+   "logs": 5,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1924,7 +2492,7 @@
    "minutes": 15.0,
    "avg_minutes": 1.9,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1943,7 +2511,7 @@
    "minutes": 47.0,
    "avg_minutes": 5.9,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1962,7 +2530,7 @@
    "minutes": 16.0,
    "avg_minutes": 2.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -1982,14 +2550,14 @@
    "minutes": 45.0,
    "avg_minutes": 5.6,
    "wasted_minutes": 0.0,
-   "logs": 4,
+   "logs": 9,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 2,
-    "rate_limited": 2,
-    "timeout": 6
+    "http_404": 4,
+    "rate_limited": 4,
+    "timeout": 12
    }
   },
   {
@@ -2003,7 +2571,7 @@
    "minutes": 19.0,
    "avg_minutes": 2.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -2022,12 +2590,12 @@
    "minutes": 12.0,
    "avg_minutes": 1.5,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 1
+    "http_404": 2
    }
   },
   {
@@ -2041,12 +2609,32 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
     "http_404": 1
+   }
+  },
+  {
+   "slug": "sleeve-daily",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q4",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 8,
+   "failure_pct": 0.0,
+   "minutes": 8.0,
+   "avg_minutes": 1.0,
+   "wasted_minutes": 0.0,
+   "logs": 4,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_404": 2,
+    "http_401_403": 2
    }
   },
   {
@@ -2060,12 +2648,12 @@
    "minutes": 28.0,
    "avg_minutes": 3.5,
    "wasted_minutes": 0.0,
-   "logs": 5,
+   "logs": 27,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 2,
+    "timeout": 8,
     "http_404": 20,
     "http_401_403": 5
    }
@@ -2081,7 +2669,7 @@
    "minutes": 22.0,
    "avg_minutes": 2.8,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -2102,7 +2690,7 @@
    "minutes": 21.0,
    "avg_minutes": 2.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -2123,13 +2711,14 @@
    "minutes": 22.0,
    "avg_minutes": 3.1,
    "wasted_minutes": 0.0,
-   "logs": 1,
+   "logs": 5,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 8,
-    "timeout": 1
+    "http_404": 32,
+    "timeout": 4,
+    "http_401_403": 2
    }
   },
   {
@@ -2143,32 +2732,12 @@
    "minutes": 8.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 2.7,
-   "logs": 3,
+   "logs": 5,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
     "failed_step": 2
-   }
-  },
-  {
-   "slug": "ai-model-portfolios-daily",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q4",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 6,
-   "failure_pct": 0.0,
-   "minutes": 30.0,
-   "avg_minutes": 5.0,
-   "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "SUSPECT",
-   "long_run": false,
-   "heavy": false,
-   "hits": {
-    "http_404": 8,
-    "http_401_403": 6
    }
   },
   {
@@ -2182,7 +2751,7 @@
    "minutes": 20.0,
    "avg_minutes": 3.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -2190,6 +2759,25 @@
     "http_404": 1,
     "rate_limited": 1,
     "timeout": 3
+   }
+  },
+  {
+   "slug": "hc-parity",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q3",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 6,
+   "failure_pct": 60.0,
+   "minutes": 6.0,
+   "avg_minutes": 1.0,
+   "wasted_minutes": 3.6,
+   "logs": 7,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "failed_step": 2
    }
   },
   {
@@ -2203,13 +2791,13 @@
    "minutes": 44.0,
    "avg_minutes": 7.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 14,
-    "http_401_403": 7
+    "http_404": 18,
+    "http_401_403": 10
    }
   },
   {
@@ -2223,7 +2811,7 @@
    "minutes": 11.0,
    "avg_minutes": 1.8,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -2242,7 +2830,7 @@
    "minutes": 43.0,
    "avg_minutes": 7.2,
    "wasted_minutes": 0.0,
-   "logs": 4,
+   "logs": 6,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -2262,12 +2850,33 @@
    "minutes": 12.0,
    "avg_minutes": 2.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_404": 2,
+    "http_404": 3,
+    "http_401_403": 1,
+    "rate_limited": 1
+   }
+  },
+  {
+   "slug": "stocksunify2-ledger-port",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q4",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 6,
+   "failure_pct": 0.0,
+   "minutes": 22.0,
+   "avg_minutes": 3.7,
+   "wasted_minutes": 0.0,
+   "logs": 5,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "failed_step": 1,
     "http_401_403": 1,
     "rate_limited": 1
    }
@@ -2283,7 +2892,7 @@
    "minutes": 18.0,
    "avg_minutes": 3.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "SUSPECT",
    "long_run": false,
    "heavy": false,
@@ -2592,6 +3201,45 @@
    }
   },
   {
+   "slug": "daily-stock-refresh",
+   "event_type": "schedule",
+   "crons": 2,
+   "quadrant": "Q?",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 0,
+   "failure_pct": null,
+   "minutes": null,
+   "avg_minutes": null,
+   "wasted_minutes": null,
+   "logs": 4,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_404": 19,
+    "timeout": 11
+   }
+  },
+  {
+   "slug": "track-quick-picks",
+   "event_type": "schedule",
+   "crons": 2,
+   "quadrant": "Q?",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 0,
+   "failure_pct": null,
+   "minutes": null,
+   "avg_minutes": null,
+   "wasted_minutes": null,
+   "logs": 4,
+   "severity": "SUSPECT",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_404": 2
+   }
+  },
+  {
    "slug": "value_resolver_quarterly",
    "event_type": "schedule",
    "crons": 1,
@@ -2622,12 +3270,12 @@
    "minutes": 1454.0,
    "avg_minutes": 1.4,
    "wasted_minutes": 0.0,
-   "logs": 3,
+   "logs": 33,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "timeout": 10
+    "timeout": 59
    }
   },
   {
@@ -2641,12 +3289,12 @@
    "minutes": 747.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 3,
+   "logs": 32,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 5
+    "timeout": 30
    }
   },
   {
@@ -2660,32 +3308,12 @@
    "minutes": 433.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 29,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 21
-   }
-  },
-  {
-   "slug": "regime-terminal",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "RED",
-   "runs": 389,
-   "failure_pct": 9.38,
-   "minutes": 1248.0,
-   "avg_minutes": 3.2,
-   "wasted_minutes": 117.1,
-   "logs": 2,
-   "severity": "CONDITION",
-   "long_run": false,
-   "heavy": true,
-   "hits": {
-    "http_401_403": 4,
-    "rate_limited": 1
+    "timeout": 182
    }
   },
   {
@@ -2699,12 +3327,13 @@
    "minutes": 402.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 32,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 6
+    "timeout": 54,
+    "http_401_403": 2
    }
   },
   {
@@ -2718,12 +3347,31 @@
    "minutes": 425.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 30,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_401_403": 3
+    "http_401_403": 26
+   }
+  },
+  {
+   "slug": "winner-pattern-scanner",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 379,
+   "failure_pct": 0.0,
+   "minutes": 777.0,
+   "avg_minutes": 2.1,
+   "wasted_minutes": 0.0,
+   "logs": 30,
+   "severity": "CONDITION",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_401_403": 15
    }
   },
   {
@@ -2737,34 +3385,14 @@
    "minutes": 432.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 51,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 3,
-    "http_401_403": 1,
-    "rate_limited": 1
-   }
-  },
-  {
-   "slug": "crypto-intraday-sim",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 377,
-   "failure_pct": 3.26,
-   "minutes": 957.0,
-   "avg_minutes": 2.5,
-   "wasted_minutes": 31.2,
-   "logs": 2,
-   "severity": "CONDITION",
-   "long_run": false,
-   "heavy": false,
-   "hits": {
-    "file_not_found": 3,
-    "timeout": 3
+    "timeout": 29,
+    "http_401_403": 6,
+    "rate_limited": 6
    }
   },
   {
@@ -2778,71 +3406,52 @@
    "minutes": 1130.0,
    "avg_minutes": 3.0,
    "wasted_minutes": 0.0,
-   "logs": 6,
+   "logs": 79,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "timeout": 9
+    "timeout": 77
    }
   },
   {
-   "slug": "deploy-battleground-ftp",
+   "slug": "provenance-verify",
    "event_type": "schedule",
    "crons": 1,
    "quadrant": "Q2",
    "verdict": "PROVISIONAL_GREEN",
-   "runs": 228,
+   "runs": 235,
    "failure_pct": 0.0,
-   "minutes": 265.0,
+   "minutes": 281.0,
    "avg_minutes": 1.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 24
+    "http_401_403": 1,
+    "rate_limited": 1
    }
   },
   {
-   "slug": "qa-market-validation",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q1",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 222,
-   "failure_pct": 11.11,
-   "minutes": 2177.0,
-   "avg_minutes": 9.8,
-   "wasted_minutes": 241.9,
-   "logs": 2,
-   "severity": "CONDITION",
-   "long_run": false,
-   "heavy": true,
-   "hits": {
-    "timeout": 3
-   }
-  },
-  {
-   "slug": "alpha-engine-fast",
+   "slug": "live_tracker",
    "event_type": "schedule",
    "crons": 1,
    "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 206,
+   "verdict": "SKIPPED",
+   "runs": 199,
    "failure_pct": 0.0,
-   "minutes": 6103.0,
-   "avg_minutes": 29.6,
+   "minutes": 354.0,
+   "avg_minutes": 1.8,
    "wasted_minutes": 0.0,
-   "logs": 1,
+   "logs": 24,
    "severity": "CONDITION",
    "long_run": false,
-   "heavy": true,
+   "heavy": false,
    "hits": {
-    "http_401_403": 5,
-    "timeout": 12,
-    "file_not_found": 1
+    "http_401_403": 3,
+    "rate_limited": 3
    }
   },
   {
@@ -2856,12 +3465,12 @@
    "minutes": 200.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 9
+    "timeout": 51
    }
   },
   {
@@ -2875,12 +3484,12 @@
    "minutes": 1384.0,
    "avg_minutes": 7.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "timeout": 4
+    "timeout": 34
    }
   },
   {
@@ -2894,12 +3503,13 @@
    "minutes": 198.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 2
+    "timeout": 16,
+    "http_401_403": 1
    }
   },
   {
@@ -2913,31 +3523,12 @@
    "minutes": 211.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_401_403": 3
-   }
-  },
-  {
-   "slug": "mega-mutation-tracker",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 192,
-   "failure_pct": 0.0,
-   "minutes": 311.0,
-   "avg_minutes": 1.6,
-   "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CONDITION",
-   "long_run": false,
-   "heavy": false,
-   "hits": {
-    "rate_limited": 2
+    "http_401_403": 17
    }
   },
   {
@@ -2951,12 +3542,12 @@
    "minutes": 237.0,
    "avg_minutes": 1.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 4
+    "timeout": 30
    }
   },
   {
@@ -2970,12 +3561,31 @@
    "minutes": 196.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 4,
+    "timeout": 30,
+    "http_401_403": 15
+   }
+  },
+  {
+   "slug": "breakout-arena",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 191,
+   "failure_pct": 0.0,
+   "minutes": 303.0,
+   "avg_minutes": 1.6,
+   "wasted_minutes": 0.0,
+   "logs": 24,
+   "severity": "CONDITION",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
     "http_401_403": 2
    }
   },
@@ -2990,12 +3600,31 @@
    "minutes": 224.0,
    "avg_minutes": 1.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 2
+    "timeout": 16
+   }
+  },
+  {
+   "slug": "missed-opportunity-scan",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q2",
+   "verdict": "PROVISIONAL_GREEN",
+   "runs": 191,
+   "failure_pct": 0.0,
+   "minutes": 202.0,
+   "avg_minutes": 1.1,
+   "wasted_minutes": 0.0,
+   "logs": 23,
+   "severity": "CONDITION",
+   "long_run": false,
+   "heavy": false,
+   "hits": {
+    "http_401_403": 1
    }
   },
   {
@@ -3009,12 +3638,12 @@
    "minutes": 241.0,
    "avg_minutes": 1.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 22,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 3
+    "timeout": 18
    }
   },
   {
@@ -3028,14 +3657,14 @@
    "minutes": 441.0,
    "avg_minutes": 2.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 22,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 6,
-    "http_401_403": 1,
-    "rate_limited": 1
+    "timeout": 34,
+    "http_401_403": 2,
+    "rate_limited": 2
    }
   },
   {
@@ -3049,12 +3678,12 @@
    "minutes": 408.0,
    "avg_minutes": 2.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 2
+    "timeout": 16
    }
   },
   {
@@ -3068,12 +3697,12 @@
    "minutes": 226.0,
    "avg_minutes": 1.2,
    "wasted_minutes": 0.0,
-   "logs": 3,
+   "logs": 55,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 3
+    "timeout": 27
    }
   },
   {
@@ -3087,50 +3716,12 @@
    "minutes": 172.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 20,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 3
-   }
-  },
-  {
-   "slug": "enhanced-ml-crypto",
-   "event_type": "schedule",
-   "crons": 2,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 139,
-   "failure_pct": 0.0,
-   "minutes": 893.0,
-   "avg_minutes": 6.4,
-   "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CONDITION",
-   "long_run": false,
-   "heavy": false,
-   "hits": {
-    "http_401_403": 11
-   }
-  },
-  {
-   "slug": "strategy-hub-db-publish",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 119,
-   "failure_pct": 0.0,
-   "minutes": 235.0,
-   "avg_minutes": 2.0,
-   "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CONDITION",
-   "long_run": false,
-   "heavy": false,
-   "hits": {
-    "http_401_403": 2
+    "timeout": 14
    }
   },
   {
@@ -3144,12 +3735,14 @@
    "minutes": 1459.0,
    "avg_minutes": 15.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "timeout": 4
+    "timeout": 9,
+    "http_401_403": 1,
+    "rate_limited": 1
    }
   },
   {
@@ -3163,12 +3756,12 @@
    "minutes": 130.0,
    "avg_minutes": 1.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "permission": 3
+    "permission": 9
    }
   },
   {
@@ -3182,12 +3775,13 @@
    "minutes": 96.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 1
+    "http_401_403": 3,
+    "timeout": 4
    }
   },
   {
@@ -3201,31 +3795,31 @@
    "minutes": 98.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 14,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "http_401_403": 2
+    "http_401_403": 7
    }
   },
   {
-   "slug": "validation-gates",
-   "event_type": "pull_request",
-   "crons": 0,
+   "slug": "gha-queue-audit",
+   "event_type": "schedule",
+   "crons": 1,
    "quadrant": "Q4",
    "verdict": "PROVISIONAL_GREEN",
-   "runs": 81,
+   "runs": 53,
    "failure_pct": 0.0,
-   "minutes": 371.0,
-   "avg_minutes": 4.6,
+   "minutes": 647.0,
+   "avg_minutes": 12.2,
    "wasted_minutes": 0.0,
-   "logs": 1,
+   "logs": 9,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 3
+    "http_401_403": 1
    }
   },
   {
@@ -3239,12 +3833,12 @@
    "minutes": 75.0,
    "avg_minutes": 1.5,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 2
+    "timeout": 4
    }
   },
   {
@@ -3258,12 +3852,12 @@
    "minutes": 360.0,
    "avg_minutes": 7.5,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 2
+    "timeout": 4
    }
   },
   {
@@ -3277,7 +3871,7 @@
    "minutes": 53.0,
    "avg_minutes": 1.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3296,12 +3890,31 @@
    "minutes": 82.0,
    "avg_minutes": 2.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
     "timeout": 2
+   }
+  },
+  {
+   "slug": "discord-bot",
+   "event_type": "schedule",
+   "crons": 1,
+   "quadrant": "Q4",
+   "verdict": "COST_DEFECT",
+   "runs": 33,
+   "failure_pct": 0.0,
+   "minutes": 11338.0,
+   "avg_minutes": 343.6,
+   "wasted_minutes": 0.0,
+   "logs": 10,
+   "severity": "CONDITION",
+   "long_run": true,
+   "heavy": true,
+   "hits": {
+    "timeout": 10
    }
   },
   {
@@ -3315,7 +3928,7 @@
    "minutes": 32.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3334,7 +3947,7 @@
    "minutes": 163.0,
    "avg_minutes": 5.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3353,7 +3966,7 @@
    "minutes": 24.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3372,7 +3985,7 @@
    "minutes": 25.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3391,12 +4004,12 @@
    "minutes": 17.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 2
+    "timeout": 4
    }
   },
   {
@@ -3410,7 +4023,7 @@
    "minutes": 16.0,
    "avg_minutes": 1.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3430,7 +4043,7 @@
    "minutes": 12.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 4,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3449,7 +4062,7 @@
    "minutes": 26.0,
    "avg_minutes": 2.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3468,12 +4081,12 @@
    "minutes": 10.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "timeout": 3
+    "timeout": 4
    }
   },
   {
@@ -3487,7 +4100,7 @@
    "minutes": 49.0,
    "avg_minutes": 5.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3506,7 +4119,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3525,7 +4138,7 @@
    "minutes": 16.0,
    "avg_minutes": 2.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3544,7 +4157,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3564,7 +4177,7 @@
    "minutes": 16.0,
    "avg_minutes": 2.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3583,7 +4196,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3602,31 +4215,12 @@
    "minutes": 125.0,
    "avg_minutes": 15.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
     "timeout": 4
-   }
-  },
-  {
-   "slug": "sleeve-daily",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q4",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 8,
-   "failure_pct": 0.0,
-   "minutes": 8.0,
-   "avg_minutes": 1.0,
-   "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CONDITION",
-   "long_run": false,
-   "heavy": false,
-   "hits": {
-    "http_401_403": 2
    }
   },
   {
@@ -3640,7 +4234,7 @@
    "minutes": 17.0,
    "avg_minutes": 2.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3659,32 +4253,12 @@
    "minutes": 13.0,
    "avg_minutes": 2.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
    "hits": {
     "timeout": 1
-   }
-  },
-  {
-   "slug": "stocksunify2-ledger-port",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q4",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 6,
-   "failure_pct": 0.0,
-   "minutes": 22.0,
-   "avg_minutes": 3.7,
-   "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CONDITION",
-   "long_run": false,
-   "heavy": false,
-   "hits": {
-    "http_401_403": 1,
-    "rate_limited": 1
    }
   },
   {
@@ -3698,7 +4272,7 @@
    "minutes": 24.0,
    "avg_minutes": 6.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 4,
    "severity": "CONDITION",
    "long_run": false,
    "heavy": false,
@@ -3878,23 +4452,6 @@
    }
   },
   {
-   "slug": "meme-scanner-v2",
-   "event_type": "schedule",
-   "crons": 3,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 1174,
-   "failure_pct": 0.0,
-   "minutes": 1205.0,
-   "avg_minutes": 1.0,
-   "wasted_minutes": 0.0,
-   "logs": 3,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": true,
-   "hits": {}
-  },
-  {
    "slug": "no-stale-db-passwords",
    "event_type": "pull_request",
    "crons": 0,
@@ -3905,7 +4462,7 @@
    "minutes": 1090.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 1,
+   "logs": 39,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": true,
@@ -3922,27 +4479,27 @@
    "minutes": 2029.0,
    "avg_minutes": 2.3,
    "wasted_minutes": 11.4,
-   "logs": 4,
+   "logs": 61,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": true,
    "hits": {}
   },
   {
-   "slug": "workflow-lint",
+   "slug": "protected-path-guard",
    "event_type": "pull_request",
    "crons": 0,
-   "quadrant": "Q1",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 808,
-   "failure_pct": 15.35,
-   "minutes": 818.0,
-   "avg_minutes": 1.0,
-   "wasted_minutes": 125.6,
-   "logs": 1,
+   "quadrant": "Q2",
+   "verdict": "RED",
+   "runs": 779,
+   "failure_pct": 4.33,
+   "minutes": 1102.0,
+   "avg_minutes": 1.4,
+   "wasted_minutes": 47.7,
+   "logs": 34,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
-   "heavy": false,
+   "heavy": true,
    "hits": {}
   },
   {
@@ -3956,7 +4513,7 @@
    "minutes": 753.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 1,
+   "logs": 35,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -3973,7 +4530,7 @@
    "minutes": 743.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 1,
+   "logs": 35,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -3990,7 +4547,7 @@
    "minutes": 701.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 3,
+   "logs": 34,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4007,58 +4564,7 @@
    "minutes": 598.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 1,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "panel-filename-guard",
-   "event_type": "pull_request",
-   "crons": 0,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 512,
-   "failure_pct": 4.52,
-   "minutes": 673.0,
-   "avg_minutes": 1.3,
-   "wasted_minutes": 30.4,
-   "logs": 1,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "alpha-gainer-capture",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 379,
-   "failure_pct": 0.0,
-   "minutes": 789.0,
-   "avg_minutes": 2.1,
-   "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "claude-gainer-short-term",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 379,
-   "failure_pct": 0.0,
-   "minutes": 749.0,
-   "avg_minutes": 2.0,
-   "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 33,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4075,12 +4581,12 @@
    "minutes": 1344.0,
    "avg_minutes": 3.5,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 30,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": true,
    "hits": {
-    "file_not_found": 57
+    "file_not_found": 494
    }
   },
   {
@@ -4094,7 +4600,7 @@
    "minutes": 623.0,
    "avg_minutes": 1.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 30,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4111,24 +4617,7 @@
    "minutes": 611.0,
    "avg_minutes": 1.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "winner-pattern-scanner",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 379,
-   "failure_pct": 0.0,
-   "minutes": 777.0,
-   "avg_minutes": 2.1,
-   "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 30,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4145,41 +4634,7 @@
    "minutes": 379.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "gainer-predictor",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 374,
-   "failure_pct": 0.0,
-   "minutes": 5291.0,
-   "avg_minutes": 14.1,
-   "wasted_minutes": 0.0,
-   "logs": 1,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": true,
-   "hits": {}
-  },
-  {
-   "slug": "verification-tests",
-   "event_type": "pull_request",
-   "crons": 0,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 371,
-   "failure_pct": 0.51,
-   "minutes": 647.0,
-   "avg_minutes": 1.7,
-   "wasted_minutes": 3.3,
-   "logs": 2,
+   "logs": 29,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4196,7 +4651,7 @@
    "minutes": 349.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 1,
+   "logs": 23,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4213,7 +4668,7 @@
    "minutes": 255.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 2.2,
-   "logs": 1,
+   "logs": 31,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4230,41 +4685,7 @@
    "minutes": 528.0,
    "avg_minutes": 2.1,
    "wasted_minutes": 0.0,
-   "logs": 1,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "analyst-tracker",
-   "event_type": "schedule",
-   "crons": 2,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 241,
-   "failure_pct": 0.0,
-   "minutes": 541.0,
-   "avg_minutes": 2.2,
-   "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "provenance-verify",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 235,
-   "failure_pct": 0.0,
-   "minutes": 281.0,
-   "avg_minutes": 1.2,
-   "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 25,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4281,7 +4702,7 @@
    "minutes": 994.0,
    "avg_minutes": 4.5,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4298,58 +4719,7 @@
    "minutes": 202.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "signal-recorder",
-   "event_type": "schedule",
-   "crons": 2,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 202,
-   "failure_pct": 0.0,
-   "minutes": 749.0,
-   "avg_minutes": 3.7,
-   "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "live_tracker",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "SKIPPED",
-   "runs": 199,
-   "failure_pct": 0.0,
-   "minutes": 354.0,
-   "avg_minutes": 1.8,
-   "wasted_minutes": 0.0,
-   "logs": 1,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "portfolio-trackers",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 195,
-   "failure_pct": 4.17,
-   "minutes": 681.0,
-   "avg_minutes": 3.5,
-   "wasted_minutes": 28.4,
-   "logs": 2,
+   "logs": 27,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4366,24 +4736,7 @@
    "minutes": 403.0,
    "avg_minutes": 2.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "momentum-tracker",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 193,
-   "failure_pct": 0.0,
-   "minutes": 230.0,
-   "avg_minutes": 1.2,
-   "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4400,7 +4753,7 @@
    "minutes": 256.0,
    "avg_minutes": 1.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4417,7 +4770,7 @@
    "minutes": 225.0,
    "avg_minutes": 1.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4434,7 +4787,7 @@
    "minutes": 311.0,
    "avg_minutes": 1.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4451,12 +4804,12 @@
    "minutes": 224.0,
    "avg_minutes": 1.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "file_not_found": 2
+    "file_not_found": 17
    }
   },
   {
@@ -4470,7 +4823,7 @@
    "minutes": 195.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4487,7 +4840,7 @@
    "minutes": 214.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4504,7 +4857,7 @@
    "minutes": 197.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 22,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4521,7 +4874,7 @@
    "minutes": 253.0,
    "avg_minutes": 1.3,
    "wasted_minutes": 0.0,
-   "logs": 4,
+   "logs": 44,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4538,7 +4891,7 @@
    "minutes": 289.0,
    "avg_minutes": 1.5,
    "wasted_minutes": 0.0,
-   "logs": 1,
+   "logs": 23,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4555,12 +4908,12 @@
    "minutes": 216.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
    "hits": {
-    "file_not_found": 2
+    "file_not_found": 15
    }
   },
   {
@@ -4574,7 +4927,7 @@
    "minutes": 327.0,
    "avg_minutes": 1.7,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4591,24 +4944,7 @@
    "minutes": 383.0,
    "avg_minutes": 2.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "breakout-arena",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 191,
-   "failure_pct": 0.0,
-   "minutes": 303.0,
-   "avg_minutes": 1.6,
-   "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 20,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4625,7 +4961,7 @@
    "minutes": 191.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 23,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4642,41 +4978,7 @@
    "minutes": 250.0,
    "avg_minutes": 1.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "missed-opportunity-scan",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 191,
-   "failure_pct": 0.0,
-   "minutes": 202.0,
-   "avg_minutes": 1.1,
-   "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "picks-now-live-pnl",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q2",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 191,
-   "failure_pct": 0.0,
-   "minutes": 775.0,
-   "avg_minutes": 4.1,
-   "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 24,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4693,7 +4995,7 @@
    "minutes": 755.0,
    "avg_minutes": 4.0,
    "wasted_minutes": 0.0,
-   "logs": 1,
+   "logs": 24,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4710,7 +5012,7 @@
    "minutes": 173.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 1,
+   "logs": 20,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4727,7 +5029,7 @@
    "minutes": 100.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4744,7 +5046,7 @@
    "minutes": 222.0,
    "avg_minutes": 2.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4761,7 +5063,7 @@
    "minutes": 131.0,
    "avg_minutes": 1.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4778,7 +5080,7 @@
    "minutes": 134.0,
    "avg_minutes": 1.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4795,7 +5097,7 @@
    "minutes": 113.0,
    "avg_minutes": 1.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4812,7 +5114,7 @@
    "minutes": 122.0,
    "avg_minutes": 1.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 14,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4829,7 +5131,7 @@
    "minutes": 160.0,
    "avg_minutes": 1.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4846,7 +5148,7 @@
    "minutes": 320.0,
    "avg_minutes": 3.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4863,7 +5165,7 @@
    "minutes": 103.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4880,7 +5182,7 @@
    "minutes": 424.0,
    "avg_minutes": 4.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 15,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4897,24 +5199,7 @@
    "minutes": 452.0,
    "avg_minutes": 4.7,
    "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "mutation-lab",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q4",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 66,
-   "failure_pct": 0.0,
-   "minutes": 899.0,
-   "avg_minutes": 13.6,
-   "wasted_minutes": 0.0,
-   "logs": 22,
+   "logs": 14,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4931,24 +5216,7 @@
    "minutes": 74.0,
    "avg_minutes": 1.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "gha-queue-audit",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q4",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 53,
-   "failure_pct": 0.0,
-   "minutes": 647.0,
-   "avg_minutes": 12.2,
-   "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 19,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4965,7 +5233,7 @@
    "minutes": 160.0,
    "avg_minutes": 3.1,
    "wasted_minutes": 32.0,
-   "logs": 2,
+   "logs": 13,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4982,7 +5250,7 @@
    "minutes": 51.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 3,
+   "logs": 12,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -4999,7 +5267,7 @@
    "minutes": 398.0,
    "avg_minutes": 8.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5016,7 +5284,7 @@
    "minutes": 57.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 9,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5033,24 +5301,7 @@
    "minutes": 53.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "live_trading_canada",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q4",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 49,
-   "failure_pct": 0.0,
-   "minutes": 90.0,
-   "avg_minutes": 1.8,
-   "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5067,7 +5318,7 @@
    "minutes": 93.0,
    "avg_minutes": 1.9,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5084,7 +5335,7 @@
    "minutes": 91.0,
    "avg_minutes": 1.9,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5101,24 +5352,7 @@
    "minutes": 50.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "specialized-scanners",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q4",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 49,
-   "failure_pct": 0.0,
-   "minutes": 184.0,
-   "avg_minutes": 3.8,
-   "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5135,7 +5369,7 @@
    "minutes": 53.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5152,7 +5386,7 @@
    "minutes": 97.0,
    "avg_minutes": 2.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5169,7 +5403,7 @@
    "minutes": 67.0,
    "avg_minutes": 1.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 9,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5186,7 +5420,7 @@
    "minutes": 208.0,
    "avg_minutes": 4.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5203,7 +5437,7 @@
    "minutes": 48.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 9,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5220,7 +5454,7 @@
    "minutes": 60.0,
    "avg_minutes": 1.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5237,7 +5471,7 @@
    "minutes": 123.0,
    "avg_minutes": 2.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 10,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5254,7 +5488,7 @@
    "minutes": 102.0,
    "avg_minutes": 3.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5271,7 +5505,7 @@
    "minutes": 33.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5288,7 +5522,7 @@
    "minutes": 125.0,
    "avg_minutes": 3.9,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5305,7 +5539,7 @@
    "minutes": 55.0,
    "avg_minutes": 1.7,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5324,7 +5558,7 @@
    "minutes": 75.0,
    "avg_minutes": 2.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5341,7 +5575,7 @@
    "minutes": 50.0,
    "avg_minutes": 1.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5358,7 +5592,7 @@
    "minutes": 50.0,
    "avg_minutes": 1.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5375,7 +5609,7 @@
    "minutes": 34.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5392,7 +5626,7 @@
    "minutes": 39.0,
    "avg_minutes": 1.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5409,7 +5643,7 @@
    "minutes": 37.0,
    "avg_minutes": 1.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5426,7 +5660,7 @@
    "minutes": 36.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5443,7 +5677,7 @@
    "minutes": 60.0,
    "avg_minutes": 1.9,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 12,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5460,7 +5694,7 @@
    "minutes": 31.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5477,7 +5711,7 @@
    "minutes": 26.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 16,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5494,7 +5728,7 @@
    "minutes": 49.0,
    "avg_minutes": 2.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5511,7 +5745,7 @@
    "minutes": 57.0,
    "avg_minutes": 2.4,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 8,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5528,7 +5762,7 @@
    "minutes": 45.0,
    "avg_minutes": 2.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5545,7 +5779,7 @@
    "minutes": 64.0,
    "avg_minutes": 2.9,
    "wasted_minutes": 5.8,
-   "logs": 2,
+   "logs": 15,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5562,7 +5796,7 @@
    "minutes": 19.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 13,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5579,7 +5813,7 @@
    "minutes": 16.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 4,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5596,7 +5830,7 @@
    "minutes": 18.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 4,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5613,7 +5847,7 @@
    "minutes": 26.0,
    "avg_minutes": 1.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 4,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5632,7 +5866,7 @@
    "minutes": 36.0,
    "avg_minutes": 2.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 4,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5666,7 +5900,7 @@
    "minutes": 16.0,
    "avg_minutes": 1.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5683,7 +5917,7 @@
    "minutes": 13.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5700,7 +5934,7 @@
    "minutes": 84.0,
    "avg_minutes": 7.0,
    "wasted_minutes": 0.0,
-   "logs": 4,
+   "logs": 8,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5717,24 +5951,7 @@
    "minutes": 59.0,
    "avg_minutes": 4.9,
    "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "money-ready-snapshot",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q3",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 11,
-   "failure_pct": 20.0,
-   "minutes": 55.0,
-   "avg_minutes": 5.0,
-   "wasted_minutes": 11.0,
-   "logs": 2,
+   "logs": 6,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5751,7 +5968,7 @@
    "minutes": 11.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5768,7 +5985,7 @@
    "minutes": 20.0,
    "avg_minutes": 1.8,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5785,7 +6002,7 @@
    "minutes": 11.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 8,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5802,7 +6019,7 @@
    "minutes": 10.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5819,7 +6036,7 @@
    "minutes": 31.0,
    "avg_minutes": 3.4,
    "wasted_minutes": 10.3,
-   "logs": 3,
+   "logs": 4,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5836,7 +6053,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5853,7 +6070,7 @@
    "minutes": 16.0,
    "avg_minutes": 2.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5870,7 +6087,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5887,7 +6104,7 @@
    "minutes": 25.0,
    "avg_minutes": 3.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5904,7 +6121,7 @@
    "minutes": 16.0,
    "avg_minutes": 2.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5921,7 +6138,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5938,7 +6155,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5955,7 +6172,7 @@
    "minutes": 17.0,
    "avg_minutes": 2.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5972,7 +6189,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -5989,7 +6206,7 @@
    "minutes": 28.0,
    "avg_minutes": 3.5,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6006,7 +6223,7 @@
    "minutes": 15.0,
    "avg_minutes": 1.9,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6023,7 +6240,7 @@
    "minutes": 33.0,
    "avg_minutes": 4.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6040,7 +6257,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6057,7 +6274,7 @@
    "minutes": 18.0,
    "avg_minutes": 2.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 4,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6074,7 +6291,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6091,7 +6308,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6108,7 +6325,7 @@
    "minutes": 9.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6125,7 +6342,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6142,7 +6359,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6159,7 +6376,7 @@
    "minutes": 13.0,
    "avg_minutes": 1.6,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6176,7 +6393,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6193,7 +6410,7 @@
    "minutes": 155.0,
    "avg_minutes": 22.1,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 4,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6210,7 +6427,7 @@
    "minutes": 7.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6227,7 +6444,7 @@
    "minutes": 13.0,
    "avg_minutes": 1.9,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 4,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6244,7 +6461,7 @@
    "minutes": 16.0,
    "avg_minutes": 2.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 4,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6261,7 +6478,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.1,
    "wasted_minutes": 0.0,
-   "logs": 3,
+   "logs": 11,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6278,7 +6495,7 @@
    "minutes": 7.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6295,7 +6512,7 @@
    "minutes": 733.0,
    "avg_minutes": 122.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": true,
    "heavy": false,
@@ -6312,7 +6529,7 @@
    "minutes": 11.0,
    "avg_minutes": 1.8,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 4,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6329,7 +6546,7 @@
    "minutes": 8.0,
    "avg_minutes": 1.3,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6346,7 +6563,7 @@
    "minutes": 6.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 4,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6363,7 +6580,7 @@
    "minutes": 13.0,
    "avg_minutes": 2.2,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6380,24 +6597,7 @@
    "minutes": 6.0,
    "avg_minutes": 1.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "hc-parity",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q3",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 6,
-   "failure_pct": 60.0,
-   "minutes": 6.0,
-   "avg_minutes": 1.0,
-   "wasted_minutes": 3.6,
-   "logs": 2,
+   "logs": 3,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6414,7 +6614,7 @@
    "minutes": 12.0,
    "avg_minutes": 2.0,
    "wasted_minutes": 0.0,
-   "logs": 2,
+   "logs": 5,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
@@ -6642,40 +6842,6 @@
    "hits": {}
   },
   {
-   "slug": "daily-stock-refresh",
-   "event_type": "schedule",
-   "crons": 2,
-   "quadrant": "Q?",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 0,
-   "failure_pct": null,
-   "minutes": null,
-   "avg_minutes": null,
-   "wasted_minutes": null,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "track-quick-picks",
-   "event_type": "schedule",
-   "crons": 2,
-   "quadrant": "Q?",
-   "verdict": "PROVISIONAL_GREEN",
-   "runs": 0,
-   "failure_pct": null,
-   "minutes": null,
-   "avg_minutes": null,
-   "wasted_minutes": null,
-   "logs": 2,
-   "severity": "CLEAN_IN_WINDOW",
-   "long_run": false,
-   "heavy": false,
-   "hits": {}
-  },
-  {
    "slug": "weekly-stock-simulation",
    "event_type": "schedule",
    "crons": 1,
@@ -6686,44 +6852,10 @@
    "minutes": null,
    "avg_minutes": null,
    "wasted_minutes": null,
-   "logs": 4,
+   "logs": 5,
    "severity": "CLEAN_IN_WINDOW",
    "long_run": false,
    "heavy": false,
-   "hits": {}
-  },
-  {
-   "slug": "protected-path-guard",
-   "event_type": "pull_request",
-   "crons": 0,
-   "quadrant": "Q2",
-   "verdict": "RED",
-   "runs": 779,
-   "failure_pct": 4.33,
-   "minutes": 1102.0,
-   "avg_minutes": 1.4,
-   "wasted_minutes": 47.7,
-   "logs": 0,
-   "severity": "UNVERIFIED",
-   "long_run": false,
-   "heavy": true,
-   "hits": {}
-  },
-  {
-   "slug": "discord-bot",
-   "event_type": "schedule",
-   "crons": 1,
-   "quadrant": "Q4",
-   "verdict": "COST_DEFECT",
-   "runs": 33,
-   "failure_pct": 0.0,
-   "minutes": 11338.0,
-   "avg_minutes": 343.6,
-   "wasted_minutes": 0.0,
-   "logs": 0,
-   "severity": "UNVERIFIED",
-   "long_run": true,
-   "heavy": true,
    "hits": {}
   },
   {

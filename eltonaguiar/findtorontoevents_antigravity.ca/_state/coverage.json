@@ -1,6 +1,6 @@
 {
   "schema": "gha-coverage/v1",
-  "captured_at": "2026-12-09T01:15:00Z",
+  "captured_at": "2026-12-09T02:10:00Z",
   "repo": "eltonaguiar/findtorontoevents_antigravity.ca",
   "inventory": {
     "files_discovered": 442,
@@ -10,35 +10,58 @@
     "draft": 1,
     "note": "442 includes residue (.disabled/.retired/.draft). 421 is the active denominator."
   },
+  "live_actions": {
+    "workflows": 434,
+    "active": 422,
+    "disabled_manually": 12,
+    "missing_from_corpus": 15,
+    "dark_workflows": 11,
+    "github_managed_dynamic": 4,
+    "note": "11 live workflows have no YAML on main (branch-only or removed). 4 are GitHub-managed (copilot/dependabot/pages), not YAML."
+  },
   "total_workflows": 442,
   "by_category": {"scheduled": 341, "main": 36, "dispatch": 44, "residue": 21},
   "by_verdict": {"PROVISIONAL_GREEN": 418, "RED": 8, "COST_DEFECT": 7, "GREEN_VERIFIED": 2, "BY_DESIGN": 4, "SKIPPED": 2, "SILENT_FAILURE": 1},
   "evidence_captured": {
-    "log_files": 909,
-    "workflow_folders_with_logs": 414,
-    "run_folders": 442,
+    "log_files": 5839,
+    "workflow_folders_with_logs": 416,
+    "workflows_without_logs": 26,
     "run_json_files": 414,
     "job_json_files": 414,
     "pull_request_folders": 39,
     "workflow_yml": 442,
     "reviews_scaffold": 5,
-    "evidence_grade_reviews_on_main": 0,
-    "log_redactions_applied": 3093
+    "evidence_grade_reviews_on_main": 0
+  },
+  "no_log_reasons": {
+    "residue_disabled": 12,
+    "residue_retired": 5,
+    "residue_draft": 1,
+    "workflow_call_helpers": 3,
+    "manual_or_pr_only_no_run": 1,
+    "expired_run_404_410": 3,
+    "disabled_run_skipped": 1
   },
   "gaps": [
     "evidence-grade reviews on main: 0 (418 provisional-green are run conclusions, not reviews)",
-    "28 workflows have no retained log (3 latest runs returned 404/410; 25 have no run id)",
-    "expired logs (API 410) are unverified, not passing"
+    "11 dark workflows: live in Actions, no YAML on main (branch-only or API-created)",
+    "3 latest runs expired (404/410) — must re-run to verify",
+    "26 workflows have no retained log (18 residue, 3 helpers, others as listed)"
   ],
   "schedule_sweep": {
     "generated_at": "2026-12-09",
     "swept": 365,
-    "FAIL": 14,
-    "SUSPECT": 112,
-    "CONDITION": 66,
-    "CLEAN_IN_WINDOW": 165,
-    "UNVERIFIED": 8,
+    "FAIL": 19,
+    "SUSPECT": 137,
+    "CONDITION": 62,
+    "CLEAN_IN_WINDOW": 141,
+    "UNVERIFIED": 6,
     "report": "reports/schedule-sweep-2026-12-09.md"
   },
-  "note": "workflow.yml extracted for 442/442 (sha256 in meta.json.evidence.workflow_yml). Latest-run logs + run/job JSON collected for 414 (3 expired, 25 no run id). 3,093 secret literals redacted before write. Counts derived from INDEX.json + artifact tree; regenerate, do not hand-edit."
+  "reports": {
+    "coverage_gap": "reports/coverage-gap-analysis-2026-12-09.md",
+    "schedule_sweep": "reports/schedule-sweep-2026-12-09.md",
+    "yaml_extraction": "reports/workflow-yaml-extraction-2026-12-09.md"
+  },
+  "note": "workflow.yml extracted for 442/442. Logs: 5,839 files across 416 workflows (latest + recovered runs). Counts derived from INDEX.json + Actions API + artifact tree; regenerate, do not hand-edit."
 }
