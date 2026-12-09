@@ -168,17 +168,27 @@ jobs:
         # block that grows more than 10% fails too.
         run: python3 tools/check_inline_blocks.py
       - name: Self-test (the review counter must reject a stale evidence figure)
+        # The counter reads `git ls-files` (via tools/corpus_files.py), so the fixture must be a real
+        # repository and each mutation must be COMMITTED - an untracked file is deliberately ignored,
+        # because counting untracked content is the bug this shared helper exists to prevent.
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
           d="$tmp/eltonaguiar/findtorontoevents_antigravity.ca"
           mkdir -p "$d/WORKFLOWS/x/reviews" "$tmp/data"
           printf '# review\n- verdict: GREEN_VERIFIED\n- run 48274455543\n\n```\nsome cited log line\n```\n' > "$d/WORKFLOWS/x/reviews/x.md"
+          git -C "$tmp" init -q
+          git -C "$tmp" config user.email selftest@example.invalid
+          git -C "$tmp" config user.name selftest
+          git -C "$tmp" add -A
+          git -C "$tmp" commit -qm quoted
           python3 tools/count_reviews.py --write --root "$tmp"
           python3 tools/count_reviews.py --check --root "$tmp"
           printf '# review\n- verdict: GREEN_VERIFIED\n- run 48274455543\n' > "$d/WORKFLOWS/x/reviews/x.md"
+          git -C "$tmp" add -A
+          git -C "$tmp" commit -qm unquoted
           if python3 tools/count_reviews.py --check --root "$tmp"; then
-            echo "::error::review counter passed after the quoted log line was removed"
+            echo "::error::review counter passed after the quoted log line was removed and committed"
             exit 1
           fi
           echo "self-test OK: evidence figure change detected"
