@@ -1,13 +1,13 @@
 # eltonaguiar/findtorontoevents_antigravity.ca - workflow index
 
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
-Derived from `WORKFLOWS/*/meta.json` | 442 workflows | 8 shards
+Derived from `WORKFLOWS/*/meta.json` | 444 workflows | 8 shards
 
-Verdicts: BY_DESIGN=18, COST_DEFECT=3, GREEN_VERIFIED=354, NEVER_RAN=4, PROVISIONAL_GREEN=44, RED=5, SILENT_FAILURE=14
+Verdicts: BY_DESIGN=18, COST_DEFECT=3, GREEN_VERIFIED=354, NEVER_RAN=4, PROVISIONAL_GREEN=46, RED=5, SILENT_FAILURE=14
 
-Quadrants: Q1=5, Q2=108, Q3=15, Q4=251, Q?=63 - Q1 = failure>=10% and runs>=100 (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data
+Quadrants: Q1=5, Q2=108, Q3=15, Q4=251, Q?=65 - Q1 = failure>=10% and runs>=100 (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data
 
-Events: schedule=348, workflow_dispatch=52, pull_request=23, push=10, workflow_run=4, workflow_call=3, unknown=2
+Events: schedule=348, workflow_dispatch=52, pull_request=25, push=10, workflow_run=4, workflow_call=3, unknown=2
 
 Cost (usage export): **156,398 minutes**, **11,686 wasted on failures**, 378 workflows with cost data.
 
@@ -359,7 +359,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | PROVISIONAL_GREEN | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48050435286 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48157445404 | - |
 
-## main (36)
+## main (38)
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | claim |
 |---|---|---|---|---|---|---|---|---|
@@ -399,6 +399,8 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | pull_request | `validation-gates` | 4 | 371 | 0 | 48062514481 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `walkforward-gate` | 5 | 173 | 0 | 45750630635 | - |
 | PROVISIONAL_GREEN | Q4 | push | `deploy-fte-integrations` | 2 | 2 | 0 | 48164839486 | - |
+| PROVISIONAL_GREEN | Q? | pull_request | `prereg-denominator-guard` | 2 | - | - | 48224948025 | - |
+| PROVISIONAL_GREEN | Q? | pull_request | `workflow-pythonpath-guard` | 3 | - | - | 48225017371 | - |
 
 ## dispatch (44)
 

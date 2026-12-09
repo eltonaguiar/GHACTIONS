@@ -2,16 +2,15 @@
 
 Repo: `eltonaguiar/findtorontoevents_antigravity.ca`  
 Live workflows: **434**  
-Corpus entries: **442**  
-Dark ACTIVE (live, no corpus entry): **2**  
+Corpus entries: **444**  
+Dark ACTIVE (live, no corpus entry): **0**  
 Dark but disabled (parked): **9**  
 GitHub-managed dynamic (ignored): **4**  
 Corpus-only (residue/renamed): **23**
 
-## FAIL — active but no YAML in corpus
+## PASS
 
-- `.github/workflows/prereg-denominator-guard.yml`
-- `.github/workflows/workflow-pythonpath-guard.yml`
+Every active non-dynamic workflow has a corpus entry.
 
 ## Parked (disabled, no corpus entry — acceptable)
 
