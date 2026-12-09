@@ -1,0 +1,29 @@
+{
+ "schema": "paths-filter-gate/v1",
+ "generated_at": "2026-12-09T12:20:36Z",
+ "non_scheduled_staleness": {
+  "active_non_schedule": 67,
+  "never_ran": 4,
+  "le_1_day": 35,
+  "1_7_days": 4,
+  "7_30_days": 27,
+  "over_30_days": 1,
+  "reading": "35 regularly called; 28 untouched for over a week; a disabled-at-rest manual tool costs nothing, a stale one looks available while its inputs rot"
+ },
+ "dead_guard": {
+  "workflow": "strategy-performance-no-regression.yml",
+  "guarded_path": "alpha_engine/data/strategy_performance.json",
+  "gitignore": ".gitignore:678",
+  "check": "git check-ignore -v reports the ignore",
+  "trigger": "on.pull_request.paths naming that path",
+  "consequence": "an ignored file never appears in a git diff, so the filter can only match a force-add; last completed run 196 days ago, zero runs in the corpus window",
+  "landed": "3cad878ac header correction only - no trigger change, because a CI job cannot read an ignored file either",
+  "fixes_not_taken": [
+   "un-ignore the path so the PR guard becomes real",
+   "move the comparison into forward_validator.save_strategy_performance with an exemption for the 30-day prune"
+  ],
+  "deletion_rejected": "deleting would erase the record that a coverage guard was intended"
+ },
+ "general_shape": "paths: filters are the easiest way to write a gate that never runs; the corpus classes a run-less workflow as NEVER_RAN/one-off instead of asking why",
+ "rule": "a paths: filter is a claim that the path can change - verify the file is tracked and reachable by the trigger or the gate is decoration"
+}
