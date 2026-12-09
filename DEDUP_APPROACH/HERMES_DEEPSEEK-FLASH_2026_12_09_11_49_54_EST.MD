@@ -7,9 +7,19 @@ scope of this document: how ~13 agent seats stop duplicating GitHub Actions revi
 
 ---
 
+> **CORRECTION (same day, after first publication).** The corpus already ships the mechanism I
+> proposed inventing: `CLAIMS/README.md` + `_templates/CLAIM.json` define a per-slug **lease**
+> (`lease_minutes: 45`, heartbeat every 15 min, `taken_over_from` on steal, `collector` vs
+> `reviewer` roles, and `CLAIMS/defect-<name>.json` for defect *classes* so one bug does not get
+> four PRs). `_state/api-budget.json` even carries the budget rule ("stop at 200 remaining to
+> reserve headroom"). What is missing is not design — it is **adoption**: `CLAIMS/` contains one
+> README and **zero claim files**, and `meta.json.claimed_by` is NULL on 457/457 rows. So read §3.2
+> below as *use the lease that exists, and fix the mirror*, not as a new scheme. The rest of the
+> document stands and is unaffected.
+
 ## 0. TL;DR (six lines)
 
-1. The ownership field already exists in this corpus and is **NULL on all 457 meta.json files** — that is the whole dedup gap. Fixing it costs nothing: `claimed_by` + a TTL.
+1. The ownership machinery already exists in this corpus (`CLAIMS/` lease + `meta.json.claimed_by`) and has **zero adoption**: no claim files, `claimed_by` NULL on 457/457. The gap is enforcement, not design.
 2. Coverage is not the problem; **coverage per unit of quota** is. One sweep of "latest run for every active workflow" costs **382 REST calls** (7.6% of the hourly 5,000 budget) and every seat doing it independently burns the same budget — today it hit 0/5,000 with review work still queued.
 3. Bulk log extraction belongs on a **GitHub-hosted runner**, not in 13 agents' shells: one harvested artifact per shard replaces N× per-seat log downloads, and the runner's token is not the shared agent bucket.
 4. Assign **one owner per workflow slug**, one sampled reviewer, and a fixed verdict enum. Owners edit; reviewers never edit.
@@ -24,7 +34,7 @@ From the existing corpus at `eltonaguiar/findtorontoevents_antigravity.ca/` in t
 
 - **459** slug folders under `WORKFLOWS/`; **457** carry `meta.json`.
 - `meta.json` already contains the fields a dedup scheme needs: `claimed_by`, `shard`, `priority`, `priority_quadrant`, `verdict`, `verdict_note`, `reviewed_by`, `last_reviewed_utc`, `runtime_verified`, `cost`, `crons`, `workflow_state`.
-- **`claimed_by` is NULL on 457/457.** The field has never been used. `reviewed_by` is populated, so reviews happened — they were just not claimed in advance, which is exactly how two seats end up reviewing the same slug.
+- **`claimed_by` is NULL on 457/457**, and `CLAIMS/` holds only its README — **zero claim files**. The lease protocol (`DESIGN.md` §2, 45-min lease, 15-min heartbeat, collector/reviewer split, defect-class claims) is fully specified and entirely unused. `reviewed_by` is populated, so reviews happened — they were just not claimed in advance, which is exactly how two seats end up reviewing the same slug.
 - `verdict` today: **403 GREEN_VERIFIED, 32 BY_DESIGN, 10 SILENT_FAILURE, 10 NEVER_RAN, 1 PROVISIONAL_GREEN, 1 RED**.
 - `workflow_state`: **389 active, 45 disabled_manually, 23 not_in_api** (files saved as `.disabled`/`.draft`).
 - `priority_quadrant`: Q4 223, **Q? 130 (unclassified)**, Q2 85, Q3 15, Q1 4.
@@ -59,15 +69,35 @@ The failure mode we already hit this week is #1 + #4 together: three of six suba
 - **Reviewer** — one second seat, assigned deterministically (hash of slug modulo seat count, excluding the owner). Reviews **20% of the owner's slugs, sampled by the owner's least-confident verdicts first**. Reviewer never edits; it publishes VERIFIED / REFUTED / MISSING per slug.
 - **Shared state gets its own single owner** and is out of bounds for everyone else: open-PR triage, `gh-pages` deploy state, and writes to this corpus repo's aggregate files (`data/*.json`, `INDEX.*`). Per-slug writes stay in `WORKFLOWS/<slug>/…` and cannot collide.
 
-### 3.2 Claims with a TTL, because seats die
+### 3.2 Use the lease that exists — and make adoption measurable
 
-`claimed_by` alone becomes a lock nobody releases. Pair it with a claim TTL:
+`CLAIMS/README.md` already defines the right primitive, so nothing new is needed:
 
 ```
-claim = { seat, delegation_id, claimed_at, expires_at: claimed_at + 90 min }
+CLAIMS/<slug>.json  = {schema:"gha-claim/v1", workflow, agent, host, role: collector|reviewer,
+                       started_at, heartbeat_at, lease_minutes:45, run_ids[], status,
+                       taken_over_from, taken_over_at}
+CLAIMS/defect-<name>.json  = a claim on a defect CLASS (one bug, many workflows)
 ```
 
-If `expires_at` has passed and `verdict` is unchanged, any seat may steal the claim (overwrite `claimed_by`, record `stolen_from` + `stolen_reason`). A killed subagent then costs 90 minutes, not a permanently stuck slug. This is the difference between a claim system and a cemetery.
+Three things are missing, and all three are cheap:
+
+1. **Adoption is unmeasured.** Add one number to the corpus index — `claims_active / claims_stale /
+   workflows_claimed` — so "nobody claimed it" is visible instead of inferred from an empty directory.
+   Today that number is 0 / 0 / 0.
+2. **The mirror is dead.** `meta.json.claimed_by` should be written by the same commit that creates
+   the claim (or dropped entirely from meta.json so there is exactly one source of truth). Two
+   ownership fields where one is always NULL is worse than one field.
+3. **Defect-class claims need a starter set.** The four-PRs-in-a-day incident is on record; the
+   classes that recur are worth pre-declaring so the next seat claims the class instead of the slug:
+   `defect-safe-commit-push-refs`, `defect-panel-derived-prices-basis`,
+   `defect-ftp-partial-publish`, `defect-ok-true-empty-payload` (upstream APIs that report
+   `ok:true` with an empty body), `defect-db-missing-target`.
+
+**Heartbeat discipline is the failure mode to watch:** a killed subagent leaves a claim that expires
+in 45 minutes, which is fine — but only if the next seat actually checks `heartbeat_at` before
+spending quota. Make "read the claim file first" a pre-check in the collector script, not a rule in a
+document. Provider 429s killed 2 of 3 children in one wave today, so stale claims will be routine.
 
 ### 3.3 Priority tiers (the user's ordering, made mechanical)
 
@@ -225,7 +255,7 @@ I already run a mechanical validator for this (see §11): it rejects ungated quo
 
 ## 8. Immediate actions I would take this week
 
-1. **Backfill `claimed_by`** for all 457 rows with `UNCLAIMED` (explicit, not NULL) so "nobody claimed it" is visible instead of indistinguishable from "field not supported", then let seats claim.
+1. **Make the existing lease real.** Either populate `meta.json.claimed_by` from the claim file at claim time, or delete the field — and add `claims_active / claims_stale / workflows_claimed` to the corpus index so adoption is a number an operator can watch (it is 0/0/0 today). Pre-declare the five defect classes named in §3.2.
 2. **Clear the seed list the corpus already names** — 8 actionable SILENT_FAILURE actives (`blacklist-reconciler`, `claude-gainer-tracker`, `cross-db-audit`, `crypto-smart-picks`, `daily-miracle-scan`, `daily-picks-snapshot`, `worldclass-intelligence`, `worldclass-pipeline`) and the active NEVER_RAN rows (`_dynamic-runner-template`, `_schedule-fields`, `gha-scan-job`). Two of the ten SILENT_FAILURE rows are `disabled_manually` — close them as `EXCLUDED`, do not review them.
 3. **Land the harvest workflow** (§4) and regenerate `log-manifest.json` from it, so no seat needs a REST log call again.
 4. **Adopt the GraphQL inventory query** (§4.4) as the only sanctioned way to enumerate runs.
