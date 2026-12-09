@@ -381,3 +381,33 @@ kimi-feb172026-live (45 warn), live_spike_trading (56 warn), live_trading (31 wa
 
 ### Clean
 live-monitor-refresh, live_tracker, live_trading_canada, low-score-tracker, luxalgo-signals, macd-rsi-m048-shadow-daily, market_beating.
+
+---
+
+## Batch 13 (15) — 2026-12-09
+| workflow | avg | max | fails | cache | realerr | flags |
+|---|---|---|---|---|---|---|
+| master-picks-health | 0.7 | 0.8 | 7/10 | 0 | 0 | FLAKY(7) |
+| mega-mutation-tracker | 1.1 | 1.4 | 0/10 | 4 | 0 | GREEN |
+| meme-scanner | 0.8 | 1.1 | 0/10 | 0 | 0 | GREEN |
+| meme-scanner-v2 | 0.7 | 1.1 | 3/10 | 0 | 2 | FLAKY(3),REAL_ERR(2) |
+| mercury2-retrain | 15.3 | 25.8 | 1/10 | 0 | 1 | FLAKY(1),LONG(15.3m),NO_CACHE,REAL_ERR(1) |
+| mercury2-scan | 2.7 | 3.2 | 0/10 | 0 | 0 | GREEN |
+| meta-strategy | 1.8 | 3.1 | 0/10 | 4 | 0 | GREEN |
+| mirror-site | 28.8 | 41.5 | 0/10 | 6 | 0 | LONG(28.8m) |
+| missed-opportunity-scan | 0.9 | 1.1 | 0/10 | 0 | 0 | GREEN |
+| ml-battleground-f | 0.8 | 1.1 | 0/10 | 0 | 0 | GREEN |
+| ml-battleground-retrain | 1.5 | 1.8 | 3/10 | 9 | 0 | FLAKY(3) |
+| ml-feedback-loop | 1.5 | 6.7 | 0/10 | 0 | 0 | GREEN |
+| ml-feedback-retrain | 1.9 | 3.4 | 0/10 | 4 | 0 | GREEN |
+| ml-forward-test | 1.8 | 6.2 | 0/10 | 4 | 0 | GREEN |
+| ml-gatekeeper-train-ab | 3.3 | 8.6 | 0/10 | 0 | 0 | GREEN |
+
+### Real
+- master-picks-health: FLAKY 7/10 (latest success) — severe intermittent; duplicate-PYTHONPATH/lint family; investigate.
+- meme-scanner-v2: FLAKY 3/10, LATEST=failure, `##[error] data_freshness is not fresh - the scanner is not up` — liveness gate (PR #1838 area) still failing.
+- mercury2-retrain: 1/10, 15.3m no cache; `Rebase failed or timed out... trying merge` (push contention).
+- ml-battleground-retrain: FLAKY 3/10.
+
+### Perf
+- mirror-site: avg 28.8m (max 41.5m), cache present — long but cached.
