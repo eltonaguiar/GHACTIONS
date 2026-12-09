@@ -46,8 +46,11 @@ note described a run conclusion or an assumption instead of quoting a line.**
 
 ## Measured facts worth keeping
 
-- **Frequency:** `meme-scanner-v2` is the busiest at **176 expected runs/day**, of which GitHub delivered **98** in
-  24h (~56%). `tv-paper-tpsl-watchdog` and `crypto-winner-scan` were both cut today (48→24/day, 96→4/day+weekly).
+- **Frequency:** `meme-scanner-v2` is the busiest at **176 expected runs/day**, and GitHub delivered **151** in
+  24h (**156/day average = 89%**). *Corrected 21:05Z: this line said "98 in 24h (~56%)" — that was a `per_page=100`
+  page cap reported as a delivery count. Across all 346 scheduled workflows the crons ask **3,619 runs/day**; the top
+  20 ask 897/day and delivered 874/day = **97%**. Delivery is near-complete, so cutting cron frequency is a real lever,
+  not one that throttling swallows.* `tv-paper-tpsl-watchdog` and `crypto-winner-scan` were both cut today (48→24/day, 96→4/day+weekly).
 - **Waste:** the published 11,686 "wasted minutes" is **~4,945 (42%)** when measured rates replace the export's
   cancellation-inflated ones.
 - **`/audit` freshness at 20:47Z:** payload `generated_at 17:02:37Z` → **3h45m old**, because the 18:10 slot began
