@@ -85,6 +85,12 @@ def parse_on(text):
         if not line.strip():
             block.append("")
             continue
+        # 2026-12-09: a comment line is not a key. The block was ending on any column-0 line, so a
+        # comment placed between `on:` and `schedule:` made a scheduled workflow parse as having no
+        # triggers at all - which is exactly what happened to tv-paper-tpsl-watchdog after a note was
+        # inserted above its schedule. Comments are legal YAML anywhere inside a block.
+        if line.lstrip().startswith("#"):
+            continue
         # a top-level key ends the block
         if not line[0].isspace():
             break
