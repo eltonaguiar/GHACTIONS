@@ -60,3 +60,17 @@ jobs:
             exit 1
           fi
           echo "self-test OK: hidden-marker tree rejected"
+
+      - name: Verdict consistency (INDEX verdict vs the review document beside it)
+        # Why: on 2026-12-09 INDEX.json carried 11 GREEN_VERIFIED verdicts whose own review documents
+        # still said SILENT_FAILURE, and 7 of those documents record the post-merge side effect as
+        # pending ("[ ] verified post-merge validation run"). The page renders data/workflows.json,
+        # which still showed the defect verdicts, so the corpus's two surfaces disagreed and nothing
+        # failed: this validator checked corruption, not agreement between a verdict and its evidence.
+        #
+        # Both remediations are legitimate and this step deliberately does not pick one:
+        #   * promotion is real -> update the review to GREEN_VERIFIED and cite the proving run id;
+        #   * promotion is not  -> revert INDEX.json to the verdict its reviews support.
+        # A document that itself states GREEN_VERIFIED is not flagged, even when it quotes the earlier
+        # defect verdict, so a corrected review passes without special handling.
+        run: python3 tools/check_verdict_consistency.py
