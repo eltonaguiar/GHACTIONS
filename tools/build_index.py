@@ -39,6 +39,7 @@ def main():
             "category": m.get("category"), "shard": m.get("shard"),
             "triggers": m.get("triggers", []), "crons": m.get("crons", 0),
             "verdict": _honest_verdict(repo, m), "claimed_by": m.get("claimed_by"),
+            "workflow_state": m.get("workflow_state", "unknown"),
             "event_type": m.get("event_type"), "priority_quadrant": m.get("priority_quadrant"),
             "reviewed_at": m.get("reviewed_at"),
             "last_completed_run": m.get("last_completed_run"),

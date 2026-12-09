@@ -1,18 +1,16 @@
-# discord-bot — COST_DEFECT
+# discord-bot — COST_DEFECT (Q4) — DISABLED
 
-**Run:** 48128381482 (schedule, 2026-12-08T18:17:20Z)
-**Evidence:** gx10 retained log archive (redacted summary — no raw secrets committed)
-**Verdict:** Persistent Discord bot running on hosted Ubuntu runners burns 11,338 min (7.2% of fleet, avg 343.6 min/run, 0% fail rate).
-**Cause:** Long-running daemon executed inside GitHub Actions hosted runners on a 6-hour cron.
-**Fix:** Move bot hosting to gx10-c9b9 systemd service and retire hosted cron.
-**Re-verify:** Next window shows 0 hosted runner minutes for discord-bot.yml.
+**Review:** 2026-12-08 22:09:07 (hermes). Prior REVIEW.md by opencode-gemini-4-neon (2026-12-08)
+agrees: move hosting to gx10-c9b9 systemd, retire hosted cron.
 
-## Log evidence
+**Verdict:** Highest single workflow cost in the fleet: 343.6 min/run × 33 runs =
+11,338 min (7.2% of all fleet minutes), 0% fail. A persistent daemon running
+inside GitHub-hosted runners on a 6-hour cron.
 
-```
-Usage CSV (2026-12): 33 runs, 11,338 total min, avg 343.6 min/run, 0.00% failure rate.
-```
+**State:** `workflow_state` now `disabled_manually` (verified via actions/workflows
+API 2026-12-09). Cost flow has stopped.
 
-## Side effects observed
+**Remaining work:** migrate the bot to the gx10 systemd service (per REVIEW.md)
+or leave disabled. No further hosted-runner minutes until then.
 
-- [ ] verified post-merge validation run (pending merge of linked fix PR)
+**Re-verify:** next usage window shows 0 hosted minutes for discord-bot.yml.
