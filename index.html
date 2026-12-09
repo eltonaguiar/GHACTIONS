@@ -221,6 +221,16 @@
   <h3>Did we extract the logs for each job?</h3>
   <p><strong>Yes for 416/442.</strong> 5,839 gzip logs exist across 416 workflow folders (latest + recovered runs), plus <code>run_*.json</code> / <code>jobs_*.json</code> per collected run. Secret literals were redacted before write. The 26 without logs are explained in <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/coverage-gap-analysis-2026-12-09.md">the gap analysis</a> — 18 residue, 3 helpers, 3 expired runs, 1 disabled, 1 manual-only. None are a corpus filter miss.</p>
 
+  <h3>Audit pages — reviewed 2026-12-09</h3>
+  <p class="small">`/audit`, `/audit2`, `/audit3` all return 200 with live data. Full report: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/audit-pages-review-2026-12-09.md">audit-pages-review-2026-12-09.md</a>.</p>
+  <ul class="small">
+    <li><strong>/audit headline is +162.62% while the raw ledger is −1,979.83%</strong> (rolling-100 compounded vs additive sum; PF 0.89, expectancy −0.21). The basis is in the payload but not on the page — a labelling defect on a page built to prevent exactly this.</li>
+    <li><strong>Payload lag ≈ 49 min</strong> at capture — normal for a 3-hourly 63–125 min job, but the page should show payload age.</li>
+    <li><strong>Producer fails 27.27%</strong> (<code>audit-dashboard</code>: 76 runs, 532 timeout lines, 139 installs) — a failed deploy leaves the page stale.</li>
+    <li><strong>/audit2</strong> loads <code>audit2_forward.json</code> + <code>audit2_pods.json</code> + ledger/denominator at runtime; <strong>/audit3</strong> loads evidence (3.4 MB), ledger (665 KB) and forward book (26 KB). All present.</li>
+    <li><code>2hour_challenge</code> writes <code>REAL_CHALLENGE_RESULTS.json</code> that no page reads.</li>
+  </ul>
+
   <h3>Is anything genuinely missing from the inventory?</h3>
   <div class="note red">
     <strong>Yes — 11 "dark workflows".</strong> GitHub Actions lists 434 workflows; 11 have no YAML on <code>main</code>. They live on side branches (<code>ops/laptop-ssh</code>, <code>probe/queue-ab-20261208</code>, <code>fix/family-trials-binding</code>, <code>swarmmethodquality-v4</code>) or are not on any local branch at all (<code>db-secret-scan</code>, <code>ops-arm64-fleet-validation</code>, <code>workflow-pythonpath-guard</code>). They run green on a branch, so a reviewer of <code>main</code> never sees them. Details: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/coverage-gap-analysis-2026-12-09.md">coverage gap analysis</a> · <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/dark-workflows-code-review-2026-12-09.md">code review &amp; disposition</a> (2 keep, 8 delete, 2 disable) · <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/dark-workflows-lint.md">lint output</a>. Gate: <code>python tools/check_dark_workflows.py</code> exits <strong>1</strong> when any live workflow lacks a corpus entry.
