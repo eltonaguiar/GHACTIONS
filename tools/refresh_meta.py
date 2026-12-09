@@ -53,9 +53,16 @@ def fetch_workflows():
 
 
 def latest_run(workflow_id):
-    d = gh_json("repos/%s/actions/workflows/%s/runs?per_page=5" % (REPO, workflow_id))
+    """Newest completed run ON MAIN.
+
+    A branch run must never stand in for the live state: eq-forward-tracker's
+    "latest" stamp in the corpus came from fix/gha-scheduled-failures-20261208
+    and read as a failure of the scheduled workflow when main was fine.
+    """
+    d = gh_json("repos/%s/actions/workflows/%s/runs?branch=main&per_page=5"
+                % (REPO, workflow_id))
     for run in d.get("workflow_runs", []):
-        if run.get("status") == "completed":
+        if run.get("status") == "completed" and run.get("head_branch") == "main":
             return run
     return None
 
@@ -83,10 +90,14 @@ def main():
     if args.runs:
         for run in json.load(open(args.runs, encoding="utf-8")):
             wid = run.get("workflow_id")
-            if wid and wid not in runs_by_wf and run.get("status") == "completed":
+            if (wid and wid not in runs_by_wf and run.get("status") == "completed"
+                    and run.get("head_branch") == "main"):
                 runs_by_wf[wid] = run
 
-    payload = json.load(open(DATA, encoding="utf-8"))
+    raw = open(DATA, encoding="utf-8").read()
+    if "<<<<<<<" in raw or ">>>>>>>" in raw:
+        sys.exit("refusing to run: data/workflows.json has merge-conflict markers")
+    payload = json.loads(raw)
     rows = payload["workflows"]
     by_file = {r.get("file"): r for r in rows if r.get("file")}
 
@@ -121,17 +132,23 @@ def main():
             "branch": run.get("head_branch"),
         }
         prev = (row.get("last_completed_run") or {})
-        if prev.get("id") != stamp["id"] or prev.get("conclusion") != stamp["conclusion"]:
+        if (prev.get("id") != stamp["id"] or prev.get("conclusion") != stamp["conclusion"]
+                or (prev.get("branch") or "main") != "main"):
             row["last_completed_run"] = stamp
             updated += 1
         meta_path = os.path.join(CORPUS, row["slug"], "meta.json")
         if os.path.exists(meta_path):
             try:
-                meta = json.load(open(meta_path, encoding="utf-8"))
+                with open(meta_path, encoding="utf-8") as fh:
+                    meta = json.load(fh)          # refuse to rewrite a broken file
                 if meta.get("last_completed_run", {}).get("id") != stamp["id"]:
                     meta["last_completed_run"] = stamp
-                    json.dump(meta, open(meta_path, "w", encoding="utf-8", newline="\n"),
-                              indent=1, sort_keys=True)
+                    tmp = meta_path + ".tmp"
+                    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+                        json.dump(meta, fh, indent=1, sort_keys=True)
+                        fh.write("\n")
+                    os.replace(tmp, meta_path)    # atomic: no half-written meta
+                    json.load(open(meta_path, encoding="utf-8"))   # parses after write
             except (OSError, ValueError) as exc:
                 errors.append("meta %s: %s" % (row["slug"], exc))
 
