@@ -1,0 +1,66 @@
+{
+ "schema": "annotation-taxonomy/v1",
+ "generated_at": "2026-12-09T11:45:44Z",
+ "corpus": {
+  "archives": 618,
+  "runs_with_annotations": 131,
+  "annotation_lines": 396,
+  "distinct_shapes": 152
+ },
+ "top_shapes": [
+  {
+   "count": 46,
+   "workflows": 24,
+   "shape": "Token preflight bypassed (HTTP 403/429: API rate limit exceeded)"
+  },
+  {
+   "count": 41,
+   "workflows": 4,
+   "shape": "Pick N missing proof-protocol keys: pf/sharpe/n/wr/oos_pf"
+  },
+  {
+   "count": 27,
+   "workflows": 12,
+   "shape": "Process completed with exit code N (bare)"
+  },
+  {
+   "count": 9,
+   "workflows": 1,
+   "shape": "SCHEMA_DRIFT_ADDED (informational)"
+  },
+  {
+   "count": 4,
+   "workflows": 1,
+   "shape": "_stooq_history 404 / ALPHAVANTAGE_API_KEY not set"
+  },
+  {
+   "count": 3,
+   "workflows": 2,
+   "shape": "All premiumIndex endpoints failed"
+  },
+  {
+   "count": 3,
+   "workflows": 1,
+   "shape": "Lost connection to MySQL server during query"
+  }
+ ],
+ "root_cause": {
+  "script": ".github/scripts/safe_push.sh",
+  "line": "L87-90 (pre-fix)",
+  "mechanism": "preflight validated the token with GET /repos/{repo}, which costs 1 core quota unit - so it spent the scarce resource to ask whether the scarce resource existed; on exhaustion the 403 matched the RATELIMIT classifier and every pushing workflow warned",
+  "evidence": "48279386688_skyrocket-detector.zip / 0_scan.txt:928 - warning appears immediately before a push that succeeded"
+ },
+ "landed": {
+  "commit": "4ca9d3e8c7",
+  "change": "probe GET /rate_limit (not counted against the limit) first; remaining==0 -> ::notice + skip /repos; remaining>0 -> unchanged validation",
+  "verified": [
+   "bash -n clean",
+   "counter: 0 / 4271 / empty with no crash on exhausted/healthy/missing-core/null/non-JSON",
+   "branches: quota0->skip, healthy200->validated, healthy401->fail-fast, unknown200->validated",
+   "live on main at 28165 B"
+  ]
+ },
+ "not_fixed": "the shared PAT is still drained by concurrent agents; this de-noises the estate and stops the preflight spending the last units, it does not create quota",
+ "second_cluster": "41 proof-protocol completeness lines - picks emitted without pf/sharpe/n/wr/oos_pf cannot be graded, only counted",
+ "rule": "a check that consumes the resource it checks reports the resource's absence as its own failure"
+}
