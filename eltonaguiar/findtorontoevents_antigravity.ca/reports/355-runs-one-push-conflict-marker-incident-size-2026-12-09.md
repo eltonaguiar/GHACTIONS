@@ -50,3 +50,19 @@ Concretely, from the data already collected:
 
 ## For the branch owner
 `fix/ml-retrain-requirements-pin` is ahead 12 / behind 100 and its workflows directory is corrupt. It needs `git checkout origin/main -- .github/workflows/` (or a rebase with the markers resolved) before another push, otherwise the next push buys another 355 runs and another 355 phantom failures.
+
+
+## Precision correction (same cycle, from the full 355-row set)
+Two figures in the body above came from a 100-row page and are slightly off for the full set:
+
+| figure | in body | full 355 rows |
+|---|---|---|
+| mean duration | 0.009 min | **0.0025 min** (0.15 s) |
+| under 0.1 min | "99 of 100 sampled" | **354 of 355** |
+
+One run took **0.90 min** — `.github/workflows/prereg-denominator-guard.yml` — the only one that got far enough to
+be measured rather than failing at queue time. Median is 0.0000 min.
+
+The full machine-readable set, with per-run durations and a 10-run jobs=0 verification, is at
+`data/phantom-runs-2026-12-09.json` (355 rows, 113,917 B): subtract those ids from any per-workflow fail% for
+2026-12-09.
