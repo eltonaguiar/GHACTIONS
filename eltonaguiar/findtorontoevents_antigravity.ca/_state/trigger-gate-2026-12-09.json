@@ -1,0 +1,80 @@
+{
+ "schema": "trigger-consistency-gate/v1",
+ "generated_at": "2026-12-09T12:59:49Z",
+ "finding": {
+  "workflow": "ci-tests",
+  "cost_minutes": 14106,
+  "failure_pct": 60.73,
+  "wasted_minutes": 8566.6,
+  "recorded": {
+   "triggers": [
+    "pull_request",
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": 0
+  },
+  "actual": {
+   "yaml_cron": "17 */4 * * *",
+   "triggers": [
+    "pull_request",
+    "push",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": 1
+  },
+  "impact": "the largest cost item in the corpus was counted as non-scheduled; every non-scheduled count included it"
+ },
+ "root_cause": "build_index.py:40 copies triggers/crons from meta.json instead of parsing YAML; nothing compared the two",
+ "gate": {
+  "tool": "tools/check_trigger_consistency.py",
+  "scope": "444 rows, 0 skipped",
+  "wired_in": "validate-corpus.yml with a negative self-test",
+  "traps_handled": [
+   "'on': quoted key (31 files) - YAML 1.1 makes bare on a boolean",
+   "commented-out crons inflate the count"
+  ],
+  "hypothesis_rejected": "quoted key was NOT the collector blind spot - 23 of 24 quoted-key workflows have correct crons"
+ },
+ "my_mistakes": [
+  {
+   "what": "regenerated INDEX.json via build_index.py to fix one field",
+   "effect": "rebuilt every verdict from metas (10 beyond the peer's)"
+  },
+  {
+   "what": "wrote data/workflows.json as a bare list",
+   "effect": "dropped schema/counts/verdicts/quadrants/event_types/cost_totals; page data malformed; gate died with TypeError",
+   "shipped_in": "27e7463d",
+   "repaired_in": "dc02ca20"
+  }
+ ],
+ "pre_existing_red": {
+  "commit": "4602e451",
+  "what": "whole fleet v3",
+  "drift_slugs": 48,
+  "new_promotions": 13,
+  "consequence": "the two steps added in 5ee08503 were SKIPPED, not run - a failing earlier step means a later gate never executes"
+ },
+ "remediation": {
+  "drift": "48 -> 0 (workflows.json rebuilt from INDEX.json by copying the whole document, key parity verified)",
+  "promotions": "13 baselined with a stated reason; NOT resolved - rewriting 13 peer reviews or reverting 13 peer verdicts is the fleet reviewer's call"
+ },
+ "evidence": {
+  "ci_run": 48307350628,
+  "sha": "dc02ca20",
+  "conclusion": "success",
+  "all_steps_executed": true,
+  "local": {
+   "verdict_gate": "443 cross-checked / 24 baselined / 0 new / 444 compared / 0 drifted",
+   "trigger_gate": "444 compared / 0 mismatched / 0 skipped",
+   "validate_corpus": "1793 files / 0 invalid / 0 conflict markers"
+  }
+ },
+ "rules": [
+  "a green job is not a green step - check the step RAN; skipped reads as not failed",
+  "do not regenerate a whole derived artifact to fix one field",
+  "a file's shape is part of its contract - verify the top-level type before overwriting",
+  "a record that disagrees with the file beside it is worse than a missing record"
+ ]
+}
