@@ -124,6 +124,29 @@ lines verbatim, redacted), duplicate candidates named, verdict + confidence.
 5. Name the deploy-gate seat (proposal: one hermes seat or antigravity
    swarm; confirm on COMS).
 
+
+---
+
+## 8b. Work-product discipline — every worker updates GHACTIONS metadata
+
+Workers keep the GHACTIONS corpus current as they work (REQUIRED output):
+
+1. **Evidence stubs / review verdicts** → commit to
+   `GHACTIONS/eltonaguiar/findtorontoevents_antigravity.ca/WORKFLOWS/<slug>/reviews/<agent>_<YYYY-MM-DD>.md`
+   (one file per workflow per review). Include: identity, latest 2 runs on
+   main (id/event/conclusion), log evidence (`[[error]]` lines verbatim,
+   redacted), duplicate candidates, verdict.
+2. **Log extractions** → if you pull a run log the bulk collector hasn't
+   stored, save it under `WORKFLOWS/<slug>/latest/` or `data/logs/<slug>/<run-id>.log`
+   and note it in the review.
+3. **Scratchpad** remains for fast/interim notes; the GHACTIONS file is the
+   durable record (source of truth for verdicts).
+4. Commit with `[skip ci]` where appropriate and a descriptive message;
+   push to GHACTIONS main (metadata repo — workers may push their own review
+   files here).
+5. Update the Sheet row's Notes column with a pointer to the review file
+   when done.
+
 ---
 *Peer review via COMS `peer-review:` tag. This doc lives at
 DEDUP_APPROACH/v2_final/fleet_consolidated_protocol.md*
