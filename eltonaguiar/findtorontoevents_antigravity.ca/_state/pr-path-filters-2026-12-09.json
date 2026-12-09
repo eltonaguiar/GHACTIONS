@@ -1,0 +1,50 @@
+{
+ "schema": "pr-path-filters/v1",
+ "generated_at": "2026-12-09T10:21:22Z",
+ "question": "of the 26 auto-triggered, regularly-called non-schedule workflows, which fire on every PR regardless of the diff, and can that be narrowed?",
+ "method": "parsed each workflow's `on:` block; distinguished a key that is absent from one present with a null value (a bare `pull_request:` means all branches, no path filter)",
+ "landed": {
+  "commit": "15a1c61e2d88",
+  "workflows": [
+   "schedule-guard-gate.yml",
+   "conflict-marker-check.yml"
+  ],
+  "change": "mirrored each workflow's own push `paths:` into its bare `pull_request:`",
+  "why_safe": [
+   "schedule-guard-gate lints schedule guards over workflow files plus 3 named scripts/tests - a diff touching none of them cannot change the verdict",
+   "conflict-marker-check greps exactly the extensions its push filter already names, including the !docs/** negation and *.json (which stays for the reason its header records)",
+   "grep over tests/, tools/tests/ and scripts/: no test pins either workflow's triggers; the single reference in scripts/gha_workflow_audit.py is a comment",
+   "the active 'protect main' ruleset requires no status checks, so a skipped run cannot block a merge"
+  ],
+  "expected_effect": "schedule-guard-gate 248 runs/528 min and conflict-marker-check 733 runs/753 min were overwhelmingly PR-triggered (the latter's own note: 99 of the last 100 runs were pull_request)"
+ },
+ "still_unfiltered": [
+  {
+   "workflow": "ci",
+   "minutes": 2029,
+   "runs": 895,
+   "detail": "push on its branches with no path filter; it validates all tracked .py syntax, all workflow .yml, JS syntax and audit_dashboard/data/*.json. Narrowing needs a per-run breakdown of which check drove each run - blocked on quota"
+  },
+  {
+   "workflow": "protected-path-guard",
+   "minutes": 1102,
+   "runs": 779,
+   "detail": "deliberately unfiltered on push and PR: stale trees delete protected files through the merge diff (2026-12-05 incident). Leave alone."
+  },
+  {
+   "workflow": "tribunal-runtime-gate",
+   "minutes": 743,
+   "runs": 706,
+   "detail": "does not read the PR diff at all - it downloads the LIVE payload from findtorontoevents.ca and asserts tribunal sleeves exist. A gate whose verdict no PR can influence cannot inform a merge. PROPOSE schedule or push-to-main only; not landed (removing a gate is a policy decision)."
+  }
+ ],
+ "two_traps": [
+  "The corpus YAML at WORKFLOWS/*/latest/workflow.yml is a snapshot. Classifying from it said no-stale-db-passwords still had an unfiltered PR side, but commit 0b768be25dfe had already fixed it - the snapshot predates the fix. Always classify against main.",
+  "raw.githubusercontent.com served a stale 1,772 B copy of schedule-guard-gate.yml for minutes after the commit landed, including with a cache-busting query param. `git show origin/main:<path>` showed the new content and `git merge-base --is-ancestor` confirmed the commit. Verify a landing with git, never with the CDN."
+ ],
+ "quota": {
+  "state": "0/5000 at 10:18Z",
+  "effect": "issue #1551 update and the copy-trader validation are queued; everything this cycle except the workflow edit itself was done with zero API (sparse git clone + raw https)"
+ },
+ "new_capability": "a sparse clone at scratch/fte_edit (blob:none, depth 1, windows/tests/scripts materialised on demand) edits and pushes workflows with no REST calls. Push races lose to the repo's ~11 min cadence, so the landing is fetch+rebase+push in a tight loop until accepted."
+}
