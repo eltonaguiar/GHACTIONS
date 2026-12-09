@@ -1,28 +1,16 @@
 # Dark-workflow lint — Actions vs corpus
 
 Repo: `eltonaguiar/findtorontoevents_antigravity.ca`  
-Live workflows: **434**  
-Corpus entries: **444**  
+Live workflows: **435**  
+Corpus entries: **455**  
 Dark ACTIVE (live, no corpus entry): **0**  
-Dark but disabled (parked): **9**  
+Dark but disabled (parked): **0**  
 GitHub-managed dynamic (ignored): **4**  
-Corpus-only (residue/renamed): **23**
+Corpus-only (residue/renamed): **24**
 
 ## PASS
 
 Every active non-dynamic workflow has a corpus entry.
-
-## Parked (disabled, no corpus entry — acceptable)
-
-- `.github/workflows/db-secret-scan.yml`
-- `.github/workflows/mermaid-test-deploy.yml`
-- `.github/workflows/ops-arm64-fleet-validation.yml`
-- `.github/workflows/ops-laptop-ssh-setup.yml`
-- `.github/workflows/ops-laptop-ssh-tunnel.yml`
-- `.github/workflows/ops-laptop-wsl-addkey.yml`
-- `.github/workflows/ops-laptop-wsl-probe.yml`
-- `.github/workflows/queue-probe-max.yml`
-- `.github/workflows/queue-probe-single.yml`
 
 ## Ignored (not YAML)
 

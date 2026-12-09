@@ -1,15 +1,15 @@
 # eltonaguiar/findtorontoevents_antigravity.ca - workflow index
 
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
-Derived from `WORKFLOWS/*/meta.json` | 457 workflows | 9 shards
+Derived from `WORKFLOWS/*/meta.json` | 458 workflows | 9 shards
 
-Verdicts: BY_DESIGN=32, GREEN_VERIFIED=402, NEVER_RAN=10, PROVISIONAL_GREEN=2, RED=1, SILENT_FAILURE=10
+Verdicts: BY_DESIGN=35, GREEN_VERIFIED=405, NEVER_RAN=9, PROVISIONAL_GREEN=2, RED=1, SILENT_FAILURE=6
 
-Final states: ACTIVE_WORK=86, COST_ONLY=2, ONE_OFF_ARCHIVE=30, STABLE=339 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=84, COST_ONLY=2, ONE_OFF_ARCHIVE=30, STABLE=342 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
-Quadrants: Q1=4, Q2=85, Q3=15, Q4=223, Q?=130 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
+Quadrants: Q1=4, Q2=85, Q3=15, Q4=223, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
-Events: schedule=349, workflow_dispatch=52, pull_request=24, unknown=15, push=10, workflow_run=4, workflow_call=3
+Events: schedule=349, workflow_dispatch=53, pull_request=24, unknown=15, push=10, workflow_run=4, workflow_call=3
 
 Cost (usage export): **156,398 minutes**, **11,686 wasted on failures**, 378 workflows with cost data.
 
@@ -22,11 +22,9 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `blacklist-reconciler` | 1 | 17 | 0 | 48228893278 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `claude-gainer-tracker` | 4 | 155 | 0 | 48309772019 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48285387294 | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q4 | schedule | `crypto-smart-picks` | 1 | 134 | 0 | 48327664655 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `daily-miracle-scan` | 4 | 6 | 0 | 48336173301 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `daily-picks-snapshot` | 0 | 7 | 0 | 48342512073 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48292246878 | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48157445404 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48301182003 | COST_ONLY | - | - |
 | BY_DESIGN | Q4 | schedule | `discord-bot` | 7 | 11,338 | 0 | 48197059481 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |
@@ -121,6 +119,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `cross-aggregator` | 2 | 1,344 | 0 | 48338290985 | STABLE | 48338290985 | - |
 | GREEN_VERIFIED | Q2 | schedule | `crypto-ml-tracker` | 0 | 311 | 0 | 48342177165 | STABLE | 48342177165 | - |
 | GREEN_VERIFIED | Q4 | schedule | `crypto-ohlcv-refresh` | 7 | 360 | 0 | 48306862824 | STABLE | 48306862824 | - |
+| GREEN_VERIFIED | Q4 | schedule | `crypto-smart-picks` | 1 | 134 | 0 | 48327664655 | STABLE | 48327664655 | - |
 | GREEN_VERIFIED | Q4 | schedule | `crypto-test-portfolios` | 2 | 398 | 0 | 48303881044 | STABLE | 48303881044 | - |
 | GREEN_VERIFIED | Q4 | schedule | `crypto-winner-scan` | 3 | 33 | 0 | 48300955475 | STABLE | 48300955475 | - |
 | GREEN_VERIFIED | Q4 | schedule | `daily-feed-summary` | 3 | 96 | 0 | 48321510369 | STABLE | 48321510369 | - |
@@ -359,13 +358,13 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | schedule | `weekly_score_quartile_spread` | 5 | 2 | 0 | 47846940429 | STABLE | 47846940429 | - |
 | GREEN_VERIFIED | Q4 | schedule | `what-worked-insights` | 1 | 53 | 0 | 48306398713 | STABLE | 48306398713 | - |
 | GREEN_VERIFIED | Q2 | schedule | `winner-pattern-scanner` | 5 | 777 | 0 | 48342118378 | STABLE | 48342118378 | - |
+| GREEN_VERIFIED | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48157445404 | STABLE | 48157445404 | - |
 | PROVISIONAL_GREEN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
 
 ## main (42)
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RED | Q? | push | `torontoevent-deploy-live-monitor` | 0 | 2 | 0 | 48317578356 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | unknown | `copilot` | None | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | unknown | `dependabot-updates` | None | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | unknown | `pages-build-deployment` | None | - | - | - | ACTIVE_WORK | - | - |
@@ -402,23 +401,25 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | pull_request | `sports-smoke-and-e2e` | 3 | - | - | 43774227781 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | pull_request | `strategy-performance-no-regression` | 6 | - | - | 48265950286 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q4 | workflow_run | `torontoevent-deploy-competition` | 3 | 408 | 0 | 48324551219 | STABLE | 48324551219 | - |
+| GREEN_VERIFIED | Q? | push | `torontoevent-deploy-live-monitor` | 0 | 2 | 0 | 48317578356 | STABLE | 48317578356 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `tribunal-runtime-gate` | 5 | 743 | 0 | 45758285417 | STABLE | 45758285417 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `ueps_smoke_tests` | 1 | 36 | 0 | 45783534142 | STABLE | 45783534142 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `validation-gates` | 4 | 371 | 0 | 48321305102 | STABLE | 48321305102 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `walkforward-gate` | 5 | 173 | 0 | 45750630635 | STABLE | 45750630635 | - |
 | PROVISIONAL_GREEN | Q? | pull_request | `workflow-pythonpath-guard` | 3 | - | - | 48324911029 | ACTIVE_WORK | - | - |
 
-## dispatch (44)
+## dispatch (45)
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| SILENT_FAILURE | Q? | workflow_dispatch | `battleground-mass-backtest` | 4 | - | - | 45782875832 | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q? | workflow_dispatch | `battleground-mass-backtest-part2` | 1 | - | - | 45782869582 | ACTIVE_WORK | - | - |
+| RED | Q? | workflow_dispatch | `deploy-php-snapshot` | 0 | - | - | 48330703533 | ACTIVE_WORK | - | - |
 | NEVER_RAN | Q? | workflow_call | `_dynamic-runner-template` | 4 | - | - | 48266133011 | ACTIVE_WORK | - | - |
 | NEVER_RAN | Q? | workflow_call | `_schedule-fields` | 5 | - | - | - | ACTIVE_WORK | - | - |
 | NEVER_RAN | Q? | workflow_call | `gha-scan-job` | 0 | - | - | 48266407905 | ACTIVE_WORK | - | - |
-| NEVER_RAN | Q? | workflow_dispatch | `resolver-step7-apply` | 3 | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q3 | workflow_dispatch | `wsl-runner-manager` | 2 | 6 | 4 | 48165216814 | STABLE | 48165216814 | - |
+| BY_DESIGN | Q? | workflow_dispatch | `battleground-mass-backtest` | 4 | - | - | 45782875832 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `battleground-mass-backtest-part2` | 1 | - | - | 45782869582 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `resolver-step7-apply` | 3 | - | - | - | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q3 | workflow_dispatch | `clear-channel-command` | 1 | 6 | 3 | 48174926668 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ai-leaderboard-refresh` | 7 | - | - | 45782798864 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `closed-picks-command` | 2 | - | - | 45875901667 | ACTIVE_WORK | - | - |

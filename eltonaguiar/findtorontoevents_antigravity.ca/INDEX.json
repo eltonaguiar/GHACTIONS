@@ -5,27 +5,27 @@
  "derived_from": "WORKFLOWS/*/meta.json",
  "counts": {
   "scheduled": 341,
-  "dispatch": 44,
+  "dispatch": 45,
   "residue": 30,
   "main": 42
  },
  "verdicts": {
-  "BY_DESIGN": 32,
-  "NEVER_RAN": 10,
-  "GREEN_VERIFIED": 402,
+  "BY_DESIGN": 35,
+  "NEVER_RAN": 9,
+  "GREEN_VERIFIED": 405,
   "PROVISIONAL_GREEN": 2,
-  "SILENT_FAILURE": 10,
+  "SILENT_FAILURE": 6,
   "RED": 1
  },
  "final_states": {
   "COST_ONLY": 2,
-  "ACTIVE_WORK": 86,
-  "STABLE": 339,
+  "ACTIVE_WORK": 84,
+  "STABLE": 342,
   "ONE_OFF_ARCHIVE": 30
  },
  "quadrants": {
   "Q4": 223,
-  "Q?": 130,
+  "Q?": 131,
   "Q2": 85,
   "Q3": 15,
   "Q1": 4
@@ -33,7 +33,7 @@
  "event_types": {
   "schedule": 349,
   "workflow_call": 3,
-  "workflow_dispatch": 52,
+  "workflow_dispatch": 53,
   "pull_request": 24,
   "push": 10,
   "unknown": 15,
@@ -2322,7 +2322,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "BY_DESIGN",
    "claimed_by": null,
    "workflow_state": "disabled_manually",
    "event_type": "workflow_dispatch",
@@ -2346,9 +2346,9 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "green run but results never persist: sweep JSON 404 on main (gitignored staging, git add masked || true); run 45782875832 'Passed 130/869' but no commit",
+   "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "green run but results never persist: sweep JSON 404 on main (gitignored staging, git add masked || true); run 45782875832 'Passed 130/869' but no commit"
+   "verdict_note": "disabled_manually, no cron on main; last run 45782875832 was a manual dispatch on 2026-11-26 (not today). Recorded defect for anyone re-enabling: the commit step stages a gitignored path (incubator/backtest_results/**/*.json) and prints 'No changes to commit' as normal output, so the sweep is discarded. Fix first: git add -f, or upload-artifact."
   },
   {
    "slug": "battleground-mass-backtest-part2",
@@ -2360,7 +2360,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "BY_DESIGN",
    "claimed_by": null,
    "workflow_state": "disabled_manually",
    "event_type": "workflow_dispatch",
@@ -2384,9 +2384,9 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "gh jobs: mass-backtest-babies=success, steps_failed=0 gh log 2610 lines, ##[error]=0 exit-fail=0 traceback=0 gh full log 2610 lines (tracker local log truncated to 8 lines): [20/220] baby_strategies/backtest_vpcr ERROR: Import error: No module named 'yfinance' (log:340; also :2207,:2208 yfinance, :2",
+   "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "gh jobs: mass-backtest-babies=success, steps_failed=0 gh log 2610 lines, ##[error]=0 exit-fail=0 traceback=0 gh full log 2610 lines (tracker local log truncated to 8 lines): [20/220] baby_strategies/backtest_vpcr ERROR: Import error: No module named 'yfinance' (log:340; also :2207,:2208 yfinance, :2"
+   "verdict_note": "disabled_manually, no cron on main; last run 45782869582 was a manual dispatch on 2026-11-26. It does persist - its push landed 4b61384cb with 144 baby_strategies/*.meta.json files (228 such files exist on main). The prior SILENT_FAILURE label rested on a note that only said 'job succeeded, 0 errors', which is not a defect."
   },
   {
    "slug": "battleground-mass-backtest-part2-2",
@@ -2597,7 +2597,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "all 5 green runs print KILL_CONFIRMED 0/RESURRECTION 0/MUTATE 0, committed blacklist_reconciliation.json rows all null live metrics; cross-check never runs",
+   "feature_disabled_note": "green on main but inert: 'NO_LIVE_DATA: 27' of 27 entries, all three outcomes 0, elapsed 0.14s (run 48228893278). The two 10:44/09:01 failures are startup failures with 0 jobs on branch fix/forward-trackers-20261209 (conflict markers), not this workflow's defect.",
    "cost": {
     "minutes": 17.0,
     "runs": 8,
@@ -2605,7 +2605,7 @@
     "avg_minutes_per_run": 2.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "all 5 green runs print KILL_CONFIRMED 0/RESURRECTION 0/MUTATE 0, committed blacklist_reconciliation.json rows all null live metrics; cross-check never runs"
+   "verdict_note": "green on main but inert: 'NO_LIVE_DATA: 27' of 27 entries, all three outcomes 0, elapsed 0.14s (run 48228893278). The two 10:44/09:01 failures are startup failures with 0 jobs on branch fix/forward-trackers-20261209 (conflict markers), not this workflow's defect."
   },
   {
    "slug": "bond-agent",
@@ -3985,7 +3985,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "green runs log 'WARNING No strategy column' matched=0 orphaned_live=1065; audit JSON 404 on main (artifact only)",
+   "feature_disabled_note": "green run but a large inconsistency is only reported: 'Orphaned live strategies: 668' at INFO, exit 0 (run 48285387294, 2026-12-09T10:51Z). The earlier mechanism ('WARNING No strategy column' matched=0) is fixed and no longer occurs.",
    "cost": {
     "minutes": 10.0,
     "runs": 10,
@@ -3993,7 +3993,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "green runs log 'WARNING No strategy column' matched=0 orphaned_live=1065; audit JSON 404 on main (artifact only)"
+   "verdict_note": "green run but a large inconsistency is only reported: 'Orphaned live strategies: 668' at INFO, exit 0 (run 48285387294, 2026-12-09T10:51Z). The earlier mechanism ('WARNING No strategy column' matched=0) is fixed and no longer occurs."
   },
   {
    "slug": "crypto-intraday-sim",
@@ -4141,7 +4141,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -4163,9 +4163,9 @@
     "at": "2026-12-09T14:46:17Z",
     "branch": "main"
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "green runs log 'coingecko_adv_fetcher requests not installed - skip' Wrote 0 symbols; liquidity gate runs on empty cache",
+   "final_state": "STABLE",
+   "last_verified_run_id": 48327664655,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 134.0,
     "runs": 97,
@@ -4173,7 +4173,7 @@
     "avg_minutes_per_run": 1.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "green runs log 'coingecko_adv_fetcher requests not installed - skip' Wrote 0 symbols; liquidity gate runs on empty cache"
+   "verdict_note": "re-read 48377389706 (2026-12-09T18:44Z, main, success): fetches top 500 coins, scans 12, emits 1 signal (LONG RENDERUSDT copy_hl_NMTD_25M conf 0.81), saves picks, commits 0c6ac5ab and pushes 7380dffee..1fd350480. hub-vintage-guard OK. No ::error, no masked step. Caveat: 500 fetched vs 12 scanned is unexplained in the log."
   },
   {
    "slug": "crypto-test-portfolios",
@@ -4390,7 +4390,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "all green runs print 0 picks across crypto/forex/stock & 0 high-conviction; 4 steps continue-on-error with || true",
+   "feature_disabled_note": "green runs: picks exist (33 crypto / 18 stock / 51 total, 28 high-conviction) but the outcome side is dead - 'Wins (7d): 0', '30d: 0 trades, 0% WR', '0 winning trades (7d)' on run 48342512073. The earlier '0 picks' mechanism no longer applies.",
    "cost": {
     "minutes": 7.0,
     "runs": 7,
@@ -4398,7 +4398,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "all green runs print 0 picks across crypto/forex/stock & 0 high-conviction; 4 steps continue-on-error with || true"
+   "verdict_note": "green runs: picks exist (33 crypto / 18 stock / 51 total, 28 high-conviction) but the outcome side is dead - 'Wins (7d): 0', '30d: 0 trades, 0% WR', '0 winning trades (7d)' on run 48342512073. The earlier '0 picks' mechanism no longer applies."
   },
   {
    "slug": "daily-prices-yf-refresh",
@@ -5958,6 +5958,35 @@
    "feature_disabled_note": "residue/disabled corpus file (category='residue' or non-yml file state); not an active workflow",
    "cost": null,
    "verdict_note": "file=deploy-pages.yml.disabled not a GitHub workflow file File .yml.disabled, never in sample."
+  },
+  {
+   "slug": "deploy-php-snapshot",
+   "file": "deploy-php-snapshot.yml",
+   "path": ".github/workflows/deploy-php-snapshot.yml",
+   "category": "dispatch",
+   "shard": 0,
+   "triggers": [
+    "workflow_dispatch"
+   ],
+   "crons": 0,
+   "verdict": "RED",
+   "claimed_by": null,
+   "workflow_state": "active",
+   "event_type": "workflow_dispatch",
+   "priority_quadrant": "Q?",
+   "priority": null,
+   "reviewed_at": "2026-12-09",
+   "last_completed_run": {
+    "id": 48330703533,
+    "conclusion": "failure",
+    "at": "2026-12-09T14:59:51Z",
+    "branch": "main"
+   },
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "new corpus entry - this workflow was the one 'dark' workflow the gate reported (live in Actions, no corpus row). Latest run 48330703533 (2026-12-09T14:59:51Z, dispatch, main) FAILED at step 'Refuse credentials and lint every file' with '::error::refusing to deploy deployed_snapshot/findstocks2_global/api/db_config2.sample.php - configuration stays on the host'. The run one minute earlier (48330485169, 14:58:46Z) succeeded, so the same manual trigger both deploys and is refused depending on payload.",
+   "cost": null,
+   "verdict_note": "new corpus entry - this workflow was the one 'dark' workflow the gate reported (live in Actions, no corpus row). Latest run 48330703533 (2026-12-09T14:59:51Z, dispatch, main) FAILED at step 'Refuse credentials and lint every file' with '::error::refusing to deploy deployed_snapshot/findstocks2_global/api/db_config2.sample.php - configuration stays on the host'. The run one minute earlier (48330485169, 14:58:46Z) succeeded, so the same manual trigger both deploys and is refused depending on payload."
   },
   {
    "slug": "deploy-riseoftheclaw",
@@ -15716,7 +15745,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "NEVER_RAN",
+   "verdict": "BY_DESIGN",
    "claimed_by": null,
    "workflow_state": "disabled_manually",
    "event_type": "workflow_dispatch",
@@ -15750,7 +15779,7 @@
    "last_verified_run_id": null,
    "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "no runs in window"
+   "verdict_note": "disabled_manually per /actions/workflows (measured 2026-12-09T19:27Z). NEVER_RAN described a workflow that cannot run because it is switched off - a disabled workflow is not evidence of a defect. Re-enable only if the step-7 apply is still wanted."
   },
   {
    "slug": "riseoftheclaw-weekly-backtest",
@@ -18781,7 +18810,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "push",
@@ -18811,9 +18840,9 @@
     "conclusion": "success",
     "id": 48317578356
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "P0 key leak (literals in db_config.php via FTP, in logs). Fix merged; rotation pending.",
+   "final_state": "STABLE",
+   "last_verified_run_id": 48317578356,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 2.0,
     "runs": 1,
@@ -18821,7 +18850,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "P0 key leak (literals in db_config.php via FTP, in logs). Fix merged; rotation pending."
+   "verdict_note": "re-read 48317578356 (2026-12-09T13:54Z, dispatch, success): uploads land and two endpoints return 200 (goldmine_maintenance, spike_scanner); FTP host guards fire. RED did not survive. Two disclosed caveats: goldmine_tracker.php?action=alerts returns 500 as a WARN ('may be slow on first run'), and a blank FREECRYPTO_API_KEY is written with a ##[warning]."
   },
   {
    "slug": "torontoevent-deploy-riseoftheclaw",
@@ -20310,7 +20339,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "local log 2634 lines (2 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=4; jobs: schedule-fields / resolve=success, worldclass-intelligence=success findings: http_401_403; http_401_403; http_401_403 Traceback (job log 148262542986.log.gz:942-951): File 'scripts/onchain_analytics.py', line 61, ",
+   "feature_disabled_note": "confirmed 48292246878 (2026-12-09T11:31Z): computes regimes/macro/cross-asset signals and logs 'Bundle data saved', but the YAML has no upload-artifact/git push/git commit - the bundle dies with the runner - plus continue-on-error:18 and '|| true':5. Two metric defects also visible: hurst=1.0000 for BOTH crypto and forex while the regimes differ, and weight=1.100 assigned on sharpe=+50.43 from n=2.",
    "cost": {
     "minutes": 39.0,
     "runs": 8,
@@ -20318,7 +20347,7 @@
     "avg_minutes_per_run": 4.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "local log 2634 lines (2 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=4; jobs: schedule-fields / resolve=success, worldclass-intelligence=success findings: http_401_403; http_401_403; http_401_403 Traceback (job log 148262542986.log.gz:942-951): File 'scripts/onchain_analytics.py', line 61, "
+   "verdict_note": "confirmed 48292246878 (2026-12-09T11:31Z): computes regimes/macro/cross-asset signals and logs 'Bundle data saved', but the YAML has no upload-artifact/git push/git commit - the bundle dies with the runner - plus continue-on-error:18 and '|| true':5. Two metric defects also visible: hurst=1.0000 for BOTH crypto and forex while the regimes differ, and weight=1.100 assigned on sharpe=+50.43 from n=2."
   },
   {
    "slug": "worldclass-pipeline",
@@ -20331,7 +20360,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -20353,9 +20382,9 @@
     "conclusion": "success",
     "id": 48157445404
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "local log 3791 lines (6 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=2; jobs: schedule-fields / resolve=success, regime=success, alphas=success, bundles=success, intelligence=success, validate=skipped, summary=success findings: missing_file; http_401_403; http_401_403; http_401_403 Two log ",
+   "final_state": "STABLE",
+   "last_verified_run_id": 48157445404,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 130.0,
     "runs": 11,
@@ -20363,7 +20392,7 @@
     "avg_minutes_per_run": 11.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "local log 3791 lines (6 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=2; jobs: schedule-fields / resolve=success, regime=success, alphas=success, bundles=success, intelligence=success, validate=skipped, summary=success findings: missing_file; http_401_403; http_401_403; http_401_403 Two log "
+   "verdict_note": "re-read 48157445404 (2026-12-08T20:45Z on main, success): ~5GB download, regime detection (hurst 0.590), 'Macro data saved to API successfully' - a real side effect outside the runner; 0 '|| true'. Disclosed warnings kept: VIX fetch failed (float() on a Series) and hmmlearn not converging, so the regime ran without a volatility input. Earlier 'latest run' was a 0-job startup failure on fix/forward-trackers-20261209 - read branch=main."
   },
   {
    "slug": "wsl-runner-manager",
