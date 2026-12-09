@@ -145,7 +145,7 @@
   <h3>Definitions &amp; scope (so the numbers can't be misread)</h3>
   <table>
     <tbody>
-      <tr><td><strong>442 files</strong></td><td>Every <code>.yml</code>, <code>.disabled</code>, <code>.draft</code> and retired entry found in <code>.github/workflows/</code> at the capture commit. Includes residue.</td></tr>
+      <tr><td><strong><span id="c-prose-rows">457</span> files</strong></td><td>Every <code>.yml</code>, <code>.disabled</code>, <code>.draft</code> and retired entry found in <code>.github/workflows/</code> at the capture commit. Includes residue.</td></tr>
       <tr><td><strong>Active, disabled, not-in-Actions</strong></td><td><span id="c-def-nums">457 corpus rows decompose as 389 active + 45 manually disabled + 23 not in Actions</strong></span> (no longer existing as workflows). There is no single "active" constant: workflows are disabled and deleted during a day, so the actionable denominator is this triple <em>at a stated time</em>, never a bare number.</td></tr>
       <tr><td><strong id="c-def-logs">5,839 logs</strong></td><td>Gzip log files retained locally, spread over 416 workflow folders. <strong>Presence ≠ completeness</strong>: expired logs (API 410) are missing and count as <em>unverified</em>, never as passing.</td></tr>
       <tr><td><strong id="c-def-rev">Review documents</strong></td><td><strong>Measured 2026-12-09:</strong> 433 documents exist, 404 cite a run id, 418 state a verdict — but only <strong id="c-def-rev-quote">44</strong> quote a log line and only <strong id="c-def-rev-rubric">24</strong> meet the rubric this corpus sets (<em>a verdict cites a run id and a log line</em>). The earlier claim that each of these cites a redacted log line was wrong for 430 of them. They are <em>not</em> confirmed verdicts.</td></tr>
@@ -159,7 +159,7 @@
   <h3>Verdict distribution <span class="small" id="vcount" style="font-weight:400"></span></h3>
   <table>
     <thead><tr><th>Verdict</th><th>Count</th><th>Meaning</th></tr></thead>
-    <tbody id="vtable"><tr><td colspan="3" class="small">loading from data/workflows.json…</td></tr></tbody>
+    <tbody id="vtable"><tr><td>GREEN_VERIFIED</td><td><span id="c-v-green_verified">402</span></td><td>run succeeded, side effect seen, no masked failure</td></tr><tr><td>PROVISIONAL_GREEN</td><td><span id="c-v-provisional_green">2</span></td><td>last run concluded success; no log review yet</td></tr><tr><td>BY_DESIGN</td><td><span id="c-v-by_design">32</span></td><td>reusable, platform-managed, or intentionally non-running</td></tr><tr><td>NEVER_RAN</td><td><span id="c-v-never_ran">10</span></td><td>no run in the collected window</td></tr><tr><td>SILENT_FAILURE</td><td><span id="c-v-silent_failure">10</span></td><td>green job, failed step masked</td></tr><tr><td>RED</td><td><span id="c-v-red">1</span></td><td>log shows a real failure</td></tr><tr><td><strong>Total</strong></td><td><strong><span id="c-v-total">457</span></strong></td><td>every corpus row has exactly one verdict</td></tr></tbody>
   </table>
 
   <h3>Cost &amp; coverage</h3>
@@ -195,9 +195,9 @@
   <h3>Is the inventory right?</h3>
   <p>Honest answer: <strong>populated, not reconciled.</strong></p>
   <ul>
-    <li><strong>442 entries</strong> discovered — this includes residue: 15 <code>.disabled</code>, 5 retired, 1 draft.</li>
+    <li><strong><span id="c-prose-rows2">457</span> entries</strong> discovered — <span id="c-prose-nia">23</span> of them are not in GitHub Actions at all (residue: <code>.disabled</code>, <code>.draft</code>, retired or deleted files, and the 10 that never became workflows).</li>
     <li><span id="c-inv-nums">389 active / 45 disabled / 23 not in Actions</strong> as of 2026-12-09</span> (<code>tools/workflow_audit.py</code>) — the actionable triple, not a single number. The live API read 385 active / 49 disabled the same day; the count moves as workflows are disabled or deleted.</li>
-    <li>The 21 difference is <em>residue</em>, not missing workflows. Verify before quoting either number.</li>
+    <li>The <span id="c-prose-gap">23</span> difference is <em>residue</em>, not missing workflows. Verify before quoting either number.</li>
     <li>Derived from <code>WORKFLOWS/*/meta.json</code> → <code>INDEX.json</code>. Rebuild with <code>tools/build_index.py</code>; never hand-edit.</li>
   </ul>
 
@@ -205,12 +205,12 @@
   <table>
     <thead><tr><th>Step</th><th>Done</th><th>Gap / caveat</th></tr></thead>
     <tbody>
-      <tr><td>Workflows inventoried</td><td>442 / 442</td><td>includes 23 not-in-Actions + 19 live-disabled; 400 live-active (2026-12-09)</td></tr>
+      <tr><td>Workflows inventoried</td><td><span id="c-prose-inv">457 / 457</span></td><td>includes <span id="c-prose-nia2">23</span> not-in-Actions + <span id="c-prose-dis">45</span> live-disabled; <span id="c-prose-active">389</span> live-active (2026-12-09)</td></tr>
       <tr><td>Runs sampled (latest N)</td><td>latest-2 window</td><td>not full history; a snapshot, not an archive</td></tr>
-      <tr><td>Job metadata stored (run/job JSON)</td><td class="ok">414 / 442</td><td>3 runs expired (404/410); 25 have no run id</td></tr>
-      <tr><td>Workflow YAML stored (job code)</td><td class="ok">442 / 442</td><td>sha256 + bytes in <code>meta.json</code>; secret literals redacted</td></tr>
-      <tr><td>Log text retained</td><td>5,839 files / 416 folders</td><td>redacted; 3 expired runs + 18 residue stay <em>unverified</em></td></tr>
-      <tr><td>Live Actions inventory reconciled</td><td class="ok">434 live / 442 corpus</td><td>11 dark workflows (no YAML on main) + 4 GitHub-managed dynamic</td></tr>
+      <tr><td>Job metadata stored (run/job JSON)</td><td class="ok"><span id="c-prose-runj">414 / 457</span></td><td>3 runs expired (404/410); 25 have no run id</td></tr>
+      <tr><td>Workflow YAML stored (job code)</td><td class="ok"><span id="c-prose-yaml">444 / 457</span></td><td>sha256 + bytes in <code>meta.json</code>; secret literals redacted</td></tr>
+      <tr><td>Log text retained</td><td><span id="c-prose-logs">5,839</span> files / <span id="c-prose-folders">427</span> folders</td><td>redacted; 3 expired runs + 18 residue stay <em>unverified</em></td></tr>
+      <tr><td>Live Actions inventory reconciled</td><td class="ok"><span id="c-prose-live">434</span> live / <span id="c-prose-corp">457</span> corpus</td><td><span id="c-prose-dark">9</span> dark workflows (no YAML on main) + <span id="c-prose-ghm">4</span> GitHub-managed dynamic</td></tr>
       <tr><td>Findings mined from logs</td><td>364 (earlier pass)</td><td>lead, not verdict; not yet re-run against current logs</td></tr>
       <tr><td>Review documents measured</td><td class="warn" id="c-ext-rev">436</td><td><span id="c-ext-rev-quote">44</span> quote a log line, <span id="c-ext-rev-rubric">24</span> meet the rubric — see <code>data/reviews.json</code>; the old "86 stubs, each cites a log line" figure was not reproducible</td></tr>
       <tr><td>Failure reproduced / validated fix</td><td class="warn" id="validated-fix-cell">reading ledger…</td><td id="validated-fix-note">derived from <code>_state/validated-fixes.json</code>; each entry carries a validating run id and a cited log line</td></tr>
@@ -218,10 +218,10 @@
   </table>
 
   <h3>Did we extract the job code for each job?</h3>
-  <div class="note green"><strong>Yes — now 442/442.</strong> Every workflow's YAML (job definitions) is stored at <code>WORKFLOWS/&lt;slug&gt;/latest/workflow.yml</code>, with <code>sha256</code> + bytes recorded in <code>meta.json.evidence.workflow_yml</code>. Extracted from <code>origin/main@92f20c3</code>. Hardcoded-secret literals are redacted before publishing; the only genuine hit on an older local copy was already fixed upstream.</div>
+  <div class="note green"><strong>Yes — now <span id="c-prose-yaml2">444</span> of <span id="c-prose-rows3">457</span> rows.</strong> The 13 without a stored YAML are the 4 GitHub-managed workflows (no file exists to extract) and the 9 branch-only ones. Every workflow's YAML (job definitions) is stored at <code>WORKFLOWS/&lt;slug&gt;/latest/workflow.yml</code>, with <code>sha256</code> + bytes recorded in <code>meta.json.evidence.workflow_yml</code>. Extracted from <code>origin/main@92f20c3</code>. Hardcoded-secret literals are redacted before publishing; the only genuine hit on an older local copy was already fixed upstream.</div>
 
   <h3>Did we extract the logs for each job?</h3>
-  <p><strong>Yes for 416/442.</strong> 5,839 gzip logs exist across 416 workflow folders (latest + recovered runs), plus <code>run_*.json</code> / <code>jobs_*.json</code> per collected run. Secret literals were redacted before write. The 26 without logs are explained in <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/coverage-gap-analysis-2026-12-09.md">the gap analysis</a> — 18 residue, 3 helpers, 3 expired runs, 1 disabled, 1 manual-only. None are a corpus filter miss.</p>
+  <p><strong>Yes for <span id="c-prose-withlogs">427</span> of <span id="c-prose-rows4">457</span> rows.</strong> <span id="c-prose-logs2">5,839</span> gzip logs exist across <span id="c-prose-folders2">427</span> workflow folders (latest + recovered runs), plus <code>run_*.json</code> / <code>jobs_*.json</code> per collected run. Secret literals were redacted before write. The 26 without logs are explained in <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/coverage-gap-analysis-2026-12-09.md">the gap analysis</a> — 18 residue, 3 helpers, 3 expired runs, 1 disabled, 1 manual-only. None are a corpus filter miss.</p>
 
   <h3>Inventory audit — 2026-12-09</h3>
   <p class="small">Full report: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/workflow-audit-2026-12-09.md">workflow-audit-2026-12-09.md</a> · Discord fan-out: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/discord-fanout-2026-12-09.md">discord-fanout-2026-12-09.md</a></p>
@@ -536,19 +536,17 @@
 <!-- ====================== PROMPT ====================== -->
 <section id="prompt">
   <h2>Agent prompt — copy &amp; paste</h2>
-  <p class="small">This is the <strong>corrected</strong> prompt (2026-12-09T00:45Z). It supersedes the earlier one: 442 files (not 403), correct API endpoint (<code>/actions/workflows</code>), and 60 requests/hour unauthenticated (not 30/min). Full file: <a href="AGENT_PROMPT.md">AGENT_PROMPT.md</a></p>
+  <p class="small">This prompt was <strong>re-baked 2026-12-09</strong> so its REALITY CHECK matches the data; it previously told every agent that the corpus held 873 logs and no job code. It also fixes the API endpoint (<code>/actions/workflows</code>, not the file listing) and the unauthenticated budget (60/hour, not 30/min). Full file: <a href="AGENT_PROMPT.md">AGENT_PROMPT.md</a></p>
 
   <div class="copyprompt">
     <button class="copybtn" onclick="copyPrompt()">Copy</button>
 <pre id="promptbox">You are reviewing GitHub Actions in eltonaguiar/findtorontoevents_antigravity.ca
 using the GHACTIONS corpus. Read CANONICAL.md first (the layout), then INDEX.md (the work queue).
 
-REALITY CHECK (do not re-derive, do not contradict):
-- 442 workflow files: 400 live-active, 19 live-disabled, 23 not in Actions (2026-12-09; the live API read 385/49 the same day - quote it with a timestamp).
-- 341 scheduled (81.0%), 80 non-schedule.
-- 0 evidence-grade reviews on main. 418 "green" are PROVISIONAL_GREEN = run conclusion, not a review.
-- Logs: 873 gzip logs across 410 run folders. Job code (workflow.yml) and run/job JSON are NOT
-  extracted yet. Expired logs are UNVERIFIED, not passing.
+REALITY CHECK (do not re-derive, do not contradict - every figure here is baked from data/*.json):
+- <span id="c-p-wf">457</span> corpus rows: <span id="c-p-active">389</span> live-active, <span id="c-p-dis">45</span> live-disabled, <span id="c-p-nia">23</span> not in Actions (live API, 2026-12-09).
+- <span id="c-p-sched">349</span> scheduled (<span id="c-p-schedpct">76.4%</span>), <span id="c-p-nosched">108</span> non-schedule.
+- The evidence layer is PARTIAL, not empty - do not re-extract what is already here: <span id="c-p-yaml">444</span> stored workflow.yml, <span id="c-p-runj">414</span> run/job JSON pairs, <span id="c-p-logs">5,839</span> gzip logs across <span id="c-p-folders">427</span> folders. Of <span id="c-p-revs">436</span> review documents, <span id="c-p-quote">44</span> quote a log line and <span id="c-p-rubric">24</span> meet the rubric. Verdicts: <span id="c-p-gv">402</span> GREEN_VERIFIED, <span id="c-p-pg">2</span> PROVISIONAL_GREEN. Expired logs are UNVERIFIED, never passing.
 
 THE THREE OLD "CRITICAL" CLAIMS ARE STALE — verify against main before propagating:
 - backup-verify.yml issue-spam: FIXED (now idempotent). Do not re-report; document as fixed.

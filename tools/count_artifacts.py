@@ -59,6 +59,16 @@ def measure(REPO, ROOT):
             jobs_json.add(base)
         if parts[0] == "PRS" and len(parts) > 2:
             prfolders.add(parts[1])
+    kinds = {}
+    wdir = os.path.join(REPO, "WORKFLOWS")
+    if os.path.isdir(wdir):
+        for s in os.listdir(wdir):
+            mp = os.path.join(wdir, s, "meta.json")
+            if os.path.exists(mp):
+                try:
+                    kinds[s] = (json.load(open(mp, encoding="utf-8")) or {}).get("kind")
+                except Exception:
+                    kinds[s] = None
     index_rows = 0
     ip = os.path.join(REPO, "INDEX.json")
     if os.path.exists(ip):
@@ -80,6 +90,11 @@ def measure(REPO, ROOT):
         "jobs_json": len(jobs_json),
         "review_docs": review_docs,
         "pr_folders": len(prfolders),
+        # rows that carry at least one log: same granularity the page's "Yes for N of M" sentence uses
+        "rows_with_logs": len(logfold),
+        # entries that can never have job code: platform-managed, or YAML only on a side branch
+        "github_managed_workflows": sum(1 for k in kinds.values() if k == "github_managed"),
+        "dark_workflows": sum(1 for k in kinds.values() if k == "dark"),
         "slugs": len(slugs),
         "index_rows": index_rows,
     }

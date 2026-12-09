@@ -1,5 +1,13 @@
 # AGENT PROMPT (2026-12-09T00:45Z) — corrected for measured facts
 
+> **CURRENT STATE — 2026-12-09, baked from `data/*.json`. Quote these, not the 2026-12-08 figures below.**
+> 457 corpus rows = **389 active + 45 disabled_manually + 23 not in Actions** (live API 2026-12-09).
+> Evidence layer: **444** stored `workflow.yml`, **414** run/job JSON pairs, **5,839** gzip logs over **427** folders,
+> **436** review documents of which **44** quote a log line and **24** meet the rubric; verdicts **402 GREEN_VERIFIED**,
+> **2 PROVISIONAL_GREEN**, **32 BY_DESIGN**, **10 NEVER_RAN**, **10 SILENT_FAILURE**, **1 RED**.
+> The "442 files · 421 active · 0 evidence-grade reviews" claims further down are the 2026-12-08 capture and are **stale**.
+> Regenerate with `tools/build_index.py` + `tools/count_artifacts.py` + `tools/count_reviews.py`.
+
 Supersedes the 2026-12-08 paste-ready prompt. **Four of its factual claims were wrong in ways
 that would waste agent time or burn quota**; the method was sound, so the method is kept and
 the facts are fixed. Read `CANONICAL.md` first — this file is the work order, that file is the

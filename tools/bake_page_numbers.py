@@ -39,6 +39,12 @@ def expected(root):
     nia = [r for r in rows if str(r.get("workflow_state")) == "not_in_api"]
     withsched = [r for r in rows if sched(r)]
     pct = lambda a, b: f"{(100*a/b):.1f}%" if b else "-"
+    dark = art.get("dark_workflows", 0)
+    ghm = art.get("github_managed_workflows", 0)
+    with_logs = art.get("rows_with_logs", art.get("log_folders", 0))
+    vc = {}
+    for r in rows:
+        vc[str(r.get("verdict"))] = vc.get(str(r.get("verdict")), 0) + 1
     return {
         "c-hero-total": fmt(len(rows)),
         "c-hero-sub": f"{fmt(len(active))} active \u00b7 {fmt(len(dis))} disabled \u00b7 {fmt(len(nia))} not in Actions (of {fmt(len(rows))})",
@@ -75,6 +81,54 @@ def expected(root):
         "c-wasted-pct": pct(cost.get("wasted_minutes", 0), cost.get("minutes", 0)),
         "c-def-nums": f"{fmt(len(rows))} corpus rows decompose as {fmt(len(active))} active + {fmt(len(dis))} manually disabled + {fmt(len(nia))} not in Actions",
         "c-inv-nums": f"{fmt(len(active))} active / {fmt(len(dis))} disabled / {fmt(len(nia))} not in Actions",
+        # --- prose figures: sentences that were hand-typed and had all drifted ---
+        "c-prose-rows": fmt(len(rows)),
+        "c-prose-rows2": fmt(len(rows)),
+        "c-prose-rows3": fmt(len(rows)),
+        "c-prose-rows4": fmt(len(rows)),
+        "c-prose-nia": fmt(len(nia)),
+        "c-prose-nia2": fmt(len(nia)),
+        "c-prose-gap": fmt(len(nia)),
+        "c-prose-inv": f"{fmt(len(rows))} / {fmt(len(rows))}",
+        "c-prose-active": fmt(len(active)),
+        "c-prose-dis": fmt(len(dis)),
+        "c-prose-runj": f"{fmt(art['run_json'])} / {fmt(len(rows))}",
+        "c-prose-yaml": f"{fmt(art['workflow_yaml'])} / {fmt(len(rows))}",
+        "c-prose-yaml2": fmt(art["workflow_yaml"]),
+        "c-prose-logs": fmt(art["logs"]),
+        "c-prose-logs2": fmt(art["logs"]),
+        "c-prose-folders": fmt(art["log_folders"]),
+        "c-prose-folders2": fmt(art["log_folders"]),
+        "c-prose-withlogs": fmt(with_logs),
+        "c-prose-live": fmt(len(rows) - len(nia)),
+        "c-prose-corp": fmt(len(rows)),
+        "c-prose-dark": fmt(dark),
+        "c-prose-ghm": fmt(ghm),
+        # --- verdict distribution: a static table so no-JS readers stop seeing "loading..." ---
+        "c-v-total": fmt(len(rows)),
+        "c-v-green_verified": fmt(vc.get("GREEN_VERIFIED", 0)),
+        "c-v-provisional_green": fmt(vc.get("PROVISIONAL_GREEN", 0)),
+        "c-v-by_design": fmt(vc.get("BY_DESIGN", 0)),
+        "c-v-never_ran": fmt(vc.get("NEVER_RAN", 0)),
+        "c-v-silent_failure": fmt(vc.get("SILENT_FAILURE", 0)),
+        "c-v-red": fmt(vc.get("RED", 0)),
+        # --- the copy-paste agent prompt: the text every agent reads before it starts work ---
+        "c-p-wf": fmt(len(rows)),
+        "c-p-active": fmt(len(active)),
+        "c-p-dis": fmt(len(dis)),
+        "c-p-nia": fmt(len(nia)),
+        "c-p-sched": fmt(len(withsched)),
+        "c-p-schedpct": pct(len(withsched), len(rows)),
+        "c-p-nosched": fmt(len(rows) - len(withsched)),
+        "c-p-yaml": fmt(art["workflow_yaml"]),
+        "c-p-runj": fmt(art["run_json"]),
+        "c-p-logs": fmt(art["logs"]),
+        "c-p-folders": fmt(art["log_folders"]),
+        "c-p-revs": fmt(rev["review_docs"]),
+        "c-p-quote": fmt(rev["quotes_log"]),
+        "c-p-rubric": fmt(rev["meets_rubric"]),
+        "c-p-gv": fmt(vc.get("GREEN_VERIFIED", 0)),
+        "c-p-pg": fmt(vc.get("PROVISIONAL_GREEN", 0)),
     }
 
 
