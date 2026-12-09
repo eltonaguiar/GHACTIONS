@@ -55,6 +55,10 @@
   .scroll{max-height:620px;overflow:auto;border:1px solid var(--border);border-radius:8px}
   .scroll table{margin:0}
   .scroll thead th{position:sticky;top:0;background:var(--panel2);z-index:1}
+  th.sortable{cursor:pointer;user-select:none;white-space:nowrap}
+  th.sortable:hover{color:var(--text)}
+  th.sortable .arrow{opacity:.3;font-size:10px;margin-left:4px}
+  th.sortable.asc .arrow,th.sortable.desc .arrow{opacity:1;color:var(--accent)}
   .copyprompt{position:relative}
   .copybtn{position:absolute;top:8px;right:8px;background:var(--panel);border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
   .copybtn:hover{color:var(--text)}
@@ -202,6 +206,8 @@
       <tr><td><strong>Verdict</strong></td><td>evidence state, not priority — <code>PROVISIONAL_GREEN</code> means the last run concluded success but no log review exists yet. Only <code>GREEN_VERIFIED</code> means reviewed.</td></tr>
       <tr><td><strong>Evidence</strong></td><td>how many gzip log files we hold for this workflow. "no log" = logs expired/not collected → unverified.</td></tr>
       <tr><td><strong>Runs / Fail%</strong></td><td>from the usage export for the window; used to compute the quadrant.</td></tr>
+      <tr><td><strong>Last run</strong></td><td>last completed run, converted from UTC to <strong>America/New_York</strong> (<code>YYYY-MM-DD HH:MM:SS EST/EDT</code>). "never" = no run in the collected window.</td></tr>
+      <tr><td><strong>Sorting</strong></td><td>click any column header to sort; click again to reverse. Default is quadrant (Q1 first).</td></tr>
     </tbody>
   </table>
 
@@ -233,7 +239,15 @@
   <div class="scroll">
     <table id="tbl">
       <thead><tr>
-        <th>Workflow</th><th>Category</th><th title="What triggers it">Event</th><th title="Priority score: failure% x run count. Q1 review first, Q4 last">Quadrant</th><th title="Evidence state — PROVISIONAL_GREEN is not a review">Verdict</th><th title="gzip log files held for this workflow">Evidence</th><th>Runs</th><th>Fail%</th><th>Last run</th>
+        <th class="sortable" data-sort="slug">Workflow<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="category">Category<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="event" title="What triggers it">Event<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="quad" title="Priority score: failure% x run count. Q1 review first, Q4 last">Quadrant<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="verdict" title="Evidence state — PROVISIONAL_GREEN is not a review">Verdict<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="evidence" title="gzip log files held for this workflow">Evidence<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="runs">Runs<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="fail">Fail%<span class="arrow">↕</span></th>
+        <th class="sortable" data-sort="last" title="last completed run, America/New_York">Last run (EST/EDT)<span class="arrow">↕</span></th>
       </tr></thead>
       <tbody></tbody>
     </table>
@@ -371,7 +385,22 @@ No secrets. A verdict cites a run id and a log line. One writer per database.</p
 </main>
 
 <script>
-const state = {data:null};
+const state = {data:null, sortKey:'quad', sortDir:'asc'};
+document.querySelectorAll('#tbl thead th.sortable').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const k=th.dataset.sort;
+    if(state.sortKey===k) state.sortDir = state.sortDir==='asc'?'desc':'asc';
+    else { state.sortKey=k; state.sortDir='asc'; }
+    render();
+  });
+});
+function updateHeaders(){
+  document.querySelectorAll('#tbl thead th.sortable').forEach(th=>{
+    const on = state.sortKey===th.dataset.sort;
+    th.classList.toggle('asc', on && state.sortDir==='asc');
+    th.classList.toggle('desc', on && state.sortDir==='desc');
+  });
+}
 
 fetch('data/workflows.json').then(r=>r.json()).then(j=>{
   state.data = j;
@@ -403,6 +432,35 @@ function badge(v){
   return '<span class="badge '+(m[v]||'b-mut')+'">'+esc(v||'—')+'</span>';
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function estFmt(iso){
+  if(!iso) return '—';
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return esc(iso);
+  try{
+    const p = new Intl.DateTimeFormat('en-US',{
+      timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit',
+      hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false, timeZoneName:'short'
+    }).formatToParts(d);
+    const g = t => (p.find(x=>x.type===t)||{}).value || '';
+    let hh = g('hour'); if(hh==='24') hh='00';
+    return `${g('year')}-${g('month')}-${g('day')} ${hh}:${g('minute')}:${g('second')} ${g('timeZoneName')}`;
+  }catch(e){ return esc(iso); }
+}
+function sortVal(w,key){
+  const c = w.cost||{};
+  switch(key){
+    case 'slug': return (w.slug||'').toLowerCase();
+    case 'category': return w.category||'';
+    case 'event': return w.event_type||'unknown';
+    case 'quad': return (w.priority_quadrant||'Q?');
+    case 'verdict': return w.verdict||'';
+    case 'evidence': return state.logs ? (state.logs[w.slug]||0) : -1;
+    case 'runs': return c.runs!=null?c.runs:-1;
+    case 'fail': return c.failure_pct!=null?c.failure_pct:-1;
+    case 'last': return w.last_completed_run && w.last_completed_run.at ? Date.parse(w.last_completed_run.at) : 0;
+    default: return '';
+  }
+}
 function evCell(w){
   const n = state.logs ? (state.logs[w.slug]||0) : null;
   const reviewed = state.reviews && state.reviews[w.slug];
@@ -441,6 +499,16 @@ function render(){
     return true;
   });
 
+  const sk = state.sortKey || 'quad';
+  const dir = state.sortDir || 'asc';
+  rows.sort((a,b)=>{
+    const va = sortVal(a,sk), vb = sortVal(b,sk);
+    let c;
+    if(typeof va === 'number' && typeof vb === 'number') c = va - vb;
+    else c = String(va).localeCompare(String(vb));
+    return dir === 'asc' ? c : -c;
+  });
+
   const tb = document.querySelector('#tbl tbody');
   tb.innerHTML = rows.map(w=>{
     const lr = w.last_completed_run||{};
@@ -457,12 +525,13 @@ function render(){
       '<td>'+evCell(w)+'</td>'+
       '<td>'+esc(runs)+'</td>'+
       '<td>'+esc(fail)+'</td>'+
-      '<td class="small">'+esc(lr.at||(lr.conclusion||'never'))+'<br>'+esc(lr.conclusion||'')+'</td>'+
+      '<td class="small">'+(lr.at?estFmt(lr.at):'never')+'<br>'+esc(lr.conclusion||'')+'</td>'+
       '</tr>';
   }).join('');
 
   const total = (j.workflows||[]).length;
-  document.getElementById('cnt').textContent = rows.length+' of '+total+' workflows shown';
+  document.getElementById('cnt').textContent = rows.length+' of '+total+' workflows shown · sorted by '+sk+' '+(dir==='asc'?'↑':'↓');
+  updateHeaders();
 }
 document.getElementById('chips').addEventListener('click', e=>{
   const a=e.target.closest('a[data-q],a[data-v],a[data-quad],a[data-st]'); if(!a) return;
