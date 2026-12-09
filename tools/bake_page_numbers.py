@@ -33,6 +33,18 @@ def _existing_literal(root, elem_id):
         return "0"
 
 
+def _pr_folder_count(root):
+    """Count PR-*reference* folders the corpus repo publishes (not open PRs - the page says "references only").
+
+    Targets the corpus repository explicitly. A helper that walks eltonaguiar/* and returns the first PRS/ it meets
+    answers about `antigravity_review_Nov192026` (1 entry) instead of the corpus (41), which is worse than no helper.
+    """
+    p = os.path.join(root, "eltonaguiar", "findtorontoevents_antigravity.ca", "PRS")
+    if not os.path.isdir(p):
+        return 0
+    return len([x for x in os.listdir(p) if not x.startswith(".")])
+
+
 def expected(root):
     """id -> text, computed from the three published data files."""
     art = json.load(open(os.path.join(root, "data", "artifacts.json"), encoding="utf-8"))
@@ -191,6 +203,13 @@ def expected(root):
         "c-prose-corp": fmt(len(rows)),
         "c-prose-dark": fmt(dark),
         "c-prose-ghm": fmt(ghm),
+        # Three prose counts found stale on 2026-12-09 and now guarded: the page said "reviewing 442 workflows"
+        # (458 rows), "341 are scheduled (81%)" (349 = 76.2%), and "39 PR folders" (41). Each id is unique so it
+        # cannot collide with the older c-prose-rows* family used elsewhere on the page.
+        "c-guard-rows": fmt(len(rows)),
+        "c-guard-sched": fmt(sum(1 for r in rows if (r.get("event_type") or "") == "schedule")),
+        "c-guard-schedpct": "%.1f" % (100.0 * sum(1 for r in rows if (r.get("event_type") or "") == "schedule") / max(1, len(rows))),
+        "c-guard-pr": fmt(_pr_folder_count(root)),
         # --- verdict distribution: a static table so no-JS readers stop seeing "loading..." ---
         "c-v-total": fmt(len(rows)),
         # Derived from the data, not a fixed list. On 2026-12-09 the table rendered six verdicts and a Total of 458
