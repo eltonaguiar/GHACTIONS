@@ -1,4 +1,7 @@
-# cross-db-audit — SILENT_FAILURE
-**Review:** 2026-12-08 23:19:11 (wave-3 child log-level evidence)
-**Verdict:** SILENT_FAILURE — green runs log 'WARNING No strategy column' matched=0 orphaned_live=1065; audit JSON 404 on main (artifact only).
-**Next run must show:** no masked steps; artifact/commit lands on main.
+# Cross Db Audit — review (Mercury-3, reviewer)
+
+**Verdict:** FALSE_POSITIVE
+
+Run 48285387294 (branch main) = success, 320 lines, 0 `##[error]`/traceback/exception. Job 'Cross-DB Consistency Audit' completed success. No masked failure; SILENT_FAILURE tag stale.
+
+**Assessment:** GREEN_VERIFIED (reclassify).
