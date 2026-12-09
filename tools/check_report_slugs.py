@@ -40,6 +40,22 @@ def known_slugs():
         return {w.get("slug") for w in json.load(fh).get("workflows", []) if w.get("slug")}
 
 
+def page_element_ids(root):
+    """Tokens that are an `id` in index.html are page elements, not workflow names.
+
+    A report that documents the page's own baked ids ("c-guard-sched, c-guard-schedonly, ...") trips the 3+-slug
+    enumeration rule for no reason. The precise exclusion is data, not a guess: if the page uses the token as an id,
+    it cannot be a claim about a workflow. It also cannot be used to hide a fabricated workflow name, because that
+    would require adding a matching id to the page - a visible change, not a quiet one.
+    """
+    try:
+        with open(os.path.join(root, "index.html"), encoding="utf-8", errors="replace") as fh:
+            html = fh.read()
+    except OSError:
+        return set()
+    return set(re.findall(r'\bid="([a-z0-9][a-z0-9_.\-]*)"', html))
+
+
 def allowlist():
     try:
         with open(ALLOW, encoding="utf-8") as fh:
@@ -93,10 +109,18 @@ def main(argv=None):
         if scan(tmp, slugs, {"branch-only-helper"}):
             print("::error::self-test: an allowlisted name was flagged")
             return 1
-        print("self-test OK: fabricated name flagged, clean enumeration passed, allowlisted name exempt")
+        with open(os.path.join(tmp, "index.html"), "w") as fh:
+            fh.write('<span id="c-guard-sched">1</span>')
+        with open(os.path.join(tmp, "r.md"), "w") as fh:
+            fh.write("`c-guard-sched`, `real-one`, `real-two`\n")
+        # page_element_ids reads root/index.html; scan() itself takes the allowed set, so prove the exclusion there
+        if scan(tmp, slugs, page_element_ids(tmp) | set()):
+            print("::error::self-test: a token that is a page element id was flagged as a workflow name")
+            return 1
+        print("self-test OK: fabricated name flagged, clean enumeration passed, allowlisted name and page-id exempt")
         return 0
 
-    slugs, allowed = known_slugs(), allowlist()
+    slugs, allowed = known_slugs(), allowlist() | page_element_ids(ROOT)
     viol = scan(REPORTS, slugs, allowed)
     print("report slug check: %d known slugs, %d allowlisted" % (len(slugs), len(allowed)))
     if not viol:
