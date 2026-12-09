@@ -109,6 +109,19 @@
     are not yet in the corpus. Any "reviewed" count that is not derived from <code>INDEX.json</code> is wrong.
   </div>
 
+  <h3>Definitions &amp; scope (so the numbers can't be misread)</h3>
+  <table>
+    <tbody>
+      <tr><td><strong>442 files</strong></td><td>Every <code>.yml</code>, <code>.disabled</code>, <code>.draft</code> and retired entry found in <code>.github/workflows/</code> at the capture commit. Includes residue.</td></tr>
+      <tr><td><strong>421 active</strong></td><td>Files that actually run on the default branch (excludes 15 disabled, 5 retired, 1 draft). This is the actionable denominator, not 442.</td></tr>
+      <tr><td><strong>873 logs</strong></td><td>Gzip log files retained locally, spread over 410 workflow folders. <strong>Presence ≠ completeness</strong>: expired logs (API 410) are missing and count as <em>unverified</em>, never as passing.</td></tr>
+      <tr><td><strong>0 reviews</strong></td><td>Evidence-grade reviews on <code>main</code>. 418 <code>PROVISIONAL_GREEN</code> are run conclusions; 5 scaffold <code>REVIEW.md</code> exist but are not evidence-grade.</td></tr>
+      <tr><td><strong>Cost</strong></td><td>Minutes from the <strong>2026-12 usage export</strong> (window stated in <code>meta.json.cost</code>). <em>Wasted</em> = failing-run minutes, i.e. <code>failure_pct × minutes</code> attribution. Not wall-clock, not billed $.</td></tr>
+      <tr><td><strong>39 PR folders</strong></td><td>Pull-request <em>references</em> only. Open/merged/validated state is not captured yet — do not infer that a fix exists.</td></tr>
+      <tr><td><strong>Freshness</strong></td><td>Derived from <code>INDEX.json</code> at <code>main</code>; regenerate with <code>tools/build_index.py</code>. Page last built from commit <code>9d4b4bb</code> (2026-12-09).</td></tr>
+    </tbody>
+  </table>
+
   <h3>Verdict distribution (442 workflows)</h3>
   <table>
     <thead><tr><th>Verdict</th><th>Count</th><th>Meaning</th></tr></thead>
@@ -161,6 +174,21 @@
     <li>The 21 difference is <em>residue</em>, not missing workflows. Verify before quoting either number.</li>
     <li>Derived from <code>WORKFLOWS/*/meta.json</code> → <code>INDEX.json</code>. Rebuild with <code>tools/build_index.py</code>; never hand-edit.</li>
   </ul>
+
+  <h3>Extraction completeness — per repo</h3>
+  <table>
+    <thead><tr><th>Step</th><th>Done</th><th>Gap / caveat</th></tr></thead>
+    <tbody>
+      <tr><td>Workflows inventoried</td><td>442 / 442</td><td>includes 21 residue; 421 active</td></tr>
+      <tr><td>Runs sampled (latest N)</td><td>latest-2 window</td><td>not full history; a snapshot, not an archive</td></tr>
+      <tr><td>Job metadata stored (run/job JSON)</td><td class="bad">0</td><td><strong>not persisted</strong> — cannot re-derive per-job conclusions offline</td></tr>
+      <tr><td>Workflow YAML stored (job code)</td><td class="bad">0</td><td><strong>not extracted</strong> — job definitions live only in the target repo</td></tr>
+      <tr><td>Log text retained</td><td>873 files / 410 folders</td><td>expired logs missing → <em>unverified</em>; does not prove full extraction</td></tr>
+      <tr><td>Findings mined from logs</td><td>364 (earlier pass)</td><td>lead, not verdict; not yet re-run against current logs</td></tr>
+      <tr><td>Evidence-grade reviews</td><td class="bad">0 on main</td><td>418 provisional-green are conclusions only</td></tr>
+      <tr><td>Failure reproduced / validated fix</td><td class="bad">0 recorded</td><td>validation-run gate not yet exercised at scale</td></tr>
+    </tbody>
+  </table>
 
   <h3>Did we extract the job code for each job?</h3>
   <div class="note red"><strong>No.</strong> <code>workflow.yml</code> is stored in <strong>0</strong> of 442 workflow folders. The job definitions still live only in the target repo. This is the largest evidence gap after missing logs.</div>
