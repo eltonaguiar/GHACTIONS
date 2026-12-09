@@ -23,7 +23,11 @@ import argparse, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WF = os.path.join(ROOT, "eltonaguiar", "findtorontoevents_antigravity.ca", "WORKFLOWS")
-NEEDS_CHAIN = {"SILENT_FAILURE", "RED", "COST_DEFECT"}
+# 2026-12-10: MASKED was missing from this set while the corpus counts it as a defect verdict (a green run whose
+# failed step was hidden). Four MASKED rows - claude-gainer-ml-live, gha-quality-framework, multi-asset-scanner,
+# pick-data-quality-gate - therefore never had to say where their output goes, and the gate reported "all 15 rows"
+# against a population of 19. A rule that covers three of the four defect tokens is a rule with a hole in it.
+NEEDS_CHAIN = {"SILENT_FAILURE", "RED", "COST_DEFECT", "MASKED"}
 REQUIRED = ("writes", "on_main", "non_writer_readers", "state")
 STATES = {"orphaned", "empty-producer", "uncommitted", "dropped", "partial-api", "none", "unknown"}
 
@@ -95,7 +99,7 @@ def main():
         print("::error::output chain not recorded -", b)
     if not bad:
         n = sum(1 for _, m in data if m.get("verdict") in NEEDS_CHAIN)
-        print(f"output chain recorded for all {n} SILENT_FAILURE/RED/COST_DEFECT rows")
+        print(f"output chain recorded for all {n} SILENT_FAILURE/RED/COST_DEFECT/MASKED rows")
     return 1 if bad else 0
 
 

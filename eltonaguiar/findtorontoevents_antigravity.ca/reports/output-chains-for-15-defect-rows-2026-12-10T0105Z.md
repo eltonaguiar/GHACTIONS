@@ -36,3 +36,29 @@ there are **75 dated snapshots on main and 19 files that read them** - so its ch
 The gate was right and the corpus was wrong: a rule requiring defect rows to say where their output goes had been failing
 its own self-test for as long as those rows existed, because nobody filled the field. That is the fourth variant of the
 same disease measured today - a gate whose *data* makes it permanently red, so its red carries no information.
+
+## Addendum 2026-12-10T01:20Z - the fourth verdict token was outside the rule
+
+The gate reported *"output chain recorded for all 15 ... rows"* while the corpus held **19** defect rows. `MASKED` was
+missing from `NEEDS_CHAIN`, so four rows - `claude-gainer-ml-live`, `gha-quality-framework`, `multi-asset-scanner`,
+`pick-data-quality-gate` - never had to declare an output chain, and the corpus counts `MASKED` as a defect
+(a green run whose failed step was hidden).
+
+**A rule covering three of four defect tokens is a rule with a hole in it.** `MASKED` is now in the set: **19 of 19**.
+
+Their chains, derived the same way:
+
+| workflow | writes | readers | state |
+|---|---|---|---|
+| `claude-gainer-ml-live` | `claude_gainer_ml/tracker/claude_live_picks.json` (**148 B**) | **21** | `empty-producer` |
+| `gha-quality-framework` | `GHACTIONS_LIVE/gha_quality.json` (107 KB) | 1 | `none` |
+| `multi-asset-scanner` | `alpha_engine/data/active_picks.json` (107 KB) | **117** | `none` |
+| `pick-data-quality-gate` | *(none - consumes `closed_picks.json`)* | 120 | `none` |
+
+**21 readers consume a 148-byte file.** `claude_live_picks.json` holds an empty picks array (`picks: []`), and
+twenty-one files read it - watchdog, feed-health monitor and others. Every downstream count that trusts it is counting
+nothing, and the workflow's own log says why: *"No model .joblib files - scanner SKIPPED"*, followed by a green job.
+
+`multi-asset-scanner` is the most-read artifact in the corpus at 117 readers, and its masked step is the
+`Build variation portfolios` TypeError already recorded in its review: the picks publish while the variation layer
+silently produces nothing.
