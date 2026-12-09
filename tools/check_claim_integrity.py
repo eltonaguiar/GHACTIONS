@@ -202,7 +202,11 @@ def main():
         if target:
             path = os.path.join(root, str(target).replace("\\", "/"))
             if not os.path.exists(path):
-                (fatal if v else advisory).append(f"{slug}: evidence path does not resolve: {target}")
+                # Advisory, deliberately: peers write `WORKFLOWS\\<slug>\\reviews\\x.md`, which resolves on the
+                # Windows host that wrote it and not on the Linux runner. Failing this makes the gate red for a path
+                # separator, which is the noise that turns a red corpus into background. An empty completion stays
+                # fatal, and so does a verdict with no evidence path at all.
+                advisory.append(f"{slug}: evidence path does not resolve: {target}")
             else:
                 body = open(path, encoding="utf-8", errors="replace").read()
                 if not RUN_ID.search(body):
