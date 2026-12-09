@@ -1,0 +1,29 @@
+name: Ops - laptop WSL probe
+on:
+  push:
+    branches: [ops/laptop-ssh]
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: [self-hosted, laptop-zerou-wsl]
+    timeout-minutes: 10
+    steps:
+      - name: Context and capabilities
+        run: |
+          echo "host: $(hostname)"
+          echo "whoami: $(whoami)"
+          echo "kernel: $(uname -sr)"
+          echo "--- can we sudo without a password? ---"
+          if sudo -n true 2>/dev/null; then echo "SUDO: passwordless YES"; else echo "SUDO: passwordless NO"; fi
+          echo "--- ssh tooling ---"
+          command -v ssh >/dev/null && echo "ssh client: $(ssh -V 2>&1)" || echo "ssh client: MISSING"
+          command -v sshd >/dev/null && echo "sshd: present" || echo "sshd: absent"
+          echo "--- can we reach the desktop and gx10? ---"
+          timeout 6 bash -c 'echo > /dev/tcp/192.168.2.32/22' 2>/dev/null && echo "desktop 192.168.2.32:22 OPEN" || echo "desktop 192.168.2.32:22 closed"
+          timeout 6 bash -c 'echo > /dev/tcp/gx10-c9b9.local/22' 2>/dev/null && echo "gx10:22 OPEN" || echo "gx10:22 closed"
+          echo "--- existing keys visible from WSL ---"
+          ls -1 /mnt/c/Users/zerou/.ssh/ 2>/dev/null | head -5 || echo "no Windows .ssh visible"
+          ls -1 ~/.ssh/ 2>/dev/null | head -5 || echo "no WSL .ssh"
+          echo "--- apt available? ---"
+          command -v apt-get >/dev/null && echo "apt-get: present" || echo "apt-get: absent"
+          id

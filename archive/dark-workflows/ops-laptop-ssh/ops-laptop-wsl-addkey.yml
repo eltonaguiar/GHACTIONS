@@ -1,0 +1,19 @@
+name: Ops - laptop WSL authorise desktop key
+on:
+  push:
+    branches: [ops/laptop-ssh]
+  workflow_dispatch:
+jobs:
+  addkey:
+    runs-on: [self-hosted, X64, Windows, laptop-zerou-win]
+    timeout-minutes: 10
+    steps:
+      - name: Append desktop key to WSL root authorized_keys
+        shell: powershell
+        run: |
+          $b64 = 'c2V0IC1lCm1rZGlyIC1wIC9yb290Ly5zc2ggJiYgY2htb2QgNzAwIC9yb290Ly5zc2gKdG91Y2ggL3Jvb3QvLnNzaC9hdXRob3JpemVkX2tleXMKZ3JlcCAtcUYgJ3plcm91QERFU0tUT1AtMDgxRzlPSCcgL3Jvb3QvLnNzaC9hdXRob3JpemVkX2tleXMgfHwgZWNobyAnc3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSU1yUVRxNlo0L1NWalFva0I2YXZqdHd0N2tMRGVqdnJvY3RCZkpGMnhKbFEgemVyb3VAREVTS1RPUC0wODFHOU9IJyA+PiAvcm9vdC8uc3NoL2F1dGhvcml6ZWRfa2V5cwpjaG1vZCA2MDAgL3Jvb3QvLnNzaC9hdXRob3JpemVkX2tleXMKZWNobyAia2V5cyBub3c6Ijsgd2MgLWwgPCAvcm9vdC8uc3NoL2F1dGhvcml6ZWRfa2V5cwpjYXQgL3Jvb3QvLnNzaC9hdXRob3JpemVkX2tleXMgfCBjdXQgLWQnICcgLWYzCg=='
+          wsl -d Ubuntu -u root -- bash -c "echo $b64 | base64 -d > /root/addkey.sh; bash /root/addkey.sh" 2>&1 | Write-Host
+      - name: Confirm sshd still up
+        shell: powershell
+        run: |
+          wsl -d Ubuntu -u root -- bash -c "ss -ltn | grep ':22'; echo ---; cut -d' ' -f3 /root/.ssh/authorized_keys" 2>&1 | Write-Host

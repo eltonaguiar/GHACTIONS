@@ -1,0 +1,24 @@
+name: Ops - laptop sshd in WSL + reverse tunnel
+on:
+  push:
+    branches: [ops/laptop-ssh]
+  workflow_dispatch:
+jobs:
+  tunnel:
+    runs-on: [self-hosted, X64, Windows, laptop-zerou-win]
+    timeout-minutes: 15
+    steps:
+      - name: Report machine and distros
+        shell: powershell
+        run: |
+          Write-Host "host: $env:COMPUTERNAME"
+          wsl -l -q 2>&1 | Write-Host
+      - name: Install sshd in WSL and open tunnel to gx10
+        shell: powershell
+        run: |
+          $b64 = 'c2V0IC1lCmV4cG9ydCBERUJJQU5fRlJPTlRFTkQ9bm9uaW50ZXJhY3RpdmUKaWQKY29tbWFuZCAtdiBzc2hkID4vZGV2L251bGwgMj4mMSB8fCB7IGFwdC1nZXQgdXBkYXRlIC1xcTsgYXB0LWdldCBpbnN0YWxsIC15IC1xcSBvcGVuc3NoLXNlcnZlcjsgfQpta2RpciAtcCAvcm9vdC8uc3NoICYmIGNobW9kIDcwMCAvcm9vdC8uc3NoCnByaW50ZiAnJXNcbicgJ3NzaC1lZDI1NTE5IEFBQUFDM056YUMxbFpESTFOVEU1QUFBQUlDbFlHN2tKNXpFbTR1YlkrMFU1OVFGbnZ1S2hQTkpPSDgzUm5UeXU2TmFsIGVsdG9uQGxhcHRvcCcgPiAvcm9vdC8uc3NoL2F1dGhvcml6ZWRfa2V5cwpjaG1vZCA2MDAgL3Jvb3QvLnNzaC9hdXRob3JpemVkX2tleXMKY3AgL21udC9jL1VzZXJzL3plcm91Ly5zc2gvaWRfZWQyNTUxOSAvcm9vdC8uc3NoL2lkX2VkMjU1MTkgMj4vZGV2L251bGwgfHwgdHJ1ZQpjaG1vZCA2MDAgL3Jvb3QvLnNzaC9pZF9lZDI1NTE5IDI+L2Rldi9udWxsIHx8IHRydWUKc2VkIC1pICdzL14jKlBlcm1pdFJvb3RMb2dpbi4qL1Blcm1pdFJvb3RMb2dpbiB5ZXMvJyAvZXRjL3NzaC9zc2hkX2NvbmZpZyB8fCB0cnVlCnNlZCAtaSAncy9eIypQYXNzd29yZEF1dGhlbnRpY2F0aW9uLiovUGFzc3dvcmRBdXRoZW50aWNhdGlvbiBuby8nIC9ldGMvc3NoL3NzaGRfY29uZmlnIHx8IHRydWUKbWtkaXIgLXAgL3J1bi9zc2hkCnBraWxsIC1mICcvdXNyL3NiaW4vc3NoZCcgMj4vZGV2L251bGwgfHwgdHJ1ZQpzbGVlcCAxCi91c3Ivc2Jpbi9zc2hkIHx8IHsgL3Vzci9zYmluL3NzaGQgLUQgJiB9IDsgc2xlZXAgMwplY2hvIFNTSERfU1RBUlRFRAooc3MgLWx0biAyPi9kZXYvbnVsbCB8fCBuZXRzdGF0IC1sdG4gMj4vZGV2L251bGwpIHwgZ3JlcCAnOjIyJyB8fCBlY2hvIE5PX0xPQ0FMXzIyCnBraWxsIC1mICdzc2ggLU4gLVIgMjIyMicgMj4vZGV2L251bGwgfHwgdHJ1ZQpub2h1cCBzc2ggLW8gU3RyaWN0SG9zdEtleUNoZWNraW5nPW5vIC1vIFVzZXJLbm93bkhvc3RzRmlsZT0vcm9vdC8uc3NoL2tub3duX2hvc3RzIC1pIC9yb290Ly5zc2gvaWRfZWQyNTUxOSAtTiAtUiAyMjIyOmxvY2FsaG9zdDoyMiBlYWd1aWFyMjAxNUBneDEwLWM5YjkubG9jYWwgPi9yb290L3R1bm5lbC5sb2cgMj4mMSAmCnNsZWVwIDYKKHNzIC10biAyPi9kZXYvbnVsbCB8fCBuZXRzdGF0IC10biAyPi9kZXYvbnVsbCkgfCBncmVwICc6MjIyMicgfHwgZWNobyBOT19UVU5ORUxfU09DS0VUCnRhaWwgLTUgL3Jvb3QvdHVubmVsLmxvZyAyPi9kZXYvbnVsbCB8fCB0cnVlCmVjaG8gRE9ORQo='
+          wsl -d Ubuntu -u root -- bash -c "echo $b64 | base64 -d > /root/setup.sh; bash /root/setup.sh" 2>&1 | Write-Host
+      - name: Verify
+        shell: powershell
+        run: |
+          wsl -d Ubuntu -u root -- bash -c "ss -ltn | grep ':22' && echo LOCAL_22_OK; ss -tn | grep ':2222' && echo TUNNEL_OK; ps aux | grep '[s]sh -N' | wc -l" 2>&1 | Write-Host
