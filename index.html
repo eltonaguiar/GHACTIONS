@@ -150,6 +150,7 @@
       <tr><td><strong>Freshness</strong></td><td>Derived from <code>INDEX.json</code> at <code>main</code>; regenerate with <code>tools/build_index.py</code>. Page last built from commit <code>9d4b4bb</code> (2026-12-09).</td></tr>
     </tbody>
   </table>
+  <p class="small" id="c-decomp-line">Derived at load from <code>data/workflows.json</code>.</p>
 
   <h3>Verdict distribution <span class="small" id="vcount" style="font-weight:400"></span></h3>
   <table>
@@ -159,10 +160,10 @@
 
   <h3>Cost &amp; coverage</h3>
   <div class="grid">
-    <div class="card"><div class="k">Total minutes</div><div class="v">156,398</div><div class="n">2026-12 usage export</div></div>
-    <div class="card"><div class="k">Wasted on failures</div><div class="v warn">11,686</div><div class="n">7.5% — <code>ci-tests</code> is ~55% of waste</div></div>
-    <div class="card"><div class="k">Scheduled workflows</div><div class="v">341</div><div class="n">81.0% of 442</div></div>
-    <div class="card"><div class="k">Non-schedule</div><div class="v">80</div><div class="n">dispatch / push / PR / run / call</div></div>
+    <div class="card"><div class="k">Total minutes</div><div class="v" id="c-total-min">156,398</div><div class="n">2026-12 usage export</div></div>
+    <div class="card"><div class="k">Wasted on failures</div><div class="v warn" id="c-wasted-min">11,686</div><div class="n"><span id="c-wasted-pct">7.5%</span> of total minutes — <code>ci-tests</code> is ~55% of the waste</div></div>
+    <div class="card"><div class="k">Scheduled workflows</div><div class="v" id="c-sched">341</div><div class="n" id="c-sched-note"><span id="c-sched-pct">81.0%</span> of <span id="c-total-rows">442</span> rows carry a <code>schedule</code> trigger</div></div>
+    <div class="card"><div class="k">Non-scheduled</div><div class="v" id="c-nosched">80</div><div class="n">dispatch / push / PR / run / call — no <code>schedule</code> trigger</div></div>
   </div>
 </section>
 
@@ -221,8 +222,8 @@
   <h3>Inventory audit — 2026-12-09</h3>
   <p class="small">Full report: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/workflow-audit-2026-12-09.md">workflow-audit-2026-12-09.md</a> · Discord fan-out: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/discord-fanout-2026-12-09.md">discord-fanout-2026-12-09.md</a></p>
   <div class="grid">
-    <div class="card"><div class="k">Live active</div><div class="v">400</div><div class="n">19 disabled · 23 residue</div></div>
-    <div class="card"><div class="k">Non-scheduled active</div><div class="v">67</div><div class="n">guards, deploys, manual probes</div></div>
+    <div class="card"><div class="k">Live active</div><div class="v" id="c-active">400</div><div class="n"><span id="c-active-sub">19 disabled · 23 residue</span></div></div>
+    <div class="card"><div class="k">Non-scheduled active</div><div class="v" id="c-nosched-active">67</div><div class="n">guards, deploys, manual probes</div></div>
     <div class="card"><div class="k">≤1 run (one-off-ish)</div><div class="v warn">69</div><div class="n">review only if re-enabling</div></div>
     <div class="card"><div class="k">Financial / audit-adjacent</div><div class="v">141</div><div class="n">31 feed audit data directly</div></div>
   </div>
@@ -1130,5 +1131,51 @@ fetch('eltonaguiar/findtorontoevents_antigravity.ca/_state/validated-fixes.json'
     cell.className = 'bad';
   });
 </script>
+<script>
+/* Health-summary numbers are DERIVED from data/workflows.json at load time.
+   Why this exists: every number in the cards above used to be a hand-typed literal, and they drifted
+   from the corpus they describe. On 2026-12-09 this page claimed 400 active / 354 GREEN_VERIFIED /
+   341 scheduled / 80 non-scheduled while INDEX.json said 407 / 402 / 337 / 70, and the same page also
+   said "non-scheduled active 67" in a second card - three different answers to one question, none of
+   them labelled with its basis. A derived number cannot disagree with its source.
+   The static values stay in the HTML as the no-JS fallback; when this runs they are overwritten and
+   marked data-derived="1" so a reader (or a test) can tell which state they are looking at. */
+(function () {
+  function fmt(n) { return (n === null || n === undefined) ? '\u2014' : Number(n).toLocaleString('en-US', {maximumFractionDigits: 0}); }
+  function set(id, v) { var e = document.getElementById(id); if (e) { e.textContent = v; e.setAttribute('data-derived', '1'); } }
+  fetch('data/workflows.json', {cache: 'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !Array.isArray(j.workflows)) return;
+    var rows = j.workflows;
+    function sched(r) { return Array.isArray(r.triggers) && r.triggers.indexOf('schedule') >= 0; }
+    var active = rows.filter(function (r) { return String(r.workflow_state) === 'active'; });
+    var disabled = rows.filter(function (r) { return String(r.workflow_state) === 'disabled_manually'; });
+    var notinapi = rows.filter(function (r) { return String(r.workflow_state) === 'not_in_api'; });
+    var withSched = rows.filter(sched);
+    var cost = j.cost_totals || {};
+    var pct = function (a, b) { return b ? (100 * a / b).toFixed(1) + '%' : '\u2014'; };
+    set('c-total-min', fmt(cost.minutes));
+    set('c-wasted-min', fmt(cost.wasted_minutes));
+    set('c-wasted-pct', pct(cost.wasted_minutes, cost.minutes));
+    set('c-sched', fmt(withSched.length));
+    set('c-sched-pct', pct(withSched.length, rows.length));
+    set('c-total-rows', fmt(rows.length));
+    set('c-nosched', fmt(rows.length - withSched.length));
+    set('c-active', fmt(active.length));
+    set('c-active-sub', fmt(disabled.length) + ' disabled \u00b7 ' + fmt(notinapi.length) + ' not in Actions');
+    set('c-nosched-active', fmt(active.filter(function (r) { return !sched(r); }).length));
+    var line = document.getElementById('c-decomp-line');
+    if (line) {
+      line.innerHTML = 'Derived at load from <code>data/workflows.json</code>: <strong>' + fmt(rows.length) +
+        '</strong> corpus rows = <strong>' + fmt(active.length) + '</strong> active + <strong>' + fmt(disabled.length) +
+        '</strong> manually disabled + <strong>' + fmt(notinapi.length) + '</strong> not in Actions; <strong>' +
+        fmt(withSched.length) + '</strong> carry a <code>schedule</code> trigger and <strong>' +
+        fmt(rows.length - withSched.length) + '</strong> do not. Basis: <code>INDEX.json</code> triggers, ' +
+        'not the category bucket.';
+      line.setAttribute('data-derived', '1');
+    }
+  }).catch(function () { /* fallback: the static literals above remain */ });
+})();
+</script>
+
 </body>
 </html>
