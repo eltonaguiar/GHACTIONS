@@ -5,27 +5,26 @@ One batched pass: **41 API calls** for **349** scheduled workflows (runs are fet
 | Signal | Count |
 |---|---|
 | Scheduled workflows in corpus | 349 |
-| With a main-branch run found | 226 |
-| In progress at capture | 7 |
-| Last run changed since corpus | 110 |
+| With a main-branch run found | 221 |
+| In progress at capture | 6 |
+| Last run changed since corpus | 72 |
 
 ## Latest main-branch conclusion
 
 | Conclusion | Count |
 |---|---|
-| success | 216 |
-| none | 130 |
-| failure | 3 |
+| success | 213 |
+| none | 134 |
+| failure | 2 |
 
-## Not successful (3)
+## Not successful (2)
 
 | Workflow | Conclusion | Run | At | In progress |
 |---|---|---|---|---|
 | `claude-gainer-tracker` | failure | 48309772019 | 2026-12-09T14:29 | - |
-| `daily-picks-snapshot` | failure | 48336179838 | 2026-12-09T15:25 | - |
 | `strategy-exploration` | failure | 48301777551 | 2026-12-09T12:54 | - |
 
-## No main-branch run found (123)
+## No main-branch run found (128)
 
 Expected for several classes, not necessarily a problem:
 - `pull_request`-triggered workflows: the run's head branch is the PR branch, never `main`.
@@ -47,6 +46,7 @@ Expected for several classes, not necessarily a problem:
 - `audit3-evidence` (latest on none)
 - `audit3-health` (latest on none)
 - `auto-shutdown-monitor` (latest on none)
+- `automated-reporting` (latest on none)
 - `backfill-features` (latest on none)
 - `backtest-trades-import` (latest on none)
 - `backup-verify` (latest on none)
@@ -63,6 +63,7 @@ Expected for several classes, not necessarily a problem:
 - `daily-stock-refresh` (latest on none)
 - `daily_runs` (latest on none)
 - `db-backup-email` (latest on none)
+- `db-sync-bidirectional` (latest on none)
 - `db-sync-to-mirror` (latest on none)
 - `deals-refresh` (latest on none)
 - `decile-separation-test` (latest on none)
@@ -77,6 +78,7 @@ Expected for several classes, not necessarily a problem:
 - `etf-trend-forward-month-end` (latest on none)
 - `feature-signals-hourly` (latest on none)
 - `feature-stability-check` (latest on none)
+- `forward-benchmark-ledger` (latest on none)
 - `forward-ledger-sync` (latest on none)
 - `full-site-js-errors` (latest on none)
 - `funding-rate-collector` (latest on none)
@@ -127,6 +129,7 @@ Expected for several classes, not necessarily a problem:
 - `scrape-events` (latest on none)
 - `secret-rotation-check` (latest on none)
 - `secret-rotation-reminder` (latest on none)
+- `secret-scan` (latest on none)
 - `send-accountability-reminders` (latest on none)
 - `sign-coherence-gate` (latest on none)
 - `simulation-picks-resolver` (latest on none)
@@ -137,6 +140,7 @@ Expected for several classes, not necessarily a problem:
 - `stocks-daily-stocksunify` (latest on none)
 - `stocks-daily` (latest on none)
 - `stocksunify2-ledger-port` (latest on none)
+- `strategy-health-report` (latest on none)
 - `strategy-tribunal` (latest on none)
 - `swarm-janitor` (latest on none)
 - `swarm-pick-review` (latest on none)
@@ -166,7 +170,6 @@ Expected for several classes, not necessarily a problem:
 - [ ] **algorithm-competition-refresh** - no main run: confirm enabled/needed
 - [ ] **alpha-engine-bond** - no main run: confirm enabled/needed
 - [ ] **alpha-engine-daily-picks** - no main run: confirm enabled/needed
-- [ ] **alpha-engine-live** - watch in-progress run 48324903833
 - [ ] **alpha-equity-breakout** - no main run: confirm enabled/needed
 - [ ] **alpha-suite-daily-refresh** - no main run: confirm enabled/needed
 - [ ] **alpha-weekly-validation** - no main run: confirm enabled/needed
@@ -174,6 +177,7 @@ Expected for several classes, not necessarily a problem:
 - [ ] **audit3-evidence** - no main run: confirm enabled/needed
 - [ ] **audit3-health** - no main run: confirm enabled/needed
 - [ ] **auto-shutdown-monitor** - no main run: confirm enabled/needed
+- [ ] **automated-reporting** - no main run: confirm enabled/needed
 - [ ] **backfill-features** - no main run: confirm enabled/needed
 - [ ] **backtest-trades-import** - no main run: confirm enabled/needed
 - [ ] **backup-verify** - no main run: confirm enabled/needed
@@ -186,17 +190,18 @@ Expected for several classes, not necessarily a problem:
 - [ ] **bt-backtest-trades-sync-2** - no main run: confirm enabled/needed
 - [ ] **cftc-cot-refresh** - no main run: confirm enabled/needed
 - [ ] **claude-gainer-tracker** - fix failing run 48309772019 (failure)
-- [ ] **claudes-test-portfolios** - watch in-progress run 48336094626
-- [ ] **copy-trader-intelligence** - watch in-progress run 48330152609
-- [ ] **daily-picks-snapshot** - fix failing run 48336179838 (failure)
+- [ ] **conviction-picks** - watch in-progress run 48342617518
 - [ ] **daily-prices-yf-refresh** - no main run: confirm enabled/needed
 - [ ] **daily-scrutiny-engine** - no main run: confirm enabled/needed
 - [ ] **daily-stock-refresh** - no main run: confirm enabled/needed
 - [ ] **daily_runs** - no main run: confirm enabled/needed
+- [ ] **darwin-evolution** - watch in-progress run 48341579574
 - [ ] **db-backup-email** - no main run: confirm enabled/needed
+- [ ] **db-sync-bidirectional** - no main run: confirm enabled/needed
 - [ ] **db-sync-to-mirror** - no main run: confirm enabled/needed
 - [ ] **deals-refresh** - no main run: confirm enabled/needed
 - [ ] **decile-separation-test** - no main run: confirm enabled/needed
+- [ ] **deploy-riseoftheclaw** - watch in-progress run 48342246725
 - [ ] **discord-bot** - no main run: confirm enabled/needed
 - [ ] **discord-heartbeat** - no main run: confirm enabled/needed
 - [ ] **discord_status** - no main run: confirm enabled/needed
@@ -208,12 +213,12 @@ Expected for several classes, not necessarily a problem:
 - [ ] **etf-trend-forward-month-end** - no main run: confirm enabled/needed
 - [ ] **feature-signals-hourly** - no main run: confirm enabled/needed
 - [ ] **feature-stability-check** - no main run: confirm enabled/needed
+- [ ] **forward-benchmark-ledger** - no main run: confirm enabled/needed
 - [ ] **forward-ledger-sync** - no main run: confirm enabled/needed
 - [ ] **full-site-js-errors** - no main run: confirm enabled/needed
 - [ ] **funding-rate-collector** - no main run: confirm enabled/needed
-- [ ] **gainer-predictor** - watch in-progress run 48333835968
+- [ ] **fx-cost-overlap** - watch in-progress run 48342584690
 - [ ] **gate-config-emit** - no main run: confirm enabled/needed
-- [ ] **genome-daily-pipeline** - watch in-progress run 48334108382
 - [ ] **genome-evolution** - no main run: confirm enabled/needed
 - [ ] **gha-stale-workflows-audit** - no main run: confirm enabled/needed
 - [ ] **gha-workflow-audit** - no main run: confirm enabled/needed
@@ -261,9 +266,9 @@ Expected for several classes, not necessarily a problem:
 - [ ] **scrape-events** - no main run: confirm enabled/needed
 - [ ] **secret-rotation-check** - no main run: confirm enabled/needed
 - [ ] **secret-rotation-reminder** - no main run: confirm enabled/needed
+- [ ] **secret-scan** - no main run: confirm enabled/needed
 - [ ] **send-accountability-reminders** - no main run: confirm enabled/needed
 - [ ] **sign-coherence-gate** - no main run: confirm enabled/needed
-- [ ] **signal-integrator** - watch in-progress run 48336178843
 - [ ] **simulation-picks-resolver** - no main run: confirm enabled/needed
 - [ ] **sleeve-daily** - no main run: confirm enabled/needed
 - [ ] **spy-data-refresh** - no main run: confirm enabled/needed
@@ -273,12 +278,14 @@ Expected for several classes, not necessarily a problem:
 - [ ] **stocks-daily** - no main run: confirm enabled/needed
 - [ ] **stocksunify2-ledger-port** - no main run: confirm enabled/needed
 - [ ] **strategy-exploration** - fix failing run 48301777551 (failure)
+- [ ] **strategy-health-report** - no main run: confirm enabled/needed
 - [ ] **strategy-tribunal** - no main run: confirm enabled/needed
 - [ ] **swarm-janitor** - no main run: confirm enabled/needed
 - [ ] **swarm-pick-review** - no main run: confirm enabled/needed
 - [ ] **taste-profile-scan** - no main run: confirm enabled/needed
 - [ ] **torontoevent-algorithm-refresh** - no main run: confirm enabled/needed
 - [ ] **torontoevent-backtest-and-deploy-roocode** - no main run: confirm enabled/needed
+- [ ] **torontoevent-backtest-and-deploy** - watch in-progress run 48342213071
 - [ ] **torontoevent-goldmine-tracker** - no main run: confirm enabled/needed
 - [ ] **track-quick-picks** - no main run: confirm enabled/needed
 - [ ] **validate-hf-asset-class** - no main run: confirm enabled/needed
