@@ -1,0 +1,43 @@
+{
+ "schema": "audit-headline-disclosure/v1",
+ "generated_at": "2026-12-09T11:17:48Z",
+ "commit": "e2e59c6995",
+ "file": "audit_dashboard/template.html",
+ "status": "PENDING_VALIDATION",
+ "gap_measured_on_main_before_the_fix": {
+  "full_ledger": 0,
+  "pnl_headline": 0,
+  "primary_basis": 0,
+  "note": "summary.headline_basis does render, but as a tooltip, and it describes the WR/PF denominator - not the return window"
+ },
+ "live_page_before": {
+  "bytes": 1453313,
+  "full ledger:": 0,
+  "basis:": 1,
+  "full_ledger": 0
+ },
+ "what_the_payload_publishes": {
+  "primary_metric": "total_pnl_pct",
+  "primary_basis": "rolling-100 compounded equal-weight (bounded) - last 100 resolved trades, 10% per-trade cap",
+  "values": {
+   "rolling_100_compounded_ew": {
+    "2026-12-08T15:06Z": 250.18,
+    "2026-12-09T09:47Z": -11.25
+   },
+   "raw_additive_sum": {
+    "2026-12-08T15:06Z": -1613.98,
+    "2026-12-09T09:47Z": -2096.46
+   },
+   "full_ledger_compounded_ew": {
+    "2026-12-08T15:06Z": -99.0,
+    "2026-12-09T09:47Z": -99.0
+   }
+  }
+ },
+ "change": "Total PnL card appends 'basis: <payload primary_basis>' and 'full ledger: <pct>' to its existing sub-line block; additive only, every access null-checked, wrapped in try/catch",
+ "safety": {
+  "why_guarded": "the block sits in the summary grid where an exception renders zero cards - the template's own note at L5889 records that failure mode",
+  "syntax": "inserted block passes node --check standalone; all 27 <script> blocks pass node --check after the edit"
+ },
+ "validation_required": "the next audit-dashboard build must render 'basis:' and 'full ledger:' on the Total PnL card of https://findtorontoevents.ca/audit/"
+}
