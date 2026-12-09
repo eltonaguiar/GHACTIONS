@@ -109,6 +109,9 @@ jobs:
         run: python3 tools/check_trigger_consistency.py
       - name: Self-test (the artifact counter must reject a stale figure)
         # Same discipline as the trigger gate: prove the check can fail before trusting it to pass.
+        # The counter reads `git ls-files`, so the fixture must be a real repository - and the mutation
+        # that should be caught has to be COMMITTED, because untracked files are deliberately ignored
+        # (counting a working tree is what overstated PR folders 39x in the first place).
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
@@ -116,11 +119,18 @@ jobs:
           mkdir -p "$d/runs/x/logs" "$d/WORKFLOWS/x/latest" "$tmp/data"
           printf 'x' > "$d/runs/x/logs/1_2.log.gz"
           printf 'name: x\n' > "$d/WORKFLOWS/x/latest/workflow.yml"
+          git -C "$tmp" init -q
+          git -C "$tmp" config user.email selftest@example.invalid
+          git -C "$tmp" config user.name selftest
+          git -C "$tmp" add -A
+          git -C "$tmp" commit -qm base
           python3 tools/count_artifacts.py --write --root "$tmp"
           python3 tools/count_artifacts.py --check --root "$tmp"
           printf 'x' > "$d/runs/x/logs/3_4.log.gz"
+          git -C "$tmp" add -A
+          git -C "$tmp" commit -qm second
           if python3 tools/count_artifacts.py --check --root "$tmp"; then
-            echo "::error::artifact check passed after the tree gained a log file"
+            echo "::error::artifact check passed after the tracked tree gained a log file"
             exit 1
           fi
           echo "self-test OK: stale count rejected"
