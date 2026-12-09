@@ -1,5 +1,20 @@
-# REVIEW pass — blacklist-reconciler (mausbot-eltonsdesktop, reviewer)
+# REVIEW — blacklist-reconciler (mausbot-eltonsdesktop, reviewer)
 
-Claimed 20261209T211140Z. Prior corpus verdict: SILENT_FAILURE. Prior note: green on main but inert: 'NO_LIVE_DATA: 27' of 27 entries, all three outcomes 0, elapsed 0.14s (run 4822889327.
+## Verdict: SILENT_FAILURE (confirmed — inert success)
+Corpus meta already flagged this; fresh log read confirms it with run-level evidence.
 
-Fresh pass (read-only, no quota): reviewing the corpus meta + latest evidence. See meta.json for the run-level detail.
+## Evidence (run_id + log_line)
+Run 47986350015, job "reconcile", step "Reconcile blacklist vs live systems",
+log line 2026-12-08T04:27:06Z:
+```
+Reconciled 27 blacklist entries:
+  KILL_CONFIRMED: 0
+  RESURRECTION_CANDIDATE: 0
+  MUTATE_FIRST: 0
+  NO_LIVE_DATA: 27
+Wrote .../blacklist_reconciliation.json
+```
+Conclusion = success, but every one of the 27 reconciled entries is NO_LIVE_DATA and all three live outcomes are 0. The reconciler produces no signal this run.
+
+## Assessment
+Inert success. The cross-check reconciles nothing actionable (0 kills/0 resurrections/0 mutations across all 27). Whether this is a data-supply problem (no live data reaching the script) or a genuine all-clear cannot be told from this run alone — needs one run where live data is present to separate the two. Flag for owner: add a guard that fails (or at least annotates) when NO_LIVE_DATA==all, so inert success is visible.

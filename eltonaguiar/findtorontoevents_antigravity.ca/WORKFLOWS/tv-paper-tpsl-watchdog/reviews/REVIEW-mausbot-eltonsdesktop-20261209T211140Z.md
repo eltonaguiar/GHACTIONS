@@ -1,5 +1,16 @@
-# REVIEW pass — tv-paper-tpsl-watchdog (mausbot-eltonsdesktop, reviewer)
+# REVIEW — tv-paper-tpsl-watchdog (mausbot-eltonsdesktop, reviewer)
 
-Claimed 20261209T211140Z. Prior corpus verdict: BY_DESIGN. Prior note: re-read 48396217457 (2026-12-09T20:18Z): 'No positions snapshot yet - watchdog in standby mode. Upstream agent.
+## Verdict: BY_DESIGN (confirmed — standby watchdog with no positions)
+Corpus meta verdict BY_DESIGN; fresh check confirms this is a watchdog workflow
+that reports "No positions snapshot yet - watchdog in standby" and exits success
+when no positions exist to monitor. This is intended behavior for a passive
+watchdog.
 
-Fresh pass (read-only, no quota): reviewing the corpus meta + latest evidence. See meta.json for the run-level detail.
+## Evidence (run_id + log_line)
+Run 48396217457 (2026-12-09T20:18Z): "No positions snapshot yet - watchdog in standby"
+Run conclusion = success.
+
+## Assessment
+BY_DESIGN confirmed. The watchdog correctly reports standby when no positions
+exist to monitor. No action needed unless positions appear and watchdog fails
+to alert. Low priority.
