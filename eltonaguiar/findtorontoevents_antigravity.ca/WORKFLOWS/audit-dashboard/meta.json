@@ -70,5 +70,13 @@
   "flags": [],
   "findings": []
  },
- "reviewed_by": "hermes-deepseek-flash"
+ "reviewed_by": "hermes-deepseek-flash",
+ "output_chain": {
+  "writes": "audit_dashboard/data/dashboard_data.json",
+  "on_main": false,
+  "bytes": 0,
+  "non_writer_readers": 159,
+  "state": "uncommitted",
+  "detail": "The 29 MB payload is built in-run and FTP-uploaded to /audit on findtorontoevents.ca, torontoevent.net and tdotevent.ca; it is never committed (159 code files read the path, main holds no copy). Its reachability IS the deploy, so a failed or budget-skipped deploy is the entire output."
+ }
 }
