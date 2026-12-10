@@ -1,86 +1,114 @@
 {
- "category": "main",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 16.6,
-  "failure_pct": 60.73,
-  "minutes": 14106.0,
-  "runs": 849,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 8566.6,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 2,
-   "path": "runs/ci-tests/logs/",
-   "run_id": 48168590094
+  "category": "main",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 16.6,
+    "failure_pct": 60.73,
+    "minutes": 14106.0,
+    "runs": 849,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 8566.6,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 2,
-   "path": "runs/ci-tests/jobs_48168590094.json",
-   "run_id": 48168590094
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 2,
+      "path": "runs/ci-tests/logs/",
+      "run_id": 48168590094
+    },
+    "run_json": {
+      "jobs": 2,
+      "path": "runs/ci-tests/jobs_48168590094.json",
+      "run_id": 48168590094
+    },
+    "workflow_yml": {
+      "sha256": "8346572ed213dcefb24bc4e24b76cf09b7c82e1600c82684a4abf05b380da32a",
+      "bytes": 30837,
+      "git_blob_sha": "3fef4da92e34502916427a81d650dddb1463d503",
+      "captured_at": "2026-12-10T12:31:17Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "8346572ed213dcefb24bc4e24b76cf09b7c82e1600c82684a4abf05b380da32a",
-   "bytes": 30837,
-   "git_blob_sha": "3fef4da92e34502916427a81d650dddb1463d503",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "ci-tests.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48397114260,
+    "conclusion": "success",
+    "at": "2026-12-09T20:35:22Z",
+    "branch": "main"
+  },
+  "last_reviewed_utc": "2026-12-09T12:50:00Z",
+  "path": ".github/workflows/ci-tests.yml",
+  "priority_quadrant": "Q1",
+  "reviewed_at": "2026-12-09",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 4,
+  "slug": "ci-tests",
+  "trigger_note": "Corrected 2026-12-09: recorded as pull_request/push/workflow_dispatch with crons 0 while the stored WORKFLOWS/ci-tests/latest/workflow.yml carries 'on: schedule: cron: 17 */4 * * *'. The record contradicted the artifact in its own folder, so the corpus filed ci-tests - its largest cost item - as non-scheduled. Found by tools/check_trigger_consistency.py.",
+  "triggers": [
+    "pull_request",
+    "push",
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "GREEN_VERIFIED on main after two fixes. Was failing/flaky: 20 failures in ~98 ci-tests runs over 48h, each a COLLECTION error that aborted all 747 tests. Two stacked sys.path defects: (1) scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert, which cannot work once pytest has imported the repo-root utils package (sys.modules is consulted before sys.path) - fixed relatively in #1958; (2) scripts/utils.py then inserted scripts/ at sys.path[0] unconditionally, so alpha_engine modules doing 'from config import DATA_DIR' got scripts/config.py instead - fixed in #1961 by inserting only when __package__ is unset. VERIFIED: dispatch 48513913741 on main, 'test (3.11): success', 'test (3.12): success'.\n\n2026-12-10T14:43Z Q1 IS STALE - re-measured live from the API. The stored cost block (849 runs / 14,106 min / 60.73% failure) comes from a 2026-12 usage export that predates the 2026-12-09 fixes to this file (PR single-leg matrix 96ec27ca84 'trim ci-tests PR matrix', the path filters, and the latest-wins concurrency group). Measured today across the last 100 runs fetched (95 completed) covering 2026-12-10T09:42Z..14:35Z: 72 success, 23 cancelled, **0 failures**, median duration 11.9 min, 19.5 runs/hour, events 86 pull_request / 8 push / 1 schedule. 995 runner-minutes over 4.9 h = 204 runner-min/hour = ~81.5 runner-hours/day if that rate holds - roughly 10x the export's ~470 min/day, because today is a PR storm, not because of defects. By the corpus's own definition that is Q2 (failure < 10%, runs >= 100 = reliable but busy), not Q1 - but the published quadrant stays derived from the export, because build_index.py computes it from the cost CSV and an override field no code reads would be a lie in the data. The staleness is recorded here and in reports/ instead. The cost lever left is RUNTIME, not matrix: xdist was tried and reverted because 7 tests mutate shared global state (documented at the matrix block, 311 s vs 409 s parallel but 7 failures), so the only safe saving is making those 7 hermetic first. Cancelled runs are 24% of starts and still burn ~3.4 min median each.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 37,
+    "failures": 9,
+    "failure_rate": 24.32,
+    "avg_minutes": 3.76,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q1",
+    "reason": "failure 60.7% >= 10.0% and runs 849 >= 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 849,
+    "failure_rate": 60.73,
+    "avg_minutes": 16.6,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 6,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "live_metrics": {
+    "measured_utc": "2026-12-10T14:42:37Z",
+    "window": {
+      "from": "2026-12-10T09:42:08Z",
+      "to": "2026-12-10T14:35:06Z",
+      "hours": 4.88
+    },
+    "fetched": 100,
+    "completed": 95,
+    "conclusions": {
+      "cancelled": 23,
+      "success": 72
+    },
+    "minutes_by_conclusion": {
+      "cancelled": 97.6,
+      "success": 897.9
+    },
+    "total_minutes": 995.5,
+    "runs_per_hour": 19.46,
+    "median_minutes": 11.9,
+    "events": {
+      "pull_request": 86,
+      "schedule": 1,
+      "push": 8
+    },
+    "stored_corpus_failure_pct": 60.73,
+    "verdict": "live 0 failures in 95 completed runs; stored failure_pct is stale (pre path-filter/concurrency fixes)"
   }
- },
- "file": "ci-tests.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48397114260,
-  "conclusion": "success",
-  "at": "2026-12-09T20:35:22Z",
-  "branch": "main"
- },
- "last_reviewed_utc": "2026-12-09T12:50:00Z",
- "path": ".github/workflows/ci-tests.yml",
- "priority_quadrant": "Q1",
- "reviewed_at": "2026-12-09",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 4,
- "slug": "ci-tests",
- "trigger_note": "Corrected 2026-12-09: recorded as pull_request/push/workflow_dispatch with crons 0 while the stored WORKFLOWS/ci-tests/latest/workflow.yml carries 'on: schedule: cron: 17 */4 * * *'. The record contradicted the artifact in its own folder, so the corpus filed ci-tests - its largest cost item - as non-scheduled. Found by tools/check_trigger_consistency.py.",
- "triggers": [
-  "pull_request",
-  "push",
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "GREEN_VERIFIED on main after two fixes. Was failing/flaky: 20 failures in ~98 ci-tests runs over 48h, each a COLLECTION error that aborted all 747 tests. Two stacked sys.path defects: (1) scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert, which cannot work once pytest has imported the repo-root utils package (sys.modules is consulted before sys.path) - fixed relatively in #1958; (2) scripts/utils.py then inserted scripts/ at sys.path[0] unconditionally, so alpha_engine modules doing 'from config import DATA_DIR' got scripts/config.py instead - fixed in #1961 by inserting only when __package__ is unset. VERIFIED: dispatch 48513913741 on main, 'test (3.11): success', 'test (3.12): success'.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 37,
-  "failures": 9,
-  "failure_rate": 24.32,
-  "avg_minutes": 3.76,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q1",
-  "reason": "failure 60.7% >= 10.0% and runs 849 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 849,
-  "failure_rate": 60.73,
-  "avg_minutes": 16.6,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 6,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }
