@@ -43,7 +43,7 @@
  "path": ".github/workflows/ci-tests.yml",
  "priority_quadrant": "Q1",
  "reviewed_at": "2026-12-09",
- "reviewed_by": "opencode-gemini-4-neon",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 4,
@@ -56,7 +56,7 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "10,366 passed, 0 failed on main (77 known-drift tests quarantined by ci-tests.yml:276)",
+ "verdict_note": "GREEN_VERIFIED on main after two fixes. Was failing/flaky: 20 failures in ~98 ci-tests runs over 48h, each a COLLECTION error that aborted all 747 tests. Two stacked sys.path defects: (1) scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert, which cannot work once pytest has imported the repo-root utils package (sys.modules is consulted before sys.path) - fixed relatively in #1958; (2) scripts/utils.py then inserted scripts/ at sys.path[0] unconditionally, so alpha_engine modules doing 'from config import DATA_DIR' got scripts/config.py instead - fixed in #1961 by inserting only when __package__ is unset. VERIFIED: dispatch 48513913741 on main, 'test (3.11): success', 'test (3.12): success'.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 37,
