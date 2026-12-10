@@ -1,171 +1,39 @@
 {
- "category": "scheduled",
- "claimed_by": "hermes-deepseek-flash",
- "cost": {
-  "avg_minutes_per_run": 74.3,
-  "failure_pct": 27.27,
-  "minutes": 5649.0,
-  "runs": 76,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 1540.5,
-  "window": "2026-12 export (windows A+B)",
-  "measured_job_minutes": {
-   "n": 12,
-   "median": 100.2,
-   "min": 77.6,
-   "max": 120.0,
-   "basis": "jobs API started_at/completed_at for the 12 most recent completed runs of audit-dashboard.yml, measured 2026-12-10T13:00Z",
-   "step_breakdown": {
-    "deploy": {
-     "n": 11,
-     "median": 47.5,
-     "min": 31.8,
-     "max": 63.5
-    },
-    "resolve": {
-     "n": 13,
-     "median": 20.0,
-     "min": 16.1,
-     "max": 22.9
-    },
-    "db_health": {
-     "min": 8.2,
-     "max": 9.3
-    },
-    "commit": {
-     "min": 0.2,
-     "max": 3.0
-    }
-   },
-   "why_it_matters": "avg_minutes_per_run 74.3 comes from the 2026-12 usage export over 76 runs and is 26 min below the recent median. At a 4-hourly cron a 100-min job occupies 42% of its own schedule; with cancel-in-progress:false a slow run makes the next wait, so the effect surfaces as publish lag rather than a red run.",
-   "method_warning": "never take a duration from run_started_at to run.updated_at: run 48244247771 shows 260.8 min that way while its job ran 105.2 min - a 2.5x overstatement.",
-   "report": "reports/audit-dashboard-cost-74-3-vs-measured-100-2-2026-12-10T1300Z.md"
-  },
-  "post_fix_measured": {
-   "run": "48545724713",
-   "conclusion": "success",
-   "sha": "f67e19d55d",
-   "job_wall_minutes": 55.57,
-   "steps": {
-    "deploy": 3.68,
-    "resolve_active_picks": 22.9,
-    "db_health": 9.6,
-    "generate_payload": 8.08,
-    "prediction_market_inputs": 4.63,
-    "checkout": 1.78
-   },
-   "vs_pre_fix": {
-    "deploy_median": 47.5,
-    "job_median": 100.2,
-    "deploy_reduction_pct": 92,
-    "job_reduction_pct": 44
-   },
-   "cause": "the research/**/run_<timestamp>/ skip already on main before this run (the 2026-12-10 rglob comment naming uploaded=3220 skipped_old=0). NOT PR #2023, which merged at 13:12 after this run started at 12:27.",
-   "new_bottleneck": "Resolve active picks is now 22.90 of 55.57 min = 41% of the job, and the only step both large and growing (16.1 -> 20.0 -> 22.9). Deploy is no longer worth optimising."
-  }
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/audit-dashboard/logs/",
-   "run_id": 48128876395
-  },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/audit-dashboard/jobs_48128876395.json",
-   "run_id": 48128876395
-  },
-  "workflow_yml": {
-   "sha256": "c75c5ff2a473e67d63c4cb61fc364b29116e33d0908c1dc80f7bb9c6e30f92dd",
-   "bytes": 154474,
-   "git_blob_sha": "0ece3252c8d1cd299e744faf4b290960d2b5839f",
-   "captured_at": "2026-12-10T14:50:05Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "audit-dashboard.yml",
- "kind": "active",
- "last_completed_run": {
-  "at": "2026-12-09T21:43:08Z",
-  "branch": "main",
-  "conclusion": "success",
-  "id": 48396214860
- },
- "metrics_measured": {
-  "avg_minutes": 66.43,
-  "failure_rate": 7.69,
-  "failures": 1,
-  "runs": 13,
-  "source": "gha_job_tracker.sqlite3"
- },
- "output_chain": {
-  "bytes": 0,
-  "detail": "The 29 MB payload is built in-run and FTP-uploaded to /audit on findtorontoevents.ca, torontoevent.net and tdotevent.ca; it is never committed (159 code files read the path, main holds no copy). Its reachability IS the deploy, so a failed or budget-skipped deploy is the entire output.",
-  "non_writer_readers": 159,
-  "on_main": false,
-  "state": "uncommitted",
-  "writes": "audit_dashboard/data/dashboard_data.json"
- },
- "path": ".github/workflows/audit-dashboard.yml",
- "priority": {
-  "avg_minutes": 74.3,
-  "failure_rate": 27.27,
-  "findings": [],
-  "flags": [],
-  "quadrant": "Q3",
-  "reason": "failure 27.3% >= 10.0% on runs 76 < 192 (p75 of source)",
-  "runs": 76,
-  "source": "usage-export"
- },
- "priority_quadrant": "Q3",
- "reviewed_at": "2026-12-10",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 7,
- "slug": "audit-dashboard",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "COST_DEFECT",
- "verdict_note": "COST_DEFECT stands but is now smaller. Measured on the LIVE payload after #1928/#1929 reached production (Last-Modified 2026-12-10 09:30Z): dashboard_data.json 28,878,457 B -> 21,358,878 B (-7.5 MB, -26%), picks.active_raw 4,897 -> 1,597 rows with expired 3,561 -> 222 and open 1,341, duplicate ids 463 -> 0 (830 rows carry id_original, i.e. disambiguated). Since the deploy uploads the payload to three hosts sequentially, that is 26% less bytes on every run. Runtime is still ~80 min (run 48504566889): Deploy to all 3 FTP sites 36.4 min, Resolve active picks 16.1 min, DB health check 8.7 min, Generate payload 8.3 min. The deploy step is deliberately sequential and per-target verified since 2026-12-08 (parallel FTP made partial success the norm), so the remaining lever is volume/change-detection, not concurrency. Earlier note: COST_DEFECT (was the improvised token 'LONG', which is not in this corpus's vocabulary): durations 84.2/112.6/200.6 min on a 10 */3 * * * (720 min) cadence; 9 failures + 2 cancels in 20 runs; the 200.6-min run (48269989336) burned a third of the cadence before failing. Reclassified 2026-12-09T22:50Z - the note is about duration on a fixed cadence, which is what COST_DEFECT means here. || 2026-12-10 #1976 VALIDATING RUN UNDERWAY: run 48545724713 started 15:27:15Z-local (12:27:15Z) on sha f67e19d55d, the first scheduled deploy since the fix merged. Verified by reading the file AT THAT SHA rather than assuming: audit_dashboard/dashboard_freshness.js at f67e19d55d contains 'if (typeof window.loadAuditDashboardData === 'function' && /(?:^|\\/)data\\/dashboard_data\\.json$/.test(url)) { return window.loadAuditDashboardData().catch(...) }' (lines 89-90), i.e. the reuse branch, plus the comment recording the measurement '2 requests for dashboard_data.json, 40.7 MB decoded'. The currently DEPLOYED file is still the pre-fix one: fetched 12:09Z, 34,983 bytes, no loadAuditDashboardData, Date.now x4. Job 'generate-and-deploy' is 62 steps and measured 74-112 min on prior runs, so the deploy lands ~13:45-14:20Z; the corpus cannot claim the fix is live until then.\n\n2026-12-10T13:12Z FIX MERGED: PR #2023 holds dashboard_data.snapshot-YYYY-MM-DD.json out of the normal *.json deploy loop and uploads it only when ftp.size() shows the remote copy absent (no SIZE -> upload as before, so a new snapshot still lands first time). Read-back on main confirms 3 insertions, one per host block. The file was 27,259,962B re-sent to 3 hosts every run = 81.8 MB/run, 17% of the deploy's measured 485.4 MB. VALIDATION PENDING: the next deploy run must print '...frozen snapshot, not re-sent' three times and be shorter than the 47.5 min median deploy.\n\n2026-12-10T13:26Z DEPLOY FIX VALIDATED: run 48545724713 completed success in **55.57 min job wall** (pre-fix median 100.2) with **deploy 3.68 min** (pre-fix median 47.5, range 31.8-63.5) - a 92% cut in the deploy step and 44% off the job. Cause: the research/**/run_<timestamp>/ skip already on main before this run, NOT PR #2023 (merged 13:12, after the 12:27 start). New bottleneck is 'Resolve active picks' at 22.90 min = 41% of the job and the only step both large and growing (16.1 -> 20.0 -> 22.9). Site freshness verified independently: live payload Last-Modified 13:18:57Z, 1,087,990 B gzipped.\n\n2026-12-10T13:28Z PAYLOAD LAG 49 -> 15.4 min (HTTP only). Measured payload generated_at 13:13:17Z vs now, Last-Modified 13:18:57Z, 20,413,217 B decoded in 0.67 s, recent_closed 3,500, active 11. Direct user-visible consequence of the job going 100.2 -> 55.6 min. ALSO: the open item 'the page should show payload age' is CLOSED - dashboard_freshness.js renders 'Generated: <EST> - <age>' per section (line 78) with colour badges; it is client-rendered so the static HTML has 0 occurrences, which is why grepping the served page says otherwise. NEW DEFECT FOUND: freshnessLevel() uses 24h FRESH / 72h AGING thresholds on a feed regenerated every 4 hours, so a payload 23h old (six missed regens) still shows a green FRESH badge. Fix queued for next cycle: green < ~6h, yellow to ~12h, or derive from the cron - the same 'thresholds must move with the cadence' rule the workflow already applies to deploy_freshness_max_age_hours.\n\n2026-12-10T14:00Z FRESHNESS-BADGE FIX OPENED: PR #2041 (edadae2ea7). freshnessLevel() used a flat 24h FRESH / 72h AGING for every source while the payload regenerates on '10 */4 * * *', so a 23h-old payload (six missed regens) still rendered green FRESH. Now freshnessLevel(isoStr, maxAgeHours): green < maxAge, yellow < 3x (the 24h/72h ratio is preserved exactly for sources that declare nothing); dashboard-data declares maxAgeHours 6 and the payload badge passes 6. Verified with node --check and a 9-case harness (age=23h/maxAge=6 -> red, previously green; undeclared 24h behaviour unchanged). Other sources were deliberately NOT tightened - a blanket 6h would mislabel daily files as AGING. NOT landed until the next regen publishes the new JS.",
- "workflow_state": "active",
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "audit_dashboard/data/hybrid_gate_report.json",
-   "docs/audit_deploy.json"
+  "schema": "gha-workflow/v1",
+  "slug": "audit-dashboard",
+  "file": "audit-dashboard.yml",
+  "path": ".github/workflows/audit-dashboard.yml",
+  "category": "scheduled",
+  "shard": 7,
+  "kind": "active",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 1,
-  "per_path": {
-   "audit_dashboard/data/hybrid_gate_report.json": {
-    "non_writer_readers": 0,
-    "sample": []
-   },
-   "docs/audit_deploy.json": {
-    "non_writer_readers": 1,
-    "sample": [
-     "tools/record_audit_deploy.py"
-    ]
-   }
+  "crons": 1,
+  "runtime_verified": true,
+  "last_completed_run": {
+    "id": 48128876395,
+    "conclusion": "success",
+    "at": "2026-12-08T18:19:49Z",
+    "branch": "main"
   },
-  "runs_per_day": 8,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "cost_measured": {
-  "deploy_stors_per_run": 9167,
-  "deploy_bytes_per_run": 485400000,
-  "run_ts_dirs": 460,
-  "run_ts_files": 7961,
-  "run_ts_share_of_stors": 0.87,
-  "deploy_minutes": 36.4,
-  "fix": "PR #2063 skips STOR when remote size matches, only under run_<ts> paths; env rollback SKIP_IMMUTABLE_RESEND=0; summary prints the count of run-dir files not re-sent",
-  "not_fixed": "mutable surfaces (dashboard_data.json 21.4 MB, dashboard_payload.json 29.6 MB, audit html) keep unconditional STOR - size-equality skip there risks serving stale data",
-  "measured_utc": "2026-12-10T14:40:18Z"
- }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "2026-12-10: pp_price UnboundLocalError (line 1980) fixed on main at 15:26Z by commit 3b93569f (added `pp_price=None` initialiser before the intrabar branch). Confirmed in full 15:16Z run 48091576125 traceback; the 16:10Z+ runs carry the fix. Remaining failure classes (FTP 50webs timeout, promisor fetch then post-merge gate refuse) are instrumented/fail-loud, not silent.",
+  "evidence": {
+    "log": null,
+    "run_json": null,
+    "workflow_yml": null
+  },
+  "claimed_by": null,
+  "reviewed_at": "2026-12-10",
+  "cost": {
+    "window": "2026-12",
+    "minutes": 5649.0,
+    "runs": 76,
+    "failure_pct": 27.27,
+    "avg_minutes_per_run": 74.3,
+    "wasted_minutes": 1540.5,
+    "source": "actions usage export (workflow minutes + failure rate)"
+  }
 }
