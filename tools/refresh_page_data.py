@@ -91,12 +91,24 @@ def make_or_check(root, write):
     hb = {r.get("slug"): r for r in have_obj.get("workflows", [])}
     for r in build(idx)["workflows"]:
         o = hb.get(r["slug"], {})
-        for k in ("verdict", "category", "event_type", "priority_quadrant", "workflow_state"):
+        # Compare EVERY key, not a fixed list. A hardcoded subset reported
+        # "(0 difference(s))" when only `verdict_note` had changed (2026-12-10), which is
+        # unactionable: the gate said stale and named nothing.
+        for k in sorted(set(r) | set(o)):
             if o.get(k) != r.get(k):
-                diff.append(f"{r['slug']}: page {k}={o.get(k)!r} != INDEX {k}={r.get(k)!r}")
+                a, b = str(o.get(k)), str(r.get(k))
+                # Show where they diverge, not two long prefixes that look identical.
+                at = next((i for i in range(min(len(a), len(b))) if a[i] != b[i]), min(len(a), len(b)))
+                lo = max(0, at - 24)
+                diff.append(f"{r['slug']}: page {k} differs at char {at}: "
+                            f"page ...{a[lo:at + 60]!r} != INDEX ...{b[lo:at + 60]!r}")
     for k in ("verdicts", "counts", "quadrants", "event_types"):
         if have_obj.get(k) != build(idx).get(k):
             diff.append(f"aggregate {k} differs")
+    if not diff:
+        at = next((i for i in range(min(len(have), len(want))) if have[i] != want[i]), min(len(have), len(want)))
+        diff.append(f"byte-level difference at offset {at} with no differing key "
+                    f"(have {len(have)} bytes, want {len(want)}) - likely ordering or formatting")
     print(f"::error::data/workflows.json is stale against INDEX.json ({len(diff)} difference(s)); run --write")
     for d in diff[:12]:
         print(f"   {d}")
