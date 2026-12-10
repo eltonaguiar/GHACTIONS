@@ -1,5 +1,10 @@
 # Genome pipeline: third FTP attempt is unreachable after a failed second attempt
 
+**Update 2026-12-10:** This finding applied to the revision reviewed below.
+PR #1943 changed the condition, and a later run reached the third attempt.
+See the [follow-up](REVIEW-MAUSBOT-RETRY-FOLLOWUP-2026-12-10.md) for
+current evidence and the remaining recovery concern.
+
 Review only; no workflow fix or dispatch was made.
 
 ## Evidence and verdict
