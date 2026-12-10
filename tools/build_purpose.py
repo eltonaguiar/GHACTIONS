@@ -3,7 +3,15 @@
 workflow YAML we already store, so the inventory page can explain a row
 instead of only grading it.
 
-Source of truth: eltonaguiar/<repo>/WORKFLOWS/<slug>/workflow.yml (+ meta.json).
+Source of truth: eltonaguiar/<repo>/WORKFLOWS/<slug>/latest/workflow.yml (+ meta.json).
+
+2026-12-10: this used to read WORKFLOWS/<slug>/workflow.yml - the legacy root copy. There are TWO copies of
+every workflow YAML, and tools/refresh_workflow_yaml.py only maintains `latest/`. Measured today: 443 slugs
+have both copies and **298 of them differ** (67%); meme-scanner-v2's root copy still advertises the retired
+176-runs/day crons while `latest/` carries the current 48/day. So this builder was generating the published
+purpose/job data from a file that disagrees with main for two thirds of the repo, while the freshness gate
+reported "421 current / 0 stale" about the other copy. Read `latest/`, fall back to the root copy only when
+no `latest/` exists (4 slugs), and say which was used in `derived_from`.
 Output: data/purpose.json  -- derived, never hand-edited.
 
 A purpose is taken from, in order:
@@ -327,7 +335,13 @@ def cron_explain(expr):
 
 
 def build_one(slug, row):
-    wf_path = os.path.join(WORKFLOWS, slug, "workflow.yml")
+    # Prefer the maintained copy. The root-level workflow.yml is a legacy duplicate that
+    # refresh_workflow_yaml.py does not touch; on 2026-12-10 298 of 443 slugs disagreed with it.
+    wf_path = os.path.join(WORKFLOWS, slug, "latest", "workflow.yml")
+    _wf_source = "latest/workflow.yml"
+    if not os.path.exists(wf_path):
+        wf_path = os.path.join(WORKFLOWS, slug, "workflow.yml")
+        _wf_source = "workflow.yml (legacy root copy - no latest/ present)"
     if not os.path.exists(wf_path):
         return {"slug": slug, "name": row.get("file") or slug,
                 "purpose": "workflow YAML not captured for this entry (residue or removed file).",
@@ -420,7 +434,8 @@ def main():
         out[slug] = build_one(slug, row)
     payload = {
         "schema": "gha-purpose/v1",
-        "derived_from": "WORKFLOWS/<slug>/workflow.yml + meta.json (see tools/build_purpose.py)",
+        "derived_from": ("WORKFLOWS/<slug>/latest/workflow.yml + meta.json (falls back to the legacy root "
+                         "copy when no latest/ exists; see tools/build_purpose.py)"),
         "count": len(out),
         "workflows": out,
     }
