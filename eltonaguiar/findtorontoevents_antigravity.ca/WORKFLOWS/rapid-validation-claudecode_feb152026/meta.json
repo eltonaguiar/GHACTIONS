@@ -5,10 +5,10 @@
  "event_type": "schedule",
  "evidence": {
   "workflow_yml": {
-   "sha256": "2a25ebe7a9c672d26a7a08f25084a7ad5b071925076486c89f792ed1e11a579b",
    "bytes": 4466,
-   "git_blob_sha": "bebcb02d30a1225851deb88bebd5a5457ff4938e",
    "captured_at": "2026-12-10T11:41:50Z",
+   "git_blob_sha": "bebcb02d30a1225851deb88bebd5a5457ff4938e",
+   "sha256": "2a25ebe7a9c672d26a7a08f25084a7ad5b071925076486c89f792ed1e11a579b",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
@@ -16,8 +16,8 @@
  "kind": "active",
  "last_completed_run": {
   "at": "2026-12-10T11:21:48Z",
-  "run_id": "48534610219",
-  "note_2026_12_10": "set from the run this row's note cites; the stored value 2026-12-10T00:47:47Z predated the verification"
+  "note_2026_12_10": "set from the run this row's note cites; the stored value 2026-12-10T00:47:47Z predated the verification",
+  "run_id": "48534610219"
  },
  "output_chain": {
   "detail": "Run 48505311263 shows the producer side working and the consumer side empty: the deploy step uploaded the dashboard and api files to the webroot, then GET run_validation.php answered {'ok': false, 'error': 'Database connection failed'} and action=status answered 'Initialized: True', 'Last updated: Never', 'Promoted: 0', 'Testing: 0', 'Eliminated: 0'. So the dashboard is reachable but has never had a ranking to show - the chain is broken at the engine's database, not at the page. Nothing in /audit reads it: the audit payload has no rapid_validation source.",
@@ -44,5 +44,5 @@
   "workflow_dispatch"
  ],
  "verdict": "RED",
- "verdict_note": "RED for a SERVER-SIDE reason, not a workflow fault. Run 48534610219 (11:21Z, workflow_dispatch) step 'Trigger validation on server' failed with: 'Status: FAILED / Error: Database connection failed' and exit 1 - the workflow correctly surfaced it. Probed 11:33Z: rapid_signal_engine.php?action=status returns ok:true initialized:true (BUT rankings promoted/testing/eliminated all 0 and signals.total 0), and run_validation.php answers HTTP 200 - so the endpoint is up and its PHP cannot reach its database. Also note this workflow was invisible to the corpus until 2026-12-10 (1,207 runs, no row): it is a 'dark workflow'. Next step is the host-side DB for rapid_validation, not a YAML change."
+ "verdict_note": "RED, root-caused precisely (hermes-mercury3). Runs 48539825018 (11:52Z) and the 11:48Z run failed at 'Checking Deployed Status on torontoevent.net' with 'Status response (unparseable):' - the endpoint returned an EMPTY body. Probed: HTTP 500, Content-Length 0, PHP/8.3.37. Reproduced locally on PHP 8.3.37 WITHOUT mysqli: 'Uncaught Error: Call to undefined function mysqli_connect()' at rapid_signal_engine.php:31; display_errors=off turns that into the empty 500. On findtorontoevents.ca a different host defect returns 'Call to undefined function http_response_code()' as an HTTP 200 HTML page. FIXED IN CODE #2002: JSON always emitted, shutdown handler converts fatals to JSON, http_response_code guarded, explicit mysqli guard returns ok:false with a reason, and status.ok is now (bool)$conn instead of a hardcoded true (it used to report ok:true with all-zero counts on a DB-less host - a false-success field). STILL RED BY DESIGN: with no mysqli the engine cannot answer, so it must fail; enabling the extension on the hosts is tracked in #2004. Hardcoded creds in these files are NOT a new finding - the literal-secret-ratchet already freezes that baseline."
 }
