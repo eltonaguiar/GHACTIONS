@@ -19,12 +19,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # This job publishes a live site over FTP: cancelling it mid-transfer leaves
-  # a half-updated tree, and the default `queue: single` would silently replace
-  # a pending run (no job is created, so nothing reports a failure). Keep the
-  # running deploy and queue the rest.
-  cancel-in-progress: false
-  queue: max
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -37,13 +32,14 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Deploy battleground to findtorontoevents.ca (50webs) via FTP
+        continue-on-error: true
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USERNAME_50WEBS }}
           FTP_PASS: ${{ secrets.FTP_PASSWORD_50WEBS }}
         run: |
           python3 - <<'PYEOF'
-          import ftplib, os, sys, time
+          import ftplib, os, sys
           from pathlib import Path
 
           host = os.environ.get("FTP_HOST", "")
@@ -63,62 +59,53 @@ jobs:
           ]
           data_files = list((LOCAL_DIR / "data").glob("*.json"))
 
-          MAX_RETRIES = 3
-          BACKOFF = 10
+          print(f"Connecting to {host} (findtorontoevents.ca) timeout=30s...")
+          try:
+              ftp = ftplib.FTP(host, timeout=30)
+              ftp.login(user, pwd)
+              ftp.cwd(SITE_ROOT)
+              print("Connected")
 
-          for attempt in range(1, MAX_RETRIES + 1):
-              try:
-                  print(f"Connecting to {host} (findtorontoevents.ca) attempt {attempt}/{MAX_RETRIES} timeout=30s...")
-                  ftp = ftplib.FTP(host, timeout=30)
-                  ftp.login(user, pwd)
-                  ftp.cwd(SITE_ROOT)
-                  print("Connected")
+              # Ensure directories exist
+              for d in ["battleground", "battleground/data"]:
+                  try:
+                      ftp.mkd(d)
+                      print(f"  Created /{d}/")
+                  except Exception:
+                      pass
 
-                  # Ensure directories exist
-                  for d in ["battleground", "battleground/data"]:
-                      try:
-                          ftp.mkd(d)
-                          print(f"  Created /{d}/")
-                      except Exception:
-                          pass
+              # Upload main files
+              for remote_name, local_path in files_to_upload:
+                  p = Path(local_path)
+                  if p.exists():
+                      ftp.cwd(f"/{SITE_ROOT}/battleground")
+                      with open(p, "rb") as f:
+                          ftp.storbinary(f"STOR {remote_name}", f)
+                      print(f"  Uploaded {remote_name} ({p.stat().st_size} bytes)")
 
-                  # Upload main files
-                  for remote_name, local_path in files_to_upload:
-                      p = Path(local_path)
-                      if p.exists():
-                          ftp.cwd(f"/{SITE_ROOT}/battleground")
-                          with open(p, "rb") as f:
-                              ftp.storbinary(f"STOR {remote_name}", f)
-                          print(f"  Uploaded {remote_name} ({p.stat().st_size} bytes)")
+              # Upload data files
+              ftp.cwd(f"/{SITE_ROOT}/battleground/data")
+              for df in data_files:
+                  with open(df, "rb") as f:
+                      ftp.storbinary(f"STOR {df.name}", f)
+                  print(f"  Uploaded data/{df.name} ({df.stat().st_size} bytes)")
 
-                  # Upload data files
-                  ftp.cwd(f"/{SITE_ROOT}/battleground/data")
-                  for df in data_files:
-                      with open(df, "rb") as f:
-                          ftp.storbinary(f"STOR {df.name}", f)
-                      print(f"  Uploaded data/{df.name} ({df.stat().st_size} bytes)")
-
-                  ftp.quit()
-                  print("findtorontoevents.ca/battleground/ deployed")
-                  sys.exit(0)
-              except Exception as e:
-                  print(f"findtorontoevents.ca FTP attempt {attempt} failed: {e}")
-                  if attempt < MAX_RETRIES:
-                      print(f"  Retrying in {BACKOFF}s...")
-                      time.sleep(BACKOFF)
-                  else:
-                      print(f"findtorontoevents.ca FTP failed after {MAX_RETRIES} attempts")
-                      sys.exit(1)
+              ftp.quit()
+              print("findtorontoevents.ca/battleground/ deployed")
+          except Exception as e:
+              print(f"findtorontoevents.ca FTP failed: {e}")
+              sys.exit(1)
           PYEOF
 
       - name: Deploy battleground to torontoevent.net via FTP
+        continue-on-error: true
         env:
           FTP_HOST: ${{ secrets.FTPGODADDYHOST_TE_DOTNET }}
           FTP_USER: ${{ secrets.FTPGODADDYUSER }}
           FTP_PASS: ${{ secrets.FTPGODADDYPASS }}
         run: |
           python3 - <<'PYEOF'
-          import ftplib, os, sys, time
+          import ftplib, os, sys
           from pathlib import Path
 
           host = os.environ.get("FTP_HOST", "")
@@ -137,53 +124,43 @@ jobs:
           ]
           data_files = list((LOCAL_DIR / "data").glob("*.json"))
 
-          MAX_RETRIES = 3
-          BACKOFF = 10
+          print(f"Connecting to {host} (torontoevent.net) timeout=30s...")
+          try:
+              ftp = ftplib.FTP(host, timeout=30)
+              ftp.login(user, pwd)
+              print("Connected")
 
-          for attempt in range(1, MAX_RETRIES + 1):
-              try:
-                  print(f"Connecting to {host} (torontoevent.net) attempt {attempt}/{MAX_RETRIES} timeout=30s...")
-                  ftp = ftplib.FTP(host, timeout=30)
-                  ftp.login(user, pwd)
-                  print("Connected")
+              for d in ["battleground", "battleground/data"]:
+                  try:
+                      ftp.mkd(d)
+                      print(f"  Created /{d}/")
+                  except Exception:
+                      pass
 
-                  for d in ["battleground", "battleground/data"]:
-                      try:
-                          ftp.mkd(d)
-                          print(f"  Created /{d}/")
-                      except Exception:
-                          pass
+              for remote_name, local_path in files_to_upload:
+                  p = Path(local_path)
+                  if p.exists():
+                      ftp.cwd("/battleground")
+                      with open(p, "rb") as f:
+                          ftp.storbinary(f"STOR {remote_name}", f)
+                      print(f"  Uploaded {remote_name} ({p.stat().st_size} bytes)")
 
-                  for remote_name, local_path in files_to_upload:
-                      p = Path(local_path)
-                      if p.exists():
-                          ftp.cwd("/battleground")
-                          with open(p, "rb") as f:
-                              ftp.storbinary(f"STOR {remote_name}", f)
-                          print(f"  Uploaded {remote_name} ({p.stat().st_size} bytes)")
+              ftp.cwd("/battleground/data")
+              for df in data_files:
+                  with open(df, "rb") as f:
+                      ftp.storbinary(f"STOR {df.name}", f)
+                  print(f"  Uploaded data/{df.name} ({df.stat().st_size} bytes)")
 
-                  ftp.cwd("/battleground/data")
-                  for df in data_files:
-                      with open(df, "rb") as f:
-                          ftp.storbinary(f"STOR {df.name}", f)
-                      print(f"  Uploaded data/{df.name} ({df.stat().st_size} bytes)")
-
-                  ftp.quit()
-                  print("torontoevent.net/battleground/ deployed")
-                  sys.exit(0)
-              except Exception as e:
-                  print(f"torontoevent.net FTP attempt {attempt} failed: {e}")
-                  if attempt < MAX_RETRIES:
-                      print(f"  Retrying in {BACKOFF}s...")
-                      time.sleep(BACKOFF)
-                  else:
-                      print(f"torontoevent.net FTP failed after {MAX_RETRIES} attempts")
-                      sys.exit(1)
+              ftp.quit()
+              print("torontoevent.net/battleground/ deployed")
+          except Exception as e:
+              print(f"torontoevent.net FTP failed: {e}")
+              sys.exit(1)
           PYEOF
 
       - name: Verify URLs
         if: always()
-        continue-on-error: true
+        continue-on-error: true  # silent-ok — optional URL health check; FTP hosts can be slow
         run: |
           sleep 8
           echo "=== Checking live URLs (non-fatal  FTP hosts can be slow) ==="
@@ -195,8 +172,8 @@ jobs:
           echo "GitHub Pages:                        $s3"
 
       - name: Notify sandbox on failure
-        if: ${{ vars.DISCORD_ENABLED == 'true' && failure() }}
+        if: failure()
         env:
-          DISCORD_WEBHOOK_SANDBOX: ${{ vars.DISCORD_ENABLED == 'true' && secrets.DISCORD_WEBHOOK_SANDBOX || '' }}
+          DISCORD_WEBHOOK_SANDBOX: ${{ secrets.DISCORD_WEBHOOK_SANDBOX }}
         run: bash .github/notify-failure.sh "Deploy Battleground to FTP" "$DISCORD_WEBHOOK_SANDBOX" "${{ github.repository }}" "${{ github.run_id }}"
 

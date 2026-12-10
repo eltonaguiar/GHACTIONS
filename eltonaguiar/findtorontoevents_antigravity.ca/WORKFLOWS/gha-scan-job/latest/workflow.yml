@@ -56,9 +56,6 @@ on:
         description: 'true if the run produced a commit'
         value: ${{ jobs.scan.outputs.changed }}
 
-permissions:
-  contents: read
-
 jobs:
   scan:
     runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}

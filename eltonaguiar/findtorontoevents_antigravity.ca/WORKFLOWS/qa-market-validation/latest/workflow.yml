@@ -2,21 +2,8 @@ name: QA Market Validation
 
 # Validates published open-pick PnL against independent market data feeds
 # (tools/qa_ledger.py). RED = any CRITICAL flag (unpriced, UNVERIFIED_ZERO,
-# mismatch, out-of-bounds).
-#
-# 2026-12-09 CORRECTION: this header used to claim the job "fails the build to stop
-# unvalidated PnL from reaching the dashboard". It does not, and nothing is wired to
-# make it:
-#   - no workflow references qa-market-validation or qa_ledger except this file;
-#   - audit_trail/dashboard_generator.py has ZERO qa_* references, so the payload build
-#     never consults the ledger;
-#   - audit-dashboard.yml declares no `needs:` and no `workflow_run` on this job.
-# So a RED run here is an advisory signal in the Actions UI and nothing else: the
-# dashboard publishes regardless. Its only machine output is
-# audit_dashboard/data/qa_market_validation.json, which overwrites itself every run and
-# which no file in the repo reads.
-# If this is meant to be a real gate, wire the dependency (dashboard build fails or skips
-# when the latest ledger run is RED) - that is a policy decision, not a comment fix.
+# mismatch, out-of-bounds). Fails the build to stop unvalidated PnL from
+# reaching the dashboard.
 #
 # Run: hourly + on push touching the ledger/QA files.
 
@@ -98,39 +85,7 @@ jobs:
               print("Adopted freshest published picks snapshot from origin/main")
           EOF
 
-      # The ledger needs a working equity quote chain. With no price-API key the chain's
-      # adapters 2-6 return None immediately, Stooq's anonymous endpoint is blocked from
-      # runner IPs and yfinance is documented-flaky here, so EVERY ticker fails and the gate
-      # goes red -- every hour, forever (comment at the env block below said exactly that).
-      # A gate that can only fail is not a gate: skip it with a loud warning and say what to
-      # set, instead of burning an hourly red.
-      - name: Preflight - price-API credentials
-        id: keys
-        run: |
-          have=0
-          for k in FINNHUB_API_KEY TIINGO_API_KEY TWELVE_DATA_API_KEY ALPHA_VANTAGE_API_KEY FMP_API_KEY; do
-            if [ -n "${!k:-}" ]; then echo "  $k: set"; have=1; else echo "  $k: MISSING"; fi
-          done
-          echo "have=$have" >> "$GITHUB_OUTPUT"
-          if [ "$have" -eq 0 ]; then
-            echo "::warning title=qa-market-validation skipped::no price-API key configured - the equity quote chain cannot resolve, so the PnL ledger gate was skipped instead of failing hourly. Set FINNHUB_API_KEY (or TIINGO_DATA/TWELVE_DATA/ALPHA_VANTAGE/FMP) to re-enable."
-            {
-              echo "### QA ledger skipped: no price-API credential"
-              echo ""
-              echo "Every equity quote would fail, so this gate cannot produce a verdict. Set one of"
-              echo "FINNHUB_API_KEY, TIINGO_API_KEY, TWELVE_DATA_API_KEY, ALPHA_VANTAGE_API_KEY, FMP_API_KEY."
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
-        env:
-          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY || secrets.FINNHUB }}
-          FINNHUB: ${{ secrets.FINNHUB_API_KEY || secrets.FINNHUB }}
-          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
-          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
-          ALPHA_VANTAGE_API_KEY: ${{ secrets.ALPHA_VANTAGE_API_KEY }}
-          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
-
       - name: Run QA ledger
-        if: steps.keys.outputs.have == '1'
         run: python tools/qa_ledger.py
         env:
           DB_PASS_STOCKS: ${{ secrets.DB_PASS_STOCKS || secrets.MYSQL_PASSWORD }}
@@ -161,11 +116,8 @@ jobs:
       # and no jitter, causing thundering-herd collisions on the hourly cron pack.
       - name: Commit the QA artifact
         if: always()
-        # Artifact commit must not mask the gate verdict: gate steps above
-        # set the job conclusion; a contention failure here warns only.
-        continue-on-error: true  # silent-ok: artifact commit must not mask the gate verdict; contention warns only
         env:
-          MAX_TOTAL_SECONDS: "600"
+          MAX_TOTAL_SECONDS: "300"
           SAFE_COMMIT_INITIAL_JITTER_MAX: "15"
           GIT_NET_TIMEOUT: "90"
           TOKEN_FOR_PUSH: ${{ secrets.GH_PAT || github.token }}

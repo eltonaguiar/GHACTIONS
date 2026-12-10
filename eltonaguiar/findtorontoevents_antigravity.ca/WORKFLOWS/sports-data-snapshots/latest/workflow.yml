@@ -212,4 +212,4 @@ jobs:
           echo "=== 2-leg arb scanner ==="
           curl -s --max-time 60 "$BASE/sports_arb_scanner.php?action=run&key=$ADMIN_KEY" | head -c 500
           echo
-        continue-on-error: true
+        continue-on-error: true  # silent-ok — optional curl to PHP endpoints; failures shouldn't block snapshot upload

@@ -70,7 +70,6 @@ jobs:
 
       - name: Commit + push if changed
         if: always()
-        continue-on-error: true
         run: |
           if [ ! -f audit_dashboard/data/growth_stock_picks.json ]; then
             echo "no picks file emitted — skipping commit"

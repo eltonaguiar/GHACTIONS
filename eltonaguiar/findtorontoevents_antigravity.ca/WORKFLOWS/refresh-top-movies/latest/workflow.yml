@@ -62,7 +62,6 @@ jobs:
 
       - name: Trigger MovieShows deploy
         if: steps.changes.outputs.changed == 'true'
-        continue-on-error: true
         run: |
           gh workflow run deploy-movieshows-all.yml
         env:
