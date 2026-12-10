@@ -5,7 +5,7 @@ Review only; no workflow fix or dispatch was made.
 ## Latest run metadata
 
 - [Run 45794043665](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/45794043665), workflow_dispatch, main at `efc53ada7e26bb01431d7623955109ba0edcc5a3`, started 2026-11-26 09:39:45 UTC, completed 09:39:50 UTC, conclusion success. The sole probe job and its credential matrix step succeeded.
-- The workflow is active and has no later run as of 2026-12-10 07:30 UTC.
+- The workflow is active and had no later run when checked on 2026-12-10.
 
 ## Verdict: login results are not reliably verified
 
