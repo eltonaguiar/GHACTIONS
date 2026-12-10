@@ -20338,25 +20338,25 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 4.9,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 8,
-    "failure_rate": 0.0,
-    "avg_minutes": 4.9,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "reviewed_at": "2026-12-09",
    "last_completed_run": {
-    "id": 48292246878,
-    "conclusion": "success",
     "at": "2026-12-09T11:36:01Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48292246878
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "confirmed 48292246878 (2026-12-09T11:31Z): computes regimes/macro/cross-asset signals and logs 'Bundle data saved', but the YAML has no upload-artifact/git push/git commit - the bundle dies with the runner - plus continue-on-error:18 and '|| true':5. Two metric defects also visible: hurst=1.0000 for BOTH crypto and forex while the regimes differ, and weight=1.100 assigned on sharpe=+50.43 from n=2.",
+   "feature_disabled_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md.",
    "cost": {
     "minutes": 39.0,
     "runs": 8,
@@ -20364,7 +20364,7 @@
     "avg_minutes_per_run": 4.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "confirmed 48292246878 (2026-12-09T11:31Z): computes regimes/macro/cross-asset signals and logs 'Bundle data saved', but the YAML has no upload-artifact/git push/git commit - the bundle dies with the runner - plus continue-on-error:18 and '|| true':5. Two metric defects also visible: hurst=1.0000 for BOTH crypto and forex while the regimes differ, and weight=1.100 assigned on sharpe=+50.43 from n=2."
+   "verdict_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md."
   },
   {
    "slug": "worldclass-pipeline",
