@@ -1,84 +1,84 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.0,
-  "failure_pct": 0.0,
-  "minutes": 48.0,
-  "runs": 48,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/discord-heartbeat/logs/",
-   "run_id": 48151890847
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.0,
+    "failure_pct": 0.0,
+    "minutes": 48.0,
+    "runs": 48,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/discord-heartbeat/jobs_48151890847.json",
-   "run_id": 48151890847
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/discord-heartbeat/logs/",
+      "run_id": 48151890847
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/discord-heartbeat/jobs_48151890847.json",
+      "run_id": 48151890847
+    },
+    "workflow_yml": {
+      "bytes": 915,
+      "path": "WORKFLOWS/discord-heartbeat/latest/workflow.yml",
+      "redacted": false,
+      "secret_redactions": 0,
+      "sha256": "c71200ba4acd4eff6d987b2426692ce06966515072a6c472047719ff5452c29e",
+      "source_file": "discord-heartbeat.yml"
+    }
   },
-  "workflow_yml": {
-   "bytes": 915,
-   "path": "WORKFLOWS/discord-heartbeat/latest/workflow.yml",
-   "redacted": false,
-   "secret_redactions": 0,
-   "sha256": "c71200ba4acd4eff6d987b2426692ce06966515072a6c472047719ff5452c29e",
-   "source_file": "discord-heartbeat.yml"
+  "file": "discord-heartbeat.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-09T00:45:14Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48197398222
+  },
+  "last_reviewed_utc": "2026-12-09T12:50:00Z",
+  "path": ".github/workflows/discord-heartbeat.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-10",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 7,
+  "slug": "discord-heartbeat",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "BY_DESIGN",
+  "verdict_note": "gh jobs: heartbeat=success, steps_failed=0 gh jobs fallback (tracker run_jobs empty): heartbeat job success, steps_failed=[]. gh workflow state=active (INDEX disabled_manually stale). || 2026-12-10 RECLASSIFIED GREEN_VERIFIED -> BY_DESIGN: discord-heartbeat.yml is NOT on main (checked against the live contents/.github/workflows listing, 427 files). A green verdict describes a run that happened while the file existed, but a row whose workflow cannot run any more must not present as green - same treatment as battle_test, whose .yml was retired. Last known run unknown at 2026-12-09T00:45:14Z retained as history. Retired file, not a defect.\n\n2026-12-10T13:47Z DEAD SCHEDULE (verified on the per-IP bucket before both budgets ran dry). discord-heartbeat has **1,199 completed `event=schedule` runs** and `event=push` total_count=**1** - the single push run is the 2026-12-09T10:45:18Z burst failure (conclusion=failure). Its **last scheduled run was 2026-12-09T00:35:34Z (success)**; with a 4-hourly cron that is ~9 missed firings and ~37h of silence by 13:47Z. NOT repo-wide, NOT quota, NOT rate limiting: five sampled scheduled workflows fired within 0.0-1.3h of the same moment (meme-scanner-v2 0.1h, now-scanner 0.0h, cross-aggregator 0.1h, tv-paper-tpsl-watchdog 0.4h, audit-dashboard 1.3h). It is specific to this workflow. The corpus currently carries it as BY_DESIGN, which is wrong for a workflow with a live 4-hourly cron. The same class is already documented in-file for backup-verify.yml (2026-12-09 note: '0 schedule-event runs ... despite this cron ... merging a change to this file should re-register the workflow schedule'), so the remedy to try is the same: a touch that forces schedule re-registration, then confirm a schedule run appears every 4h.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 8,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 0.68,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 48 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 48,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.0,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 6,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
   }
- },
- "file": "discord-heartbeat.yml",
- "kind": "active",
- "last_completed_run": {
-  "at": "2026-12-09T00:45:14Z",
-  "branch": "main",
-  "conclusion": "success",
-  "id": 48197398222
- },
- "last_reviewed_utc": "2026-12-09T12:50:00Z",
- "path": ".github/workflows/discord-heartbeat.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-10",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 7,
- "slug": "discord-heartbeat",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "BY_DESIGN",
- "verdict_note": "gh jobs: heartbeat=success, steps_failed=0 gh jobs fallback (tracker run_jobs empty): heartbeat job success, steps_failed=[]. gh workflow state=active (INDEX disabled_manually stale). || 2026-12-10 RECLASSIFIED GREEN_VERIFIED -> BY_DESIGN: discord-heartbeat.yml is NOT on main (checked against the live contents/.github/workflows listing, 427 files). A green verdict describes a run that happened while the file existed, but a row whose workflow cannot run any more must not present as green - same treatment as battle_test, whose .yml was retired. Last known run unknown at 2026-12-09T00:45:14Z retained as history. Retired file, not a defect.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 8,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.68,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 48 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 48,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 6,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }
