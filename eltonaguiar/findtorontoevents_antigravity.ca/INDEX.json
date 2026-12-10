@@ -7,26 +7,26 @@
   "scheduled": 339,
   "dispatch": 48,
   "residue": 30,
-  "main": 42
+  "main": 43
  },
  "verdicts": {
   "BY_DESIGN": 39,
   "NEVER_RAN": 7,
   "GREEN_VERIFIED": 394,
   "COST_DEFECT": 1,
-  "PROVISIONAL_GREEN": 9,
+  "PROVISIONAL_GREEN": 10,
   "SILENT_FAILURE": 5,
   "MASKED": 3,
   "RED": 1
  },
  "final_states": {
   "COST_ONLY": 1,
-  "ACTIVE_WORK": 84,
+  "ACTIVE_WORK": 85,
   "STABLE": 336,
   "ONE_OFF_ARCHIVE": 38
  },
  "quadrants": {
-  "Q4": 224,
+  "Q4": 225,
   "Q?": 131,
   "Q2": 88,
   "Q3": 15,
@@ -37,7 +37,7 @@
   "workflow_call": 3,
   "workflow_dispatch": 56,
   "pull_request": 24,
-  "push": 10,
+  "push": 11,
   "unknown": 15,
   "workflow_run": 4
  },
@@ -7545,6 +7545,36 @@
    "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
    "cost": null,
    "verdict_note": "parallel review: recent runs success"
+  },
+  {
+   "slug": "fix-survival",
+   "file": "fix-survival.yml",
+   "path": ".github/workflows/fix-survival.yml",
+   "category": "main",
+   "shard": 0,
+   "triggers": [
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": 0,
+   "verdict": "PROVISIONAL_GREEN",
+   "claimed_by": "hermes-deepseek-flash",
+   "workflow_state": "unknown",
+   "event_type": "push",
+   "priority_quadrant": "Q4",
+   "priority": null,
+   "reviewed_at": "2026-12-10T02:25Z",
+   "last_completed_run": {
+    "at": "2026-12-10T02:24:09Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48456095943
+   },
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": "48456095943",
+   "feature_disabled_note": "workflow_state=unknown; cannot be STABLE while inactive/unmeasured",
+   "cost": null,
+   "verdict_note": "Added 2026-12-10 (PR #1863) so a merged fix that silently disappears fails CI - the 'silent file revert' hazard recorded in AGENTS.md. Dispatch run 48456095943 succeeded on every step: 'self-test OK: intact passes; reverted, regressed and deleted are all caught' then 'all 7 validated fixes are still in the tree'. The self-test builds four fixtures (intact, reverted, regressed, deleted) and requires ok/lost/regressed/missing-file, so the checker cannot pass by seeing nothing."
   },
   {
    "slug": "forex-agent",
