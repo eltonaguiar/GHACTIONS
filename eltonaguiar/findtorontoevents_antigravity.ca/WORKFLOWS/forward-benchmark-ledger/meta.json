@@ -71,5 +71,57 @@
   "avg_minutes": 3.1,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/data/benchmark_prices.json",
+   "audit_dashboard/data/forward_clock.json",
+   "reports/pick_excess_returns.json",
+   "state/forward_test/ledger.jsonl"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 20,
+  "per_path": {
+   "audit_dashboard/data/benchmark_prices.json": {
+    "non_writer_readers": 4,
+    "sample": [
+     "WIRED_IN/2026-11-15T0657Z_scratch-hippodraco/spec/build_benchmark_prices.py",
+     "audit_dashboard/excess_column.js",
+     "tools/build_benchmark_prices.py",
+     "tools/forward_tracker_of_edges.py"
+    ]
+   },
+   "audit_dashboard/data/forward_clock.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "WIRED_IN/2026-11-15T0657Z_scratch-hippodraco/spec/build_forward_clock.py",
+     "audit_dashboard/forward_clock.js",
+     "tools/build_forward_clock.py"
+    ]
+   },
+   "reports/pick_excess_returns.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "WIRED_IN/2026-11-15T0657Z_scratch-hippodraco/spec/pick_excess.py",
+     "tools/forward_tracker_of_edges.py",
+     "tools/pick_excess.py"
+    ]
+   },
+   "state/forward_test/ledger.jsonl": {
+    "non_writer_readers": 10,
+    "sample": [
+     "tests/test_copy_trading_validation_gate.py",
+     "tests/test_forward_observations_ingest.py",
+     "tests/test_gha_web_census_ledger.py",
+     "tools/copy_trading_validation_gate.py",
+     "tools/forward_tracker_of_edges.py",
+     "tools/gha_analysis_ledger.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

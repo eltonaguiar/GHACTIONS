@@ -70,5 +70,44 @@
   "flags": [],
   "findings": []
  },
- "reviewed_by": "hermes-deepseek-flash"
+ "reviewed_by": "hermes-deepseek-flash",
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "mercury2/data/training_summary.json",
+   "ml_battleground/baseline_metrics.json",
+   "ml_battleground/retrain_trigger.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 16,
+  "per_path": {
+   "mercury2/data/training_summary.json": {
+    "non_writer_readers": 13,
+    "sample": [
+     "crypto_roocode/build_page.py",
+     "mercury2/trainer.py",
+     "ml_battleground/system_c_deeplearn/train_model.py",
+     "ml_crypto_predictor/discord_status.py",
+     "ml_crypto_predictor/enhanced_models/discord_antigravity.py",
+     "ml_crypto_predictor/enhanced_models/discord_status.py"
+    ]
+   },
+   "ml_battleground/baseline_metrics.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "ml_battleground/shared/feedback_loop.py"
+    ]
+   },
+   "ml_battleground/retrain_trigger.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "ml_battleground/shared/feedback_loop.py",
+     "tools/assert_model_freshness.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ }
 }

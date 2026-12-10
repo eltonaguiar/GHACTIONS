@@ -69,5 +69,29 @@
   "avg_minutes": 1.43,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/risk_metrics.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 6,
+  "per_path": {
+   "alpha_engine/data/risk_metrics.json": {
+    "non_writer_readers": 6,
+    "sample": [
+     "alpha_engine/advanced_risk_metrics.py",
+     "alpha_engine/continuous_improvement_monitor.py",
+     "alpha_engine/portfolio_circuit_breaker.py",
+     "alpha_engine/risk_metrics.py",
+     "audit_dashboard/portfolio_manager.py",
+     "tools/tournament_analytics.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

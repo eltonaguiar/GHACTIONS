@@ -80,5 +80,24 @@
   "state": "orphaned",
   "detail": "retrain_summary.json is committed with the retrained model directories (system_a_filter, system_b_regime, system_c_deeplearn) but no tracked code reads the summary: the models are the real output and the summary is a run log nobody consumes."
  },
- "last_verified_run_id": "48308791351"
+ "last_verified_run_id": "48308791351",
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "ml_battleground/retrain_summary.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 1,
+  "per_path": {
+   "ml_battleground/retrain_summary.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "ml_battleground/retrain_on_live.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ }
 }

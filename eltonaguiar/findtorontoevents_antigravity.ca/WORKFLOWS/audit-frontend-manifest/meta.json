@@ -70,5 +70,24 @@
   "avg_minutes": 1.2,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/audit_frontend_manifest.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 1,
+  "per_path": {
+   "audit_dashboard/audit_frontend_manifest.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "tools/audit_frontend_manifest.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

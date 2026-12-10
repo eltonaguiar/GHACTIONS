@@ -39,5 +39,13 @@
  "verdict": "BY_DESIGN",
  "verdict_note": "Genuinely never ran: file present on main, workflow active, zero runs recorded. 2026-12-10 RECLASSIFIED NEVER_RAN -> BY_DESIGN. The file is on main and is a REUSABLE workflow: its only trigger is 'on: workflow_call', so it never produces a run of its own - its work appears as a job inside the caller's run, which is exactly why a run-counting corpus cannot see it. It is not dead code: 7 workflows invoke it with 'uses: ./.github/workflows/_schedule-fields.yml' - automated-reporting, claude-gainer-tracker, kimi-feb172026-live, smart-money-tracker, torontoevent-backtest-and-deploy, worldclass-intelligence, worldclass-pipeline (grep of origin/main). Purpose, from its own header: resolve the cron string that fired into minute/hour/dom/month/dow outputs so guards branch on fields instead of the raw string, because guards that compared the full cron stopped firing when the minute was shifted to dodge top-of-hour congestion while the workflow stayed green. There are exactly 3 workflow_call-only rows in the corpus and the other two were already BY_DESIGN, so this was the single misclassification of that shape.",
  "workflow_state": "active",
- "reviewed_by": "hermes-deepseek-flash"
+ "reviewed_by": "hermes-deepseek-flash",
+ "output_chain_auto": {
+  "derived_state": "none",
+  "writes": [],
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 0,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ }
 }

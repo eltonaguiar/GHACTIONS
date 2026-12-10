@@ -77,5 +77,29 @@
     "evidence": "WORKFLOWS/hyro-bridge-regen/workflow.yml:154"
    }
   ]
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/data/hyro_quan_bridge.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 6,
+  "per_path": {
+   "audit_dashboard/data/hyro_quan_bridge.json": {
+    "non_writer_readers": 6,
+    "sample": [
+     "tests/test_audit_hyrotrader_payload.py",
+     "tools/deploy_audit_files.py",
+     "tools/deploy_to_ftp.py",
+     "tools/hyro_ml_pick_optimizer.py",
+     "tools/hyro_pick_performance_validator.py",
+     "tools/hyro_quan_bridge.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

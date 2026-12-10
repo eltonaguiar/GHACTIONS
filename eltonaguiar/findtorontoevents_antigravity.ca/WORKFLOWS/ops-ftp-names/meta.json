@@ -83,5 +83,13 @@
   "state": "none",
   "note": "Measured 2026-12-10 from the workflow: five probe files are put on the FTP root, each fetched over HTTPS to record the HTTP status, then removed in a second lftp session. Nothing is committed and nothing persists, so this row deliberately produces no lasting artifact. The failure mode is not a missing artifact but an unchecked one: `set +e` at the top plus no exit-status test after the upload, the curls or the cleanup, and `set ssl:verify-certificate no`.",
   "measured_utc": "2026-12-10T07:15Z"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "writes": [],
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 0,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

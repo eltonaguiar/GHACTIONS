@@ -77,5 +77,24 @@
  ],
  "verdict": "GREEN_VERIFIED",
  "verdict_note": "Was reconciling against a file not in the repo (404) so all 27 rows were NO_LIVE_DATA while green for a week. Fixed in #1901 (fetch served snapshot + assert systems non-empty + strip payload before commit). Verified CI run 48479909707: NO_LIVE_DATA 5/27, snapshot KILL_CONFIRMED 21 / MUTATE_FIRST 1 (stocks_competition live PF 1.41 n=1421).",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/data/blacklist_reconciliation.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 1,
+  "per_path": {
+   "audit_dashboard/data/blacklist_reconciliation.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "tools/blacklist_reconciler.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ }
 }

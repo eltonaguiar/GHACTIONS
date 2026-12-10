@@ -60,5 +60,83 @@
   "avg_minutes": 177316.06,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/data/ai_tournament_leaderboard.json",
+   "audit_dashboard/data/ai_tournament_model_diagnostics.json",
+   "audit_dashboard/data/ai_tournament_model_summary.json",
+   "audit_dashboard/data/ai_tournament_picks_latest.json",
+   "audit_dashboard/data/research/ai_leaderboard_data.json",
+   "audit_dashboard/data/research/research_index_data.json",
+   "audit_dashboard/data/tier_rating_algorithms.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 42,
+  "per_path": {
+   "audit_dashboard/data/ai_tournament_leaderboard.json": {
+    "non_writer_readers": 7,
+    "sample": [
+     "tools/ai_tournament/update_leaderboard.py",
+     "tools/daily_top_picks_filter.py",
+     "tools/deploy_audit_files.py",
+     "tools/generate_eagle_best_picks_guide.py",
+     "tools/portfolios/run_daily.py",
+     "tools/strategy_admissibility_report.py"
+    ]
+   },
+   "audit_dashboard/data/ai_tournament_model_diagnostics.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "tests/test_ai_tournament_fleet_scaling.py",
+     "tools/ai_tournament/build_model_diagnostics.py",
+     "tools/deploy_audit_files.py"
+    ]
+   },
+   "audit_dashboard/data/ai_tournament_model_summary.json": {
+    "non_writer_readers": 5,
+    "sample": [
+     "tests/test_ai_tournament_fleet_scaling.py",
+     "tools/ai_tournament/build_model_diagnostics.py",
+     "tools/ai_tournament/build_model_summary.py",
+     "tools/audit_truth_review.py",
+     "tools/deploy_audit_files.py"
+    ]
+   },
+   "audit_dashboard/data/ai_tournament_picks_latest.json": {
+    "non_writer_readers": 23,
+    "sample": [
+     "alpha_engine/config.py",
+     "alpha_engine/eagle_gates.py",
+     "tests/test_etf_short_gate.py",
+     "tools/ai_tournament/backfill_normalize_picks.py",
+     "tools/ai_tournament/build_model_summary.py",
+     "tools/ai_tournament/ingest_to_db.py"
+    ]
+   },
+   "audit_dashboard/data/research/ai_leaderboard_data.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "tools/ai_tournament/research_generator.py"
+    ]
+   },
+   "audit_dashboard/data/research/research_index_data.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "tools/ai_tournament/research_generator.py"
+    ]
+   },
+   "audit_dashboard/data/tier_rating_algorithms.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "tools/ai_tournament/export_tier_rating_algorithms.py",
+     "tools/deploy_audit_files.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

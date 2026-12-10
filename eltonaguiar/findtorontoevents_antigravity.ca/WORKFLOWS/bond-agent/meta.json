@@ -69,5 +69,41 @@
   "avg_minutes": 1.3,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/active_picks.json",
+   "non_crypto_agent/data/bond_picks.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 403,
+  "per_path": {
+   "alpha_engine/data/active_picks.json": {
+    "non_writer_readers": 397,
+    "sample": [
+     "2026-11-14/finpredict-v2_20261114-1602/raw/js_dashboard_enhancements.js",
+     "2026-11-14/finpredict-v3/2026-11-14T155500Z/tools/pi_data_hygiene.py",
+     "KIMI_RISEOFTHECLAW/deploy_dashboard_new.py",
+     "KIMI_RISEOFTHECLAW/js/audit-trail.js",
+     "KIMI_RISEOFTHECLAW/js/dashboard.js",
+     "KIMI_RISEOFTHECLAW/live_scanner.py"
+    ]
+   },
+   "non_crypto_agent/data/bond_picks.json": {
+    "non_writer_readers": 6,
+    "sample": [
+     "audit_trail/asset_classification.py",
+     "audit_trail/dashboard_generator.py",
+     "tests/test_asset_class_crypto_guard.py",
+     "tests/test_bond_agent_workflow.py",
+     "tests/test_orphan_emitter_wire.py",
+     "trading_scan/bond_scan.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }
