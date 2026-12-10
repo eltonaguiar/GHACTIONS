@@ -4905,24 +4905,24 @@
    "event_type": "schedule",
    "file": "deploy-battleground-ftp.yml",
    "last_completed_run": {
-    "id": 48405777657,
-    "conclusion": "success",
     "at": "2026-12-09T21:10:00Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48405777657
    },
    "path": ".github/workflows/deploy-battleground-ftp.yml",
    "priority": {
+    "avg_minutes": 1.2,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 228 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 228,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.2,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 2,
    "slug": "deploy-battleground-ftp",
    "triggers": [
@@ -4932,7 +4932,7 @@
     "workflow_run"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict_note": "GREEN with a measured intermittent flake, not a code defect. Last 20 runs: 18 success / 2 failure (~10%). Both failures (2026-12-10 05:10Z and 12:14Z, run 48543439283) are the torontoevent.net FTP leg timing out on all 3 attempts (30s connect timeout, 10s fixed backoff), after which the step exits 1 while the same job's findtorontoevents.ca FTP leg and the 'Verify URLs' step both succeed - so the site is intact and simply not refreshed that hour; the next scheduled run deploys normally. Not changed: raising retries/backoff would trade a 5-minute job budget for a ~5% noise reduction, and the flake is the host's, not the workflow's. Revisit if the rate climbs.",
    "workflow_state": "active"
   },
   {
@@ -19022,7 +19022,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "SILENT_FAILURE stands. Run 48401342749 (2026-12-09T20:45Z, success) has five runtime failures. FIXED since: portfolio_optimizer and transfer_entropy ('Adj Close', #1903/#1905) and regime_detector (float() on a Series from yfinance MultiIndex, #1921). REMAINING, all credential/environment: MySQL 1045 for 'ejaguiar1_stocks'@'172.190.109.211' (host-scoped grant, #1917), FRED 400 across T10Y2Y/UNRATE/VIXCLS/FEDFUNDS/DGS10 (key present but rejected - fred_macro.py logs a different 'not set - skipping' message when the key is absent, so this is an expired/invalid FRED_API_KEY), and 'POST ingest_regime: Missing market data'.",
+   "verdict_note": "SILENT_FAILURE retained, but the status is now precise rather than pending. The claim 'FIXED since' is TRUE IN CODE and UNPROVEN IN A RUN. Verified on main: scripts/regime_detector.py has the _close_series() helper (lines ~207-214) that collapses df['Close'] to a Series before float(), with a comment naming the exact error - so the '[regime_detector] WARNING: VIX fetch failed: float() argument must be ... not Series' line that appeared in run 48401342749 (2026-12-09 20:45Z) should be gone. But that run is the LAST SUCCESSFUL run: the two runs after it (48418691638, 48418710393 at 22:18Z) were 0-job push-event failures on branch fix/gha-quality-job-trackers-20261209 - the same conflict-marker/parse storm class seen elsewhere - so they exercised nothing. The workflow's schedule is weekdays 20:45Z plus Sunday 15:08Z (worldclass-pipeline.yml), so the next honest verification is the 2026-12-10 20:45Z run. Also still present in that old run and NOT fixed by the VIX helper: 403 Client Error bursts from house-stock-watcher-data S3 and senate stock sources (external blocks, ~22 runtime warnings), and 2 tracebacks. Do not promote to GREEN_VERIFIED until a post-fix run shows the tracebacks and the regime_detector warning gone. || 2026-12-10 FRED HALF DIAGNOSED, NOT FIXED. Run 48401342749 (2026-12-09 20:45Z, main) logs 7+ identical '[fred_macro] ERROR: FRED fetch failed for <SERIES>: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=...&api_key=***...' with NO error_message suffix. scripts/fred_macro.py already guards a MISSING key (line 62: if not FRED_API_KEY: warn and skip) and the secret FRED_API_KEY exists (checked by name), so the key is present but rejected. The script's own comment says FRED answers 400 for both 'Variable api_key is not set' and 'The value for variable api_key is not registered' - i.e. this is an INVALID/UNREGISTERED key, an operator action, not a repo defect. The detail-surfacing fix (263e4ad6 'fix(fred_macro): log FRED own error_message on 400') landed 2026-12-10T07:06:48Z, AFTER the run above, so the run could not have printed it; the next daily run (~20:45Z) is the evidence. Until then the 400s remain indistinguishable, which is exactly what that commit was written to fix.",
    "workflow_state": "active"
   },
   {
