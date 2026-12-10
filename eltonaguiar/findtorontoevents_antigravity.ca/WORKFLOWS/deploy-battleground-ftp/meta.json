@@ -24,24 +24,49 @@
    "run_id": 48164839607
   },
   "workflow_yml": {
-   "sha256": "d0ac893ca6fb4342a9067e9abfbc625acf672c88691ed58428862735e7e8b5db",
    "bytes": 6868,
-   "git_blob_sha": "31aaa0b1e165c2c23bda6fb826b0ecab56481f07",
    "captured_at": "2026-12-10T11:41:50Z",
+   "git_blob_sha": "31aaa0b1e165c2c23bda6fb826b0ecab56481f07",
+   "sha256": "d0ac893ca6fb4342a9067e9abfbc625acf672c88691ed58428862735e7e8b5db",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "deploy-battleground-ftp.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48405777657,
-  "conclusion": "success",
   "at": "2026-12-09T21:10:00Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48405777657
+ },
+ "metrics_measured": {
+  "avg_minutes": 1.02,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 24,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 24,
+  "writes": []
  },
  "path": ".github/workflows/deploy-battleground-ftp.yml",
+ "priority": {
+  "avg_minutes": 1.2,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q2",
+  "reason": "failure 0.0% < 10.0% but runs 228 >= 192 (p75 of source)",
+  "runs": 228,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 2,
@@ -53,31 +78,6 @@
   "workflow_run"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "in-parent batch review",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 24,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.02,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 228 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 228,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.2,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 24,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict_note": "GREEN with a measured intermittent flake, not a code defect. Last 20 runs: 18 success / 2 failure (~10%). Both failures (2026-12-10 05:10Z and 12:14Z, run 48543439283) are the torontoevent.net FTP leg timing out on all 3 attempts (30s connect timeout, 10s fixed backoff), after which the step exits 1 while the same job's findtorontoevents.ca FTP leg and the 'Verify URLs' step both succeed - so the site is intact and simply not refreshed that hour; the next scheduled run deploys normally. Not changed: raising retries/backoff would trade a 5-minute job budget for a ~5% noise reduction, and the flake is the host's, not the workflow's. Revisit if the rate climbs.",
+ "workflow_state": "active"
 }

@@ -24,10 +24,10 @@
    "run_id": 48157445404
   },
   "workflow_yml": {
-   "sha256": "dc5a1f5e9fdf7e235f14ccf49beeab395d6c92aeaac598093bbb9443ec5765cc",
    "bytes": 14209,
-   "git_blob_sha": "c0b621aecb06829211c5efc6df3aee400d937deb",
    "captured_at": "2026-12-10T11:41:50Z",
+   "git_blob_sha": "c0b621aecb06829211c5efc6df3aee400d937deb",
+   "sha256": "dc5a1f5e9fdf7e235f14ccf49beeab395d6c92aeaac598093bbb9443ec5765cc",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
@@ -55,6 +55,14 @@
   "state": "partial-api",
   "writes": "API POST (macro regime) + local regime file"
  },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 2,
+  "writes": []
+ },
  "path": ".github/workflows/worldclass-pipeline.yml",
  "priority": {
   "avg_minutes": 11.8,
@@ -78,14 +86,6 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "SILENT_FAILURE stands. Run 48401342749 (2026-12-09T20:45Z, success) has five runtime failures. FIXED since: portfolio_optimizer and transfer_entropy ('Adj Close', #1903/#1905) and regime_detector (float() on a Series from yfinance MultiIndex, #1921). REMAINING, all credential/environment: MySQL 1045 for 'ejaguiar1_stocks'@'172.190.109.211' (host-scoped grant, #1917), FRED 400 across T10Y2Y/UNRATE/VIXCLS/FEDFUNDS/DGS10 (key present but rejected - fred_macro.py logs a different 'not set - skipping' message when the key is absent, so this is an expired/invalid FRED_API_KEY), and 'POST ingest_regime: Missing market data'.",
- "workflow_state": "active",
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 2,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict_note": "SILENT_FAILURE retained, but the status is now precise rather than pending. The claim 'FIXED since' is TRUE IN CODE and UNPROVEN IN A RUN. Verified on main: scripts/regime_detector.py has the _close_series() helper (lines ~207-214) that collapses df['Close'] to a Series before float(), with a comment naming the exact error - so the '[regime_detector] WARNING: VIX fetch failed: float() argument must be ... not Series' line that appeared in run 48401342749 (2026-12-09 20:45Z) should be gone. But that run is the LAST SUCCESSFUL run: the two runs after it (48418691638, 48418710393 at 22:18Z) were 0-job push-event failures on branch fix/gha-quality-job-trackers-20261209 - the same conflict-marker/parse storm class seen elsewhere - so they exercised nothing. The workflow's schedule is weekdays 20:45Z plus Sunday 15:08Z (worldclass-pipeline.yml), so the next honest verification is the 2026-12-10 20:45Z run. Also still present in that old run and NOT fixed by the VIX helper: 403 Client Error bursts from house-stock-watcher-data S3 and senate stock sources (external blocks, ~22 runtime warnings), and 2 tracebacks. Do not promote to GREEN_VERIFIED until a post-fix run shows the tracebacks and the regime_detector warning gone.",
+ "workflow_state": "active"
 }
