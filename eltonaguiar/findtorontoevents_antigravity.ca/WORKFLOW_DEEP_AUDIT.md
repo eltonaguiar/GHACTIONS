@@ -767,3 +767,8 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 ## FALSE-SUCCESS SCAN — batch 18 (15) 2026-12-09 — 1 real
 - **refresh-top-movies (run 48377869595, success)**: `could not create workflow dispatch event: HTTP 422: Cannot trigger a 'workflow_dispatch' on a disabled workflow` → step exits 1, job green. It dispatches a DISABLED workflow; the dispatch silently fails. FIX: point to the enabled workflow (or re-enable it) and fail loud on dispatch failure.
 - Clean: proven-strategies-scanner, provenance-verify, prune-strategy-performance, qa-market-validation, quan-engine-live, quant-auditor-deep-nightly, quick-guess-ml, rapid-validation-CLAUDECODE, realtime-challenge, recommended-portfolio, refresh-creator-updates, regime-detector, regime-terminal, research-orchestrator.
+
+## FALSE-SUCCESS SCAN — batch 19 (15) 2026-12-09 — 2 real
+- **self_optimizing_trading (success)**: `fatal: pathspec 'performance_history.json' did not match any files` — missing-file commit skipped, job green. THIRD instance of this pattern (with deploy-vetted-picks, live-spike-trading) => shared `git add <generated file> || true` bug; make git add fail-loud and ensure the file is generated.
+- **rsi5070-forward-snapshot (success)**: `line 3: -: command not found` and `line 3: None: command not found` — a value ('-'/'None') interpolated from Python into bash and executed as a command; error swallowed, run continues (n:460). FIX: quote/validate the interpolated value; fail on non-zero.
+- Clean: riseoftheclaw-weekly-backtest, robust-edge-miner, schema-drift-audit/watchdog, scrape-events, sec-edgar-fetch, secret-rotation-reminder, secret-scan, send-accountability-reminders, sidecar-status-update, sign-coherence-gate, signal-engine, signal-integrator.
