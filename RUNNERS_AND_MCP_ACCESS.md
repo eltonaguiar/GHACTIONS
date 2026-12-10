@@ -164,3 +164,56 @@ pattern that requires code to be maintained — prefer A or B, which are stock O
 - sshd on the Windows box is running and key-authenticated for `zerou@` on both `192.168.2.32:22` and
   `100.71.121.119:22`.
 - The Windows box: LAN `192.168.2.32`, Tailscale `100.71.121.119`. gx10: Tailscale `100.125.17.75`, LAN `192.168.2.52`.
+
+---
+
+## Part 3 — Port 9200 is NOT guarded, and that is a live exposure (2026-12-10, after Part 2 was written)
+
+Part 2 described two endpoints. There are **three**, and the third behaves differently:
+
+| port | process (pid) | serverInfo | loopback | LAN `192.168.2.32` | Tailscale `100.71.121.119` |
+|---|---|---|---|---|---|
+| 9002 | `chrome.exe` (47652) | `browseros_mcp` 0.0.168 | 200 | **closed** | **closed** |
+| 9010 | `chrome.exe` (7620) | `browseros-neo` 0.0.104 | 200 | **closed** | **closed** |
+| **9200** | **`browseros_server.exe` (45320)** | `browseros_mcp` 0.0.168 | 200 | **200** | **200** |
+
+`~/.browseros/server.json` states the intent as loopback:
+
+```json
+{"server_port": 9200, "cdp_port": 9100, "url": "http://127.0.0.1:9200", "server_version": "0.0.168",
+ "browseros_version": "0.51.0.0", "chromium_version": "155.0.8309.26"}
+```
+
+but `netstat` shows `0.0.0.0:9200 LISTENING` and — unlike 9002/9010 — it **answers** non-loopback peers. Measured
+unauthenticated, from another host on the LAN:
+
+```
+POST http://192.168.2.32:9200/mcp   {"method":"tools/list"} -> 200, one tool: "tabs"
+POST http://192.168.2.32:9200/mcp   {"method":"tools/call","params":{"name":"tabs","arguments":{"action":"list"}}}
+  -> 200 {"content":[{"type":"text","text":"[1] https://docs.google.com/spreadsheets/d/19W1UY08...
+       [2] chrome://newtab/ (BrowserOS)
+[3] https://github.com/eltonaguiar/BESTIEJOB/actions"}]}
+```
+
+So an unauthenticated LAN peer can enumerate the logged-in browser's tabs, and the same tool exposes `new` and `close`
+(open an arbitrary URL, or close pages). This contradicts the common summary that neo "binds to 127.0.0.1 so only the local
+machine can reach it": the *intent* is loopback, the *socket* is 0.0.0.0, and this build does not reject the peer.
+
+Context that makes it worse on this host: **Windows Firewall is OFF on all three profiles**
+(`netsh advfirewall show allprofiles state` -> Domain OFF, Private OFF, Public OFF), so a per-port block rule alone is inert.
+
+### Mitigation state
+
+- A block rule was created and verified present:
+  `netsh advfirewall firewall add rule name="Block BrowserOS MCP 9200 from network (hermes 2026-12-10)" dir=in action=block protocol=TCP localport=9200 profile=any enable=yes`
+  It does nothing while the firewall profiles are off, and it survives to do the right thing the moment they are on.
+- Turning the firewall on is a **fleet-level decision** (it also affects openmausbot 8799/8800, FreeLLMAPI 31415, CDP 9240
+  and ~110 other listeners), so it is not flipped unilaterally here.
+- There is no documented bind/host option for `browseros_server.exe`; the only loopback-forcing options are the firewall,
+  not launching it, or fronting it with an authenticating proxy.
+
+### Correction to Part 2
+
+Everything in Part 2 about 9002 and 9010 stands, and the bridging patterns there are correct for them. What Part 2 got
+incomplete is the inventory: it missed 9200 and therefore missed that one of the three endpoints needs no bridge at all
+because it is already reachable — which is the opposite of a convenience.
