@@ -12,17 +12,16 @@
  "verdicts": {
   "BY_DESIGN": 39,
   "NEVER_RAN": 7,
-  "GREEN_VERIFIED": 396,
+  "GREEN_VERIFIED": 397,
   "SILENT_FAILURE": 5,
   "COST_DEFECT": 1,
   "PROVISIONAL_GREEN": 10,
-  "RED": 1,
-  "ACTION_REQUIRED": 1
+  "RED": 1
  },
  "final_states": {
   "COST_ONLY": 1,
-  "ACTIVE_WORK": 82,
-  "STABLE": 339,
+  "ACTIVE_WORK": 81,
+  "STABLE": 340,
   "ONE_OFF_ARCHIVE": 38
  },
  "quadrants": {
@@ -8408,21 +8407,21 @@
    "event_type": "schedule",
    "priority_quadrant": "Q3",
    "priority": {
+    "avg_minutes": 26.0,
+    "failure_rate": 13.04,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q3",
     "reason": "failure 13.0% >= 10.0% on runs 75 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 75,
-    "failure_rate": 13.04,
-    "avg_minutes": 26.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48406731372,
-    "conclusion": "success",
     "at": "2026-12-09T21:41:00Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48406731372
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
@@ -8434,7 +8433,7 @@
     "avg_minutes_per_run": 26.0,
     "wasted_minutes": 253.9
    },
-   "verdict_note": "2026-12-10: re-verified. Was SILENT_FAILURE because run 48371911012 (18:17Z) hit FTPError 530 and reported green; the step is no longer masked, so the 22:55Z run 48425268119 failed on the same 530. 5 of 25 runs fail. The secret is valid (same workflow succeeded at 21:13Z, ops-ftp-matrix succeeded with it at 09:39Z, four other deploy workflows are 100%), so this is an intermittent login, retried by PR #1856."
+   "verdict_note": "RED = deploy-to-ftp only; data-collection, strategy-permutation and quality-scoring all pass. Failure is 'FTPError: 530 Login authentication failed' at Deploy to tdotevent.ca on three consecutive runs (00:53, 03:19, 06:26Z). CORRECTION to the earlier note: this is NOT a bad credential. ops-ftp-matrix - a credential probe, whose green tick only means the probe ran - reports 'TDOTEVENT (SERVER/USER/PASS) OK login works' for 162.210.101.60 over plain FTP + explicit TLS on 21, and run 48406731372 had both deploys green. So the login is intermittently rejected, plausibly per-IP throttling straight after the preceding deploy to the same host. Mitigation in #1933: sleep 60 before the retry, sleep 90 + a third attempt, only try1 continue-on-error so a real outage still fails. Structural fix (single deploy to the one shared destination /findtorontoevents.ca/genome/) not attempted - needs confirmation the second deploy is redundant."
   },
   {
    "slug": "genome-evolution",
@@ -10819,7 +10818,7 @@
     "workflow_dispatch"
    ],
    "crons": 3,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -10854,9 +10853,9 @@
     "conclusion": "success",
     "id": 48415010010
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "Runs green but stats frozen since 2026-12-09 21:39 (last_scan advances only on winner insert). Stale P0 (TLS verify disabled) withdrawn \u2014 line 67 sets ssl:verify-certificate yes. Fixed: #1889 db_recorded, #1890 .env credential lookup, #1891 scan the persisting endpoint, #1888 _USD pairs. Withdrawn P0 (TLS verify disabled) removed from priority.findings: line 67 sets ssl:verify-certificate yes.",
+   "final_state": "STABLE",
+   "last_verified_run_id": 48415010010,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 1205.0,
     "runs": 1174,
@@ -10864,7 +10863,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Runs green but stats frozen since 2026-12-09 21:39 (last_scan advances only on winner insert). Stale P0 (TLS verify disabled) withdrawn \u2014 line 67 sets ssl:verify-certificate yes. Fixed: #1889 db_recorded, #1890 .env credential lookup, #1891 scan the persisting endpoint, #1888 _USD pairs. Withdrawn P0 (TLS verify disabled) removed from priority.findings: line 67 sets ssl:verify-certificate yes."
+   "verdict_note": "Issue #1879 closed with runtime evidence. Scan is real again after #1890/#1891: recent scheduled run logs 'Tier 1 found: 8/7', 'Deep analyzed: 12', 'Elapsed: 4.16s', and stats advanced to total_signals 156 / total_scans 133 / last_scan 2026-12-10 06:52:40 (the issue recorded 153/130/21:39). Freshness flap gone: workflow derives freshness from last_scan ('Data Age: 46 min ... derived' -> FRESH) and keys the verdict on the scan step's outcome, not the cron minute; cron widened to hourly since the deploy cron is hourly. All scheduled runs since 05:19Z green. PHP deliberately still emits no data_freshness - a second server-side definition with no shared constant would reintroduce the same class of bug."
   },
   {
    "slug": "mercury2-retrain",
@@ -13022,7 +13021,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "ACTION_REQUIRED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "workflow_dispatch",
@@ -13054,9 +13053,9 @@
    },
    "final_state": "ONE_OFF_ARCHIVE",
    "last_verified_run_id": null,
-   "feature_disabled_note": "last_completed_run conclusion='success' (verdict=ACTION_REQUIRED); not STABLE",
+   "feature_disabled_note": "Dispatch-only production PHP upload/delete probe, not read-only; unchecked errors and cleanup, fixed credential-bearing temporary scripts, and disabled TLS verification. See 2026-12-10 review. | Token corrected 2026-12-10: the review used ACTION_REQUIRED, which is outside the corpus vocabulary (a token no gate knows is worse than a wrong verdict). SILENT_FAILURE is the honest subset - the step opens with `set +e` and checks nothing, so a failed upload, a failed curl and a failed cleanup are all indistinguishable. The reviewer's disposition (ONE_OFF_ARCHIVE, needs a human decision on the TLS/credential handling) is unchanged.",
    "cost": null,
-   "verdict_note": "Dispatch-only production PHP upload/delete probe, not read-only; unchecked errors and cleanup, fixed credential-bearing temporary scripts, and disabled TLS verification. See 2026-12-10 review."
+   "verdict_note": "Dispatch-only production PHP upload/delete probe, not read-only; unchecked errors and cleanup, fixed credential-bearing temporary scripts, and disabled TLS verification. See 2026-12-10 review. | Token corrected 2026-12-10: the review used ACTION_REQUIRED, which is outside the corpus vocabulary (a token no gate knows is worse than a wrong verdict). SILENT_FAILURE is the honest subset - the step opens with `set +e` and checks nothing, so a failed upload, a failed curl and a failed cleanup are all indistinguishable. The reviewer's disposition (ONE_OFF_ARCHIVE, needs a human decision on the TLS/credential handling) is unchanged."
   },
   {
    "slug": "ops-ftp-php-test",

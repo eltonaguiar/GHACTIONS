@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: ACTION_REQUIRED=1, BY_DESIGN=39, COST_DEFECT=1, GREEN_VERIFIED=396, NEVER_RAN=7, PROVISIONAL_GREEN=10, RED=1, SILENT_FAILURE=5
+Verdicts: BY_DESIGN=39, COST_DEFECT=1, GREEN_VERIFIED=397, NEVER_RAN=7, PROVISIONAL_GREEN=10, RED=1, SILENT_FAILURE=5
 
-Final states: ACTIVE_WORK=82, COST_ONLY=1, ONE_OFF_ARCHIVE=38, STABLE=339 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=81, COST_ONLY=1, ONE_OFF_ARCHIVE=38, STABLE=340 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=15, Q4=225, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -22,7 +22,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | RED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48406731372 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48398458121 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48285387294 | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q2 | schedule | `meme-scanner-v2` | 7 | 1,205 | 0 | 48415010010 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48292246878 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48401342749 | ACTIVE_WORK | - | - |
 | COST_DEFECT | Q3 | schedule | `audit-dashboard` | 7 | 5,649 | 1,540 | 48396214860 | ACTIVE_WORK | - | hermes-deepseek-flash |
@@ -214,6 +213,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `master-picks-health` | 5 | 51 | 0 | 48221271100 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `mega-mutation-tracker` | 0 | 311 | 0 | 48411823563 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q4 | schedule | `meme-scanner` | 7 | 172 | 0 | 48411553979 | ACTIVE_WORK | - | - |
+| GREEN_VERIFIED | Q2 | schedule | `meme-scanner-v2` | 7 | 1,205 | 0 | 48415010010 | STABLE | 48415010010 | - |
 | GREEN_VERIFIED | Q? | schedule | `mercury2-retrain` | 4 | 16 | 0 | 47599266309 | STABLE | 47599266309 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `mercury2-scan` | 0 | 577 | 0 | 48413214163 | STABLE | 48413214163 | - |
 | GREEN_VERIFIED | Q2 | schedule | `meta-strategy` | 2 | 994 | 0 | 48407248089 | STABLE | 48407248089 | - |
@@ -411,6 +411,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
+| SILENT_FAILURE | Q? | workflow_dispatch | `ops-ftp-names` | 6 | - | - | 45883908583 | ONE_OFF_ARCHIVE | - | - |
 | NEVER_RAN | Q? | workflow_call | `_schedule-fields` | 5 | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q3 | workflow_dispatch | `wsl-runner-manager` | 2 | 6 | 4 | 48165216814 | STABLE | 48165216814 | - |
 | BY_DESIGN | Q? | workflow_call | `_dynamic-runner-template` | 4 | - | - | 48266133011 | ACTIVE_WORK | - | - |
@@ -458,7 +459,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `torontoevent-algorithm-refresh` | 2 | 2 | 0 | 47641426488 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `won-pnl-contradiction-backfill` | 1 | 2 | 0 | 47817781673 | ACTIVE_WORK | - | - |
 | PROVISIONAL_GREEN | Q? | workflow_dispatch | `deploy-php-snapshot` | 0 | - | - | 48330703533 | ACTIVE_WORK | 48416044579 | - |
-| ACTION_REQUIRED | Q? | workflow_dispatch | `ops-ftp-names` | 6 | - | - | 45883908583 | ONE_OFF_ARCHIVE | - | - |
 
 ## residue (30)
 
