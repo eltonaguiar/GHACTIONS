@@ -1,92 +1,92 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 185.2,
-  "failure_pct": 0.0,
-  "minutes": 741.0,
-  "runs": 4,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/branch-large-file-dup-guard/logs/",
-   "run_id": 47618362785
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 185.2,
+    "failure_pct": 0.0,
+    "minutes": 741.0,
+    "runs": 4,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/branch-large-file-dup-guard/jobs_47618362785.json",
-   "run_id": 47618362785
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/branch-large-file-dup-guard/logs/",
+      "run_id": 47618362785
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/branch-large-file-dup-guard/jobs_47618362785.json",
+      "run_id": 47618362785
+    },
+    "workflow_yml": {
+      "sha256": "b1b48162516413722364ee4c2dc368805d6da8490775e6f3d6df6b4bc0117834",
+      "bytes": 11939,
+      "git_blob_sha": "e5624cf7c18654721b2f6ce5cab7dd320a906859",
+      "captured_at": "2026-12-10T12:31:17Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "b1b48162516413722364ee4c2dc368805d6da8490775e6f3d6df6b4bc0117834",
-   "bytes": 11939,
-   "git_blob_sha": "e5624cf7c18654721b2f6ce5cab7dd320a906859",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "branch-large-file-dup-guard.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48213939782,
+    "conclusion": "failure",
+    "at": "2026-12-09T03:35:44Z",
+    "branch": "main"
+  },
+  "last_reviewed_utc": "2026-12-09T03:05:00Z",
+  "path": ".github/workflows/branch-large-file-dup-guard.yml",
+  "priority_quadrant": "Q?",
+  "reviewed_at": "2026-12-10",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 2,
+  "slug": "branch-large-file-dup-guard",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "RED",
+  "verdict_note": "green but 185.2 min/run over 4 runs (741 min, 0.0% fail) || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48213939782 (2026-12-09T02:32:39Z, event=workflow_dispatch) concluded FAILURE - its cost note claimed '0.0% fail' over 4 runs while its own last run failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.\n\n2026-12-10T13:25Z RE-TEST: still failing, not stale - latest run 48284437176 (2026-12-09T10:45Z, push) conclusion=failure; previous 48266193824 (08:59Z) and 48213939782 (02:32Z, workflow_dispatch) also failure. No runs after 2026-12-09T10:45Z, so nothing has changed since the verdict. The three-run window is uniformly red.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 2,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 188.85,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q?",
+    "reason": "sample too small (n=4 < 5) - not evidence of low value",
+    "source": "usage-export",
+    "runs": 4,
+    "failure_rate": 0.0,
+    "avg_minutes": 185.2,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 1,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "output_chain": {
+    "measured_utc": "2026-12-10T13:15Z",
+    "writes": "no data file: this workflow is a guard/auditor and runs 'git add' on nothing. Its output is its exit status plus ::error/::warning annotations on the run - a pass is silence, a failure is an annotation and a red run.",
+    "on_main": false,
+    "non_writer_readers": 0,
+    "state": "none",
+    "per_path": {},
+    "detail": "Measured for this row after the review: 0 data path(s) in 'git add', 0 code file(s) referencing their basenames on origin/main (*.py/*.php/*.js). Readers counted by basename, so a shared name inflates the count."
   }
- },
- "file": "branch-large-file-dup-guard.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48213939782,
-  "conclusion": "failure",
-  "at": "2026-12-09T03:35:44Z",
-  "branch": "main"
- },
- "last_reviewed_utc": "2026-12-09T03:05:00Z",
- "path": ".github/workflows/branch-large-file-dup-guard.yml",
- "priority_quadrant": "Q?",
- "reviewed_at": "2026-12-10",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 2,
- "slug": "branch-large-file-dup-guard",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "RED",
- "verdict_note": "green but 185.2 min/run over 4 runs (741 min, 0.0% fail) || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48213939782 (2026-12-09T02:32:39Z, event=workflow_dispatch) concluded FAILURE - its cost note claimed '0.0% fail' over 4 runs while its own last run failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 2,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 188.85,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q?",
-  "reason": "sample too small (n=4 < 5) - not evidence of low value",
-  "source": "usage-export",
-  "runs": 4,
-  "failure_rate": 0.0,
-  "avg_minutes": 185.2,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "output_chain": {
-  "measured_utc": "2026-12-10T13:15Z",
-  "writes": "no data file: this workflow is a guard/auditor and runs 'git add' on nothing. Its output is its exit status plus ::error/::warning annotations on the run - a pass is silence, a failure is an annotation and a red run.",
-  "on_main": false,
-  "non_writer_readers": 0,
-  "state": "none",
-  "per_path": {},
-  "detail": "Measured for this row after the review: 0 data path(s) in 'git add', 0 code file(s) referencing their basenames on origin/main (*.py/*.php/*.js). Readers counted by basename, so a shared name inflates the count."
- }
 }

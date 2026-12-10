@@ -2512,7 +2512,7 @@
     "workflow_dispatch"
    ],
    "verdict": "RED",
-   "verdict_note": "green but 185.2 min/run over 4 runs (741 min, 0.0% fail) || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48213939782 (2026-12-09T02:32:39Z, event=workflow_dispatch) concluded FAILURE - its cost note claimed '0.0% fail' over 4 runs while its own last run failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.",
+   "verdict_note": "green but 185.2 min/run over 4 runs (741 min, 0.0% fail) || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48213939782 (2026-12-09T02:32:39Z, event=workflow_dispatch) concluded FAILURE - its cost note claimed '0.0% fail' over 4 runs while its own last run failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.\n\n2026-12-10T13:25Z RE-TEST: still failing, not stale - latest run 48284437176 (2026-12-09T10:45Z, push) conclusion=failure; previous 48266193824 (08:59Z) and 48213939782 (02:32Z, workflow_dispatch) also failure. No runs after 2026-12-09T10:45Z, so nothing has changed since the verdict. The three-run window is uniformly red.",
    "workflow_state": "active"
   },
   {
@@ -14125,10 +14125,10 @@
    "event_type": "pull_request",
    "file": "quant-auditor-fast-pr.yml",
    "last_completed_run": {
-    "id": 48265922231,
-    "conclusion": "failure",
-    "at": "2026-12-09T08:58:00Z",
-    "branch": "fix/ml-retrain-requirements-pin"
+    "id": 48543376436,
+    "conclusion": "success",
+    "at": "2026-12-10T12:13:00Z",
+    "branch": "main"
    },
    "path": ".github/workflows/quant-auditor-fast-pr.yml",
    "priority": {
@@ -14149,7 +14149,7 @@
     "pull_request"
    ],
    "verdict": "RED",
-   "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265922231 (2026-12-09T08:58:00Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.",
+   "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265922231 (2026-12-09T08:58:00Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.\n\n2026-12-10T13:25Z RE-TEST (unauthenticated REST, per-IP 60/h bucket - the token's core quota was 0/5000): three consecutive SUCCESSES today - 48543376436 (12:13Z), 48497131696 (07:36Z), 48496218503 (07:30Z), all pull_request. The row's RED verdict refers to 48265922231, a push-triggered failure on 2026-12-09T08:58Z, so the RED is one day stale for the trigger that now runs. NOT reclassified yet: the corpus rule is that a verdict cites a run id AND a log line, and log capture needs the authenticated API (core quota resets 13:48:07Z). Next cycle: fetch 48543376436's log, cite the line, then move to GREEN_VERIFIED or reopen as RED if the log shows a masked step.",
    "workflow_state": "active"
   },
   {
@@ -16886,7 +16886,7 @@
     "pull_request"
    ],
    "verdict": "RED",
-   "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265950286 (2026-12-09T08:58:11Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.",
+   "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265950286 (2026-12-09T08:58:11Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.\n\n2026-12-10T13:25Z RE-TEST: still failing - latest run 48284557385 (2026-12-09T10:46Z, push) conclusion=failure; 48265950286 (08:58Z) failure; the only success in the window is 26535883689 from 2026-05-27, so this workflow has not passed since May. RED stands and is now the corpus's oldest unbroken failure streak among active rows.",
    "workflow_state": "active"
   },
   {
