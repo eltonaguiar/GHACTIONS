@@ -32,7 +32,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q4 | schedule | `discord_status` | 7 | 191 | 0 | 48199479468 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |
 | BY_DESIGN | Q2 | schedule | `tv-paper-tpsl-watchdog` | 2 | 701 | 0 | 48407454296 | STABLE | 48407454296 | - |
-| GREEN_VERIFIED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48406731372 | ACTIVE_WORK | - | - |
+| GREEN_VERIFIED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48545110198 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `qa-market-validation` | 2 | 2,177 | 242 | 48406197985 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `copy-trader-intelligence` | 0 | 6,750 | 144 | 48403532100 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `regime-terminal` | 1 | 1,248 | 117 | 48411673784 | STABLE | 48411673784 | - |
