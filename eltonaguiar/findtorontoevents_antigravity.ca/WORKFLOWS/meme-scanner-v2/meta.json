@@ -89,6 +89,6 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "Issue #1879 closed with runtime evidence. Scan is real again after #1890/#1891: recent scheduled run logs 'Tier 1 found: 8/7', 'Deep analyzed: 12', 'Elapsed: 4.16s', and stats advanced to total_signals 156 / total_scans 133 / last_scan 2026-12-10 06:52:40 (the issue recorded 153/130/21:39). Freshness flap gone: workflow derives freshness from last_scan ('Data Age: 46 min ... derived' -> FRESH) and keys the verdict on the scan step's outcome, not the cron minute; cron widened to hourly since the deploy cron is hourly. All scheduled runs since 05:19Z green. PHP deliberately still emits no data_freshness - a second server-side definition with no shared constant would reintroduce the same class of bug.",
+ "verdict_note": "Scan activity is now measured from the right table. Run 48504254164 failed with 'the scan is writing nothing the stats endpoint can see' because _mc_action_stats derived total_scans/last_scan from mc_winners (the signals table), so a scan that analysed pairs but produced no signal left both frozen. mc_scan_log records every analysed pair. Fixed in #1942 and verified LIVE after deploy: scan_activity_source=mc_scan_log, total_scans 133 -> 212, last_scan 2026-12-10 08:24:44 (i.e. the very run reported as not advancing had written scan_log rows), last_signal_at 06:52:40. Expect total_scans to keep running higher than the signal count - it now means scans, not scans that found something.",
  "workflow_state": "active"
 }
