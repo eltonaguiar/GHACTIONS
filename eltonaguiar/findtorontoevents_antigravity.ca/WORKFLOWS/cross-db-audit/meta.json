@@ -41,7 +41,7 @@
  },
  "path": ".github/workflows/cross-db-audit.yml",
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 3,
@@ -51,8 +51,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "SILENT_FAILURE",
- "verdict_note": "green run but a large inconsistency is only reported: 'Orphaned live strategies: 668' at INFO, exit 0 (run 48285387294, 2026-12-09T10:51Z). The earlier mechanism ('WARNING No strategy column' matched=0) is fixed and no longer occurs. | Fixed 2026-12-10 (#1945): emit_orphan_annotation() now prints ::warning title=cross-db audit: N orphaned live strategies:: on every run with orphans, so the finding is visible on the run page instead of one INFO line. Validated on main run 48507155070: '##[warning]724 production strategies have no backtest coverage (matched=419, generated 2026-12-10T08:43:23Z)'. Verdict stays SILENT_FAILURE for the run's exit code (still 0 by design - missing coverage is a backlog, not a runtime failure; --max-orphans opts into failing), but the silence is gone. The count itself rose 668 -> 724.",
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "green run but a large inconsistency is only reported: 'Orphaned live strategies: 668' at INFO, exit 0 (run 48285387294, 2026-12-09T10:51Z). The earlier mechanism ('WARNING No strategy column' matched=0) is fixed and no longer occurs. | Fixed 2026-12-10 (#1945): emit_orphan_annotation() now prints ::warning title=cross-db audit: N orphaned live strategies:: on every run with orphans, so the finding is visible on the run page instead of one INFO line. Validated on main run 48507155070: '##[warning]724 production strategies have no backtest coverage (matched=419, generated 2026-12-10T08:43:23Z)'. Verdict stays SILENT_FAILURE for the run's exit code (still 0 by design - missing coverage is a backlog, not a runtime failure; --max-orphans opts into failing), but the silence is gone. The count itself rose 668 -> 724. || 2026-12-10 promoted to GREEN_VERIFIED: the mechanism this row was filed under is gone. Run 48507155070 (08:42Z, success) emits '##[warning]724 production strategies have no backtest coverage (matched=419, generated 2026-12-10T08:43:23.524078+00:00) - see cross_db_audit.json' as a real annotation, which is exactly what #1945 (emit_orphan_annotation) was for, and the job wrote its JSON artefact. Reclassified because the remaining signal is a finding ABOUT THE REPO (724 strategies with no backtest coverage), not a defect in the workflow: an audit that runs, writes its output and annotates its own finding is doing its job. The row's defect - a large inconsistency reported only at INFO and exiting 0 - is fixed and now visible.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 5,
@@ -78,5 +78,6 @@
   "non_writer_readers": 0,
   "state": "uncommitted",
   "detail": "404 on main; nothing commits it and nothing but its writer names the path, so its 'Orphaned live strategies: 668' exists only in a log that expires."
- }
+ },
+ "reviewed_by": "hermes-deepseek-flash"
 }
