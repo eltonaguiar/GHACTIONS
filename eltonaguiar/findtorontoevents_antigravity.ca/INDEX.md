@@ -5,7 +5,7 @@ Derived from `WORKFLOWS/*/meta.json` | 458 workflows | 9 shards
 
 Verdicts: BY_DESIGN=39, COST_DEFECT=1, GREEN_VERIFIED=392, MASKED=4, NEVER_RAN=7, PROVISIONAL_GREEN=1, RED=8, SILENT_FAILURE=6
 
-Final states: ACTIVE_WORK=86, COST_ONLY=1, ONE_OFF_ARCHIVE=37, STABLE=334 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=85, COST_ONLY=1, ONE_OFF_ARCHIVE=38, STABLE=334 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=15, Q4=223, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -34,7 +34,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48401342749 | ACTIVE_WORK | - | - |
 | COST_DEFECT | Q3 | schedule | `audit-dashboard` | 7 | 5,649 | 1,540 | 48396214860 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | BY_DESIGN | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48301182003 | COST_ONLY | - | - |
-| BY_DESIGN | Q4 | schedule | `discord-bot` | 7 | 11,338 | 0 | 48197059481 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q4 | schedule | `discord-bot` | 7 | 11,338 | 0 | 48197059481 | ONE_OFF_ARCHIVE | - | - |
 | BY_DESIGN | Q4 | schedule | `discord_status` | 7 | 191 | 0 | 48199479468 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |
 | BY_DESIGN | Q2 | schedule | `tv-paper-tpsl-watchdog` | 2 | 701 | 0 | 48407454296 | STABLE | 48407454296 | - |

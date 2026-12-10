@@ -3,7 +3,7 @@ Repo under review : https://github.com/eltonaguiar/findtorontoevents_antigravity
 Corpus repo       : https://github.com/eltonaguiar/GHACTIONS
 Design            : DESIGN.md (read this first)
 Index             : INDEX.md (human) / INDEX.json (machine)
-Captured          : 2026-12-10T00:34:15Z at head 37f94f1ad9
+Captured          : 2026-12-10T00:38:04Z at head 3ff1c84bd6
 Workflows         : 458 (338 scheduled, 42 main, 48 dispatch, 30 residue)
 
 WHAT THIS FOLDER IS
