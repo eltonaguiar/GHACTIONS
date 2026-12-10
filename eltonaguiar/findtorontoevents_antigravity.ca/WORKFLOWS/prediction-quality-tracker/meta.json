@@ -24,24 +24,41 @@
    "run_id": 48167541184
   },
   "workflow_yml": {
-   "sha256": "8792c9c4b5e7004a1177690d4b15fcdd12e1fd1fe87cfe8b991e026923eba22f",
    "bytes": 2414,
-   "git_blob_sha": "5d0781d25e61eb104184955e4451835b42199881",
    "captured_at": "2026-12-09T16:06:12Z",
+   "git_blob_sha": "5d0781d25e61eb104184955e4451835b42199881",
+   "sha256": "8792c9c4b5e7004a1177690d4b15fcdd12e1fd1fe87cfe8b991e026923eba22f",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "prediction-quality-tracker.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48411692654,
-  "conclusion": "success",
   "at": "2026-12-09T21:41:08Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48411692654
+ },
+ "metrics_measured": {
+  "avg_minutes": 1.02,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 21,
+  "source": "gha_job_tracker.sqlite3"
  },
  "path": ".github/workflows/prediction-quality-tracker.yml",
+ "priority": {
+  "avg_minutes": 1.1,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q2",
+  "reason": "failure 0.0% < 10.0% but runs 192 >= 192 (p75 of source)",
+  "runs": 192,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 4,
@@ -50,24 +67,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 21,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.02,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 192 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 192,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.1,
-  "flags": [],
-  "findings": []
- }
+ "verdict": "PROVISIONAL_GREEN",
+ "verdict_note": "Wheel cache added (#1982) but the first post-merge run 48537865790 (11:41Z) was a COLD MISS - 'Cache not found for input keys: pip-...-wheel-v1'. Expected: the cache is saved at the end of that run. Next scheduled run must show a restore before this becomes GREEN_VERIFIED; do not treat merge as proof.",
+ "workflow_state": "active"
 }

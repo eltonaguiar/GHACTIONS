@@ -24,24 +24,41 @@
    "run_id": 48167217745
   },
   "workflow_yml": {
-   "sha256": "c4df9d934dc3e0913d55820a580d6219ae1a5db675312a2a4c1b79d05a1a2a51",
    "bytes": 3857,
-   "git_blob_sha": "49835ea703f8164f5ca3cf3c884314ed3de2ba10",
    "captured_at": "2026-12-10T11:41:50Z",
+   "git_blob_sha": "49835ea703f8164f5ca3cf3c884314ed3de2ba10",
+   "sha256": "c4df9d934dc3e0913d55820a580d6219ae1a5db675312a2a4c1b79d05a1a2a51",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "signal-recorder.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48411681463,
-  "conclusion": "success",
   "at": "2026-12-09T21:42:19Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48411681463
+ },
+ "metrics_measured": {
+  "avg_minutes": 6.89,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 23,
+  "source": "gha_job_tracker.sqlite3"
  },
  "path": ".github/workflows/signal-recorder.yml",
+ "priority": {
+  "avg_minutes": 3.7,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q2",
+  "reason": "failure 0.0% < 10.0% but runs 202 >= 192 (p75 of source)",
+  "runs": 202,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 6,
@@ -51,23 +68,6 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "in-parent batch review",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 23,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 6.89,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 202 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 202,
-  "failure_rate": 0.0,
-  "avg_minutes": 3.7,
-  "flags": [],
-  "findings": []
- }
+ "verdict_note": "Cache restores, but note WHICH cache: run 48537853917 (11:41Z) logs 'Cache restored from key: setup-python-Linux-x64-...-pip-...' - that is setup-python's own cache: pip entry (it has a requirements file), not the wheel cache from #1982. Recorded so nobody double-counts the same win.",
+ "workflow_state": "active"
 }
