@@ -1,6 +1,6 @@
 {
  "schema": "gha-validated-fixes/v1",
- "generated_at": "2026-12-10T10:55:28Z",
+ "generated_at": "2026-12-10T11:24:10Z",
  "generated_by": "hermes audit loop",
  "purpose": "the corpus reported 'Failure reproduced / validated fix: 0 recorded'. These are fixes with a real validation run and a cited log line -- the two things that class requires. Nothing here is a stub.",
  "entries": [
@@ -260,10 +260,28 @@
    "validation": "not yet validated: ships with the next audit-dashboard regen. Success condition measured in the browser is payload_requests: 1 (down from 2) with the heap staying near 49 MB.",
    "cited_log_line": [],
    "date": "2026-12-10"
+  },
+  {
+   "workflow": "rapid-validation-CLAUDECODE_Feb152026",
+   "slug": "rapid-validation-CLAUDECODE_Feb152026",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "Run 48505311263 concluded success while printing 'Status: FAILED' / 'Error: Database connection failed' and, in the next step, 'Initialized: True', 'Last updated: Never' with Promoted/Testing/Eliminated all 0. Two causes: continue-on-error: true and a trailing '|| echo \"$RESP\"'. The same run echoed the endpoint key as a literal twice, and the deploy step printed 'Files deployed' unconditionally behind '|| true'.",
+   "fix": [
+    "#1989 key -> secret RAPID_VALIDATION_KEY; ok:false or non-JSON exits 1; upload failures raise ::error; stale 15-minute header corrected",
+    "#1990 absent dashboard asset (never existed on main) is a ::warning, a failed upload of an existing file is an ::error + exit 1"
+   ],
+   "validation_run": "48534610219",
+   "validation": "Post-merge workflow_dispatch: step 'Trigger validation on server' conclusion=failure (was success), log carries 'Status: FAILED' and 'Error: Database connection failed'; '##[warning]rapid_validation/dashboard_CLAUDECODE_Feb152026.html is not in the repository' fired; the literal key no longer appears anywhere in the log, where it previously appeared twice. The run being red is the fix working - the engine is genuinely broken server-side and nothing is produced.",
+   "cited_log_line": [
+    "Status: FAILED",
+    "Error: Database connection failed",
+    "##[warning]rapid_validation/dashboard_CLAUDECODE_Feb152026.html is not in the repository - nothing to upload for the dashboard"
+   ],
+   "date": "2026-12-10"
   }
  ],
  "summary": {
-  "validated": 13,
+  "validated": 14,
   "pending": 2,
   "reviewed_no_fix": 1
  }
