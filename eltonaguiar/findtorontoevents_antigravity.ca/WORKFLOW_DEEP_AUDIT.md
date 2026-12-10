@@ -763,3 +763,7 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 - **picks-now-live-pnl: CANCELLED** (`##[error]The operation was canceled.`) — investigate cause (concurrency cancel vs timeout).
 - picks-now-refresh: Yahoo quoteSummary 404 x211 (known). poc-picks-checkpoint: Traceback in an OLD run (2026-11-26) — stale, low prio. polymarket-signals: IN_PROGRESS now.
 - Clean: pick-data-quality-gate, pick-funnel-nightly, pick-monitor-30min, pod-emission-audit, pod-h201-forward-clock, populate-alpha-macro-daily, portfolio-tracker(s), pre-spike-scan, prediction-market-agents, prediction-quality-tracker.
+
+## FALSE-SUCCESS SCAN — batch 18 (15) 2026-12-09 — 1 real
+- **refresh-top-movies (run 48377869595, success)**: `could not create workflow dispatch event: HTTP 422: Cannot trigger a 'workflow_dispatch' on a disabled workflow` → step exits 1, job green. It dispatches a DISABLED workflow; the dispatch silently fails. FIX: point to the enabled workflow (or re-enable it) and fail loud on dispatch failure.
+- Clean: proven-strategies-scanner, provenance-verify, prune-strategy-performance, qa-market-validation, quan-engine-live, quant-auditor-deep-nightly, quick-guess-ml, rapid-validation-CLAUDECODE, realtime-challenge, recommended-portfolio, refresh-creator-updates, regime-detector, regime-terminal, research-orchestrator.
