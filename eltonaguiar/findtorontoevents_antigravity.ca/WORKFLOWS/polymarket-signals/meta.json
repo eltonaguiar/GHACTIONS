@@ -69,5 +69,57 @@
   "avg_minutes": 7.3,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/prediction_market_picks.json",
+   "alpha_engine/data/prediction_market_whales.json",
+   "copy_trader_intel/data/polymarket_picks.json",
+   "copy_trader_intel/data/polymarket_trader_profiles.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 16,
+  "per_path": {
+   "alpha_engine/data/prediction_market_picks.json": {
+    "non_writer_readers": 5,
+    "sample": [
+     "alpha_engine/combined_confidence_strategy.py",
+     "alpha_engine/new_strategies/copytrade_pm_consensus.py",
+     "alpha_engine/prediction_market_consensus.py",
+     "audit_trail/dashboard_generator.py",
+     "tools/build_high_certainty_candidates.py"
+    ]
+   },
+   "alpha_engine/data/prediction_market_whales.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "alpha_engine/prediction_market_whales.py",
+     "copy_trader_intel/non_crypto_quality_enhancer.py"
+    ]
+   },
+   "copy_trader_intel/data/polymarket_picks.json": {
+    "non_writer_readers": 6,
+    "sample": [
+     "alpha_engine/prediction_market_consensus.py",
+     "audit_trail/dashboard_generator.py",
+     "copy_trader_intel/main.py",
+     "copy_trader_intel/polymarket_scraper.py",
+     "prediction_market_agents/polymarket_strategy_audit.py",
+     "tools/ai_tournament/whale_consensus_boost.py"
+    ]
+   },
+   "copy_trader_intel/data/polymarket_trader_profiles.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "copy_trader_intel/polymarket_scraper.py",
+     "prediction_market_agents/polymarket_strategy_audit.py",
+     "tools/build_unified_copytrade_candidates.py"
+    ]
+   }
+  },
+  "runs_per_day": 48,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

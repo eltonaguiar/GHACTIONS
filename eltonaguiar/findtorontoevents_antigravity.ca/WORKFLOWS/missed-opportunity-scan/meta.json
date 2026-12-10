@@ -69,5 +69,43 @@
   "avg_minutes": 1.1,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/hourly_improvement_report.json",
+   "alpha_engine/data/missed_gainers_log.json",
+   "alpha_engine/data/wrong_guesses_log.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 8,
+  "per_path": {
+   "alpha_engine/data/hourly_improvement_report.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "alpha_engine/missed_opportunity_analyzer.py",
+     "tests/test_missed_opportunity_dedup.py"
+    ]
+   },
+   "alpha_engine/data/missed_gainers_log.json": {
+    "non_writer_readers": 4,
+    "sample": [
+     "alpha_engine/gainer_capture_strategy.py",
+     "alpha_engine/gainer_predictor_score.py",
+     "alpha_engine/missed_opportunity_analyzer.py",
+     "tests/test_missed_opportunity_dedup.py"
+    ]
+   },
+   "alpha_engine/data/wrong_guesses_log.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "alpha_engine/missed_opportunity_analyzer.py",
+     "tests/test_missed_opportunity_dedup.py"
+    ]
+   }
+  },
+  "runs_per_day": 24,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

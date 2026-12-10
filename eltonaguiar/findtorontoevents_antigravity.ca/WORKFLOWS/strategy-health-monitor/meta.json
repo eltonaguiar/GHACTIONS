@@ -69,5 +69,26 @@
   "avg_minutes": 2.6,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "strategy_health/data/banned_strategies.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 3,
+  "per_path": {
+   "strategy_health/data/banned_strategies.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "cross_aggregation/aggregator.py",
+     "strategy_health/monitor.py"
+    ]
+   }
+  },
+  "runs_per_day": 6,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

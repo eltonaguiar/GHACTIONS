@@ -74,5 +74,41 @@
   "avg_minutes": 6.3,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "incubator/backtest_results/forward_signals.json",
+   "incubator/forward_test.db"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 29,
+  "per_path": {
+   "incubator/backtest_results/forward_signals.json": {
+    "non_writer_readers": 6,
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "cross_aggregation/aggregator.py",
+     "discord_freshpicks_baby.py",
+     "incubator/backtest_team/forward_signal_scanner.py",
+     "signal_recorder/system_scanner.py"
+    ]
+   },
+   "incubator/forward_test.db": {
+    "non_writer_readers": 23,
+    "sample": [
+     "KIMI_FEB172026/check_unified_status.py",
+     "KIMI_FEB172026/unified_forward_test.py",
+     "audit_soc_strategies.py",
+     "audit_systems.py",
+     "audit_trail/backfill.py",
+     "battleground_quality_filter.py"
+    ]
+   }
+  },
+  "runs_per_day": 12,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

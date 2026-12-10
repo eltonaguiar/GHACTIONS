@@ -69,5 +69,26 @@
   "avg_minutes": 3.1,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "reports/actions_failure_guardian.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 3,
+  "per_path": {
+   "reports/actions_failure_guardian.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "scripts/actions_failure_guardian.py",
+     "tools/generate_gha_summary_html.py",
+     "tools/gha_summary_lib.py"
+    ]
+   }
+  },
+  "runs_per_day": 24,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

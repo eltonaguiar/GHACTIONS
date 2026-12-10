@@ -69,5 +69,50 @@
   "avg_minutes": 4.0,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/hindsight_log.json",
+   "alpha_engine/data/winner_analysis.json",
+   "alpha_engine/data/winner_history.json",
+   "alpha_engine/data/winner_patterns.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 9,
+  "per_path": {
+   "alpha_engine/data/hindsight_log.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "alpha_engine/hindsight_learner.py"
+    ]
+   },
+   "alpha_engine/data/winner_analysis.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "alpha_engine/winner_predictor.py",
+     "alpha_engine/winner_reverse_engineer.py"
+    ]
+   },
+   "alpha_engine/data/winner_history.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "alpha_engine/winner_reverse_engineer.py"
+    ]
+   },
+   "alpha_engine/data/winner_patterns.json": {
+    "non_writer_readers": 5,
+    "sample": [
+     "alpha_engine/elite_scorer.py",
+     "alpha_engine/scanner.py",
+     "alpha_engine/winner_reverse_engineer.py",
+     "audit_trail/dashboard_generator.py",
+     "tools/ai_tournament/export_tournament_data.py"
+    ]
+   }
+  },
+  "runs_per_day": 24,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

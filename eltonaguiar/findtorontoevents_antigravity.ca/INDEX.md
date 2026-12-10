@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: BY_DESIGN=50, COST_DEFECT=1, GREEN_VERIFIED=406, RED=1, SILENT_FAILURE=2
+Verdicts: BY_DESIGN=50, COST_DEFECT=1, GREEN_VERIFIED=407, SILENT_FAILURE=2
 
 Final states: ACTIVE_WORK=77, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=344 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -19,7 +19,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RED | Q2 | schedule | `torontoevent-rapid-validation` | 7 | 200 | 0 | - | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48398458121 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48401342749 | ACTIVE_WORK | - | - |
 | COST_DEFECT | Q3 | schedule | `audit-dashboard` | 7 | 5,649 | 1,540 | 48396214860 | ACTIVE_WORK | - | hermes-deepseek-flash |
@@ -338,6 +337,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-backtest-and-deploy` | 7 | 809 | 0 | 48414367861 | STABLE | 48414367861 | - |
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 48413935763 | ACTIVE_WORK | 48443167252 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `torontoevent-goldmine-tracker` | 5 | 25 | 0 | 48372773295 | STABLE | 48372773295 | - |
+| GREEN_VERIFIED | Q2 | schedule | `torontoevent-rapid-validation` | 7 | 200 | 0 | - | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-spike-scanner` | 4 | 425 | 0 | 48410670296 | STABLE | 48410670296 | - |
 | GREEN_VERIFIED | Q4 | schedule | `traditional-test-portfolios` | 7 | 57 | 0 | 48390224729 | STABLE | 48390224729 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `tv-strategy-scanner` | 1 | 53 | 0 | 48398487583 | STABLE | 48398487583 | - |

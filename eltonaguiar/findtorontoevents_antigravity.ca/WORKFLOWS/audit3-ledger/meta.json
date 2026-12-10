@@ -69,5 +69,45 @@
   "avg_minutes": 4.0,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/data/audit3_ledger.json",
+   "audit_dashboard/data/audit3_verdict_history.json",
+   "audit_dashboard/data/denominator.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 30,
+  "per_path": {
+   "audit_dashboard/data/audit3_ledger.json": {
+    "non_writer_readers": 25,
+    "sample": [
+     "alpha_engine/audit3_denylist.py",
+     "alpha_engine/audit3_tribunal.py",
+     "alpha_engine/denominator.py",
+     "alpha_engine/money_ready_verdict.py",
+     "audit_dashboard/audit2.js",
+     "docs/audit_review_2026-11-22/_raw/audit2_audit2.js"
+    ]
+   },
+   "audit_dashboard/data/audit3_verdict_history.json": {
+    "non_writer_readers": 0,
+    "sample": []
+   },
+   "audit_dashboard/data/denominator.json": {
+    "non_writer_readers": 5,
+    "sample": [
+     "alpha_engine/denominator.py",
+     "audit_dashboard/audit2.js",
+     "docs/audit_review_2026-11-22/_raw/audit2_audit2.js",
+     "tools/build_denominator.py",
+     "tools/gha_quality_framework.py"
+    ]
+   }
+  },
+  "runs_per_day": 4,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

@@ -69,5 +69,29 @@
   "avg_minutes": 13.0,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/data/ueps_picks.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 11,
+  "per_path": {
+   "audit_dashboard/data/ueps_picks.json": {
+    "non_writer_readers": 11,
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "tests/test_b23_tradingagents_resolver_wireup.py",
+     "tests/test_dashboard_payload_strict_json.py",
+     "tests/test_run_ueps_pickers_active_sync.py",
+     "tests/test_ueps_active_sync_workflow.py"
+    ]
+   }
+  },
+  "runs_per_day": 6,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

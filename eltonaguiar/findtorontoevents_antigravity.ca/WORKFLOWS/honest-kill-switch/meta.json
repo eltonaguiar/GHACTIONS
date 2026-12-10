@@ -69,5 +69,47 @@
   "avg_minutes": 1.1,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/honest_kill_switch.json",
+   "alpha_engine/strategy_kill_list.json",
+   "reports/blacklist_impact_simulation.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 16,
+  "per_path": {
+   "alpha_engine/data/honest_kill_switch.json": {
+    "non_writer_readers": 4,
+    "sample": [
+     "alpha_engine/honest_kill_switch.py",
+     "alpha_engine/tests/test_honest_kill_switch.py",
+     "audit_trail/dashboard_generator.py",
+     "tools/blacklist_impact_simulation.py"
+    ]
+   },
+   "alpha_engine/strategy_kill_list.json": {
+    "non_writer_readers": 10,
+    "sample": [
+     "alpha_engine/auto_tuner.py",
+     "alpha_engine/honest_kill_switch.py",
+     "alpha_engine/production_scanner.py",
+     "alpha_engine/strategy_killer.py",
+     "alpha_engine/strategy_mutator.py",
+     "alpha_engine/strategy_priority.py"
+    ]
+   },
+   "reports/blacklist_impact_simulation.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "tools/blacklist_impact_simulation.py"
+    ]
+   }
+  },
+  "runs_per_day": 2,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

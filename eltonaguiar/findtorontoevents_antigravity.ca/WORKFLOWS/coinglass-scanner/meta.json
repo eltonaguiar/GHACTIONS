@@ -69,5 +69,50 @@
   "avg_minutes": 3.4,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "coinglass_strategies/data/active_picks.json",
+   "coinglass_strategies/data/coinglass.db",
+   "coinglass_strategies/data/reconciled_ids.json"
+  ],
+  "missing_on_main": [
+   "data/audit_trail.db"
+  ],
+  "non_writer_readers": 407,
+  "per_path": {
+   "coinglass_strategies/data/active_picks.json": {
+    "non_writer_readers": 397,
+    "sample": [
+     "2026-11-14/finpredict-v2_20261114-1602/raw/js_dashboard_enhancements.js",
+     "2026-11-14/finpredict-v3/2026-11-14T155500Z/tools/pi_data_hygiene.py",
+     "KIMI_RISEOFTHECLAW/deploy_dashboard_new.py",
+     "KIMI_RISEOFTHECLAW/js/audit-trail.js",
+     "KIMI_RISEOFTHECLAW/js/dashboard.js",
+     "KIMI_RISEOFTHECLAW/live_scanner.py"
+    ]
+   },
+   "coinglass_strategies/data/coinglass.db": {
+    "non_writer_readers": 9,
+    "sample": [
+     "audit_trail/backfill.py",
+     "audit_trail/backfill_local_sources.py",
+     "audit_trail/dashboard_generator.py",
+     "coinglass_strategies/audit_push.py",
+     "coinglass_strategies/config.py",
+     "crypto_ml_edge/features/engine.py"
+    ]
+   },
+   "coinglass_strategies/data/reconciled_ids.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "coinglass_strategies/audit_push.py"
+    ]
+   }
+  },
+  "runs_per_day": 24,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

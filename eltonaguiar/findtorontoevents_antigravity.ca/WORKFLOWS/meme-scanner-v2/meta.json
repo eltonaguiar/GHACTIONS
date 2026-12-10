@@ -90,5 +90,13 @@
  ],
  "verdict": "GREEN_VERIFIED",
  "verdict_note": "Scan activity is now measured from the right table. Run 48504254164 failed with 'the scan is writing nothing the stats endpoint can see' because _mc_action_stats derived total_scans/last_scan from mc_winners (the signals table), so a scan that analysed pairs but produced no signal left both frozen. mc_scan_log records every analysed pair. Fixed in #1942 and verified LIVE after deploy: scan_activity_source=mc_scan_log, total_scans 133 -> 212, last_scan 2026-12-10 08:24:44 (i.e. the very run reported as not advancing had written scan_log rows), last_signal_at 06:52:40. Expect total_scans to keep running higher than the signal count - it now means scans, not scans that found something. | 2026-12-10 (#1951): the deployed stats endpoint reported resolved=153, overall_win_rate 4.6 alongside 'significance {is_significant: false, p_value: 0.9995, z_score: -11.24}'. _mc_binomial_significance() mirrored the p-value for negative z and then required z > 0, so \"worse than chance\" was unreachable and a losing system read as indistinguishable from chance. Now two-sided with an explicit direction. VERIFIED on the LIVE endpoint after deploy run 48509154409 (08:54Z): is_significant true, confidence significantly_below_chance, p_value 0.001, direction below_chance, z -11.24, CI [2.2, 9.1]. Also re-checked: last_scan now advances (2026-12-10 08:34:25) and the API emits last_signal_at/scan_activity_source/total_scans_signals, so the W#315 ledger gap is closed upstream. | 2026-12-10 (#1955): 'Print stats' printed 'Win Rate: 4.6%' with no verdict, which was unavoidable before #1951 because the PHP could not report a below-chance rate. Now it emits '::warning title=meme scanner is significantly BELOW chance::WR 4.6% over n=153 resolved signals, z=-11.24 p=0.001, 95% CI 2.2-9.1' when direction=below_chance, a ::notice when above, and a neutral 'not distinguishable from chance yet' line otherwise. VERIFIED on run 48511023109 (success): the warning appears in the job log with the live numbers. Warning not exit - an anti-predictive strategy is a finding about the strategy, not a defect in the run.",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "output_chain_auto": {
+  "derived_state": "none",
+  "writes": [],
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 176,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ }
 }

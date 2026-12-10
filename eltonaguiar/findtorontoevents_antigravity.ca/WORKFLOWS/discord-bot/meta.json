@@ -74,5 +74,13 @@
   "flags": [],
   "findings": []
  },
- "state_note": "2026-12-10: claimed active while the tracked file on main is discord-bot.yml.disabled, and no run has occurred since 2026-12-09T10:44Z (a 0-minute failure, the shape GitHub leaves after a workflow file is renamed away). The stored YAML still carries '7 */6 * * *', so any cost projection from its cron priced a workflow that does not run: 4 runs/day x 343.6 min/run = 1,374 min/day of phantom runner time, the largest single line in the projection."
+ "state_note": "2026-12-10: claimed active while the tracked file on main is discord-bot.yml.disabled, and no run has occurred since 2026-12-09T10:44Z (a 0-minute failure, the shape GitHub leaves after a workflow file is renamed away). The stored YAML still carries '7 */6 * * *', so any cost projection from its cron priced a workflow that does not run: 4 runs/day x 343.6 min/run = 1,374 min/day of phantom runner time, the largest single line in the projection.",
+ "output_chain_auto": {
+  "derived_state": "none",
+  "writes": [],
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 4,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ }
 }

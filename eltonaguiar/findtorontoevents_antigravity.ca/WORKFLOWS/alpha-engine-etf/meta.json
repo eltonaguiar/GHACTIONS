@@ -69,5 +69,48 @@
   "avg_minutes": 3.9,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/active_picks_etf.json",
+   "alpha_engine/data/etf_decay_picks.json",
+   "alpha_engine/data/etf_sector_picks.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 13,
+  "per_path": {
+   "alpha_engine/data/active_picks_etf.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "alpha_engine/etf_scanner.py",
+     "alpha_engine/outcome_resolver.py"
+    ]
+   },
+   "alpha_engine/data/etf_decay_picks.json": {
+    "non_writer_readers": 5,
+    "sample": [
+     "alpha_engine/outcome_resolver.py",
+     "alpha_engine/strategies/etf_decay_shorts.py",
+     "audit_trail/dashboard_generator.py",
+     "tests/test_b11_etf_workflow_fix.py",
+     "tests/test_m113_etf_resolver_source.py"
+    ]
+   },
+   "alpha_engine/data/etf_sector_picks.json": {
+    "non_writer_readers": 6,
+    "sample": [
+     "alpha_engine/outcome_resolver.py",
+     "audit_trail/dashboard_generator.py",
+     "tests/test_b11_etf_workflow_fix.py",
+     "tests/test_etf_sector_emitter.py",
+     "tests/test_m113_etf_resolver_source.py",
+     "tools/etf_sector_emitter.py"
+    ]
+   }
+  },
+  "runs_per_day": 4,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

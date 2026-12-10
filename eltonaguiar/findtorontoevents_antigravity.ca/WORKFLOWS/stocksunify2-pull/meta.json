@@ -69,5 +69,27 @@
   "avg_minutes": 2.7,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/data/stocksunify2_active_picks.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 4,
+  "per_path": {
+   "audit_dashboard/data/stocksunify2_active_picks.json": {
+    "non_writer_readers": 4,
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "tools/stock_picks_writer.py",
+     "tools/sync_stocksunify2.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

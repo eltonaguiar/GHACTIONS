@@ -69,5 +69,110 @@
   "avg_minutes": 6.1,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/active_picks.json",
+   "alpha_engine/data/closed_picks.json",
+   "alpha_engine/data/expired_picks_archive.json",
+   "alpha_engine/data/outcome_resolver_log.json",
+   "claude_gainer_ml/tracker/claude_live_picks.json",
+   "quan_engine/data/active_signals.json",
+   "rapid_fire_data/closed_picks.json",
+   "rapid_fire_data/now_picks.json"
+  ],
+  "missing_on_main": [
+   "quan_engine/data/quan_engine.db"
+  ],
+  "non_writer_readers": 1195,
+  "per_path": {
+   "alpha_engine/data/active_picks.json": {
+    "non_writer_readers": 397,
+    "sample": [
+     "2026-11-14/finpredict-v2_20261114-1602/raw/js_dashboard_enhancements.js",
+     "2026-11-14/finpredict-v3/2026-11-14T155500Z/tools/pi_data_hygiene.py",
+     "KIMI_RISEOFTHECLAW/deploy_dashboard_new.py",
+     "KIMI_RISEOFTHECLAW/js/audit-trail.js",
+     "KIMI_RISEOFTHECLAW/js/dashboard.js",
+     "KIMI_RISEOFTHECLAW/live_scanner.py"
+    ]
+   },
+   "alpha_engine/data/closed_picks.json": {
+    "non_writer_readers": 371,
+    "sample": [
+     "KIMI_RISEOFTHECLAW/signal_tracker.py",
+     "alpha_engine/active_picks_sync.py",
+     "alpha_engine/adaptive_stops.py",
+     "alpha_engine/adaptive_tp_sl.py",
+     "alpha_engine/adaptive_trust_tuner.py",
+     "alpha_engine/advanced_risk_system.py"
+    ]
+   },
+   "alpha_engine/data/expired_picks_archive.json": {
+    "non_writer_readers": 5,
+    "sample": [
+     "alpha_engine/active_picks_store.py",
+     "alpha_engine/prune_active_picks.py",
+     "tools/data_quality_sweep.py",
+     "tools/detect_merge_hybrid.py",
+     "tools/pick_provenance_index.py"
+    ]
+   },
+   "alpha_engine/data/outcome_resolver_log.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "alpha_engine/outcome_resolver.py",
+     "alpha_engine/production_scanner.py"
+    ]
+   },
+   "claude_gainer_ml/tracker/claude_live_picks.json": {
+    "non_writer_readers": 25,
+    "sample": [
+     "alpha_engine/feed_health_monitor.py",
+     "alpha_engine/outcome_resolver.py",
+     "audit_systems.py",
+     "audit_trail/backfill.py",
+     "audit_trail/backfill_missing_sources.py",
+     "audit_trail/dashboard_generator.py"
+    ]
+   },
+   "quan_engine/data/active_signals.json": {
+    "non_writer_readers": 17,
+    "sample": [
+     "alpha_engine/feed_health_monitor.py",
+     "alpha_engine/isolated_signal_integrator.py",
+     "alpha_engine/outcome_resolver.py",
+     "audit_trail/backfill_missing_sources.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py"
+    ]
+   },
+   "rapid_fire_data/closed_picks.json": {
+    "non_writer_readers": 371,
+    "sample": [
+     "KIMI_RISEOFTHECLAW/signal_tracker.py",
+     "alpha_engine/active_picks_sync.py",
+     "alpha_engine/adaptive_stops.py",
+     "alpha_engine/adaptive_tp_sl.py",
+     "alpha_engine/adaptive_trust_tuner.py",
+     "alpha_engine/advanced_risk_system.py"
+    ]
+   },
+   "rapid_fire_data/now_picks.json": {
+    "non_writer_readers": 7,
+    "sample": [
+     "NOW.py",
+     "alpha_engine/auto_tuner.py",
+     "alpha_engine/elite_scorer.py",
+     "alpha_engine/outcome_resolver.py",
+     "audit_trail/backfill.py",
+     "audit_trail/dashboard_generator.py"
+    ]
+   }
+  },
+  "runs_per_day": 24,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

@@ -71,5 +71,34 @@
   "avg_minutes": 4.5,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "battleground/data/combo_metrics.json",
+   "genome/data/unified_strategy_catalog.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 5,
+  "per_path": {
+   "battleground/data/combo_metrics.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "battleground/app.js",
+     "meta_strategy/generate_combo_dashboard.py",
+     "meta_strategy/unified_performance_loader.py"
+    ]
+   },
+   "genome/data/unified_strategy_catalog.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "genome/generate_picks.py",
+     "meta_strategy/unified_performance_loader.py"
+    ]
+   }
+  },
+  "runs_per_day": 28,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

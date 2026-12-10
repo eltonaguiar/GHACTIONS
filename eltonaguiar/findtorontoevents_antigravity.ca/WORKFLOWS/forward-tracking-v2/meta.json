@@ -69,5 +69,29 @@
   "avg_minutes": 2.5,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "forward_stats.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 7,
+  "per_path": {
+   "forward_stats.json": {
+    "non_writer_readers": 7,
+    "sample": [
+     "ml_crypto_predictor/enhanced_models/discord_antigravity.py",
+     "ml_crypto_predictor/enhanced_models/generate_picks_html.py",
+     "ml_crypto_predictor/enhanced_models/live_picks_tracker.py",
+     "tools/bootstrap_forward_stats.py",
+     "tools/deploy_audit_files.py",
+     "tools/etf_forward_stats.py"
+    ]
+   }
+  },
+  "runs_per_day": 24,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

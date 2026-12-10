@@ -83,5 +83,43 @@
     "evidence": "WORKFLOWS/asterdex-paper-trading/workflow.yml:173"
    }
   ]
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "trading/data/dashboard_data.json",
+   "trading/data/positions.db"
+  ],
+  "missing_on_main": [
+   "trading/data/last_run.txt",
+   "trading/data/signals_log.json"
+  ],
+  "non_writer_readers": 301,
+  "per_path": {
+   "trading/data/dashboard_data.json": {
+    "non_writer_readers": 296,
+    "sample": [
+     ".github/scripts/verify_dashboard_publish_consistency.py",
+     "2026-11-14/finpredict-v3/2026-11-14T155500Z/tools/pi_data_hygiene.py",
+     "KIMI_CLAW_RESEARCH_FEB162026/generate_dashboard_data.py",
+     "KIMI_CLAW_RESEARCH_FEB162026/js/data-loader.js",
+     "KIMI_RISEOFTHECLAW/js/audit-trail.js",
+     "KIMI_RISEOFTHECLAW/js/data-mode-switcher.js"
+    ]
+   },
+   "trading/data/positions.db": {
+    "non_writer_readers": 5,
+    "sample": [
+     "audit_trail/backfill.py",
+     "sync_all_picks_to_mysql.py",
+     "tools/portfolios/run_daily.py",
+     "tools/sqlite_mirror.py",
+     "trading/position_manager.py"
+    ]
+   }
+  },
+  "runs_per_day": 25,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

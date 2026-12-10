@@ -79,5 +79,13 @@
  ],
  "verdict": "GREEN_VERIFIED",
  "verdict_note": "MASKED was wrong on the mechanism: every scan step uses continue-on-error, but step 6 reads steps.<id>.outcome (pre-mask) and fails the job naming the failed steps - proven by runs 48451988614 and 48448383876, whose only failed step is 'Fail if any scanner step failed' with '::error::multi-asset scan steps failed: portfolio'. That is the correct pattern, not a mask. The underlying defect was real and is fixed: variation_portfolio_builder.py:176 compared a stored None confidence to 1 (dict.get returns the stored None when the key exists), killing the run while building the FIRST variant so no portfolio was produced - PR #1862 (c80957b8). The push loop also fell through: five failed safe_push.sh attempts ended on 'sleep', status 0, step green with nothing committed - PR #1861 (bcb14c95), negative-tested (old loop rc 0, new rc 1). VERIFIED post-merge on run 48454058935 (main, bcb14c95): all 15 steps success including 'Commit and push changes', step 3 built conservative=27, moderate=46, aggressive=48, scalper=105, swing=18 from 115 picks.",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "output_chain_auto": {
+  "derived_state": "none",
+  "writes": [],
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 24,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ }
 }

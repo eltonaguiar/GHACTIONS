@@ -87,5 +87,52 @@
  ],
  "verdict": "GREEN_VERIFIED",
  "verdict_note": "SILENT_FAILURE was real and is fixed. Step 1 ran `python tp_sl_tracker.py || echo \"No active picks to track\"`, but the script prints '[INFO] No active picks to track' and exits 0 on an empty book (tp_sl_tracker.py:526-530), so the '||' branch could only fire on a crash - and printed that reassuring message while exiting 0. Removed in PR #1859 (merged 23c916020341). VERIFIED POST-MERGE on run 48451036604 (main, sha b0405717, success): step 1 printed '[TRACK] 0 active picks / 0 total' then '[INFO] No active picks to track' from the script itself, with no '||' fallback left in the file. cp ... 2>/dev/null || true and the Discord notification masks were left alone.",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "claude_gainer_ml/models/improvement_log.json",
+   "claude_gainer_ml/models/training_meta.json",
+   "data/freshpicks_gate_state.json"
+  ],
+  "missing_on_main": [
+   "claude_gainer_ml/data/augmented_real_data.csv",
+   "claude_gainer_ml/data/gainer_predictions.json",
+   "claude_gainer_ml/data/online_training_data.csv",
+   "claude_gainer_ml/tracker/claude_pick_history.json"
+  ],
+  "non_writer_readers": 13,
+  "per_path": {
+   "claude_gainer_ml/models/improvement_log.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "claude_gainer_ml/self_improver.py"
+    ]
+   },
+   "claude_gainer_ml/models/training_meta.json": {
+    "non_writer_readers": 7,
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "claude_gainer_ml/live_scanner.py",
+     "claude_gainer_ml/self_improver.py",
+     "claude_gainer_ml/train_model.py",
+     "claude_gainer_ml/trigger_retraining.py",
+     "skyrocket_detector/train.py"
+    ]
+   },
+   "data/freshpicks_gate_state.json": {
+    "non_writer_readers": 5,
+    "sample": [
+     "audit_trail/backfill.py",
+     "audit_trail/backfill_discord.py",
+     "cross_aggregation/freshpicks_gate.py",
+     "sync_all_picks_to_mysql.py",
+     "tools/gha_quality_framework.py"
+    ]
+   }
+  },
+  "runs_per_day": 8,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ }
 }

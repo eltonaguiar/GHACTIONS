@@ -69,5 +69,44 @@
   "avg_minutes": 1.1,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "signal_aggregator/consensus_output.json",
+   "signal_aggregator/data/master_picks_tracker.json"
+  ],
+  "missing_on_main": [
+   "signal_aggregator/consensus_filtered.json",
+   "signal_aggregator/data/master_picks_history.json"
+  ],
+  "non_writer_readers": 14,
+  "per_path": {
+   "signal_aggregator/consensus_output.json": {
+    "non_writer_readers": 6,
+    "sample": [
+     "scripts/send_top_picks_now.py",
+     "signal_aggregator/aggregator.py",
+     "signal_aggregator/aggregator_fixed.py",
+     "signal_aggregator/audit_push.py",
+     "signal_aggregator/deploy_vetted_picks.py",
+     "signal_aggregator/master_picks_tracker.py"
+    ]
+   },
+   "signal_aggregator/data/master_picks_tracker.json": {
+    "non_writer_readers": 8,
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "dashboard/backtest_dashboard.py",
+     "genome/audit_ensemble_evolver.py",
+     "scripts/send_top_picks_now.py",
+     "signal_aggregator/audit_push.py"
+    ]
+   }
+  },
+  "runs_per_day": 32,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

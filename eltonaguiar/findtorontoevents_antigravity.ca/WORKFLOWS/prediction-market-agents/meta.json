@@ -77,5 +77,59 @@
     "evidence": "WORKFLOWS/prediction-market-agents/workflow.yml:62"
    }
   ]
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/active_picks.json",
+   "alpha_engine/data/pm_macro_expansion_picks.json",
+   "copy_trader_intel/data/polymarket_picks.json",
+   "copy_trader_intel/data/polymarket_trader_profiles.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 409,
+  "per_path": {
+   "alpha_engine/data/active_picks.json": {
+    "non_writer_readers": 397,
+    "sample": [
+     "2026-11-14/finpredict-v2_20261114-1602/raw/js_dashboard_enhancements.js",
+     "2026-11-14/finpredict-v3/2026-11-14T155500Z/tools/pi_data_hygiene.py",
+     "KIMI_RISEOFTHECLAW/deploy_dashboard_new.py",
+     "KIMI_RISEOFTHECLAW/js/audit-trail.js",
+     "KIMI_RISEOFTHECLAW/js/dashboard.js",
+     "KIMI_RISEOFTHECLAW/live_scanner.py"
+    ]
+   },
+   "alpha_engine/data/pm_macro_expansion_picks.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "tools/pm_macro_expansion.py"
+    ]
+   },
+   "copy_trader_intel/data/polymarket_picks.json": {
+    "non_writer_readers": 6,
+    "sample": [
+     "alpha_engine/prediction_market_consensus.py",
+     "audit_trail/dashboard_generator.py",
+     "copy_trader_intel/main.py",
+     "copy_trader_intel/polymarket_scraper.py",
+     "prediction_market_agents/polymarket_strategy_audit.py",
+     "tools/ai_tournament/whale_consensus_boost.py"
+    ]
+   },
+   "copy_trader_intel/data/polymarket_trader_profiles.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "copy_trader_intel/polymarket_scraper.py",
+     "prediction_market_agents/polymarket_strategy_audit.py",
+     "tools/build_unified_copytrade_candidates.py"
+    ]
+   }
+  },
+  "runs_per_day": 12,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

@@ -69,5 +69,25 @@
   "avg_minutes": 1.2,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "cross_aggregation/data/contested_picks_tracker.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 2,
+  "per_path": {
+   "cross_aggregation/data/contested_picks_tracker.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "cross_aggregation/contested_pick_checker.py"
+    ]
+   }
+  },
+  "runs_per_day": 24,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

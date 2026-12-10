@@ -69,5 +69,49 @@
   "avg_minutes": 1.5,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/data/claude_top_picks.json",
+   "genome/data/momentum_scalp_picks.json",
+   "genome/data/top_gainers_scan.json",
+   "genome/data/tracked_live_picks.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 9,
+  "per_path": {
+   "audit_dashboard/data/claude_top_picks.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "audit_dashboard/check_top_picks_outcome.py",
+     "cross_aggregation/claude_pick_generator.py",
+     "tools/deploy_audit_files.py"
+    ]
+   },
+   "genome/data/momentum_scalp_picks.json": {
+    "non_writer_readers": 4,
+    "sample": [
+     "alpha_engine/isolated_signal_integrator.py",
+     "audit_dashboard/check_top_picks_outcome.py",
+     "audit_trail/dashboard_generator.py",
+     "genome/mutation_lab/momentum_scalp_scanner.py"
+    ]
+   },
+   "genome/data/top_gainers_scan.json": {
+    "non_writer_readers": 0,
+    "sample": []
+   },
+   "genome/data/tracked_live_picks.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "audit_dashboard/check_top_picks_outcome.py",
+     "genome/mutation_lab/generate_tracked_picks.py"
+    ]
+   }
+  },
+  "runs_per_day": 6,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

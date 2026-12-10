@@ -69,5 +69,36 @@
   "avg_minutes": 1.7,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "STOCKS/competition/forward_picks.json",
+   "STOCKS/scanners/data/pre_spike_picks.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 14,
+  "per_path": {
+   "STOCKS/competition/forward_picks.json": {
+    "non_writer_readers": 13,
+    "sample": [
+     "STOCKS/scanners/merge_top_gainers.py",
+     "STOCKS/scanners/pre_spike_detector.py",
+     "STOCKS/scanners/top_gainers_scanner.py",
+     "alpha_engine/mutation_forward_scanner.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/hf_pick_validator.py"
+    ]
+   },
+   "STOCKS/scanners/data/pre_spike_picks.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "STOCKS/scanners/pre_spike_detector.py"
+    ]
+   }
+  },
+  "runs_per_day": 3,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

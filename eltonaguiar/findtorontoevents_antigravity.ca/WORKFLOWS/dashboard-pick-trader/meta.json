@@ -74,5 +74,48 @@
  ],
  "verdict": "GREEN_VERIFIED",
  "verdict_note": "Pip wheel cache PROVEN to restore: run 48538212440 (11:43Z) logs 'Cache restored from key: pip-Linux-2c82...-wheel-v1' (#1982).",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/dashboard_trader_log.json",
+   "alpha_engine/data/portfolio_1x.json",
+   "alpha_engine/data/portfolio_20x.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 25,
+  "per_path": {
+   "alpha_engine/data/dashboard_trader_log.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "alpha_engine/dashboard_pick_trader.py"
+    ]
+   },
+   "alpha_engine/data/portfolio_1x.json": {
+    "non_writer_readers": 11,
+    "sample": [
+     "alpha_engine/audit_sync.py",
+     "alpha_engine/dashboard_pick_trader.py",
+     "alpha_engine/equity_tracker.py",
+     "alpha_engine/meta_consensus_scorer.py",
+     "alpha_engine/portfolio_monitor.py",
+     "alpha_engine/portfolio_tracker_1x.py"
+    ]
+   },
+   "alpha_engine/data/portfolio_20x.json": {
+    "non_writer_readers": 13,
+    "sample": [
+     "alpha_engine/audit_sync.py",
+     "alpha_engine/dashboard_pick_trader.py",
+     "alpha_engine/equity_tracker.py",
+     "alpha_engine/local_scan.py",
+     "alpha_engine/meta_consensus_scorer.py",
+     "alpha_engine/portfolio_monitor.py"
+    ]
+   }
+  },
+  "runs_per_day": 24,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ }
 }

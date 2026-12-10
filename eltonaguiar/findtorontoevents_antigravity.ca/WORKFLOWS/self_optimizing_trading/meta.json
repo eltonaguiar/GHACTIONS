@@ -70,5 +70,30 @@
   "avg_minutes": 3.0,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "trading_results.json"
+  ],
+  "missing_on_main": [
+   "performance_history.json"
+  ],
+  "non_writer_readers": 5,
+  "per_path": {
+   "trading_results.json": {
+    "non_writer_readers": 5,
+    "sample": [
+     "live_spike_trader.py",
+     "live_trading_bot.py",
+     "live_trading_bot_canada.py",
+     "self_optimizing_bot.py",
+     "trading_dashboard.py"
+    ]
+   }
+  },
+  "runs_per_day": 6,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

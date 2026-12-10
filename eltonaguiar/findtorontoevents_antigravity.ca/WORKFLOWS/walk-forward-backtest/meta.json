@@ -71,5 +71,47 @@
   "avg_minutes": 6.69,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/institutional_backtest_report.json",
+   "alpha_engine/data/walk_forward_results.json",
+   "alpha_engine/data/wf_audit_picks.json"
+  ],
+  "missing_on_main": [
+   "alpha_engine/data/forex_walk_forward_results.json"
+  ],
+  "non_writer_readers": 17,
+  "per_path": {
+   "alpha_engine/data/institutional_backtest_report.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "alpha_engine/validation/institutional_backtest_suite.py",
+     "alpha_engine/validation/promotion_gate.py"
+    ]
+   },
+   "alpha_engine/data/walk_forward_results.json": {
+    "non_writer_readers": 13,
+    "sample": [
+     "WIRED_IN/2026-11-15_0725_inspect-wt/experiments/run_proof_suite.py",
+     "alpha_engine/compute_backtest_forward_correlation.py",
+     "alpha_engine/forex_walk_forward_builtins.py",
+     "alpha_engine/generate_wf_audit_picks.py",
+     "alpha_engine/kpi_monitor.py",
+     "alpha_engine/validation/institutional_backtest_suite.py"
+    ]
+   },
+   "alpha_engine/data/wf_audit_picks.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "alpha_engine/generate_wf_audit_picks.py",
+     "audit_trail/dashboard_generator.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

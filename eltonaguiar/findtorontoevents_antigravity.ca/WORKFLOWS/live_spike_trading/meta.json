@@ -69,5 +69,28 @@
   "avg_minutes": 15.0,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "data/spike_trader_active.json"
+  ],
+  "missing_on_main": [
+   "spike_trading_results.json"
+  ],
+  "non_writer_readers": 3,
+  "per_path": {
+   "data/spike_trader_active.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "cross_aggregation/aggregator.py"
+    ]
+   }
+  },
+  "runs_per_day": 12,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

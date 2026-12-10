@@ -69,5 +69,29 @@
   "avg_minutes": 2.3,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/data/feature_signals_latest.json"
+  ],
+  "missing_on_main": [
+   "alpha_engine/data/feature_signals.json"
+  ],
+  "non_writer_readers": 4,
+  "per_path": {
+   "audit_dashboard/data/feature_signals_latest.json": {
+    "non_writer_readers": 4,
+    "sample": [
+     "tests/test_feature_signals_json_strict.py",
+     "tools/deploy_audit_files.py",
+     "tools/feature_signals/orchestrator.py",
+     "tools/sanitize_json_nan.py"
+    ]
+   }
+  },
+  "runs_per_day": 3,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

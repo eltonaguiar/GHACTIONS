@@ -77,5 +77,39 @@
     "evidence": "WORKFLOWS/luxalgo-signals/workflow.yml:54"
    }
   ]
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "battleground/data/luxalgo_active_picks.json",
+   "battleground/data/luxalgo_closed_picks.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 11,
+  "per_path": {
+   "battleground/data/luxalgo_active_picks.json": {
+    "non_writer_readers": 7,
+    "sample": [
+     "alpha_engine/feed_health_monitor.py",
+     "alpha_engine/isolated_signal_integrator.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "battleground/institutional_signal_resolver.py",
+     "battleground/luxalgo_signal_generator.py"
+    ]
+   },
+   "battleground/data/luxalgo_closed_picks.json": {
+    "non_writer_readers": 4,
+    "sample": [
+     "alpha_engine/elite_scorer.py",
+     "audit_trail/dashboard_generator.py",
+     "battleground/luxalgo_signal_generator.py",
+     "verified_strategies/paper_pilot/luxalgo_confluence_forward_pilot.py"
+    ]
+   }
+  },
+  "runs_per_day": 24,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

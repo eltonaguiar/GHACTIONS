@@ -77,5 +77,29 @@
     "evidence": "WORKFLOWS/forward-observations-ingest/workflow.yml:93"
    }
   ]
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "reports/forward_observations.jsonl"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 17,
+  "per_path": {
+   "reports/forward_observations.jsonl": {
+    "non_writer_readers": 17,
+    "sample": [
+     "alpha_engine/forward_observations.py",
+     "tests/test_audit3_db_sync.py",
+     "tests/test_audit3_forward_gate.py",
+     "tools/audit2_forward_summary.py",
+     "tools/audit3_db_sync.py",
+     "tools/copy_trading_validation_gate.py"
+    ]
+   }
+  },
+  "runs_per_day": 4,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

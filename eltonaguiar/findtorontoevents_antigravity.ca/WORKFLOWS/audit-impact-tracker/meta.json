@@ -69,5 +69,38 @@
   "avg_minutes": 1.7,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "battleground/data/alpha_benchmark_report.json",
+   "battleground/data/audit_baseline_20260313.json",
+   "battleground/data/audit_impact_results.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 3,
+  "per_path": {
+   "battleground/data/alpha_benchmark_report.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "battleground/alpha_vs_beta_benchmark.py"
+    ]
+   },
+   "battleground/data/audit_baseline_20260313.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "battleground/audit_impact_tracker.py"
+    ]
+   },
+   "battleground/data/audit_impact_results.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "battleground/audit_impact_tracker.py"
+    ]
+   }
+  },
+  "runs_per_day": 4,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

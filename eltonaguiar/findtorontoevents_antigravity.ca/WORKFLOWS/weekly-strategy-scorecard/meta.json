@@ -69,5 +69,34 @@
   "avg_minutes": 5.53,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "tools/data/drift_report.txt",
+   "tools/data/prover_log.txt",
+   "tools/data/strategy_prover_results.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 1,
+  "per_path": {
+   "tools/data/drift_report.txt": {
+    "non_writer_readers": 0,
+    "sample": []
+   },
+   "tools/data/prover_log.txt": {
+    "non_writer_readers": 0,
+    "sample": []
+   },
+   "tools/data/strategy_prover_results.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "tools/strategy_prover/strategy_prover.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

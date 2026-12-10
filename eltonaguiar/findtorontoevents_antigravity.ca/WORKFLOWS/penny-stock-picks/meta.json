@@ -69,5 +69,28 @@
   "avg_minutes": 7.2,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "findstocks/portfolio2/data/penny_picks_latest.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 5,
+  "per_path": {
+   "findstocks/portfolio2/data/penny_picks_latest.json": {
+    "non_writer_readers": 5,
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "reports/continual_research/6gate_validation/pending_fresh_backtest/FIRING7_DASHBOARD_GENERATOR_FIXED_REFERENCE_2026-05-21.py",
+     "reports/continual_research/6gate_validation/pending_fresh_backtest/FIRING8_DASHBOARD_GENERATOR_PATCHED_REFERENCE_2026-05-21.py",
+     "scripts/penny_stock_picks.py",
+     "tests/test_penny_picks_wireup.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

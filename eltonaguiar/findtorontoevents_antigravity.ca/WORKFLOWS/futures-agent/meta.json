@@ -69,5 +69,29 @@
   "avg_minutes": 1.2,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "non_crypto_agent/data/futures_picks.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 14,
+  "per_path": {
+   "non_crypto_agent/data/futures_picks.json": {
+    "non_writer_readers": 14,
+    "sample": [
+     "alpha_engine/outcome_resolver.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "copy_trader_intel/asset_class_analysis_forex.py",
+     "copy_trader_intel/cme_futures_bridge.py",
+     "copy_trader_intel/hourly_pick_health_check.py"
+    ]
+   }
+  },
+  "runs_per_day": 3,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

@@ -69,5 +69,29 @@
   "avg_minutes": 1.3,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/ml_reviver_picks.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 7,
+  "per_path": {
+   "alpha_engine/data/ml_reviver_picks.json": {
+    "non_writer_readers": 7,
+    "sample": [
+     "alpha_engine/isolated_signal_integrator.py",
+     "alpha_engine/ml_reviver_merger.py",
+     "alpha_engine/ml_strategy_reviver.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "tools/hedge_fund_audit.py"
+    ]
+   }
+  },
+  "runs_per_day": 12,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

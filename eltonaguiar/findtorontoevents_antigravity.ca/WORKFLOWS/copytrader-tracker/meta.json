@@ -69,5 +69,29 @@
   "avg_minutes": 1.4,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/portfolio_copytrader.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 8,
+  "per_path": {
+   "alpha_engine/data/portfolio_copytrader.json": {
+    "non_writer_readers": 8,
+    "sample": [
+     "alpha_engine/equity_tracker.py",
+     "alpha_engine/portfolio_monitor.py",
+     "alpha_engine/portfolio_tracker_copytrader.py",
+     "alpha_engine/portfolio_tracker_copytrader_raw.py",
+     "alpha_engine/score_corrector.py",
+     "alpha_engine/strategy_mutations_v1.py"
+    ]
+   }
+  },
+  "runs_per_day": 12,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

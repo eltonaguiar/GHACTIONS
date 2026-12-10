@@ -69,5 +69,27 @@
   "avg_minutes": 3.1,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "GHACTIONS_LIVE/gha_health.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 4,
+  "per_path": {
+   "GHACTIONS_LIVE/gha_health.json": {
+    "non_writer_readers": 4,
+    "sample": [
+     "tools/gha_browser/gha_health_audit_main.py",
+     "tools/gha_health.py",
+     "tools/gha_health_audit.py",
+     "tools/gha_quality_framework.py"
+    ]
+   }
+  },
+  "runs_per_day": 6,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

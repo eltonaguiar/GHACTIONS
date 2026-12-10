@@ -69,5 +69,38 @@
   "avg_minutes": 3.1,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "quan_engine/data/active_signals.json",
+   "quan_engine/data/market_analysis.json"
+  ],
+  "missing_on_main": [
+   "quan_engine/data/quan_engine.db"
+  ],
+  "non_writer_readers": 18,
+  "per_path": {
+   "quan_engine/data/active_signals.json": {
+    "non_writer_readers": 17,
+    "sample": [
+     "alpha_engine/feed_health_monitor.py",
+     "alpha_engine/isolated_signal_integrator.py",
+     "alpha_engine/outcome_resolver.py",
+     "audit_trail/backfill_missing_sources.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py"
+    ]
+   },
+   "quan_engine/data/market_analysis.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "quan_engine/market_analysis.py"
+    ]
+   }
+  },
+  "runs_per_day": 48,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

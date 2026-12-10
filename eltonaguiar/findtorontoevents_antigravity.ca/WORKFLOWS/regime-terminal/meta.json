@@ -69,5 +69,59 @@
   "avg_minutes": 3.2,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/hmm_regime.json",
+   "regime_terminal/data/active_signals.json",
+   "regime_terminal/data/regime_state.json"
+  ],
+  "missing_on_main": [
+   "STOCKS/competition/.regime_cache.json",
+   "active_signals.json",
+   "hmm_regime.json",
+   "regime_cache.json",
+   "regime_state.json"
+  ],
+  "non_writer_readers": 43,
+  "per_path": {
+   "alpha_engine/data/hmm_regime.json": {
+    "non_writer_readers": 13,
+    "sample": [
+     "alpha_engine/crypto_enhancement_pack.py",
+     "alpha_engine/elite_scorer.py",
+     "alpha_engine/generate_recommended_portfolio.py",
+     "alpha_engine/pick_accelerator.py",
+     "alpha_engine/production_scanner.py",
+     "alpha_engine/scanner.py"
+    ]
+   },
+   "regime_terminal/data/active_signals.json": {
+    "non_writer_readers": 17,
+    "sample": [
+     "alpha_engine/feed_health_monitor.py",
+     "alpha_engine/isolated_signal_integrator.py",
+     "alpha_engine/outcome_resolver.py",
+     "audit_trail/backfill_missing_sources.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py"
+    ]
+   },
+   "regime_terminal/data/regime_state.json": {
+    "non_writer_readers": 13,
+    "sample": [
+     "alpha_engine/advanced_risk_system.py",
+     "alpha_engine/hmm_regime.py",
+     "alpha_engine/regime_ensemble.py",
+     "alpha_engine/smart_picks_engine.py",
+     "alpha_engine/strong_signals.py",
+     "baby_strategies/ait_manus_composite.py"
+    ]
+   }
+  },
+  "runs_per_day": 48,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

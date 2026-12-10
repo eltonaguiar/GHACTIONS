@@ -74,5 +74,100 @@
   "avg_minutes": 3.5,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "cross_aggregation/data/beta_score_tracker.json",
+   "cross_aggregation/data/consensus_outcomes.json",
+   "cross_aggregation/data/forward_test_results.json",
+   "cross_aggregation/data/super_signals.json",
+   "data/aggregated_picks.json",
+   "data/freshpicks_consensus_sent.json",
+   "data/freshpicks_gate_state.json"
+  ],
+  "missing_on_main": [
+   "data/audit_trail.db",
+   "data/dna_master_picks.db",
+   "data/elite_picks.json",
+   "data/experimental_picks.json",
+   "smart_money/data/active_picks.json"
+  ],
+  "non_writer_readers": 52,
+  "per_path": {
+   "cross_aggregation/data/beta_score_tracker.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "cross_aggregation/aggregator.py",
+     "cross_aggregation/consensus_outcome_tracker.py",
+     "scripts/run_elimination.py"
+    ]
+   },
+   "cross_aggregation/data/consensus_outcomes.json": {
+    "non_writer_readers": 7,
+    "sample": [
+     "alpha_engine/cyclic_momentum_strategy.py",
+     "alpha_engine/meta_labeler.py",
+     "audit_dashboard/database_consolidation.py",
+     "audit_trail/dashboard_generator.py",
+     "battleground/audit_impact_tracker.py",
+     "cross_aggregation/consensus_outcome_tracker.py"
+    ]
+   },
+   "cross_aggregation/data/forward_test_results.json": {
+    "non_writer_readers": 8,
+    "sample": [
+     "alpha_engine/inverse_contrarian_analysis.py",
+     "audit_trail/quality_gates.py",
+     "battle_test_real_time.py",
+     "cross_aggregation/discord_notify.py",
+     "cross_aggregation/forward_test_tracker.py",
+     "discord_status.py"
+    ]
+   },
+   "cross_aggregation/data/super_signals.json": {
+    "non_writer_readers": 13,
+    "sample": [
+     "alpha_engine/feed_health_monitor.py",
+     "alpha_engine/hybrid_strategies.py",
+     "audit_trail/backfill_missing_sources.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "cross_aggregation/consensus_outcome_tracker.py"
+    ]
+   },
+   "data/aggregated_picks.json": {
+    "non_writer_readers": 13,
+    "sample": [
+     "alpha_engine/hybrid_strategies.py",
+     "audit_trail/backfill.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "cross_aggregation/aggregator.py",
+     "cross_aggregation/consensus_outcome_tracker.py"
+    ]
+   },
+   "data/freshpicks_consensus_sent.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "audit_trail/backfill.py",
+     "audit_trail/backfill_discord.py",
+     "sync_all_picks_to_mysql.py"
+    ]
+   },
+   "data/freshpicks_gate_state.json": {
+    "non_writer_readers": 5,
+    "sample": [
+     "audit_trail/backfill.py",
+     "audit_trail/backfill_discord.py",
+     "cross_aggregation/freshpicks_gate.py",
+     "sync_all_picks_to_mysql.py",
+     "tools/gha_quality_framework.py"
+    ]
+   }
+  },
+  "runs_per_day": 48,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

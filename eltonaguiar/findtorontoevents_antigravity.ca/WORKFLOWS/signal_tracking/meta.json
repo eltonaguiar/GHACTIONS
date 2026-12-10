@@ -70,5 +70,43 @@
   "avg_minutes": 3.6,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "signals_database.json",
+   "tweak_history.json",
+   "validation_results.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 8,
+  "per_path": {
+   "signals_database.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "signal_tracker.py"
+    ]
+   },
+   "tweak_history.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "signal_tracker.py"
+    ]
+   },
+   "validation_results.json": {
+    "non_writer_readers": 4,
+    "sample": [
+     "KIMI_FEB172026/deploy_remote.py",
+     "KIMI_FEB172026/live_validator.py",
+     "alpha_engine/genome_validate.py",
+     "signal_tracker.py"
+    ]
+   }
+  },
+  "runs_per_day": 12,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

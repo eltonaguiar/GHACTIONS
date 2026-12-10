@@ -69,5 +69,31 @@
   "avg_minutes": 8.0,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/crypto_portfolio_results.json",
+   "alpha_engine/data/crypto_portfolio_state.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 2,
+  "per_path": {
+   "alpha_engine/data/crypto_portfolio_results.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "alpha_engine/crypto_test_portfolios.py"
+    ]
+   },
+   "alpha_engine/data/crypto_portfolio_state.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "alpha_engine/crypto_test_portfolios.py"
+    ]
+   }
+  },
+  "runs_per_day": 6,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

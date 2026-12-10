@@ -78,5 +78,13 @@
  ],
  "verdict": "GREEN_VERIFIED",
  "verdict_note": "Verdict is deliberately non-blocking (89.62% missing provenance vs a 30% cap). The crash path is closed: the step now captures rc with '|| rc=$?' and prints the JSON report, erroring only when the log lacks a \"checks\" array - previously bash -e aborted before rc was captured, so a crash died as a bare exit 1 (run 48479747827); the next dispatch 48480257720 succeeded.",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "output_chain_auto": {
+  "derived_state": "none",
+  "writes": [],
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ }
 }

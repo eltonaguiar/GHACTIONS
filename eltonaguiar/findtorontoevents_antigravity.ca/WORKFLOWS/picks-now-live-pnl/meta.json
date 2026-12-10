@@ -69,5 +69,28 @@
   "avg_minutes": 4.1,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/data/picks_now_live_pnl.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 5,
+  "per_path": {
+   "audit_dashboard/data/picks_now_live_pnl.json": {
+    "non_writer_readers": 5,
+    "sample": [
+     "tools/deploy_to_ftp.py",
+     "tools/ftp_deploy_picks_now.py",
+     "tools/live_pnl_tracker.py",
+     "tools/qa_ledger.py",
+     "tools/root_cause_analyzer.py"
+    ]
+   }
+  },
+  "runs_per_day": 24,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

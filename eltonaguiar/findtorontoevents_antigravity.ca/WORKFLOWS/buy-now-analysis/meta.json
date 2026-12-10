@@ -69,5 +69,29 @@
   "avg_minutes": 1.0,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "signal_aggregator/data/buy_now_report.txt",
+   "signal_aggregator/data/pick_tracking.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 1,
+  "per_path": {
+   "signal_aggregator/data/buy_now_report.txt": {
+    "non_writer_readers": 0,
+    "sample": []
+   },
+   "signal_aggregator/data/pick_tracking.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "audit_trail/dashboard_generator.py"
+    ]
+   }
+  },
+  "runs_per_day": 4,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

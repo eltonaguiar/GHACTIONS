@@ -80,5 +80,24 @@
   "reader_paths": [],
   "state": "orphaned",
   "detail": "COMMITTED STATE, NOT A DEAD FILE. The writer itself is the only reader: prediction_quality_tracker.py loads prediction_quality_history.json (line 496), appends one entry, caps at MAX_HISTORY_ENTRIES = 720 and saves. Committing is required because runners are ephemeral, so 'orphaned' here means only that no code outside the writer consumes it - not that the file is pointless. Size is bounded at ~692 KB by the ring buffer. 16 commits landed on 2026-12-10; #2003 reduced cadence 24->4 per day (4x less commit volume, fixed size) at the cost of 4x coarser sampling, so 720 entries now span 180 days instead of the 30 the comment documents. A grep for the filename finds the script, the workflow, .gitignore and six prose docs."
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/prediction_quality_history.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 1,
+  "per_path": {
+   "alpha_engine/data/prediction_quality_history.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "alpha_engine/prediction_quality_tracker.py"
+    ]
+   }
+  },
+  "runs_per_day": 24,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

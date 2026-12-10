@@ -69,5 +69,42 @@
   "avg_minutes": 4.4,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/active_picks.json",
+   "proven_strategies/data/proven_strategy_picks.json"
+  ],
+  "missing_on_main": [
+   "alpha_engine/data/beaten_majors_picks.json",
+   "alpha_engine/data/rel_strength_picks.json",
+   "alpha_engine/data/rsi_cap_picks.json"
+  ],
+  "non_writer_readers": 400,
+  "per_path": {
+   "alpha_engine/data/active_picks.json": {
+    "non_writer_readers": 397,
+    "sample": [
+     "2026-11-14/finpredict-v2_20261114-1602/raw/js_dashboard_enhancements.js",
+     "2026-11-14/finpredict-v3/2026-11-14T155500Z/tools/pi_data_hygiene.py",
+     "KIMI_RISEOFTHECLAW/deploy_dashboard_new.py",
+     "KIMI_RISEOFTHECLAW/js/audit-trail.js",
+     "KIMI_RISEOFTHECLAW/js/dashboard.js",
+     "KIMI_RISEOFTHECLAW/live_scanner.py"
+    ]
+   },
+   "proven_strategies/data/proven_strategy_picks.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "proven_strategies/proven_strategies.py"
+    ]
+   }
+  },
+  "runs_per_day": 12,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }

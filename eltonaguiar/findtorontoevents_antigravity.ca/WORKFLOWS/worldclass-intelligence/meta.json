@@ -79,5 +79,13 @@
  ],
  "verdict": "GREEN_VERIFIED",
  "verdict_note": "PROMOTED on a real run, not on the PR. Run 48536307687 (2026-12-10 11:31Z, first cron after #1979 merged) shows the new step working: 'Enrichment: 8 ok, 0 failed (of 8 recorded)' - so each of the ten optional steps records its outcome and the run reports the tally once. Annotations from the same run also show onchain now failing safe instead of crashing: 'skipping ETH: no contract address configured (placeholder 0x...)' plus 'onchain summary written=0 skipped=1'. Remaining design note: a failed enrichment still only warns (run stays green), but it is now counted and named in one place rather than buried in the log.",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "output_chain_auto": {
+  "derived_state": "none",
+  "writes": [],
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 2,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ }
 }

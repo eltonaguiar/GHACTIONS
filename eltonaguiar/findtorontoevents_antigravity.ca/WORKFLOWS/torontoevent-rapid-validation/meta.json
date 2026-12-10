@@ -24,10 +24,10 @@
    "run_id": 48160237263
   },
   "workflow_yml": {
-   "sha256": "6a1ad4bceec94ff669bb5adf1502aacbff38d27348f1778dc9c99e10915d3ab1",
    "bytes": 6072,
-   "git_blob_sha": "21c192d1e28ce52cf44c8a5faff877129dd77f50",
    "captured_at": "2026-12-10T11:41:50Z",
+   "git_blob_sha": "21c192d1e28ce52cf44c8a5faff877129dd77f50",
+   "sha256": "6a1ad4bceec94ff669bb5adf1502aacbff38d27348f1778dc9c99e10915d3ab1",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
@@ -35,12 +35,50 @@
  "kind": "active",
  "last_completed_run": {
   "at": "2026-12-10T11:52:48Z",
-  "run_id": "48539825018",
-  "note_2026_12_10": "set from the run this row's note cites; the stored value 2026-12-09T21:01:22Z predated the verification"
+  "note_2026_12_10": "set from the run this row's note cites; the stored value 2026-12-09T21:01:22Z predated the verification",
+  "run_id": "48539825018"
+ },
+ "metrics_measured": {
+  "avg_minutes": 1.03,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 22,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "detail": "The chain is broken at the HTTP layer, not at the deploy: run 48539825018 shows 'run_validation.php returned HTTP 500, 0 bytes' and the status endpoint failing as well, while the deploy step reports 'Files deployed to torontoevent.net' with no upload error. So the artefacts are in the webroot and the PHP they execute returns 500 - a server-side defect. Nothing in the /audit payload reads rapid_validation; the only in-repo reference is KIMI_RISEOFTHECLAW/live_scanner.py. Probed 2026-12-10 with no credential: run_validation.php 401, rapid_signal_engine.php 500/0 B, findtorontoevents.ca equivalent 200/181 B.",
+  "measured_utc": "2026-12-10T11:55Z",
+  "non_writer_readers": 1,
+  "on_main": true,
+  "on_main_note": "the PHP sources are on main under rapid_validation/api/; the generated db_config.php is written in-run and never committed",
+  "reader_paths": [
+   "KIMI_RISEOFTHECLAW/live_scanner.py"
+  ],
+  "state": "partial-api",
+  "writes": "rapid_validation/api/*.php (including the generated db_config.php) uploaded by curl -T over FTP to torontoevent.net; the validation results live in that host's MySQL."
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 24,
+  "writes": []
  },
  "path": ".github/workflows/torontoevent-rapid-validation.yml",
+ "priority": {
+  "avg_minutes": 1.0,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q2",
+  "reason": "failure 0.0% < 10.0% but runs 194 >= 192 (p75 of source)",
+  "runs": 194,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q2",
  "reviewed_at": "2026-12-10",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 7,
@@ -49,37 +87,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "RED",
- "verdict_note": "in-parent batch review || 2026-12-10 MASKING FOUND IN CODE, FIX MERGED, AWAITING A RUN (#1997, merged f6e3a381): the workflow carried continue-on-error: true on BOTH the deploy and the trigger step, every curl -T ended in '|| true', the deploy block ended with an unconditional 'echo \" Files deployed to torontoevent.net\"', the trigger step ended in '|| echo \"$RESP\"', the literal endpoint key was printed twice per run (script echo + Summary step), the parser did json.load(sys.stdin) then print(sys.stdin.read()) so its diagnostic was always empty, and the status check printed 'last_updated: Never' while exiting 0. All removed: uploads now count failures and exit 1, ok:false or non-JSON exits 1, 'last_updated: Never' exits 1 with ::error, and the key comes from the RAPID_VALIDATION_KEY secret. Six embedded-program cases were verified pre-merge. The verdict is NOT yet changed because the post-merge dispatch could not run - the GitHub API quota hit 403 (rate limit exceeded) on the same minute, so no run exists to cite. Next run (hourly at :57) decides: SILENT_FAILURE if it goes green while printing 'Status: FAILED' or 'Last updated: Never', RED if it now fails honestly. || 2026-12-10 VERIFIED RED (#1997 merged f6e3a381). Run 48539116485 (11:48Z): step 'Trigger validation on torontoevent.net server' conclusion=failure where it used to be success; '##[warning]rapid_validation/dashboard_CLAUDECODE_Feb152026.html is not in the repository - nothing to upload for the dashboard' fired; 'Files deployed to torontoevent.net' (API php uploads succeeded); the literal key no longer appears in the log at all. The body was empty, so the parser said 'Response (unparseable):' with no status - fixed in #2000. Run 48539825018 (11:52Z) then produced the diagnostic this was for: 'run_validation.php returned HTTP 500, 0 bytes' + '##[error]empty response from run_validation.php (HTTP 500)', and 'Check deployed status' now RUNS (if: always()) instead of being skipped, and fails too. So both PHP endpoints are server-side broken - a 500, not a credential or masking problem. That is the outstanding defect and it is not in this repo. || 2026-12-10 LOCALISED THE 500 by probing the live endpoints with NO key sent: torontoevent.net/.../run_validation.php -> 401 (35 B), so auth works and the workflow's 500 happens AFTER the key; torontoevent.net/.../rapid_signal_engine.php?action=status -> 500 (0 B) unconditionally, so that endpoint is broken regardless of credentials; findtorontoevents.ca/.../run_validation.php -> 200 (181 B), so the same code is healthy on the other host. All six relevant secrets exist (checked by NAME only: TORONTOEVENT_DB_USER/_PASS, FTPGODADDYHOST_TE_DOTNET/FTPGODADDYUSER/FTPGODADDYPASS, RAPID_VALIDATION_KEY), so this is not a missing-secret problem. #2005 (merged) added a guard that refuses to deploy a db_config.php containing PLACEHOLDER_ or an empty DB_USER/DB_PASS - the generator's fallback ('admin', empty password) would have produced exactly this 500 had a secret been absent; verified against three config shapes. The remaining fault is server-side PHP on torontoevent.net.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 22,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.03,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 194 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 194,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.0,
-  "flags": [],
-  "findings": []
- },
- "reviewed_by": "hermes-deepseek-flash",
- "output_chain": {
-  "measured_utc": "2026-12-10T11:55Z",
-  "writes": "rapid_validation/api/*.php (including the generated db_config.php) uploaded by curl -T over FTP to torontoevent.net; the validation results live in that host's MySQL.",
-  "on_main": true,
-  "on_main_note": "the PHP sources are on main under rapid_validation/api/; the generated db_config.php is written in-run and never committed",
-  "non_writer_readers": 1,
-  "reader_paths": [
-   "KIMI_RISEOFTHECLAW/live_scanner.py"
-  ],
-  "state": "partial-api",
-  "detail": "The chain is broken at the HTTP layer, not at the deploy: run 48539825018 shows 'run_validation.php returned HTTP 500, 0 bytes' and the status endpoint failing as well, while the deploy step reports 'Files deployed to torontoevent.net' with no upload error. So the artefacts are in the webroot and the PHP they execute returns 500 - a server-side defect. Nothing in the /audit payload reads rapid_validation; the only in-repo reference is KIMI_RISEOFTHECLAW/live_scanner.py. Probed 2026-12-10 with no credential: run_validation.php 401, rapid_signal_engine.php 500/0 B, findtorontoevents.ca equivalent 200/181 B."
- }
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "GREEN_VERIFIED on dispatch run 48543035943 (12:11Z, SUCCESS), which is the first fully green run of this workflow. Evidence from that run: 'Files deployed to torontoevent.net', 'run_validation.php returned HTTP 200, 282 bytes', 'Initialized: True', 'Last updated: 2026-12-10 05:12:24', Promoted 12 / Testing 18 / Eliminated 16. The reds before it (48539825018, 48541091208) were an EMPTY 500: the endpoint hardcoded mysql.50webs.com while the workflow's own db_config.php (GoDaddy localhost) was uploaded and never included - fixed in #2006; #2002 made endpoints emit JSON always; #2008 added the DB-derived last_updated the freshness check reads. Same fix family as rapid-validation-CLAUDECODE_Feb152026. CAVEAT: last_updated is ~7h older than the run and signals.total == closed == 12,149 (no open signals); run_validation.php only recomputes stats from rapid_signals, it never inserts signals, so green proves the pipeline works, not that new signals are being produced.",
+ "workflow_state": "active"
 }

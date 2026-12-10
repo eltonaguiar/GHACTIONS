@@ -69,5 +69,27 @@
   "avg_minutes": 0.73,
   "flags": [],
   "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/data/strategy_tribunal_latest.json"
+  ],
+  "missing_on_main": [
+   "audit_trail/data/emitter_audit.json"
+  ],
+  "non_writer_readers": 2,
+  "per_path": {
+   "audit_dashboard/data/strategy_tribunal_latest.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "tools/deploy_audit_files.py",
+     "tools/strategy_kill_tribunal.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  }
 }
