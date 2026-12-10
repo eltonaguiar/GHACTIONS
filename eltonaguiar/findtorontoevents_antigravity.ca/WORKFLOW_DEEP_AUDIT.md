@@ -802,3 +802,28 @@ Clean: stocksunify2-*, strategy-* (all), sustained-gainer-scan, swarm-*, swing_s
 - Reading the YAML showed the `git add <f> || true` pathspec hits are MOSTLY BY DESIGN (optional per-run artifacts, e.g. verified-pilot-daily stages 13 optional files). Downgraded "systemic pathspec" from HIGH to low/owner-triaged; only deploy-vetted-picks/self_optimizing_trading may be real if the producer didn't run.
 - Remediation routed to Issue #1966 (all 7 classes, file refs, fix guidance), corrected in place.
 - Genuinely real classes unchanged: ML-green-run false-success (alpha-engine-fast/live, audit-dashboard), rsi5070 bad shell, refresh-top-movies 422, upstream 404s, push-contention budget, Binance 451 + FTP 530.
+
+
+## Batch 25 (12) — 2026-12-10 05:51 EST — residual-sweep closure (IN_REVIEW / NEEDS_ACTION) — hermes-deepseek-flash-psc
+
+Method: live `gh api repos/<repo>/actions/workflows/<id>/runs?branch=main&per_page=10`; durations = run_started_at -> updated_at; failing runs opened with `gh run view --log-failed`; green runs grepped for `##[error]`/Traceback. Coverage note: these 12 were the oldest open non-DONE scheduled rows in the tracker sheet (all stuck at "latest run in progress" or at stale RED from the 2026-12-09 10:44-10:48Z push storm). 14 scheduled slugs were absent from this document's earlier batches; 10 are live workflows (covered below), 4 are residue (alpha-engine-bond, alpha-suite-daily-refresh, bt-backtest-trades-sync-2, torontoevent-backtest-and-deploy-roocode = .disabled/.draft, not_in_api, BY_DESIGN).
+
+| workflow | n | avg(min) | max(min) | fails | cache | verdict | taxonomy | evidence |
+|---|---|---|---|---|---|---|---|---|
+| actions-failure-guardian | 10 | 5.6 | 27.4 | 1/10 | 0 | GREEN_VERIFIED | KNOWN_OWNER_GAP | fail 48514971107: `Commit/push budget 1500s exhausted before backoff` (push contention, #1966 class 6); recovered 48525166857 success |
+| alpha-weekly-validation | 10 | 1.2 | 1.9 | 0/10 | 0 | GREEN_VERIFIED | UPSTREAM | last scheduled 47766413831 success 12-07; 12-09 10:47 zero-job startup failure = 34-workflow push storm (no log); zero-job-run-guard reports 0 zero-job runs / 300 |
+| audit-dashboard | 10 | 99.9 | 200.6 | 2/10 | partial | GREEN_VERIFIED | UPSTREAM | fail 48471564556: FTP `OSError: cannot read from timed out object` on findtorontoevents.ca; recovered 48504566889. Perf/cost: ~100 min avg on a 21-28 MB dashboard payload |
+| baby-strat-forward-paper | 10 | 18.4 | 25.2 | 0/10 | 0 | GREEN_VERIFIED | BY_DESIGN | prior IN_REVIEW was a mid-flight run only; 48515981767 etc success |
+| branch-large-file-dup-guard | 6 | junk | junk | 1/6 | 0 | GREEN_VERIFIED | BY_DESIGN | 12-09 fail 48213939782 already adjudicated WORKING AS DESIGNED (batch 6); last scheduled 47618362785 success; duration stats are parse junk (queued, null started_at) |
+| claudes-test-portfolios | 10 | 2.0 | 2.5 | 0/10 | 0 | GREEN_VERIFIED | UPSTREAM | `All N APIs failed` lines are price re-bootstrap warnings in green runs; latest 48529153294 success |
+| darwin-evolution | 10 | 8.2 | 12.3 | 0/10 | 0 | GREEN_VERIFIED | UPSTREAM | Binance 451 restricted-location + GP step non-fatal; 48518915577 success |
+| genome-daily-pipeline | 10 | 28.9 | 76.1 | 8/10 | 0 | NEEDS_ACTION | REAL_DEFECT (owner gap) | deploy-to-ftp `FTPError: 530 Login authentication failed` to tdotevent.ca after 3 attempts (48513104463, 48505504322); data/strategy jobs green; 09:52 dispatch 48519081761 succeeded -> intermittent FTP credential/owner issue, not code |
+| guard-bare-git-add | 10 | 0.5 | 0.7 | 0/10 | 0 | GREEN_VERIFIED | BY_DESIGN | latest 48529741405 success; cheap detector |
+| rsi5070-forward-snapshot | - | - | - | - | - | GREEN_VERIFIED | REAL_DEFECT (fixed) | PR #1968 (backtick command-substitution) MERGED 2026-12-10T10:01Z; `-/None: command not found` gone |
+| schema-drift-watchdog | 10 | 1.0 | 4.0 | 0/10 | 0 | GREEN_VERIFIED | UPSTREAM | daily 09:50 recovered: 48519416423 success 2026-12-10T09:54Z; 12-09 zero-job startup failure was the push storm |
+| weekly-scorecard | 6 | 1.5 | 5.4 | 1/6 | 0 | GREEN_VERIFIED | BY_DESIGN | only fail is a 11-26 manual dispatch; last scheduled 47765395069 success 12-07 |
+
+### Batch 25 notes
+- **Systemic re-adjudication:** ~24 rows still carried RED from the 2026-12-09T10:44-10:48Z push storm (67 push runs and ~496 total runs in 20 min; 34 workflows produced zero-job startup failures with no log). zero-job-run-guard's latest scan (48525970428) reports `zero-job runs: 0` across 300 runs, so the condition is not recurring. Weekly/monthly crons in that set cannot re-confirm until their next tick; their last real execution is green.
+- **genome-daily-pipeline** is the only actionable row this batch: FTP 530 on tdotevent.ca is a credential/owner gap, retried 3x inside the run and still failing on the 09:18 schedule, while a 09:52 manual dispatch passed. Owner should rotate/verify the tdotevent.ca FTP secret or whitelist the runner IP.
+- **Sheet mirror gap:** zero-job-run-guard is a live hourly scheduled workflow with no row in tracker `GH ACtions` (sheet has 341 scheduled rows vs 343 live schedule-trigger workflows). Owed: one row inserted alphabetically at "zero-job-run-guard".
