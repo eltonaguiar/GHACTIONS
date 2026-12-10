@@ -1,81 +1,81 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "regime-detector",
- "file": "regime-detector.yml",
- "path": ".github/workflows/regime-detector.yml",
- "category": "scheduled",
- "shard": 2,
- "kind": "active",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "crons": 2,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 48399421995,
-  "conclusion": "success",
-  "at": "2026-12-09T20:36:30Z",
-  "branch": "main"
- },
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "evidence": {
-  "log": {
-   "run_id": 48155285813,
-   "files": 1,
-   "path": "runs/regime-detector/logs/"
+  "schema": "gha-workflow/v1",
+  "slug": "regime-detector",
+  "file": "regime-detector.yml",
+  "path": ".github/workflows/regime-detector.yml",
+  "category": "scheduled",
+  "shard": 2,
+  "kind": "active",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "crons": 2,
+  "runtime_verified": true,
+  "last_completed_run": {
+    "id": 48399421995,
+    "conclusion": "success",
+    "at": "2026-12-09T20:36:30Z",
+    "branch": "main"
   },
-  "run_json": {
-   "run_id": 48155285813,
-   "jobs": 2,
-   "path": "runs/regime-detector/jobs_48155285813.json"
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "parallel review: recent runs success\n\n2026-12-10T14:47:08Z SECURITY: this file carried 3 'secrets.X || literal' fallbacks - the admin key was hardcoded in a public repo. PR #2064 replaces every occurrence with ${{ secrets.SM_ADMIN_KEY }}, adds an env block + skip-guard to the curl steps in worldclass-intelligence, and removes the literal default from scripts/config.py. ROTATION STILL REQUIRED: the value is in public history, so removing it stops further exposure but does not undo it.",
+  "evidence": {
+    "log": {
+      "run_id": 48155285813,
+      "files": 1,
+      "path": "runs/regime-detector/logs/"
+    },
+    "run_json": {
+      "run_id": 48155285813,
+      "jobs": 2,
+      "path": "runs/regime-detector/jobs_48155285813.json"
+    },
+    "workflow_yml": {
+      "sha256": "9090134d68d7c5dae53044059474e34652095f6f30a8659bf5f4f4baccde94d8",
+      "bytes": 3577,
+      "git_blob_sha": "a8fa85175bfddd23094fdbc78969507729ecaa44",
+      "captured_at": "2026-12-10T12:31:17Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "9090134d68d7c5dae53044059474e34652095f6f30a8659bf5f4f4baccde94d8",
-   "bytes": 3577,
-   "git_blob_sha": "a8fa85175bfddd23094fdbc78969507729ecaa44",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "claimed_by": null,
+  "reviewed_at": "2026-12-09",
+  "cost": {
+    "window": "2026-12 export (windows A+B)",
+    "minutes": 8.0,
+    "runs": 7,
+    "failure_pct": 0.0,
+    "avg_minutes_per_run": 1.1,
+    "wasted_minutes": 0.0,
+    "source": "actions usage export (workflow minutes + failure rate)"
+  },
+  "event_type": "schedule",
+  "priority_quadrant": "Q4",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 4,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.12,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 7,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.1,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 2,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
   }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-09",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 8.0,
-  "runs": 7,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 1.1,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q4",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 4,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.12,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 7,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.1,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 2,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }

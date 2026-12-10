@@ -1,91 +1,91 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 4.9,
-  "failure_pct": 0.0,
-  "minutes": 39.0,
-  "runs": 8,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 2,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 2,
-   "path": "runs/worldclass-intelligence/logs/",
-   "run_id": 48168606221
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 4.9,
+    "failure_pct": 0.0,
+    "minutes": 39.0,
+    "runs": 8,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 2,
-   "path": "runs/worldclass-intelligence/jobs_48168606221.json",
-   "run_id": 48168606221
+  "crons": 2,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 2,
+      "path": "runs/worldclass-intelligence/logs/",
+      "run_id": 48168606221
+    },
+    "run_json": {
+      "jobs": 2,
+      "path": "runs/worldclass-intelligence/jobs_48168606221.json",
+      "run_id": 48168606221
+    },
+    "workflow_yml": {
+      "sha256": "67d5058c4fa619324d8cba2183ced0b5e3c27b94c2a127876bfc0a8fc8451fb8",
+      "bytes": 13910,
+      "git_blob_sha": "8b347784742ec78d829f15a9e89533cc75882b29",
+      "captured_at": "2026-12-10T12:31:17Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "67d5058c4fa619324d8cba2183ced0b5e3c27b94c2a127876bfc0a8fc8451fb8",
-   "bytes": 13910,
-   "git_blob_sha": "8b347784742ec78d829f15a9e89533cc75882b29",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "worldclass-intelligence.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-09T11:36:01Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48292246878
+  },
+  "last_reviewed_utc": "2026-12-09T12:50:00Z",
+  "metrics_measured": {
+    "avg_minutes": 3.67,
+    "failure_rate": 33.33,
+    "failures": 2,
+    "runs": 6,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain": {
+    "bytes": 0,
+    "detail": "no upload-artifact, no git push, no git commit in the workflow; continue-on-error 18 and '|| true' 5; the bundle dies with the runner.",
+    "non_writer_readers": 0,
+    "on_main": false,
+    "state": "dropped",
+    "writes": "./signal_bundles (runner-local 'Bundle data saved')"
+  },
+  "path": ".github/workflows/worldclass-intelligence.yml",
+  "priority": {
+    "avg_minutes": 4.9,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+    "runs": 8,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-10",
+  "reviewed_by": "opencode-gemini-4-neon",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 0,
+  "slug": "worldclass-intelligence",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "PROMOTED on a real run, not on the PR. Run 48536307687 (2026-12-10 11:31Z, first cron after #1979 merged) shows the new step working: 'Enrichment: 8 ok, 0 failed (of 8 recorded)' - so each of the ten optional steps records its outcome and the run reports the tally once. Annotations from the same run also show onchain now failing safe instead of crashing: 'skipping ETH: no contract address configured (placeholder 0x...)' plus 'onchain summary written=0 skipped=1'. Remaining design note: a failed enrichment still only warns (run stays green), but it is now counted and named in one place rather than buried in the log.\n\n2026-12-10T14:47:08Z SECURITY: this file carried 10 literals incl. 2 inside curl URLs - the admin key was hardcoded in a public repo. PR #2064 replaces every occurrence with ${{ secrets.SM_ADMIN_KEY }}, adds an env block + skip-guard to the curl steps in worldclass-intelligence, and removes the literal default from scripts/config.py. ROTATION STILL REQUIRED: the value is in public history, so removing it stops further exposure but does not undo it.",
+  "workflow_state": "active",
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 2,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
   }
- },
- "file": "worldclass-intelligence.yml",
- "kind": "active",
- "last_completed_run": {
-  "at": "2026-12-09T11:36:01Z",
-  "branch": "main",
-  "conclusion": "success",
-  "id": 48292246878
- },
- "last_reviewed_utc": "2026-12-09T12:50:00Z",
- "metrics_measured": {
-  "avg_minutes": 3.67,
-  "failure_rate": 33.33,
-  "failures": 2,
-  "runs": 6,
-  "source": "gha_job_tracker.sqlite3"
- },
- "output_chain": {
-  "bytes": 0,
-  "detail": "no upload-artifact, no git push, no git commit in the workflow; continue-on-error 18 and '|| true' 5; the bundle dies with the runner.",
-  "non_writer_readers": 0,
-  "on_main": false,
-  "state": "dropped",
-  "writes": "./signal_bundles (runner-local 'Bundle data saved')"
- },
- "path": ".github/workflows/worldclass-intelligence.yml",
- "priority": {
-  "avg_minutes": 4.9,
-  "failure_rate": 0.0,
-  "findings": [],
-  "flags": [],
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-  "runs": 8,
-  "source": "usage-export"
- },
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-10",
- "reviewed_by": "opencode-gemini-4-neon",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 0,
- "slug": "worldclass-intelligence",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "PROMOTED on a real run, not on the PR. Run 48536307687 (2026-12-10 11:31Z, first cron after #1979 merged) shows the new step working: 'Enrichment: 8 ok, 0 failed (of 8 recorded)' - so each of the ten optional steps records its outcome and the run reports the tally once. Annotations from the same run also show onchain now failing safe instead of crashing: 'skipping ETH: no contract address configured (placeholder 0x...)' plus 'onchain summary written=0 skipped=1'. Remaining design note: a failed enrichment still only warns (run stays green), but it is now counted and named in one place rather than buried in the log.",
- "workflow_state": "active",
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 2,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }
