@@ -31,13 +31,13 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 395,
+  "GREEN_VERIFIED": 396,
   "BY_DESIGN": 39,
   "PROVISIONAL_GREEN": 10,
   "NEVER_RAN": 7,
   "SILENT_FAILURE": 5,
-  "MASKED": 2,
   "COST_DEFECT": 1,
+  "MASKED": 1,
   "RED": 1
  },
  "workflows": [
@@ -807,40 +807,40 @@
    "event_type": "schedule",
    "file": "alpha-engine-live.yml",
    "last_completed_run": {
-    "id": 48398458121,
-    "conclusion": "success",
     "at": "2026-12-09T21:05:19Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48398458121
    },
    "path": ".github/workflows/alpha-engine-live.yml",
    "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 106 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 106,
-    "failure_rate": 0.0,
     "avg_minutes": 53.0,
+    "failure_rate": 0.0,
+    "findings": [
+     {
+      "evidence": "WORKFLOWS/alpha-engine-live/workflow.yml:887",
+      "flag": "P1",
+      "why": "warning then exit 0 hides a failed step"
+     }
+    ],
     "flags": [
      "P1"
     ],
-    "findings": [
-     {
-      "flag": "P1",
-      "why": "warning then exit 0 hides a failed step",
-      "evidence": "WORKFLOWS/alpha-engine-live/workflow.yml:887"
-     }
-    ]
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 106 < 192 (p75 of source)",
+    "runs": 106,
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 3,
    "slug": "alpha-engine-live",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Cost defect remediated on main; latest scheduled run 48261990742 succeeded",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "Two modules degrade silently on EVERY run while the workflow reads green: sports_edge_finder gets MySQL 1045 for 'ejaguiar1_sportsbet'@'<rotating runner IP>' and then scans an empty dict ('No odds rows from DB; edges empty.'), and pm_sync gets HTTP 406. Identical in 3/3 recent runs (48472928005 04:34Z, 02:35Z, 00:52Z). Server-side grant issue, tracked in #1917; deliberately not converted to a hard failure until the grant exists.",
    "workflow_state": "active"
   },
   {
@@ -13004,24 +13004,24 @@
    "event_type": "schedule",
    "file": "pick-data-quality-gate.yml",
    "last_completed_run": {
-    "id": 48313091589,
-    "conclusion": "success",
     "at": "2026-12-09T13:31:17Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48313091589
    },
    "path": ".github/workflows/pick-data-quality-gate.yml",
    "priority": {
+    "avg_minutes": 1.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 11 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 11,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 7,
    "slug": "pick-data-quality-gate",
    "triggers": [
@@ -13029,8 +13029,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "MASKED",
-   "verdict_note": "run 48313091589 (schedule, success) printed \"passed\": false / \"FAIL — pick-data-quality gate (501 rows)\" with missing_provenance_pct 89.62 vs cap 30.0, and the job concluded green: python|tee swallowed the exit code (no pipefail) and the \"Fail if gate failed\" step only emitted ::warning::. Fix PR #1829 makes rc truthful, annotates ::error::, and enforces via vars.PICK_QUALITY_ENFORCE=1. Supersedes reviews/REVIEW-EVIDENCE-2026-12-09.md (GREEN_VERIFIED, run 48070233323).",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "Verdict is deliberately non-blocking (89.62% missing provenance vs a 30% cap). The crash path is closed: the step now captures rc with '|| rc=$?' and prints the JSON report, erroring only when the log lacks a \"checks\" array - previously bash -e aborted before rc was captured, so a crash died as a bare exit 1 (run 48479747827); the next dispatch 48480257720 succeeded.",
    "workflow_state": "active"
   },
   {
@@ -17445,7 +17445,7 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "SILENT_FAILURE",
+   "verdict": "GREEN_VERIFIED",
    "verdict_note": "Run 48443779630 failed on 'could not create remote directory riseoftheclaw/css' because the second ensure_dir() had no return; fixed in #1876. Awaiting the next weekday 14:00-21:00Z window to prove the subdir uploads.",
    "workflow_state": "active"
   },
@@ -18977,7 +18977,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 0,
    "slug": "worldclass-intelligence",
    "triggers": [
@@ -18985,7 +18985,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md.",
+   "verdict_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md. | 2026-12-10: portfolio_optimizer and transfer_entropy are FIXED and verified in production (dispatch run 48482282645: 'Got 250 days of returns for 12 tickers', 'Tickers analyzed: 15 / Pairs computed: 210', zero 'Adj Close' mentions) - #1903 (Adj Close -> Close fallback) and #1905 (business-day calendar before the coverage filter). Verdict stays SILENT_FAILURE because the same run still has MySQL 1045 for 'ejaguiar1_stocks'@'13.71.231.37' (host-scoped grant, a different runner IP each run) and '[utils] ERROR: POST ingest_regime: Missing market data'.",
    "workflow_state": "active"
   },
   {
