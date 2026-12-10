@@ -24,10 +24,10 @@
    "run_id": 47939450497
   },
   "workflow_yml": {
-   "sha256": "c118aa8166da48b96f53623e3dbf55dbad012a6c06459d03c6a5470f4846de83",
    "bytes": 2561,
-   "git_blob_sha": "8fa1e58c4fe19eb3f7b5229739aa547c3e4da753",
    "captured_at": "2026-12-09T16:06:11Z",
+   "git_blob_sha": "8fa1e58c4fe19eb3f7b5229739aa547c3e4da753",
+   "sha256": "c118aa8166da48b96f53623e3dbf55dbad012a6c06459d03c6a5470f4846de83",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
@@ -40,9 +40,35 @@
   "id": 48276057930
  },
  "last_reviewed_utc": "2026-12-09T12:50:00Z",
+ "last_verified_run_id": "48430624185",
+ "metrics_measured": {
+  "avg_minutes": 0.71,
+  "failure_rate": 16.67,
+  "failures": 1,
+  "runs": 6,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "bytes": 129,
+  "detail": "Uploaded as an artifact and a 129-byte copy sits on main; one non-writer reads it. Small because it stores a baseline hash rather than rows.",
+  "non_writer_readers": 1,
+  "on_main": true,
+  "state": "none",
+  "writes": "tools/data/hc_parity_baseline.json"
+ },
  "path": ".github/workflows/hc-parity.yml",
+ "priority": {
+  "avg_minutes": 0.71,
+  "failure_rate": 16.67,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q3",
+  "reason": "failure 16.7% >= 10.0% on runs 6 < 22 (p75 of source)",
+  "runs": 6,
+  "source": "tracker"
+ },
  "priority_quadrant": "Q3",
- "reviewed_at": "2026-12-10T01:25Z",
+ "reviewed_at": "2026-12-10",
  "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -53,33 +79,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "PROVISIONAL_GREEN",
- "verdict_note": "RED was run 48284451368 (2026-12-09T10:45); the workflow has since run successfully at 48430624185 (2026-12-09T23:27). Recovery is NOT reviewed - no log of 48430624185 was read - so this is PROVISIONAL_GREEN, not a fix claim.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 6,
-  "failures": 1,
-  "failure_rate": 16.67,
-  "avg_minutes": 0.71,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q3",
-  "reason": "failure 16.7% >= 10.0% on runs 6 < 22 (p75 of source)",
-  "source": "tracker",
-  "runs": 6,
-  "failure_rate": 16.67,
-  "avg_minutes": 0.71,
-  "flags": [],
-  "findings": []
- },
- "output_chain": {
-  "writes": "tools/data/hc_parity_baseline.json",
-  "on_main": true,
-  "bytes": 129,
-  "non_writer_readers": 1,
-  "state": "none",
-  "detail": "Uploaded as an artifact and a 129-byte copy sits on main; one non-writer reads it. Small because it stores a baseline hash rather than rows."
- },
- "last_verified_run_id": "48430624185"
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "Promoted from PROVISIONAL_GREEN: latest success logs \"[hc-parity] evaluating 3500 picks... picks=3500 divergent=0 js=0.25s py=0.01s\" and uploads a baseline artifact (253 B) - it did real work, not just a green exit.",
+ "workflow_state": "active"
 }

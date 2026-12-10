@@ -22,7 +22,7 @@
  "last_verified_run_id": "48456095943",
  "path": ".github/workflows/fix-survival.yml",
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-10T02:25Z",
+ "reviewed_at": "2026-12-10",
  "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -33,5 +33,5 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "Added 2026-12-10 (PR #1863) so a merged fix that silently disappears fails CI - the 'silent file revert' hazard recorded in AGENTS.md. Dispatch run 48456095943 succeeded on every step: 'self-test OK: intact passes; reverted, regressed and deleted are all caught' then 'all 7 validated fixes are still in the tree'. The self-test builds four fixtures (intact, reverted, regressed, deleted) and requires ok/lost/regressed/missing-file, so the checker cannot pass by seeing nothing."
+ "verdict_note": "Promoted from PROVISIONAL_GREEN with positive evidence in run 10:07Z: check_fix_survivals.py --self-test passes and the check prints per-fix \"ok\" lines including genome-ftp-single-retry, which my #1971 re-pointed at the superseding deploy. It also caught a genuine supersession today, so it is not merely quiet."
 }

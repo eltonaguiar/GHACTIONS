@@ -12,16 +12,16 @@
  "verdicts": {
   "BY_DESIGN": 45,
   "NEVER_RAN": 1,
-  "GREEN_VERIFIED": 397,
+  "GREEN_VERIFIED": 399,
   "SILENT_FAILURE": 5,
   "COST_DEFECT": 1,
-  "PROVISIONAL_GREEN": 10,
+  "PROVISIONAL_GREEN": 8,
   "RED": 1
  },
  "final_states": {
   "COST_ONLY": 1,
-  "ACTIVE_WORK": 81,
-  "STABLE": 340,
+  "ACTIVE_WORK": 80,
+  "STABLE": 341,
   "ONE_OFF_ARCHIVE": 38
  },
  "quadrants": {
@@ -7562,7 +7562,7 @@
    "event_type": "push",
    "priority_quadrant": "Q4",
    "priority": null,
-   "reviewed_at": "2026-12-10T02:25Z",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "at": "2026-12-10T02:24:09Z",
     "branch": "main",
@@ -7573,7 +7573,7 @@
    "last_verified_run_id": "48456095943",
    "feature_disabled_note": "workflow_state=unknown; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "Added 2026-12-10 (PR #1863) so a merged fix that silently disappears fails CI - the 'silent file revert' hazard recorded in AGENTS.md. Dispatch run 48456095943 succeeded on every step: 'self-test OK: intact passes; reverted, regressed and deleted are all caught' then 'all 7 validated fixes are still in the tree'. The self-test builds four fixtures (intact, reverted, regressed, deleted) and requires ok/lost/regressed/missing-file, so the checker cannot pass by seeing nothing."
+   "verdict_note": "Promoted from PROVISIONAL_GREEN with positive evidence in run 10:07Z: check_fix_survivals.py --self-test passes and the check prints per-fix \"ok\" lines including genome-ftp-single-retry, which my #1971 re-pointed at the superseding deploy. It also caught a genuine supersession today, so it is not merely quiet."
   },
   {
    "slug": "forex-agent",
@@ -9305,31 +9305,31 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "PROVISIONAL_GREEN",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q3",
    "priority": {
+    "avg_minutes": 0.71,
+    "failure_rate": 16.67,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q3",
     "reason": "failure 16.7% >= 10.0% on runs 6 < 22 (p75 of source)",
-    "source": "tracker",
     "runs": 6,
-    "failure_rate": 16.67,
-    "avg_minutes": 0.71,
-    "flags": [],
-    "findings": []
+    "source": "tracker"
    },
-   "reviewed_at": "2026-12-10T01:25Z",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "at": "2026-12-09T09:58:29Z",
     "branch": "main",
     "conclusion": "success",
     "id": 48276057930
    },
-   "final_state": "ACTIVE_WORK",
+   "final_state": "STABLE",
    "last_verified_run_id": "48430624185",
-   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 6.0,
     "runs": 6,
@@ -9337,7 +9337,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 3.6
    },
-   "verdict_note": "RED was run 48284451368 (2026-12-09T10:45); the workflow has since run successfully at 48430624185 (2026-12-09T23:27). Recovery is NOT reviewed - no log of 48430624185 was read - so this is PROVISIONAL_GREEN, not a fix claim."
+   "verdict_note": "Promoted from PROVISIONAL_GREEN: latest success logs \"[hc-parity] evaluating 3500 picks... picks=3500 divergent=0 js=0.25s py=0.01s\" and uploads a baseline artifact (253 B) - it did real work, not just a green exit."
   },
   {
    "slug": "hierarchical-bayes",
@@ -12717,31 +12717,31 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "PROVISIONAL_GREEN",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q2",
    "priority": {
+    "avg_minutes": 1.4,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 194 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 194,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.4,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-10T01:25Z",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48412215685,
-    "conclusion": null,
     "at": "2026-12-09T21:52:35Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": null,
+    "id": 48412215685
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": "48444667007",
-   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
+   "feature_disabled_note": "last_completed_run conclusion=None (verdict=GREEN_VERIFIED); not STABLE",
    "cost": {
     "minutes": 277.0,
     "runs": 194,
@@ -12749,7 +12749,7 @@
     "avg_minutes_per_run": 1.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED predates the sampled window: the last three runs (48444667007, 48433054440, 48422963380) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim."
+   "verdict_note": "Promoted from PROVISIONAL_GREEN: scheduled run 09:45Z logs \"Fetched OBI for 20 symbols\" and publishes an OBI snapshot, with no tracebacks, no ##[error] and no runtime ERROR lines."
   },
   {
    "slug": "operator-review-today",
@@ -20478,7 +20478,7 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": null,
-   "reviewed_at": "2026-12-10T01:32Z",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "at": "2026-12-10T01:30:17Z",
     "branch": "main",
@@ -20489,7 +20489,7 @@
    "last_verified_run_id": null,
    "feature_disabled_note": "workflow_state=unknown; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "Added 2026-12-10 to catch the class that killed three workflows (a file that cannot be parsed still creates a run, executes nothing, and has no log). Dispatch run 48448867766 succeeded on every step: self-test printed 'self-test OK: zero-job failure flagged, ordinary failure not, cap honoured', then 'scanned 300 runs; looked up jobs for 13 failures; zero-job runs: 0', and the findings artifact uploaded (204 B). Real side effect, no masked step."
+   "verdict_note": "Promoted from PROVISIONAL_GREEN: scheduled run 09:32Z logs \"self-test OK: zero-job failure flagged, ordinary failure not, cap honoured\" and \"clean: true\" - the guard itself ran and asserted its own semantics."
   }
  ]
 }

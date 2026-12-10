@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: BY_DESIGN=45, COST_DEFECT=1, GREEN_VERIFIED=397, NEVER_RAN=1, PROVISIONAL_GREEN=10, RED=1, SILENT_FAILURE=5
+Verdicts: BY_DESIGN=45, COST_DEFECT=1, GREEN_VERIFIED=399, NEVER_RAN=1, PROVISIONAL_GREEN=8, RED=1, SILENT_FAILURE=5
 
-Final states: ACTIVE_WORK=81, COST_ONLY=1, ONE_OFF_ARCHIVE=38, STABLE=340 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=80, COST_ONLY=1, ONE_OFF_ARCHIVE=38, STABLE=341 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=15, Q4=225, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -50,6 +50,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `master-automation-scheduler` | 1 | 275 | 9 | 48407582534 | STABLE | 48407582534 | - |
 | GREEN_VERIFIED | Q2 | schedule | `secret-scan` | 0 | 1,627 | 6 | 48264812672 | STABLE | 48264812672 | - |
 | GREEN_VERIFIED | Q4 | schedule | `gha-skipped-run-gate` | 3 | 64 | 6 | 48398146989 | STABLE | 48398146989 | - |
+| GREEN_VERIFIED | Q3 | schedule | `hc-parity` | 6 | 6 | 4 | 48276057930 | STABLE | 48430624185 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q3 | schedule | `etf-forward-tracker` | 2 | 8 | 3 | 48238645740 | STABLE | 48238645740 | - |
 | GREEN_VERIFIED | Q2 | schedule | `guard-bare-git-add` | 3 | 255 | 2 | 48412333896 | STABLE | 48412333896 | - |
 | GREEN_VERIFIED | Q? | schedule | `gha-job-census` | 7 | 2 | 1 | 48371965151 | STABLE | 48371965151 | - |
@@ -242,6 +243,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | schedule | `news-video-healthcheck` | 3 | 2 | 0 | 47851454656 | STABLE | 47851454656 | - |
 | GREEN_VERIFIED | Q4 | schedule | `non-crypto-ab-test` | 3 | 45 | 0 | 48384183601 | STABLE | 48384183601 | - |
 | GREEN_VERIFIED | Q2 | schedule | `now-scanner` | 3 | 1,588 | 0 | 48411606948 | STABLE | 48411606948 | - |
+| GREEN_VERIFIED | Q2 | schedule | `obi-snapshot` | 2 | 277 | 0 | 48412215685 | ACTIVE_WORK | 48444667007 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `operator-review-today` | 5 | 21 | 0 | 48252541036 | STABLE | 48252541036 | - |
 | GREEN_VERIFIED | Q2 | schedule | `ops-log-audit` | 3 | 1,130 | 0 | 48411734976 | STABLE | 48411734976 | - |
 | GREEN_VERIFIED | Q4 | schedule | `optimize-score-thresholds` | 4 | 26 | 0 | 48220093789 | STABLE | 48220093789 | - |
@@ -351,10 +353,8 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `what-worked-insights` | 1 | 53 | 0 | 48402622014 | STABLE | 48402622014 | - |
 | GREEN_VERIFIED | Q2 | schedule | `winner-pattern-scanner` | 5 | 777 | 0 | 48414231671 | STABLE | 48414231671 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | 48412095589 | ACTIVE_WORK | 48441890802 | hermes-deepseek-flash |
-| PROVISIONAL_GREEN | Q3 | schedule | `hc-parity` | 6 | 6 | 4 | 48276057930 | ACTIVE_WORK | 48430624185 | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `ml-battleground-retrain` | 0 | 16 | 0 | 48308791351 | ACTIVE_WORK | 48308791351 | hermes-deepseek-flash |
-| PROVISIONAL_GREEN | Q2 | schedule | `obi-snapshot` | 2 | 277 | 0 | 48412215685 | ACTIVE_WORK | 48444667007 | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q4 | schedule | `rapid-validation-CLAUDECODE_Feb152026` | 0 | - | - | 48442889483 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 48413935763 | ACTIVE_WORK | 48443167252 | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 48448867766 | ACTIVE_WORK | - | hermes-deepseek-flash |
