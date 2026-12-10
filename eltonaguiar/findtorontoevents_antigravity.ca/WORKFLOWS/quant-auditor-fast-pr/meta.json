@@ -17,8 +17,8 @@
   "at": "2026-12-09T08:58:00Z",
   "branch": "fix/ml-retrain-requirements-pin"
  },
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
+ "verdict": "RED",
+ "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265922231 (2026-12-09T08:58:00Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.",
  "evidence": {
   "log": {
    "run_id": 48168762366,
@@ -39,7 +39,7 @@
   }
  },
  "claimed_by": null,
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "cost": {
   "window": "2026-12 export (windows A+B)",
   "minutes": 22.0,
@@ -76,5 +76,15 @@
   "runs_per_day": 0,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "reviewed_by": "hermes-deepseek-flash",
+ "output_chain": {
+  "measured_utc": "2026-12-10T13:15Z",
+  "writes": "no data file: this workflow is a guard/auditor and runs 'git add' on nothing. Its output is its exit status plus ::error/::warning annotations on the run - a pass is silence, a failure is an annotation and a red run.",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "none",
+  "per_path": {},
+  "detail": "Measured for this row after the review: 0 data path(s) in 'git add', 0 code file(s) referencing their basenames on origin/main (*.py/*.php/*.js). Readers counted by basename, so a shared name inflates the count."
  }
 }

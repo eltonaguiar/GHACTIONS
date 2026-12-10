@@ -11,14 +11,8 @@
  ],
  "crons": 0,
  "runtime_verified": true,
- "last_completed_run": {
-  "id": 47993546618,
-  "conclusion": "cancelled",
-  "at": "2026-12-08T05:20:53Z",
-  "branch": "main"
- },
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
+ "verdict": "NEVER_RAN",
+ "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> NEVER_RAN: the workflow has exactly two runs (47993367631 at 05:19:33Z and 47993546618 at 05:20:53Z on 2026-12-08), BOTH cancelled, both workflow_dispatch, and no successful run in the API's history. Nothing has ever executed to completion, so there is no evidence to be green about. A cancelled dispatch is not a failure - it is an absence. || last_completed_run cleared deliberately: no run of this workflow has ever completed. The two dispatch runs it has are listed in cancelled_runs. NEVER_RAN means 'no completed run in the collected window', which is exactly this row's state; keeping a completed-run record alongside that verdict is what check_verdict_consistency flags.",
  "evidence": {
   "log": {
    "run_id": 47993546618,
@@ -39,7 +33,7 @@
   }
  },
  "claimed_by": null,
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "cost": {
   "window": "2026-12 export (windows A+B)",
   "minutes": 8.0,
@@ -76,5 +70,21 @@
   "runs_per_day": 0,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ },
+ "reviewed_by": "hermes-deepseek-flash",
+ "last_completed_run": null,
+ "cancelled_runs": [
+  {
+   "run_id": "47993367631",
+   "at": "2026-12-08T05:19:33Z",
+   "event": "workflow_dispatch",
+   "conclusion": "cancelled"
+  },
+  {
+   "run_id": "47993546618",
+   "at": "2026-12-08T05:20:53Z",
+   "event": "workflow_dispatch",
+   "conclusion": "cancelled"
+  }
+ ]
 }

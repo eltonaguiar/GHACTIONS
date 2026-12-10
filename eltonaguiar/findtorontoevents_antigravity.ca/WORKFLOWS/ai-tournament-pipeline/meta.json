@@ -18,8 +18,8 @@
   "at": "2026-12-08T16:06:04Z",
   "branch": "main"
  },
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
+ "verdict": "BY_DESIGN",
+ "verdict_note": "parallel review: recent runs success || 2026-12-10 RECLASSIFIED GREEN_VERIFIED -> BY_DESIGN: the row was green on a run that did NOTHING. Run 48101686557 (workflow_dispatch, 2026-12-08T16:06:04Z) concluded 'skipped' with a single job 'pipeline' that has ZERO steps (jobs_total_count 1, steps 0). Cause, from the file itself: line 32 gates the job with 'if: ${{ vars.AI_TOURNAMENT_PIPELINE_ENABLED == 'true' }}', and the repository variable is set to AI_TOURNAMENT_PIPELINE_ENABLED='false' (listed via /actions/variables; 7 repo variables). So every scheduled run ('33 12 * * *') - and every manual dispatch - skips by design. A green verdict for a job that cannot execute is the same defect as the three rows fixed earlier today whose files were deleted. Idle cost is zero minutes; the daily cron is harmless, and flipping the variable turns it on with no code change. Not a defect: a feature flag, correctly off.",
  "evidence": {
   "log": {
    "run_id": 48101686557,
@@ -40,7 +40,7 @@
   }
  },
  "claimed_by": null,
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "event_type": "schedule",
  "priority_quadrant": "Q?",
  "workflow_state": "disabled_manually",
@@ -138,5 +138,6 @@
   "runs_per_day": 1,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ },
+ "reviewed_by": "hermes-deepseek-flash"
 }

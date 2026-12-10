@@ -31,11 +31,12 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 403,
-  "BY_DESIGN": 53,
+  "GREEN_VERIFIED": 398,
+  "BY_DESIGN": 54,
+  "RED": 4,
   "SILENT_FAILURE": 2,
   "COST_DEFECT": 1,
-  "RED": 1
+  "NEVER_RAN": 1
  },
  "workflows": [
   {
@@ -498,15 +499,15 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 5,
    "slug": "ai-tournament-pipeline",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "parallel review: recent runs success || 2026-12-10 RECLASSIFIED GREEN_VERIFIED -> BY_DESIGN: the row was green on a run that did NOTHING. Run 48101686557 (workflow_dispatch, 2026-12-08T16:06:04Z) concluded 'skipped' with a single job 'pipeline' that has ZERO steps (jobs_total_count 1, steps 0). Cause, from the file itself: line 32 gates the job with 'if: ${{ vars.AI_TOURNAMENT_PIPELINE_ENABLED == 'true' }}', and the repository variable is set to AI_TOURNAMENT_PIPELINE_ENABLED='false' (listed via /actions/variables; 7 repo variables). So every scheduled run ('33 12 * * *') - and every manual dispatch - skips by design. A green verdict for a job that cannot execute is the same defect as the three rows fixed earlier today whose files were deleted. Idle cost is zero minutes; the daily cron is harmless, and flipping the variable turns it on with no code change. Not a defect: a feature flag, correctly off.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -2503,15 +2504,15 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-08",
+   "reviewed_at": "2026-12-10",
    "shard": 2,
    "slug": "branch-large-file-dup-guard",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "green but 185.2 min/run over 4 runs (741 min, 0.0% fail)",
+   "verdict": "RED",
+   "verdict_note": "green but 185.2 min/run over 4 runs (741 min, 0.0% fail) || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48213939782 (2026-12-09T02:32:39Z, event=workflow_dispatch) concluded FAILURE - its cost note claimed '0.0% fail' over 4 runs while its own last run failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.",
    "workflow_state": "active"
   },
   {
@@ -3739,10 +3740,10 @@
    "event_type": "schedule",
    "file": "crypto-intraday-sim.yml",
    "last_completed_run": {
-    "id": 48412095589,
-    "conclusion": "failure",
-    "at": "2026-12-09T21:56:18Z",
-    "branch": "main"
+    "at": "2026-12-10T10:43:22Z",
+    "run_id": "48527954621",
+    "conclusion": "success",
+    "note_2026_12_10": "corrected from None (failure) - that field lagged the run this row's own note cites as its proof"
    },
    "path": ".github/workflows/crypto-intraday-sim.yml",
    "priority": {
@@ -5565,10 +5566,10 @@
    "event_type": "workflow_dispatch",
    "file": "deploy-php-snapshot.yml",
    "last_completed_run": {
-    "id": 48330703533,
-    "conclusion": "failure",
-    "at": "2026-12-09T14:59:51Z",
-    "branch": "main"
+    "at": "2026-12-09T22:03:40Z",
+    "run_id": "48416044579",
+    "conclusion": "success",
+    "note_2026_12_10": "corrected from None (failure) - that field lagged the run this row's own note cites as its proof"
    },
    "path": ".github/workflows/deploy-php-snapshot.yml",
    "priority": null,
@@ -14141,14 +14142,14 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 7,
    "slug": "quant-auditor-fast-pr",
    "triggers": [
     "pull_request"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "RED",
+   "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265922231 (2026-12-09T08:58:00Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.",
    "workflow_state": "active"
   },
   {
@@ -14220,12 +14221,7 @@
    "crons": 0,
    "event_type": "workflow_dispatch",
    "file": "queue-reaper-selftest.yml",
-   "last_completed_run": {
-    "id": 47993546618,
-    "conclusion": "cancelled",
-    "at": "2026-12-08T05:20:53Z",
-    "branch": "main"
-   },
+   "last_completed_run": null,
    "path": ".github/workflows/queue-reaper-selftest.yml",
    "priority": {
     "quadrant": "Q?",
@@ -14238,14 +14234,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 4,
    "slug": "queue-reaper-selftest",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "NEVER_RAN",
+   "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> NEVER_RAN: the workflow has exactly two runs (47993367631 at 05:19:33Z and 47993546618 at 05:20:53Z on 2026-12-08), BOTH cancelled, both workflow_dispatch, and no successful run in the API's history. Nothing has ever executed to completion, so there is no evidence to be green about. A cancelled dispatch is not a failure - it is an absence. || last_completed_run cleared deliberately: no run of this workflow has ever completed. The two dispatch runs it has are listed in cancelled_runs. NEVER_RAN means 'no completed run in the collected window', which is exactly this row's state; keeping a completed-run record alongside that verdict is what check_verdict_consistency flags.",
    "workflow_state": "active"
   },
   {
@@ -14324,10 +14320,10 @@
    "event_type": "workflow_dispatch",
    "file": "real_2hour_challenge.yml",
    "last_completed_run": {
-    "at": "2026-12-09T03:50:07Z",
-    "branch": "main",
-    "conclusion": "cancelled",
-    "id": 48223425766
+    "at": "2026-11-26T08:27:44Z",
+    "run_id": "45783347665",
+    "conclusion": "success",
+    "note_2026_12_10": "the newer dispatch 48223425766 (2026-12-09T03:46:35Z) was CANCELLED, not failed - supersession, so the last run that actually completed is this one"
    },
    "path": ".github/workflows/real_2hour_challenge.yml",
    "priority": {
@@ -14348,7 +14344,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "parallel review: recent runs success || 2026-12-10 recorded that the most recent dispatch (48223425766, 2026-12-09T03:46:35Z) was cancelled rather than failed, so last_completed_run now points at the last run that completed (45783347665, 2026-11-26T08:27:44Z, success). Verdict unchanged: cancellation is supersession, not a defect, and this corpus does not redden a row for it.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -16883,14 +16879,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 6,
    "slug": "strategy-performance-no-regression",
    "triggers": [
     "pull_request"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "RED",
+   "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265950286 (2026-12-09T08:58:11Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.",
    "workflow_state": "active"
   },
   {

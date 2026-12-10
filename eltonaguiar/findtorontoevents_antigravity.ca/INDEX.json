@@ -10,16 +10,17 @@
   "main": 43
  },
  "verdicts": {
-  "BY_DESIGN": 53,
-  "GREEN_VERIFIED": 403,
+  "BY_DESIGN": 54,
+  "GREEN_VERIFIED": 398,
   "SILENT_FAILURE": 2,
   "COST_DEFECT": 1,
-  "RED": 1
+  "RED": 4,
+  "NEVER_RAN": 1
  },
  "final_states": {
   "COST_ONLY": 1,
-  "ACTIVE_WORK": 77,
-  "STABLE": 344,
+  "ACTIVE_WORK": 75,
+  "STABLE": 346,
   "ONE_OFF_ARCHIVE": 35,
   "DISABLED_FEATURE_RESIDUAL": 3
  },
@@ -524,7 +525,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "BY_DESIGN",
    "claimed_by": null,
    "workflow_state": "disabled_manually",
    "event_type": "schedule",
@@ -539,7 +540,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "id": 48101686557,
     "conclusion": "skipped",
@@ -550,7 +551,7 @@
    "last_verified_run_id": null,
    "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "parallel review: recent runs success || 2026-12-10 RECLASSIFIED GREEN_VERIFIED -> BY_DESIGN: the row was green on a run that did NOTHING. Run 48101686557 (workflow_dispatch, 2026-12-08T16:06:04Z) concluded 'skipped' with a single job 'pipeline' that has ZERO steps (jobs_total_count 1, steps 0). Cause, from the file itself: line 32 gates the job with 'if: ${{ vars.AI_TOURNAMENT_PIPELINE_ENABLED == 'true' }}', and the repository variable is set to AI_TOURNAMENT_PIPELINE_ENABLED='false' (listed via /actions/variables; 7 repo variables). So every scheduled run ('33 12 * * *') - and every manual dispatch - skips by design. A green verdict for a job that cannot execute is the same defect as the three rows fixed earlier today whose files were deleted. Idle cost is zero minutes; the daily cron is harmless, and flipping the variable turns it on with no code change. Not a defect: a feature flag, correctly off."
   },
   {
    "slug": "ai-tournament-price-tracker",
@@ -2664,7 +2665,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -2679,7 +2680,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-08",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "id": 48213939782,
     "conclusion": "failure",
@@ -2688,7 +2689,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "last_completed_run conclusion='failure' (verdict=GREEN_VERIFIED); not STABLE",
+   "feature_disabled_note": "green but 185.2 min/run over 4 runs (741 min, 0.0% fail) || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48213939782 (2026-12-09T02:32:39Z, event=workflow_dispatch) concluded FAILURE - its cost note claimed '0.0% fail' over 4 runs while its own last run failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.",
    "cost": {
     "minutes": 741.0,
     "runs": 4,
@@ -2696,7 +2697,7 @@
     "avg_minutes_per_run": 185.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "green but 185.2 min/run over 4 runs (741 min, 0.0% fail)"
+   "verdict_note": "green but 185.2 min/run over 4 runs (741 min, 0.0% fail) || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48213939782 (2026-12-09T02:32:39Z, event=workflow_dispatch) concluded FAILURE - its cost note claimed '0.0% fail' over 4 runs while its own last run failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again."
   },
   {
    "slug": "breakout-arena",
@@ -4024,14 +4025,14 @@
    },
    "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
-    "id": 48412095589,
-    "conclusion": "failure",
-    "at": "2026-12-09T21:56:18Z",
-    "branch": "main"
+    "at": "2026-12-10T10:43:22Z",
+    "run_id": "48527954621",
+    "conclusion": "success",
+    "note_2026_12_10": "corrected from None (failure) - that field lagged the run this row's own note cites as its proof"
    },
-   "final_state": "ACTIVE_WORK",
+   "final_state": "STABLE",
    "last_verified_run_id": "48441890802",
-   "feature_disabled_note": "last_completed_run conclusion='failure' (verdict=GREEN_VERIFIED); not STABLE",
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 957.0,
     "runs": 377,
@@ -5978,14 +5979,14 @@
    "priority": null,
    "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
-    "id": 48330703533,
-    "conclusion": "failure",
-    "at": "2026-12-09T14:59:51Z",
-    "branch": "main"
+    "at": "2026-12-09T22:03:40Z",
+    "run_id": "48416044579",
+    "conclusion": "success",
+    "note_2026_12_10": "corrected from None (failure) - that field lagged the run this row's own note cites as its proof"
    },
-   "final_state": "ACTIVE_WORK",
+   "final_state": "STABLE",
    "last_verified_run_id": "48416044579",
-   "feature_disabled_note": "last_completed_run conclusion='failure' (verdict=GREEN_VERIFIED); not STABLE",
+   "feature_disabled_note": "",
    "cost": null,
    "verdict_note": "RED was run 48330703533 (2026-12-09T14:59); the workflow has since run successfully at 48416044579 (2026-12-09T22:03). Recovery is NOT reviewed - no log of 48416044579 was read - so this is PROVISIONAL_GREEN, not a fix claim. | 2026-12-10 promoted from PROVISIONAL_GREEN on run 48416044579: completed success 22:03:40Z. The snapshot step names the files it deployed: deployed_snapshot/findstocks2_global/api/picks2.php, .../resolve_picks2.php and deployed_snapshot/live-monitor/api/daily_picks.php. Cited: 'deployed_snapshot/live-monitor/api/daily_picks.php'"
   },
@@ -15144,7 +15145,7 @@
     "pull_request"
    ],
    "crons": 0,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "pull_request",
@@ -15159,7 +15160,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "id": 48265922231,
     "conclusion": "failure",
@@ -15168,7 +15169,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "last_completed_run conclusion='failure' (verdict=GREEN_VERIFIED); not STABLE",
+   "feature_disabled_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265922231 (2026-12-09T08:58:00Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.",
    "cost": {
     "minutes": 22.0,
     "runs": 22,
@@ -15176,7 +15177,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265922231 (2026-12-09T08:58:00Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again."
   },
   {
    "slug": "queue-probe-max",
@@ -15250,7 +15251,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "NEVER_RAN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "workflow_dispatch",
@@ -15265,16 +15266,11 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
-   "last_completed_run": {
-    "id": 47993546618,
-    "conclusion": "cancelled",
-    "at": "2026-12-08T05:20:53Z",
-    "branch": "main"
-   },
+   "reviewed_at": "2026-12-10",
+   "last_completed_run": null,
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "last_completed_run conclusion='cancelled' (verdict=GREEN_VERIFIED); not STABLE",
+   "feature_disabled_note": "last_completed_run conclusion=None (verdict=NEVER_RAN); not STABLE",
    "cost": {
     "minutes": 8.0,
     "runs": 1,
@@ -15282,7 +15278,7 @@
     "avg_minutes_per_run": 8.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> NEVER_RAN: the workflow has exactly two runs (47993367631 at 05:19:33Z and 47993546618 at 05:20:53Z on 2026-12-08), BOTH cancelled, both workflow_dispatch, and no successful run in the API's history. Nothing has ever executed to completion, so there is no evidence to be green about. A cancelled dispatch is not a failure - it is an absence. || last_completed_run cleared deliberately: no run of this workflow has ever completed. The two dispatch runs it has are listed in cancelled_runs. NEVER_RAN means 'no completed run in the collected window', which is exactly this row's state; keeping a completed-run record alongside that verdict is what check_verdict_consistency flags."
   },
   {
    "slug": "quick-guess-ml",
@@ -15385,16 +15381,16 @@
    },
    "reviewed_at": "2026-12-09",
    "last_completed_run": {
-    "at": "2026-12-09T03:50:07Z",
-    "branch": "main",
-    "conclusion": "cancelled",
-    "id": 48223425766
+    "at": "2026-11-26T08:27:44Z",
+    "run_id": "45783347665",
+    "conclusion": "success",
+    "note_2026_12_10": "the newer dispatch 48223425766 (2026-12-09T03:46:35Z) was CANCELLED, not failed - supersession, so the last run that actually completed is this one"
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
    "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "parallel review: recent runs success || 2026-12-10 recorded that the most recent dispatch (48223425766, 2026-12-09T03:46:35Z) was cancelled rather than failed, so last_completed_run now points at the last run that completed (45783347665, 2026-11-26T08:27:44Z, success). Verdict unchanged: cancellation is supersession, not a defect, and this corpus does not redden a row for it."
   },
   {
    "slug": "realtime-challenge",
@@ -18093,7 +18089,7 @@
     "pull_request"
    ],
    "crons": 0,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "pull_request",
@@ -18108,7 +18104,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "id": 48265950286,
     "conclusion": "failure",
@@ -18117,9 +18113,9 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "last_completed_run conclusion='failure' (verdict=GREEN_VERIFIED); not STABLE",
+   "feature_disabled_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265950286 (2026-12-09T08:58:11Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265950286 (2026-12-09T08:58:11Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again."
   },
   {
    "slug": "strategy-tribunal",
