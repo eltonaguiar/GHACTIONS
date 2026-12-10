@@ -12,17 +12,17 @@
  "verdicts": {
   "BY_DESIGN": 39,
   "NEVER_RAN": 7,
-  "GREEN_VERIFIED": 395,
+  "GREEN_VERIFIED": 396,
   "COST_DEFECT": 1,
   "PROVISIONAL_GREEN": 10,
-  "SILENT_FAILURE": 5,
   "MASKED": 2,
+  "SILENT_FAILURE": 4,
   "RED": 1
  },
  "final_states": {
   "COST_ONLY": 1,
-  "ACTIVE_WORK": 84,
-  "STABLE": 337,
+  "ACTIVE_WORK": 83,
+  "STABLE": 338,
   "ONE_OFF_ARCHIVE": 38
  },
  "quadrants": {
@@ -2575,31 +2575,31 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 2.1,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 8,
-    "failure_rate": 0.0,
-    "avg_minutes": 2.1,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48228893278,
-    "conclusion": "success",
     "at": "2026-12-09T04:31:56Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48228893278
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "green on main but inert: 'NO_LIVE_DATA: 27' of 27 entries, all three outcomes 0, elapsed 0.14s (run 48228893278). The two 10:44/09:01 failures are startup failures with 0 jobs on branch fix/forward-trackers-20261209 (conflict markers), not this workflow's defect.",
+   "final_state": "STABLE",
+   "last_verified_run_id": 48228893278,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 17.0,
     "runs": 8,
@@ -2607,7 +2607,7 @@
     "avg_minutes_per_run": 2.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "green on main but inert: 'NO_LIVE_DATA: 27' of 27 entries, all three outcomes 0, elapsed 0.14s (run 48228893278). The two 10:44/09:01 failures are startup failures with 0 jobs on branch fix/forward-trackers-20261209 (conflict markers), not this workflow's defect."
+   "verdict_note": "Was reconciling against a file not in the repo (404) so all 27 rows were NO_LIVE_DATA while green for a week. Fixed in #1901 (fetch served snapshot + assert systems non-empty + strip payload before commit). Verified CI run 48479909707: NO_LIVE_DATA 5/27, snapshot KILL_CONFIRMED 21 / MUTATE_FIRST 1 (stocks_competition live PF 1.41 n=1421)."
   },
   {
    "slug": "bond-agent",

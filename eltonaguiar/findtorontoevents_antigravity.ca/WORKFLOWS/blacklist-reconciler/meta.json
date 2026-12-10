@@ -24,24 +24,49 @@
    "run_id": 47986350015
   },
   "workflow_yml": {
-   "sha256": "124873d98122a5f290cee758674edb37a76dcfae271ebbbc4bdb23ebe61d73cc",
    "bytes": 2696,
-   "git_blob_sha": "f3bf2eca09a63955f6447835a46e7d72103140f5",
    "captured_at": "2026-12-09T16:06:11Z",
+   "git_blob_sha": "f3bf2eca09a63955f6447835a46e7d72103140f5",
+   "sha256": "124873d98122a5f290cee758674edb37a76dcfae271ebbbc4bdb23ebe61d73cc",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "blacklist-reconciler.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48228893278,
-  "conclusion": "success",
   "at": "2026-12-09T04:31:56Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48228893278
+ },
+ "metrics_measured": {
+  "avg_minutes": 2.09,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 3,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "bytes": 9937,
+  "detail": "file exists; only its own writer, its workflow and prose reference it - nothing in audit_trail/, audit_dashboard/ or alpha_engine/ reads it. Its log reports NO_LIVE_DATA 27/27.",
+  "non_writer_readers": 0,
+  "on_main": true,
+  "state": "orphaned",
+  "writes": "audit_dashboard/data/blacklist_reconciliation.json"
  },
  "path": ".github/workflows/blacklist-reconciler.yml",
+ "priority": {
+  "avg_minutes": 2.1,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+  "runs": 8,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 1,
@@ -50,32 +75,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "SILENT_FAILURE",
- "verdict_note": "green on main but inert: 'NO_LIVE_DATA: 27' of 27 entries, all three outcomes 0, elapsed 0.14s (run 48228893278). The two 10:44/09:01 failures are startup failures with 0 jobs on branch fix/forward-trackers-20261209 (conflict markers), not this workflow's defect.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.09,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 8,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.1,
-  "flags": [],
-  "findings": []
- },
- "output_chain": {
-  "writes": "audit_dashboard/data/blacklist_reconciliation.json",
-  "on_main": true,
-  "bytes": 9937,
-  "non_writer_readers": 0,
-  "state": "orphaned",
-  "detail": "file exists; only its own writer, its workflow and prose reference it - nothing in audit_trail/, audit_dashboard/ or alpha_engine/ reads it. Its log reports NO_LIVE_DATA 27/27."
- }
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "Was reconciling against a file not in the repo (404) so all 27 rows were NO_LIVE_DATA while green for a week. Fixed in #1901 (fetch served snapshot + assert systems non-empty + strip payload before commit). Verified CI run 48479909707: NO_LIVE_DATA 5/27, snapshot KILL_CONFIRMED 21 / MUTATE_FIRST 1 (stocks_competition live PF 1.41 n=1421).",
+ "workflow_state": "active"
 }
