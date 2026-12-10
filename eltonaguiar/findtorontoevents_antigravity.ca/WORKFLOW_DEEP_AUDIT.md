@@ -709,3 +709,7 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 ## FALSE-SUCCESS SCAN — batch 6 (15) 2026-12-09
 - 15/15 CLEAN. Caching present: copy-trader-intelligence 6, continuous-improvement-monitor/correlation-monitor/cross-aggregator/crypto-ml-tracker/crypto-ohlcv-refresh 4.
 - Clean: commodities-agent, consensus-outcome-tracker, contested-pick-checker, continuous-improvement-monitor, conviction-picks, copy-trader-forward-test, copy-trader-intelligence, copytrader-tracker, correlation-monitor, cross-aggregator, cross-db-audit, crypto-intraday-sim, crypto-ml-tracker, crypto-ohlcv-refresh, crypto-smart-picks.
+
+## FALSE-SUCCESS SCAN — batch 7 (15) 2026-12-09 — 1 real
+- **daily-stock-refresh (success)**: import step fetches a URL that returns an HTML `<h2>Error 404</h2>` page (also `##[warning]Import returned HTTP 404`) — the stock import silently fails, run is green. FIX: correct the 404 import source URL and treat import failure as loud.
+- Others clean: crypto-test-portfolios, crypto-winner-scan, daily-feed-summary, daily-miracle-scan, daily-picks-snapshot, daily-prices-yf-refresh, daily-scrutiny-engine, daily-top-picks-filter, daily_runs, darwin-evolution, dashboard-pick-trader, data-pipeline-test, db-backup-email, db-freshness-guardian.
