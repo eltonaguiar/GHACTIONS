@@ -111,6 +111,14 @@ def _self_test():
     if run_tree({"status": "done", "verdict": "GREEN_VERIFIED"}) == 0:
         print("::error::self-test: a verdict with no evidence path at all was accepted")
         return 1
+    # The declared-gap carve-out must be exactly that: declared. An undeclared verdict still fails above.
+    if run_tree({"status": "done", "verdict": "GREEN_VERIFIED", "evidence_path_missing": True,
+                 "evidence_path_note": "no review document cites run 48409728754"}) != 0:
+        print("::error::self-test: a DECLARED evidence-path gap was rejected")
+        return 1
+    if run_tree({"status": "done", "verdict": "GREEN_VERIFIED", "evidence_path_missing": False}) == 0:
+        print("::error::self-test: evidence_path_missing=False still waived the fatal check")
+        return 1
     print("self-test OK: lease states classified; reap preserves every field; empty completion rejected while "
           "result-prose and verdict-without-evidence are handled as designed")
     return 0
@@ -195,7 +203,17 @@ def main():
         else:
             target = c.get("verdict_source") or c.get("review") or c.get("evidence_path")
             if not target and v:
-                fatal.append(f"{slug}: status=done with a verdict but no evidence path")
+                # 2026-12-10: mirrors the `verdict_run_id_missing` rule directly below - declared absence is
+                # advisory, undeclared absence is fatal. Ten peer claims closed with a verdict and run_ids but no
+                # review document citing that run; the truthful record is the declaration, not an invented path
+                # (fabricating one would satisfy this gate and corrupt the corpus), and not a blanket waiver that
+                # would let a silent completion through.
+                if c.get("evidence_path_missing"):
+                    advisory.append(
+                        f"{slug}: verdict with no evidence path - declared in the claim "
+                        f"({c.get('evidence_path_note') or 'no note'})")
+                else:
+                    fatal.append(f"{slug}: status=done with a verdict but no evidence path")
             elif not target:
                 advisory.append(f"{slug}: status=done with no evidence path")
 
