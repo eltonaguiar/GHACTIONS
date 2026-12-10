@@ -15,10 +15,10 @@
    "run_id": 45782858761
   },
   "workflow_yml": {
-   "sha256": "14699f3ce27451c863d5b50c8fd52bcdcf8048f7d00ce8b0a4e664343f0469e7",
    "bytes": 13302,
-   "git_blob_sha": "d4d2028914152905bcb56343622fd91073895576",
    "captured_at": "2026-12-09T16:06:11Z",
+   "git_blob_sha": "d4d2028914152905bcb56343622fd91073895576",
+   "sha256": "14699f3ce27451c863d5b50c8fd52bcdcf8048f7d00ce8b0a4e664343f0469e7",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
@@ -31,9 +31,26 @@
   "id": 45782858761
  },
  "last_reviewed_utc": "2026-12-09T12:50:00Z",
+ "metrics_measured": {
+  "avg_minutes": 0.37,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 2,
+  "source": "gha_job_tracker.sqlite3"
+ },
  "path": ".github/workflows/backup-verify.yml",
+ "priority": {
+  "avg_minutes": 0.37,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q?",
+  "reason": "sample too small (n=2 < 5) - not evidence of low value",
+  "runs": 2,
+  "source": "tracker"
+ },
  "priority_quadrant": "Q?",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "reviewed_by": "opencode-gemini-4-neon",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -44,23 +61,6 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "local log 456 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: Backup Restore Verification=success findings: http_404 Only workflow_dispatch runs (no schedule event); finding http_404 is only the retry-exempt-status-codes config echo.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 2,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.37,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q?",
-  "reason": "sample too small (n=2 < 5) - not evidence of low value",
-  "source": "tracker",
-  "runs": 2,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.37,
-  "flags": [],
-  "findings": []
- }
+ "verdict_note": "CLOSED AS TRANSIENT, ROOT-CAUSED (hermes-mercury3, 2026-12-10). Run #15, 2026-12-09T10:47Z: zero-job startup failure. That was not a workflow defect: at SHA 73ce5df93dc496d6691258f564bfec7488729149 on branch fix/forward-trackers-20261209 this file carried UNRESOLVED MERGE-CONFLICT MARKERS (<<<<<<< HEAD / ======= / >>>>>>> origin/main), so GitHub could not parse it - the run is named after the file PATH instead of the workflow name, has 0 jobs, and concludes failure. The same SHA produced the whole storm (34 zero-job runs). Main is clean: this file parses on origin/main with 1 job and 0 conflict markers. Cadence is monthly on the 15th, and no scheduled run has occurred since the storm, so no fresh cron has failed. GUARD CAVEAT: the zero-job guard's 0/300 is NOT the proof - 100 runs span roughly 8 minutes in this repo, so 300 runs covers ~25 minutes and the 12-09 runs sit far outside that window. RESIDUAL RISK (not fixed, needs an owner decision): the branch still exists at that SHA with the markers intact (backup-verify.yml 27, weekly-filter.yml 6), so do not push to it or open a PR from it - any push re-breaks the same workflows.",
+ "workflow_state": "active"
 }

@@ -1,73 +1,73 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "h004-backtest",
- "file": "h004-backtest.yml",
- "path": ".github/workflows/h004-backtest.yml",
  "category": "scheduled",
- "shard": 0,
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 3.0,
+  "failure_pct": 0.0,
+  "minutes": 3.0,
+  "runs": 1,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/h004-backtest/logs/",
+   "run_id": 47764827921
+  },
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/h004-backtest/jobs_47764827921.json",
+   "run_id": 47764827921
+  },
+  "workflow_yml": {
+   "bytes": 5043,
+   "captured_at": "2026-12-09T16:06:11Z",
+   "git_blob_sha": "8c072394e8910ff703c30d9412186e5a962bf97e",
+   "sha256": "abae1bbfafe6fb8313fadb50056434b795654d18b84b0624685a1f88e7e53a6e",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "file": "h004-backtest.yml",
  "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-07T06:36:28Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 47764827921
+ },
+ "metrics_measured": {
+  "avg_minutes": 1.58,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 2,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "path": ".github/workflows/h004-backtest.yml",
+ "priority": {
+  "avg_minutes": 1.58,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q?",
+  "reason": "sample too small (n=2 < 5) - not evidence of low value",
+  "runs": 2,
+  "source": "tracker"
+ },
+ "priority_quadrant": "Q?",
+ "reviewed_at": "2026-12-10",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 0,
+ "slug": "h004-backtest",
  "triggers": [
   "schedule",
   "workflow_dispatch"
  ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 47764827921,
-  "conclusion": "success",
-  "at": "2026-12-07T06:36:28Z",
-  "branch": "main"
- },
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "evidence": {
-  "log": {
-   "run_id": 47764827921,
-   "files": 1,
-   "path": "runs/h004-backtest/logs/"
-  },
-  "run_json": {
-   "run_id": 47764827921,
-   "jobs": 1,
-   "path": "runs/h004-backtest/jobs_47764827921.json"
-  },
-  "workflow_yml": {
-   "sha256": "abae1bbfafe6fb8313fadb50056434b795654d18b84b0624685a1f88e7e53a6e",
-   "bytes": 5043,
-   "git_blob_sha": "8c072394e8910ff703c30d9412186e5a962bf97e",
-   "captured_at": "2026-12-09T16:06:11Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-09",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 3.0,
-  "runs": 1,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 3.0,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q?",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 2,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.58,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q?",
-  "reason": "sample too small (n=2 < 5) - not evidence of low value",
-  "source": "tracker",
-  "runs": 2,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.58,
-  "flags": [],
-  "findings": []
- }
+ "verdict_note": "CLOSED AS TRANSIENT, ROOT-CAUSED (hermes-mercury3, 2026-12-10). Run #34, 2026-12-09T10:45Z: zero-job startup failure. That was not a workflow defect: at SHA 73ce5df93dc496d6691258f564bfec7488729149 on branch fix/forward-trackers-20261209 this file carried UNRESOLVED MERGE-CONFLICT MARKERS (<<<<<<< HEAD / ======= / >>>>>>> origin/main), so GitHub could not parse it - the run is named after the file PATH instead of the workflow name, has 0 jobs, and concludes failure. The same SHA produced the whole storm (34 zero-job runs). Main is clean: this file parses on origin/main with 1 job and 0 conflict markers. Cadence is Mondays 06:09Z, and no scheduled run has occurred since the storm, so no fresh cron has failed. GUARD CAVEAT: the zero-job guard's 0/300 is NOT the proof - 100 runs span roughly 8 minutes in this repo, so 300 runs covers ~25 minutes and the 12-09 runs sit far outside that window. RESIDUAL RISK (not fixed, needs an owner decision): the branch still exists at that SHA with the markers intact (backup-verify.yml 27, weekly-filter.yml 6), so do not push to it or open a PR from it - any push re-breaks the same workflows.",
+ "workflow_state": "active"
 }
