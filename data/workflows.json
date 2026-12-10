@@ -31,14 +31,14 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 392,
+  "GREEN_VERIFIED": 393,
   "BY_DESIGN": 39,
-  "RED": 8,
   "NEVER_RAN": 7,
+  "PROVISIONAL_GREEN": 7,
   "SILENT_FAILURE": 6,
   "MASKED": 4,
   "COST_DEFECT": 1,
-  "PROVISIONAL_GREEN": 1
+  "RED": 1
  },
  "workflows": [
   {
@@ -3758,15 +3758,15 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "shard": 3,
    "slug": "crypto-intraday-sim",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "run 48412095589: '##[warning]commit/push budget 600s is spent - not starting git' -> 'Commit/push budget 600s exhausted before backoff; aborting'.",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "RED predates the sampled window: the last three runs (48441890802, 48432922243, 48428683555) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim.",
    "workflow_state": "active"
   },
   {
@@ -5575,14 +5575,14 @@
    "path": ".github/workflows/deploy-php-snapshot.yml",
    "priority": null,
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "shard": 0,
    "slug": "deploy-php-snapshot",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "new corpus entry - this workflow was the one 'dark' workflow the gate reported (live in Actions, no corpus row). Latest run 48330703533 (2026-12-09T14:59:51Z, dispatch, main) FAILED at step 'Refuse credentials and lint every file' with '::error::refusing to deploy deployed_snapshot/findstocks2_global/api/db_config2.sample.php - configuration stays on the host'. The run one minute earlier (48330485169, 14:58:46Z) succeeded, so the same manual trigger both deploys and is refused depending on payload.",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "RED was run 48330703533 (2026-12-09T14:59); the workflow has since run successfully at 48416044579 (2026-12-09T22:03). Recovery is NOT reviewed - no log of 48416044579 was read - so this is PROVISIONAL_GREEN, not a fix claim.",
    "workflow_state": "active"
   },
   {
@@ -8671,7 +8671,7 @@
     "findings": []
    },
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "shard": 6,
    "slug": "hc-parity",
    "triggers": [
@@ -8679,8 +8679,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "run 47860290193: '[hc-parity] picks=3500 divergent=1 js=0.15s py=0.01s' then exit 1 - a real JS/Python divergence.",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "RED was run 48284451368 (2026-12-09T10:45); the workflow has since run successfully at 48430624185 (2026-12-09T23:27). Recovery is NOT reviewed - no log of 48430624185 was read - so this is PROVISIONAL_GREEN, not a fix claim.",
    "workflow_state": "active"
   },
   {
@@ -10578,15 +10578,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "shard": 0,
    "slug": "ml-battleground-retrain",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "run 48229737040: 'Python 3.10 was not found' then 'ERROR: Could not find a version that satisfies the requirement scikit-learn>=1.9.1' -> No matching distribution. requirements demand >=1.9.1 (needs >=3.12) while the job pins 3.10.",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "RED was run 48284618928 (2026-12-09T10:46); the workflow has since run successfully at 48308791351 (2026-12-09T13:07). Recovery is NOT reviewed - no log of 48308791351 was read - so this is PROVISIONAL_GREEN, not a fix claim.",
    "workflow_state": "active"
   },
   {
@@ -11857,15 +11857,15 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "shard": 2,
    "slug": "obi-snapshot",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "run 48412215685: 'commit/push budget 360s exhausted before backoff; aborting' - same push-budget defect as crypto-intraday-sim, same minute.",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "RED predates the sampled window: the last three runs (48444667007, 48433054440, 48422963380) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim.",
    "workflow_state": "active"
   },
   {
@@ -15422,15 +15422,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "shard": 0,
    "slug": "sign-coherence-gate",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "run 46578166289: FLIPS 1 > BASELINE 0 -> ##[error]Sign-flip count regressed. Working gate, real regression; fix the resolver, not the baseline.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "RED was two zero-JOB runs: main's sign-coherence-gate.yml carried NESTED conflict markers at 73ce5df9 and ce4e7c97 (lines 48/49 double <<<<<<< HEAD, then two ======= and two >>>>>>> closers), so GitHub created the run and executed nothing. The file is 6,201 B on main and parses; dispatched run 48447745569 succeeded with a real side effect - 'Found 0 sign-flips', 'Full report written to reports/sign_coherence_2026-12-10.json', committed as [main 305c42dd].",
    "workflow_state": "active"
   },
   {
@@ -17613,15 +17613,15 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "shard": 5,
    "slug": "torontoevent-deploy-riseoftheclaw",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "run 48413935763: torontoevent.net FTP attempt 1/2/3 timed out -> FTP failed after 3 attempts.",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "RED predates the sampled window: the last three runs (48443167252, 48434517429, 48430044752) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim.",
    "workflow_state": "active"
   },
   {

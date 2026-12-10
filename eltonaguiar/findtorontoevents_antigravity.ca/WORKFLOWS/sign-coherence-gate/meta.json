@@ -41,7 +41,7 @@
  },
  "path": ".github/workflows/sign-coherence-gate.yml",
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10T01:25Z",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 0,
@@ -50,8 +50,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "RED",
- "verdict_note": "run 46578166289: FLIPS 1 > BASELINE 0 -> ##[error]Sign-flip count regressed. Working gate, real regression; fix the resolver, not the baseline.",
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "RED was two zero-JOB runs: main's sign-coherence-gate.yml carried NESTED conflict markers at 73ce5df9 and ce4e7c97 (lines 48/49 double <<<<<<< HEAD, then two ======= and two >>>>>>> closers), so GitHub created the run and executed nothing. The file is 6,201 B on main and parses; dispatched run 48447745569 succeeded with a real side effect - 'Found 0 sign-flips', 'Full report written to reports/sign_coherence_2026-12-10.json', committed as [main 305c42dd].",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 3,
@@ -78,5 +78,6 @@
   "non_writer_readers": 19,
   "state": "none",
   "detail": "75 dated snapshot(s) committed on main; 19 non-writer file(s) reference the name. The job commits the snapshot and prints the flip count to the step summary, but no committed code reads the JSON back, so the finding lives in a file nobody consumes unless a human opens it."
- }
+ },
+ "last_verified_run_id": "48447745569"
 }

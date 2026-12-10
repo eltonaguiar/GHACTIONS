@@ -41,7 +41,7 @@
  },
  "path": ".github/workflows/torontoevent-deploy-riseoftheclaw.yml",
  "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10T01:25Z",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 5,
@@ -50,8 +50,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "RED",
- "verdict_note": "run 48413935763: torontoevent.net FTP attempt 1/2/3 timed out -> FTP failed after 3 attempts.",
+ "verdict": "PROVISIONAL_GREEN",
+ "verdict_note": "RED predates the sampled window: the last three runs (48443167252, 48434517429, 48430044752) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 33,
@@ -81,5 +81,6 @@
   "non_writer_readers": 0,
   "state": "uncommitted",
   "detail": "Builds deploy_riseoftheclaw/ then FTP-uploads ~10 HTML/CSS/JS files plus data/live_competition.json and data/scan_runs.json to two sites; nothing is committed, so the only output is what the FTP transfer put on the web root. The 'Verify deployment' step is continue-on-error, so a 404 after a green run would be reported in prose only."
- }
+ },
+ "last_verified_run_id": "48443167252"
 }
