@@ -24,24 +24,51 @@
    "run_id": 48168954926
   },
   "workflow_yml": {
-   "sha256": "1f48d0198396784604c0c0321f6df7f54b43de785a931cdcb7c3394f2675ad34",
    "bytes": 5135,
-   "git_blob_sha": "e08fe5299450552b5251fe6c183ac652acb073c3",
    "captured_at": "2026-12-09T16:06:11Z",
+   "git_blob_sha": "e08fe5299450552b5251fe6c183ac652acb073c3",
+   "sha256": "1f48d0198396784604c0c0321f6df7f54b43de785a931cdcb7c3394f2675ad34",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "multi-asset-scanner.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48412998720,
-  "conclusion": "success",
   "at": "2026-12-09T21:49:13Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48412998720
+ },
+ "last_verified_run_id": "48454058935",
+ "metrics_measured": {
+  "avg_minutes": 2.27,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 29,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "bytes": 106897,
+  "detail": "107 KB of active picks read by 117 files - the most-read artifact in this corpus. Masked step: 'Build variation portfolios' raised TypeError (float() on None) and the run still concluded success, so the picks publish while the variation layer silently produces nothing.",
+  "non_writer_readers": 117,
+  "on_main": true,
+  "state": "none",
+  "writes": "alpha_engine/data/active_picks.json"
  },
  "path": ".github/workflows/multi-asset-scanner.yml",
+ "priority": {
+  "avg_minutes": 2.6,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q2",
+  "reason": "failure 0.0% < 10.0% but runs 395 >= 192 (p75 of source)",
+  "runs": 395,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10T02:10Z",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 5,
@@ -50,32 +77,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "MASKED",
- "verdict_note": "run 48401610974 (schedule, head 691b271a) concluded success while step 8 'Build variation portfolios' raised TypeError: float() argument ... not 'NoneType' at copy_trader_intel/variation_portfolio_builder.py:187 (dict.get default does not apply to a present-but-None key) and logged ##[error]Process completed with exit code 1. All six steps are continue-on-error:true and no aggregate step can fail, so the run is green and the commit step pushed partial output. Code fix carded as kanban t_8f5d7bf5. Supersedes GREEN_VERIFIED.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 29,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.27,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 395 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 395,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.6,
-  "flags": [],
-  "findings": []
- },
- "output_chain": {
-  "writes": "alpha_engine/data/active_picks.json",
-  "on_main": true,
-  "bytes": 106897,
-  "non_writer_readers": 117,
-  "state": "none",
-  "detail": "107 KB of active picks read by 117 files - the most-read artifact in this corpus. Masked step: 'Build variation portfolios' raised TypeError (float() on None) and the run still concluded success, so the picks publish while the variation layer silently produces nothing."
- }
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "MASKED was wrong on the mechanism: every scan step uses continue-on-error, but step 6 reads steps.<id>.outcome (pre-mask) and fails the job naming the failed steps - proven by runs 48451988614 and 48448383876, whose only failed step is 'Fail if any scanner step failed' with '::error::multi-asset scan steps failed: portfolio'. That is the correct pattern, not a mask. The underlying defect was real and is fixed: variation_portfolio_builder.py:176 compared a stored None confidence to 1 (dict.get returns the stored None when the key exists), killing the run while building the FIRST variant so no portfolio was produced - PR #1862 (c80957b8). The push loop also fell through: five failed safe_push.sh attempts ended on 'sleep', status 0, step green with nothing committed - PR #1861 (bcb14c95), negative-tested (old loop rc 0, new rc 1). VERIFIED post-merge on run 48454058935 (main, bcb14c95): all 15 steps success including 'Commit and push changes', step 3 built conservative=27, moderate=46, aggressive=48, scalper=105, swing=18 from 115 picks.",
+ "workflow_state": "active"
 }
