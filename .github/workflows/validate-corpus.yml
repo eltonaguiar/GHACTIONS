@@ -203,7 +203,11 @@ jobs:
         # the file carried nested conflict markers at those commits. 'gh run view --log-failed' printed nothing: a run
         # with no jobs has no job logs, so log-based review cannot see this class. This asserts every stored snapshot
         # parses and names every stored run that never started.
+        # PyYAML is not in the runner's default interpreter: the first run of this step failed with
+        # 'self-test needs PyYAML'. Installing it here keeps the gate self-contained instead of depending on a
+        # package another step might stop installing.
         run: |
+          python3 -m pip install --quiet --disable-pip-version-check pyyaml
           python3 tools/check_workflow_runnability.py --self-test
           python3 tools/check_workflow_runnability.py --check
       - name: Case-collision gate (+ self-test)
