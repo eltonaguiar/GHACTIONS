@@ -727,3 +727,9 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 ## FALSE-SUCCESS SCAN — batch 10 (15) 2026-12-09
 - 15/15 CLEAN. forward-ledger-sync & forward-observations-ingest hits are timestamped COMMENT lines (# installed it... / # ...404...) = benign.
 - Clean: forex-agent, forex-smart-picks, forward-benchmark-ledger, forward-ledger-sync, forward-observations-ingest, forward-signal-scanner, forward-test-new-strategies, forward-tracking-v2, forward_test, fred-macro-refresh, funding-rate-collector, futures-agent, fx-cost-overlap, gainer-predictor, gate-config-emit.
+
+## FALSE-SUCCESS SCAN — batch 11 (15) 2026-12-09
+- genome-daily-pipeline: FAIL = known FTP 530 (not new).
+- gha-failure-digest: success but `##[error]Commit/push budget 360s exhausted before backoff; aborting` — known push-contention family (retry budget).
+- h004-backtest: Yahoo quoteSummary 404 (known handled).
+- Clean: genome-evolution, gha-health-audit, gha-quality-framework, gha-queue-audit, gha-stale-workflows-audit, gha-summary-report, gha-workflow-audit, gha-workflow-census, ghcopilot-paper-monitor, goldmine-tracker, growth-stock-screener-daily, h103-forward-logger.
