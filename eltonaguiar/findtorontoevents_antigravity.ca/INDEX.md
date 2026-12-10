@@ -40,7 +40,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `quan-engine-live` | 6 | 1,182 | 95 | 48413102663 | STABLE | 48413102663 | - |
 | GREEN_VERIFIED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 48400356126 | STABLE | 48400356126 | - |
 | GREEN_VERIFIED | Q3 | schedule | `self_optimizing_trading` | 7 | 176 | 50 | 48396320805 | STABLE | 48396320805 | - |
-| GREEN_VERIFIED | Q3 | schedule | `gha-quality-framework` | 5 | 56 | 38 | 48372725131 | STABLE | 48442089579 | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q3 | schedule | `gha-quality-framework` | 5 | 56 | 38 | 48615602056 | STABLE | 48442089579 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q2 | schedule | `db-freshness-guardian` | 6 | 322 | 36 | 48406752111 | STABLE | 48406752111 | - |
 | GREEN_VERIFIED | Q3 | schedule | `gha-health-audit` | 5 | 160 | 32 | 48400552868 | STABLE | 48400552868 | - |
 | GREEN_VERIFIED | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | - | STABLE | 48441890802 | hermes-deepseek-flash |
@@ -49,12 +49,12 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q3 | schedule | `eq-forward-tracker` | 5 | 37 | 16 | 48239044536 | STABLE | 48239044536 | - |
 | GREEN_VERIFIED | Q2 | schedule | `coinglass-scanner` | 2 | 674 | 14 | 48410996610 | STABLE | 48410996610 | - |
 | GREEN_VERIFIED | Q3 | schedule | `full-site-js-errors` | 5 | 74 | 12 | 48179939846 | STABLE | 48179939846 | - |
-| GREEN_VERIFIED | Q3 | schedule | `money-ready-snapshot` | 7 | 55 | 11 | 48248370872 | STABLE | 48248370872 | - |
+| GREEN_VERIFIED | Q3 | schedule | `money-ready-snapshot` | 7 | 55 | 11 | 48492164860 | STABLE | 48492164860 | - |
 | GREEN_VERIFIED | Q3 | schedule | `model-picks-emission` | 5 | 31 | 10 | 48204853860 | STABLE | 48204853860 | - |
 | GREEN_VERIFIED | Q2 | schedule | `master-automation-scheduler` | 1 | 275 | 9 | 48407582534 | STABLE | 48407582534 | - |
 | GREEN_VERIFIED | Q2 | schedule | `secret-scan` | 0 | 1,627 | 6 | 48264812672 | STABLE | 48264812672 | - |
-| GREEN_VERIFIED | Q4 | schedule | `gha-skipped-run-gate` | 3 | 64 | 6 | 48398146989 | STABLE | 48398146989 | - |
-| GREEN_VERIFIED | Q3 | schedule | `hc-parity` | 6 | 6 | 4 | 48276057930 | STABLE | 48430624185 | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q4 | schedule | `gha-skipped-run-gate` | 3 | 64 | 6 | 48662713232 | STABLE | 48662713232 | - |
+| GREEN_VERIFIED | Q3 | schedule | `hc-parity` | 6 | 6 | 4 | 48430624185 | STABLE | 48430624185 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q3 | schedule | `etf-forward-tracker` | 2 | 8 | 3 | 48238645740 | STABLE | 48238645740 | - |
 | GREEN_VERIFIED | Q2 | schedule | `guard-bare-git-add` | 3 | 255 | 2 | 48412333896 | STABLE | 48618143716 | - |
 | GREEN_VERIFIED | Q? | schedule | `gha-job-census` | 7 | 2 | 1 | 48371965151 | STABLE | 48371965151 | - |
