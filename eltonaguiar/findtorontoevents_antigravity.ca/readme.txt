@@ -3,7 +3,7 @@ Repo under review : https://github.com/eltonaguiar/findtorontoevents_antigravity
 Corpus repo       : https://github.com/eltonaguiar/GHACTIONS
 Design            : DESIGN.md (read this first)
 Index             : INDEX.md (human) / INDEX.json (machine)
-Captured          : 2026-12-10T12:32:25Z at head 3f96f5254f
+Captured          : 2026-12-10T12:34:28Z at head 9faf4d0bb7
 Workflows         : 460 (339 scheduled, 43 main, 48 dispatch, 30 residue)
 
 WHAT THIS FOLDER IS
@@ -38,6 +38,6 @@ RULES THAT ARE NOT NEGOTIABLE
 * One collector per cycle owns the API quota; everyone else reads these artifacts.
 * latest/ holds exactly one completed run; the previous one goes to older/ (compressed).
 
-Current coverage: 406 GREEN_VERIFIED, 50 BY_DESIGN, 2 SILENT_FAILURE, 1 RED, 1 COST_DEFECT.
+Current coverage: 403 GREEN_VERIFIED, 53 BY_DESIGN, 2 SILENT_FAILURE, 1 RED, 1 COST_DEFECT.
 See _state/coverage.json - the corpus is done when every RED/SILENT_FAILURE has a fix PR
 or an accepted-risk note.

@@ -145,6 +145,12 @@ def main():
             candidate = os.path.join(src, f) if f else None
             if not candidate or not os.path.exists(candidate):
                 missing += 1
+                # 2026-12-10: a row can outlive its file. Three rows (discord-heartbeat, discord-token-selftest,
+                # kimi-fetch-movies) were GREEN_VERIFIED for workflow files that no longer exist on main - the same
+                # shape as battle_test, whose .yml was retired. Name them instead of only counting them.
+                if (meta.get("verdict") or "").startswith(("GREEN", "PROVISIONAL")):
+                    print(f"::warning::{slug}: verdict {meta.get('verdict')} but {(meta.get('file') or 'its file')} "
+                          f"is not on main - a green row for a workflow that cannot run")
                 continue
             new = open(candidate, "rb").read()
             old = open(yp, "rb").read() if os.path.exists(yp) else b""

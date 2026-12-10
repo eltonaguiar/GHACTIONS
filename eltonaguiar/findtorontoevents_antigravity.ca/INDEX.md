@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: BY_DESIGN=50, COST_DEFECT=1, GREEN_VERIFIED=406, RED=1, SILENT_FAILURE=2
+Verdicts: BY_DESIGN=53, COST_DEFECT=1, GREEN_VERIFIED=403, RED=1, SILENT_FAILURE=2
 
 Final states: ACTIVE_WORK=77, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=344 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -26,6 +26,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48301182003 | COST_ONLY | - | - |
 | BY_DESIGN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q4 | schedule | `discord-bot` | 7 | 11,338 | 0 | 48197059481 | ONE_OFF_ARCHIVE | - | - |
+| BY_DESIGN | Q4 | schedule | `discord-heartbeat` | 7 | 48 | 0 | 48197398222 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q4 | schedule | `discord_status` | 7 | 191 | 0 | 48199479468 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |
 | BY_DESIGN | Q2 | schedule | `tv-paper-tpsl-watchdog` | 2 | 701 | 0 | 48407454296 | STABLE | 48407454296 | - |
@@ -141,7 +142,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `deploy-battleground-ftp` | 2 | 265 | 0 | 48405777657 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-findcryptopairs-ftp` | 0 | 433 | 0 | 48374344937 | STABLE | 48374344937 | - |
 | GREEN_VERIFIED | Q4 | schedule | `deploy-vetted-picks` | 7 | 175 | 0 | 48402059801 | STABLE | 48402059801 | - |
-| GREEN_VERIFIED | Q4 | schedule | `discord-heartbeat` | 7 | 48 | 0 | 48197398222 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q4 | schedule | `dna-mutation-cycle` | 1 | 8 | 0 | 48308784730 | STABLE | 48308784730 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dna_strategy_pipeline` | 6 | 583 | 0 | 48398874112 | STABLE | 48398874112 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dxy-state-update` | 5 | 13 | 0 | 48317849038 | ACTIVE_WORK | - | - |
@@ -416,7 +416,9 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | workflow_call | `_schedule-fields` | 5 | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `battleground-mass-backtest` | 4 | - | - | 45782875832 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `battleground-mass-backtest-part2` | 1 | - | - | 45782869582 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `discord-token-selftest` | 4 | 1 | 0 | 48072962653 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_call | `gha-scan-job` | 0 | - | - | 48266407905 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `kimi-fetch-movies` | 4 | - | - | 45777044885 | STABLE | 45777044885 | - |
 | BY_DESIGN | Q? | workflow_dispatch | `ops-ftp-docroot-test` | 6 | - | - | 45883005741 | DISABLED_FEATURE_RESIDUAL | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `ops-ftp-names` | 6 | - | - | 45883908583 | DISABLED_FEATURE_RESIDUAL | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `ops-ftp-php-test` | 6 | - | - | 45883470956 | DISABLED_FEATURE_RESIDUAL | - | - |
@@ -434,11 +436,9 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movieshows2` | 4 | - | - | 45780040964 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movieshows3-hotfix` | 5 | - | - | 45777640745 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-php-snapshot` | 0 | - | - | 48330703533 | ACTIVE_WORK | 48416044579 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `discord-token-selftest` | 4 | 1 | 0 | 48072962653 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fast-stocks-competition` | 2 | - | - | 45875933546 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fetch-movies` | 0 | - | - | 45777474930 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fix-ghost-cards` | 2 | - | - | 45783171827 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `kimi-fetch-movies` | 4 | - | - | 45777044885 | STABLE | 45777044885 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `mysql_dedup_fix` | 4 | - | - | 45783239438 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-docroot-probe` | 4 | - | - | 45793728964 | ONE_OFF_ARCHIVE | 45793728964 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-locate` | 0 | - | - | 45795145735 | ONE_OFF_ARCHIVE | 45795145735 | - |
