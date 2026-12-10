@@ -24,25 +24,50 @@
    "run_id": 48157445404
   },
   "workflow_yml": {
-   "sha256": "0b6f08d0e71417142d01e1acffda2ad1853de52d37515af53174fe153af0da73",
    "bytes": 14236,
-   "git_blob_sha": "54600bd4f96037f2e705891c5c8cb74c1537598e",
    "captured_at": "2026-12-09T16:06:12Z",
+   "git_blob_sha": "54600bd4f96037f2e705891c5c8cb74c1537598e",
+   "sha256": "0b6f08d0e71417142d01e1acffda2ad1853de52d37515af53174fe153af0da73",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "worldclass-pipeline.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48401342749,
-  "conclusion": "success",
   "at": "2026-12-09T20:53:55Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48401342749
  },
  "last_reviewed_utc": "2026-12-09T12:50:00Z",
+ "metrics_measured": {
+  "avg_minutes": 6.97,
+  "failure_rate": 25.0,
+  "failures": 2,
+  "runs": 8,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "bytes": 0,
+  "detail": "'[utils] ERROR: POST ingest_regime: Error - Missing market data' masked under continue-on-error while 'Macro data saved to API successfully' covers a different payload; no repo output.",
+  "non_writer_readers": 0,
+  "on_main": false,
+  "state": "partial-api",
+  "writes": "API POST (macro regime) + local regime file"
+ },
  "path": ".github/workflows/worldclass-pipeline.yml",
+ "priority": {
+  "avg_minutes": 11.8,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 11 < 192 (p75 of source)",
+  "runs": 11,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "reviewed_by": "opencode-gemini-4-neon",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -53,31 +78,6 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "re-read 48157445404 (2026-12-08T20:45Z on main): logs '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data' while concluding success, under continue-on-error:8. The macro POST succeeds later, so the run has one working side effect and one failed one. Earlier note claiming module_not_found x7 does not reproduce (0 hits). branch=main, not the 0-job branch run.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 8,
-  "failures": 2,
-  "failure_rate": 25.0,
-  "avg_minutes": 6.97,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 11 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 11,
-  "failure_rate": 0.0,
-  "avg_minutes": 11.8,
-  "flags": [],
-  "findings": []
- },
- "output_chain": {
-  "writes": "API POST (macro regime) + local regime file",
-  "on_main": false,
-  "bytes": 0,
-  "non_writer_readers": 0,
-  "state": "partial-api",
-  "detail": "'[utils] ERROR: POST ingest_regime: Error - Missing market data' masked under continue-on-error while 'Macro data saved to API successfully' covers a different payload; no repo output."
- }
+ "verdict_note": "SILENT_FAILURE stands. Run 48401342749 (2026-12-09T20:45Z, success) has five runtime failures. FIXED since: portfolio_optimizer and transfer_entropy ('Adj Close', #1903/#1905) and regime_detector (float() on a Series from yfinance MultiIndex, #1921). REMAINING, all credential/environment: MySQL 1045 for 'ejaguiar1_stocks'@'172.190.109.211' (host-scoped grant, #1917), FRED 400 across T10Y2Y/UNRATE/VIXCLS/FEDFUNDS/DGS10 (key present but rejected - fred_macro.py logs a different 'not set - skipping' message when the key is absent, so this is an expired/invalid FRED_API_KEY), and 'POST ingest_regime: Missing market data'.",
+ "workflow_state": "active"
 }

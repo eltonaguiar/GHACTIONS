@@ -12,11 +12,12 @@
  "verdicts": {
   "BY_DESIGN": 39,
   "NEVER_RAN": 7,
-  "GREEN_VERIFIED": 397,
+  "GREEN_VERIFIED": 396,
   "SILENT_FAILURE": 5,
   "COST_DEFECT": 1,
   "PROVISIONAL_GREEN": 10,
-  "RED": 1
+  "RED": 1,
+  "ACTION_REQUIRED": 1
  },
  "final_states": {
   "COST_ONLY": 1,
@@ -13021,7 +13022,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "ACTION_REQUIRED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "workflow_dispatch",
@@ -13044,7 +13045,7 @@
      }
     ]
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "id": 45883908583,
     "conclusion": "success",
@@ -13052,10 +13053,10 @@
     "branch": "main"
    },
    "final_state": "ONE_OFF_ARCHIVE",
-   "last_verified_run_id": 45883908583,
-   "feature_disabled_note": "",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "last_completed_run conclusion='success' (verdict=ACTION_REQUIRED); not STABLE",
    "cost": null,
-   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: read-only filename probe, last run 2026-11-26T19:28Z, no cost row. Inert."
+   "verdict_note": "Dispatch-only production PHP upload/delete probe, not read-only; unchecked errors and cleanup, fixed credential-bearing temporary scripts, and disabled TLS verification. See 2026-12-10 review."
   },
   {
    "slug": "ops-ftp-php-test",
@@ -20381,25 +20382,25 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 11.8,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 11 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 11,
-    "failure_rate": 0.0,
-    "avg_minutes": 11.8,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48401342749,
-    "conclusion": "success",
     "at": "2026-12-09T20:53:55Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48401342749
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "re-read 48157445404 (2026-12-08T20:45Z on main): logs '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data' while concluding success, under continue-on-error:8. The macro POST succeeds later, so the run has one working side effect and one failed one. Earlier note claiming module_not_found x7 does not reproduce (0 hits). branch=main, not the 0-job branch run.",
+   "feature_disabled_note": "SILENT_FAILURE stands. Run 48401342749 (2026-12-09T20:45Z, success) has five runtime failures. FIXED since: portfolio_optimizer and transfer_entropy ('Adj Close', #1903/#1905) and regime_detector (float() on a Series from yfinance MultiIndex, #1921). REMAINING, all credential/environment: MySQL 1045 for 'ejaguiar1_stocks'@'172.190.109.211' (host-scoped grant, #1917), FRED 400 across T10Y2Y/UNRATE/VIXCLS/FEDFUNDS/DGS10 (key present but rejected - fred_macro.py logs a different 'not set - skipping' message when the key is absent, so this is an expired/invalid FRED_API_KEY), and 'POST ingest_regime: Missing market data'.",
    "cost": {
     "minutes": 130.0,
     "runs": 11,
@@ -20407,7 +20408,7 @@
     "avg_minutes_per_run": 11.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-read 48157445404 (2026-12-08T20:45Z on main): logs '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data' while concluding success, under continue-on-error:8. The macro POST succeeds later, so the run has one working side effect and one failed one. Earlier note claiming module_not_found x7 does not reproduce (0 hits). branch=main, not the 0-job branch run."
+   "verdict_note": "SILENT_FAILURE stands. Run 48401342749 (2026-12-09T20:45Z, success) has five runtime failures. FIXED since: portfolio_optimizer and transfer_entropy ('Adj Close', #1903/#1905) and regime_detector (float() on a Series from yfinance MultiIndex, #1921). REMAINING, all credential/environment: MySQL 1045 for 'ejaguiar1_stocks'@'172.190.109.211' (host-scoped grant, #1917), FRED 400 across T10Y2Y/UNRATE/VIXCLS/FEDFUNDS/DGS10 (key present but rejected - fred_macro.py logs a different 'not set - skipping' message when the key is absent, so this is an expired/invalid FRED_API_KEY), and 'POST ingest_regime: Missing market data'."
   },
   {
    "slug": "wsl-runner-manager",
