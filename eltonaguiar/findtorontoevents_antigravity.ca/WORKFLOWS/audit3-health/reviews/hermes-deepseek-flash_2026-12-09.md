@@ -1,9 +1,12 @@
 # Review: audit3-health
-**Verdict: GREEN_VERIFIED** · Run id **48361691696** (#49, schedule, 2026-12-09T17:26Z)
-## What I checked (log pulled: yes, 34,821 chars)
-- **Product**: `denial rows: 3910 | first 2026-11-19T21:04:52Z | last 2026-12-09T17:11:12Z` - a real corpus with a time window, plus a live finding: `P0 E13: Stamp gate inputs at issue time (at_issue_* present on 215/3500 rows)` i.e. 6% coverage.
-- **Performance**: 0.6 min, attempt 1.
-- **Caching**: no pip installs at all, so caching is N/A. Correct not to cache.
-- **Skipped runs**: 20/20 success in the last 20 schedule runs.
-## Note
-The workflow is producing a health report that itself reports a 6% instrumentation gap (215/3500 rows stamped). That is the product working; the gap is upstream.
+
+**Verdict: INSUFFICIENT_EVIDENCE** · Run **48480004223** (conclusion success), 34,691 chars of log read.
+
+Deciding evidence: `(no step output; log ends at runner teardown)`
+
+0 commits, 0 step output. The `::error title=audit3-health::ledger unreadable` string is the guard's source. Nothing in this log says the health check produced anything.
+
+## Why this replaced a badge-based verdict
+The sheet carried `parallel review: recent runs success` for this row - a statement about the run conclusion, not about the
+product. Reading the log is what separates the three cases that look identical on the badge: honest zero, silent no-op,
+and no output at all.
