@@ -34,6 +34,13 @@ jobs:
           update-environment: true
           python-version: '3.11'
 
+      - name: Cache pip wheels
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-${{ hashFiles('**/requirements*.txt') }}-wheel-v1
+          restore-keys: |
+            pip-${{ runner.os }}-
       - name: Install dependencies
         run: pip install requests
 
@@ -106,8 +113,8 @@ jobs:
           fi
 
       - name: Notify sandbox on failure
-        if: failure()
+        if: ${{ vars.DISCORD_ENABLED == 'true' && failure() }}
         env:
-          DISCORD_WEBHOOK_SANDBOX: ${{ secrets.DISCORD_WEBHOOK_SANDBOX }}
+          DISCORD_WEBHOOK_SANDBOX: ${{ vars.DISCORD_ENABLED == 'true' && secrets.DISCORD_WEBHOOK_SANDBOX || '' }}
         run: bash .github/notify-failure.sh "Daily Feed Summary" "$DISCORD_WEBHOOK_SANDBOX" "${{ github.repository }}" "${{ github.run_id }}"
 

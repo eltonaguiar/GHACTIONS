@@ -43,12 +43,19 @@ jobs:
           update-environment: true
           python-version: '3.11'
 
+      - name: Cache pip wheels
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-${{ hashFiles('**/requirements*.txt') }}-wheel-v1
+          restore-keys: |
+            pip-${{ runner.os }}-
       - name: Install dependencies
         run: pip install requests
 
       - name: Run Coinglass DNA Scanner
         env:
-          DISCORD_WEBHOOK_PAPERTRADE: ${{ secrets.DISCORD_WEBHOOK_PAPERTRADE }}
+          DISCORD_WEBHOOK_PAPERTRADE: ${{ vars.DISCORD_ENABLED == 'true' && secrets.DISCORD_WEBHOOK_PAPERTRADE || '' }}
         run: |
           MODE="${{ github.event.inputs.mode || 'full' }}"
           echo "Mode: $MODE"
@@ -65,7 +72,7 @@ jobs:
 
       - name: Portfolio summary (every 2h)
         env:
-          DISCORD_WEBHOOK_PAPERTRADE: ${{ secrets.DISCORD_WEBHOOK_PAPERTRADE }}
+          DISCORD_WEBHOOK_PAPERTRADE: ${{ vars.DISCORD_ENABLED == 'true' && secrets.DISCORD_WEBHOOK_PAPERTRADE || '' }}
         run: |
           HOUR=$(date -u +%-H)
           MINUTE=$(date -u +%-M)

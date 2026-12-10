@@ -124,6 +124,14 @@ def main():
     tmp = tempfile.mkdtemp(prefix="wfclone-")
     try:
         src = override or sparse_clone(os.path.join(tmp, "repo"), git)
+        if override:
+            # 2026-12-10: an override tree is only as fresh as the caller. Measured the failure this guards against:
+            # with WFY_SELFTEST_SRC at a local clone whose origin/main was b00e74c while GitHub main was be5e81d,
+            # --check reported "current 440 | stale 0" - a gate passing vacuously on stale input. Print the sha so
+            # the result is visibly about that tree, not about origin.
+            _sha = _sp.run([git, "-C", src, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()[:12]
+            print(f"::warning::source tree supplied via WFY_SELFTEST_SRC at {_sha} - freshness NOT verified against "
+                  f"origin; re-run without the override to check against a fresh clone")
         same = stale = missing = 0
         refreshed = []
         wdir = os.path.join(a.root, WORKFLOWS)

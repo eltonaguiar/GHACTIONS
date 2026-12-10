@@ -58,6 +58,13 @@ jobs:
           update-environment: true
           python-version: ${{ env.PYTHON_VERSION }}
 
+      - name: Cache pip wheels
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-${{ hashFiles('**/requirements*.txt') }}-wheel-v1
+          restore-keys: |
+            pip-${{ runner.os }}-
       - name: Install dependencies
         run: |
           pip install pandas numpy
@@ -214,8 +221,9 @@ jobs:
           token: ${{ secrets.GH_PAT || github.token }}
 
       - name: Post Discord summary
+        if: ${{ vars.DISCORD_ENABLED == 'true' }}
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ vars.DISCORD_ENABLED == 'true' && secrets.DISCORD_WEBHOOK_URL || '' }}
         run: |
           python << 'PYEOF'
           import os, json, requests

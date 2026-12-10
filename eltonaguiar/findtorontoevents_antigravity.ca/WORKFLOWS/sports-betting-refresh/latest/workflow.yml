@@ -46,10 +46,9 @@ jobs:
 
     steps:
     - name: Check active sports
-      continue-on-error: true
       run: |
         echo "=== Checking active sports ==="
-        RESULT=$(curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/sports_odds.php?action=sports") || true
+        RESULT=$(curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/sports_odds.php?action=sports")
         echo "$RESULT" | python3 -c "
         import sys, json
         try:
@@ -60,12 +59,19 @@ jobs:
                 for s in sports:
                     print(f'  {s.get(\"short_name\",\"?\")} - {s.get(\"title\",\"?\")}')
             else:
-                print(f'Error: {d.get(\"error\",\"unknown\")}')
-        except: print('Parse error')
-        " || echo "Sports: $RESULT"
+                print(f'::error::sports endpoint failed: {d.get(\"error\",\"unknown\")}')
+                sys.exit(1)
+        except Exception as e:
+            print(f'::error::sports endpoint returned unparseable JSON: {e}')
+            sys.exit(1)
+        "
 
     - name: Fetch odds (budget-safe)
-      continue-on-error: true
+      # 2026-12-10: was continue-on-error: true - with a plain "print(Error: ...)" and a trailing
+      # "|| echo", every vendor/auth failure was swallowed. The endpoint answered
+      # {"ok":false,"error":"missing THE_ODDS_API_KEY and ODDS_API_IO_KEY"} on runs as late as
+      # 2026-11-16 while this job was green; lm_sports_odds has had no new row since 2026-09-07.
+      continue-on-error: false
       run: |
         echo "=== Fetching odds from The Odds API ==="
         RESULT=$(curl -s --max-time 60 "https://findtorontoevents.ca/live-monitor/api/sports_odds.php?action=fetch&key=livetrader2026&budget_safe=1") || true
@@ -83,9 +89,10 @@ jobs:
                 for sd in d.get('sport_details', []):
                     print(f'  {sd.get(\"short_name\",sd.get(\"sport\",\"?\"))}: {sd.get(\"events\",0)} events, {sd.get(\"odds_rows\",0)} odds')
             else:
-                print(f'Error: {d.get(\"error\",\"unknown\")}')
+                print('::error title=odds fetch failed::' + str(d.get(\"error\",\"unknown\")))
+                raise SystemExit(1)
         except: print('Parse error')
-        " || echo "Fetch: $RESULT"
+        "
 
     - name: Analyze value bets (all sports, min EV 4%)
       continue-on-error: true
@@ -622,10 +629,12 @@ jobs:
         " || echo "Dashboard: $RESULT"
 
     - name: Credit usage check
-      continue-on-error: true
+      # 2026-12-10: unmasked. The endpoint answers ok:true today, so this step can only fail on a real
+      # API error - and an unreadable credit meter is exactly what you want to hear about before a
+      # scraper run spends budget.
       run: |
         echo "=== API Credit Usage ==="
-        RESULT=$(curl -s --max-time 10 "https://findtorontoevents.ca/live-monitor/api/sports_odds.php?action=credit_usage") || true
+        RESULT=$(curl -s --max-time 10 "https://findtorontoevents.ca/live-monitor/api/sports_odds.php?action=credit_usage")
         echo "$RESULT" | python3 -c "
         import sys, json
         try:
@@ -635,42 +644,91 @@ jobs:
                 print(f'Remaining: {d.get(\"monthly_remaining\",\"?\")}')
                 print(f'Used: {d.get(\"pct_used\",0)}%')
             else:
-                print(f'Error: {d.get(\"error\",\"unknown\")}')
-        except: print('Parse error')
-        " || echo "Credits: $RESULT"
+                print(f'::error::credit_usage endpoint failed: {d.get(\"error\",\"unknown\")}')
+                sys.exit(1)
+            if d.get('monthly_used', 0) == 0:
+                print(f'::warning::no odds have been fetched this month (0/{d.get(\"monthly_limit\",500)} credits used)')
+        except Exception as e:
+            print(f'::error::credit_usage returned unparseable JSON: {e}')
+            sys.exit(1)
+        "
 
     - name: Pipeline freshness summary
+      # 2026-12-10: two defects in one step. (1) Its whole stdout was redirected into
+      # $GITHUB_STEP_SUMMARY, so a printed "::error::" could never become an annotation - the
+      # "annotations" were markdown blockquotes inside the summary. (2) It carried
+      # continue-on-error, so nothing could fail. Measured 2026-12-10 against the live API:
+      # sports_odds.php answers ok:true with 13/13 active sports but credits_used=0/500, and
+      # sports_picks.php last_updated is 2026-05-16 - the pipeline is frozen, not healthy, and a
+      # revival dispatch produced ~60 green no-op steps. It now annotates for real and fails when
+      # the picks are older than 30 days.
       if: always()
-      continue-on-error: true
       run: |
         TODAY=$(curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/sports_picks.php?action=today" || echo '{}')
-        ODDS_PROBE=$(curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/sports_odds.php?action=fetch&key=livetrader2026&budget_safe=1" || echo '{}')
+        ODDS_PROBE=$(curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/sports_odds.php?action=sports" || echo '{}')
+        CREDITS=$(curl -s --max-time 15 "https://findtorontoevents.ca/live-monitor/api/sports_odds.php?action=credit_usage" || echo '{}')
         echo "$TODAY" > /tmp/today.json
         echo "$ODDS_PROBE" > /tmp/odds_probe.json
-        python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
-        import json, datetime, os
-        today = json.load(open('/tmp/today.json')) if os.path.getsize('/tmp/today.json') else {}
-        probe = json.load(open('/tmp/odds_probe.json')) if os.path.getsize('/tmp/odds_probe.json') else {}
+        echo "$CREDITS" > /tmp/credits.json
+        python3 - <<'PY'
+        import datetime
+        import json
+        import os
+        import sys
+
+        def load(path):
+            try:
+                return json.load(open(path)) if os.path.getsize(path) else {}
+            except Exception:
+                return {}
+
+        today = load('/tmp/today.json')
+        probe = load('/tmp/odds_probe.json')
+        creds = load('/tmp/credits.json')
+
         last = today.get('last_updated') or today.get('generated_at') or ''
         n_picks = today.get('value_bet_count', 0) or 0
+        used = creds.get('monthly_used')
+        limit = creds.get('monthly_limit')
         odds_err = (probe.get('error') or '').lower() if not probe.get('ok', False) else ''
         odds_unauth = 'unauth' in odds_err or '401' in odds_err
+
         age_d = None
         if last:
             try:
-                d = datetime.datetime.strptime(last[:10], '%Y-%m-%d')
-                age_d = (datetime.datetime.utcnow() - d).days
-            except Exception: pass
-        print("## Sports pipeline health")
-        print(f"- last_updated: `{last}`  (age={age_d}d)")
-        print(f"- value_bet_count today: **{n_picks}**")
-        print(f"- Odds API probe: `ok={probe.get('ok', False)} error={probe.get('error','')}`")
+                age_d = (datetime.datetime.utcnow()
+                         - datetime.datetime.strptime(last[:10], '%Y-%m-%d')).days
+            except Exception:
+                pass
+
+        rows = [
+            "## Sports pipeline health",
+            f"- last_updated: `{last}`  (age={age_d}d)",
+            f"- value_bet_count today: **{n_picks}**",
+            f"- odds endpoint: `ok={probe.get('ok', False)} error={probe.get('error', '')}`",
+            f"- Odds API credits used this month: **{used}/{limit}**",
+        ]
+        print("\n".join(rows))
+        summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
+        if summary_path:
+            with open(summary_path, 'a', encoding='utf-8') as fh:
+                fh.write("\n".join(rows) + "\n")
+
+        failed = False
         if odds_unauth:
-            print("")
-            print("> ::error:: **THE_ODDS_API_KEY unauthorized.** No upstream odds → no value bets → no daily picks. Owner must rotate the key in `live-monitor/api/db_config.php` on the 50webs FTP server.")
-        if age_d is not None and age_d >= 2:
-            print("")
-            print(f"> ::warning:: Picks have been stale for {age_d} days.")
+            print("::error title=Odds API unauthorized::THE_ODDS_API_KEY is unauthorized - no upstream odds, so no value bets and no daily picks. Rotate the key.")
+            failed = True
+        if age_d is None:
+            print("::warning title=sports freshness::sports_picks.php returned no last_updated/generated_at, so the picks cannot be aged")
+        elif age_d >= 30:
+            print(f"::error title=sports pipeline frozen::picks last updated {last} ({age_d} days ago). This refresh cannot produce current value bets; re-enable the cron only after the sports tables and endpoints are restored.")
+            failed = True
+        elif age_d >= 2:
+            print(f"::warning title=sports picks stale::picks last updated {age_d} days ago")
+        if used == 0:
+            print(f"::warning title=no odds fetched::The Odds API shows 0/{limit} credits used this month, so no new odds have been pulled and the value-bet list is whatever was last cached.")
+        if failed:
+            sys.exit(1)
         PY
   custom-sports-update:
     runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
@@ -685,21 +743,19 @@ jobs:
 
     - name: Update custom sports picks (UFC/Tennis/Golf)
       id: custom_update
-      continue-on-error: true
+      # 2026-12-08: tools/update_custom_sports_picks.py is not on main, so this
+      # step was a guaranteed no-op - and continue-on-error painted the job
+      # green anyway. The follow-up step only warned that picks were stale;
+      # nothing ever failed. Sports betting is scrapped (2026-11-28) and this
+      # workflow is dispatch-only, so a missing script must be red, not green.
       run: |
         echo "=== Custom Sports Picks Update ==="
-        if [ -f tools/update_custom_sports_picks.py ]; then
-          python3 tools/update_custom_sports_picks.py
-        else
-          echo "tools/update_custom_sports_picks.py not present — skipping"
+        if [ ! -f tools/update_custom_sports_picks.py ]; then
+          echo "::error title=missing-script::tools/update_custom_sports_picks.py is not in this repo, so backfill/sports_custom_picks.json (UFC/Tennis/Golf) cannot be refreshed. Restore the script, or delete this job if the sports surface is not coming back."
+          exit 1
         fi
+        python3 tools/update_custom_sports_picks.py
         echo "Updated custom sports picks at $(date)"
-
-    - name: Surface silent scraper failure
-      if: steps.custom_update.outcome == 'failure'
-      run: |
-        echo "::warning title=custom-sports-update::update_custom_sports_picks.py FAILED — UFC/Tennis/Golf picks did NOT refresh this run. The job is still green only because the scraper step is continue-on-error; treat sports_custom_picks.json as stale until the next successful run."
-        echo "scraper step failed — picks not refreshed"
 
     - name: Pull latest before commit (storm-commit race protection)
       run: |

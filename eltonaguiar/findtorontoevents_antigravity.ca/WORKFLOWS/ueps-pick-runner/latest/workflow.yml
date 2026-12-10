@@ -42,7 +42,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          fetch-depth: 0  # PR #436 — avoid `git fetch --unshallow` cost
+          # 2026-12-09: was fetch-depth: 0 (full 371k-commit history, blobless).
+          # Nothing in this workflow reads git history — run_ueps_pickers.py is a
+          # pure screener and safe_push.sh deepens a shallow clone itself
+          # (--deepen=150) when a rebase needs it. Depth 1 drops the full-history
+          # download (same change strategy-exploration.yml made the same day).
+          fetch-depth: 1
           filter: blob:none
           token: ${{ secrets.GH_PAT || github.token }}
 
@@ -50,6 +55,14 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.11'
+
+      - name: Restore pip wheel cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-ueps-pick-runner-py311-v1
+          restore-keys: |
+            ${{ runner.os }}-pip-ueps-pick-runner-py311-
 
       - name: Install dependencies
         run: |
@@ -80,7 +93,6 @@ jobs:
       - name: Run UEPS pickers
         id: run_pickers
         if: steps.runner_check.outputs.module_exists == 'true'
-        continue-on-error: true
         env:
           PYTHONPATH: ${{ github.workspace }}
           UEPS_LONG_HORIZON_GATE_BYPASS_ENABLED: '1'
@@ -94,7 +106,6 @@ jobs:
       - name: Commit ueps_picks.json
         id: commit
         if: steps.run_pickers.outcome == 'success'
-        continue-on-error: true
         timeout-minutes: 5
         env:
           TOKEN_FOR_PUSH: ${{ secrets.GH_PAT || github.token }}
@@ -122,7 +133,7 @@ jobs:
             echo "Push attempt $i failed, retrying..."
             sleep 5
           done
-          echo "::warning::UEPS picks push failed after 3 retries (continue-on-error step)"
+          echo "::error::UEPS picks push failed after 3 retries"
           exit 1
 
       - name: Upload ueps_picks artifact

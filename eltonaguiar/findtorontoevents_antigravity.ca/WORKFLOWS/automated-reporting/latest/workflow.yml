@@ -58,6 +58,13 @@ jobs:
           update-environment: true
           python-version: '3.11'
       
+      - name: Cache pip wheels
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-${{ hashFiles('**/requirements*.txt') }}-wheel-v1
+          restore-keys: |
+            pip-${{ runner.os }}-
       - name: Install dependencies
         run: |
           pip install pandas numpy matplotlib seaborn jinja2
@@ -429,8 +436,9 @@ jobs:
           retention-days: 30
       
       - name: Send Discord notification
+        if: ${{ vars.DISCORD_ENABLED == 'true' }}
         env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_REPORTS }}
+          DISCORD_WEBHOOK: ${{ vars.DISCORD_ENABLED == 'true' && secrets.DISCORD_REPORTS || '' }}
         run: |
           if [ -z "$DISCORD_WEBHOOK" ]; then
             echo "No webhook configured"

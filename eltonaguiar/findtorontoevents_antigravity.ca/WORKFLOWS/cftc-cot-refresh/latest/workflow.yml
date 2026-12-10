@@ -10,9 +10,13 @@ on:
       weeks:
         description: 'Weeks of COT history per symbol'
         default: '12'
+
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh-cot:
@@ -23,6 +27,13 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Cache pip wheels
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-${{ hashFiles('**/requirements*.txt') }}-wheel-v1
+          restore-keys: |
+            pip-${{ runner.os }}-
       - run: pip install --quiet pymysql
       - name: Land CFTC COT (cftc_cot_weekly)
         env:
