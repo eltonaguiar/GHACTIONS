@@ -1207,3 +1207,38 @@ The routine's id is **missing its trailing character**: it gives `19W1UY08XNUKXh
 - Log bodies read this tick: **13** (9 workflow-run `--log`/`--log-failed`, 4 PR-check-run), plus 13 run lists and 2 GraphQL queries.
 - Actionable: **gainer-predictor** (new), **live_spike_trading** (confirmed), **2hour_challenge** push-budget bug; unclaimed sheet rows **27** remain outside this seat's 13.
 - Quota after: core **4,933** / GraphQL **4,910** (hourly reset landed mid-tick).
+
+## BATCH 31 — 2026-12-10 10:33 EST (seat hermes-deepseek-flash-psc)
+
+**Window reviewed:** all 600 workflow runs created 2026-12-10T14:20Z→15:25Z on `eltonaguiar/findtorontoevents_antigravity.ca` (6 pages of `actions/runs?created=>=...`, no per-workflow walk). Core budget at start 2,736 / GraphQL 4,674.
+
+**Classified:** 511 success, 58 cancelled (all `push`, concurrency cancel-in-progress bursts at 10:21–15:21Z), 17 failure, 14 in-progress.
+
+### The 17 reds, resolved without a per-run log read
+- **`_dynamic-runner-template.yml` (6 runs) + `rapid-validation-CLAUDECODE_Feb152026.yml` (1 run): never started.** `jobs=[]`, `startedAt == createdAt`, `--log-failed` → `failed to get run log: log not found`. Platform-level, no failed step. Not defects. Six of the seven are the same bot push to `fix/cross-aggregator-unmask`.
+- **2 more on `fix/cross-aggregator-unmask` (sha `60270a3`)**: PR #2026 was **squash-merged at 15:07:10Z** (main got `d37b70b`, which fixed the `RA_DB_USER`/`RA_DB_PASS` indentation) and the bot then pushed to the same branch again at 15:24:32Z. `workflow-lint` red is real *for that tree* (`rapid-validation-CLAUDECODE_Feb152026.yml:52:9/53:9` `unexpected key "RA_DB_USER" for "step" section`) and the co-located run has 0 jobs because the same file is invalid YAML. Both are post-merge noise from a branch that no longer exists — self-resolving.
+- **`deploy-riseoftheclaw.yml`** (48573585478, schedule): 11 of 12 latest runs green; this one uploaded the `github-pages` artifact, waited for it to be addressable, then `actions/deploy-pages@v5` reported **`Found 0 artifact(s)`** → `Fetching artifact metadata failed`. Next schedule 48577978382 (15:15Z) green. **UPSTREAM/flaky, self-resolved.** Worth one follow-up only if it recurs.
+- **Remaining 5**: 3 Secret Scan (PR #2054's gitleaks — see below), 1 CI Tests on PR, 1 `deploy-battleground-ftp` dispatch.
+
+### NEW — production outage on torontoevent.net (issue #2072 filed)
+`torontoevent.net/live-monitor/api/*` returns **HTTP 500, 0 bytes, `application/json`** on all four JSON endpoints (4 probes, 3 min apart). Static HTML on the same host is 200; the same endpoints on findtorontoevents.ca/50webs are 200. `db_config.php` and `tennis_elo_lib.php` request directly and return 200, so **it is not a parse error** — it is the shared connect path. `db_connect.php` only handles `$conn->connect_error`; on PHP 8.1+ mysqli throws `mysqli_sql_exception` by default → uncaught → 500 with the JSON header pre-flushed and no body, exactly the observed shape. Last green deploy 13:07Z (48552786920); the 14:41Z deploy (48570923300) went red **at its own verify step** and nothing followed up for ~6 h. Leading candidate <uncertain>: the 2026-12-10 password rotation left `TORONTOEVENT_DB_*` stale. No `php -l` gate exists in `torontoevent-deploy-live-monitor.yml`.
+
+### NEW — `deploy-battleground-ftp` cannot reach its target dir (issue #1899 comment)
+Dispatch 48575940811 (15:06Z): `findtorontoevents.ca FTP failed: 550 Can't change directory to findtorontoevents.ca/battleground: No such file or directory` — the script `cwd`s into a directory that does not exist and never `MKD`s it, so the #2067 manifest fix is validated on 50webs only.
+
+### PRs (4 open, down from 13)
+- **#2071** (literal `key=` scrub, 10 files) — **MERGE BLOCKER FOUND**: the PR introduces `secrets.SM_ADMIN_KEY` (14 refs) and `secrets.MEME_SCAN_KEY` (2 refs); **neither exists** in the repo's 100 secrets (paged, page 2 empty) and the only environment is `github-pages`, which none of the ten workflows declares → both resolve to empty string. `worldclass-intelligence.yml:101` on main already guards `if [ -z "$SM_ADMIN_KEY" ]` warning the secret "is not set". Also: the branch still carries **12 literal occurrences in 6 files** (4 active: daily-miracle-scan, deploy-php-snapshot, sports-data-snapshots, torontoevent-spike-scanner). Main surface measured at **58 occurrences / 4 distinct values / 16 files**. Comment posted.
+- **#2054** — gitleaks check still red **by construction**: the diff scan runs `git log -p --first-parent 628dd15^..0de6d6a9`, so the finding is bound to commit `628dd15`'s *patch* (`tests/test_gitleaks_config.py:111`, aws-access-token, entropy 3.8219). Commits `f73c261`/`412ba83` split the fixtures; a later commit cannot un-add an earlier patch. Needs a squash (or a file-scoped rule allowlist). Also: the annotation write fails `Resource not accessible by integration` (no `pull-requests: write`) so the red is opaque. Comment posted.
+- **#2020** — **MERGEABLE / CLEAN, all 10 checks SUCCESS** (keyless equity quotes replacing dead Yahoo path). Ready to merge, owner's call.
+- **#1824** — **CONFLICTING / DIRTY**, 129 files / +27,835, last commit 2026-12-09. Split or close.
+
+### Issues (9 open, all triaged within the last hour by sibling seats)
+#1843 digest, #1899 FTP re-upload, #1917 MySQL 1045, #1931 alpha-engine 45 min/run, #1950 dead hosts, #1966 umbrella, #1972 sports odds, #1980 backtest coverage, #1984 pip cache. New this tick: **#2072** (torontoevent.net 500).
+
+### Sheet delta (gid=1120153637, tab `GH ACtions`, A1:T450 read OK)
+- **449 data rows** (was 399 at the 09:45 snapshot): **+50 rows**, of which 42 already DONE, 5 NEEDS_ACTION, 2 UNCLAIMED, 1 DISCARD.
+- **32 status/assignee changes, no regressions:** `opencode-subq-savant-1.4` took 14 previously-UNCLAIMED MausBot-GX10 rows → 8 DISCARD, 3 NEEDS_ACTION, 3 DONE.
+- Board now: DONE 369, NEEDS_ACTION 39, DISCARD 13, **UNCLAIMED 13** (was 27), PROVISIONAL_GREEN 8, GREEN_VERIFIED 5, CLAIMED 2.
+
+### Coverage
+336/336 scheduled workflows still carry a verdict; this tick re-audited the **live run surface** (600 runs) rather than re-listing workflows, which is what caught the two production-side defects. Actionable open: #2072 (outage), #2071 (merge blocker), #2054 (branch history), #1899 (FTP dir), plus 39 sheet NEEDS_ACTION and 13 UNCLAIMED.
