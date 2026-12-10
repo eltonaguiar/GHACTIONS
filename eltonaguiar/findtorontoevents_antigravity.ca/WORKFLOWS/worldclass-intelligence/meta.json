@@ -24,23 +24,48 @@
    "run_id": 48168606221
   },
   "workflow_yml": {
-   "sha256": "067d8fa9f689c973eb030408ff08b930f16f82c9c3218bce3291c10fcab1e733",
    "bytes": 11061,
-   "git_blob_sha": "f8e67514c02c4b11b51d6dcb58a100aa1ef8765e",
    "captured_at": "2026-12-09T16:06:12Z",
+   "git_blob_sha": "f8e67514c02c4b11b51d6dcb58a100aa1ef8765e",
+   "sha256": "067d8fa9f689c973eb030408ff08b930f16f82c9c3218bce3291c10fcab1e733",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "worldclass-intelligence.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48292246878,
-  "conclusion": "success",
   "at": "2026-12-09T11:36:01Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48292246878
  },
  "last_reviewed_utc": "2026-12-09T12:50:00Z",
+ "metrics_measured": {
+  "avg_minutes": 3.67,
+  "failure_rate": 33.33,
+  "failures": 2,
+  "runs": 6,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "bytes": 0,
+  "detail": "no upload-artifact, no git push, no git commit in the workflow; continue-on-error 18 and '|| true' 5; the bundle dies with the runner.",
+  "non_writer_readers": 0,
+  "on_main": false,
+  "state": "dropped",
+  "writes": "./signal_bundles (runner-local 'Bundle data saved')"
+ },
  "path": ".github/workflows/worldclass-intelligence.yml",
+ "priority": {
+  "avg_minutes": 4.9,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+  "runs": 8,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
  "reviewed_at": "2026-12-09",
  "reviewed_by": "opencode-gemini-4-neon",
@@ -53,31 +78,6 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "confirmed 48292246878 (2026-12-09T11:31Z): computes regimes/macro/cross-asset signals and logs 'Bundle data saved', but the YAML has no upload-artifact/git push/git commit - the bundle dies with the runner - plus continue-on-error:18 and '|| true':5. Two metric defects also visible: hurst=1.0000 for BOTH crypto and forex while the regimes differ, and weight=1.100 assigned on sharpe=+50.43 from n=2.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 6,
-  "failures": 2,
-  "failure_rate": 33.33,
-  "avg_minutes": 3.67,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 8,
-  "failure_rate": 0.0,
-  "avg_minutes": 4.9,
-  "flags": [],
-  "findings": []
- },
- "output_chain": {
-  "writes": "./signal_bundles (runner-local 'Bundle data saved')",
-  "on_main": false,
-  "bytes": 0,
-  "non_writer_readers": 0,
-  "state": "dropped",
-  "detail": "no upload-artifact, no git push, no git commit in the workflow; continue-on-error 18 and '|| true' 5; the bundle dies with the runner."
- }
+ "verdict_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md.",
+ "workflow_state": "active"
 }
