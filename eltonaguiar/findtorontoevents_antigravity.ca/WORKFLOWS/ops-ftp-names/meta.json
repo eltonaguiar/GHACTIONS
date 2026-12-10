@@ -1,79 +1,87 @@
 {
-  "schema": "gha-workflow/v1",
-  "slug": "ops-ftp-names",
-  "file": "ops-ftp-names.yml",
-  "path": ".github/workflows/ops-ftp-names.yml",
-  "category": "dispatch",
-  "shard": 6,
-  "kind": "active",
-  "triggers": [
-    "workflow_dispatch"
+ "schema": "gha-workflow/v1",
+ "slug": "ops-ftp-names",
+ "file": "ops-ftp-names.yml",
+ "path": ".github/workflows/ops-ftp-names.yml",
+ "category": "dispatch",
+ "shard": 6,
+ "kind": "active",
+ "triggers": [
+  "workflow_dispatch"
+ ],
+ "crons": 0,
+ "runtime_verified": true,
+ "last_completed_run": {
+  "id": 45883908583,
+  "conclusion": "success",
+  "at": "2026-11-26T19:28:33Z",
+  "branch": "main"
+ },
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "Dispatch-only production PHP upload/delete probe, not read-only; unchecked errors and cleanup, fixed credential-bearing temporary scripts, and disabled TLS verification. See 2026-12-10 review. | Token corrected 2026-12-10: the review used ACTION_REQUIRED, which is outside the corpus vocabulary (a token no gate knows is worse than a wrong verdict). SILENT_FAILURE is the honest subset - the step opens with `set +e` and checks nothing, so a failed upload, a failed curl and a failed cleanup are all indistinguishable. The reviewer's disposition (ONE_OFF_ARCHIVE, needs a human decision on the TLS/credential handling) is unchanged.",
+ "evidence": {
+  "log": {
+   "run_id": 45883908583,
+   "files": 1,
+   "path": "runs/ops-ftp-names/logs/"
+  },
+  "run_json": {
+   "run_id": 45883908583,
+   "jobs": 1,
+   "path": "runs/ops-ftp-names/jobs_45883908583.json"
+  },
+  "workflow_yml": {
+   "sha256": "2a526b285f174b1329f283bcefe2baeb14da64f3f4ae2134946d2b8ba75f28ad",
+   "bytes": 2441,
+   "git_blob_sha": "56784af20a63d587c1be52037612d6f321b41f62",
+   "captured_at": "2026-12-09T16:06:11Z",
+   "source": "origin/main sparse clone (.github/workflows)"
+  },
+  "review_followup": {
+   "run_id": 45883908583,
+   "review": "reviews/REVIEW-MAUSBOT-WRITE-PROBE-2026-12-10.md",
+   "redacted_log_excerpt": "reviews/MAUSBOT-45883908583-redacted-log.txt",
+   "run_metadata": "reviews/MAUSBOT-45883908583-run.json"
+  }
+ },
+ "claimed_by": null,
+ "reviewed_at": "2026-12-10",
+ "event_type": "workflow_dispatch",
+ "priority_quadrant": "Q?",
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 1,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_minutes": 0.18,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q?",
+  "reason": "sample too small (n=1 < 5) - not evidence of low value",
+  "source": "tracker",
+  "runs": 1,
+  "failure_rate": 0.0,
+  "avg_minutes": 0.18,
+  "flags": [
+   "P0"
   ],
-  "crons": 0,
-  "runtime_verified": true,
-  "last_completed_run": {
-    "id": 45883908583,
-    "conclusion": "success",
-    "at": "2026-11-26T19:28:33Z",
-    "branch": "main"
-  },
-  "verdict": "ACTION_REQUIRED",
-  "verdict_note": "Dispatch-only production PHP upload/delete probe, not read-only; unchecked errors and cleanup, fixed credential-bearing temporary scripts, and disabled TLS verification. See 2026-12-10 review.",
-  "evidence": {
-    "log": {
-      "run_id": 45883908583,
-      "files": 1,
-      "path": "runs/ops-ftp-names/logs/"
-    },
-    "run_json": {
-      "run_id": 45883908583,
-      "jobs": 1,
-      "path": "runs/ops-ftp-names/jobs_45883908583.json"
-    },
-    "workflow_yml": {
-      "sha256": "2a526b285f174b1329f283bcefe2baeb14da64f3f4ae2134946d2b8ba75f28ad",
-      "bytes": 2441,
-      "git_blob_sha": "56784af20a63d587c1be52037612d6f321b41f62",
-      "captured_at": "2026-12-09T16:06:11Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    },
-    "review_followup": {
-      "run_id": 45883908583,
-      "review": "reviews/REVIEW-MAUSBOT-WRITE-PROBE-2026-12-10.md",
-      "redacted_log_excerpt": "reviews/MAUSBOT-45883908583-redacted-log.txt",
-      "run_metadata": "reviews/MAUSBOT-45883908583-run.json"
-    }
-  },
-  "claimed_by": null,
-  "reviewed_at": "2026-12-10",
-  "event_type": "workflow_dispatch",
-  "priority_quadrant": "Q?",
-  "workflow_state": "active",
-  "metrics_measured": {
-    "runs": 1,
-    "failures": 0,
-    "failure_rate": 0.0,
-    "avg_minutes": 0.18,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "priority": {
-    "quadrant": "Q?",
-    "reason": "sample too small (n=1 < 5) - not evidence of low value",
-    "source": "tracker",
-    "runs": 1,
-    "failure_rate": 0.0,
-    "avg_minutes": 0.18,
-    "flags": [
-      "P0"
-    ],
-    "findings": [
-      {
-        "flag": "P0",
-        "why": "TLS certificate verification disabled on a secret-bearing transfer",
-        "evidence": "WORKFLOWS/ops-ftp-names/workflow.yml:32"
-      }
-    ]
-  },
-  "final_state": "ONE_OFF_ARCHIVE",
-  "reviewed_by": "MausBot-EltonsDesktop"
+  "findings": [
+   {
+    "flag": "P0",
+    "why": "TLS certificate verification disabled on a secret-bearing transfer",
+    "evidence": "WORKFLOWS/ops-ftp-names/workflow.yml:32"
+   }
+  ]
+ },
+ "final_state": "ONE_OFF_ARCHIVE",
+ "reviewed_by": "MausBot-EltonsDesktop",
+ "output_chain": {
+  "writes": "findtorontoevents.ca/{_probe.php,_dbprobe.php,db_export_tmp.php,_db_export_tmp.php,_export_tmp.php} via lftp, then `rm -f`",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "none",
+  "note": "Measured 2026-12-10 from the workflow: five probe files are put on the FTP root, each fetched over HTTPS to record the HTTP status, then removed in a second lftp session. Nothing is committed and nothing persists, so this row deliberately produces no lasting artifact. The failure mode is not a missing artifact but an unchecked one: `set +e` at the top plus no exit-status test after the upload, the curls or the cleanup, and `set ssl:verify-certificate no`.",
+  "measured_utc": "2026-12-10T07:15Z"
+ }
 }
