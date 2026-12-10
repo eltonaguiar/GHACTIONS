@@ -1,73 +1,73 @@
 {
-  "schema": "gha-workflow/v1",
-  "slug": "strategy-performance-no-regression",
-  "file": "strategy-performance-no-regression.yml",
-  "path": ".github/workflows/strategy-performance-no-regression.yml",
-  "category": "main",
-  "shard": 6,
-  "kind": "active",
-  "triggers": [
-    "pull_request"
-  ],
-  "crons": 0,
-  "runtime_verified": true,
-  "last_completed_run": {
-    "id": 48265950286,
-    "conclusion": "failure",
-    "at": "2026-12-09T08:58:11Z",
-    "branch": "fix/ml-retrain-requirements-pin"
-  },
-  "verdict": "RED",
-  "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265950286 (2026-12-09T08:58:11Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.\n\n2026-12-10T13:25Z RE-TEST: still failing - latest run 48284557385 (2026-12-09T10:46Z, push) conclusion=failure; 48265950286 (08:58Z) failure; the only success in the window is 26535883689 from 2026-05-27, so this workflow has not passed since May. RED stands and is now the corpus's oldest unbroken failure streak among active rows.\n\n2026-12-10T13:36Z ROOT CAUSE FOUND (zero API quota). The RED is not a detected regression: the gate reads alpha_engine/data/strategy_performance.json at the PR head, and that file DOES NOT EXIST on main - raw.githubusercontent returns 404 and the full tree (56,873 blobs, truncated:false) has no such path, only four tools/tests named *strategy_performance*. open() therefore raises FileNotFoundError, the script hits 'ERROR reading PR-head file' and sys.exit(1) on EVERY run. It has not passed since 2026-05-27 for a reason unrelated to any PR. The gate's own base-side reader already tolerates absence (count_at returns None), so the asymmetry - absence at base is 'no data', absence at head is a crash - is the defect. FIX STAGED (not pushed: authenticated API at 0/5000 until 13:48:07Z): catch FileNotFoundError, print a ::notice:: and exit 0, keeping a corrupt file as exit 1. Patched YAML parses (jobs:[check], 3 steps) and the 53-line heredoc compiles.\n\n2026-12-10T13:52Z EVIDENCE INVALID for 48284557385 (cited), same reason: it is a RUN_NOT_STARTED burst run on sha 73ce5df9 with zero jobs and no log. The RED verdict does NOT depend on it - the independent root cause stands: alpha_engine/data/strategy_performance.json does not exist on main (raw 404; absent from the 56,873-blob tree), so open() raises and the gate exits 1 on every run. PR #2040 fixes exactly that. The verdict is right; the cited run is wrong.",
-  "evidence": {
-    "log": null,
-    "run_json": "run-26535883689.json",
-    "workflow_yml": {
-      "sha256": "163fd654070a9006f9886ca53c6f5cd5c9e560aa94e6c8f627f1be22f5ce5e5a",
-      "bytes": 3958,
-      "git_blob_sha": "e7e33ebfdcc32430884073277eff03d3aa43428d",
-      "captured_at": "2026-12-10T12:31:17Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
-  },
-  "claimed_by": null,
-  "reviewed_at": "2026-12-10",
-  "event_type": "pull_request",
-  "priority_quadrant": "Q?",
-  "workflow_state": "active",
-  "metrics_measured": {
-    "runs": 1,
-    "failures": 0,
-    "failure_rate": 0.0,
-    "avg_minutes": 275855.37,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "priority": {
-    "quadrant": "Q?",
-    "reason": "sample too small (n=1 < 5) - not evidence of low value",
-    "source": "tracker",
-    "runs": 1,
-    "failure_rate": 0.0,
-    "avg_minutes": 275855.37,
-    "flags": [],
-    "findings": []
-  },
-  "output_chain_auto": {
-    "derived_state": "none",
-    "writes": [],
-    "note": "no concrete data path in any 'git add'",
-    "runs_per_day": 0,
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
-  },
-  "reviewed_by": "hermes-deepseek-flash",
-  "output_chain": {
-    "measured_utc": "2026-12-10T13:15Z",
-    "writes": "no data file: this workflow is a guard/auditor and runs 'git add' on nothing. Its output is its exit status plus ::error/::warning annotations on the run - a pass is silence, a failure is an annotation and a red run.",
-    "on_main": false,
-    "non_writer_readers": 0,
-    "state": "none",
-    "per_path": {},
-    "detail": "Measured for this row after the review: 0 data path(s) in 'git add', 0 code file(s) referencing their basenames on origin/main (*.py/*.php/*.js). Readers counted by basename, so a shared name inflates the count."
+ "schema": "gha-workflow/v1",
+ "slug": "strategy-performance-no-regression",
+ "file": "strategy-performance-no-regression.yml",
+ "path": ".github/workflows/strategy-performance-no-regression.yml",
+ "category": "main",
+ "shard": 6,
+ "kind": "active",
+ "triggers": [
+  "pull_request"
+ ],
+ "crons": 0,
+ "runtime_verified": true,
+ "last_completed_run": {
+  "id": 48265950286,
+  "conclusion": "failure",
+  "at": "2026-12-09T08:58:11Z",
+  "branch": "fix/ml-retrain-requirements-pin"
+ },
+ "verdict": "BY_DESIGN",
+ "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265950286 (2026-12-09T08:58:11Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.\n\n2026-12-10T13:25Z RE-TEST: still failing - latest run 48284557385 (2026-12-09T10:46Z, push) conclusion=failure; 48265950286 (08:58Z) failure; the only success in the window is 26535883689 from 2026-05-27, so this workflow has not passed since May. RED stands and is now the corpus's oldest unbroken failure streak among active rows.\n\n2026-12-10T13:36Z ROOT CAUSE FOUND (zero API quota). The RED is not a detected regression: the gate reads alpha_engine/data/strategy_performance.json at the PR head, and that file DOES NOT EXIST on main - raw.githubusercontent returns 404 and the full tree (56,873 blobs, truncated:false) has no such path, only four tools/tests named *strategy_performance*. open() therefore raises FileNotFoundError, the script hits 'ERROR reading PR-head file' and sys.exit(1) on EVERY run. It has not passed since 2026-05-27 for a reason unrelated to any PR. The gate's own base-side reader already tolerates absence (count_at returns None), so the asymmetry - absence at base is 'no data', absence at head is a crash - is the defect. FIX STAGED (not pushed: authenticated API at 0/5000 until 13:48:07Z): catch FileNotFoundError, print a ::notice:: and exit 0, keeping a corrupt file as exit 1. Patched YAML parses (jobs:[check], 3 steps) and the 53-line heredoc compiles.\n\n2026-12-10T13:52Z EVIDENCE INVALID for 48284557385 (cited), same reason: it is a RUN_NOT_STARTED burst run on sha 73ce5df9 with zero jobs and no log. The RED verdict does NOT depend on it - the independent root cause stands: alpha_engine/data/strategy_performance.json does not exist on main (raw 404; absent from the 56,873-blob tree), so open() raises and the gate exits 1 on every run. PR #2040 fixes exactly that. The verdict is right; the cited run is wrong.\n\n2026-12-10T14:20Z RECLASSIFIED RED -> BY_DESIGN, and PR #2040's scope corrected. The file itself already carried a 2026-12-09 CORRECTION that I should have read before writing my own diagnosis: 'THIS WORKFLOW CANNOT FIRE, EVER. alpha_engine/data/strategy_performance.json is listed in .gitignore (line 678), so it is never in a git diff: a pull_request paths: filter naming it can only match if someone force-adds the file... Measured: the workflow's last completed run was 196 days ago, and it has no runs in the corpus window at all - not because the guard passes, but because it is never triggered. The protection it describes does not exist.' My finding (the file is absent, so open() raises and the script exits 1) is consistent with that but is the smaller half of it: the workflow effectively never runs, and the runs it does have in the burst were zero-job. Its trigger on main is pull_request with paths: [alpha_engine/data/strategy_performance.json] only - no push, no schedule.\n\n#2040 (merged b540c3cf) is therefore a DEFENSIVE fix, not a restoration: if that workflow is ever triggered, it now prints a ::notice:: naming the path and exits 0 instead of crashing. It does NOT restore the guard. The real fix is the owner decision the file names: either un-ignore the path (making the PR gate real) or move the max(prev, floor) comparison into the writer that owns the file (alpha_engine/forward_validator.py -> save_strategy_performance()). Until one of those happens, this row protects nothing, which is what BY_DESIGN records.",
+ "evidence": {
+  "log": null,
+  "run_json": "run-26535883689.json",
+  "workflow_yml": {
+   "sha256": "3e387b2ca2642fb90f4b75ff2d748b8d6a7df4b27941aeef76a3054ebce35029",
+   "bytes": 4929,
+   "git_blob_sha": "6f4b58b424ecc238c4397185b3b960a7a32d67c5",
+   "captured_at": "2026-12-10T14:02:33Z",
+   "source": "origin/main sparse clone (.github/workflows)"
   }
+ },
+ "claimed_by": null,
+ "reviewed_at": "2026-12-10",
+ "event_type": "pull_request",
+ "priority_quadrant": "Q?",
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 1,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_minutes": 275855.37,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q?",
+  "reason": "sample too small (n=1 < 5) - not evidence of low value",
+  "source": "tracker",
+  "runs": 1,
+  "failure_rate": 0.0,
+  "avg_minutes": 275855.37,
+  "flags": [],
+  "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "writes": [],
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 0,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "reviewed_by": "hermes-deepseek-flash",
+ "output_chain": {
+  "measured_utc": "2026-12-10T13:15Z",
+  "writes": "no data file: this workflow is a guard/auditor and runs 'git add' on nothing. Its output is its exit status plus ::error/::warning annotations on the run - a pass is silence, a failure is an annotation and a red run.",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "none",
+  "per_path": {},
+  "detail": "Measured for this row after the review: 0 data path(s) in 'git add', 0 code file(s) referencing their basenames on origin/main (*.py/*.php/*.js). Readers counted by basename, so a shared name inflates the count."
+ }
 }
