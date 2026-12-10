@@ -2606,3 +2606,44 @@ Re-probed 17:34Z: `sports_failover_proxy.php` still `Unexpected character in inp
 Sheet `GH ACtions` gid 1120153637: 457 rows read via connector, **0 G/H/R changes, 0 regressions**, 0 new/removed rows vs the 12:28 snapshot; 383 DONE / 39 NEEDS_ACTION / 23 DISCARD / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED. Issues: 8 open, all previously triaged; no new issue opened this tick.
 
 **Writes this tick:** comments on #2087/#2088/#2090, this block, DEDUP note. Quota after writes: core 2,450 / GraphQL 4,938 / search 30.
+
+---
+
+## 2026-12-10 13:49 EST — batch 35: six new PRs (none triaged before), #2092 is a blocker
+
+Trigger: 6 PRs (#2091–#2097) opened 17:43Z–18:36Z, i.e. after the last tick, so every one of them is new work for this seat. PR count went 0 → 6.
+
+### 1. #2092 — BLOCKER: the branch replaced `feature_health.py` instead of editing it
+
+`fix(ml): hoist btc_trend`, +365 −1,335. CI `test (3.12)` is FAILURE, run 48608230765 / job 149373035275, 7 failing tests, all `AttributeError: module 'feature_health' has no attribute '_extract_ml_features'`.
+
+The failures are the PR's own test file (`tests/test_feature_health_btc_trend.py`, 7 refs to `fh._extract_ml_features`). Read directly at the PR head ref `10b987d9` (raw.githubusercontent, 0 API cost):
+
+| | main | PR head |
+|---|---|---|
+| bytes of `alpha_engine/feature_health.py` | 49,999 | 16,627 |
+| functions | 19 (`_extract_ml_features`, `generate_health_report`, `validate_pick_features`, `detect_feature_drift`, `get_health_thresholds`, `_load_picks`, …) | 7 (`check_feature_health`, `check_prediction_freshness`, `check_score_correlation`, `check_ml_health`, `_load_json`, `_save_status`, `refresh_stale_timestamps`) |
+| `generate_health_report` / `_extract_ml_features` / `HEALTH_STAGE` occurrences | present | 0 / 0 / 0 |
+
+The head file is a *different module* (docstring "ML Pipeline Health Monitor — Hedge Fund Sprint 2026-03-25"). Blast radius, verified by reading the callers on main: `backfill_ml_features.py:25` imports `generate_health_report, _extract_ml_features` **at module top level** (ImportError on load); `forward_validator.py:3667`, `ml_ranker.py:565,599,1171` import inside `try/except` and would go silent — permanently freezing the very 197-day-stale health report this PR is about. Verdict REAL_DEFECT (file clobber, NOT test staleness). Comment posted: pull/2092#issuecomment-7596876481.
+
+### 2. #2096 — NEEDS_ACTION, one line
+
+`deploy-health-watchdog.yml:31 pins actions/checkout@v5 (floor v7)` → `tests/test_action_pin_baseline.py:162`, failing runs 48613135598 and 48613161080, and the same assertion inside `test (3.12)` run 48613161160. Everything else green. Comment posted with the fix: pull/2096#issuecomment-7596877055. Also flagged: the drift half reads `TORONTOEVENT_DB_* updated_at` through `GH_PAT`; without `secrets:read` it reports `unavailable:` and "no drift" becomes "could not see".
+
+### 3. Green and mergeable (owner merge queue, 2097 first)
+
+- **#2097** — 14 workflow files `secrets.SM_ADMIN_KEY` → `secrets.LIVE_MONITOR_KEY` (42 lines), all checks SUCCESS, mergeable=CLEAN. Closes the #2090 outage without a 101st secret (repo is at the 100-secret cap). Highest value of the six.
+- **#2091** — `alive_features` fallback + `report_age_days`/`report_stale` fail-closed; test(3.12) SUCCESS, MERGEABLE, +129/−3. Merge before #2092 (same code path; #2092 as written would clobber this fix).
+- **#2093** — PHP 5.2 stub uses `chr(10)` + skip-list extended + `str_ends_with` removed; all checks SUCCESS, MERGEABLE. Closes #2088.
+- **#2094** — model age from `git log -1 --format=%ct` instead of checkout mtime (the `age=0.00d source=mtime` bug); all checks SUCCESS, MERGEABLE.
+
+### 4. Issues: 8 → 7 open
+
+Closed since last tick (all in the old needs-action list): #2076 (literal admin keys), #2077, #1899 (FTP re-upload), plus #1972, #2081, #2083. Still open: #1843 digest, #1917 (MySQL 1045 rotating runner IPs), #1931 (alpha-engine-live 45 min/run), #1966 (2026-12-09 sweep), #1984 (pip cache), #2088 (PHP 5.2 — fixed in #2093, awaiting merge), #2090 (SM_ADMIN_KEY — fixed in #2097, awaiting merge).
+
+### 5. Sheet + coverage
+
+Sheet reads (CSV export, no connector, no API cost): 457 rows, **0 G/H/R changes**, 0 added/removed vs snapshot; 383 DONE / 39 NEEDS_ACTION / 23 DISCARD / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED. Coverage: **341/341 scheduled workflows have verdicts (100%)**; open PRs 6 (all triaged this tick, 3 need owner merge, 1 blocker, 1 one-line fix); open issues 7 (all triaged). No sheet cells owed this tick.
+
+**Writes this tick:** 2 PR comments, this block, 1 DEDUP note. Quota at start of tick: core 4,995 / GraphQL 4,992 / search 30.
