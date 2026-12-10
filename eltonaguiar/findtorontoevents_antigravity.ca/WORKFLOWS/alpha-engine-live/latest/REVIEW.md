@@ -24,7 +24,13 @@ fail on **every** run and are swallowed, so the outputs they produce are silentl
 continues, so the run concludes `success` and nothing upstream notices. The rest of the pipeline
 (trio bots, ATR gate, earnings loader, store) does run.
 
-**Fix status:** not fixable from this repo — the DB grant is server-side (#1917). Deliberately left the
+**Partial fix 2026-12-10:** the `pm_sync` 406 was **not** runner-side — Polymarket's Gamma API
+answers `{"error":"gzip_required"}` for any `limit>50` unless the client sends `Accept-Encoding: gzip`.
+Fixed in PR #1918 (send gzip, decompress the body); verified against the live API with the real
+functions — the exact URL returns 100 events and `fetch_polymarket_sports_signals(limit=500)` returns
+44 signals, previously 0.
+
+**Still open:** the DB grant is server-side (#1917). Deliberately left the
 exception handling as-is: converting these to hard failures without the grant in place would trade a
 silent degradation for a permanently red scheduled run without making it fixable.
 
