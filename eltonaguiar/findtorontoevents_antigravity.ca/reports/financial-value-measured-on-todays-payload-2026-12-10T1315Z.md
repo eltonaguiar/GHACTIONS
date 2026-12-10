@@ -54,20 +54,28 @@ net-positive individually, which is too thin to trust and consistent with select
 that carries no values is worse than an absent field: it invites a reader (or a downstream gate) to assume net figures are
 being used. Either populate it or remove it.
 
-## Defect 2 — the visible active list still contains gate failures
+## RETRACTED — "Defect 2" was not a defect (corrected 2026-12-10T13:25Z)
 
-`summary.total_active_picks = 17`, `picks.active_raw = 1,597`. Of the **17 visible rows, 4 have `_gate_passed: False`**:
+I filed the 4 below-gate visible rows as a display leak. **They are not.** Verified in the same cycle:
 
-| strategy | class | direction |
-|---|---|---|
-| `pm_macro_expansion` | EQUITY | LONG |
-| `regime_terminal` | EQUITY | LONG |
-| `regime_terminal` | FOREX | LONG |
-| `non_crypto_consensus` | FOREX | SHORT |
+- all four carry `_below_gate: true` **and** `_visibility_floor: "per_class"`;
+- they are produced by `dashboard_generator._apply_per_class_visibility_floor` (`PER_CLASS_ACTIVE_FLOOR`, **default 2 per
+  class**), whose stated purpose is to keep an asset class from rendering empty — the "shadow, tag don't reject" policy the
+  README already describes for phase-1 gates;
+- the **live page** renders an amber **BELOW GATE** badge for them, tooltip: *"Below the admission gate: this pick did NOT pass
+  passes_active_gate. It is shown only because the per-class visibility floor keeps the asset class from rendering empty
+  (PER_CLASS_ACTIVE_FLOOR, default 2 per class)."* Added 2026-12-09 for exactly this case.
 
-That is **23.5% of the displayed active set** failing the gate the README says filters it before display ("filtered by
-`feed_hygiene.py` and `quality_gates.py::passes_active_gate` before display"). All 1,597 `active_raw` rows are
-`_gate_passed: False`, which is expected for the raw list — but 4 survivors in the visible list is not.
+So the display is honest and my claim of 23.5% "failing the gate the README says filters it" was wrong.
 
-Note the `active` count itself moved: earlier measurements in this arc put `active_raw` at 1,597 with 4 flagged rows; today
-`active` is **17**, so the display has been tightened substantially — the 4 residue rows simply survived the tightening.
+### What the real defect is: the README, not the display
+
+`README.md` said active picks are "filtered by … `passes_active_gate` before display" and **omitted the floor**. A reader
+comparing that sentence against a visible row marked `_gate_passed=false` would conclude the filter leaked. PR **#2035** adds
+the floor, the three tag fields, the badge and the measured 4-of-17 figure to that line. No code or admission rule changes.
+
+### Method note
+
+This is the second time in this arc that a payload field whose name asserts one thing (`_gate_passed: False`) turned out to
+describe another (`_below_gate: true` = shown-by-floor). **Read the generator before calling a tagged row a leak**, and check
+the rendered page — a badge in the HTML settles in one request what the payload alone cannot.
