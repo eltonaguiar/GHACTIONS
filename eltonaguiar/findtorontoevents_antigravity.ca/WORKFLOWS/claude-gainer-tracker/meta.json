@@ -35,14 +35,49 @@
  "file": "claude-gainer-tracker.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48395352665,
-  "conclusion": "success",
   "at": "2026-12-09T20:20:11Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48395352665
+ },
+ "last_verified_run_id": "48451036604",
+ "metrics_measured": {
+  "avg_minutes": 1.56,
+  "failure_rate": 18.18,
+  "failures": 2,
+  "runs": 11,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "bytes": 148,
+  "detail": "picks: [] with total_active 0, total_resolved 0; 20 files read the path (shared/active_pick_watchdog.py, alpha_engine/feed_health_monitor.py, audit_trail/backfill_missing_sources.py among them).",
+  "non_writer_readers": 20,
+  "on_main": true,
+  "state": "empty-producer",
+  "writes": "claude_gainer_ml/tracker/claude_live_picks.json"
  },
  "path": ".github/workflows/claude-gainer-tracker.yml",
+ "priority": {
+  "avg_minutes": 2.6,
+  "failure_rate": 0.0,
+  "findings": [
+   {
+    "evidence": "WORKFLOWS/claude-gainer-tracker/workflow.yml:94",
+    "flag": "P1",
+    "why": "warning then exit 0 hides a failed step"
+   }
+  ],
+  "flags": [
+   "P1"
+  ],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 59 < 192 (p75 of source)",
+  "runs": 59,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10T01:55Z",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 4,
@@ -51,40 +86,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "SILENT_FAILURE",
- "verdict_note": "green runs contain '[ERROR] No training data available' + 'Retraining failed' masked by || echo; push runs 48102280209/48100753812 failed",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 11,
-  "failures": 2,
-  "failure_rate": 18.18,
-  "avg_minutes": 1.56,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 59 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 59,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.6,
-  "flags": [
-   "P1"
-  ],
-  "findings": [
-   {
-    "flag": "P1",
-    "why": "warning then exit 0 hides a failed step",
-    "evidence": "WORKFLOWS/claude-gainer-tracker/workflow.yml:94"
-   }
-  ]
- },
- "output_chain": {
-  "writes": "claude_gainer_ml/tracker/claude_live_picks.json",
-  "on_main": true,
-  "bytes": 148,
-  "non_writer_readers": 20,
-  "state": "empty-producer",
-  "detail": "picks: [] with total_active 0, total_resolved 0; 20 files read the path (shared/active_pick_watchdog.py, alpha_engine/feed_health_monitor.py, audit_trail/backfill_missing_sources.py among them)."
- }
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "SILENT_FAILURE was real and is fixed. Step 1 ran `python tp_sl_tracker.py || echo \"No active picks to track\"`, but the script prints '[INFO] No active picks to track' and exits 0 on an empty book (tp_sl_tracker.py:526-530), so the '||' branch could only fire on a crash - and printed that reassuring message while exiting 0. Removed in PR #1859 (merged 23c916020341). VERIFIED POST-MERGE on run 48451036604 (main, sha b0405717, success): step 1 printed '[TRACK] 0 active picks / 0 total' then '[INFO] No active picks to track' from the script itself, with no '||' fallback left in the file. cp ... 2>/dev/null || true and the Discord notification masks were left alone.",
+ "workflow_state": "active"
 }

@@ -12,17 +12,17 @@
  "verdicts": {
   "BY_DESIGN": 39,
   "NEVER_RAN": 7,
-  "GREEN_VERIFIED": 392,
+  "GREEN_VERIFIED": 393,
   "COST_DEFECT": 1,
   "PROVISIONAL_GREEN": 9,
-  "SILENT_FAILURE": 6,
+  "SILENT_FAILURE": 5,
   "MASKED": 4,
   "RED": 1
  },
  "final_states": {
   "COST_ONLY": 1,
-  "ACTIVE_WORK": 86,
-  "STABLE": 334,
+  "ACTIVE_WORK": 85,
+  "STABLE": 335,
   "ONE_OFF_ARCHIVE": 38
  },
  "quadrants": {
@@ -3072,32 +3072,32 @@
    "event_type": "schedule",
    "priority_quadrant": "Q2",
    "priority": {
-    "quadrant": "Q2",
-    "reason": "failure 0.0% < 10.0% but runs 378 >= 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 378,
-    "failure_rate": 0.0,
     "avg_minutes": 1.8,
+    "failure_rate": 0.0,
+    "findings": [
+     {
+      "evidence": "WORKFLOWS/claude-gainer-ml-live/workflow.yml:46",
+      "flag": "P1",
+      "why": "warning then exit 0 hides a failed step"
+     }
+    ],
     "flags": [
      "P1"
     ],
-    "findings": [
-     {
-      "flag": "P1",
-      "why": "warning then exit 0 hides a failed step",
-      "evidence": "WORKFLOWS/claude-gainer-ml-live/workflow.yml:46"
-     }
-    ]
+    "quadrant": "Q2",
+    "reason": "failure 0.0% < 10.0% but runs 378 >= 192 (p75 of source)",
+    "runs": 378,
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:50Z",
    "last_completed_run": {
-    "id": 48398239323,
-    "conclusion": "success",
     "at": "2026-12-09T20:34:37Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48398239323
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
+   "last_verified_run_id": "48446162076",
    "feature_disabled_note": "last_completed_run conclusion='success' (verdict=MASKED); not STABLE",
    "cost": {
     "minutes": 680.0,
@@ -3106,7 +3106,7 @@
     "avg_minutes_per_run": 1.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "MASKED per two review documents that both state a defect: latest/REVIEW.md cites run 48324681849 - success, 468 lines, but `fatal: pathspec 'claude_gainer_ml/data/' did not match any files` then `Nothing to push` (masked git-add failure; the model data path does not exist and the job still exits success); reviews/REVIEW-EVIDENCE-2026-12-09.md independently states SILENT_FAILURE. INDEX held GREEN_VERIFIED with the note 'in-parent batch review', which is how a batch promotion outran the reviews beside it. Corrected 2026-12-09."
+   "verdict_note": "MASKED verdict stands for the earlier run (empty book reported as success), but the specific defect was fixed 2026-12-10 in PR #1857 (merged 638f732d4c47): generate_picks now emits '::warning title=claude-gainer book stays empty::' naming the sell threshold, the relative floor and the observed maximum, and claude_live_picks.json carries top_probability / relative_floor / empty_reason. Validated by run 48446162076: '##[warning]nothing reached the sell threshold 0.60 or the relative floor 0.50; the highest probability across 342 ranked coins was 0.466' and empty_reason written to the file. The workflow still produces no picks - raising the model's ceiling or lowering the floor is an owner decision, not a masking fix."
   },
   {
    "slug": "claude-gainer-short-term",
@@ -3164,39 +3164,39 @@
     "workflow_dispatch"
    ],
    "crons": 3,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 59 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 59,
-    "failure_rate": 0.0,
     "avg_minutes": 2.6,
+    "failure_rate": 0.0,
+    "findings": [
+     {
+      "evidence": "WORKFLOWS/claude-gainer-tracker/workflow.yml:94",
+      "flag": "P1",
+      "why": "warning then exit 0 hides a failed step"
+     }
+    ],
     "flags": [
      "P1"
     ],
-    "findings": [
-     {
-      "flag": "P1",
-      "why": "warning then exit 0 hides a failed step",
-      "evidence": "WORKFLOWS/claude-gainer-tracker/workflow.yml:94"
-     }
-    ]
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 59 < 192 (p75 of source)",
+    "runs": 59,
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:55Z",
    "last_completed_run": {
-    "id": 48395352665,
-    "conclusion": "success",
     "at": "2026-12-09T20:20:11Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48395352665
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "green runs contain '[ERROR] No training data available' + 'Retraining failed' masked by || echo; push runs 48102280209/48100753812 failed",
+   "final_state": "STABLE",
+   "last_verified_run_id": "48451036604",
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 155.0,
     "runs": 59,
@@ -3204,7 +3204,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "green runs contain '[ERROR] No training data available' + 'Retraining failed' masked by || echo; push runs 48102280209/48100753812 failed"
+   "verdict_note": "SILENT_FAILURE was real and is fixed. Step 1 ran `python tp_sl_tracker.py || echo \"No active picks to track\"`, but the script prints '[INFO] No active picks to track' and exits 0 on an empty book (tp_sl_tracker.py:526-530), so the '||' branch could only fire on a crash - and printed that reassuring message while exiting 0. Removed in PR #1859 (merged 23c916020341). VERIFIED POST-MERGE on run 48451036604 (main, sha b0405717, success): step 1 printed '[TRACK] 0 active picks / 0 total' then '[INFO] No active picks to track' from the script itself, with no '||' fallback left in the file. cp ... 2>/dev/null || true and the Discord notification masks were left alone."
   },
   {
    "slug": "claudes-test-portfolios",
