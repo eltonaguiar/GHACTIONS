@@ -1089,4 +1089,49 @@ Current main schedules **337** workflows. Versus the 336-row sweep baseline:
 ### Sheet + COMS
 - **Sheet: STILL UNREADABLE (connector 404).** `READ_SPREADSHEET_VALUES` on `19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMo`, range `1120153637!A1:S5`, returns HTTP 404 `Requested entity was not found`. G/H/Q/R writes remain **owed**; same reason the last row stays `<uncertain>`.
 - Quota at write time: core 1453 / GraphQL 4828. 16 run logs read (~16 core), no retries, no 403.
+nc`, `sports-smoke-and-e2e`, `sports-betting-refresh`, `sports-data-snapshots` (all `disabled_manually` 2026-11-15T19:37, cron commented out in-file) and `fast-stocks-competition` (`disabled_manually` 2026-11-26T14:21, "PROVEN LOSER", cron commented). Verdict **BY_DESIGN** for all six.
 
+### 2. 262 rows "missed a scheduled fire" by a pure-git test — and that test is wrong
+
+Test: parse each cron from `origin/main`, compute `next_fire(last_completed_run)`, flag if that fire is in the past. It flags **262 / 336**. It is wrong because `last_completed_run` in the corpus is a **collection snapshot**, not a live read. 14 live probes (`/actions/workflows/<file>/runs?per_page=2`):
+
+| workflow | corpus said | live latest | verdict |
+|---|---|---|---|
+| actions-failure-guardian | 2026-12-09T21:54Z | `48561085475` success 2026-12-10T13:52Z (schedule) | alive |
+| alpha-gainer-capture | 2026-12-09T21:48Z | `48559823765` success 13:45Z (schedule) | alive |
+| alpha-quant-stack | 2026-12-09T21:38Z | `48558724515` success 13:39Z (schedule) | alive |
+| alpha-engine-etf | 2026-12-09T18:34Z | `48548093140` success 12:40Z (schedule) | alive |
+| adaptive-trust-tuner | 2026-12-09T12:29Z | `48546038703` success 12:29Z (schedule) | alive |
+| ab_analysis | 2026-12-09T14:09Z | `48544953446` success 12:22Z (push) | alive |
+| ai-tournament-pipeline | 2026-12-08T16:06Z | `48101686557` 2026-12-08 | service-disabled (above) |
+| backup-verify | 2026-11-26T08:24Z | `48284819179` failure 2026-12-09T10:47Z (push) | **REAL: cron never fires** |
+
+**Confirmed misses in this sample: zero from corpus staleness, one genuine scheduling defect.** The git-only cron test must not be used to open findings; it produces ~262 false positives against ~1 real one.
+
+### 3. NEEDS_ACTION (new): `backup-verify` cron has never fired
+
+`.github/workflows/backup-verify.yml` declares `cron: "34 6 15 * *"` (monthly, 15th 06:34Z) and is service-`active`. All **9 runs ever** are `workflow_dispatch` (7) or `push` (2); **zero `schedule` events since the workflow was created 2026-05-23** — ≥6 monthly fires missed (Jun 15 … Nov 15). Cause `<uncertain>`: the YAML is well-formed and the workflow is active, so this is not a lint or disable problem; it is either lost schedule registration or `created_at`/`updated_at` frozen at creation (both 2026-05-23). Settling test: push a no-op touch to the file on main (re-registers the workflow) and watch 2026-12-15T06:34Z. Class: **REAL_DEFECT / KNOWN_OWNER_GAP**, owner unclaimed.
+
+### 4. PR triage — 10 open, and the "actionlint" red is mostly one base defect
+
+Every workflow-editing PR shows **two** `actionlint` check runs (push + pull_request); they disagree. Root causes, all read from logs:
+
+| PR | red check | real cause | action |
+|---|---|---|---|
+| #2022, #2026, #2036 | actionlint | `rapid-validation-CLAUDECODE_Feb152026.yml:52-53` — `RA_DB_USER`/`RA_DB_PASS` sit at **step level** instead of under `env:`. Fixed on main by `a886e375` (12:59Z); these branches predate it | **rebase clears it** — no defect in the PR's own diff |
+| #2033 (`discord-off`) | actionlint ×2 | **BLOCKING, its own edit**: commenting out every Discord env key leaves **45 bare `env:` blocks across 35 workflow files** with only comment children → `expecting ... mapping value for "env" section, but found plain text node` (45 errors). GitHub cannot parse those workflows | fix or close; the newer branch `fix/discord-strip-batch1-20261210` has **0** such blocks and is the corrected approach |
+| #2028 (gitleaks allowlists) | Gitleaks | **self-inflicted**: the finding is in its own doc `updates/2026-12-10-gitleaks-cache-key-allowlist.md:57`, `generic-api-key`, entropy 3.664, "synthetic" — the `.gitleaks.toml` change does not cover markdown | reword the doc line (or path-allowlist `updates/*.md`) |
+| #2019, #2020 | green/pending | checks SUCCESS; both carry large auto-commit churn | landable, review diff only |
+| #2029, #2035 | green | docs-only | landable |
+| #1824 | mergeable UNKNOWN, 1,900+ files | dedup mega-PR | split/close |
+
+Main's own `Workflow lint` is green at 13:32Z (`c5ee45b`) after a **failure at 13:30Z (`db483ed`)** — main lint reds are being fixed within ~2 minutes, so treat a main lint red as transient.
+
+### 5. Issues — 11 open, 2 partially addressed
+
+Referenced by commits on main: **#1917** (`a886e375`, rapid-validation DB password) and **#1984** (`703e29a7ce3`, pip wheel cache batch 3 — 20 more workflows). Unaddressed (no commit reference): #1843 (CI failure digest), #1899 (battleground FTP re-upload 10 MB/run), #1931 (alpha-engine-live 45 min/run), #1950 (22 dead hosts), #1966 (2026-12-09 defect classes), #1972 (lm_sports_odds frozen since 2026-09-07), #1980 (724/1143 strategies without backtests), #1993 (gitleaks allowlists — the open PR #2028 does not fix it), #2016 (health gate runs after DB sync).
+
+### Coverage after this batch
+- Scheduled population **336**, all 336 carrying a corpus verdict; **4 reclassified to BY_DESIGN (service-disabled)** and **1 new NEEDS_ACTION (`backup-verify`)**.
+- Live-verified this tick: 14 workflows (1 core each), 0 confirmed scheduling misses beyond the one above.
+- Quota after: core **4,4xx** / GraphQL **4,9xx**.
