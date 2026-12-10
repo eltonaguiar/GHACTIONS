@@ -13,8 +13,8 @@
   "COST_DEFECT": 1,
   "BY_DESIGN": 56,
   "GREEN_VERIFIED": 399,
-  "SILENT_FAILURE": 2,
   "RED": 1,
+  "SILENT_FAILURE": 2,
   "NEVER_RAN": 1
  },
  "final_states": {
@@ -819,31 +819,31 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q2",
    "priority": {
+    "avg_minutes": 29.6,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 206 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 206,
-    "failure_rate": 0.0,
-    "avg_minutes": 29.6,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48395529558,
-    "conclusion": "success",
-    "at": "2026-12-09T20:20:36Z",
-    "branch": "main"
+    "at": "2026-12-10T22:15:34Z",
+    "branch": "main",
+    "conclusion": "failure",
+    "id": 48660434363
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48395529558,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "market-data outage (Binance 451, coinmetrics 403, Bybit premiumIndex) \u2014 5 consecutive scheduled failures 2026-12-10; run 48660434363",
    "cost": {
     "minutes": 6103.0,
     "runs": 206,
@@ -851,7 +851,7 @@
     "avg_minutes_per_run": 29.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "market-data outage (Binance 451, coinmetrics 403, Bybit premiumIndex) \u2014 5 consecutive scheduled failures 2026-12-10; run 48660434363"
   },
   {
    "slug": "alpha-engine-live",
@@ -10171,7 +10171,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -10188,14 +10188,14 @@
    },
    "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48620518706,
-    "conclusion": "failure",
-    "at": "2026-12-10T18:48:12Z",
-    "branch": "main"
+    "at": "2026-12-10T22:46:05Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48665714676
    },
-   "final_state": "ACTIVE_WORK",
+   "final_state": "STABLE",
    "last_verified_run_id": 48620518706,
-   "feature_disabled_note": "RED 48620518706 (2026-12-10T18:48Z): 'curl: (22) ... 403' then '##[error]live_prices.php did not answer - the monitor cannot price the book'; gate records Kelly/Portfolio skipped. Third consecutive hourly red (16:46Z/17:46Z/18:48Z). Root cause #2090 empty SM_ADMIN_KEY, fix PR #2097. Separately, job hour-learning concluded success while printing 'Learning: Invalid admin key' / 'Apply: Invalid admin key' - a silent no-op on the learning path.",
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 253.0,
     "runs": 192,
@@ -10203,7 +10203,7 @@
     "avg_minutes_per_run": 1.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED 48620518706 (2026-12-10T18:48Z): 'curl: (22) ... 403' then '##[error]live_prices.php did not answer - the monitor cannot price the book'; gate records Kelly/Portfolio skipped. Third consecutive hourly red (16:46Z/17:46Z/18:48Z). Root cause #2090 empty SM_ADMIN_KEY, fix PR #2097. Separately, job hour-learning concluded success while printing 'Learning: Invalid admin key' / 'Apply: Invalid admin key' - a silent no-op on the learning path."
+   "verdict_note": "GREEN_VERIFIED: run 48665714676 \u2014 7/7 masked steps success, SM_ADMIN_KEY present (was empty: issue #2090), no 'Invalid admin key' on the learning path. Prior RED note retained: hourly reds at 16:46/17:46/18:48Z were #2090 + one 'Fetch live prices' curl 403; the learning step still only prints on its error path ('Learning:'/'Apply:'), so a silent no-op there would not fail the run \u2014 watch it, it is not covered by the step-outcome gate."
   },
   {
    "slug": "live_spike_trading",

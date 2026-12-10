@@ -12,3 +12,5 @@
 - The canary step `Fetch live prices` carries no `continue-on-error:`, so an unreachable API still fails loudly; the other six stay tolerant by design and are covered by the gate.
 
 **Next run must show:** the gate table with seven real outcomes and no `concluded ''` rows.
+
+**Re-verified 2026-12-10 18:55 EST (live runs).** The row's meta verdict had drifted to RED while the review said GREEN: the reviewer's lease (2026-12-09T22:19:04Z, 45 min) expired with no heartbeat. Live runs: 18:48Z failure, then 19:45 / 20:46 / 21:46 / 22:46 UTC all success. Cited run 48665714676 — the gate table again shows all seven steps `success`. `SM_ADMIN_KEY` is present (`SM_ADMIN_KEY: ***`) and the live-monitor API calls returned normally, so issue #2090's condition is no longer current. The 18:48 red was one `Fetch live prices concluded 'failure'` amplified by the fail-closed gate, not a deploy break. Meta verdict corrected back to GREEN_VERIFIED.
