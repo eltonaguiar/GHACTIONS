@@ -1135,3 +1135,75 @@ Referenced by commits on main: **#1917** (`a886e375`, rapid-validation DB passwo
 - Scheduled population **336**, all 336 carrying a corpus verdict; **4 reclassified to BY_DESIGN (service-disabled)** and **1 new NEEDS_ACTION (`backup-verify`)**.
 - Live-verified this tick: 14 workflows (1 core each), 0 confirmed scheduling misses beyond the one above.
 - Quota after: core **4,4xx** / GraphQL **4,9xx**.
+## BATCH 30 — expired-claim sweep (13 rows) + live silent failures + PR reds — 2026-12-10 09:41 EST — hermes-deepseek-flash-psc
+
+**Population re-derived from `origin/main` @`263951ec` (14:44Z), not from the local sweep file.** 428 workflow files, **336 with a parsed `on.schedule`** (PyYAML, 0 parse errors) — the denominator holds at 336, but the 06:38 EST `gha_static_sweep.json` has drifted in membership and must not be used as the row list any more:
+
+- The sweep calls **10 paths scheduled that are not scheduled on main**: `battle_test`, `discord-bot`, `discord-heartbeat`, `discord_status`, `daily-stock-refresh`, `poc-picks-checkpoint`, `track-quick-picks`, `weekly-stock-simulation`, `algorithm-competition-refresh`, `torontoevent-algorithm-refresh`. Two (`battle_test`, `discord-bot`) are **gone from the tree entirely** (raw 404, `git ls-tree` empty); `discord-bot.yml` was renamed to `.disabled` and its Actions shell is `disabled_manually`.
+- The sweep **misses 10 files that are scheduled on main**: `ci-tests`, `eq-forward-tracker`, `etf-forward-tracker`, `full-site-js-errors`, `full-suite-timing`, `gha-job-census`, `gha-skipped-run-gate`, `guard-bare-git-add`, `secret-rotation-check`, `zero-job-run-guard`.
+
+Consequence: a claim or coverage list keyed on the sweep file reports phantom rows and omits real ones even though the total is coincidence-equal. Re-derive from `git show origin/main:<path>` + YAML parse.
+
+### Expired claims re-claimed and closed (13)
+
+13 claims sat `status=expired` (leases lapsed 2026-12-09T22:56Z, never re-claimed). All 13 re-reviewed with a fresh `run list -L 10` plus log reads; 2 of them were reviewing **files that no longer exist**.
+
+| workflow | main runs / fails (last 10) | verdict | evidence |
+|---|---|---|---|
+| 2hour_challenge | 8 / 1 | **GREEN_VERIFIED** | latest scheduled `48545234170` green (12:24Z), 0 warnings. The one failure `48271176937` (dispatch 12-09T09:29Z) is a **push-budget bug**: two 90 s deepen-fetch timeouts consumed the 270 s budget, so only 1 of 8 push attempts ran — `ERROR: push budget of 270s exhausted after 1 attempt(s)` |
+| battle_test | — | **RETIRED** | no file on main, not in the 439 registered workflows, last run 2026-06-13 |
+| blacklist-reconciler | 8 / 1 | **GREEN_VERIFIED** | failure `48472444878` = its own vacuity guard: `Vacuous reconciliation: 27/27 rows NO_LIVE_DATA` → exit 1 by design; dispatch `48479909707` 59 min later green (UPSTREAM, transient empty source) |
+| claude-gainer-tracker | 8 / 0 | **GREEN_VERIFIED** | latest scheduled 13:13Z green; the lone failure is a push run on branch `discord-off` |
+| cross-aggregator | 9 / 0 | **GREEN_VERIFIED** | `48569908131` 14:36Z green, 0 error / 0 warning annotations in 896 lines |
+| cross-db-audit | 8 / 0 | **GREEN_VERIFIED** | latest 12:36Z green; both failures are non-main pushes |
+| deploy-php-snapshot | dispatch-only | **GREEN_VERIFIED** | `on: workflow_dispatch` only → outside the 336; 1 failure superseded 3 min later |
+| discord-bot | — | **RETIRED** | file gone from main, shell `disabled_manually` |
+| **gainer-predictor** | 10 / 0 | **SILENT_FAILURE** | see below |
+| growth-stock-screener-daily | 8 / 0 | **GREEN_VERIFIED** | `48569882604` 14:36Z green, 0 warnings / 1,163 lines |
+| **live_spike_trading** | 8 / 0 | **SILENT_FAILURE** | see below |
+| ml-monthly-retrain | 10 / 0 (main) | **GREEN_VERIFIED** | schedule runs 08-01, 09-01, 10-01, 11-01, 12-01 all green (`46579478199`); failures are fix-branch pushes |
+| strategy-forward-tester | 10 / 0 | **GREEN_VERIFIED** | `48550493696` 12:54Z green, 0 warnings / 399 lines |
+
+### New finding — `gainer-predictor`: 20/20 picks publish without proof-protocol keys (green)
+
+Run `48565778449` (14:16Z, scheduled, green) emits **21 `::warning` annotations** from `Validate proof-protocol metadata`:
+
+```
+Gainer pick 0..19 missing proof-protocol keys: ['pf', 'sharpe', 'n', 'wr', 'oos_pf']
+Proof-protocol metadata incomplete on 20 checked picks (of 20) — candidates not money-ready
+```
+
+The gate detects the defect and then exits 0. The sheet row says `GREEN_VERIFIED / 5 of 5 success runs` — success count is not evidence the contract was met. Class **SILENT_FAILURE / MASKED (REAL_DEFECT)**; the producer of `gainer_predictions.json` must emit those five keys or the step must fail.
+
+### Confirmed live — `live_spike_trading` still exports 0 picks behind a green run
+
+Sheet row already `NEEDS_ACTION` (#1966 classes 2+7); **re-verified against today's run**, not the 12-09 evidence: `48566316989` (14:19Z, scheduled, green) has **66** `fapi.binance.com returned HTTP 451 (geo-blocked)` lines, the trader hits the 14-min cap (`rc=124`), `Exported 0 spike trader picks to data/spike_trader_active.json`, and the only annotated symptom is a **warning**: `artifact spike_trading_results.json missing - nothing to stage`. Green + zero output + warning-only = still open.
+
+### PR triage — 13 open (7 new since 08:55 EST)
+
+New: #2042, #2048, #2049, #2050, #2054, #2059, #2063. Reds root-caused from logs:
+
+| PR | red check | root cause from the log |
+|---|---|---|
+| #2026 | actionlint | **stale branch, proven by blob diff**: head `60270a3` has `RA_DB_USER`/`RA_DB_PASS` at column 9 (step level); main has them at column 11 under `env:` after `a886e375`. The check runs on `push` to the branch (event=`push`, not `pull_request`), so it lints the branch tree, not a merge with main — **rebasing clears it; no defect in the PR's own diff** |
+| #2059 (gha-log-archive) | actionlint + test (3.12) | **self-inflicted, twice, both in the PR's own new file**: `gha-log-archive.yml:40` pins `actions/checkout@v5` (fleet floor v7) and `:13` runs an uncapped `git pull --rebase --autostash origin main \|\| true` (fails `test_workflow_git_pull_timeout`). 2 failed / 10,792 passed |
+| #2054 (gitleaks allowlists) | Gitleaks PR diff scan | finding is **its own fixture**: `tests/test_gitleaks_config.py:108`, `generic-api-key`, entropy 3.703, from the concatenated literal `"key: " + "pip-" "walk-forward-" "py311-v1"`. The allowlist change does not cover `tests/`; either path-allowlist it or build the string at runtime |
+| #2063 | checks PENDING | perf/FTP skip-immutable — wait |
+| #2048 | green, **MERGEABLE** | alpha-engine health gate (#2016) |
+| #2049, #2050, #2036, #2042, #2029 | green | landable on checks |
+| #2054 test (3.12) | pending at read time | re-read after it concludes |
+| #1824 | mergeable UNKNOWN, 27,835 additions / 129 files | still split/close |
+
+### Issues — 11 open
+
+New since last tick: **#2043** (silent-step ratchet red on main, baseline keyed on step index) and **#2016** (alpha-engine health gate ordering — PR #2048 implements it). PR-linked: #1972 → #2050, #2016 → #2048, #1931 → #2063 (immutable run-dir skip is the same cost surface). No commit reference yet: #1843, #1899, #1950, #1966, #1980, #1984 (partially landed), #2043.
+
+### Sheet — readable this tick (connector was absent in batch 29)
+
+The routine's id is **missing its trailing character**: it gives `19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMo`, the file is `19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMoM` → the shorter id returns 404 `Requested entity was not found`. With the correct id the tab reads fine (`GH ACtions`). Current `Status2` distribution over 400 rows: DONE 323, NEEDS_ACTION 31, UNCLAIMED 27, PROVISIONAL_GREEN 8, GREEN_VERIFIED 5, DISCARD 4, CLAIMED 1. Rows written this tick: `gainer-predictor` (R note + E verdict) and `live_spike_trading` (R note with today's run id), each read back.
+
+### Coverage after this batch
+- Scheduled population **336** (YAML-parsed from main @`263951ec`), all carrying a verdict; 4 service-disabled BY_DESIGN + 2 newly RETIRED rows removed from the live population.
+- Log bodies read this tick: **13** (9 workflow-run `--log`/`--log-failed`, 4 PR-check-run), plus 13 run lists and 2 GraphQL queries.
+- Actionable: **gainer-predictor** (new), **live_spike_trading** (confirmed), **2hour_challenge** push-budget bug; unclaimed sheet rows **27** remain outside this seat's 13.
+- Quota after: core **4,933** / GraphQL **4,910** (hourly reset landed mid-tick).
