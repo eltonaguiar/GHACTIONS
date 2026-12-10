@@ -1,0 +1,54 @@
+{
+ "measured_utc": "2026-12-10T14:56:52Z",
+ "source": "https://findtorontoevents.ca/audit/data/db_health.json",
+ "generated_at": "2026-12-10T12:56:56.717014+00:00",
+ "checks": {
+  "pnl_integrity": {
+   "ok": true,
+   "threshold_pass": true,
+   "tier": "green"
+  },
+  "won_pnl_contradiction": {
+   "ok": true,
+   "threshold_pass": true,
+   "tier": "green"
+  },
+  "open_bloat": {
+   "ok": true,
+   "threshold_pass": false,
+   "tier": "red"
+  },
+  "ghost_rows": {
+   "ok": true,
+   "threshold_pass": false,
+   "tier": "red"
+  },
+  "status_standardization": {
+   "ok": true,
+   "threshold_pass": true,
+   "tier": "green"
+  }
+ },
+ "overall": {
+  "elapsed_s": 575.86,
+  "checks_run": 5,
+  "checks_passed": 3,
+  "checks_failed": 2,
+  "any_red": true,
+  "harness_healthy": false,
+  "banner_should_show": true
+ },
+ "red": [
+  "open_bloat",
+  "ghost_rows"
+ ],
+ "page_prose": {
+  "as_of": "2026-11-16T03:52Z",
+  "ghost_rows": 22947,
+  "mentions_failing_checks": [
+   "ghost_rows"
+  ],
+  "live_tile_present": false,
+  "note": "served HTML contains banner_should_show/checks_failed/any_red 0 times and no fetch of db_health.json"
+ }
+}
