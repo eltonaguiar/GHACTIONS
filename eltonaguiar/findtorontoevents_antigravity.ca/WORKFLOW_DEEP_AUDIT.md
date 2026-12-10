@@ -752,3 +752,9 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 - **ml-strategy-reviver (run 48417808309, 22:14)**: `active_picks.json: Permission denied` + `Nothing to push` (the git-add-split + ||true bug) — BUT PR **#1850 MERGED 23:34Z** (after that run) fixes exactly this. => RESOLVED by #1850; the failing run predates the merge. Re-check a post-merge run to confirm.
 - mysql-stale-picks-resolver: Yahoo quoteSummary 404 (known handled).
 - Clean: ml-staleness-watchdog, model-picks-emission, momentum-catcher/scanner/tracker, money-ready-snapshot, monthly-calibrator-refit, monthly-tournament, multi-asset-scanner, mutation-analysis-report, mutation-lab, mutation-lifecycle-runner, mysql-trading-sync.
+
+## FALSE-SUCCESS SCAN — batch 16 (15) 2026-12-09 — maintenance 404s
+- **news-video-healthcheck (success)**: 18x `[WARN] <stream> live stream: HTTP 404` — dead/rotated media stream URLs; run green. Maintenance: refresh stream source URLs (not a code defect).
+- **penny-stock-picks (success)**: `[penny_picks] WARNING: store_picks: HTTP 404 - trea...` — store_picks endpoint 404 (upstream path). Check endpoint.
+- Known: pead-shadow-collector (yfinance 404), penny-skyrocket-runner (Yahoo 404), peer-claim-verification (SKIP = benign).
+- Clean: non-crypto-ab-test, now-scanner, obi-snapshot, operator-review-today, ops-log-audit, optimize-score-thresholds, outcome-resolver, overnight-mutations, paper-pilot-daily, parquet-ingest.
