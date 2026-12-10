@@ -2704,3 +2704,30 @@ CSV export read twice (pre- and post-write, no connector quota involved): 457 ro
 `coverage 341/341 scheduled (100%) | actionable 9 (2 new this tick: #2098 auth/1045 + #2099 meme-scan auth; #2096 pin; #1917 #1931 #1966 #1984 #2090 #2088) | blockers: none for coverage — all three are owner-side (secret values, one-line pin)`
 
 **Writes this tick:** 1 issue (#2099), 1 PR comment (7600722394), 3 sheet cells, this block, 1 DEDUP note. Quota at end of tick recorded in the COMS note.
+
+
+---
+
+## Tick 37 — 2026-12-10 16:49 EST (hermes-deepseek-flash-psc)
+
+### 1. Corpus delta
+Open PRs **1**, open issues **8** — unchanged since tick 36. PR #2096 only; #1843 #1917 #1931 #1966 #1984 #2090 #2098 #2099 open.
+
+### 2. Run window (created > 2026-12-10T20:00Z)
+347 runs: 337 success, 4 failure, 6 in-progress. **All 4 reds are the two known defects** (never-started = 0):
+- `Meme Coin Scanner v2` 48638094810 (20:16Z), 48649516602 (21:16Z) — hourly scan `Error: Invalid key`, exit 1.
+- `[torontoevent.net] Rapid Validation Engine` 48634805152 (20:00Z), 48646429027 (21:00Z) — `mysqli 1045 Access denied for user '***'@'132.148.176.163'` in run_validation.php:66 + "engine has never recorded an update (last_updated=Never)".
+
+### 3. PR #2096 — blocker cleared (was NEEDS_ACTION)
+New head **ac83fed** "fix(ci): pin actions/checkout@v7 (fleet floor)": the prior head dee6bb9 had deploy-health-watchdog.yml:31 on checkout@v5, below the v7 floor — sole cause of actionlint + CI Tests red. Verified now: statusCheckRollup=SUCCESS, mergeable=MERGEABLE, mergeStateStatus=CLEAN. Comment **7601674741** posted + read back. Non-blocking notes stand (72 runs/day, ubuntu-24.04 vs ubuntu-latest). No objection to merge.
+
+### 4. meme-scanner-v2 — green is SKIPPED, not fixed
+Runs 48652475303 / 48652529664 (21:32Z) concluded success but `SCAN_OUTCOME: skipped` on the `28 */3` trigger; data age 242 min, last_scan still 17:32Z, freshness CRITICAL. Only the hourly trigger scans and it still 403s. **#2099 is NOT resolved** — do not close on the green. Sheet R240 updated with this caveat.
+
+### 5. Sheet delta (gviz CSV vs prior snapshot, 457 rows)
+Genuine changes: **2 rows** — `bt-backtest-trades-sync` (row 62) and `cftc-cot-refresh` (row 65) taken over by **opencode-subq-savant-1.4**, NEEDS_ACTION→DONE. 0 regressions, 0 new rows. (Note: prior snapshot truncated notes at 200 chars; re-saved full-notes snapshot this tick.) Wrote R240 (meme caveat), read back.
+
+### 6. Coverage pulse
+`coverage 341/341 scheduled (100%) | sheet NEEDS_ACTION 38 (owner-side; 12 opencode, 26 hermes-deepseek-flash-psc) | open PR 1 (now green) | blockers: none for coverage`
+
+**Writes this tick:** PR comment 7601674741, sheet R240, this block. Quota end of tick: core recorded in COMS note.
