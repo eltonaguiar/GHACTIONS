@@ -705,3 +705,7 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 - **cftc-cot-refresh (success)**: `fatal: No url found for submodule path '.kb/harvest-merge' in .gitmodules` — broken submodule config (warning swallowed). FIX: add the URL or remove the submodule entry; don't let submodule init fail silently.
 - branch-large-file-dup-guard: FAIL = by design (branch bloat) - known.
 - Others clean: beta-portfolio-refresh, blacklist-reconciler, bond-agent, breakout-arena, bt-backtest-trades-sync, buy-now-analysis, check-streamer-status, claude-gainer-short-term, claude-gainer-tracker, claudes-test-portfolios, clean-ledger-v2-rebuild, coinglass-scanner.
+
+## FALSE-SUCCESS SCAN — batch 6 (15) 2026-12-09
+- 15/15 CLEAN. Caching present: copy-trader-intelligence 6, continuous-improvement-monitor/correlation-monitor/cross-aggregator/crypto-ml-tracker/crypto-ohlcv-refresh 4.
+- Clean: commodities-agent, consensus-outcome-tracker, contested-pick-checker, continuous-improvement-monitor, conviction-picks, copy-trader-forward-test, copy-trader-intelligence, copytrader-tracker, correlation-monitor, cross-aggregator, cross-db-audit, crypto-intraday-sim, crypto-ml-tracker, crypto-ohlcv-refresh, crypto-smart-picks.
