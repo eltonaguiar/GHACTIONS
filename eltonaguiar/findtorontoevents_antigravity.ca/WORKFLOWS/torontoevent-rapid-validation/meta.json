@@ -24,10 +24,10 @@
    "run_id": 48160237263
   },
   "workflow_yml": {
-   "sha256": "e493aaec05cbb70d7dc1e1f84ceeda8b905d29238ab5cb82502d822e70500ed3",
    "bytes": 9155,
-   "git_blob_sha": "64b6aa1e1e6cf97e33db8fce40e30e9d9b3efbe6",
    "captured_at": "2026-12-10T12:31:17Z",
+   "git_blob_sha": "64b6aa1e1e6cf97e33db8fce40e30e9d9b3efbe6",
+   "sha256": "e493aaec05cbb70d7dc1e1f84ceeda8b905d29238ab5cb82502d822e70500ed3",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
@@ -88,6 +88,6 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "GREEN_VERIFIED on dispatch run 48543035943 (12:11Z, SUCCESS), which is the first fully green run of this workflow. Evidence from that run: 'Files deployed to torontoevent.net', 'run_validation.php returned HTTP 200, 282 bytes', 'Initialized: True', 'Last updated: 2026-12-10 05:12:24', Promoted 12 / Testing 18 / Eliminated 16. The reds before it (48539825018, 48541091208) were an EMPTY 500: the endpoint hardcoded mysql.50webs.com while the workflow's own db_config.php (GoDaddy localhost) was uploaded and never included - fixed in #2006; #2002 made endpoints emit JSON always; #2008 added the DB-derived last_updated the freshness check reads. Same fix family as rapid-validation-CLAUDECODE_Feb152026. CAVEAT: last_updated is ~7h older than the run and signals.total == closed == 12,149 (no open signals); run_validation.php only recomputes stats from rapid_signals, it never inserts signals, so green proves the pipeline works, not that new signals are being produced.",
+ "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced.",
  "workflow_state": "active"
 }
