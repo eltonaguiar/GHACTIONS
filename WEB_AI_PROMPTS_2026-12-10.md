@@ -248,3 +248,77 @@ Answer: which classes of failure would this protocol MISS? Be concrete - name th
 target repo that has that shape, and the extra check that would catch it. Priorities: silent success, retries,
 continue-on-error, artifact-only delivery, and products consumed by a page nobody verifies.
 ```
+
+
+---
+
+# Round 2 — new blockers from the 17:45Z tick (11-13)
+
+## 11. Reconcile two corpus artifacts that describe the SAME 26 workflows
+
+```
+Two independent artifacts in a public repo describe the same change to GitHub Actions concurrency. I need to know whether they
+agree, where they diverge, and which one a maintainer should trust.
+
+Artifact A (another seat's packet, 26 workflows):
+  https://github.com/eltonaguiar/GHACTIONS/tree/main/SHEET_UPDATE_PACKETS/2026-12-10-opencode-g4fauto-cancel-false-26
+    SHEET_UPDATE_PACKET_26.json, SHEET_UPDATE_PACKET_26.md, ACCURACY_CORRECTIONS.md,
+    SHEET_UPDATE_Q_R_ONE_ROW_PER_WRITE.tsv
+
+Artifact B (my report, 32 workflows):
+  https://github.com/eltonaguiar/GHACTIONS/tree/main/reports   -> file starting 2087-merged-scheduled-writers-queue
+  https://github.com/eltonaguiar/GHACTIONS/tree/main/_state     -> file starting merged-and-verified-2087
+
+Ground truth to check BOTH against:
+  https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/tree/main/.github/workflows
+
+Deliver:
+1. For each of the 26 workflows in Artifact A: is it in Artifact B's 32? If not, why - was it already fixed earlier, does it
+   not have a schedule trigger, or did one artifact get it wrong?
+2. Any workflow where the two artifacts disagree on the VERDICT (e.g. one says "was cancel-in-progress: true, now false",
+   the other says "no change"). Quote each side.
+3. Whether the .tsv row-per-write sheet payload is internally consistent with the .json packet (same workflow list, same
+   verdicts, same row count).
+4. The single merged list a maintainer should apply to the tracking sheet, with a note on which rows were duplicates.
+Cite file paths and, where possible, the exact lines you relied on.
+```
+
+## 12. Should the "scheduled writer" concurrency gate become blocking?
+
+```
+A repo has a lint gate for GitHub Actions that currently runs ADVISORY-only: it reports scheduled workflows using
+`concurrency: cancel-in-progress: true`, which can cancel a run that is mid-write. It is not blocking, and whether to make it
+blocking is an open policy question.
+
+Read the gate: https://raw.githubusercontent.com/eltonaguiar/findtorontoevents_antigravity.ca/main/.github/workflows/workflow-lint.yml
+and the estate it polices: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/tree/main/.github/workflows  (423 files)
+and the tool that rewrote them: https://raw.githubusercontent.com/eltonaguiar/findtorontoevents_antigravity.ca/main/tools/gha_queue_scheduled_runs.py
+
+Deliver:
+1. Exactly what the gate flags today (the predicate), and the current offender count on main.
+2. The blast radius of making it BLOCKING: how many workflow files a future PR would have to touch if it legitimately needs
+   cancel-in-progress on a scheduled job, and whether any of the 423 have a genuine reason (e.g. an hourly job that must not
+   queue behind a slow run).
+3. A recommendation with the tradeoff stated: blocking vs advisory-with-allowlist vs blocking-with-exemptions. If you recommend
+   an allowlist, propose its shape (file-level? workflow+job? comment pragma?) and what should go in it.
+4. The concrete false-positive risk: cases where cancel-in-progress on a schedule is CORRECT and this gate would wrongly block.
+```
+
+## 13. Independently reproduce my own merge verification (adversarial)
+
+```
+Do not trust this claim - check it. Claim: after commit 4126c00d on https://github.com/eltonaguiar/findtorontoevents_antigravity.ca, every workflow file on main that has a schedule
+trigger plus `concurrency: cancel-in-progress: true` has been changed to `cancel-in-progress: false`, the inserted comment
+reads the date 2026-12-10 on all of them, and the count of remaining offenders is exactly 0.
+
+Crawl https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/tree/main/.github/workflows (423 files) and the tool https://raw.githubusercontent.com/eltonaguiar/findtorontoevents_antigravity.ca/main/tools/gha_queue_scheduled_runs.py
+
+Report:
+1. Count of workflow files that still have BOTH an `on: schedule` block and `cancel-in-progress: true`. Name any offenders.
+2. Count of files carrying the inserted comment, and the set of distinct dates in those comments.
+3. Any file where the rewrite changed something it should not have - e.g. a job-level concurrency block that was left with a
+   dangling `group:` key, an emptied mapping, or an indentation change that alters meaning.
+4. Anything that parses as valid YAML but is semantically wrong (a `concurrency:` block that now applies to all jobs, a
+   schedule that now queues forever).
+Be specific; if you cannot verify a point, say so instead of restating the claim.
+```
