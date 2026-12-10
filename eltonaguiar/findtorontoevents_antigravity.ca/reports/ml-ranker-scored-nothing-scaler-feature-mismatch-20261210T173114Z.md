@@ -65,3 +65,68 @@ announces itself 16 times per run, in a `[ml_ranker]` prefix nobody reads, in a 
 
 **A fallback that logs is still a fallback.** "Falling back to heuristic scorer" means the model you think is ranking the picks
 is not in the pipeline. Count the fallbacks per run and treat a non-zero count as a defect, not a warning.
+
+
+---
+
+# Addendum 2026-12-10T17:36:17Z: four different feature counts, and the ML subsystem's own health file says HALTED
+
+Reading the model path and the health artefact that was written **during the same run** (`checked_at 2026-12-10T17:07:35Z`,
+`48593673333`) turns the mismatch into a subsystem-wide disagreement.
+
+| source | feature count | where it says so |
+|---|---|---|
+| champion model | **8** | `ValueError('X has 37 features, but StandardScaler is expecting 8 features as input.')` — the scaler inside `rf_model.pkl` |
+| ML health monitor | **32** | `alpha_engine/data/ml_health_status.json` → `features_total: 32` |
+| feature vector built at inference | **37** | the same `ValueError` |
+| `MLSignalRanker.FEATURES` (declared) | **39** | in-file comment at `ml_ranker.py` ~2515 |
+
+`alpha_engine/config.py` defines `ML_MODEL_PATH = DATA_DIR / "rf_model.pkl"` — so the champion is a **RandomForest pipeline whose
+scaler was fitted on 8 features**, while inference hands it 37.
+
+## And the ML subsystem is not merely degraded — it is halted
+
+`alpha_engine/data/ml_health_status.json`, written at 17:07:35Z during the validated run:
+
+```json
+{
+  "ml_trading_enabled": false,
+  "ml_position_multiplier": 0.0,
+  "feature_health": {
+    "health_score": 0.0625,
+    "features_online": 0,
+    "features_total": 32,
+    "coverage_pct": 0.0,
+    "ml_trading_ok": false,
+    "action": "halt",
+    "action_reason": "health_score=0.06 (HALTED)"
+  },
+  "freshness": { "fresh": false, "action": "halt", "reason": "no active ML picks found" }
+}
+```
+
+So, in the run that concluded **success**:
+
+- the ML ranker failed on **every** logged attempt (16, one error, 14 symbols, 6 strategies) and fell back to heuristics;
+- the feature monitor reports **0 of 32 features online** and `action: halt`;
+- `ml_position_multiplier` is **0.0**, so even a successful ML score would size to zero.
+
+The chain is consistent: features never come online → the vector is built from a different feature set than the model was fitted
+on → the scaler rejects it → the ranker falls back → the run stays green → picks are published from heuristics.
+
+## What this means for "is it solid market predictions?"
+
+The honest answer for this run: **the ML component did not participate**. Not "performed poorly" — did not run. Anything the
+dashboard publishes from this run is the heuristic scorer's output, with ML sizing disabled at 0.0x.
+
+## Next steps, in order of evidence value
+
+1. Find out why `features_online` is 0 of 32 — that is upstream of the model and would explain a stale/low-coverage feature frame.
+2. Reconcile the artifact: either retrain `rf_model.pkl` against the current feature set, or select `trained_feature_names`
+   before `transform`. (As stated in the main report, I have not shipped this.)
+3. Until (1) and (2) are fixed, treat `alpha-engine-live` picks as heuristic-sourced and say so wherever they are shown.
+
+## Rule
+
+**A health file that says `halt` and a run that says `success` cannot both be the summary.** When a subsystem writes its own
+`action: halt` artefact, the workflow verdict must not be green without naming it.
