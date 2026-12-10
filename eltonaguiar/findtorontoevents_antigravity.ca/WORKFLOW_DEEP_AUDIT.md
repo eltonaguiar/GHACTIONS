@@ -2767,3 +2767,7 @@ From this host at 23:00Z the **same endpoints answer 200** (`fapi.binance.com/fa
 
 Quota: core 4669, graphql 4891 at tick start. No PR/issue comments posted this tick (nothing needed one); all writes were sheet cells + this block.
 
+### Tick 38 addendum — #2099 scheduled proof landed (18:17 EST)
+The outstanding item from section 3 is closed. Scheduled run **48670889987** (23:17:18Z, the `:17` hourly trigger) concluded **success** with `SCAN_OUTCOME: success`, `Deep analyzed: 10`, `Data Age: 0 min since last_scan` — a real scan, not the wheel-trigger skip that made the 22:32Z run look green at data age 301 min. Sheet row 240 → DONE.
+Same run surfaced a strategy-level warning worth carrying forward: `WR 4.5% over n=156 resolved signals, z=-11.37, p=0.001, 95% CI 2.2-9` — the scanner buys already-pumped pairs long-only with a 2h horizon. That is a finding about the strategy, not a failure of the workflow.
+Live blockers remaining: **0**. Owner-side item still open: rotate the server-side meme key (the pre-#2071 literal is still in git history) and alpha-engine-fast's non-Binance data source.
