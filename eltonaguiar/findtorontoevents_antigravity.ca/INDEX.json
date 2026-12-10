@@ -11,11 +11,12 @@
  },
  "verdicts": {
   "BY_DESIGN": 39,
-  "NEVER_RAN": 7,
+  "NEVER_RAN": 1,
   "GREEN_VERIFIED": 397,
   "SILENT_FAILURE": 5,
   "COST_DEFECT": 1,
   "PROVISIONAL_GREEN": 10,
+  "RETIRED": 6,
   "RED": 1
  },
  "final_states": {
@@ -72,7 +73,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-08",
    "last_completed_run": {
     "id": 48301182003,
     "conclusion": null,
@@ -80,7 +81,7 @@
     "branch": "main"
    },
    "final_state": "COST_ONLY",
-   "last_verified_run_id": 48301182003,
+   "last_verified_run_id": null,
    "feature_disabled_note": "avg 122.2 min/run over 6 runs (733.0 min total) is a cost defect, not a failure (verdict=BY_DESIGN, last conclusion=None)",
    "cost": {
     "minutes": 733.0,
@@ -89,11 +90,7 @@
     "avg_minutes_per_run": 122.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "green but 122.2 min/run over 6 runs (733 min, 0.0% fail)",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-09T14:25"
+   "verdict_note": "green but 122.2 min/run over 6 runs (733 min, 0.0% fail)"
   },
   {
    "slug": "_dynamic-runner-template",
@@ -149,27 +146,27 @@
    "event_type": "workflow_call",
    "priority_quadrant": "Q?",
    "priority": {
+    "avg_minutes": null,
+    "failure_rate": null,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "no usage data",
-    "source": "none",
     "runs": null,
-    "failure_rate": null,
-    "avg_minutes": null,
-    "flags": [],
-    "findings": []
+    "source": "none"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": null,
-    "conclusion": "never in sample",
     "at": null,
-    "branch": null
+    "branch": null,
+    "conclusion": "never in sample",
+    "id": null
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
    "feature_disabled_note": "last_completed_run conclusion='never in sample' (verdict=NEVER_RAN); not STABLE",
    "cost": null,
-   "verdict_note": "no runs in window"
+   "verdict_note": "Genuinely never ran: file present on main, workflow active, zero runs recorded."
   },
   {
    "slug": "ab_analysis",
@@ -544,7 +541,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48101686557,
     "conclusion": "skipped",
@@ -552,12 +549,10 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 26953936775,
+   "last_verified_run_id": null,
    "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash"
+   "verdict_note": "parallel review: recent runs success"
   },
   {
    "slug": "ai-tournament-price-tracker",
@@ -1442,7 +1437,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48396214860,
     "conclusion": "success",
@@ -1450,7 +1445,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48504566889,
+   "last_verified_run_id": null,
    "feature_disabled_note": "last_completed_run conclusion='success' (verdict=COST_DEFECT); not STABLE",
    "cost": {
     "minutes": 5649.0,
@@ -1459,9 +1454,7 @@
     "avg_minutes_per_run": 74.3,
     "wasted_minutes": 1540.5
    },
-   "verdict_note": "COST_DEFECT (was the improvised token 'LONG', which is not in this corpus's vocabulary): durations 84.2/112.6/200.6 min on a 10 */3 * * * (720 min) cadence; 9 failures + 2 cancels in 20 runs; the 200.6-min run (48269989336) burned a third of the cadence before failing. Reclassified 2026-12-09T22:50Z - the note is about duration on a fixed cadence, which is what COST_DEFECT means here.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash"
+   "verdict_note": "COST_DEFECT (was the improvised token 'LONG', which is not in this corpus's vocabulary): durations 84.2/112.6/200.6 min on a 10 */3 * * * (720 min) cadence; 9 failures + 2 cancels in 20 runs; the 200.6-min run (48269989336) burned a third of the cadence before failing. Reclassified 2026-12-09T22:50Z - the note is about duration on a fixed cadence, which is what COST_DEFECT means here."
   },
   {
    "slug": "audit-drift-telemetry",
@@ -2407,22 +2400,22 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "NEVER_RAN",
+   "verdict": "RETIRED",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "workflow_dispatch",
    "priority_quadrant": "Q?",
    "priority": {
+    "avg_minutes": null,
+    "failure_rate": null,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "no usage data",
-    "source": "none",
     "runs": null,
-    "failure_rate": null,
-    "avg_minutes": null,
-    "flags": [],
-    "findings": []
+    "source": "none"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "at": null,
     "branch": null,
@@ -2433,7 +2426,7 @@
    "last_verified_run_id": null,
    "feature_disabled_note": "residue/disabled corpus file (category='residue' or non-yml file state); not an active workflow",
    "cost": null,
-   "verdict_note": "file=battleground-mass-backtest-part2.yml.disabled not a GitHub workflow file File is .yml.disabled, never in sample; no API workflow for this file. Underlying battleground-mass-backtest-part2.yml run belongs to the part2 slug, not -2."
+   "verdict_note": "RETIRED: workflow file removed from the repo; API 404, no runs recorded."
   },
   {
    "slug": "benchmark-comparison",
@@ -2605,7 +2598,7 @@
     "id": 48228893278
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48472444878,
+   "last_verified_run_id": 48228893278,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 17.0,
@@ -2614,11 +2607,7 @@
     "avg_minutes_per_run": 2.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Was reconciling against a file not in the repo (404) so all 27 rows were NO_LIVE_DATA while green for a week. Fixed in #1901 (fetch served snapshot + assert systems non-empty + strip payload before commit). Verified CI run 48479909707: NO_LIVE_DATA 5/27, snapshot KILL_CONFIRMED 21 / MUTATE_FIRST 1 (stocks_competition live PF 1.41 n=1421).",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "failure",
-   "verified_minutes": "2026-12-10T05:30"
+   "verdict_note": "Was reconciling against a file not in the repo (404) so all 27 rows were NO_LIVE_DATA while green for a week. Fixed in #1901 (fetch served snapshot + assert systems non-empty + strip payload before commit). Verified CI run 48479909707: NO_LIVE_DATA 5/27, snapshot KILL_CONFIRMED 21 / MUTATE_FIRST 1 (stocks_competition live PF 1.41 n=1421)."
   },
   {
    "slug": "bond-agent",
@@ -2691,7 +2680,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-08",
    "last_completed_run": {
     "id": 48213939782,
     "conclusion": "failure",
@@ -2699,7 +2688,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 47618362785,
+   "last_verified_run_id": null,
    "feature_disabled_note": "last_completed_run conclusion='failure' (verdict=GREEN_VERIFIED); not STABLE",
    "cost": {
     "minutes": 741.0,
@@ -2708,11 +2697,7 @@
     "avg_minutes_per_run": 185.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "green but 185.2 min/run over 4 runs (741 min, 0.0% fail)",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-06T06:44"
+   "verdict_note": "green but 185.2 min/run over 4 runs (741 min, 0.0% fail)"
   },
   {
    "slug": "breakout-arena",
@@ -2815,22 +2800,22 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "NEVER_RAN",
+   "verdict": "RETIRED",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "schedule",
    "priority_quadrant": "Q?",
    "priority": {
+    "avg_minutes": null,
+    "failure_rate": null,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "no usage data",
-    "source": "none",
     "runs": null,
-    "failure_rate": null,
-    "avg_minutes": null,
-    "flags": [],
-    "findings": []
+    "source": "none"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "at": null,
     "branch": null,
@@ -2841,7 +2826,7 @@
    "last_verified_run_id": null,
    "feature_disabled_note": "residue/disabled corpus file (category='residue' or non-yml file state); not an active workflow",
    "cost": null,
-   "verdict_note": "file=bt-backtest-trades-sync.yml.draft not a GitHub workflow file File is .yml.draft, never in sample. Underlying bt-backtest-trades-sync.yml (different slug) runs do not credit this draft slug."
+   "verdict_note": "RETIRED: workflow file removed from the repo and the workflow API returns 404 - no run history is retrievable."
   },
   {
    "slug": "buy-now-analysis",
@@ -3068,7 +3053,7 @@
     "avg_minutes_per_run": 16.6,
     "wasted_minutes": 8566.6
    },
-   "verdict_note": "10,366 passed, 0 failed on main (77 known-drift tests quarantined by ci-tests.yml:276)"
+   "verdict_note": "GREEN_VERIFIED on main after two fixes. Was failing/flaky: 20 failures in ~98 ci-tests runs over 48h, each a COLLECTION error that aborted all 747 tests. Two stacked sys.path defects: (1) scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert, which cannot work once pytest has imported the repo-root utils package (sys.modules is consulted before sys.path) - fixed relatively in #1958; (2) scripts/utils.py then inserted scripts/ at sys.path[0] unconditionally, so alpha_engine modules doing 'from config import DATA_DIR' got scripts/config.py instead - fixed in #1961 by inserting only when __package__ is unset. VERIFIED: dispatch 48513913741 on main, 'test (3.11): success', 'test (3.12): success'."
   },
   {
    "slug": "claude-gainer-ml-live",
@@ -3112,7 +3097,7 @@
     "id": 48398239323
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48506108102,
+   "last_verified_run_id": "48446162076",
    "feature_disabled_note": "",
    "cost": {
     "minutes": 680.0,
@@ -3121,11 +3106,7 @@
     "avg_minutes_per_run": 1.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Supersedes MASKED. The masked git-add failure ('pathspec claude_gainer_ml/data/' + 'Nothing to push') was fixed in PR #1857, which also added the explicit 'book stays empty' warning with threshold diagnostics. Verified on run 48489613829: models present at that commit (claude_rf 1,167,172 B / claude_scaler 1,303 B / claude_xgb 1,067,907 B) and runtime output '[MODEL] Loaded RF + XGB ensemble' + 'Coins: top 200 | Threshold: 0.65'. LOG TRAP: the step's fail-open branch echoes ::warning::No model .joblib files ... in EVERY log even when not executed, so grepping 'no_models' yields a false skip; check for '[MODEL] Loaded' instead.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T08:41"
+   "verdict_note": "Supersedes MASKED. The masked git-add failure ('pathspec claude_gainer_ml/data/' + 'Nothing to push') was fixed in PR #1857, which also added the explicit 'book stays empty' warning with threshold diagnostics. Verified on run 48489613829: models present at that commit (claude_rf 1,167,172 B / claude_scaler 1,303 B / claude_xgb 1,067,907 B) and runtime output '[MODEL] Loaded RF + XGB ensemble' + 'Coins: top 200 | Threshold: 0.65'. LOG TRAP: the step's fail-open branch echoes ::warning::No model .joblib files ... in EVERY log even when not executed, so grepping 'no_models' yields a false skip; check for '[MODEL] Loaded' instead."
   },
   {
    "slug": "claude-gainer-short-term",
@@ -3206,7 +3187,7 @@
     "runs": 59,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-10T01:55Z",
    "last_completed_run": {
     "at": "2026-12-09T20:20:11Z",
     "branch": "main",
@@ -3214,7 +3195,7 @@
     "id": 48395352665
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48503714747,
+   "last_verified_run_id": "48451036604",
    "feature_disabled_note": "",
    "cost": {
     "minutes": 155.0,
@@ -3223,11 +3204,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "SILENT_FAILURE was real and is fixed. Step 1 ran `python tp_sl_tracker.py || echo \"No active picks to track\"`, but the script prints '[INFO] No active picks to track' and exits 0 on an empty book (tp_sl_tracker.py:526-530), so the '||' branch could only fire on a crash - and printed that reassuring message while exiting 0. Removed in PR #1859 (merged 23c916020341). VERIFIED POST-MERGE on run 48451036604 (main, sha b0405717, success): step 1 printed '[TRACK] 0 active picks / 0 total' then '[INFO] No active picks to track' from the script itself, with no '||' fallback left in the file. cp ... 2>/dev/null || true and the Discord notification masks were left alone.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T08:25"
+   "verdict_note": "SILENT_FAILURE was real and is fixed. Step 1 ran `python tp_sl_tracker.py || echo \"No active picks to track\"`, but the script prints '[INFO] No active picks to track' and exits 0 on an empty book (tp_sl_tracker.py:526-530), so the '||' branch could only fire on a crash - and printed that reassuring message while exiting 0. Removed in PR #1859 (merged 23c916020341). VERIFIED POST-MERGE on run 48451036604 (main, sha b0405717, success): step 1 printed '[TRACK] 0 active picks / 0 total' then '[INFO] No active picks to track' from the script itself, with no '||' fallback left in the file. cp ... 2>/dev/null || true and the Discord notification masks were left alone."
   },
   {
    "slug": "claudes-test-portfolios",
@@ -3256,7 +3233,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48413795392,
     "conclusion": "success",
@@ -3264,7 +3241,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48514746567,
+   "last_verified_run_id": null,
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 875.0,
@@ -3273,11 +3250,7 @@
     "avg_minutes_per_run": 2.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T09:29"
+   "verdict_note": "in-parent batch review"
   },
   {
    "slug": "clean-ledger-v2-rebuild",
@@ -3824,7 +3797,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48403532100,
     "conclusion": "success",
@@ -3832,7 +3805,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48509592767,
+   "last_verified_run_id": null,
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 6750.0,
@@ -3841,11 +3814,7 @@
     "avg_minutes_per_run": 26.8,
     "wasted_minutes": 143.8
    },
-   "verdict_note": "local log 4308 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: copy-trader-scan=success CAVEAT (handled external): 24 lines '[WARN] All OKX mirrors failed' - traders [2/10]-[10/10] ROI:0% no open positions, then staged 44 paths and committed. No traceback/##[error]/exit-failu",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T09:24"
+   "verdict_note": "local log 4308 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: copy-trader-scan=success CAVEAT (handled external): 24 lines '[WARN] All OKX mirrors failed' - traders [2/10]-[10/10] ROI:0% no open positions, then staged 44 paths and committed. No traceback/##[error]/exit-failu"
   },
   {
    "slug": "copytrader-tracker",
@@ -4009,7 +3978,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48285387294,
     "conclusion": "success",
@@ -4017,8 +3986,8 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48487554323,
-   "feature_disabled_note": "green run but a large inconsistency is only reported: 'Orphaned live strategies: 668' at INFO, exit 0 (run 48285387294, 2026-12-09T10:51Z). The earlier mechanism ('WARNING No strategy column' matched=0) is fixed and no longer occurs.",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "green run but a large inconsistency is only reported: 'Orphaned live strategies: 668' at INFO, exit 0 (run 48285387294, 2026-12-09T10:51Z). The earlier mechanism ('WARNING No strategy column' matched=0) is fixed and no longer occurs. | Fixed 2026-12-10 (#1945): emit_orphan_annotation() now prints ::warning title=cross-db audit: N orphaned live strategies:: on every run with orphans, so the finding is visible on the run page instead of one INFO line. Validated on main run 48507155070: '##[warning]724 production strategies have no backtest coverage (matched=419, generated 2026-12-10T08:43:23Z)'. Verdict stays SILENT_FAILURE for the run's exit code (still 0 by design - missing coverage is a backlog, not a runtime failure; --max-orphans opts into failing), but the silence is gone. The count itself rose 668 -> 724.",
    "cost": {
     "minutes": 10.0,
     "runs": 10,
@@ -4026,11 +3995,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "green run but a large inconsistency is only reported: 'Orphaned live strategies: 668' at INFO, exit 0 (run 48285387294, 2026-12-09T10:51Z). The earlier mechanism ('WARNING No strategy column' matched=0) is fixed and no longer occurs.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T06:28"
+   "verdict_note": "green run but a large inconsistency is only reported: 'Orphaned live strategies: 668' at INFO, exit 0 (run 48285387294, 2026-12-09T10:51Z). The earlier mechanism ('WARNING No strategy column' matched=0) is fixed and no longer occurs. | Fixed 2026-12-10 (#1945): emit_orphan_annotation() now prints ::warning title=cross-db audit: N orphaned live strategies:: on every run with orphans, so the finding is visible on the run page instead of one INFO line. Validated on main run 48507155070: '##[warning]724 production strategies have no backtest coverage (matched=419, generated 2026-12-10T08:43:23Z)'. Verdict stays SILENT_FAILURE for the run's exit code (still 0 by design - missing coverage is a backlog, not a runtime failure; --max-orphans opts into failing), but the silence is gone. The count itself rose 668 -> 724."
   },
   {
    "slug": "crypto-intraday-sim",
@@ -4058,7 +4023,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
     "id": 48412095589,
     "conclusion": "failure",
@@ -4066,7 +4031,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48513580242,
+   "last_verified_run_id": "48441890802",
    "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 957.0,
@@ -4075,11 +4040,7 @@
     "avg_minutes_per_run": 2.5,
     "wasted_minutes": 31.2
    },
-   "verdict_note": "RED predates the sampled window: the last three runs (48441890802, 48432922243, 48428683555) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T09:22"
+   "verdict_note": "RED predates the sampled window: the last three runs (48441890802, 48432922243, 48428683555) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim."
   },
   {
    "slug": "crypto-ml-tracker",
@@ -4362,7 +4323,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -4377,7 +4338,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48336173301,
     "conclusion": "success",
@@ -4385,7 +4346,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48427104425,
+   "last_verified_run_id": 48336173301,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 6.0,
@@ -4394,10 +4355,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "HTTP probe, not a producer: calls daily_scan2.php, which runs the scan server-side in PHP, and exits 1 on a FAILED step, unparseable response or ok:false. 'scanned=66 signals=0 saved=0' is the server's report. Blind spot: it cannot tell 'no setups qualified' from 'scanner quietly broken but returns ok' - a monitor coverage limit, not a masked step. Produces and commits nothing in the repo.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verify_note": "scanned=66 signals=0 saved=0; green job, no output - scanner root cause"
+   "verdict_note": "HTTP probe, not a producer: calls daily_scan2.php, which runs the scan server-side in PHP, and exits 1 on a FAILED step, unparseable response or ok:false. 'scanned=66 signals=0 saved=0' is the server's report. Blind spot: it cannot tell 'no setups qualified' from 'scanner quietly broken but returns ok' - a monitor coverage limit, not a masked step. Produces and commits nothing in the repo."
   },
   {
    "slug": "daily-picks-snapshot",
@@ -4425,7 +4383,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48342512073,
     "conclusion": "success",
@@ -4433,7 +4391,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48417845659,
+   "last_verified_run_id": 48342512073,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 7.0,
@@ -4442,10 +4400,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "HTTP probe, not a producer: curls daily_picks.php and exits 1 when the snapshot is empty or the call fails (run 48342512073 returned Total 51 and passed). The '30d: 0 trades / 0 winning trades' figures are the server's numbers, not this workflow's defect - that lives in daily_picks.php and the ledger. Caveat of its own: 3 of 4 steps (crypto, momentum, wins) carry continue-on-error, so only the snapshot step can fail the run.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verify_note": "crypto 26 / stock 18 returned; prior SILENT_FAILURE label wrong"
+   "verdict_note": "HTTP probe, not a producer: curls daily_picks.php and exits 1 when the snapshot is empty or the call fails (run 48342512073 returned Total 51 and passed). The '30d: 0 trades / 0 winning trades' figures are the server's numbers, not this workflow's defect - that lives in daily_picks.php and the ledger. Caveat of its own: 3 of 4 steps (crypto, momentum, wins) carry continue-on-error, so only the snapshot step can fail the run."
   },
   {
    "slug": "daily-prices-yf-refresh",
@@ -4548,22 +4503,22 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "NEVER_RAN",
+   "verdict": "RETIRED",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "schedule",
    "priority_quadrant": "Q?",
    "priority": {
+    "avg_minutes": null,
+    "failure_rate": null,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "no usage data",
-    "source": "none",
     "runs": null,
-    "failure_rate": null,
-    "avg_minutes": null,
-    "flags": [],
-    "findings": []
+    "source": "none"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "at": null,
     "branch": null,
@@ -4574,7 +4529,7 @@
    "last_verified_run_id": null,
    "feature_disabled_note": "residue/disabled corpus file (category='residue' or non-yml file state); not an active workflow",
    "cost": null,
-   "verdict_note": "file=daily-stock-refresh.yml.disabled not a GitHub workflow file File .yml.disabled, never in sample, no tracker/API run."
+   "verdict_note": "RETIRED: workflow file removed from the repo (GitHub state=deleted); last successful scheduled run 2026-12-07 22:43Z."
   },
   {
    "slug": "daily-top-picks-filter",
@@ -4700,7 +4655,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48413786013,
     "conclusion": null,
@@ -4708,7 +4663,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48508886849,
+   "last_verified_run_id": null,
    "feature_disabled_note": "last_completed_run conclusion=None (verdict=GREEN_VERIFIED); not STABLE",
    "cost": {
     "minutes": 1800.0,
@@ -4717,11 +4672,7 @@
     "avg_minutes_per_run": 9.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T08:59"
+   "verdict_note": "in-parent batch review"
   },
   {
    "slug": "dashboard-pick-trader",
@@ -5325,7 +5276,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48405777657,
     "conclusion": "success",
@@ -5333,7 +5284,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48511847896,
+   "last_verified_run_id": null,
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 265.0,
@@ -5342,11 +5293,7 @@
     "avg_minutes_per_run": 1.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T09:12"
+   "verdict_note": "in-parent batch review"
   },
   {
    "slug": "deploy-bestiejob-page",
@@ -5986,22 +5933,22 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "NEVER_RAN",
+   "verdict": "RETIRED",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "push",
    "priority_quadrant": "Q?",
    "priority": {
+    "avg_minutes": null,
+    "failure_rate": null,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "no usage data",
-    "source": "none",
     "runs": null,
-    "failure_rate": null,
-    "avg_minutes": null,
-    "flags": [],
-    "findings": []
+    "source": "none"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "at": null,
     "branch": null,
@@ -6012,7 +5959,7 @@
    "last_verified_run_id": null,
    "feature_disabled_note": "residue/disabled corpus file (category='residue' or non-yml file state); not an active workflow",
    "cost": null,
-   "verdict_note": "file=deploy-pages.yml.disabled not a GitHub workflow file File .yml.disabled, never in sample."
+   "verdict_note": "RETIRED: workflow file removed from the repo; API 404, no runs recorded."
   },
   {
    "slug": "deploy-php-snapshot",
@@ -6167,7 +6114,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-08",
    "last_completed_run": {
     "at": "2026-12-09T03:09:50Z",
     "branch": "main",
@@ -6175,7 +6122,7 @@
     "id": 48197059481
    },
    "final_state": "ONE_OFF_ARCHIVE",
-   "last_verified_run_id": 48197059481,
+   "last_verified_run_id": null,
    "feature_disabled_note": "residue/disabled corpus file (category='residue' or non-yml file state); not an active workflow",
    "cost": {
     "minutes": 11338.0,
@@ -6184,9 +6131,7 @@
     "avg_minutes_per_run": 343.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "green but 343.6 min/run over 33 runs (11338 min, 0.0% fail)",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash"
+   "verdict_note": "green but 343.6 min/run over 33 runs (11338 min, 0.0% fail)"
   },
   {
    "slug": "discord-heartbeat",
@@ -6214,7 +6159,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "at": "2026-12-09T00:45:14Z",
     "branch": "main",
@@ -6222,7 +6167,7 @@
     "id": 48197398222
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48197398222,
+   "last_verified_run_id": null,
    "feature_disabled_note": "discord-residual-review-pending: confirm the delivery/posting step is the only part to remove, preserve picks/strategy logic, peer-review before any disable; never disable on name alone",
    "cost": {
     "minutes": 48.0,
@@ -6231,11 +6176,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "gh jobs: heartbeat=success, steps_failed=0 gh jobs fallback (tracker run_jobs empty): heartbeat job success, steps_failed=[]. gh workflow state=active (INDEX disabled_manually stale).",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-09T00:45"
+   "verdict_note": "gh jobs: heartbeat=success, steps_failed=0 gh jobs fallback (tracker run_jobs empty): heartbeat job success, steps_failed=[]. gh workflow state=active (INDEX disabled_manually stale)."
   },
   {
    "slug": "discord-token-selftest",
@@ -6307,7 +6248,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "at": "2026-12-09T00:52:51Z",
     "branch": "main",
@@ -6315,7 +6256,7 @@
     "id": 48199479468
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48199479468,
+   "last_verified_run_id": null,
    "feature_disabled_note": "discord-residual-review-pending: confirm the delivery/posting step is the only part to remove, preserve picks/strategy logic, peer-review before any disable; never disable on name alone",
    "cost": {
     "minutes": 191.0,
@@ -6324,11 +6265,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "file is .github/workflows/discord_status.yml.disabled on main (contents API 404 for the .yml); last scheduled run 2026-12-09T00:49Z. Meta said active/GREEN_VERIFIED - stale.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-09T00:52"
+   "verdict_note": "file is .github/workflows/discord_status.yml.disabled on main (contents API 404 for the .yml); last scheduled run 2026-12-09T00:49Z. Meta said active/GREEN_VERIFIED - stale."
   },
   {
    "slug": "dispatch-registry-changed",
@@ -6491,7 +6428,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48317849038,
     "conclusion": null,
@@ -6499,7 +6436,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48317849038,
+   "last_verified_run_id": null,
    "feature_disabled_note": "last_completed_run conclusion=None (verdict=GREEN_VERIFIED); not STABLE",
    "cost": {
     "minutes": 13.0,
@@ -6508,11 +6445,7 @@
     "avg_minutes_per_run": 2.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-09T13:57"
+   "verdict_note": "parallel review: recent runs success"
   },
   {
    "slug": "dynamic-alpha-engine",
@@ -6855,7 +6788,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-08",
    "last_completed_run": {
     "id": 48239044536,
     "conclusion": "success",
@@ -6863,7 +6796,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48482559083,
+   "last_verified_run_id": 48239044536,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 37.0,
@@ -6872,10 +6805,7 @@
     "avg_minutes_per_run": 4.6,
     "wasted_minutes": 15.9
    },
-   "verdict_note": "EA7770/ea7770abdb80 fixed gap-down stop fills; state file needs re-stamp",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verify_note": "yfinance==0.2.30 died; fixed 81a28c4c1, verification run 12 green"
+   "verdict_note": "EA7770/ea7770abdb80 fixed gap-down stop fills; state file needs re-stamp"
   },
   {
    "slug": "equities-agent",
@@ -7038,7 +6968,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "at": "2026-12-09T05:48:16Z",
     "branch": "main",
@@ -7046,7 +6976,7 @@
     "id": 48238645740
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48482204900,
+   "last_verified_run_id": 48238645740,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 8.0,
@@ -7055,10 +6985,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 2.7
    },
-   "verdict_note": "local log 712 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: track=success Supersedes INDEX failure 47996598990 (2026-12-08, regression gate). Latest main 2026-12-09 schedule success.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verify_note": "yfinance==0.2.30 died; fixed 81a28c4c1, verification run 10 green"
+   "verdict_note": "local log 712 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: track=success Supersedes INDEX failure 47996598990 (2026-12-08, regression gate). Latest main 2026-12-09 schedule success."
   },
   {
    "slug": "etf-trend-forward-month-end",
@@ -8498,7 +8425,7 @@
     "id": 48406731372
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48513104463,
+   "last_verified_run_id": null,
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 1947.0,
@@ -8507,9 +8434,7 @@
     "avg_minutes_per_run": 26.0,
     "wasted_minutes": 253.9
    },
-   "verdict_note": "RED = deploy-to-ftp only; data-collection, strategy-permutation and quality-scoring all pass. Failure is 'FTPError: 530 Login authentication failed' at Deploy to tdotevent.ca on three consecutive runs (00:53, 03:19, 06:26Z). CORRECTION to the earlier note: this is NOT a bad credential. ops-ftp-matrix - a credential probe, whose green tick only means the probe ran - reports 'TDOTEVENT (SERVER/USER/PASS) OK login works' for 162.210.101.60 over plain FTP + explicit TLS on 21, and run 48406731372 had both deploys green. So the login is intermittently rejected, plausibly per-IP throttling straight after the preceding deploy to the same host. Mitigation in #1933: sleep 60 before the retry, sleep 90 + a third attempt, only try1 continue-on-error so a real outage still fails. Structural fix (single deploy to the one shared destination /findtorontoevents.ca/genome/) not attempted - needs confirmation the second deploy is redundant. | Re-measured 2026-12-10T08:30Z: SIX consecutive failures (22:55, 00:37, 00:53, 03:19, 06:26, 07:54). The 3-attempt retry added today does not clear it - in run 48499756358 try1 failed and was masked by its own continue-on-error, the 60s pause ran, try2 failed outright with the same 530 and the third attempt was skipped. Two 530s a minute apart is not a transient blip. The same 530 appears in ops-ftp-docroot-probe (run 45793728964) against 162.210.101.60, while audit-dashboard's tdotevent.ca deploy succeeded at 05:40 having uploaded 3,619 files in 1,649s - so the account and secret are valid and the host is refusing logins in some windows. Levers: a backoff longer than the lockout (>=5 min, not 60s) and not overlapping FTP deploys; the durable fix is host-side connection limits.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash"
+   "verdict_note": "RED = deploy-to-ftp only; data-collection, strategy-permutation and quality-scoring all pass. Failure is 'FTPError: 530 Login authentication failed' at Deploy to tdotevent.ca on three consecutive runs (00:53, 03:19, 06:26Z). CORRECTION to the earlier note: this is NOT a bad credential. ops-ftp-matrix - a credential probe, whose green tick only means the probe ran - reports 'TDOTEVENT (SERVER/USER/PASS) OK login works' for 162.210.101.60 over plain FTP + explicit TLS on 21, and run 48406731372 had both deploys green. So the login is intermittently rejected, plausibly per-IP throttling straight after the preceding deploy to the same host. Mitigation in #1933: sleep 60 before the retry, sleep 90 + a third attempt, only try1 continue-on-error so a real outage still fails. Structural fix (single deploy to the one shared destination /findtorontoevents.ca/genome/) not attempted - needs confirmation the second deploy is redundant. | Re-measured 2026-12-10T08:30Z: SIX consecutive failures (22:55, 00:37, 00:53, 03:19, 06:26, 07:54). The 3-attempt retry added today does not clear it - in run 48499756358 try1 failed and was masked by its own continue-on-error, the 60s pause ran, try2 failed outright with the same 530 and the third attempt was skipped. Two 530s a minute apart is not a transient blip. The same 530 appears in ops-ftp-docroot-probe (run 45793728964) against 162.210.101.60, while audit-dashboard's tdotevent.ca deploy succeeded at 05:40 having uploaded 3,619 files in 1,649s - so the account and secret are valid and the host is refusing logins in some windows. Levers: a backoff longer than the lockout (>=5 min, not 60s) and not overlapping FTP deploys; the durable fix is host-side connection limits. | 2026-12-10 third attempt VALIDATED: run 48505504322 shows 'Pause before the third tdotevent.ca attempt' success and 'third attempt' failure, where both were SKIPPED before #1943 - the ladder now executes as designed, and all three attempts 530'd over ~10 min. ROOT CAUSE NARROWED: ops-ftp-matrix run 48518033662 logged in successfully with MAIN, 50WEBS, TDOTEVENT and GODADDY - MAIN/50WEBS/TDOTEVENT all on 162.210.101.60 - so the account is valid, and the tdotevent step's server-dir was /findtorontoevents.ca/genome/, the same directory the preceding 50WEBS step had already uploaded to. The ladder was re-deploying identical bytes and failing. #1969 replaces all three attempts with ONE deploy on FTP_*_50WEBS to /tdotevent.ca/genome/ (the layout audit-dashboard uses for /tdotevent.ca) and removes 2x sleep 300. Verification pending on dispatch 48519081761."
   },
   {
    "slug": "genome-evolution",
@@ -8710,7 +8635,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "MASKED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
@@ -8725,7 +8650,7 @@
     "runs": 52,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-10T03:20Z",
    "last_completed_run": {
     "at": "2026-12-09T18:21:54Z",
     "branch": "main",
@@ -8733,7 +8658,7 @@
     "id": 48372725131
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48488098109,
+   "last_verified_run_id": "48442089579",
    "feature_disabled_note": "",
    "cost": {
     "minutes": 56.0,
@@ -8742,12 +8667,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 38.5
    },
-   "verdict_note": "MASKED was correct when written and went stale ~3h later. Its two claims are now both false: GHACTIONS_LIVE/ is NOT absent from main (gha_quality_baseline.json is 9,709 B there), and the gate DOES fire - run 48442089579 printed '--check (baseline): 0 NEW blocking violation(s) of 52 total'. The note also quoted that very line while concluding the gate cannot fire. Timeline: at 18:21Z run 48372725131 had no baseline; at 23:16Z commit 528fefed758 ('Update DNA picks ... [skip ci]') carried the baseline in incidentally; at 00:42Z run 48442089579 enforced. Caveat worth keeping: nothing in the workflow writes the baseline, so it can be lost again and the gate silently returns to advisory. The 52 baselined findings are mostly Q1 cron stampede (13 workflows share minute :1, 14 share :41).",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T06:32",
-   "verify_note": "GHACTIONS_LIVE baseline absent -> Q-rule gate cannot block"
+   "verdict_note": "MASKED was correct when written and went stale ~3h later. Its two claims are now both false: GHACTIONS_LIVE/ is NOT absent from main (gha_quality_baseline.json is 9,709 B there), and the gate DOES fire - run 48442089579 printed '--check (baseline): 0 NEW blocking violation(s) of 52 total'. The note also quoted that very line while concluding the gate cannot fire. Timeline: at 18:21Z run 48372725131 had no baseline; at 23:16Z commit 528fefed758 ('Update DNA picks ... [skip ci]') carried the baseline in incidentally; at 00:42Z run 48442089579 enforced. Caveat worth keeping: nothing in the workflow writes the baseline, so it can be lost again and the gate silently returns to advisory. The 52 baselined findings are mostly Q1 cron stampede (13 workflows share minute :1, 14 share :41)."
   },
   {
    "slug": "gha-queue-audit",
@@ -8948,7 +8868,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48378987729,
     "conclusion": "success",
@@ -8956,7 +8876,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48491915262,
+   "last_verified_run_id": 48378987729,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 301.0,
@@ -8965,9 +8885,7 @@
     "avg_minutes_per_run": 7.7,
     "wasted_minutes": 109.4
    },
-   "verdict_note": "local log 810 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: generate-and-publish=success Supersedes INDEX run 48200566150. Echoed ::error:: template line only.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash"
+   "verdict_note": "local log 810 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: generate-and-publish=success Supersedes INDEX run 48200566150. Echoed ::error:: template line only."
   },
   {
    "slug": "gha-workflow-audit",
@@ -9175,7 +9093,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48325894135,
     "conclusion": "success",
@@ -9183,7 +9101,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48325894135,
+   "last_verified_run_id": null,
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 20.0,
@@ -9192,11 +9110,7 @@
     "avg_minutes_per_run": 3.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-09T14:40"
+   "verdict_note": "parallel review: recent runs success"
   },
   {
    "slug": "guard-bare-git-add",
@@ -9392,7 +9306,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
@@ -9407,7 +9321,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
     "at": "2026-12-09T09:58:29Z",
     "branch": "main",
@@ -9415,7 +9329,7 @@
     "id": 48276057930
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 47860290193,
+   "last_verified_run_id": "48430624185",
    "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 6.0,
@@ -9424,12 +9338,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 3.6
    },
-   "verdict_note": "RED was run 48284451368 (2026-12-09T10:45); the workflow has since run successfully at 48430624185 (2026-12-09T23:27). Recovery is NOT reviewed - no log of 48430624185 was read - so this is PROVISIONAL_GREEN, not a fix claim.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "failure",
-   "verified_minutes": "2026-12-07T16:53",
-   "verify_note": "picks=3500 divergent=1 -> exit 1"
+   "verdict_note": "RED was run 48284451368 (2026-12-09T10:45); the workflow has since run successfully at 48430624185 (2026-12-09T23:27). Recovery is NOT reviewed - no log of 48430624185 was read - so this is PROVISIONAL_GREEN, not a fix claim."
   },
   {
    "slug": "hierarchical-bayes",
@@ -10331,7 +10240,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48395809049,
     "conclusion": "success",
@@ -10339,7 +10248,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48504195611,
+   "last_verified_run_id": null,
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 1459.0,
@@ -10348,11 +10257,7 @@
     "avg_minutes_per_run": 15.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T08:38"
+   "verdict_note": "parallel review: recent runs success"
   },
   {
    "slug": "live_tracker",
@@ -10381,7 +10286,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48409251373,
     "conclusion": "success",
@@ -10389,7 +10294,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48515514189,
+   "last_verified_run_id": 48409251373,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 354.0,
@@ -10398,9 +10303,7 @@
     "avg_minutes_per_run": 1.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash"
+   "verdict_note": "in-parent batch review"
   },
   {
    "slug": "live_trading",
@@ -10796,7 +10699,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "at": "2026-12-09T03:30:22Z",
     "branch": "main",
@@ -10804,7 +10707,7 @@
     "id": 48221271100
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48200633263,
+   "last_verified_run_id": null,
    "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
    "cost": {
     "minutes": 51.0,
@@ -10813,11 +10716,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Post-merge verified after PR #1672 + #1724; latest run 48221271100 succeeded",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-09T01:01"
+   "verdict_note": "Post-merge verified after PR #1672 + #1724; latest run 48221271100 succeeded"
   },
   {
    "slug": "mega-mutation-tracker",
@@ -10845,7 +10744,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48411823563,
     "conclusion": "success",
@@ -10853,7 +10752,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48507687589,
+   "last_verified_run_id": null,
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 311.0,
@@ -10862,11 +10761,7 @@
     "avg_minutes_per_run": 1.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T08:46"
+   "verdict_note": "in-parent batch review"
   },
   {
    "slug": "meme-scanner",
@@ -10894,7 +10789,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48411553979,
     "conclusion": "success",
@@ -10902,7 +10797,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48503828189,
+   "last_verified_run_id": null,
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 172.0,
@@ -10911,11 +10806,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T08:22"
+   "verdict_note": "in-parent batch review"
   },
   {
    "slug": "meme-scanner-v2",
@@ -10964,7 +10855,7 @@
     "id": 48415010010
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48516323839,
+   "last_verified_run_id": 48415010010,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 1205.0,
@@ -10973,11 +10864,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Scan activity is now measured from the right table. Run 48504254164 failed with 'the scan is writing nothing the stats endpoint can see' because _mc_action_stats derived total_scans/last_scan from mc_winners (the signals table), so a scan that analysed pairs but produced no signal left both frozen. mc_scan_log records every analysed pair. Fixed in #1942 and verified LIVE after deploy: scan_activity_source=mc_scan_log, total_scans 133 -> 212, last_scan 2026-12-10 08:24:44 (i.e. the very run reported as not advancing had written scan_log rows), last_signal_at 06:52:40. Expect total_scans to keep running higher than the signal count - it now means scans, not scans that found something.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T09:38"
+   "verdict_note": "Scan activity is now measured from the right table. Run 48504254164 failed with 'the scan is writing nothing the stats endpoint can see' because _mc_action_stats derived total_scans/last_scan from mc_winners (the signals table), so a scan that analysed pairs but produced no signal left both frozen. mc_scan_log records every analysed pair. Fixed in #1942 and verified LIVE after deploy: scan_activity_source=mc_scan_log, total_scans 133 -> 212, last_scan 2026-12-10 08:24:44 (i.e. the very run reported as not advancing had written scan_log rows), last_signal_at 06:52:40. Expect total_scans to keep running higher than the signal count - it now means scans, not scans that found something. | 2026-12-10 (#1951): the deployed stats endpoint reported resolved=153, overall_win_rate 4.6 alongside 'significance {is_significant: false, p_value: 0.9995, z_score: -11.24}'. _mc_binomial_significance() mirrored the p-value for negative z and then required z > 0, so \"worse than chance\" was unreachable and a losing system read as indistinguishable from chance. Now two-sided with an explicit direction. VERIFIED on the LIVE endpoint after deploy run 48509154409 (08:54Z): is_significant true, confidence significantly_below_chance, p_value 0.001, direction below_chance, z -11.24, CI [2.2, 9.1]. Also re-checked: last_scan now advances (2026-12-10 08:34:25) and the API emits last_signal_at/scan_activity_source/total_scans_signals, so the W#315 ledger gap is closed upstream. | 2026-12-10 (#1955): 'Print stats' printed 'Win Rate: 4.6%' with no verdict, which was unavoidable before #1951 because the PHP could not report a below-chance rate. Now it emits '::warning title=meme scanner is significantly BELOW chance::WR 4.6% over n=153 resolved signals, z=-11.24 p=0.001, 95% CI 2.2-9.1' when direction=below_chance, a ::notice when above, and a neutral 'not distinguishable from chance yet' line otherwise. VERIFIED on run 48511023109 (success): the warning appears in the job log with the live numbers. Warning not exit - an anti-predictive strategy is a finding about the strategy, not a defect in the run."
   },
   {
    "slug": "mercury2-retrain",
@@ -11474,7 +11361,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
     "id": 48308791351,
     "conclusion": "success",
@@ -11482,7 +11369,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48473253379,
+   "last_verified_run_id": "48308791351",
    "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 16.0,
@@ -11491,11 +11378,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED was run 48284618928 (2026-12-09T10:46); the workflow has since run successfully at 48308791351 (2026-12-09T13:07). Recovery is NOT reviewed - no log of 48308791351 was read - so this is PROVISIONAL_GREEN, not a fix claim.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T04:38"
+   "verdict_note": "RED was run 48284618928 (2026-12-09T10:46); the workflow has since run successfully at 48308791351 (2026-12-09T13:07). Recovery is NOT reviewed - no log of 48308791351 was read - so this is PROVISIONAL_GREEN, not a fix claim."
   },
   {
    "slug": "ml-feedback-loop",
@@ -11965,7 +11848,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48204853860,
     "conclusion": "success",
@@ -11973,7 +11856,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48449443075,
+   "last_verified_run_id": 48204853860,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 31.0,
@@ -11982,9 +11865,7 @@
     "avg_minutes_per_run": 3.4,
     "wasted_minutes": 10.3
    },
-   "verdict_note": "parallel review: recent runs success",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash"
+   "verdict_note": "parallel review: recent runs success"
   },
   {
    "slug": "momentum-catcher",
@@ -12328,7 +12209,7 @@
     "runs": 395,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-10T02:10Z",
    "last_completed_run": {
     "at": "2026-12-09T21:49:13Z",
     "branch": "main",
@@ -12336,7 +12217,7 @@
     "id": 48412998720
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48513924458,
+   "last_verified_run_id": "48454058935",
    "feature_disabled_note": "",
    "cost": {
     "minutes": 1016.0,
@@ -12345,11 +12226,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "MASKED was wrong on the mechanism: every scan step uses continue-on-error, but step 6 reads steps.<id>.outcome (pre-mask) and fails the job naming the failed steps - proven by runs 48451988614 and 48448383876, whose only failed step is 'Fail if any scanner step failed' with '::error::multi-asset scan steps failed: portfolio'. That is the correct pattern, not a mask. The underlying defect was real and is fixed: variation_portfolio_builder.py:176 compared a stored None confidence to 1 (dict.get returns the stored None when the key exists), killing the run while building the FIRST variant so no portfolio was produced - PR #1862 (c80957b8). The push loop also fell through: five failed safe_push.sh attempts ended on 'sleep', status 0, step green with nothing committed - PR #1861 (bcb14c95), negative-tested (old loop rc 0, new rc 1). VERIFIED post-merge on run 48454058935 (main, bcb14c95): all 15 steps success including 'Commit and push changes', step 3 built conservative=27, moderate=46, aggressive=48, scalper=105, swing=18 from 115 picks.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T09:25"
+   "verdict_note": "MASKED was wrong on the mechanism: every scan step uses continue-on-error, but step 6 reads steps.<id>.outcome (pre-mask) and fails the job naming the failed steps - proven by runs 48451988614 and 48448383876, whose only failed step is 'Fail if any scanner step failed' with '::error::multi-asset scan steps failed: portfolio'. That is the correct pattern, not a mask. The underlying defect was real and is fixed: variation_portfolio_builder.py:176 compared a stored None confidence to 1 (dict.get returns the stored None when the key exists), killing the run while building the FIRST variant so no portfolio was produced - PR #1862 (c80957b8). The push loop also fell through: five failed safe_push.sh attempts ended on 'sleep', status 0, step green with nothing committed - PR #1861 (bcb14c95), negative-tested (old loop rc 0, new rc 1). VERIFIED post-merge on run 48454058935 (main, bcb14c95): all 15 steps success including 'Commit and push changes', step 3 built conservative=27, moderate=46, aggressive=48, scalper=105, swing=18 from 115 picks."
   },
   {
    "slug": "mutation-analysis-report",
@@ -12593,7 +12470,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48415125385,
     "conclusion": null,
@@ -12601,7 +12478,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48509759362,
+   "last_verified_run_id": null,
    "feature_disabled_note": "last_completed_run conclusion=None (verdict=GREEN_VERIFIED); not STABLE",
    "cost": {
     "minutes": 711.0,
@@ -12610,11 +12487,7 @@
     "avg_minutes_per_run": 3.7,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Post-merge verified after PR #1676; latest scheduled run 48266125085 succeeded",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T09:01"
+   "verdict_note": "Post-merge verified after PR #1676; latest scheduled run 48266125085 succeeded"
   },
   {
    "slug": "mysql_dedup_fix",
@@ -12860,7 +12733,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
     "id": 48412215685,
     "conclusion": null,
@@ -12868,7 +12741,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48507979432,
+   "last_verified_run_id": "48444667007",
    "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 277.0,
@@ -12877,11 +12750,7 @@
     "avg_minutes_per_run": 1.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED predates the sampled window: the last three runs (48444667007, 48433054440, 48422963380) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T08:48"
+   "verdict_note": "RED predates the sampled window: the last three runs (48444667007, 48433054440, 48422963380) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim."
   },
   {
    "slug": "operator-review-today",
@@ -13609,13 +13478,13 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": null,
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
    "feature_disabled_note": "last_completed_run conclusion=None (verdict=BY_DESIGN); not STABLE",
    "cost": null,
-   "verdict_note": "GitHub-managed (dynamic/pages): no YAML in the repository. Its effect is observable - every corpus push produced a Pages run concluding success and the live page carried that commit's numbers (checked with a cache-buster). BY_DESIGN; review document added 2026-12-09."
+   "verdict_note": "GitHub-managed (dynamic/pages), no repository YAML. Earlier corpus-push evidence refers to GHACTIONS, not this repository, and does not verify this deployment. Target run 48506193492 succeeded; limited target page title check matched its gh-pages source. See reviews/REVIEW-MAUSBOT-PROVENANCE-2026-12-10.md."
   },
   {
    "slug": "panel-filename-guard",
@@ -14107,11 +13976,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Verdict is deliberately non-blocking (89.62% missing provenance vs a 30% cap). The crash path is closed: the step now captures rc with '|| rc=$?' and prints the JSON report, erroring only when the log lacks a \"checks\" array - previously bash -e aborted before rc was captured, so a crash died as a bare exit 1 (run 48479747827); the next dispatch 48480257720 succeeded.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-09T13:31"
+   "verdict_note": "Verdict is deliberately non-blocking (89.62% missing provenance vs a 30% cap). The crash path is closed: the step now captures rc with '|| rc=$?' and prints the JSON report, erroring only when the log lacks a \"checks\" array - previously bash -e aborted before rc was captured, so a crash died as a bare exit 1 (run 48479747827); the next dispatch 48480257720 succeeded."
   },
   {
    "slug": "pick-flow-snapshot-fast",
@@ -14403,7 +14268,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "at": "2026-12-09T00:43:59Z",
     "branch": "main",
@@ -14411,7 +14276,7 @@
     "id": 48196924975
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48196924975,
+   "last_verified_run_id": null,
    "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
    "cost": {
     "minutes": 60.0,
@@ -14420,11 +14285,7 @@
     "avg_minutes_per_run": 1.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-09T00:43"
+   "verdict_note": "parallel review: recent runs success"
   },
   {
    "slug": "poc-picks-checkpoint",
@@ -15165,7 +15026,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48406197985,
     "conclusion": null,
@@ -15173,7 +15034,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48512354301,
+   "last_verified_run_id": null,
    "feature_disabled_note": "last_completed_run conclusion=None (verdict=GREEN_VERIFIED); not STABLE",
    "cost": {
     "minutes": 2177.0,
@@ -15182,11 +15043,7 @@
     "avg_minutes_per_run": 9.8,
     "wasted_minutes": 241.9
    },
-   "verdict_note": "gh jobs: QA Market Validation=success, steps_failed=0 gh log 913 lines, ##[error]=0 exit-fail=0 traceback=0 gh fallback: tracker ingest had in_progress placeholder (job conclusion None, no log) at 12:42Z check; gh jobs+log show completed success clean.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T09:26"
+   "verdict_note": "gh jobs: QA Market Validation=success, steps_failed=0 gh log 913 lines, ##[error]=0 exit-fail=0 traceback=0 gh fallback: tracker ingest had in_progress placeholder (job conclusion None, no log) at 12:42Z check; gh jobs+log show completed success clean."
   },
   {
    "slug": "quan-engine-live",
@@ -15702,7 +15559,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48377869595,
     "conclusion": "success",
@@ -15710,7 +15567,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48491581070,
+   "last_verified_run_id": null,
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 36.0,
@@ -15719,11 +15576,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T06:58"
+   "verdict_note": "parallel review: recent runs success"
   },
   {
    "slug": "regime-detector",
@@ -15970,7 +15823,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 47604582637,
     "conclusion": "success",
@@ -15987,9 +15840,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash"
+   "verdict_note": "parallel review: recent runs success"
   },
   {
    "slug": "robust-edge-miner",
@@ -16606,7 +16457,7 @@
      }
     ]
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "at": "2026-12-09T03:23:00Z",
     "branch": "main",
@@ -16614,7 +16465,7 @@
     "id": 48220431863
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48220431863,
+   "last_verified_run_id": null,
    "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
    "cost": {
     "minutes": 196.0,
@@ -16623,11 +16474,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-09T03:23"
+   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md"
   },
   {
    "slug": "sidecar-status-update",
@@ -16700,7 +16547,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
     "id": 48230629190,
     "conclusion": "success",
@@ -16708,7 +16555,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48474152026,
+   "last_verified_run_id": "48447745569",
    "feature_disabled_note": "",
    "cost": {
     "minutes": 20.0,
@@ -16717,12 +16564,7 @@
     "avg_minutes_per_run": 1.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED was two zero-JOB runs: main's sign-coherence-gate.yml carried NESTED conflict markers at 73ce5df9 and ce4e7c97 (lines 48/49 double <<<<<<< HEAD, then two ======= and two >>>>>>> closers), so GitHub created the run and executed nothing. The file is 6,201 B on main and parses; dispatched run 48447745569 succeeded with a real side effect - 'Found 0 sign-flips', 'Full report written to reports/sign_coherence_2026-12-10.json', committed as [main 305c42dd].",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T04:45",
-   "verify_note": "2026-12-09 flip gone; latest scheduled run green"
+   "verdict_note": "RED was two zero-JOB runs: main's sign-coherence-gate.yml carried NESTED conflict markers at 73ce5df9 and ce4e7c97 (lines 48/49 double <<<<<<< HEAD, then two ======= and two >>>>>>> closers), so GitHub created the run and executed nothing. The file is 6,201 B on main and parses; dispatched run 48447745569 succeeded with a real side effect - 'Found 0 sign-flips', 'Full report written to reports/sign_coherence_2026-12-10.json', committed as [main 305c42dd]."
   },
   {
    "slug": "signal-engine",
@@ -17111,7 +16953,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48342235114,
     "conclusion": "success",
@@ -17119,7 +16961,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48291418843,
+   "last_verified_run_id": null,
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 28.0,
@@ -17128,11 +16970,7 @@
     "avg_minutes_per_run": 3.5,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "local log 1627 lines (4 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: schedule-fields / resolve=success, social-sentiment=success, finnhub-data=success, sec-13f=skipped, consensus=success Jobs: 4 success + sec-13f skipped. Fatal markers 0.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-09T11:27"
+   "verdict_note": "local log 1627 lines (4 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: schedule-fields / resolve=success, social-sentiment=success, finnhub-data=success, sec-13f=skipped, consensus=success Jobs: 4 success + sec-13f skipped. Fatal markers 0."
   },
   {
    "slug": "smart-picks-tracker",
@@ -17160,7 +16998,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48407289568,
     "conclusion": "success",
@@ -17168,7 +17006,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48513623881,
+   "last_verified_run_id": 48407289568,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 280.0,
@@ -17177,9 +17015,7 @@
     "avg_minutes_per_run": 1.5,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash"
+   "verdict_note": "in-parent batch review"
   },
   {
    "slug": "social-prediction-tracker",
@@ -17960,7 +17796,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48377725742,
     "conclusion": "success",
@@ -17968,7 +17804,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48442081537,
+   "last_verified_run_id": 48377725742,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 753.0,
@@ -17977,9 +17813,7 @@
     "avg_minutes_per_run": 37.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Cost defect remediated in PR #1727 (fetch-depth:1 + */12); latest run 48259309757 succeeded",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash"
+   "verdict_note": "Cost defect remediated in PR #1727 (fetch-depth:1 + */12); latest run 48259309757 succeeded"
   },
   {
    "slug": "strategy-forward-tester",
@@ -18870,7 +18704,7 @@
     "id": 48414367861
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48489556522,
+   "last_verified_run_id": 48414367861,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 809.0,
@@ -18879,9 +18713,7 @@
     "avg_minutes_per_run": 3.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 48443779630 failed on 'could not create remote directory riseoftheclaw/css' because the second ensure_dir() had no return; fixed in #1876. Awaiting the next weekday 14:00-21:00Z window to prove the subdir uploads.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash"
+   "verdict_note": "Run 48443779630 failed on 'could not create remote directory riseoftheclaw/css' because the second ensure_dir() had no return; fixed in #1876. Awaiting the next weekday 14:00-21:00Z window to prove the subdir uploads."
   },
   {
    "slug": "torontoevent-backtest-and-deploy-roocode",
@@ -19062,7 +18894,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
     "id": 48413935763,
     "conclusion": null,
@@ -19070,7 +18902,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48515005082,
+   "last_verified_run_id": "48443167252",
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 2833.0,
@@ -19079,11 +18911,7 @@
     "avg_minutes_per_run": 4.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED predates the sampled window: the last three runs (48443167252, 48434517429, 48430044752) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T09:32"
+   "verdict_note": "RED predates the sampled window: the last three runs (48443167252, 48434517429, 48430044752) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim."
   },
   {
    "slug": "torontoevent-goldmine-tracker",
@@ -19156,7 +18984,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 48404122360,
     "conclusion": "success",
@@ -19164,7 +18992,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48510080474,
+   "last_verified_run_id": null,
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 200.0,
@@ -19173,11 +19001,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-10T09:00"
+   "verdict_note": "in-parent batch review"
   },
   {
    "slug": "torontoevent-spike-scanner",
@@ -19235,22 +19059,22 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "NEVER_RAN",
+   "verdict": "RETIRED",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "schedule",
    "priority_quadrant": "Q?",
    "priority": {
+    "avg_minutes": null,
+    "failure_rate": null,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "no usage data",
-    "source": "none",
     "runs": null,
-    "failure_rate": null,
-    "avg_minutes": null,
-    "flags": [],
-    "findings": []
+    "source": "none"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "at": null,
     "branch": null,
@@ -19261,7 +19085,7 @@
    "last_verified_run_id": null,
    "feature_disabled_note": "residue/disabled corpus file (category='residue' or non-yml file state); not an active workflow",
    "cost": null,
-   "verdict_note": "file=track-quick-picks.yml.disabled not a GitHub workflow file File .yml.disabled, never in sample."
+   "verdict_note": "RETIRED: workflow file removed from the repo (state=deleted); last successful scheduled run 2026-12-07 23:58Z."
   },
   {
    "slug": "traditional-test-portfolios",
@@ -19351,7 +19175,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "in-parent batch review | 2026-12-10 (#1973): ran on EVERY pull request with no paths filter and downloads a 26-34 MB live payload per run (28 runs / 25 min in a measured 107-minute window). Verdict depends only on tools/assert_tribunal_runs.py + alpha_engine.audit3_tribunal and its import closure, so pull_request now takes paths for those and workflow_dispatch stays unfiltered. Verified by strict YAML parse; effect measurable next window."
   },
   {
    "slug": "tv-paper-tpsl-watchdog",
@@ -19812,7 +19636,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-09",
    "last_completed_run": {
     "id": 47766735411,
     "conclusion": "success",
@@ -19820,7 +19644,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 47766735411,
+   "last_verified_run_id": null,
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 13.0,
@@ -19829,11 +19653,7 @@
     "avg_minutes_per_run": 13.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-07T07:01"
+   "verdict_note": "parallel review: recent runs success"
   },
   {
    "slug": "verification-tests",
@@ -20163,22 +19983,22 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "NEVER_RAN",
+   "verdict": "RETIRED",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "schedule",
    "priority_quadrant": "Q?",
    "priority": {
+    "avg_minutes": null,
+    "failure_rate": null,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "no usage data",
-    "source": "none",
     "runs": null,
-    "failure_rate": null,
-    "avg_minutes": null,
-    "flags": [],
-    "findings": []
+    "source": "none"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "at": null,
     "branch": null,
@@ -20189,7 +20009,7 @@
    "last_verified_run_id": null,
    "feature_disabled_note": "residue/disabled corpus file (category='residue' or non-yml file state); not an active workflow",
    "cost": null,
-   "verdict_note": "file=weekly-stock-simulation.yml.disabled not a GitHub workflow file File .yml.disabled, never in sample."
+   "verdict_note": "RETIRED: workflow file removed from the repo (state=deleted); last successful scheduled run 2026-12-06 06:57Z, plus a failing workflow_dispatch 2026-12-08 before removal."
   },
   {
    "slug": "weekly-strategy-scorecard",
@@ -20534,7 +20354,7 @@
     "id": 48292246878
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48292246878,
+   "last_verified_run_id": null,
    "feature_disabled_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md. | 2026-12-10: portfolio_optimizer and transfer_entropy are FIXED and verified in production (dispatch run 48482282645: 'Got 250 days of returns for 12 tickers', 'Tickers analyzed: 15 / Pairs computed: 210', zero 'Adj Close' mentions) - #1903 (Adj Close -> Close fallback) and #1905 (business-day calendar before the coverage filter). Verdict stays SILENT_FAILURE because the same run still has MySQL 1045 for 'ejaguiar1_stocks'@'13.71.231.37' (host-scoped grant, a different runner IP each run) and '[utils] ERROR: POST ingest_regime: Missing market data'.",
    "cost": {
     "minutes": 39.0,
@@ -20543,11 +20363,7 @@
     "avg_minutes_per_run": 4.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md. | 2026-12-10: portfolio_optimizer and transfer_entropy are FIXED and verified in production (dispatch run 48482282645: 'Got 250 days of returns for 12 tickers', 'Tickers analyzed: 15 / Pairs computed: 210', zero 'Adj Close' mentions) - #1903 (Adj Close -> Close fallback) and #1905 (business-day calendar before the coverage filter). Verdict stays SILENT_FAILURE because the same run still has MySQL 1045 for 'ejaguiar1_stocks'@'13.71.231.37' (host-scoped grant, a different runner IP each run) and '[utils] ERROR: POST ingest_regime: Missing market data'.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-09T11:36"
+   "verdict_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md. | 2026-12-10: portfolio_optimizer and transfer_entropy are FIXED and verified in production (dispatch run 48482282645: 'Got 250 days of returns for 12 tickers', 'Tickers analyzed: 15 / Pairs computed: 210', zero 'Adj Close' mentions) - #1903 (Adj Close -> Close fallback) and #1905 (business-day calendar before the coverage filter). Verdict stays SILENT_FAILURE because the same run still has MySQL 1045 for 'ejaguiar1_stocks'@'13.71.231.37' (host-scoped grant, a different runner IP each run) and '[utils] ERROR: POST ingest_regime: Missing market data'."
   },
   {
    "slug": "worldclass-pipeline",
@@ -20583,7 +20399,7 @@
     "id": 48401342749
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48401342749,
+   "last_verified_run_id": null,
    "feature_disabled_note": "SILENT_FAILURE stands. Run 48401342749 (2026-12-09T20:45Z, success) has five runtime failures. FIXED since: portfolio_optimizer and transfer_entropy ('Adj Close', #1903/#1905) and regime_detector (float() on a Series from yfinance MultiIndex, #1921). REMAINING, all credential/environment: MySQL 1045 for 'ejaguiar1_stocks'@'172.190.109.211' (host-scoped grant, #1917), FRED 400 across T10Y2Y/UNRATE/VIXCLS/FEDFUNDS/DGS10 (key present but rejected - fred_macro.py logs a different 'not set - skipping' message when the key is absent, so this is an expired/invalid FRED_API_KEY), and 'POST ingest_regime: Missing market data'.",
    "cost": {
     "minutes": 130.0,
@@ -20592,11 +20408,7 @@
     "avg_minutes_per_run": 11.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "SILENT_FAILURE stands. Run 48401342749 (2026-12-09T20:45Z, success) has five runtime failures. FIXED since: portfolio_optimizer and transfer_entropy ('Adj Close', #1903/#1905) and regime_detector (float() on a Series from yfinance MultiIndex, #1921). REMAINING, all credential/environment: MySQL 1045 for 'ejaguiar1_stocks'@'172.190.109.211' (host-scoped grant, #1917), FRED 400 across T10Y2Y/UNRATE/VIXCLS/FEDFUNDS/DGS10 (key present but rejected - fred_macro.py logs a different 'not set - skipping' message when the key is absent, so this is an expired/invalid FRED_API_KEY), and 'POST ingest_regime: Missing market data'.",
-   "last_verified_at": "2026-12-10",
-   "verified_by": "hermes-deepseek-flash",
-   "verified_conclusion": "success",
-   "verified_minutes": "2026-12-09T20:53"
+   "verdict_note": "SILENT_FAILURE stands. Run 48401342749 (2026-12-09T20:45Z, success) has five runtime failures. FIXED since: portfolio_optimizer and transfer_entropy ('Adj Close', #1903/#1905) and regime_detector (float() on a Series from yfinance MultiIndex, #1921). REMAINING, all credential/environment: MySQL 1045 for 'ejaguiar1_stocks'@'172.190.109.211' (host-scoped grant, #1917), FRED 400 across T10Y2Y/UNRATE/VIXCLS/FEDFUNDS/DGS10 (key present but rejected - fred_macro.py logs a different 'not set - skipping' message when the key is absent, so this is an expired/invalid FRED_API_KEY), and 'POST ingest_regime: Missing market data'."
   },
   {
    "slug": "wsl-runner-manager",

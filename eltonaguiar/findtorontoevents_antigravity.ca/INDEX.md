@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: BY_DESIGN=39, COST_DEFECT=1, GREEN_VERIFIED=397, NEVER_RAN=7, PROVISIONAL_GREEN=10, RED=1, SILENT_FAILURE=5
+Verdicts: BY_DESIGN=39, COST_DEFECT=1, GREEN_VERIFIED=397, NEVER_RAN=1, PROVISIONAL_GREEN=10, RED=1, RETIRED=6, SILENT_FAILURE=5
 
 Final states: ACTIVE_WORK=81, COST_ONLY=1, ONE_OFF_ARCHIVE=38, STABLE=340 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -464,12 +464,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| NEVER_RAN | Q? | workflow_dispatch | `battleground-mass-backtest-part2-2` | 7 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| NEVER_RAN | Q? | schedule | `bt-backtest-trades-sync-2` | 4 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| NEVER_RAN | Q? | schedule | `daily-stock-refresh` | 2 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| NEVER_RAN | Q? | push | `deploy-pages` | 1 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| NEVER_RAN | Q? | schedule | `track-quick-picks` | 3 | - | - | - | ONE_OFF_ARCHIVE | - | - |
-| NEVER_RAN | Q? | schedule | `weekly-stock-simulation` | 7 | - | - | - | ONE_OFF_ARCHIVE | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `ai-leaderboard-refresh-2` | 4 | - | - | - | ONE_OFF_ARCHIVE | - | - |
 | BY_DESIGN | Q? | schedule | `alpha-engine-bond` | 6 | - | - | - | ONE_OFF_ARCHIVE | - | - |
 | BY_DESIGN | Q? | schedule | `alpha-suite-daily-refresh` | 6 | - | - | - | ONE_OFF_ARCHIVE | - | - |
@@ -494,3 +488,9 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | unknown | `queue-probe-max` | None | - | - | - | ONE_OFF_ARCHIVE | - | - |
 | BY_DESIGN | Q? | unknown | `queue-probe-single` | None | - | - | - | ONE_OFF_ARCHIVE | - | - |
 | BY_DESIGN | Q? | schedule | `torontoevent-backtest-and-deploy-roocode` | 4 | - | - | - | ONE_OFF_ARCHIVE | - | - |
+| RETIRED | Q? | workflow_dispatch | `battleground-mass-backtest-part2-2` | 7 | - | - | - | ONE_OFF_ARCHIVE | - | - |
+| RETIRED | Q? | schedule | `bt-backtest-trades-sync-2` | 4 | - | - | - | ONE_OFF_ARCHIVE | - | - |
+| RETIRED | Q? | schedule | `daily-stock-refresh` | 2 | - | - | - | ONE_OFF_ARCHIVE | - | - |
+| RETIRED | Q? | push | `deploy-pages` | 1 | - | - | - | ONE_OFF_ARCHIVE | - | - |
+| RETIRED | Q? | schedule | `track-quick-picks` | 3 | - | - | - | ONE_OFF_ARCHIVE | - | - |
+| RETIRED | Q? | schedule | `weekly-stock-simulation` | 7 | - | - | - | ONE_OFF_ARCHIVE | - | - |
