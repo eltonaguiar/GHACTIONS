@@ -170,7 +170,8 @@ def main():
             continue
         stamp = {
             "id": run.get("id"),
-            "at": run.get("updated_at") or run.get("created_at"),
+            "at": run.get("run_started_at") or run.get("created_at") or run.get("updated_at"),  # 2026-12-10: was updated_at, which is a metadata touch - battle_test run 27452766767 ran 2026-06-13 but carried
+            # updated_at 2026-12-06, so a six-month-old workflow read as "ran last week".
             "conclusion": run.get("conclusion"),
             "branch": run.get("head_branch"),
         }

@@ -10,12 +10,11 @@
   "main": 43
  },
  "verdicts": {
-  "BY_DESIGN": 48,
+  "BY_DESIGN": 49,
   "NEVER_RAN": 1,
-  "GREEN_VERIFIED": 403,
-  "SILENT_FAILURE": 4,
-  "COST_DEFECT": 1,
-  "PROVISIONAL_GREEN": 3
+  "GREEN_VERIFIED": 404,
+  "SILENT_FAILURE": 5,
+  "COST_DEFECT": 1
  },
  "final_states": {
   "COST_ONLY": 1,
@@ -2285,7 +2284,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "PROVISIONAL_GREEN",
+   "verdict": "BY_DESIGN",
    "claimed_by": null,
    "workflow_state": "not_in_api",
    "event_type": "schedule",
@@ -2300,18 +2299,19 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "at": "2026-12-06T05:44:57Z",
+    "at": "2026-06-13T01:39:52Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 27452766767
+    "id": 27452766767,
+    "note_2026_12_10": "corrected from 2026-12-06T05:44:57Z: that value was the run's updated_at, a metadata touch, not when it ran"
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
    "feature_disabled_note": "workflow_state=not_in_api; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "gh jobs: battle-test=success, steps_failed=0 gh logs ERROR gh: Server Error (HTTP 410) Workflow state=deleted (gh). Latest main run is 2026-06-13; jobs API shows steps all success, but log is gone: no local tracker log and gh logs HTTP 410. Cannot give clean-log proof; retired .yml."
+   "verdict_note": "gh jobs: battle-test=success, steps_failed=0 gh logs ERROR gh: Server Error (HTTP 410) Workflow state=deleted (gh). Latest main run is 2026-06-13; jobs API shows steps all success, but log is gone: no local tracker log and gh logs HTTP 410. Cannot give clean-log proof; retired .yml. 2026-12-10 reclassified from PROVISIONAL_GREEN to BY_DESIGN: the file is retired on main (.github/workflows/battle_test.yml.retired - the .yml is gone, git cat-file rc=128), while GitHub still serves its historical runs. Its newest run, 27452766767, started 2026-06-13T01:39:52Z - not the 2026-12-06 the corpus showed, which came from updated_at. A retired workflow with a six-month-old run cannot be 'provisional green'; it is intentionally non-running. This also exposed a corpus-wide defect: refresh_meta.py and reconcile_latest_runs.py both stored updated_at as the run date; both now prefer run_started_at, with tests/test_run_date_not_updated_at.py pinning the order."
   },
   {
    "slug": "battleground-mass-backtest",
@@ -7556,7 +7556,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "PROVISIONAL_GREEN",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "unknown",
    "event_type": "push",
@@ -7573,7 +7573,7 @@
    "last_verified_run_id": "48456095943",
    "feature_disabled_note": "workflow_state=unknown; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "Promoted from PROVISIONAL_GREEN with positive evidence in run 10:07Z: check_fix_survivals.py --self-test passes and the check prints per-fix \"ok\" lines including genome-ftp-single-retry, which my #1971 re-pointed at the superseding deploy. It also caught a genuine supersession today, so it is not merely quiet."
+   "verdict_note": "Promoted from PROVISIONAL_GREEN with positive evidence in run 10:07Z: check_fix_survivals.py --self-test passes and the check prints per-fix \"ok\" lines including genome-ftp-single-retry, which my #1971 re-pointed at the superseding deploy. It also caught a genuine supersession today, so it is not merely quiet. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48529741435: the job runs 'python3 tools/check_fix_survivals.py --self-test' which printed 'self-test OK: intact passes; reverted, regressed and deleted are all caught', then the real check printed 12 'ok' rows (polymarket-push-fails-loudly, genome-ftp-single-retry, scanner-empty-book-reason, tracker-unmasked, multi-asset-push-fails-loudly, variation-portfolio-null-confidence, zero-job-run-guard, audit-duplicates-report, meme-scanner-freshness-scoped, literal-secret-ratchet, ...). A self-test that proves the checker can fail, beside 12 passing rows, is the strongest evidence shape in this corpus."
   },
   {
    "slug": "forex-agent",
@@ -15340,13 +15340,13 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "PROVISIONAL_GREEN",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "unknown",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": null,
-   "reviewed_at": "2026-12-10T01:32Z",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "at": "2026-12-10T00:47:47Z",
     "branch": "main",
@@ -15355,9 +15355,9 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "workflow_state=unknown; cannot be STABLE while inactive/unmeasured",
+   "feature_disabled_note": "This was a DARK workflow: 1,207 runs total and no corpus row until 2026-12-10, so every review on this page was blind to it. Cron is '19 */4 * * *' (6/day) although the file's own header comment says 'Auto-run every 15 minutes' - the comment is stale, the cron is not 15-minute. Last three runs (48442889483 00:47, 48397206772 20:24, 48349179428 16:27) all concluded success, so this is PROVISIONAL_GREEN: the run conclusion is all that is known, no log was read. 2026-12-10 demoted from PROVISIONAL_GREEN to SILENT_FAILURE on run 48505311263, which concluded success while printing 'Status: FAILED' / 'Error: Database connection failed', with the very next step reporting 'Initialized: True', 'Last updated: Never', 'Promoted: 0', 'Testing: 0', 'Eliminated: 0' - the engine had produced no ranking at all. It was held green by continue-on-error: true plus a trailing '|| echo \"$RESP\"'. The same run also echoed a literal endpoint key twice (the step-script echo and the Summary step). Fixed in PR #1989: key moved to secret RAPID_VALIDATION_KEY, ok:false or non-JSON now exits 1, FTP upload failures raise ::error instead of an unconditional 'Files deployed'. Next run must be RED with 'Error: Database connection failed' until the server-side DB is repaired - a green run with 'Status: FAILED' in it must not reappear.",
    "cost": null,
-   "verdict_note": "This was a DARK workflow: 1,207 runs total and no corpus row until 2026-12-10, so every review on this page was blind to it. Cron is '19 */4 * * *' (6/day) although the file's own header comment says 'Auto-run every 15 minutes' - the comment is stale, the cron is not 15-minute. Last three runs (48442889483 00:47, 48397206772 20:24, 48349179428 16:27) all concluded success, so this is PROVISIONAL_GREEN: the run conclusion is all that is known, no log was read."
+   "verdict_note": "This was a DARK workflow: 1,207 runs total and no corpus row until 2026-12-10, so every review on this page was blind to it. Cron is '19 */4 * * *' (6/day) although the file's own header comment says 'Auto-run every 15 minutes' - the comment is stale, the cron is not 15-minute. Last three runs (48442889483 00:47, 48397206772 20:24, 48349179428 16:27) all concluded success, so this is PROVISIONAL_GREEN: the run conclusion is all that is known, no log was read. 2026-12-10 demoted from PROVISIONAL_GREEN to SILENT_FAILURE on run 48505311263, which concluded success while printing 'Status: FAILED' / 'Error: Database connection failed', with the very next step reporting 'Initialized: True', 'Last updated: Never', 'Promoted: 0', 'Testing: 0', 'Eliminated: 0' - the engine had produced no ranking at all. It was held green by continue-on-error: true plus a trailing '|| echo \"$RESP\"'. The same run also echoed a literal endpoint key twice (the step-script echo and the Summary step). Fixed in PR #1989: key moved to secret RAPID_VALIDATION_KEY, ok:false or non-JSON now exits 1, FTP upload failures raise ::error instead of an unconditional 'Files deployed'. Next run must be RED with 'Error: Database connection failed' until the server-side DB is repaired - a green run with 'Status: FAILED' in it must not reappear."
   },
   {
    "slug": "real_2hour_challenge",

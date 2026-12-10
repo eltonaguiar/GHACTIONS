@@ -57,7 +57,8 @@ def main():
             continue
         rr = (runs.get("workflow_runs") or [{}])[0]
         new = {"id": rr.get("id"), "conclusion": rr.get("conclusion"),
-               "at": rr.get("updated_at"), "branch": rr.get("head_branch")}
+               "at": rr.get("run_started_at") or rr.get("created_at") or rr.get("updated_at"),  # 2026-12-10: not updated_at - it is a metadata touch (see refresh_meta.py)
+               "branch": rr.get("head_branch")}
         old = m.get("last_completed_run") or {}
         if new["id"] and new["id"] != old.get("id"):
             drift.append({"slug": slug, "old": old, "new": new, "state": lw["state"]})
