@@ -325,7 +325,10 @@ def main():
         try:
             os.makedirs(os.path.join(tmp, "data"))
             shutil.copy(os.path.join(src, "index.html"), os.path.join(tmp, "index.html"))
-            for f in ("workflows.json", "artifacts.json", "reviews.json"):
+            # 2026-12-10: page_manifest.json was missing from this copy, so the temp tree fell back to a LIVE
+            # comparison against data files with no INDEX.json next to them and the "unmodified copy" failed --
+            # the self-test then refused to certify anything ("proves nothing") on an already-clean repo.
+            for f in ("workflows.json", "artifacts.json", "reviews.json", "page_manifest.json"):
                 shutil.copy(os.path.join(src, "data", f), os.path.join(tmp, "data", f))
             ok_before = main_check(tmp)
             page = os.path.join(tmp, "index.html")
@@ -361,11 +364,23 @@ def main():
         if cur != v:
             stale.append((i, cur[:60], v[:60]))
     if a.bake:
+        # 2026-12-10: only ids whose element actually exists may enter the manifest. Writing `want` wholesale meant an
+        # id with no element (e.g. #c-v-action_required after the verdict left the vocabulary and its chip was removed)
+        # sat in the manifest forever, so --check reported `<missing>` on every run and --bake could never clear it.
+        written = {}
+        skipped = []
         for i, v in want.items():
+            if not element_re(i).search(html):
+                skipped.append(i)
+                continue
             html = element_re(i).sub(lambda m, v=v: m.group(1) + v + m.group(3), html, count=1)
+            written[i] = v
         open(page, "w", encoding="utf-8", newline="").write(html)   # preserve existing line endings verbatim
-        write_manifest(a.root, want)
-        print(f"baked {len(want)} literals into index.html (manifest: data/page_manifest.json)")
+        write_manifest(a.root, written)
+        print(f"baked {len(written)} literals into index.html (manifest: data/page_manifest.json)")
+        if skipped:
+            print(f"::warning title={len(skipped)} literal(s) dropped - no element in index.html::"
+                  f"{', '.join(skipped[:6])} - the page no longer renders them, so they are removed from the manifest")
         return 0
     if a.check:
         return main_check(a.root, strict=getattr(a, "strict", False))
