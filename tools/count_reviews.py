@@ -59,8 +59,27 @@ def measure(root):
         # reported it as "the corpus has FEWER items", i.e. as though documents had been
         # deleted. Sizes still come from the newest document so the size series stays
         # comparable with the recorded figures.
-        texts = {n: open(os.path.join(repo, n), encoding="utf-8", errors="replace").read()
-                 for n in mds}
+        # 2026-12-10: a TRACKED file can be absent from the working tree -- `git ls-files` lists
+        # the index, not the disk. This repo's corpus is shared by several agents in one working
+        # tree, so an unstaged deletion by a peer (`git status` showed " D") reached this tool and
+        # crashed it with FileNotFoundError, taking down the whole gate. Name the file and carry
+        # on: the missing document contributes nothing, and the warning says so rather than
+        # silently under-counting.
+        texts = {}
+        _missing = []
+        for n in mds:
+            fp = os.path.join(repo, n)
+            if not os.path.exists(fp):
+                _missing.append(n)
+                continue
+            texts[n] = open(fp, encoding="utf-8", errors="replace").read()
+        if _missing:
+            print(f"::warning::count_reviews::tracked review file(s) missing from the working tree "
+                  f"and therefore not measured: {', '.join(_missing)}")
+        if not texts:
+            no_review.append(slug)
+            continue
+        mds = [n for n in mds if n in texts]
         newest = texts[mds[-1]]
         p = os.path.join(repo, mds[-1])
         t = newest
