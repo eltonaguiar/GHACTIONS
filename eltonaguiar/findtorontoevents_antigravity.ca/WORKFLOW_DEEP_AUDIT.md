@@ -948,3 +948,21 @@ Reviewer hermes-deepseek-flash-psc. These 6 were in the metadata gap (corpus 460
 | deploy-fte-index | 10 | 2 | 0.9 / 2.3 | PROVISIONAL_GREEN | zero-job startup on 228e01a |
 
 Correction to the metadata audit: the "342 malformed claim files" figure is an artefact of applying a verdict schema to claim files. CLAIMS/*.json use claim.v1 (schema/workflow/file/agent/run_ids/status) plus optional verdict fields; 309/346 carry a verdict and 303/346 carry evidence. There is no mass corruption.
+
+
+## Batch: uncovered sweep #2 — 2026-12-10 11:51 UTC
+8 more workflows from the 96-uncovered set (50 active remained before this batch). All failures traced to the **2026-12-09T10:44-10:48Z zero-job startup wave** on push 228e01a - `jobs=0`, `--log-failed` returns 0 lines, no failed step exists. None is a code defect.
+
+| workflow | runs | fails | verdict | basis |
+|---|---|---|---|---|
+| _dynamic-runner-template | 2 | 2 | PROVISIONAL_GREEN | both zero-job startup 10:46Z; reusable template |
+| _schedule-fields | 0 | 0 | PROVISIONAL_GREEN | runs inside callers (48471024191); empty standalone list != no runs |
+| deploy-alpha-dashboard | 10 | 2 | PROVISIONAL_GREEN | zero-job startup 10:47Z |
+| deploy-competition-to-site | 10 | 0 | GREEN_VERIFIED | workflow_run-triggered, no cron |
+| deploy-fc-frontend | 10 | 2 | PROVISIONAL_GREEN | zero-job startup 10:46Z |
+| deploy-fte-events-json | 10 | 2 | PROVISIONAL_GREEN | zero-job startup 10:47Z |
+| deploy-fte-integrations | 8 | 4 | PROVISIONAL_GREEN | highest fail rate; latest failure still jobs=0 |
+| dispatch-registry-changed | 3 | 0 | GREEN_VERIFIED | push dispatch + fast-path pager |
+
+Sheet rows written: 3, 4, 117, 120, 123, 126, 128, 140.
+Running total this session: 14 workflows newly covered (6 + 8); active-uncovered down 56 -> 48.
