@@ -1,6 +1,6 @@
 {
  "schema": "gha-validated-fixes/v1",
- "generated_at": "2026-12-10T11:54:24Z",
+ "generated_at": "2026-12-10T13:53:48Z",
  "generated_by": "hermes audit loop",
  "purpose": "the corpus reported 'Failure reproduced / validated fix: 0 recorded'. These are fixes with a real validation run and a cited log line -- the two things that class requires. Nothing here is a stub.",
  "entries": [
@@ -295,10 +295,30 @@
     "##[warning]rapid_validation/dashboard_CLAUDECODE_Feb152026.html is not in the repository - nothing to upload for the dashboard"
    ],
    "date": "2026-12-10"
+  },
+  {
+   "workflow": "genome-daily-pipeline",
+   "slug": "genome-daily-pipeline",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "Log volume, separate from the FTP defect already recorded for this workflow. Three per-item logger.info calls inside the --mode permute loop (genome/dna_engine.py:369 'Created offspring:', genome/strategy_registry.py:373 'Strategy ... registered/updated', :561 'Permutation ... registered'). Run 48545110198 emitted 907,600 lines / 157,571,355 bytes, of which 900,438 (99.2%) were those three messages repeated 300,146x each - ~1.26 GB/day at 8 runs/day, ~38 GB/month - leaving the lines that matter at roughly 1 in 900,000. Both modules set basicConfig(level=INFO) with a FileHandler, so the noise also grew dna_engine.log / strategy_registry.log on disk.",
+   "fix": [
+    "PR #2030 (da3436e9) - demote the three calls to logger.debug; every summary line stays at INFO"
+   ],
+   "validation_run": "48553548895",
+   "validation": "completed success on sha da3436e9 (the merge commit). Log 157,571,355 B -> 1,057,692 B (-99.33%); 907,600 lines -> 7,068 (-99.22%).",
+   "cited_log_line": [
+    "'Created offspring:' 0 occurrences (was 300,146)",
+    "'Strategy combo_' 0 occurrences (was 300,146)",
+    "'registered' 2 occurrences (was 300,146)",
+    "2026-12-10 13:31:28,731 - DNAEngine - INFO - Generated 300146 permutations from 61 strategies",
+    "Uploading: 0 B -- Deleting: 0 B -- Replacing: 554 kB  |  Sync complete. Saving current server state to \"/findtorontoevents.ca/genome/.ftp-deploy-sync-state.json\""
+   ],
+   "evidence_note": "Counted on the live log of the validating run, not inferred. The summary line and both hosts' 'Sync complete' survive, so per-item chatter was silenced without losing the run's meaningful output.",
+   "date": "2026-12-10"
   }
  ],
  "summary": {
-  "validated": 15,
+  "validated": 16,
   "pending": 2,
   "reviewed_no_fix": 1
  }
