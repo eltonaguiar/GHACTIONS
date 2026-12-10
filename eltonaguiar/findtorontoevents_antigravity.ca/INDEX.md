@@ -1,21 +1,21 @@
 # eltonaguiar/findtorontoevents_antigravity.ca - workflow index
 
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
-Derived from `WORKFLOWS/*/meta.json` | 458 workflows | 9 shards
+Derived from `WORKFLOWS/*/meta.json` | 459 workflows | 9 shards
 
-Verdicts: BY_DESIGN=39, COST_DEFECT=1, GREEN_VERIFIED=393, MASKED=4, NEVER_RAN=7, PROVISIONAL_GREEN=7, RED=1, SILENT_FAILURE=6
+Verdicts: BY_DESIGN=39, COST_DEFECT=1, GREEN_VERIFIED=392, MASKED=4, NEVER_RAN=7, PROVISIONAL_GREEN=9, RED=1, SILENT_FAILURE=6
 
-Final states: ACTIVE_WORK=84, COST_ONLY=1, ONE_OFF_ARCHIVE=38, STABLE=335 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=86, COST_ONLY=1, ONE_OFF_ARCHIVE=38, STABLE=334 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
-Quadrants: Q1=1, Q2=88, Q3=15, Q4=223, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
+Quadrants: Q1=1, Q2=88, Q3=15, Q4=224, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
-Events: schedule=346, workflow_dispatch=56, pull_request=24, unknown=15, push=10, workflow_run=4, workflow_call=3
+Events: schedule=347, workflow_dispatch=56, pull_request=24, unknown=15, push=10, workflow_run=4, workflow_call=3
 
-Cost (usage export): **156,398 minutes**, **11,686 wasted on failures**, 378 workflows with cost data.
+Cost (usage export): **156,341 minutes**, **11,686 wasted on failures**, 377 workflows with cost data.
 
 Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT -> STALE -> NEVER_RAN -> the rest. Claim the slug in `CLAIMS/` before spending API quota.
 
-## scheduled (338)
+## scheduled (339)
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -268,7 +268,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `prune-strategy-performance` | 7 | 8 | 0 | 48220139839 | STABLE | 48220139839 | - |
 | GREEN_VERIFIED | Q4 | schedule | `quant-auditor-deep-nightly` | 4 | 8 | 0 | 48247567271 | STABLE | 48247567271 | - |
 | GREEN_VERIFIED | Q4 | schedule | `quick-guess-ml` | 6 | 441 | 0 | 48406784951 | STABLE | 48406784951 | - |
-| GREEN_VERIFIED | Q4 | schedule | `rapid-validation-claudecode_feb152026` | 0 | 57 | 0 | 48397206772 | STABLE | 48397206772 | - |
 | GREEN_VERIFIED | Q2 | schedule | `realtime-challenge` | 7 | 747 | 0 | 48412964112 | STABLE | 48412964112 | - |
 | GREEN_VERIFIED | Q2 | schedule | `recommended-portfolio` | 0 | 327 | 0 | 48412132335 | STABLE | 48412132335 | - |
 | GREEN_VERIFIED | Q4 | schedule | `refresh-creator-updates` | 4 | 125 | 0 | 48215400315 | STABLE | 48215400315 | hermes-deepseek-flash |
@@ -356,7 +355,9 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | MASKED | Q2 | schedule | `multi-asset-scanner` | 5 | 1,016 | 0 | 48412998720 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q2 | schedule | `obi-snapshot` | 2 | 277 | 0 | 48412215685 | ACTIVE_WORK | 48444667007 | hermes-deepseek-flash |
 | MASKED | Q4 | schedule | `pick-data-quality-gate` | 7 | 11 | 0 | 48313091589 | ACTIVE_WORK | - | hermes-deepseek-flash |
+| PROVISIONAL_GREEN | Q4 | schedule | `rapid-validation-CLAUDECODE_Feb152026` | 0 | - | - | 48442889483 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 48413935763 | ACTIVE_WORK | 48443167252 | hermes-deepseek-flash |
+| PROVISIONAL_GREEN | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 48448867766 | ACTIVE_WORK | - | hermes-deepseek-flash |
 
 ## main (42)
 

@@ -1,18 +1,18 @@
 {
  "cost_totals": {
-  "minutes": 156398.0,
+  "minutes": 156341.0,
   "wasted_minutes": 11686.0,
-  "workflows_with_cost": 378
+  "workflows_with_cost": 377
  },
  "counts": {
-  "scheduled": 338,
+  "scheduled": 339,
   "dispatch": 48,
   "main": 42,
   "residue": 30
  },
  "derived_from": "WORKFLOWS/*/meta.json",
  "event_types": {
-  "schedule": 346,
+  "schedule": 347,
   "workflow_dispatch": 56,
   "pull_request": 24,
   "unknown": 15,
@@ -21,7 +21,7 @@
   "workflow_call": 3
  },
  "quadrants": {
-  "Q4": 223,
+  "Q4": 224,
   "Q?": 131,
   "Q2": 88,
   "Q3": 15,
@@ -31,10 +31,10 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 393,
+  "GREEN_VERIFIED": 392,
   "BY_DESIGN": 39,
+  "PROVISIONAL_GREEN": 9,
   "NEVER_RAN": 7,
-  "PROVISIONAL_GREEN": 7,
   "SILENT_FAILURE": 6,
   "MASKED": 4,
   "COST_DEFECT": 1,
@@ -14268,45 +14268,30 @@
   },
   {
    "category": "scheduled",
-   "claimed_by": null,
-   "cost": {
-    "minutes": 57.0,
-    "runs": 50,
-    "failure_pct": 0.0,
-    "avg_minutes_per_run": 1.1,
-    "wasted_minutes": 0.0
-   },
+   "claimed_by": "hermes-deepseek-flash",
+   "cost": null,
    "crons": 1,
    "event_type": "schedule",
    "file": "rapid-validation-CLAUDECODE_Feb152026.yml",
    "last_completed_run": {
-    "id": 48397206772,
+    "at": "2026-12-10T00:47:47Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-09T20:24:40Z",
-    "branch": "main"
+    "id": 48442889483
    },
    "path": ".github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml",
-   "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 50 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 50,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.1,
-    "flags": [],
-    "findings": []
-   },
+   "priority": null,
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:32Z",
    "shard": 0,
-   "slug": "rapid-validation-claudecode_feb152026",
+   "slug": "rapid-validation-CLAUDECODE_Feb152026",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "active"
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "This was a DARK workflow: 1,207 runs total and no corpus row until 2026-12-10, so every review on this page was blind to it. Cron is '19 */4 * * *' (6/day) although the file's own header comment says 'Auto-run every 15 minutes' - the comment is stale, the cron is not 15-minute. Last three runs (48442889483 00:47, 48397206772 20:24, 48349179428 16:27) all concluded success, so this is PROVISIONAL_GREEN: the run conclusion is all that is known, no log was read.",
+   "workflow_state": "unknown"
   },
   {
    "category": "dispatch",
@@ -19067,6 +19052,33 @@
    "verdict": "BY_DESIGN",
    "verdict_note": "Hosted ubuntu runner has no WSL; skip path is intentional by design",
    "workflow_state": "active"
+  },
+  {
+   "category": "scheduled",
+   "claimed_by": "hermes-deepseek-flash",
+   "cost": null,
+   "crons": 1,
+   "event_type": "schedule",
+   "file": "zero-job-run-guard.yml",
+   "last_completed_run": {
+    "at": "2026-12-10T01:30:17Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48448867766
+   },
+   "path": ".github/workflows/zero-job-run-guard.yml",
+   "priority": null,
+   "priority_quadrant": "Q4",
+   "reviewed_at": "2026-12-10T01:32Z",
+   "shard": 0,
+   "slug": "zero-job-run-guard",
+   "triggers": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "Added 2026-12-10 to catch the class that killed three workflows (a file that cannot be parsed still creates a run, executes nothing, and has no log). Dispatch run 48448867766 succeeded on every step: self-test printed 'self-test OK: zero-job failure flagged, ordinary failure not, cap honoured', then 'scanned 300 runs; looked up jobs for 13 failures; zero-job runs: 0', and the findings artifact uploaded (204 B). Real side effect, no masked step.",
+   "workflow_state": "unknown"
   }
  ]
 }
