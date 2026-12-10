@@ -1,82 +1,99 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.3,
-  "failure_pct": 0.0,
-  "minutes": 253.0,
-  "runs": 192,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 2,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 2,
-   "path": "runs/live-monitor-refresh/logs/",
-   "run_id": 48168856408
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.3,
+    "failure_pct": 0.0,
+    "minutes": 253.0,
+    "runs": 192,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 2,
-   "path": "runs/live-monitor-refresh/jobs_48168856408.json",
-   "run_id": 48168856408
+  "crons": 2,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 2,
+      "path": "runs/live-monitor-refresh/logs/",
+      "run_id": 48168856408
+    },
+    "run_json": {
+      "jobs": 2,
+      "path": "runs/live-monitor-refresh/jobs_48168856408.json",
+      "run_id": 48168856408
+    },
+    "workflow_yml": {
+      "sha256": "0b226a63700b06dcbd9eea23efd07401c491958fc669c24da46098ab3f1bbf7d",
+      "bytes": 13805,
+      "git_blob_sha": "095c5ec7d0e5da4851f8d321915f0448b1eeb222",
+      "captured_at": "2026-12-10T20:28:54Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "dc3252c912176205f988808c50ee6b0159977019ca2f31378b862063aaf50f32",
-   "bytes": 13801,
-   "git_blob_sha": "2f3ae0ff09926c77138c753e287b4fac1edb9276",
-   "captured_at": "2026-12-10T17:36:40Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "live-monitor-refresh.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48620518706,
+    "conclusion": "failure",
+    "at": "2026-12-10T18:48:12Z",
+    "branch": "main"
+  },
+  "metrics_measured": {
+    "avg_minutes": 1.58,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 22,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "path": ".github/workflows/live-monitor-refresh.yml",
+  "priority": {
+    "avg_minutes": 1.3,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q2",
+    "reason": "failure 0.0% < 10.0% but runs 192 >= 192 (p75 of source)",
+    "runs": 192,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q2",
+  "reviewed_at": "2026-12-10",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 1,
+  "slug": "live-monitor-refresh",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "RED",
+  "verdict_note": "RED 48620518706 (2026-12-10T18:48Z): 'curl: (22) ... 403' then '##[error]live_prices.php did not answer - the monitor cannot price the book'; gate records Kelly/Portfolio skipped. Third consecutive hourly red (16:46Z/17:46Z/18:48Z). Root cause #2090 empty SM_ADMIN_KEY, fix PR #2097. Separately, job hour-learning concluded success while printing 'Learning: Invalid admin key' / 'Apply: Invalid admin key' - a silent no-op on the learning path.",
+  "workflow_state": "active",
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 25,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 48620518706,
+  "output_chain": {
+    "writes": "live_signals (scan, expire), live_trade (track, auto_execute, recalculate_kelly), breaker_live (check), hour_learning (analyze, apply) - rows in the site DB via /live-monitor/api/*.php, authenticated with SM_ADMIN_KEY from secrets; no repo files, no FTP",
+    "state": "partial-api",
+    "on_main": true,
+    "non_writer_readers": 8,
+    "detail": "Recorded 2026-12-10T20:51:47Z from the stored workflow.yml (12 curl calls at lines 43-269). The auto-deriver keys on `git add` paths, so an HTTP-writing workflow reports derived_state 'none' even though every action mutates site state. Writes go to the site's own PHP admin API, not to a repo file, so 'on_main' means the workflow is on main, not that an artefact is. non_writer_readers=8 counts CODE files (php/js/py/html/ts) under origin/main that reference these endpoints; 14 references in total, the rest being gha_logs/*.jsonl, docs/ and reports/ prose.",
+    "reader_files": [
+      "investments/goldmines/windsurf/index.html",
+      "scripts/cusum_detector.py",
+      "scripts/hyperparam_optimizer.py",
+      "scripts/portfolio_optimizer.py",
+      "scripts/price_scraper_failover.py",
+      "scripts/utils.py",
+      "scripts/validation_framework.py",
+      "scripts/worldclass/meta_labeling.py"
+    ]
   }
- },
- "file": "live-monitor-refresh.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48620518706,
-  "conclusion": "failure",
-  "at": "2026-12-10T18:48:12Z",
-  "branch": "main"
- },
- "metrics_measured": {
-  "avg_minutes": 1.58,
-  "failure_rate": 0.0,
-  "failures": 0,
-  "runs": 22,
-  "source": "gha_job_tracker.sqlite3"
- },
- "path": ".github/workflows/live-monitor-refresh.yml",
- "priority": {
-  "avg_minutes": 1.3,
-  "failure_rate": 0.0,
-  "findings": [],
-  "flags": [],
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 192 >= 192 (p75 of source)",
-  "runs": 192,
-  "source": "usage-export"
- },
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-10",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 1,
- "slug": "live-monitor-refresh",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "RED",
- "verdict_note": "RED 48620518706 (2026-12-10T18:48Z): 'curl: (22) ... 403' then '##[error]live_prices.php did not answer - the monitor cannot price the book'; gate records Kelly/Portfolio skipped. Third consecutive hourly red (16:46Z/17:46Z/18:48Z). Root cause #2090 empty SM_ADMIN_KEY, fix PR #2097. Separately, job hour-learning concluded success while printing 'Learning: Invalid admin key' / 'Apply: Invalid admin key' - a silent no-op on the learning path.",
- "workflow_state": "active",
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 25,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 48620518706
 }
