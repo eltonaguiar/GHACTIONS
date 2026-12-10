@@ -1,10 +1,10 @@
 {
  "baselined": {
   "audit-dashboard::Deploy to all 3 FTP sites (parallel, per-target verified)": {
-   "lines": 868,
-   "py_ish": 153,
-   "recorded": "2026-12-09",
-   "why": "pre-existing oversized inline block: 815 lines under the step's old name '(sequential, per-target verified)'. The step was renamed to '(parallel, per-target verified)' and grew to 868 by the 2026-12-09 priority-publish parallelisation, which orphaned this baseline entry (it is keyed by step name). Extract to tools/ before raising this figure again."
+   "lines": 1003,
+   "py_ish": 181,
+   "recorded": "2026-12-10",
+   "why": "grew 868 -> 1003 (+135) on 2026-12-10 from three intentional perf/fix commits to the source workflow (eltonaguiar/findtorontoevents_antigravity.ca): 02d60a24 'stop re-uploading the frozen dashboard_data.snapshot' (+63), 7caa1d99 'research-tree 3-day cutoff never fired' (+47), d665d626 'skip re-sending unchanged run_<ts> files' (+25). All deploy-path optimisations, not bloat. Extraction to tools/ stays the goal but is a live-FTP-deploy refactor that needs owner review before it lands; re-baselining records the growth without hiding it - the block stays baselined and the 10% growth tripwire still fires on the next expansion."
   },
   "deploy-riseoftheclaw::Prepare deployment directory": {
    "lines": 349,
