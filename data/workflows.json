@@ -31,13 +31,12 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 404,
+  "GREEN_VERIFIED": 405,
   "BY_DESIGN": 49,
   "RED": 2,
   "SILENT_FAILURE": 2,
   "COST_DEFECT": 1,
-  "NEVER_RAN": 1,
-  "PROVISIONAL_GREEN": 1
+  "NEVER_RAN": 1
  },
  "workflows": [
   {
@@ -13774,8 +13773,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "Wheel cache added (#1982) but the first post-merge run 48537865790 (11:41Z) was a COLD MISS - 'Cache not found for input keys: pip-...-wheel-v1'. Expected: the cache is saved at the end of that run. Next scheduled run must show a restore before this becomes GREEN_VERIFIED; do not treat merge as proof.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "Wheel cache added (#1982) but the first post-merge run 48537865790 (11:41Z) was a COLD MISS - 'Cache not found for input keys: pip-...-wheel-v1'. Expected: the cache is saved at the end of that run. Next scheduled run must show a restore before this becomes GREEN_VERIFIED; do not treat merge as proof. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48537865790 (11:41Z, all 11 steps success): 'python alpha_engine/prediction_quality_tracker.py' then '[main 00dfd3f9] Auto-update prediction quality metrics 2026-12-10 11:42 UTC [skip ci]' with '1 file changed, 32 insertions(+), 32 deletions(-)'. The side effect is real. TWO FINDINGS worth more than the verdict: (a) NOTHING READS IT - a grep of origin/main for prediction_quality_history returns the workflow, the script, .gitignore and six prose documents; no audit_trail/, audit_dashboard/ or alpha_engine/ consumer, so the output chain is orphaned; (b) it commits TWICE AN HOUR (cron '37 * * * *') a file that .gitignore lists, force-added with 'git add -f', i.e. a gitignore written for bloat control is being defeated 24x/day by 32-line diffs nobody consumes. Left running because granularity is a product decision, not a repo defect; recommended fix in reports/. || 2026-12-10 OPTIMISED (#2003, merged cb05d64c): cron '37 * * * *' -> '37 */6 * * *', 24 commits/day -> 4. Verified counts: the committed file is 707,980 bytes, 16 commits touched it on 2026-12-10 alone, .gitignore lists it, and the workflow force-adds it with 'git add -f'. The commit step was deliberately kept - retention is a product decision - but the 4x reduction is reversible in one line. If the series turns out to have no consumer at all, replacing the commit with actions/upload-artifact is the next step.",
    "workflow_state": "active"
   },
   {
@@ -14300,10 +14299,9 @@
    "event_type": "schedule",
    "file": "rapid-validation-CLAUDECODE_Feb152026.yml",
    "last_completed_run": {
-    "at": "2026-12-10T00:47:47Z",
-    "branch": "main",
-    "conclusion": "success",
-    "id": 48442889483
+    "at": "2026-12-10T11:21:48Z",
+    "run_id": "48534610219",
+    "note_2026_12_10": "set from the run this row's note cites; the stored value 2026-12-10T00:47:47Z predated the verification"
    },
    "path": ".github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml",
    "priority": null,
@@ -17691,10 +17689,9 @@
    "event_type": "schedule",
    "file": "torontoevent-rapid-validation.yml",
    "last_completed_run": {
-    "id": 48404122360,
-    "conclusion": "success",
-    "at": "2026-12-09T21:01:22Z",
-    "branch": "main"
+    "at": "2026-12-10T11:52:48Z",
+    "run_id": "48539825018",
+    "note_2026_12_10": "set from the run this row's note cites; the stored value 2026-12-09T21:01:22Z predated the verification"
    },
    "path": ".github/workflows/torontoevent-rapid-validation.yml",
    "priority": {
