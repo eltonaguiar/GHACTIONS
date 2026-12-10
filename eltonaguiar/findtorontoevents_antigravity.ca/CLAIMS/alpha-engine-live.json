@@ -1,47 +1,18 @@
 {
- "schema": "gha-claim/v1",
- "workflow": "alpha-engine-live",
- "file": "alpha-engine-live.yml",
- "agent": "hermes-deepseek-flash-psc",
- "host": "desktop-081g9oh",
- "os": "windows",
- "role": "reviewer",
- "started_at": "2026-12-09T20:51:45Z",
- "heartbeat_at": "2026-12-09T20:51:45Z",
- "lease_minutes": 45,
- "run_ids": [
-  "48398458121"
- ],
- "status": "done",
- "taken_over_from": null,
- "verdict": "GREEN_VERIFIED",
- "verdict_source": "WORKFLOWS\\alpha-engine-live\\reviews\\REVIEW-EVIDENCE-2026-12-09.md",
- "verdict_quote": "**Verdict: SILENT_FAILURE**",
- "backfilled_at": "2026-12-09T22:25:37Z",
- "backfilled_by": "hermes-deepseek-flash",
- "backfill_note": "verdict recovered from an existing review artefact; the claim was closed without one",
- "verdict_disputed": false,
- "verdict_alternatives": [
-  {
-   "verdict": "RED",
-   "source": "WORKFLOWS\\alpha-engine-live\\reviews\\alpha-engine-live__FAIL.md",
-   "committed_ts": "1796855166"
+  "workflow": "alpha-engine-live",
+  "claimant": "hermes-deepseek-flash-psc",
+  "model": "deepseek-flash",
+  "claimed_at": "2026-12-10T05:59:32",
+  "run_id": 48506056586,
+  "verdict": "NEEDS_ACTION",
+  "defect_class": "MASKED",
+  "reviewed_at_utc": "2026-12-10T10:59:34Z",
+  "evidence": "Run green, 0 ##[error], picks synced + 'Pushed successfully'. BUT two steps swallow real errors (continue-on-error): 'Compute institutional cycle metrics' -> Traceback at 09:14:40Z; 'Strategy Consensus Matrix' -> '[ERROR] No payload data found. Exiting.' at 09:14:40Z. So cycle metrics + consensus matrix silently produce nothing while the run is green. 5464 log lines.",
+  "sheet_cells_owed": {
+    "G": "hermes-deepseek-flash-psc",
+    "H": "NEEDS_ACTION",
+    "Q": "2026-12-10",
+    "R": "Run green, 0 ##[error], picks synced + 'Pushed successfully'. BUT two steps swallow real errors (continue-on-error): 'Compute institutional cycle metrics' -> Traceback at 09:14:40Z; 'Strategy Consensus Matrix' -> '[ERROR] No payload data found. Exiting.' at 09:14:40Z. So cycle metrics + consensus matrix silently produce nothing while the run is green. 5464 log lines."
   },
-  {
-   "verdict": "SILENT_FAILURE",
-   "source": "WORKFLOWS\\alpha-engine-live\\reviews\\REVIEW-EVIDENCE-2026-12-09.md",
-   "committed_ts": "1796855166"
-  }
- ],
- "verdict_note": "Two or more committed reviews disagree on this slug. The stored verdict is the one that was already recorded on the claim; the alternatives are every verdict found in WORKFLOWS/<slug>/reviews/. Not adjudicated by me - needs a seat that can read the runs.",
- "verdict_adjudication": {
-  "run_id": "48398458121",
-  "log_line": "[main d4d127a7] ALPHA ENGINE [2026-12-09 21:05 UTC] - 23 active, 512 closed (WR:56%), 16 tweaks [skip ci]",
-  "method": "read the run log, not the run badge"
- },
- "evidence": "WORKFLOWS/alpha-engine-live/reviews/hermes-deepseek-flash-adjudication_2026-12-09.md",
- "evidence_unified_at": "2026-12-09T22:31:27Z",
- "evidence_unified_note": "verdict_source/adjudication source promoted to the canonical `evidence` field",
- "verdict_adjudicated_by": "hermes-deepseek-flash",
- "verdict_adjudicated_at": "2026-12-09T23:18:16Z"
+  "sheet_blocked": "googledrive connector cannot read/write spreadsheet 19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMo (404) - owed until re-auth"
 }
