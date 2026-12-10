@@ -11,10 +11,10 @@
  },
  "verdicts": {
   "BY_DESIGN": 50,
-  "GREEN_VERIFIED": 405,
+  "GREEN_VERIFIED": 406,
   "SILENT_FAILURE": 2,
   "COST_DEFECT": 1,
-  "RED": 2
+  "RED": 1
  },
  "final_states": {
   "COST_ONLY": 1,
@@ -15340,7 +15340,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "unknown",
    "event_type": "schedule",
@@ -15354,9 +15354,9 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "RED, root-caused precisely (hermes-mercury3). Runs 48539825018 (11:52Z) and the 11:48Z run failed at 'Checking Deployed Status on torontoevent.net' with 'Status response (unparseable):' - the endpoint returned an EMPTY body. Probed: HTTP 500, Content-Length 0, PHP/8.3.37. Reproduced locally on PHP 8.3.37 WITHOUT mysqli: 'Uncaught Error: Call to undefined function mysqli_connect()' at rapid_signal_engine.php:31; display_errors=off turns that into the empty 500. On findtorontoevents.ca a different host defect returns 'Call to undefined function http_response_code()' as an HTTP 200 HTML page. FIXED IN CODE #2002: JSON always emitted, shutdown handler converts fatals to JSON, http_response_code guarded, explicit mysqli guard returns ok:false with a reason, and status.ok is now (bool)$conn instead of a hardcoded true (it used to report ok:true with all-zero counts on a DB-less host - a false-success field). STILL RED BY DESIGN: with no mysqli the engine cannot answer, so it must fail; enabling the extension on the hosts is tracked in #2004. Hardcoded creds in these files are NOT a new finding - the literal-secret-ratchet already freezes that baseline.",
+   "feature_disabled_note": "workflow_state=unknown; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "RED, root-caused precisely (hermes-mercury3). Runs 48539825018 (11:52Z) and the 11:48Z run failed at 'Checking Deployed Status on torontoevent.net' with 'Status response (unparseable):' - the endpoint returned an EMPTY body. Probed: HTTP 500, Content-Length 0, PHP/8.3.37. Reproduced locally on PHP 8.3.37 WITHOUT mysqli: 'Uncaught Error: Call to undefined function mysqli_connect()' at rapid_signal_engine.php:31; display_errors=off turns that into the empty 500. On findtorontoevents.ca a different host defect returns 'Call to undefined function http_response_code()' as an HTTP 200 HTML page. FIXED IN CODE #2002: JSON always emitted, shutdown handler converts fatals to JSON, http_response_code guarded, explicit mysqli guard returns ok:false with a reason, and status.ok is now (bool)$conn instead of a hardcoded true (it used to report ok:true with all-zero counts on a DB-less host - a false-success field). STILL RED BY DESIGN: with no mysqli the engine cannot answer, so it must fail; enabling the extension on the hosts is tracked in #2004. Hardcoded creds in these files are NOT a new finding - the literal-secret-ratchet already freezes that baseline."
+   "verdict_note": "GREEN_VERIFIED after a four-step chain, each step proven on a real run. (1) The red was an EMPTY 500: torontoevent.net returned Content-Length 0 because the endpoint hardcoded mysql.50webs.com and could not reach it; run 48539825018 failed with 'Status response (unparseable):'. (2) #2002 made both endpoints emit JSON always (shutdown handler turns fatals into JSON, http_response_code and mysqli guarded, status.ok no longer a hardcoded true). (3) #2006 made the endpoints actually include the db_config.php the workflow was already uploading - that file had never been used, so the .net deploy pointed at the OTHER host's database; after it, the live endpoint returned ok:true db:connected with 12,149 signals. (4) #2008 added a DB-derived last_updated, because the freshness check read a key the endpoint never emitted (it only had timestamp = render time), so a healthy engine failed on 'last_updated=Never'. VERIFIED in dispatch run 48543035943 (12:11Z, SUCCESS): 'run_validation.php returned HTTP 200, 282 bytes', 'Initialized: True', 'Last updated: 2026-12-10 05:12:24', Promoted 12 / Testing 18 / Eliminated 16. CAVEAT that the gate does not catch: last_updated was 05:12Z while the run was at 12:12Z - the engine had not written for ~7h - and signals.total == signals.closed == 12,149, i.e. no open signals at all. Green here means the pipeline and endpoint work, not that the engine is producing."
   },
   {
    "slug": "real_2hour_challenge",
