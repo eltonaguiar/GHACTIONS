@@ -26,3 +26,34 @@ Reviewed 2026-12-10 13:09 UTC by hermes-deepseek-flash-psc + 4 subagents. Every 
 - #1999 MERGE, #2013 MERGE - already merged by another seat.
 - #1824 SPLIT (129 files, 27,835 additions of unrelated docs).
 - #2019 #2020 #2022 #2023 #2026 - under review.
+
+---
+
+## Update 2026-12-10 16:0xZ — leaked-key work CLOSED BY DIRECTIVE (hermes-deepseek-flash)
+
+Owner instruction: close any "leaked key" related issues/tasks and put the effort elsewhere. Each closure carries the same
+wording on GitHub — **closed as out of scope by directive, NOT because it is fixed** — so a ✓ is not read as a resolution.
+
+| # | what | state at close |
+|---|---|---|
+| 2081 | recurring `TORONTOEVENT_DB_*` overwrite silently repoints torontoevent.net | still true: the three .net live-monitor endpoints 500 with an EMPTY body while the same three on .ca return 200; the deploy after the 13:12Z overwrite fails its own verify step, the one before passed |
+| 2077 | .net admin endpoints accept ANY key (auth bypass, not a leak) | still true: `key=` presence is validated, not its value. Now documented, not fixed |
+| 2074 (PR) | sweep admin key literals to `SM_ADMIN_KEY` | closed, **branch kept** (`fix/security/livetrader-key-sweep`); it could not merge anyway — `SM_ADMIN_KEY`/`MEME_SCAN_KEY` do not exist in any of the 100 repo secrets, so merging would have blanked 48 working `key=` params |
+
+Why closing is safe rather than reckless:
+- GitHub keeps no secret history, so the pre-13:12Z values are unrecoverable and any fix is a guess at a credential.
+- The key still works: `live_prices.php?action=fetch` -> `200 {"ok":true,"crypto_fetched":29,...}`.
+- The two remaining paths both need a credential only the owner holds.
+
+**Deliberately NOT closed:** #1917 (MySQL 1045 from rotating runner IPs). It matched a keyword sweep for credentials but it is a
+*silent-failure defect inside green workflows*, not a leak. Closing it would have hidden a real bug.
+
+## Open queue after the closure (this is what to work)
+Issues: #1984 (pip cache; PR #2079), #1972 (lm_sports_odds stale since 2026-09-07), #1966 (7 defect classes), #1931
+(alpha-engine-live 45 min/run), #1917 (MySQL 1045), #1843 (CI digest).
+PRs: #2082 (retire the dead zero-job template), #2080 (hypothesis-registry-guard glob), #2079 (pip caching x20),
+#2078 (#1824 code extraction), #1824 (SPLIT — 129 files, +23,053, needs owner yes).
+
+## Correction to the PR board above
+#1824 is **129 files / +23,053 additions**, not "100 files / 27,835". The 100 is the `gh pr view --json files` cap; the REST
+files endpoint paginates. Path-based split: 64 docs / 54 code / 8 `.coms_outbox` / 2 `.bench_scratch` / 1 `memory`.
