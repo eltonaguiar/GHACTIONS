@@ -34,10 +34,10 @@
  "file": "live-monitor-refresh.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-09T21:46:59Z",
-  "branch": "main",
-  "conclusion": "success",
-  "id": 48412816860
+  "id": 48620518706,
+  "conclusion": "failure",
+  "at": "2026-12-10T18:48:12Z",
+  "branch": "main"
  },
  "metrics_measured": {
   "avg_minutes": 1.58,
@@ -67,8 +67,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "Gate works after #1894: seven step ids added; actionlint 1.7.7 clean and runtime 48476565067 shows all 7 outcomes success. Supersedes the 2026-12-08 SILENT_FAILURE.",
+ "verdict": "RED",
+ "verdict_note": "RED 48620518706 (2026-12-10T18:48Z): 'curl: (22) ... 403' then '##[error]live_prices.php did not answer - the monitor cannot price the book'; gate records Kelly/Portfolio skipped. Third consecutive hourly red (16:46Z/17:46Z/18:48Z). Root cause #2090 empty SM_ADMIN_KEY, fix PR #2097. Separately, job hour-learning concluded success while printing 'Learning: Invalid admin key' / 'Apply: Invalid admin key' - a silent no-op on the learning path.",
  "workflow_state": "active",
  "output_chain_auto": {
   "derived_state": "none",
@@ -77,5 +77,6 @@
   "runs_per_day": 25,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ },
+ "last_verified_run_id": 48620518706
 }

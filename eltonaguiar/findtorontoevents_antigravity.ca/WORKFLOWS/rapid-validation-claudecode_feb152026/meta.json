@@ -46,11 +46,12 @@
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 0,
- "slug": "rapid-validation-CLAUDECODE_Feb152026",
+ "slug": "rapid-validation-claudecode_feb152026",
  "triggers": [
   "schedule",
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced."
+ "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced.",
+ "workflow_state": "active"
 }

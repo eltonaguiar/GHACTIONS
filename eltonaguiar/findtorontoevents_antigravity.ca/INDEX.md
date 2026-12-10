@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: BY_DESIGN=56, COST_DEFECT=1, GREEN_VERIFIED=400, NEVER_RAN=1, SILENT_FAILURE=2
+Verdicts: BY_DESIGN=56, COST_DEFECT=1, GREEN_VERIFIED=399, NEVER_RAN=1, RED=1, SILENT_FAILURE=2
 
-Final states: ACTIVE_WORK=75, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=347 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=73, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=348 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=225, Q?=132 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -19,6 +19,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
+| RED | Q2 | schedule | `live-monitor-refresh` | 1 | 253 | 0 | 48620518706 | ACTIVE_WORK | 48620518706 | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48398458121 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48401342749 | ACTIVE_WORK | - | - |
 | COST_DEFECT | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48301182003 | ACTIVE_WORK | - | - |
@@ -30,7 +31,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q4 | schedule | `discord_status` | 7 | 191 | 0 | 48199479468 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |
 | BY_DESIGN | Q2 | schedule | `tv-paper-tpsl-watchdog` | 2 | 701 | 0 | 48407454296 | STABLE | 48407454296 | - |
-| GREEN_VERIFIED | Q? | ? | `audit-dashboard` | 7 | 5,649 | 1,540 | 48128876395 | ACTIVE_WORK | - | - |
+| GREEN_VERIFIED | Q? | ? | `audit-dashboard` | 7 | 5,649 | 1,540 | 48128876395 | COST_ONLY | 48128876395 | - |
 | GREEN_VERIFIED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48545110198 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `qa-market-validation` | 2 | 2,177 | 242 | 48406197985 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `copy-trader-intelligence` | 0 | 6,750 | 144 | 48403532100 | ACTIVE_WORK | - | - |
@@ -55,7 +56,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `gha-skipped-run-gate` | 3 | 64 | 6 | 48398146989 | STABLE | 48398146989 | - |
 | GREEN_VERIFIED | Q3 | schedule | `hc-parity` | 6 | 6 | 4 | 48276057930 | STABLE | 48430624185 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q3 | schedule | `etf-forward-tracker` | 2 | 8 | 3 | 48238645740 | STABLE | 48238645740 | - |
-| GREEN_VERIFIED | Q2 | schedule | `guard-bare-git-add` | 3 | 255 | 2 | 48412333896 | STABLE | 48412333896 | - |
+| GREEN_VERIFIED | Q2 | schedule | `guard-bare-git-add` | 3 | 255 | 2 | 48412333896 | STABLE | 48618143716 | - |
 | GREEN_VERIFIED | Q? | schedule | `gha-job-census` | 7 | 2 | 1 | 48371965151 | STABLE | 48371965151 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ab_analysis` | 6 | 20 | 0 | 48319803457 | STABLE | 48319803457 | - |
 | GREEN_VERIFIED | Q4 | schedule | `academic-strategies-daily` | 4 | 48 | 0 | 48311306009 | STABLE | 48311306009 | - |
@@ -68,7 +69,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `alpha-engine-etf` | 4 | 125 | 0 | 48375042541 | STABLE | 48375042541 | - |
 | GREEN_VERIFIED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 48395529558 | STABLE | 48395529558 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-equity-breakout` | 6 | 11 | 0 | 48181497298 | STABLE | 48181497298 | - |
-| GREEN_VERIFIED | Q2 | schedule | `alpha-gainer-capture` | 3 | 789 | 0 | 48412280496 | STABLE | 48412280496 | - |
+| GREEN_VERIFIED | Q2 | schedule | `alpha-gainer-capture` | 3 | 789 | 0 | 48620176569 | STABLE | 48620176569 | - |
 | GREEN_VERIFIED | Q2 | schedule | `alpha-quant-stack` | 4 | 402 | 0 | 48411264124 | STABLE | 48411264124 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 48395458655 | STABLE | 48395458655 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-verify-predictions` | 5 | 100 | 0 | 48395804895 | STABLE | 48395804895 | - |
@@ -81,7 +82,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `audit-frontend-manifest` | 3 | 74 | 0 | 48303182844 | STABLE | 48303182844 | - |
 | GREEN_VERIFIED | Q2 | schedule | `audit-hourly-update` | 6 | 198 | 0 | 48408905631 | STABLE | 48408905631 | - |
 | GREEN_VERIFIED | Q4 | schedule | `audit-impact-tracker` | 4 | 55 | 0 | 48372324757 | STABLE | 48372324757 | - |
-| GREEN_VERIFIED | Q2 | schedule | `audit3-denylist-watchdog` | 4 | 202 | 0 | 48413643556 | STABLE | 48413643556 | - |
+| GREEN_VERIFIED | Q2 | schedule | `audit3-denylist-watchdog` | 4 | 202 | 0 | 48609148967 | STABLE | 48609148967 | - |
 | GREEN_VERIFIED | Q? | schedule | `audit3-evidence` | 7 | 1 | 0 | 47758436650 | STABLE | 47758436650 | - |
 | GREEN_VERIFIED | Q4 | schedule | `audit3-health` | 7 | 16 | 0 | 48361691696 | STABLE | 48361691696 | - |
 | GREEN_VERIFIED | Q4 | schedule | `audit3-ledger` | 0 | 129 | 0 | 48375053391 | STABLE | 48375053391 | - |
@@ -118,7 +119,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `correlation-monitor` | 1 | 75 | 0 | 48377327777 | STABLE | 48377327777 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q2 | schedule | `cross-aggregator` | 2 | 1,344 | 0 | 48410549333 | STABLE | 48410549333 | - |
 | GREEN_VERIFIED | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48285387294 | STABLE | 48285387294 | - |
-| GREEN_VERIFIED | Q2 | schedule | `crypto-ml-tracker` | 0 | 311 | 0 | 48414326857 | STABLE | 48414326857 | - |
+| GREEN_VERIFIED | Q2 | schedule | `crypto-ml-tracker` | 0 | 311 | 0 | 48609900426 | STABLE | 48609900426 | - |
 | GREEN_VERIFIED | Q4 | schedule | `crypto-ohlcv-refresh` | 7 | 360 | 0 | 48403260992 | STABLE | 48403260992 | - |
 | GREEN_VERIFIED | Q4 | schedule | `crypto-smart-picks` | 1 | 134 | 0 | 48401161333 | STABLE | 48401161333 | - |
 | GREEN_VERIFIED | Q4 | schedule | `crypto-test-portfolios` | 2 | 398 | 0 | 48398832530 | STABLE | 48398832530 | - |
@@ -191,7 +192,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `hindsight-learner` | 4 | 755 | 0 | 48407591783 | STABLE | 48407591783 | - |
 | GREEN_VERIFIED | Q4 | schedule | `hoffman-tracker` | 0 | 34 | 0 | 48372961598 | STABLE | 48372961598 | - |
 | GREEN_VERIFIED | Q4 | schedule | `honest-kill-switch` | 1 | 18 | 0 | 48306172814 | STABLE | 48306172814 | - |
-| GREEN_VERIFIED | Q2 | schedule | `hourly-master-picks` | 6 | 214 | 0 | 48413488421 | STABLE | 48413488421 | - |
+| GREEN_VERIFIED | Q2 | schedule | `hourly-master-picks` | 6 | 214 | 0 | 48608908220 | STABLE | 48608908220 | - |
 | GREEN_VERIFIED | Q2 | schedule | `hub-sync` | 1 | 197 | 0 | 48406803824 | STABLE | 48406803824 | - |
 | GREEN_VERIFIED | Q4 | schedule | `hyro-bridge-regen` | 5 | 11 | 0 | 48237193382 | STABLE | 48237193382 | - |
 | GREEN_VERIFIED | Q4 | schedule | `hyro-daily` | 5 | 33 | 0 | 48309170424 | STABLE | 48309170424 | - |
@@ -203,7 +204,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `kalshi-snapshot` | 5 | 82 | 0 | 48374486446 | STABLE | 48374486446 | - |
 | GREEN_VERIFIED | Q4 | schedule | `kimi-feb172026-live` | 6 | 413 | 0 | 48402523119 | STABLE | 48402523119 | - |
 | GREEN_VERIFIED | Q4 | schedule | `kimi-goldmine-collector` | 1 | 304 | 0 | 48395850802 | STABLE | 48395850802 | - |
-| GREEN_VERIFIED | Q2 | schedule | `live-monitor-refresh` | 1 | 253 | 0 | 48412816860 | STABLE | 48412816860 | - |
 | GREEN_VERIFIED | Q4 | schedule | `live_spike_trading` | 3 | 1,459 | 0 | 48395809049 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `live_tracker` | 3 | 354 | 0 | 48409251373 | STABLE | 48409251373 | - |
 | GREEN_VERIFIED | Q4 | schedule | `live_trading` | 7 | 140 | 0 | 48394389818 | STABLE | 48394389818 | - |
@@ -231,7 +231,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `ml-model-autotraining` | 5 | 156 | 0 | 48376289454 | STABLE | 48376289454 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ml-staleness-watchdog` | 3 | 26 | 0 | 48315122243 | STABLE | 48315122243 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ml-strategy-reviver` | 0 | 130 | 0 | 48395302742 | STABLE | 48395302742 | - |
-| GREEN_VERIFIED | Q2 | schedule | `momentum-catcher` | 6 | 623 | 0 | 48412412159 | STABLE | 48412412159 | - |
+| GREEN_VERIFIED | Q2 | schedule | `momentum-catcher` | 6 | 623 | 0 | 48620293520 | STABLE | 48620293520 | - |
 | GREEN_VERIFIED | Q4 | schedule | `momentum-scanner` | 0 | 75 | 0 | 48401176606 | STABLE | 48401176606 | - |
 | GREEN_VERIFIED | Q2 | schedule | `momentum-tracker` | 4 | 230 | 0 | 48414819870 | STABLE | 48414819870 | - |
 | GREEN_VERIFIED | Q? | schedule | `monthly-calibrator-refit` | 3 | 1 | 0 | 48268953966 | STABLE | 48268953966 | - |
@@ -276,7 +276,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `prune-strategy-performance` | 7 | 8 | 0 | 48220139839 | STABLE | 48220139839 | - |
 | GREEN_VERIFIED | Q4 | schedule | `quant-auditor-deep-nightly` | 4 | 8 | 0 | 48247567271 | STABLE | 48247567271 | - |
 | GREEN_VERIFIED | Q4 | schedule | `quick-guess-ml` | 6 | 441 | 0 | 48406784951 | STABLE | 48406784951 | - |
-| GREEN_VERIFIED | Q4 | schedule | `rapid-validation-CLAUDECODE_Feb152026` | 0 | - | - | - | ACTIVE_WORK | - | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q4 | schedule | `rapid-validation-claudecode_feb152026` | 0 | - | - | - | ACTIVE_WORK | - | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q2 | schedule | `realtime-challenge` | 7 | 747 | 0 | 48412964112 | STABLE | 48412964112 | - |
 | GREEN_VERIFIED | Q2 | schedule | `recommended-portfolio` | 0 | 327 | 0 | 48412132335 | STABLE | 48412132335 | - |
 | GREEN_VERIFIED | Q4 | schedule | `refresh-creator-updates` | 4 | 125 | 0 | 48215400315 | STABLE | 48215400315 | hermes-deepseek-flash |
@@ -330,7 +330,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `swarm-pick-review` | 0 | 21 | 0 | 48224142044 | STABLE | 48224142044 | - |
 | GREEN_VERIFIED | Q2 | schedule | `swarm-sync-v2` | 5 | 379 | 0 | 48411542284 | STABLE | 48411542284 | - |
 | GREEN_VERIFIED | Q4 | schedule | `swing_screener_daily` | 4 | 18 | 0 | 48322773466 | STABLE | 48322773466 | - |
-| GREEN_VERIFIED | Q4 | schedule | `system-health-check` | 2 | 117 | 0 | 48400729348 | STABLE | 48400729348 | - |
+| GREEN_VERIFIED | Q4 | schedule | `system-health-check` | 2 | 117 | 0 | 48619919521 | STABLE | 48619919521 | - |
 | GREEN_VERIFIED | Q? | schedule | `taste-profile-scan` | 4 | 17 | 0 | 47604729582 | STABLE | 47604729582 | - |
 | GREEN_VERIFIED | Q4 | schedule | `test-portfolios` | 3 | 209 | 0 | 48408365039 | STABLE | 48408365039 | - |
 | GREEN_VERIFIED | Q4 | schedule | `top-gainers-scan` | 4 | 90 | 0 | 48388302753 | STABLE | 48388302753 | - |
@@ -357,7 +357,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `what-worked-insights` | 1 | 53 | 0 | 48402622014 | STABLE | 48402622014 | - |
 | GREEN_VERIFIED | Q2 | schedule | `winner-pattern-scanner` | 5 | 777 | 0 | 48414231671 | STABLE | 48414231671 | - |
 | GREEN_VERIFIED | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48292246878 | STABLE | 48292246878 | - |
-| GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 48448867766 | ACTIVE_WORK | - | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 48448867766 | STABLE | 48448867766 | hermes-deepseek-flash |
 
 ## main (43)
 
@@ -388,7 +388,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | push | `dispatch-registry-changed` | 5 | 3 | 0 | 48157061140 | STABLE | 48157061140 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `f821-gate` | 1 | 173 | 0 | 48325246447 | STABLE | 48325246447 | - |
 | GREEN_VERIFIED | Q? | push | `fix-battleground` | 6 | 9 | 0 | 48164839223 | STABLE | 48164839223 | - |
-| GREEN_VERIFIED | Q4 | push | `fix-survival` | 0 | - | - | 48456095943 | ACTIVE_WORK | 48456095943 | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q4 | push | `fix-survival` | 0 | - | - | 48456095943 | STABLE | 48456095943 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q? | push | `guard-ops-workflows` | 6 | 6 | 0 | 46935675646 | STABLE | 46935675646 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `hypothesis-registry-guard` | 4 | 44 | 0 | 48168663759 | STABLE | 48168663759 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `masking-policy-lint` | 4 | 349 | 0 | 48276454298 | STABLE | 48276454298 | - |

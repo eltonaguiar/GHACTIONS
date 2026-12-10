@@ -12,14 +12,16 @@
  "verdicts": {
   "COST_DEFECT": 1,
   "BY_DESIGN": 56,
-  "GREEN_VERIFIED": 400,
+  "GREEN_VERIFIED": 399,
   "SILENT_FAILURE": 2,
+  "RED": 1,
   "NEVER_RAN": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 75,
-  "STABLE": 347,
+  "ACTIVE_WORK": 73,
+  "STABLE": 348,
   "ONE_OFF_ARCHIVE": 35,
+  "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
  },
  "quadrants": {
@@ -975,15 +977,15 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48412280496,
+    "id": 48620176569,
     "conclusion": "success",
-    "at": "2026-12-09T21:48:45Z",
+    "at": "2026-12-10T18:46:29Z",
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48412280496,
+   "last_verified_run_id": 48620176569,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 789.0,
@@ -992,7 +994,7 @@
     "avg_minutes_per_run": 2.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "re-verified 48620176569 (2026-12-10T18:46Z): one pick STRKUSDT @ 0.04461 (TP 0.0499632 / SL 0.0419334), commit d7cab26 '2 files changed, 151 insertions(+), 95 deletions(-)', 'Pushed successfully on attempt 1'."
   },
   {
    "slug": "alpha-quant-stack",
@@ -1422,7 +1424,7 @@
    "crons": 1,
    "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
-   "workflow_state": "unknown",
+   "workflow_state": "active",
    "event_type": null,
    "priority_quadrant": null,
    "priority": null,
@@ -1433,9 +1435,9 @@
     "at": "2026-12-08T18:19:49Z",
     "branch": "main"
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "workflow_state=unknown; cannot be STABLE while inactive/unmeasured",
+   "final_state": "COST_ONLY",
+   "last_verified_run_id": 48128876395,
+   "feature_disabled_note": "avg 74.3 min/run over 76 runs (5649.0 min total) is a cost defect, not a failure (verdict=GREEN_VERIFIED, last conclusion='success')",
    "cost": {
     "minutes": 5649.0,
     "runs": 76,
@@ -1654,15 +1656,15 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48413643556,
+    "id": 48609148967,
     "conclusion": "success",
-    "at": "2026-12-09T21:51:16Z",
+    "at": "2026-12-10T17:51:08Z",
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48413643556,
+   "last_verified_run_id": 48609148967,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 202.0,
@@ -1671,7 +1673,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "re-verified 48609148967 (2026-12-10T17:51Z): 'denylist healthy: armed, recent, and carrying kills' with max_age_days_checked 3.0; armed+recent+non-empty all asserted in one terminal line."
   },
   {
    "slug": "audit3-evidence",
@@ -4058,15 +4060,15 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48414326857,
+    "id": 48609900426,
     "conclusion": "success",
-    "at": "2026-12-09T21:55:23Z",
+    "at": "2026-12-10T17:54:54Z",
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48414326857,
+   "last_verified_run_id": 48609900426,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 311.0,
@@ -4075,7 +4077,7 @@
     "avg_minutes_per_run": 1.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "re-verified 48609900426 (2026-12-10T17:54Z): live predictor completed '[6/6] Sending Discord notification...' (Discord skipped for want of a token) and pushed e0b2dbab to main on attempt 1."
   },
   {
    "slug": "crypto-ohlcv-refresh",
@@ -7549,7 +7551,7 @@
    "crons": 0,
    "verdict": "GREEN_VERIFIED",
    "claimed_by": "hermes-deepseek-flash",
-   "workflow_state": "unknown",
+   "workflow_state": "active",
    "event_type": "push",
    "priority_quadrant": "Q4",
    "priority": null,
@@ -7560,9 +7562,9 @@
     "conclusion": "success",
     "id": 48456095943
    },
-   "final_state": "ACTIVE_WORK",
+   "final_state": "STABLE",
    "last_verified_run_id": "48456095943",
-   "feature_disabled_note": "workflow_state=unknown; cannot be STABLE while inactive/unmeasured",
+   "feature_disabled_note": "",
    "cost": null,
    "verdict_note": "Promoted from PROVISIONAL_GREEN with positive evidence in run 10:07Z: check_fix_survivals.py --self-test passes and the check prints per-fix \"ok\" lines including genome-ftp-single-retry, which my #1971 re-pointed at the superseding deploy. It also caught a genuine supersession today, so it is not merely quiet. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48529741435: the job runs 'python3 tools/check_fix_survivals.py --self-test' which printed 'self-test OK: intact passes; reverted, regressed and deleted are all caught', then the real check printed 12 'ok' rows (polymarket-push-fails-loudly, genome-ftp-single-retry, scanner-empty-book-reason, tracker-unmasked, multi-asset-push-fails-loudly, variation-portfolio-null-confidence, zero-job-run-guard, audit-duplicates-report, meme-scanner-freshness-scoped, literal-secret-ratchet, ...). A self-test that proves the checker can fail, beside 12 passing rows, is the strongest evidence shape in this corpus."
   },
@@ -9130,7 +9132,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "id": 48412333896,
     "conclusion": "success",
@@ -9138,7 +9140,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48412333896,
+   "last_verified_run_id": 48618143716,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 255.0,
@@ -9147,7 +9149,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 2.2
    },
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md"
+   "verdict_note": "re-verified 48618143716 (2026-12-10T18:36Z, PR): 'Ran 29 tests in 0.121s / OK' then real-tree scan 'OK: no bare `git add -A` / `git commit -a` in workflows or scripts.'; the '1 violation(s)' line is the bad.yml fixture inside the unit test, not a repo finding."
   },
   {
    "slug": "guard-ops-workflows",
@@ -9536,15 +9538,15 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48413488421,
+    "id": 48608908220,
     "conclusion": "success",
-    "at": "2026-12-09T21:50:37Z",
+    "at": "2026-12-10T17:49:57Z",
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48413488421,
+   "last_verified_run_id": 48608908220,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 214.0,
@@ -9553,7 +9555,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md"
+   "verdict_note": "re-verified 48608908220 (2026-12-10T17:49Z): Active systems 3/10, 40 signals, 35 consensus, committed '1 file changed, 209 insertions(+), 689 deletions(-)' and 'Pushed successfully on attempt 2' after a ref-lock race. Degradation: six sources fail remote fetch with 'unexpected mimetype: text/plain' and fall back to local copies - feed layer 70% broken while the pipeline still reports green."
   },
   {
    "slug": "hub-sync",
@@ -10170,7 +10172,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -10187,14 +10189,14 @@
    },
    "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "at": "2026-12-09T21:46:59Z",
-    "branch": "main",
-    "conclusion": "success",
-    "id": 48412816860
+    "id": 48620518706,
+    "conclusion": "failure",
+    "at": "2026-12-10T18:48:12Z",
+    "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48412816860,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": 48620518706,
+   "feature_disabled_note": "RED 48620518706 (2026-12-10T18:48Z): 'curl: (22) ... 403' then '##[error]live_prices.php did not answer - the monitor cannot price the book'; gate records Kelly/Portfolio skipped. Third consecutive hourly red (16:46Z/17:46Z/18:48Z). Root cause #2090 empty SM_ADMIN_KEY, fix PR #2097. Separately, job hour-learning concluded success while printing 'Learning: Invalid admin key' / 'Apply: Invalid admin key' - a silent no-op on the learning path.",
    "cost": {
     "minutes": 253.0,
     "runs": 192,
@@ -10202,7 +10204,7 @@
     "avg_minutes_per_run": 1.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Gate works after #1894: seven step ids added; actionlint 1.7.7 clean and runtime 48476565067 shows all 7 outcomes success. Supersedes the 2026-12-08 SILENT_FAILURE."
+   "verdict_note": "RED 48620518706 (2026-12-10T18:48Z): 'curl: (22) ... 403' then '##[error]live_prices.php did not answer - the monitor cannot price the book'; gate records Kelly/Portfolio skipped. Third consecutive hourly red (16:46Z/17:46Z/18:48Z). Root cause #2090 empty SM_ADMIN_KEY, fix PR #2097. Separately, job hour-learning concluded success while printing 'Learning: Invalid admin key' / 'Apply: Invalid admin key' - a silent no-op on the learning path."
   },
   {
    "slug": "live_spike_trading",
@@ -11883,15 +11885,15 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48412412159,
+    "id": 48620293520,
     "conclusion": "success",
-    "at": "2026-12-09T21:44:52Z",
+    "at": "2026-12-10T18:47:04Z",
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48412412159,
+   "last_verified_run_id": 48620293520,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 623.0,
@@ -11900,7 +11902,7 @@
     "avg_minutes_per_run": 1.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "re-verified 48620293520 (2026-12-10T18:47Z): zero picks because the gate fired - '[REGIME GATE] Bearish regime detected (BTC 4h: -1.48%) -- skipping all BUY picks', 'Saved 0 picks' - with a real commit and 'Pushed successfully on attempt 2'. Zero output is regime-driven, not a no-op."
   },
   {
    "slug": "momentum-scanner",
@@ -15316,7 +15318,7 @@
    "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md"
   },
   {
-   "slug": "rapid-validation-CLAUDECODE_Feb152026",
+   "slug": "rapid-validation-claudecode_feb152026",
    "file": "rapid-validation-CLAUDECODE_Feb152026.yml",
    "path": ".github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml",
    "category": "scheduled",
@@ -15328,7 +15330,7 @@
    "crons": 1,
    "verdict": "GREEN_VERIFIED",
    "claimed_by": "hermes-deepseek-flash",
-   "workflow_state": "unknown",
+   "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": null,
@@ -15340,7 +15342,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "workflow_state=unknown; cannot be STABLE while inactive/unmeasured",
+   "feature_disabled_note": "last_completed_run conclusion=None (verdict=GREEN_VERIFIED); not STABLE",
    "cost": null,
    "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced."
   },
@@ -18403,15 +18405,15 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48400729348,
+    "id": 48619919521,
     "conclusion": "success",
-    "at": "2026-12-09T20:43:31Z",
+    "at": "2026-12-10T18:45:14Z",
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48400729348,
+   "last_verified_run_id": 48619919521,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 117.0,
@@ -18420,7 +18422,7 @@
     "avg_minutes_per_run": 1.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "re-verified 48619919521 (2026-12-10T18:45Z): data_pipeline/core_modules/imports OK; 'health verdict: status=WARNING critical_count=0'; commit 4cb89c540 pushed on attempt 3; 2003441-byte health artifact uploaded. WARNING, not GREEN - warning source not named in the log."
   },
   {
    "slug": "taste-profile-scan",
@@ -20458,7 +20460,7 @@
    "crons": 1,
    "verdict": "GREEN_VERIFIED",
    "claimed_by": "hermes-deepseek-flash",
-   "workflow_state": "unknown",
+   "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": null,
@@ -20469,9 +20471,9 @@
     "conclusion": "success",
     "id": 48448867766
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "workflow_state=unknown; cannot be STABLE while inactive/unmeasured",
+   "final_state": "STABLE",
+   "last_verified_run_id": 48448867766,
+   "feature_disabled_note": "",
    "cost": null,
    "verdict_note": "Promoted from PROVISIONAL_GREEN: scheduled run 09:32Z logs \"self-test OK: zero-job failure flagged, ordinary failure not, cap honoured\" and \"clean: true\" - the guard itself ran and asserted its own semantics. | 2026-12-10 promoted from GREEN_VERIFIED on run 48525970428: completed success 10:31:58Z. The guard uploads its finding as an artifact and the action reports the upload: \"Artifact zero-job-runs has been successfully uploaded! Final size is 203 bytes. Artifact ID is 16394981400.\" A zero-job sweep that produces a 203-byte artifact is a sweep that found nothing to report, and the upload proves it ran."
   }
