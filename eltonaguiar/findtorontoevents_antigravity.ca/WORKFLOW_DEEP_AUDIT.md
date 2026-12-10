@@ -747,3 +747,8 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 - meme-scanner-v2: FAIL = known data_freshness gate (PR #1838).
 - missed-opportunity-scan: '[WARN] All Binance endpoints failed, trying CoinGecko fallback' — Binance geo-block, handled via fallback (by design, not false success). ml-monthly-retrain: Yahoo 404 (known).
 - Clean: mercury2-retrain, mercury2-scan, meta-strategy, mirror-site, ml-battleground-f, ml-battleground-retrain, ml-feedback-loop, ml-feedback-retrain, ml-forward-test, ml-gatekeeper-train-ab, ml-health-monitor, ml-model-autotraining.
+
+## FALSE-SUCCESS SCAN — batch 15 (15) 2026-12-09 — 1 already-fixed
+- **ml-strategy-reviver (run 48417808309, 22:14)**: `active_picks.json: Permission denied` + `Nothing to push` (the git-add-split + ||true bug) — BUT PR **#1850 MERGED 23:34Z** (after that run) fixes exactly this. => RESOLVED by #1850; the failing run predates the merge. Re-check a post-merge run to confirm.
+- mysql-stale-picks-resolver: Yahoo quoteSummary 404 (known handled).
+- Clean: ml-staleness-watchdog, model-picks-emission, momentum-catcher/scanner/tracker, money-ready-snapshot, monthly-calibrator-refit, monthly-tournament, multi-asset-scanner, mutation-analysis-report, mutation-lab, mutation-lifecycle-runner, mysql-trading-sync.
