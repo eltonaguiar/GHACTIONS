@@ -36,7 +36,8 @@ finding. The visible value is a static cache identifier, not a credential,
 so this appears to be a scanner false positive, but the failing protection
 must be resolved through normal review rather than bypassed. The scanner
 also could not write its PR comment because the integration lacked access.
-The PR CI test was still running when checked; mergeability was unknown.
+On the later check, GitHub reported the PR mergeable but unstable, with the
+secret scan still failing and no other non-successful checks reported.
 
 The latest workflow run of any event, [48284701349](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48284701349),
 failed on 2026-12-09; GitHub returned zero jobs and no available run log.
