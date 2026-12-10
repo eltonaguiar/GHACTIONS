@@ -1,15 +1,15 @@
 # eltonaguiar/findtorontoevents_antigravity.ca - workflow index
 
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
-Derived from `WORKFLOWS/*/meta.json` | 459 workflows | 9 shards
+Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: BY_DESIGN=39, COST_DEFECT=1, GREEN_VERIFIED=394, MASKED=3, NEVER_RAN=7, PROVISIONAL_GREEN=9, RED=1, SILENT_FAILURE=5
+Verdicts: BY_DESIGN=39, COST_DEFECT=1, GREEN_VERIFIED=394, MASKED=3, NEVER_RAN=7, PROVISIONAL_GREEN=10, RED=1, SILENT_FAILURE=5
 
-Final states: ACTIVE_WORK=84, COST_ONLY=1, ONE_OFF_ARCHIVE=38, STABLE=336 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=85, COST_ONLY=1, ONE_OFF_ARCHIVE=38, STABLE=336 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
-Quadrants: Q1=1, Q2=88, Q3=15, Q4=224, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
+Quadrants: Q1=1, Q2=88, Q3=15, Q4=225, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
-Events: schedule=347, workflow_dispatch=56, pull_request=24, unknown=15, push=10, workflow_run=4, workflow_call=3
+Events: schedule=347, workflow_dispatch=56, pull_request=24, unknown=15, push=11, workflow_run=4, workflow_call=3
 
 Cost (usage export): **156,341 minutes**, **11,686 wasted on failures**, 377 workflows with cost data.
 
@@ -359,7 +359,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | PROVISIONAL_GREEN | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 48413935763 | ACTIVE_WORK | 48443167252 | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 48448867766 | ACTIVE_WORK | - | hermes-deepseek-flash |
 
-## main (42)
+## main (43)
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -405,6 +405,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | pull_request | `validation-gates` | 4 | 371 | 0 | 48321305102 | STABLE | 48321305102 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `walkforward-gate` | 5 | 173 | 0 | 45750630635 | STABLE | 45750630635 | - |
 | GREEN_VERIFIED | Q? | pull_request | `workflow-pythonpath-guard` | 3 | - | - | 48324911029 | STABLE | 48324911029 | - |
+| PROVISIONAL_GREEN | Q4 | push | `fix-survival` | 0 | - | - | 48456095943 | ACTIVE_WORK | 48456095943 | hermes-deepseek-flash |
 
 ## dispatch (48)
 

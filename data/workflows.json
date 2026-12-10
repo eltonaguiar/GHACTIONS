@@ -7,7 +7,7 @@
  "counts": {
   "scheduled": 339,
   "dispatch": 48,
-  "main": 42,
+  "main": 43,
   "residue": 30
  },
  "derived_from": "WORKFLOWS/*/meta.json",
@@ -16,12 +16,12 @@
   "workflow_dispatch": 56,
   "pull_request": 24,
   "unknown": 15,
-  "push": 10,
+  "push": 11,
   "workflow_run": 4,
   "workflow_call": 3
  },
  "quadrants": {
-  "Q4": 224,
+  "Q4": 225,
   "Q?": 131,
   "Q2": 88,
   "Q3": 15,
@@ -33,7 +33,7 @@
  "verdicts": {
   "GREEN_VERIFIED": 394,
   "BY_DESIGN": 39,
-  "PROVISIONAL_GREEN": 9,
+  "PROVISIONAL_GREEN": 10,
   "NEVER_RAN": 7,
   "SILENT_FAILURE": 5,
   "MASKED": 3,
@@ -7035,6 +7035,33 @@
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
    "workflow_state": "disabled_manually"
+  },
+  {
+   "category": "main",
+   "claimed_by": "hermes-deepseek-flash",
+   "cost": null,
+   "crons": 0,
+   "event_type": "push",
+   "file": "fix-survival.yml",
+   "last_completed_run": {
+    "at": "2026-12-10T02:24:09Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48456095943
+   },
+   "path": ".github/workflows/fix-survival.yml",
+   "priority": null,
+   "priority_quadrant": "Q4",
+   "reviewed_at": "2026-12-10T02:25Z",
+   "shard": 0,
+   "slug": "fix-survival",
+   "triggers": [
+    "push",
+    "workflow_dispatch"
+   ],
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "Added 2026-12-10 (PR #1863) so a merged fix that silently disappears fails CI - the 'silent file revert' hazard recorded in AGENTS.md. Dispatch run 48456095943 succeeded on every step: 'self-test OK: intact passes; reverted, regressed and deleted are all caught' then 'all 7 validated fixes are still in the tree'. The self-test builds four fixtures (intact, reverted, regressed, deleted) and requires ok/lost/regressed/missing-file, so the checker cannot pass by seeing nothing.",
+   "workflow_state": "unknown"
   },
   {
    "category": "scheduled",
