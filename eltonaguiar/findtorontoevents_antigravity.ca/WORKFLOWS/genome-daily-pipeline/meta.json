@@ -67,6 +67,7 @@
  },
  "priority_quadrant": "Q3",
  "reviewed_at": "2026-12-10",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 0,
@@ -77,7 +78,6 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "GREEN_VERIFIED. Run 48519081761 (workflow_dispatch, 09:52Z) completed success with all four jobs green - data-collection, strategy-permutation, quality-scoring, deploy-to-ftp - and deploy-to-ftp contains exactly two deploy steps, both success: 'Deploy to findtorontoevents.ca' (FTP_*_50WEBS -> /findtorontoevents.ca/genome/) and 'Deploy to tdotevent.ca' (FTP_*_50WEBS -> /tdotevent.ca/genome/). This closes six consecutive 530 failures. The three-attempt ladder against FTP_*_TDOTEVENT was removed in #1969: the same host (162.210.101.60) answered a 50WEBS deploy in the same job, and the ladder's server-dir was /findtorontoevents.ca/genome/ - the directory the preceding step had already written - so it re-deployed identical bytes and turned the job red. Verified beyond the badge: https://findtorontoevents.ca/genome/ and https://tdotevent.ca/genome/ now return byte-identical content (39,267 B, sha256 1f877724fe4b2d5a...), so the mirror's own docroot received this run's output. Removed with it: two sleep 300 steps (600 s of dead time per failing run). Earlier: #1943 had made the third attempt reachable, which proved all three attempts failed over ~10 min and prompted the account/path diagnosis.",
- "workflow_state": "active",
- "reviewed_by": "hermes-deepseek-flash"
+ "verdict_note": "GREEN_VERIFIED as of run 48519081761 (2026-12-10 09:52Z, success). The RED verdict was deploy-only: data-collection, strategy-permutation and quality-scoring always passed and only deploy-to-ftp failed (FTP connect timeouts). Verified in that run: job deploy-to-ftp = success with steps 'Deploy to findtorontoevents.ca' SUCCESS and 'Deploy to tdotevent.ca' SUCCESS, and ZERO 'Pause before retrying' lines - i.e. the new single-attempt deploy ran, not the old 3-attempt ladder (the 09:18 run, which predated the fix, did show the ladder and failed). Earlier note: GREEN_VERIFIED. Run 48519081761 (workflow_dispatch, 09:52Z) completed success with all four jobs green - data-collection, strategy-permutation, quality-scoring, deploy-to-ftp - and deploy-to-ftp contains exactly two deploy steps, both success: 'Deploy to findtorontoevents.ca' (FTP_*_50WEBS -> /findtorontoevents.ca/genome/) and 'Deploy to tdotevent.ca' (FTP_*_50WEBS -> /tdotevent.ca/genome/). This closes six consecutive 530 failures. The three-attempt ladder against FTP_*_TDOTEVENT was removed in #1969: the same host (162.210.101.60) answered a 50WEBS deploy in the same job, and the ladder's server-dir was /findtorontoevents.ca/genome/ - the directory the preceding step had already written - so it re-deployed identical bytes and turned the job red. Verified beyond the badge: https://findtorontoevents.ca/genome/ and https://tdotevent.ca/genome/ now return byte-identical content (39,267 B, sha256 1f877724fe4b2d5a...), so the mirror's own docroot received this run's output. Removed with it: two sleep 300 steps (600 s of dead time per failing run). Earlier: #1943 had made the third attempt reachable, which proved all three attempts failed over ~10 min and prompted the account/path diagnosis.",
+ "workflow_state": "active"
 }
