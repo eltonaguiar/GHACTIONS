@@ -1,3 +1,27 @@
+# CORRECTION appended 2026-12-10T15:34:25Z — the `PUSH FAILED` guard is #2053's, not #2062's
+
+This report said *"#2062's guard is validated"*, and an earlier commit message said the same. **Both are wrong.**
+
+Checked the two PRs' actual patches:
+
+| PR | `alpha_engine/audit_sync.py` | `PUSH FAILED` in patch | `_push_rows` in patch |
+|---|---|---|---|
+| #2053 | +18/-14 | **True** | False |
+| #2062 | +60/-30 | False | **True** |
+
+So the summary guard that printed `0 MySQL rows (PUSH FAILED …)` in run `48567443938` came from **#2053** — i.e. that run
+validated *both* of #2053's halves (the backticked DDL and the honest summary) and **nothing at all from #2062**.
+
+**Consequence: #2062's batching is unvalidated.** Run `48567443938` was dispatched from `5d94403b` (the #2053 merge) before
+#2062 landed, so no run has yet executed `_push_rows`. The claim that step 55 dropped from 12-17 min to seconds is still an
+*expectation*, not a measurement. The evidence for it must be a post-#2062 run's step 55 duration plus its log.
+
+The lesson is the one this corpus keeps re-learning: **"the fix I just merged is live" is not the same as "the code path in this
+run came from the commit I think it did"**. One `pulls/N/files` call settles it; I had the two PRs confused because I bundled two
+changes into one and then merged a second on top.
+
+---
+
 # Validated: the reserved word is gone. Behind it, a SQLite column that never existed.
 
 **Run `48567443938` completed `success` at 2026-12-10T15:16:14Z** — the first run carrying #2053. All three claims below are read out of
