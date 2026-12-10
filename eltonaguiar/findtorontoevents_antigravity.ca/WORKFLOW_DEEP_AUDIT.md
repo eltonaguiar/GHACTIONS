@@ -737,3 +737,8 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 ## FALSE-SUCCESS SCAN — batch 12 (15) 2026-12-09
 - 15/15 CLEAN (hyro-bridge-regen hit is a timestamped comment = benign).
 - Clean: hc-parity, hierarchical-bayes, hindsight-learner, hoffman-tracker, honest-kill-switch, hourly-master-picks, hub-sync, hyro-bridge-regen, hyro-daily, incidents-enhancements-nightly, incubator-pipeline, incubator-strategies, index-creator-content, insider-trades-refresh, kalshi-snapshot.
+
+## FALSE-SUCCESS SCAN — batch 13 (15) 2026-12-09 — 1 real
+- **live_spike_trading (success)**: `fatal: pathspec 'spike_trading_results.json' did not match any files` — commit skips a MISSING artifact, job green (same pattern as deploy-vetted-picks). FIX: generate the file before add / fail on pathspec error.
+- kimi-goldmine-collector: '# consolidated_picks.php is gone from the host (HTTP 404)' = comment/known host-missing (already flagged). master-automation-scheduler '# import ... ModuleNotFoundError' = timestamped comment, benign.
+- Others clean: kimi-feb172026-live, live-monitor-refresh, live_tracker, live_trading, live_trading_canada, low-score-tracker, luxalgo-signals, macd-rsi-m048-shadow-daily, market_beating, master-picks-health, mega-mutation-tracker, meme-scanner.
