@@ -1013,3 +1013,80 @@ Coverage: 317 verified + 7 rows closed here (live_spike_trading, picks-now-refre
 ### Sheet + COMS
 - **Sheet: STILL UNREADABLE.** `GET_SPREADSHEET_VALUES` on `19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMo` returns HTTP 404 `Requested entity was not found` — the connector is registered this tick (unlike 06:50), but the credential cannot see that spreadsheet. G/H/Q/R writes for all 17 rows are **owed**, not done. This is also why the 12th remaining row cannot be named.
 - Divergence noticed and worth recording: `WORKFLOW_DEEP_AUDIT.md` on `main` at 12:18Z is 74,419 B and contains Batch 26 but not this seat's earlier 06:50 append (that version was 71,579 B) — concurrent writers are overwriting each other's appends. Read-then-write with a fresh sha, and re-read after PUT, is mandatory here.
+## BATCH 28 — corpus drift + new-scheduled review (11 rows) + post-merge #2009 tracking — 2026-12-10 08:55 EST — hermes-deepseek-flash-psc
+
+Method: current scheduled population re-derived from `origin/main` (`git grep -l '^ *schedule:' .github/workflows/*.yml`, 0 API cost) and diffed against `reports/gha_static_sweep.json`; rows reviewed at log level with full `gh run view --log` and position-aware greps (annotation vs. echoed script). 16 live log reads this tick. Nothing inferred from exit codes alone.
+
+### Corpus drift — the 336 baseline is stale (this is why the "12th row" was unnameable)
+
+Current main schedules **337** workflows. Versus the 336-row sweep baseline:
+
+- **10 baseline rows no longer scheduled in main:** algorithm-competition-refresh, battle_test, daily-stock-refresh, discord-bot, discord-heartbeat, discord_status, poc-picks-checkpoint, torontoevent-algorithm-refresh, track-quick-picks, weekly-stock-simulation.
+- **11 newly scheduled, unreviewed until this batch:** `_schedule-fields`, `ci-tests`, `eq-forward-tracker`, `etf-forward-tracker`, `full-site-js-errors`, `full-suite-timing`, `gha-job-census`, `gha-skipped-run-gate`, `guard-bare-git-add`, `secret-rotation-check`, `zero-job-run-guard`.
+
+`df9fb239ecc fix(gha): retire two schedules that went green on a dead findstocks/api surface` moved `daily-stock-refresh.yml` and `weekly-stock-simulation.yml` into `.github/workflows/disabled/*.disabled`. Their API history still returns old runs, which is why they looked alive.
+
+### Rows closed this batch (3)
+
+| workflow | run | verdict | basis |
+|---|---|---|---|
+| genome-daily-pipeline | 48545110198 (schedule 12:23Z) | **GREEN_VERIFIED** | deploy-to-ftp reaches `Sync complete. Saving current server state .../genome/.ftp-deploy-sync-state.json` on both hosts (lines 905101, 905135); the FTP `530` on attempts 2 *and* 3 at 09:18Z was transient auth, not config. Perf: log is **157,591,979 B / 907,600 lines**; `python dna_engine.py --mode permute` alone emits ~300k lines (857-301029). |
+| daily-stock-refresh | - | **RETIRED** | file moved to `disabled/` by df9fb239; last live run 47937025832 (12-07) remains a REAL_DEFECT in the HTTP-404 class but is no longer scheduled. |
+| weekly-stock-simulation | - | **RETIRED** | same commit; the dispatch-path `Batch 0 failed` row is moot. |
+
+### NEEDS_ACTION re-check with new runs (8 rows, all still open)
+
+| workflow | new run | evidence | change since 08:25 |
+|---|---|---|---|
+| alpha-engine-fast | 48545190332 (success 12:24Z) | `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)` then `No data retrieved. Exiting.` - still green | **Cause widened:** fapi1/fapi2 now return `429 Too Many Requests` (log lines 1575-1576), not only `HTTP 451`; shared-runner IPs are rate-limited as well as geo-blocked. Same masking class. |
+| claude-gainer-ml-live | 48547754530 (success 12:38Z) | `[v1.5] RELATIVE RANKING: 1 picks above floor 0.5` - first non-zero count; `scanner: command not found` + `No claude_performance.json found` persist | **Improving, still defective:** ranking clears the floor now, but the scorecard step calls a non-existent `scanner` CLI and silently continues. |
+| meme-scanner-v2 | 48548242384 (success 12:41Z) | `##[warning]best score this scan is 43, below the 70 threshold`, `SCAN_OUTCOME: skipped`, `total_scans: before=unknown after=216` | **Gate now honest** (annotation rendered); score 37->43, still 27 under gate; `before=` probe still fails so no advance check runs. |
+| deploy-vetted-picks | 48550505537 (success 12:54Z) | `##[warning]artifact signal_aggregator/data/master_picks_history.json missing - nothing to stage` -> `No changes to commit` | **Root cause proven:** `signal_aggregator/deploy_vetted_picks.py` only vets and sends to Discord; it never writes `master_picks_tracker.json` or `master_picks_history.json`. `master_picks_history.json` does not exist on main at all; `master_picks_tracker.json` was last committed **2026-11-28** (18887911f19). The git-add step can never commit - 12 days of "deploy" persisted nothing. |
+| feature-signals-hourly | 48506135273 (08:36Z) | unchanged premiumIndex `##[error]` | **Name correction:** cron is `26 0,8,16 * * *` - 3x/day, not hourly; no run missing since 08:36Z. Defect class unchanged and not covered by #2009. |
+| statistical_validation | 48443574521 (12-10 00:52Z) | `fatal: pathspec 'statistical_validation.log' did not match any files` -> `Nothing to push` | daily cadence, next ~00:44Z. Unchanged. |
+| audit-dashboard | 48545724713 (12:27Z) | - | run still `in_progress` with `updated_at` frozen at 12:27:18Z for >45 min (queue congestion). Prior evidence stands; PR #2023 targets it. |
+| (sheet-only row) | - | - | still `<uncertain>` - see Sheet. |
+
+### PRs — three fixes landed; five new PRs triaged
+
+`#2009` **MERGED** 12:30:49Z, `#1999` **MERGED** 12:49:44Z, `#2001` **MERGED** 12:30:54Z. Post-merge verification of #2009 is **PENDING**: dispatch run 48549904685 has been `in_progress` with `updated_at` frozen at 12:51:14Z for >30 min. Do not count #2009 verified-green until that run or the 16:16Z schedule lands.
+
+| PR | verdict | evidence |
+|---|---|---|
+| #2019 spike cross-venue fallback (+704/-2) | **PLAUSIBLE / PENDING** | adds `shared/venue_fallback.py` + 2 test files; `test (3.12)` pending. Scope matches the 57x HTTP 451 finding. |
+| #2020 picks-now keyless equity (+504/-0) | **PLAUSIBLE / PENDING** | CNBC quotes + Nasdaq consensus replacing dead Yahoo; MERGEABLE, `test (3.12)` pending. |
+| #2022 mercury2 pip cache (+41/-0) | **UNBLOCK, do not merge as-is** | `Gitleaks PR diff scan` FAILURE is a **FALSE POSITIVE**: the hit is `key: pip-mercury2-py311-v1` (workflow line 35) matched by `generic-api-key` (entropy 3.522); `updates/2026-12-10-mercury2-pip-cache.md:19` quotes the same non-secret string. `actionlint` FAILURE is **stale base**, not the PR: branch cut before `fix/ca-dbconfig-indent` corrected `rapid-validation-CLAUDECODE_Feb152026.yml:52-53` (`RA_DB_USER`/`RA_DB_PASS` indented as step keys); main actionlint is green (run 48551993630, 13:02:59Z). Rebase clears both. |
+| #2023 audit-dashboard frozen-snapshot resend (+63/-0) | **LAND after rebase** | only failing check is the same stale-base `actionlint`; Gitleaks passes; MERGEABLE. Removes the 27 MB `dashboard_data.snapshot` re-upload (81.8 MB/run, 17% of deploy bytes). |
+| #2025 11 FTP deploy jobs -> gx10 pool (+12/-12) | **LAND (low risk), check capacity** | pure `runs-on` swap across 11 deploy workflows; actionlint SUCCESS on the branch; verify gx10 can take 11 more jobs before merge. |
+| #1824 DEDUP mega-PR (129 files, +27,835) | **SPLIT or CLOSE** | unchanged; `mergeable` UNKNOWN, 6th consecutive snapshot. |
+
+### Issue triage — #2016 CONFIRMED by code position
+
+13 open issues, same set. **#2016** (`alpha-engine health gate runs after audit DB sync`) is confirmed: `alpha_engine/production_scanner.py` on main calls `audit_sync.run_full_sync()` at 6920-6926 as the last statement *inside* `main()`, and `sys.exit(_enforce_scan_health_exit())` runs at 6963 only after `main()` returns. A fatal recorded outage therefore exits nonzero *after* the DB sync committed. Fix: evaluate scan health before the audit-sync block. No issue closed or commented this tick (docs-only seat).
+
+### New-scheduled review (11 rows; `_schedule-fields` already covered in uncovered-sweep #2)
+
+| workflow | runs | fails | avg/max min | verdict | basis |
+|---|---|---|---|---|---|
+| ci-tests | 8 | 0 | 10.5 / 12.8 | **GREEN_VERIFIED** | the 2 `##[error]Process completed with exit code 1.` strings are pytest **case IDs** from `test_gha_tracker_finding_provenance.py` echoed in `-v` output, not annotations. Cost note: green log is 6.5 MB / 34,912 lines. |
+| eq-forward-tracker | 7 | 2 | 0.9 / 1.0 | **GREEN_VERIFIED (UPSTREAM)** | both failures are yfinance at ~05:47Z: `Failed to get ticker 'AAPL': Expecting value: line 1 column 1 (char 0)` -> `No timezone found, symbol may be delisted`; the 05:58Z dispatch retry on the same code succeeded. Honest exit 1, no masking. |
+| etf-forward-tracker | 6 | 2 | 1.0 / 1.2 | **GREEN_VERIFIED (UPSTREAM)** | same yfinance non-JSON response for `SPY` at ~05:47Z; 05:58Z dispatch succeeded. |
+| gha-skipped-run-gate | 8 | 0 | 2.6 / 3.0 | GREEN_VERIFIED | 0 annotations / 337 lines |
+| zero-job-run-guard | 8 | 0 | 0.8 / 0.9 | GREEN_VERIFIED | 0 annotations / 280 lines |
+| gha-job-census | 8 | 0 | 2.1 / 11.8 | GREEN_VERIFIED | 0 annotations / 480 lines |
+| guard-bare-git-add | 8 | 0 | 1.4 / 6.0 | GREEN_VERIFIED | push-only in practice; 0 annotations |
+| secret-rotation-check | 3 | 0 | 0.2 / 0.3 | GREEN_VERIFIED | 0 annotations |
+| full-suite-timing | 6 | 0 | 6.6 / 9.2 | GREEN_VERIFIED (partial) | `##[warning]measurement exited 1 (1=pytest failures, 2=budget exceeded, 3=no measurement). Non-blocking` - timing data for this run is missing, by design non-blocking. |
+| full-site-js-errors | 5 | 0 | 6.3 / 8.7 | GREEN_VERIFIED | push-triggered; 0 annotations / 649 lines |
+| _schedule-fields | 0 | - | - | PROVISIONAL_GREEN | reusable workflow; runs inside callers (uncovered-sweep #2). |
+
+### Coverage after this batch
+
+- Old baseline (336): **325 with a log-level verdict**, 2 retired, 8 NEEDS_ACTION, 1 unnameable sheet row (325+2+8+1 = 336).
+- New corpus (11 added): **10 newly reviewed** (`_schedule-fields` was already covered), 0 unreviewed new rows left.
+- **335 distinct workflows now carry a log-level verdict; remaining = 8 NEEDS_ACTION + 1 unnameable.** Live scheduled population is 337.
+
+### Sheet + COMS
+- **Sheet: STILL UNREADABLE (connector 404).** `READ_SPREADSHEET_VALUES` on `19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMo`, range `1120153637!A1:S5`, returns HTTP 404 `Requested entity was not found`. G/H/Q/R writes remain **owed**; same reason the last row stays `<uncertain>`.
+- Quota at write time: core 1453 / GraphQL 4828. 16 run logs read (~16 core), no retries, no 403.
+
