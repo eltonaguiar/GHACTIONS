@@ -1,20 +1,32 @@
-# alpha-engine-live — COST_DEFECT (Q2)
+# alpha-engine-live — SILENT_FAILURE (two modules degraded on every run, workflow green)
 
-**Review:** 2026-12-08 22:09:07 (hermes, live run data + workflow artifacts)
+**Review:** 2026-12-10 07:15Z (Mercury-3)
 
-**Verdict:** Genuine compute cost, not waste — but the single largest continuous
-scanner spend in the fleet. 53.0 min/run avg × 106 runs = 5,620 min in the
-2026-12 window, 0.0% failure. Every-2-hour cron at :25, 90-min job cap.
+Supersedes the 2026-12-09 GREEN_VERIFIED. The workflow's own steps succeed, but two modules inside it
+fail on **every** run and are swallowed, so the outputs they produce are silently empty.
 
-**What it does:** Full autonomous scan cycle (scanner + 17-min MySQL sync +
-enhanced data feeds + ML training + commit). Green, zero failures.
+**Evidence — identical in all three most recent runs checked (`48472928005` 04:34Z, and the 02:35Z and
+00:52Z runs):**
 
-**Levers (in order):**
-1. Self-hosted runner — `inputs.runner` already supports it; when the local
-   machine is on, runs are free and the 2h cadence fits.
-2. Delta-only MySQL sync ('Phase B' already commented in the file as a future PR)
-   would cut ~17 min/run ≈ 32% of runtime.
-3. If both land, halve cadence or keep 2h for freshness.
+```
+[pm_sync] HTTP error: HTTP Error 406: Not Acceptable
+[alpha_engine.sports_edge_finder] DB connect failed: (1045, "Access denied for user
+  'ejaguiar1_sportsbet'@'172.171.15.94' (using password: YES)")
+[alpha_engine.sports_edge_finder] No odds rows from DB; edges empty.
+```
 
-**Re-verify:** next window shows minutes/run < 40 after Phase B, or zero hosted
-minutes when the self-hosted runner is primary.
+1. **`sports_edge_finder`** — the MySQL login is rejected, so `Scanning {} for +EV edges` runs against an
+   empty dict and no sports edges are ever produced. The runner IP differs per run, i.e. the grant is
+   host-scoped; see issue #1917.
+2. **`pm_sync`** — HTTP 406 from the upstream, also swallowed.
+
+**Why this is SILENT_FAILURE and not RED:** every failing path is inside `try/except` that logs and
+continues, so the run concludes `success` and nothing upstream notices. The rest of the pipeline
+(trio bots, ATR gate, earnings loader, store) does run.
+
+**Fix status:** not fixable from this repo — the DB grant is server-side (#1917). Deliberately left the
+exception handling as-is: converting these to hard failures without the grant in place would trade a
+silent degradation for a permanently red scheduled run without making it fixable.
+
+**Next run must show:** either the two lines disappear (grants/endpoint fixed) or they are replaced by a
+single explicit `::error` that names the module — the current state (green + empty output) is the defect.

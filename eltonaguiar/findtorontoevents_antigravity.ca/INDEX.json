@@ -12,17 +12,17 @@
  "verdicts": {
   "BY_DESIGN": 39,
   "NEVER_RAN": 7,
-  "GREEN_VERIFIED": 397,
+  "GREEN_VERIFIED": 396,
+  "SILENT_FAILURE": 5,
   "COST_DEFECT": 1,
   "PROVISIONAL_GREEN": 10,
   "MASKED": 1,
-  "SILENT_FAILURE": 4,
   "RED": 1
  },
  "final_states": {
   "COST_ONLY": 1,
-  "ACTIVE_WORK": 82,
-  "STABLE": 339,
+  "ACTIVE_WORK": 83,
+  "STABLE": 338,
   "ONE_OFF_ARCHIVE": 38
  },
  "quadrants": {
@@ -864,39 +864,39 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 106 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 106,
-    "failure_rate": 0.0,
     "avg_minutes": 53.0,
+    "failure_rate": 0.0,
+    "findings": [
+     {
+      "evidence": "WORKFLOWS/alpha-engine-live/workflow.yml:887",
+      "flag": "P1",
+      "why": "warning then exit 0 hides a failed step"
+     }
+    ],
     "flags": [
      "P1"
     ],
-    "findings": [
-     {
-      "flag": "P1",
-      "why": "warning then exit 0 hides a failed step",
-      "evidence": "WORKFLOWS/alpha-engine-live/workflow.yml:887"
-     }
-    ]
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 106 < 192 (p75 of source)",
+    "runs": 106,
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48398458121,
-    "conclusion": "success",
     "at": "2026-12-09T21:05:19Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48398458121
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48398458121,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "Two modules degrade silently on EVERY run while the workflow reads green: sports_edge_finder gets MySQL 1045 for 'ejaguiar1_sportsbet'@'<rotating runner IP>' and then scans an empty dict ('No odds rows from DB; edges empty.'), and pm_sync gets HTTP 406. Identical in 3/3 recent runs (48472928005 04:34Z, 02:35Z, 00:52Z). Server-side grant issue, tracked in #1917; deliberately not converted to a hard failure until the grant exists.",
    "cost": {
     "minutes": 5620.0,
     "runs": 106,
@@ -904,7 +904,7 @@
     "avg_minutes_per_run": 53.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Cost defect remediated on main; latest scheduled run 48261990742 succeeded"
+   "verdict_note": "Two modules degrade silently on EVERY run while the workflow reads green: sports_edge_finder gets MySQL 1045 for 'ejaguiar1_sportsbet'@'<rotating runner IP>' and then scans an empty dict ('No odds rows from DB; edges empty.'), and pm_sync gets HTTP 406. Identical in 3/3 recent runs (48472928005 04:34Z, 02:35Z, 00:52Z). Server-side grant issue, tracked in #1917; deliberately not converted to a hard failure until the grant exists."
   },
   {
    "slug": "alpha-equity-breakout",

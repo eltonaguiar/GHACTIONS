@@ -24,25 +24,50 @@
    "run_id": 48153850394
   },
   "workflow_yml": {
-   "sha256": "1a765763790c19813a2c285a02cf5d0b14be2d8787ed301c0e37cafc9bdcdce3",
    "bytes": 54277,
-   "git_blob_sha": "f4d241f60d223bbf8b841b1c35a25a0179738396",
    "captured_at": "2026-12-09T18:26:54Z",
+   "git_blob_sha": "f4d241f60d223bbf8b841b1c35a25a0179738396",
+   "sha256": "1a765763790c19813a2c285a02cf5d0b14be2d8787ed301c0e37cafc9bdcdce3",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "alpha-engine-live.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48398458121,
-  "conclusion": "success",
   "at": "2026-12-09T21:05:19Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48398458121
  },
  "last_reviewed_utc": "2026-12-09T10:05:00Z",
+ "metrics_measured": {
+  "avg_minutes": 55.15,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 14,
+  "source": "gha_job_tracker.sqlite3"
+ },
  "path": ".github/workflows/alpha-engine-live.yml",
+ "priority": {
+  "avg_minutes": 53.0,
+  "failure_rate": 0.0,
+  "findings": [
+   {
+    "evidence": "WORKFLOWS/alpha-engine-live/workflow.yml:887",
+    "flag": "P1",
+    "why": "warning then exit 0 hides a failed step"
+   }
+  ],
+  "flags": [
+   "P1"
+  ],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 106 < 192 (p75 of source)",
+  "runs": 106,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "reviewed_by": "opencode-gemini-4-neon",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -52,32 +77,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "Cost defect remediated on main; latest scheduled run 48261990742 succeeded",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 14,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 55.15,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 106 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 106,
-  "failure_rate": 0.0,
-  "avg_minutes": 53.0,
-  "flags": [
-   "P1"
-  ],
-  "findings": [
-   {
-    "flag": "P1",
-    "why": "warning then exit 0 hides a failed step",
-    "evidence": "WORKFLOWS/alpha-engine-live/workflow.yml:887"
-   }
-  ]
- }
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "Two modules degrade silently on EVERY run while the workflow reads green: sports_edge_finder gets MySQL 1045 for 'ejaguiar1_sportsbet'@'<rotating runner IP>' and then scans an empty dict ('No odds rows from DB; edges empty.'), and pm_sync gets HTTP 406. Identical in 3/3 recent runs (48472928005 04:34Z, 02:35Z, 00:52Z). Server-side grant issue, tracked in #1917; deliberately not converted to a hard failure until the grant exists.",
+ "workflow_state": "active"
 }
