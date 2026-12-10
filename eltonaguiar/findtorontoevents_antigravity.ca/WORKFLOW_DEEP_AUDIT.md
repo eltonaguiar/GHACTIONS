@@ -733,3 +733,7 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 - gha-failure-digest: success but `##[error]Commit/push budget 360s exhausted before backoff; aborting` — known push-contention family (retry budget).
 - h004-backtest: Yahoo quoteSummary 404 (known handled).
 - Clean: genome-evolution, gha-health-audit, gha-quality-framework, gha-queue-audit, gha-stale-workflows-audit, gha-summary-report, gha-workflow-audit, gha-workflow-census, ghcopilot-paper-monitor, goldmine-tracker, growth-stock-screener-daily, h103-forward-logger.
+
+## FALSE-SUCCESS SCAN — batch 12 (15) 2026-12-09
+- 15/15 CLEAN (hyro-bridge-regen hit is a timestamped comment = benign).
+- Clean: hc-parity, hierarchical-bayes, hindsight-learner, hoffman-tracker, honest-kill-switch, hourly-master-picks, hub-sync, hyro-bridge-regen, hyro-daily, incidents-enhancements-nightly, incubator-pipeline, incubator-strategies, index-creator-content, insider-trades-refresh, kalshi-snapshot.
