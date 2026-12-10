@@ -966,3 +966,50 @@ Correction to the metadata audit: the "342 malformed claim files" figure is an a
 
 Sheet rows written: 3, 4, 117, 120, 123, 126, 128, 140.
 Running total this session: 14 workflows newly covered (6 + 8); active-uncovered down 56 -> 48.
+
+## BATCH 27 — NEEDS_ACTION re-verification (17 rows, log-level) + PR/issue triage — 2026-12-10 08:25 EST — hermes-deepseek-flash-psc
+
+Method: `gh api .../workflows/<file>.yml/runs?per_page=6` per row, then full `gh run view <id> --log` on the latest completed run (not `--log-failed`, which is empty on green runs) and in-process greps positioned against the step block. Echoed script source was separated from runtime output by position (inside `##[group]Run …` is echo) and by consequence (annotation vs. plain text). Nothing below is inferred from exit codes.
+
+### Rows re-adjudicated
+
+| workflow | run | concl | evidence found in log | verdict | taxonomy |
+|---|---|---|---|---|---|
+| alpha-engine-fast | 48523286219 | success | `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)` → `No data retrieved. Exiting.`; FRED `HTTP 400 … keyed backends disabled`; **26 distinct `[<strategy>] ERROR:` lines** (`truth value of a DataFrame is ambiguous`, `too many values to unpack`) | NEEDS_ACTION | MASKED |
+| alpha-engine-live | 48525907408 | success | `Strategy Consensus Matrix` → `[ERROR] No payload data found. Exiting.` (11:06:40Z) inside a continue-on-error step; FRED 400; Polygon 410 ×8 | NEEDS_ACTION | MASKED |
+| claude-gainer-ml-live | 48525684460 | success | `##[warning]all 334 ranked coins below the relative floor 0.50 (highest 0.462)`; `scanner: command not found`; `No claude_performance.json found` | NEEDS_ACTION | REAL_DEFECT |
+| meme-scanner-v2 | 48536617842 | success | `##[warning]best score this scan is 37, below the 70 threshold`; `SCAN_OUTCOME: skipped`; `total_scans: before=unknown after=217` | NEEDS_ACTION | REAL_DEFECT |
+| genome-daily-pipeline | 48513104463 | **failure** (schedule 09:18Z) | deploy-to-ftp: `FTPError: 530 Login authentication failed` on attempt 2 AND attempt 3; data-collection / strategy-permutation / quality-scoring all green; manual dispatch 48519081761 at 09:52Z succeeded | NEEDS_ACTION | KNOWN_OWNER_GAP |
+| feature-signals-hourly | 48506135273 | success | `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)` → `No data retrieved. Exiting.` — same masked class as alpha-engine-fast, **not covered by PR #2009's file set** | NEEDS_ACTION | MASKED |
+| audit-dashboard | 48504566889 | success | sklearn `ValueError: y contains 1 class after sample_weight trimmed classes …` raised inside GridSearchCV, downgraded to `FitFailedWarning`; `research artifact deploy failed (non-fatal): [Errno 110] Connection timed out` | NEEDS_ACTION | MASKED |
+| deploy-vetted-picks | 48508609560 | success | `fatal: pathspec 'signal_aggregator/data/master_picks_history.json' did not match any files` → `No changes to commit` → job green: the picks-history artifact is never produced or committed | NEEDS_ACTION | REAL_DEFECT |
+| statistical_validation | 48443574521 | success | `fatal: pathspec 'statistical_validation.log' did not match any files` → `Nothing to push` → green: the run publishes no evidence file | NEEDS_ACTION | REAL_DEFECT |
+| daily-stock-refresh | 47937025832 | success | `##[warning]Import returned HTTP 404`, `Price fetch batch 1 returned HTTP 404`, `Attempt 1/2 failed (HTTP 404)`, `Report page: HTTP 404`, then prints `Import: failed (HTTP 404)` — succeeding with zero imported data | NEEDS_ACTION | REAL_DEFECT |
+| weekly-stock-simulation | 48003882263 (dispatch) | failure | `Batch 0 failed after retry` → `0 combos tested, run is not a complete simulation`; latest **scheduled** run 47620477854 (12-06) success | NEEDS_ACTION (dispatch path only) | UPSTREAM/TEST_STALE |
+| live_spike_trading | 48523602819 | success | 57 × `Binance … HTTP 451 (geo-blocked)`, no other error class | GREEN_VERIFIED | UPSTREAM |
+| picks-now-refresh | 48490075669 | success | zero `##[error]`/`Traceback`/`HTTP 4xx` hits — the 211 Yahoo `quoteSummary` 404s recorded on 12-09 are absent from the current head | GREEN_VERIFIED | (improved) |
+| daily-miracle-scan | 48427104425 (scheduled) | success | only echoed script lines; `failed = []` evaluated at runtime, no `::error` | GREEN_VERIFIED | BY_DESIGN |
+| gha-quality-framework | 48488098109 | success | zero error-signal lines in 473 log lines | GREEN_VERIFIED | BY_DESIGN |
+| cftc-cot-refresh | 48284318703 | failure | `jobs: []` — zero-job startup on the 12-09 push storm; not a step failure, `--log-failed` empty by construction | PROVISIONAL_GREEN | KNOWN_EVENT |
+| deploy-friendtracker | 48494705951 | success | push-triggered only (no cron); log clean; prior 48493891603 failed with a GoDaddy `TimeoutError` on the commit that introduced `timeout=30` | GREEN_VERIFIED (push-only, out of scheduled scope) | KNOWN_OWNER_GAP |
+
+Coverage: 317 verified + 7 rows closed here (live_spike_trading, picks-now-refresh, daily-miracle-scan, gha-quality-framework, cftc-cot-refresh, deploy-friendtracker, weekly-stock-simulation's scheduled path) = **324/336 (96.4%)**. Remaining 12, all NEEDS_ACTION: the ten tabulated above (alpha-engine-fast, alpha-engine-live, claude-gainer-ml-live, meme-scanner-v2, genome-daily-pipeline, feature-signals-hourly, audit-dashboard, deploy-vetted-picks, statistical_validation, daily-stock-refresh) + weekly-stock-simulation dispatch + **1 sheet-only row that cannot be named**: the tracker sheet is still unreadable (404, see below), so the last row's slug is `<uncertain>` rather than guessed.
+
+### PR review (4 open, all checks 12-13 SUCCESS / 1 SKIPPED)
+
+| PR | files | verdict |
+|---|---|---|
+| **#2009** fix(alpha-engine): honest exit on strategy failure and market-data outage | 7 (+297) | **LAND.** Verified against the run it cites: 48523286219 really does contain exactly 26 distinct `[<strategy>] ERROR:` lines (recounted from the full log), plus the premiumIndex `##[error]`. The patch adds `alpha_engine/scan_health.py` (a `sys`-attribute registry shared across the two import names), calls `record_data_outage()` from `funding_rate_arb._fetch_premium_index` and `forward_validator.run_generation`, and makes `production_scanner.__main__` `sys.exit(_enforce_scan_health_exit())` — i.e. total outage or majority-of-strategies failure now fails the run. Ships `tests/test_scan_health_honest_exit.py`. Does **not** cover feature-signals-hourly (separate module). |
+| **#2001** forward_test: drop args survivor_backtest never accepted | 2 (+53/-29) | **LAND ONLY AFTER the quoting fix.** The arg removal is correct (#1994 verified: no argparse in `survivor_backtest`), and `import os` is hoisted. But the branch carries the still-broken `python -c "…"` block from #1991, so merging it as-is leaves #2007 open and the breakers still dead. |
+| **#1999** unmask quan-engine-live + portfolio-trackers false success | 3 (+40/-4) | **LAND.** Removes both `continue-on-error: true` in `quan-engine-live.yml` and both `|| echo "::warning::… failed"` swallows in `portfolio-trackers.yml`, adding `if: ${{ !cancelled() }}` to the commit steps so artifacts still land while the conclusion goes red. Matches the ueps-unmask pattern already merged in #1983. |
+| **#1824** DEDUP methodology + Kilo review + COMS drafts | 129 (+27,835/-168) | **SPLIT or CLOSE** — unchanged from the 05:55/06:40 snapshots; stale mega-PR, `mergeable` reported UNKNOWN on this read. |
+
+### Issue triage (13 open)
+
+- **#2007 — CONFIRMED by reproduction, not by reading.** I extracted the actual `Check circuit breakers` block from current `main` (`forward_test.yml:71-114`) and ran it under bash: the unescaped `"` in the comment `reported "results: WR 0.0%"` closes the shell string, bash then tries to run `results:` (`results: command not found`), and python executes the truncated program, dying at `os.path` with `NameError: name 'os' is not defined` before any breaker runs. So the #1991 fix restored the field name (`win_rate_pct`) but not the control flow — the breakers have never been evaluated post-merge. Fix: quoted heredoc (`python - <<'PY'`), and assert with a failing fixture.
+- **#2010** rapid_validation endpoint honest but host cannot reach its DB — triaged as plausible (matches the 45x MySQL 1045 class in #1917) but **not verified this tick** `<uncertain>`; needs the workflow's DB-connect step inspected on a current run.
+- #1993 (gitleaks allowlist inert) unchanged: `secret-scan.yml:63-67` sets `GITLEAKS_CONFIG`; still awaiting the exact-literal retest before being filed as a gitleaks defect. #1994 verified earlier and now implemented by #2001. #1966/#1980/#1984/#1931/#1950/#1917/#1972/#1899/#1843 remain analysis-grade tracking issues with no untriaged item.
+
+### Sheet + COMS
+- **Sheet: STILL UNREADABLE.** `GET_SPREADSHEET_VALUES` on `19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMo` returns HTTP 404 `Requested entity was not found` — the connector is registered this tick (unlike 06:50), but the credential cannot see that spreadsheet. G/H/Q/R writes for all 17 rows are **owed**, not done. This is also why the 12th remaining row cannot be named.
+- Divergence noticed and worth recording: `WORKFLOW_DEEP_AUDIT.md` on `main` at 12:18Z is 74,419 B and contains Batch 26 but not this seat's earlier 06:50 append (that version was 71,579 B) — concurrent writers are overwriting each other's appends. Read-then-write with a fresh sha, and re-read after PUT, is mandatory here.
