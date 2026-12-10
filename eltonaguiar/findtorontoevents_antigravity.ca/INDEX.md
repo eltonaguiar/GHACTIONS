@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: BY_DESIGN=45, COST_DEFECT=1, GREEN_VERIFIED=400, NEVER_RAN=1, PROVISIONAL_GREEN=8, SILENT_FAILURE=5
+Verdicts: BY_DESIGN=45, COST_DEFECT=1, GREEN_VERIFIED=403, NEVER_RAN=1, PROVISIONAL_GREEN=5, SILENT_FAILURE=5
 
 Final states: ACTIVE_WORK=80, COST_ONLY=1, ONE_OFF_ARCHIVE=38, STABLE=341 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -40,6 +40,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q3 | schedule | `gha-quality-framework` | 5 | 56 | 38 | 48372725131 | STABLE | 48442089579 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q2 | schedule | `db-freshness-guardian` | 6 | 322 | 36 | 48406752111 | STABLE | 48406752111 | - |
 | GREEN_VERIFIED | Q3 | schedule | `gha-health-audit` | 5 | 160 | 32 | 48400552868 | STABLE | 48400552868 | - |
+| GREEN_VERIFIED | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | 48412095589 | ACTIVE_WORK | 48441890802 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q2 | schedule | `portfolio-trackers` | 0 | 681 | 28 | 48413801917 | STABLE | 48413801917 | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-riseoftheclaw` | 6 | 1,693 | 18 | 48414412083 | STABLE | 48414412083 | - |
 | GREEN_VERIFIED | Q3 | schedule | `eq-forward-tracker` | 5 | 37 | 16 | 48239044536 | STABLE | 48239044536 | - |
@@ -352,12 +353,11 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | schedule | `weekly_score_quartile_spread` | 5 | 2 | 0 | 47846940429 | STABLE | 47846940429 | - |
 | GREEN_VERIFIED | Q4 | schedule | `what-worked-insights` | 1 | 53 | 0 | 48402622014 | STABLE | 48402622014 | - |
 | GREEN_VERIFIED | Q2 | schedule | `winner-pattern-scanner` | 5 | 777 | 0 | 48414231671 | STABLE | 48414231671 | - |
-| PROVISIONAL_GREEN | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | 48412095589 | ACTIVE_WORK | 48441890802 | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 48448867766 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `ml-battleground-retrain` | 0 | 16 | 0 | 48308791351 | ACTIVE_WORK | 48308791351 | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q4 | schedule | `rapid-validation-CLAUDECODE_Feb152026` | 0 | - | - | 48442889483 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 48413935763 | ACTIVE_WORK | 48443167252 | hermes-deepseek-flash |
-| PROVISIONAL_GREEN | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 48448867766 | ACTIVE_WORK | - | hermes-deepseek-flash |
 
 ## main (43)
 
@@ -431,6 +431,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | workflow_dispatch | `deploy-movieshows-all` | 7 | 67 | 0 | 48200469198 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movieshows2` | 4 | - | - | 45780040964 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movieshows3-hotfix` | 5 | - | - | 45777640745 | ACTIVE_WORK | - | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-php-snapshot` | 0 | - | - | 48330703533 | ACTIVE_WORK | 48416044579 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `discord-token-selftest` | 4 | 1 | 0 | 48072962653 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fast-stocks-competition` | 2 | - | - | 45875933546 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fetch-movies` | 0 | - | - | 45777474930 | ACTIVE_WORK | - | - |
@@ -458,7 +459,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `test-fast` | 6 | - | - | 45783502986 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `torontoevent-algorithm-refresh` | 2 | 2 | 0 | 47641426488 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `won-pnl-contradiction-backfill` | 1 | 2 | 0 | 47817781673 | ACTIVE_WORK | - | - |
-| PROVISIONAL_GREEN | Q? | workflow_dispatch | `deploy-php-snapshot` | 0 | - | - | 48330703533 | ACTIVE_WORK | 48416044579 | - |
 
 ## residue (30)
 
