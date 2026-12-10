@@ -67,3 +67,14 @@ without JS and any data 404 shows as an empty section rather than an error.
 3. Surface or retire `2hour_challenge` output.
 4. Add an explicit "payload age" line to `/audit`.
 5. Add a data-404 banner to `/audit2` so a missing sidecar is visible.
+
+
+---
+
+## Correction, 2026-12-10T02:35Z - the headline labelling defect described above is fixed
+
+Verified by rendering the page, not by reading the payload: the headline card now reads `TOTAL PNL (COMPOUND) -98.01%`
+with `basis: rolling-100 compounded equal-weight (bounded)`, `full ledger: -99.00%`, the additive `Σ per-trade %: +43.78%`
+and `excl. outliers (Σ, capped): +4.05% (17 capped)`, plus a `DATA INTEGRITY FAILURE - DO NOT TRADE ON THESE NUMBERS`
+banner and `headline covers 59.63% of 15,753 closed`. The "+162.62% headline" statement earlier in this document is stale.
+See `reports/audit-headline-honesty-verified-2026-12-10T0235Z.md`.
