@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: BY_DESIGN=49, COST_DEFECT=1, GREEN_VERIFIED=405, NEVER_RAN=1, RED=2, SILENT_FAILURE=2
+Verdicts: BY_DESIGN=50, COST_DEFECT=1, GREEN_VERIFIED=405, RED=2, SILENT_FAILURE=2
 
 Final states: ACTIVE_WORK=77, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=344 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -411,9 +411,9 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| NEVER_RAN | Q? | workflow_call | `_schedule-fields` | 5 | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q3 | workflow_dispatch | `wsl-runner-manager` | 2 | 6 | 4 | 48165216814 | STABLE | 48165216814 | - |
 | BY_DESIGN | Q? | workflow_call | `_dynamic-runner-template` | 4 | - | - | 48266133011 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_call | `_schedule-fields` | 5 | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `battleground-mass-backtest` | 4 | - | - | 45782875832 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `battleground-mass-backtest-part2` | 1 | - | - | 45782869582 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_call | `gha-scan-job` | 0 | - | - | 48266407905 | ACTIVE_WORK | - | - |
