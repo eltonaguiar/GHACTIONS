@@ -1,4 +1,27 @@
-# alpha-engine-fast — GREEN_VERIFIED
-**Review:** 2026-12-08 22:47:04 (in-parent batch, live runs)
-**Verdict:** GREEN_VERIFIED — recent runs success.
-**Next run must show:** continued success.
+# alpha-engine-fast — RED
+
+**Review:** 2026-12-10 18:55 EST (live runs, current state)
+**Verdict:** RED — five consecutive scheduled runs failed on 2026-12-10 (14:17, 16:16, 18:19, 20:15, 22:15 UTC). The previous GREEN_VERIFIED row came from an "in-parent batch" review that only looked at the 2026-12-08/09 success streak.
+
+**Cited run:** 48660434363 (schedule, 2026-12-10T22:15:34Z, conclusion=failure, job "Run Alpha Engine FAST variant")
+
+```
+##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)
+##[error]Market-data outage: premiumIndex (Binance fapi + Bybit) -- failing the run instead of masking it
+##[error]Process completed with exit code 1.
+```
+
+Supporting lines from the same run (same provider class, not the fatal one):
+
+```
+[regime_flip] API call failed for https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT...: HTTP Error 451
+[coinmetrics] cm_ltc failed (1/3): 403 Client Error: Forbidden
+[CryptoCompare] Failed: 401 Client Error: Unauthorized
+[AUDIT SYNC] Complete: 0 snapshots, 481 trades, 3 ML metrics, 0 MySQL rows (PUSH FAILED - see the MySQL sync line above)
+```
+
+**Mechanism change worth recording.** On 2026-12-10 the open claim on this slug (hermes-deepseek-flash-psc, run 48523286219) documented the same outage as MASKED: `All premiumIndex endpoints failed` then `No data retrieved. Exiting.` while the run still concluded `success`. The workflow now fails the run instead of masking the outage, so the same provider defect is visible. The flip from green to red is the masking fix working, not a new regression — but the row cannot stay GREEN: every scheduled run currently publishes no picks.
+
+**Two providers are hard-blocked for GitHub runner IPs:** Binance spot/fapi (`HTTP 451`, geo-block) and Coinmetrics community (`403`), plus `401` from CryptoCompare. Bybit premiumIndex is the last endpoint and it also failed in this run.
+
+**Next run must show:** at least one premiumIndex provider answering (Binance fapi, Bybit, or a keyed/keyless failover), trades actually emitted, and `MySQL rows > 0` in the AUDIT SYNC line. A green run that keeps `0 MySQL rows` is a silent failure (see issue #1917).

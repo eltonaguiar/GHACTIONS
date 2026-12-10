@@ -19,7 +19,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RED | Q2 | schedule | `live-monitor-refresh` | 1 | 253 | 0 | 48620518706 | ACTIVE_WORK | 48620518706 | - |
+| RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 48660434363 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48398458121 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48401342749 | ACTIVE_WORK | - | - |
 | COST_DEFECT | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48301182003 | ACTIVE_WORK | - | - |
@@ -67,7 +67,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `ai-tournament-price-tracker` | 0 | 155 | 0 | 48189462274 | STABLE | 48189462274 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-engine-daily-picks` | 7 | 22 | 0 | 48174734009 | STABLE | 48174734009 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-engine-etf` | 4 | 125 | 0 | 48375042541 | STABLE | 48375042541 | - |
-| GREEN_VERIFIED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 48395529558 | STABLE | 48395529558 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-equity-breakout` | 6 | 11 | 0 | 48181497298 | STABLE | 48181497298 | - |
 | GREEN_VERIFIED | Q2 | schedule | `alpha-gainer-capture` | 3 | 789 | 0 | 48620176569 | STABLE | 48620176569 | - |
 | GREEN_VERIFIED | Q2 | schedule | `alpha-quant-stack` | 4 | 402 | 0 | 48411264124 | STABLE | 48411264124 | - |
@@ -204,6 +203,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `kalshi-snapshot` | 5 | 82 | 0 | 48374486446 | STABLE | 48374486446 | - |
 | GREEN_VERIFIED | Q4 | schedule | `kimi-feb172026-live` | 6 | 413 | 0 | 48402523119 | STABLE | 48402523119 | - |
 | GREEN_VERIFIED | Q4 | schedule | `kimi-goldmine-collector` | 1 | 304 | 0 | 48395850802 | STABLE | 48395850802 | - |
+| GREEN_VERIFIED | Q2 | schedule | `live-monitor-refresh` | 1 | 253 | 0 | 48665714676 | STABLE | 48620518706 | - |
 | GREEN_VERIFIED | Q4 | schedule | `live_spike_trading` | 3 | 1,459 | 0 | 48395809049 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `live_tracker` | 3 | 354 | 0 | 48409251373 | STABLE | 48409251373 | - |
 | GREEN_VERIFIED | Q4 | schedule | `live_trading` | 7 | 140 | 0 | 48394389818 | STABLE | 48394389818 | - |

@@ -765,32 +765,32 @@
    "event_type": "schedule",
    "file": "alpha-engine-fast.yml",
    "last_completed_run": {
-    "id": 48395529558,
-    "conclusion": "success",
-    "at": "2026-12-09T20:20:36Z",
-    "branch": "main"
+    "at": "2026-12-10T22:15:34Z",
+    "branch": "main",
+    "conclusion": "failure",
+    "id": 48660434363
    },
    "path": ".github/workflows/alpha-engine-fast.yml",
    "priority": {
+    "avg_minutes": 29.6,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 206 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 206,
-    "failure_rate": 0.0,
-    "avg_minutes": 29.6,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 3,
    "slug": "alpha-engine-fast",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict": "RED",
+   "verdict_note": "market-data outage (Binance 451, coinmetrics 403, Bybit premiumIndex) — 5 consecutive scheduled failures 2026-12-10; run 48660434363",
    "workflow_state": "active"
   },
   {
@@ -9490,10 +9490,10 @@
    "event_type": "schedule",
    "file": "live-monitor-refresh.yml",
    "last_completed_run": {
-    "id": 48620518706,
-    "conclusion": "failure",
-    "at": "2026-12-10T18:48:12Z",
-    "branch": "main"
+    "at": "2026-12-10T22:46:05Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48665714676
    },
    "path": ".github/workflows/live-monitor-refresh.yml",
    "priority": {
@@ -9514,8 +9514,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "RED 48620518706 (2026-12-10T18:48Z): 'curl: (22) ... 403' then '##[error]live_prices.php did not answer - the monitor cannot price the book'; gate records Kelly/Portfolio skipped. Third consecutive hourly red (16:46Z/17:46Z/18:48Z). Root cause #2090 empty SM_ADMIN_KEY, fix PR #2097. Separately, job hour-learning concluded success while printing 'Learning: Invalid admin key' / 'Apply: Invalid admin key' - a silent no-op on the learning path.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "GREEN_VERIFIED: run 48665714676 — 7/7 masked steps success, SM_ADMIN_KEY present (was empty: issue #2090), no 'Invalid admin key' on the learning path. Prior RED note retained: hourly reds at 16:46/17:46/18:48Z were #2090 + one 'Fetch live prices' curl 403; the learning step still only prints on its error path ('Learning:'/'Apply:'), so a silent no-op there would not fail the run — watch it, it is not covered by the step-outcome gate.",
    "workflow_state": "active"
   },
   {
