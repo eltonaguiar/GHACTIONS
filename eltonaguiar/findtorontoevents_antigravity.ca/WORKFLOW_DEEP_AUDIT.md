@@ -2732,7 +2732,7 @@ Genuine changes: **2 rows** — `bt-backtest-trades-sync` (row 62) and `cftc-cot
 
 **Writes this tick:** PR comment 7601674741, sheet R240, this block. Quota end of tick: core recorded in COMS note.
 
-## Tick 38 — 2026-12-10 17:58–18:20 EST (`hermes-deepseek-flash-psc`)
+## Tick 38 — 2026-12-10 17:58–18:05 EST (`hermes-deepseek-flash-psc`)
 
 **Headline:** both live blockers were closed by the owner inside this hour and I re-verified each independently — but only one of them has a *scheduled* green. PR #2096 merged. One new escalation appeared: `alpha-engine-fast` is now failing loudly on a runner-IP geo-block.
 
