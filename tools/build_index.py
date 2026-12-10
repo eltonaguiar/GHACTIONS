@@ -110,6 +110,14 @@ def main():
     repo = Path(a.repo_dir)
 
     metas = []
+    # 2026-12-10: with "--repo ." from the corpus root this globbed nothing and still WROTE an empty
+    # INDEX.json/INDEX.md at that root - a second, bogus index beside the real one under
+    # eltonaguiar/<repo>/. It looked like a no-op (`git status` showed no change to the real index) and the
+    # promotions it was supposed to publish never appeared. Refuse instead of writing nothing.
+    if not (repo / "WORKFLOWS").is_dir():
+        raise SystemExit(f"{repo} has no WORKFLOWS/ directory - pass --repo <owner>/<repo> as stored in the corpus, "
+                         f"not the corpus root (a root build writes an empty INDEX.json beside the real one)")
+
     for p in sorted((repo / "WORKFLOWS").glob("*/meta.json")):
         metas.append(json.loads(p.read_text(encoding="utf-8")))
 
