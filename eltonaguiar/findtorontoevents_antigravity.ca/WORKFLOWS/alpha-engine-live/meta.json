@@ -47,6 +47,14 @@
   "runs": 14,
   "source": "gha_job_tracker.sqlite3"
  },
+ "output_chain": {
+  "measured_utc": "2026-12-10T07:20Z",
+  "non_writer_readers": 333,
+  "note": "Measured 2026-12-10: the workflow commits alpha_engine/data/ (git add alpha_engine/data/) and 333 files on main reference alpha_engine/data/active_picks.json, including audit-dashboard.yml, so the link to the page is intact. State is partial-api because the content is degraded upstream, not the delivery: sports_edge_finder authenticates against 'ejaguiar1_sportsbet' from a rotating runner IP and gets MySQL 1045, then scans an empty dict, so the sports edges are absent from a file that is delivered correctly; pm_sync returned HTTP 406 (fixed in #1918 - Gamma requires Accept-Encoding). The file reaches the reader; the rows inside it are incomplete.",
+  "on_main": true,
+  "state": "partial-api",
+  "writes": "alpha_engine/data/active_picks.json"
+ },
  "path": ".github/workflows/alpha-engine-live.yml",
  "priority": {
   "avg_minutes": 53.0,
@@ -78,14 +86,6 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "Two modules degrade silently on EVERY run while the workflow reads green: sports_edge_finder gets MySQL 1045 for 'ejaguiar1_sportsbet'@'<rotating runner IP>' and then scans an empty dict ('No odds rows from DB; edges empty.'), and pm_sync got HTTP 406 (FIXED in #1918: Gamma requires Accept-Encoding: gzip for limit>50; verified live 100 events / 44 signals). Identical in 3/3 recent runs (48472928005 04:34Z, 02:35Z, 00:52Z). Server-side grant issue, tracked in #1917; deliberately not converted to a hard failure until the grant exists.",
- "workflow_state": "active",
- "output_chain": {
-  "writes": "alpha_engine/data/active_picks.json",
-  "on_main": true,
-  "non_writer_readers": 333,
-  "state": "partial-api",
-  "note": "Measured 2026-12-10: the workflow commits alpha_engine/data/ (git add alpha_engine/data/) and 333 files on main reference alpha_engine/data/active_picks.json, including audit-dashboard.yml, so the link to the page is intact. State is partial-api because the content is degraded upstream, not the delivery: sports_edge_finder authenticates against 'ejaguiar1_sportsbet' from a rotating runner IP and gets MySQL 1045, then scans an empty dict, so the sports edges are absent from a file that is delivered correctly; pm_sync returned HTTP 406 (fixed in #1918 - Gamma requires Accept-Encoding). The file reaches the reader; the rows inside it are incomplete.",
-  "measured_utc": "2026-12-10T07:20Z"
- }
+ "verdict_note": "SILENT_FAILURE stands, but the previously recorded mechanism was WRONG. The old note blamed sports_edge_finder for MySQL 1045 on every run: that text is the workflow's own grep guard being echoed in the log (if grep -qE \"(1045,|(1044,|(1130,|Access denied\" ...); ::error only fires when the guard MATCHES, and ##[error] is absent, and a scan for real 'Access denied'/'is not allowed to connect' runtime lines returns 0. The echo trap again. The ACTUAL silent failure, from run 08:35Z (success): institutional_scorecard.py:361 raised \"TypeError: '<' not supported between instances of 'NoneType' and 'str'\" because p.get(\"exit_date\") returned None; the same class at 555 (entry_date) and 406 (regime_at_entry.lower()). cycle_metrics_runner catches per module and exits 0, so the scorecard was computed WITHOUT its risk-management (45 pts) and validation (45 pts) sections and the run stayed green. FIXED in #1978 (all three now str(x or \"\")), regression-proven: unpatched main fails 4 of 7 new tests with the exact production TypeError, patched passes 7/7. The swallow itself is unchanged - a future module failure is still invisible - which is why the verdict stays SILENT_FAILURE rather than GREEN.",
+ "workflow_state": "active"
 }
