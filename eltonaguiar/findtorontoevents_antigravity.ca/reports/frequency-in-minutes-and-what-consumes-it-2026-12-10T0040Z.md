@@ -44,7 +44,7 @@ freshness by running more than ~6-8 times a day.** On that basis:
 | `alpha-engine-live` | 12/day | 6 | **318** | same |
 | `polymarket-signals` | 48/day | 8 | **292** | same |
 | `gainer-predictor` | 24/day | 8 | **226** | same |
-| `qa-market-validation` | 24/day | 2 | **216** | **one tool** (`qa_ledger.py`) reads it; the payload builder never does |
+| ~~`qa-market-validation`~~ | ~~24/day~~ | ~~2~~ | ~~216~~ | **WITHDRAWN - see the correction below. Its hourly cadence is required by its own 90-minute staleness limit.** |
 | | | | **~1,374 min/day** | ~41k min/month |
 
 ## What this does not claim
@@ -56,3 +56,29 @@ menu rather than a patch.
 
 The one item with no such caveat is `qa-market-validation`: 24 runs/day, 9.8 min each, writing a file referenced by a
 single tool. That is 235 min/day for a QA ledger read by one script.
+
+## Correction, 2026-12-10T00:58Z - I was wrong about `qa-market-validation`
+
+The table above proposed cutting it from 24 runs/day to 2, saving 216 min/day, on the grounds that "one tool reads it;
+the payload builder never does". Read the workflow instead of its output file and that is wrong twice over.
+
+**First, the file it appeared to write is a read.** `audit_dashboard/data/picks_now_live_pnl.json` shows up in its YAML
+because a step *adopts the freshest copy from `origin/main`* - a deliberate fix for a checkout race that produced
+STALE_SNAPSHOT failures on a stale head. Its output is `qa_market_validation.json`.
+
+**Second, its job is freshness, and its limit is 90 minutes.** Live from run `48427825754` (2026-12-09T23:18:36Z):
+
+```
+QA ledger: 182 picks from a snapshot 37 min old (limit 90 min), 0 flags (0 critical)
+```
+
+A gate that flags a snapshot older than **90 minutes** cannot run twice a day. At 2/day it would be blind for up to 12
+hours at a time - during which a stalled `picks_now_live_pnl.json` would look exactly like a healthy one. The hourly cron
+is not churn; it is the sampling rate the threshold requires.
+
+The credentials are also configured (`FINNHUB_API_KEY: set`, `TIINGO_API_KEY: set`), so the ledger genuinely runs - the
+preflight's skip path, which exists because "a gate that can only fail is not a gate", is not currently in play.
+
+**What this changes:** that row is struck from the menu. The remaining four proposals (`baby-strat-forward-paper`,
+`alpha-engine-live`, `polymarket-signals`, `gainer-predictor`) keep ~1,158 min/day of savings and are untouched by this -
+but each still needs its own consumption check before anyone acts, which is the point of pricing them as a menu.
