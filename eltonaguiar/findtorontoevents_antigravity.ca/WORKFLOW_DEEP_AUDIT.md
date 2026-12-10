@@ -797,3 +797,8 @@ Clean: stocksunify2-*, strategy-* (all), sustained-gainer-scan, swarm-*, swing_s
   5) Dead upstream URLs/404 (Yahoo quoteSummary, daily-stock-refresh import, news-video streams, track-quick-picks page, weekly-stock-simulation data).
   6) Push-contention retry-budget exhaustion (gha-failure-digest/gha-summary-report).
   7) Binance geo-block 451 (systemic, all futures consumers) + FTP 530 (genome/tdotevent).
+
+## CORRECTION + REMEDIATION ROUTED (2026-12-09)
+- Reading the YAML showed the `git add <f> || true` pathspec hits are MOSTLY BY DESIGN (optional per-run artifacts, e.g. verified-pilot-daily stages 13 optional files). Downgraded "systemic pathspec" from HIGH to low/owner-triaged; only deploy-vetted-picks/self_optimizing_trading may be real if the producer didn't run.
+- Remediation routed to Issue #1966 (all 7 classes, file refs, fix guidance), corrected in place.
+- Genuinely real classes unchanged: ML-green-run false-success (alpha-engine-fast/live, audit-dashboard), rsi5070 bad shell, refresh-top-movies 422, upstream 404s, push-contention budget, Binance 451 + FTP 530.
