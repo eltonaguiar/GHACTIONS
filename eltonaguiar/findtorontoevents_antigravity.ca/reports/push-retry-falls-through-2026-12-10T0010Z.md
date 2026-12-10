@@ -52,3 +52,31 @@ Polymarket crypto markets** (events + markets endpoints), kept **29 of 500** und
 probability signals and 4 picks; the Kalshi path produced 10; whale intelligence produced 11. Whatever endpoint returned
 410 is not the one this workflow depends on, and the blanket claim would have justified switching off a working
 workflow. The correction belongs beside the original claim rather than in a new file.
+
+## Scope, measured properly: 51 workflows, four shapes
+
+The first pass counted by grepping for the literal `for i in 1 2 3` text and found 42. Parsing the loop body instead
+(block regex, per file, from `origin/main`) finds **51** workflows that retry `safe_push.sh` and never fail the step when
+every attempt fails, in four distinct shapes:
+
+| shape | count | what the loop does |
+|---|---|---|
+| `simple-break` | 37 | `safe push && break` / echo / `sleep 5` |
+| `rebase-retry` | 10 | aborts a rebase between attempts |
+| `backoff` | 3 | `sleep $((i*10))` or `${i}0` |
+| `stash-retry` | 1 | `git stash --include-untracked` before pushing |
+
+**28 are patched here**: the 37 simple-break files minus 9 that had drifted from the uniform body, plus the one
+verified instance. PR **#1854** fixes `polymarket-signals` (the log I read end to end); PR **#1855** fixes the other 27 in
+one mechanical transform - `pushed=0`, `if bash safe_push.sh; then pushed=1; break; fi`, then a post-loop
+`::error::push failed after 3 attempts` with `exit 1`. Every file was parsed with `yaml.safe_load` after the edit.
+
+**23 are deliberately left alone.** A rewrite around a `rebase` or a `stash` can turn a green workflow red on every run,
+which is worse than the silent drop it would fix. Those need a per-shape reading.
+
+## The honest limit of this claim
+
+The shape is proven on one workflow (the 23:43Z push that failed and recovered). For the other 50 it is a **pattern
+match**, not a verified defect: a workflow whose remote rarely moves may never hit three consecutive failures, and one
+that always commits `[skip ci]` pushes easily. What is certain is that when it does happen, the output is lost and the
+badge stays green - which is the class the corpus exists to make visible.
