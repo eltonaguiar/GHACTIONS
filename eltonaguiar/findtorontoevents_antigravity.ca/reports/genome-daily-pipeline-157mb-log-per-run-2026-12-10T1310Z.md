@@ -18,8 +18,13 @@ The three, each repeated **300,146 times**:
 #-#:#,# - StrategyRegistry - INFO - Permutation combo_...
 ```
 
-Three INFO calls inside the genetic loop's per-offspring path. At 1 run/day that is ~4.7 GB/month of retained log, and it is
-why reviewing this row is expensive: the lines that matter are roughly **1 in 900,000**.
+Three INFO calls inside the genetic loop's per-offspring path.
+
+**Correction (same cycle):** I first wrote "at 1 run/day that is ~4.7 GB/month". The workflow's cron is `5 */3 * * *` —
+**8 runs/day**, not daily — so the figure is **~1.26 GB/day, ~38 GB/month** of retained log. The corrected number strengthens
+the case rather than weakening it. It also explains why this row's log archive is the largest in the corpus.
+
+And it is why reviewing this row is expensive: the lines that matter are roughly **1 in 900,000**.
 
 ## What the run actually did — the contrast
 
@@ -56,3 +61,13 @@ appended rather than re-filing the verdict.
 
 `last_completed_run` was stale (`48406731372` @ 2026-12-09T21:41Z) while runs from 2026-12-10 existed; corrected to
 `48545110198` @ 2026-12-10T12:23:43Z.
+
+## Status: merged, validation queued automatically
+
+PR **#2030** was merged to `main` (`da3436e9`); read-back confirms `logger.debug` at all three call sites. The workflow has a
+`push: paths: genome/**` trigger, so the merge **auto-queued** run `48553548895` (merged 13:11:39Z). It sits `pending` behind
+run `48551403517` because `concurrency: genome-daily` has `cancel-in-progress: false`.
+
+**Validation criterion:** that run's log must be thousands of lines rather than ~907,600, while still printing
+`Generated N permutations from M strategies` and `Sync complete. Saving current server state to ...`. Until it completes this
+is a merged change, not a verified fix.

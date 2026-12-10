@@ -164,7 +164,7 @@
   <h3>Verdict distribution <span class="small" id="vcount" style="font-weight:400"></span></h3>
   <table>
     <thead><tr><th>Verdict</th><th>Count</th><th>Meaning</th></tr></thead>
-    <tbody id="vtable"><tr><td>GREEN_VERIFIED</td><td><span id="c-v-green_verified">398</span></td><td>run succeeded, side effect seen, no masked failure — but only <strong id="c-green-rubric">83</strong> of <span id="c-green-rows">398</span> carry a <em>rubric-grade</em> review (one document with verdict + run id + a fenced or blockquoted excerpt). The rest are reviewed without a cited excerpt. Every defect verdict below is rubric-grade.</td></tr><tr><td>PROVISIONAL_GREEN</td><td><span id="c-v-provisional_green">1</span></td><td>last run concluded success; no log review yet</td></tr><tr><td>BY_DESIGN</td><td><span id="c-v-by_design">54</span></td><td>reusable, platform-managed, or intentionally non-running</td></tr><tr><td>NEVER_RAN</td><td><span id="c-v-never_ran">1</span></td><td>no run in the collected window</td></tr><tr><td>SILENT_FAILURE</td><td><span id="c-v-silent_failure">2</span></td><td>green job, failed step masked</td></tr><tr><td>RED</td><td><span id="c-v-red">4</span></td><td>log shows a real failure</td></tr><tr><td>MASKED</td><td><span id="c-v-masked">1</span></td><td>green run whose failed step was hidden (same defect as SILENT_FAILURE; a second token for it)</td></tr><tr><td>COST_DEFECT</td><td><span id="c-v-cost_defect">1</span></td><td>green but expensive per run, or unable to finish inside its own schedule</td></tr><tr><td><strong>Total</strong></td><td><strong><span id="c-v-total">460</span></strong></td><td>every corpus row has exactly one verdict</td></tr></tbody>
+    <tbody id="vtable"><tr><td>GREEN_VERIFIED</td><td><span id="c-v-green_verified">399</span></td><td>run succeeded, side effect seen, no masked failure — but only <strong id="c-green-rubric">83</strong> of <span id="c-green-rows">399</span> carry a <em>rubric-grade</em> review (one document with verdict + run id + a fenced or blockquoted excerpt). The rest are reviewed without a cited excerpt. Every defect verdict below is rubric-grade.</td></tr><tr><td>PROVISIONAL_GREEN</td><td><span id="c-v-provisional_green">1</span></td><td>last run concluded success; no log review yet</td></tr><tr><td>BY_DESIGN</td><td><span id="c-v-by_design">54</span></td><td>reusable, platform-managed, or intentionally non-running</td></tr><tr><td>NEVER_RAN</td><td><span id="c-v-never_ran">1</span></td><td>no run in the collected window</td></tr><tr><td>SILENT_FAILURE</td><td><span id="c-v-silent_failure">2</span></td><td>green job, failed step masked</td></tr><tr><td>RED</td><td><span id="c-v-red">3</span></td><td>log shows a real failure</td></tr><tr><td>MASKED</td><td><span id="c-v-masked">1</span></td><td>green run whose failed step was hidden (same defect as SILENT_FAILURE; a second token for it)</td></tr><tr><td>COST_DEFECT</td><td><span id="c-v-cost_defect">1</span></td><td>green but expensive per run, or unable to finish inside its own schedule</td></tr><tr><td><strong>Total</strong></td><td><strong><span id="c-v-total">460</span></strong></td><td>every corpus row has exactly one verdict</td></tr></tbody>
   </table>
 
   <h3>Cost &amp; coverage</h3>
@@ -321,7 +321,7 @@
   </div>
   <div class="filters" id="chips">
     <a href="#" data-q="" data-v="" data-quad="Q1" class="badge b-red">Q1 · <span id="c-chip-q1">1</span></a>
-    <a href="#" data-q="" data-v="RED" class="badge b-red">RED · <span id="c-chip-red">4</span></a>
+    <a href="#" data-q="" data-v="RED" class="badge b-red">RED · <span id="c-chip-red">3</span></a>
     <a href="#" data-q="" data-v="SILENT_FAILURE" class="badge b-red">silent failure · <span id="c-chip-sf">2</span></a>
     <a href="#" data-q="" data-v="COST_DEFECT" class="badge b-amber">cost defect · <span id="c-chip-cd">1</span></a>
     <a href="#" data-q="" data-st="nolog" class="badge b-mut">no log text</a>
@@ -559,7 +559,7 @@ using the GHACTIONS corpus. Read CANONICAL.md first (the layout), then INDEX.md 
 REALITY CHECK (do not re-derive, do not contradict - every figure here is baked from data/*.json):
 - <span id="c-p-wf">460</span> corpus rows: <span id="c-p-active">384</span> live-active, <span id="c-p-dis">50</span> live-disabled, <span id="c-p-nia">23</span> not in Actions (live API, 2026-12-09).
 - <span id="c-p-sched">347</span> scheduled (<span id="c-p-schedpct">75.4%</span>), <span id="c-p-nosched">113</span> non-schedule.
-- The evidence layer is PARTIAL, not empty - do not re-extract what is already here: <span id="c-p-yaml">447</span> stored workflow.yml, <span id="c-p-runj">414</span> run/job JSON pairs, <span id="c-p-logs">5,840</span> gzip logs across <span id="c-p-folders">427</span> folders. Of <span id="c-p-revs">445</span> review documents, <span id="c-p-quote">112</span> quote a log line and <span id="c-p-rubric">92</span> meet the rubric. Verdicts: <span id="c-p-gv">398</span> GREEN_VERIFIED, <span id="c-p-pg">0</span> PROVISIONAL_GREEN. Expired logs are UNVERIFIED, never passing.
+- The evidence layer is PARTIAL, not empty - do not re-extract what is already here: <span id="c-p-yaml">447</span> stored workflow.yml, <span id="c-p-runj">414</span> run/job JSON pairs, <span id="c-p-logs">5,840</span> gzip logs across <span id="c-p-folders">427</span> folders. Of <span id="c-p-revs">445</span> review documents, <span id="c-p-quote">112</span> quote a log line and <span id="c-p-rubric">92</span> meet the rubric. Verdicts: <span id="c-p-gv">399</span> GREEN_VERIFIED, <span id="c-p-pg">0</span> PROVISIONAL_GREEN. Expired logs are UNVERIFIED, never passing.
 
 THE THREE OLD "CRITICAL" CLAIMS ARE STALE — verify against main before propagating:
 - backup-verify.yml issue-spam: FIXED (now idempotent). Do not re-report; document as fixed.
@@ -573,7 +573,7 @@ WORK ORDER
    COST_DEFECT -> STALE -> NEVER_RAN), then skip any workflow with a live CLAIMS/<key>.json
    or an existing reviews/ entry (unless marked for re-verification).
 2. Pick work in this order: Q1 (failure>=10% and runs>=100, <span id="c-wo-q1">1</span> today); COST_DEFECT (<span id="c-wo-cd">1</span> today);
-   RED (<span id="c-wo-red">4</span>) / SILENT_FAILURE (<span id="c-wo-sf">2</span>); Q2 (<span id="c-wo-q2">88</span>); then Q3/Q4 and Q? (<span id="c-wo-qq">131</span>) last.
+   RED (<span id="c-wo-red">3</span>) / SILENT_FAILURE (<span id="c-wo-sf">2</span>); Q2 (<span id="c-wo-q2">88</span>); then Q3/Q4 and Q? (<span id="c-wo-qq">131</span>) last.
 3. Claim before you spend: create CLAIMS/<key>.json from _templates/CLAIM.json. 45-min lease,
    heartbeat every 15. Claim the defect class too (CLAIMS/defect-<name>.json) when shared.
 4. Collect (the ONLY quota-costing step):
