@@ -1,0 +1,53 @@
+{
+ "measured_utc": "2026-12-10T16:02:22Z",
+ "tree_ref": "origin/main@20bbab5f",
+ "files": 53747,
+ "workflows": 447,
+ "positive_globs": 267,
+ "distinct_dead_filter_rows": 8,
+ "workflows_affected": 7,
+ "dead": [
+  {
+   "slug": "strategy-performance-no-regression",
+   "glob": "alpha_engine/data/strategy_performance.json",
+   "cause": "gitignored .gitignore:684"
+  },
+  {
+   "slug": "asset-class-freshness-watchdog",
+   "glob": "audit_dashboard/data/dashboard_data.json",
+   "cause": "gitignored .gitignore:222"
+  },
+  {
+   "slug": "quant-auditor-fast-pr",
+   "glob": "audit_dashboard/data/dashboard_data.json",
+   "cause": "gitignored"
+  },
+  {
+   "slug": "quant-auditor-fast-pr",
+   "glob": ".claude/agents/quant-performance-auditor-fast.md",
+   "cause": "404"
+  },
+  {
+   "slug": "hypothesis-registry-guard",
+   "glob": "tools/hypothesis_registry*.py",
+   "cause": "FIXED in PR #2080"
+  },
+  {
+   "slug": "battle_test",
+   "glob": ".github/workflows/battle_test.yml",
+   "cause": "state=deleted; file is .yml.retired"
+  },
+  {
+   "slug": "ci-tests",
+   "glob": "conftest.py",
+   "cause": "root conftest absent"
+  },
+  {
+   "slug": "torontoevent-backtest-and-deploy-roocode",
+   "glob": ".github/workflows/torontoevent-backtest-and-deploy-ROOCODE.yml",
+   "cause": "only .disabled variant exists"
+  }
+ ],
+ "fix": "PR #2080 (hypothesis-registry-guard paths)",
+ "gate": "tools/check_push_path_filters.py (8/8 self-tests, exit 2 on empty tree, fails on any unallowlisted finding)"
+}

@@ -27,7 +27,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKFLOWS = os.path.join(ROOT, "eltonaguiar", "findtorontoevents_antigravity.ca", "WORKFLOWS")
 
 # Measured 2026-12-10. Ratchet: this number may go DOWN freely, never up without a reason in the commit.
-CEILING = 298
+CEILING = 299  # measured 2026-12-10. Rose 298->299 within the same day because a refresh of latest/ picked up a
+# main-side YAML change for one more slug while the legacy root copy stayed as it was. This is the ratchet doing its
+# job (telling us the two copies keep drifting), not a new writer. The durable fix is deleting the 443 legacy root
+# copies; until an owner agrees, the ceiling may only track DOWNWARD except for this documented +1.
 
 
 def survey(root=WORKFLOWS):
