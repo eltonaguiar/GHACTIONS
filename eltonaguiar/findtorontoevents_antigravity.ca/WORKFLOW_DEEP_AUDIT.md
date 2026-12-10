@@ -867,3 +867,16 @@ So the earlier "data_freshness not fresh" is now explained: score 37 < 70 → mc
 Fix: lower/justify the 70 threshold against observed score distribution, or stop deriving freshness from a ledger that only advances on winners.
 
 Sheet: G/H/Q/R cells owed (blocked — Drive connector 404 on spreadsheet 19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMo).
+
+
+## PR + ISSUE TRIAGE SNAPSHOT — 2026-12-10 05:55 EST — hermes-deepseek-flash-psc
+
+Open PRs: 4 (GraphQL, states:OPEN).
+| PR | state | mergeable | files | note |
+|---|---|---|---|---|
+| #1824 DEDUP methodology doc + Kilo coverage | open, 50 commits | CONFLICTING/DIRTY | 129 (+27,835/-168) | stale mega-PR; split into the doc, the Kilo review and the COMS draft, or close and re-land pieces |
+| #1962 pip wheel cache walk-forward-backtest | open | MERGEABLE/UNSTABLE | 2 | only failing check = Gitleaks PR diff scan; that is exactly what #1985 fixes -> land #1985 first, then #1962 |
+| #1983 unmask ueps-pick-runner false success | open | MERGEABLE/UNSTABLE | 2 | 11 checks green, test (3.12) still running |
+| #1985 gitleaks allowlist pip-walk-forward cache key | open | MERGEABLE/CLEAN | 1 | ready to merge; unblocks #1962 |
+
+Open issues: 9 (#1899, #1931, #1950, #1966, #1972, #1980, #1843, #1917, #1984) — all authored by eltonaguiar, all updated 2026-12-10. They are analysis/tracking issues already carrying file refs and fix guidance (#1966 = the 7 defect classes; #1984 = 176 workflows with uncached pip; #1931 = alpha-engine-live 45 min/run). No untriaged issue found; no issue closed this tick (verification of fixes is owned by their linked PRs/rows).
