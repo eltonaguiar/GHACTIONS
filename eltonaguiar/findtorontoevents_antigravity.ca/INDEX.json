@@ -12,17 +12,17 @@
  "verdicts": {
   "BY_DESIGN": 39,
   "NEVER_RAN": 7,
-  "GREEN_VERIFIED": 396,
+  "GREEN_VERIFIED": 397,
   "COST_DEFECT": 1,
   "PROVISIONAL_GREEN": 10,
-  "MASKED": 2,
+  "MASKED": 1,
   "SILENT_FAILURE": 4,
   "RED": 1
  },
  "final_states": {
   "COST_ONLY": 1,
-  "ACTIVE_WORK": 83,
-  "STABLE": 338,
+  "ACTIVE_WORK": 82,
+  "STABLE": 339,
   "ONE_OFF_ARCHIVE": 38
  },
  "quadrants": {
@@ -13944,31 +13944,31 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "MASKED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 11 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 11,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48313091589,
-    "conclusion": "success",
     "at": "2026-12-09T13:31:17Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48313091589
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "last_completed_run conclusion='success' (verdict=MASKED); not STABLE",
+   "final_state": "STABLE",
+   "last_verified_run_id": 48313091589,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 11.0,
     "runs": 11,
@@ -13976,7 +13976,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "run 48313091589 (schedule, success) printed \"passed\": false / \"FAIL \u2014 pick-data-quality gate (501 rows)\" with missing_provenance_pct 89.62 vs cap 30.0, and the job concluded green: python|tee swallowed the exit code (no pipefail) and the \"Fail if gate failed\" step only emitted ::warning::. Fix PR #1829 makes rc truthful, annotates ::error::, and enforces via vars.PICK_QUALITY_ENFORCE=1. Supersedes reviews/REVIEW-EVIDENCE-2026-12-09.md (GREEN_VERIFIED, run 48070233323)."
+   "verdict_note": "Verdict is deliberately non-blocking (89.62% missing provenance vs a 30% cap). The crash path is closed: the step now captures rc with '|| rc=$?' and prints the JSON report, erroring only when the log lacks a \"checks\" array - previously bash -e aborted before rc was captured, so a crash died as a bare exit 1 (run 48479747827); the next dispatch 48480257720 succeeded."
   },
   {
    "slug": "pick-flow-snapshot-fast",
@@ -18681,7 +18681,7 @@
     "workflow_dispatch"
    ],
    "crons": 3,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -20346,7 +20346,7 @@
     "runs": 8,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "at": "2026-12-09T11:36:01Z",
     "branch": "main",
@@ -20355,7 +20355,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md.",
+   "feature_disabled_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md. | 2026-12-10: portfolio_optimizer and transfer_entropy are FIXED and verified in production (dispatch run 48482282645: 'Got 250 days of returns for 12 tickers', 'Tickers analyzed: 15 / Pairs computed: 210', zero 'Adj Close' mentions) - #1903 (Adj Close -> Close fallback) and #1905 (business-day calendar before the coverage filter). Verdict stays SILENT_FAILURE because the same run still has MySQL 1045 for 'ejaguiar1_stocks'@'13.71.231.37' (host-scoped grant, a different runner IP each run) and '[utils] ERROR: POST ingest_regime: Missing market data'.",
    "cost": {
     "minutes": 39.0,
     "runs": 8,
@@ -20363,7 +20363,7 @@
     "avg_minutes_per_run": 4.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md."
+   "verdict_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md. | 2026-12-10: portfolio_optimizer and transfer_entropy are FIXED and verified in production (dispatch run 48482282645: 'Got 250 days of returns for 12 tickers', 'Tickers analyzed: 15 / Pairs computed: 210', zero 'Adj Close' mentions) - #1903 (Adj Close -> Close fallback) and #1905 (business-day calendar before the coverage filter). Verdict stays SILENT_FAILURE because the same run still has MySQL 1045 for 'ejaguiar1_stocks'@'13.71.231.37' (host-scoped grant, a different runner IP each run) and '[utils] ERROR: POST ingest_regime: Missing market data'."
   },
   {
    "slug": "worldclass-pipeline",

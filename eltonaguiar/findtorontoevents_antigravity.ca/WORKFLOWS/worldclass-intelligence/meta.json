@@ -67,7 +67,7 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "reviewed_by": "opencode-gemini-4-neon",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -78,6 +78,6 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md.",
+ "verdict_note": "SILENT_FAILURE stands, but the mechanism previously recorded was WRONG and is corrected here. The note said the bundle 'dies with the runner' for lack of upload-artifact/git push - it does not: the scripts POST to SM_API_BASE and the server stores them. Run 48292246878 shows '[utils] INFO: POST update_bundles: OK - {ok: True, stored: signal_bundles}', 'Stored 1 Kelly fractions' and 'Stored 8 algo health records'. The real silent failures are 2 of ~21 steps: '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data', under 18 continue-on-error steps, while the run concludes success. Separately, this workflow hardcodes SM_ADMIN_KEY: livetrader2026 in 8 env blocks (that literal is why GitHub prints it unmasked in the public step env dump) - see reports/literal-admin-key-in-public-logs-2026-12-10T0300Z.md. | 2026-12-10: portfolio_optimizer and transfer_entropy are FIXED and verified in production (dispatch run 48482282645: 'Got 250 days of returns for 12 tickers', 'Tickers analyzed: 15 / Pairs computed: 210', zero 'Adj Close' mentions) - #1903 (Adj Close -> Close fallback) and #1905 (business-day calendar before the coverage filter). Verdict stays SILENT_FAILURE because the same run still has MySQL 1045 for 'ejaguiar1_stocks'@'13.71.231.37' (host-scoped grant, a different runner IP each run) and '[utils] ERROR: POST ingest_regime: Missing market data'.",
  "workflow_state": "active"
 }
