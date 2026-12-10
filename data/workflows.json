@@ -840,7 +840,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "Two modules degrade silently on EVERY run while the workflow reads green: sports_edge_finder gets MySQL 1045 for 'ejaguiar1_sportsbet'@'<rotating runner IP>' and then scans an empty dict ('No odds rows from DB; edges empty.'), and pm_sync gets HTTP 406. Identical in 3/3 recent runs (48472928005 04:34Z, 02:35Z, 00:52Z). Server-side grant issue, tracked in #1917; deliberately not converted to a hard failure until the grant exists.",
+   "verdict_note": "Two modules degrade silently on EVERY run while the workflow reads green: sports_edge_finder gets MySQL 1045 for 'ejaguiar1_sportsbet'@'<rotating runner IP>' and then scans an empty dict ('No odds rows from DB; edges empty.'), and pm_sync got HTTP 406 (FIXED in #1918: Gamma requires Accept-Encoding: gzip for limit>50; verified live 100 events / 44 signals). Identical in 3/3 recent runs (48472928005 04:34Z, 02:35Z, 00:52Z). Server-side grant issue, tracked in #1917; deliberately not converted to a hard failure until the grant exists.",
    "workflow_state": "active"
   },
   {
