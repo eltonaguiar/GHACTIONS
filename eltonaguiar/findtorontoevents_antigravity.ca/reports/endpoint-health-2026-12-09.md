@@ -1,3 +1,9 @@
+> **Correction 2026-12-10T00:10Z:** the blanket claim below that the Polymarket data-api is "410 wholesale" does not
+> describe what `polymarket-signals` depends on. Its 23:43Z run fetched **207 crypto markets**, kept 29 of 500 under the
+> strict filter and produced 28 probability signals, 4 picks, 10 Kalshi signals and 11 whale picks. The 410 belongs to a
+> different endpoint; do not switch this workflow off on the strength of the line below. See
+> `reports/push-retry-falls-through-2026-12-10T0010Z.md`.
+
 # Upstream endpoint health - measured 2026-12-09
 
 The `dead upstream endpoint` class in the remediation plan (21 workflows, 1,473 markers) was built from log
