@@ -85,6 +85,19 @@
   "non_writer_readers": 21,
   "state": "empty-producer",
   "detail": "148 bytes holding an empty picks array (total_active 0, picks: []), read by 21 files (shared/active_pick_watchdog.py, alpha_engine/feed_health_monitor.py and others). TIMELINE, because 'empty' is a snapshot and not yet a fault: the last run completed 2026-12-09T22:26Z, and the three .joblib models plus this picks file were committed at 23:16:03Z (528fefed758) - after that run. The skip branch ('No model .joblib files - scanner SKIPPED') may have been correct when it last executed. If the next run still commits picks: [] with the models present, the skip is a real defect; if it fills, this row was stale. 21 readers consume the file either way.",
-  "recheck": "first claude-gainer-ml-live run after 2026-12-09T23:16:03Z"
+  "recheck": "first claude-gainer-ml-live run after 2026-12-09T23:16:03Z",
+  "writers": [
+   "claude_gainer_ml/live_scanner.py (the scanner; runs only when models are present)",
+   "claude_gainer_ml/tp_sl_tracker.py (writes pick history + performance beside it)",
+   "claude_gainer_ml/discord_bot.py (reads picks, writes status; consults a lock file)"
+  ],
+  "writer_note": "Three modules in the same package name claude_live_picks.json as LIVE_PICKS_FILE, so the corpus's one-writer-per-database rule does not hold for this file. I did NOT verify lost updates - that needs each writer's use traced - and one of the three (discord_bot) does consult a lock, which is the mitigation this repository already uses elsewhere (alpha_engine/active_picks_store.py: flock + merge-on-write). Recorded as an open question with the settling test below rather than a claim.",
+  "models_present": {
+   "claude_rf.joblib": 1167172,
+   "claude_xgb.joblib": 1067907,
+   "claude_scaler.joblib": 1303,
+   "checked_at": "2026-12-10T00:15Z",
+   "note": "real binary blobs on main, not LFS pointers; requirements.txt and live_scanner.py both exist"
+  }
  }
 }
