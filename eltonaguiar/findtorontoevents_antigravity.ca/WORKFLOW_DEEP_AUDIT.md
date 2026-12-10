@@ -880,3 +880,56 @@ Open PRs: 4 (GraphQL, states:OPEN).
 | #1985 gitleaks allowlist pip-walk-forward cache key | open | MERGEABLE/CLEAN | 1 | ready to merge; unblocks #1962 |
 
 Open issues: 9 (#1899, #1931, #1950, #1966, #1972, #1980, #1843, #1917, #1984) — all authored by eltonaguiar, all updated 2026-12-10. They are analysis/tracking issues already carrying file refs and fix guidance (#1966 = the 7 defect classes; #1984 = 176 workflows with uncached pip; #1931 = alpha-engine-live 45 min/run). No untriaged issue found; no issue closed this tick (verification of fixes is owned by their linked PRs/rows).
+
+
+## BATCH 26 — zero-job push-storm re-adjudication (18 rows) — 2026-12-10 06:50 EST — hermes-deepseek-flash-psc
+
+Each of these rows carried the note "Run #N zero-job startup failure 2026-12-09T10:4xZ (push 73ce5df93; 34 hit at once)". Method: `gh run list -L 10` per workflow (all events), then `gh api .../actions/runs/<id>/jobs` on the run each note named, then the last scheduled run.
+
+| workflow | failing run checked | jobs created | last scheduled run | fails in last 10 | verdict |
+|---|---|---|---|---|---|
+| feature-stability-check | `48284517021` | **0** | 2026-12-07T06:46Z success `47766421999` | 3 | GREEN_VERIFIED |
+| h004-backtest | `48284487885` | **0** | 2026-12-07T06:34Z success `47764827921` | 2 | GREEN_VERIFIED |
+| h103-forward-logger | `48284868769` | **0** | 2026-12-01T14:34Z success `46668893278` | 4 | GREEN_VERIFIED |
+| insider-trades-refresh | `48284532357` | **0** | 2026-12-07T12:09Z success `47817207793` | 3 | GREEN_VERIFIED |
+| mercury2-retrain | `48284753146` | **0** | 2026-12-06T02:38Z success `47599266309` | 2 | GREEN_VERIFIED |
+| ml-monthly-retrain | `48284492230` | **0** | 2026-12-01T04:57Z success `46579478199` | 2 | GREEN_VERIFIED |
+| monthly-calibrator-refit | `48284825179` | **0** | 2026-12-01T07:48Z success `46601399642` | 2 | GREEN_VERIFIED |
+| monthly-tournament | `48284598021` | **0** | 2026-12-01T07:07Z success `46595792290` | 2 | GREEN_VERIFIED |
+| mutation-analysis-report | `48284245276` | **0** | 2026-12-07T06:36Z success `47765094555` | 2 | GREEN_VERIFIED |
+| news-video-healthcheck | `48284849243` | **0** | 2026-12-07T15:13Z success `47851454656` | 2 | GREEN_VERIFIED |
+| peer-claim-verification | `48284509597` | **0** | 2026-12-07T06:45Z success `47766262727` | 2 | GREEN_VERIFIED |
+| research-orchestrator | `48284739127` | **0** | 2026-12-05T06:36Z success `47489801687` | 2 | GREEN_VERIFIED |
+| secret-rotation-reminder | `48284395162` | **0** | 2026-12-01T09:23Z success `46615989161` | 3 | GREEN_VERIFIED |
+| simulation-picks-resolver | `48284715178` | **0** | 2026-12-05T23:32Z success `47582996177` | 2 | GREEN_VERIFIED |
+| strategy-tribunal | `48284411677` | **0** | 2026-12-04T14:57Z success `47359422876` | 2 | GREEN_VERIFIED |
+| value_resolver_quarterly | `48284697181` | **0** | 2026-10-01T07:25Z success `36830228505` | 2 | GREEN_VERIFIED |
+| weekly-filter | `48284762520` | **0** | 2026-12-07T06:30Z success `47764312717` | 2 | GREEN_VERIFIED |
+| weekly_score_quartile_spread | `48284549151` | **0** | 2026-12-07T14:51Z success `47846940429` | 2 | GREEN_VERIFIED |
+
+**Reading.** All 18 confirmed `jobs: 0` on the 12-09 run — GitHub never created a job, so there is no step, no log and no script defect to blame. The failures come from two feature-branch `push` events: `ce4e7c97e` on `fix/ml-retrain-requirements-pin` (08:57–09:15Z) and `73ce5df93` on `fix/forward-trackers-20261209` (10:44–10:48Z). The last **scheduled** run of every one of the 18 is `success`, and none has run since 10:48Z — their cadences are weekly/monthly/quarterly, next due 12-11..01-01, so the storm never touched a schedule-triggered run.
+
+**Classification.** `GREEN_VERIFIED` / `KNOWN_EVENT`. These rows are closed as a group: the push-storm is one event, not 18 defects, and `zero-job-run-guard` reports 0 zero-job runs in the last 300. Reopen only if a *schedule*-triggered run comes back with `jobs: 0`.
+
+**Not the same class (corrected).** Four rows also carry an older 2026-11-26 failure on `verify/self-hosted-routing` / `main` pushes (`45764654479`, `45764906122`, `45764641636`, `45764275150`). Those had **1 job** which exited 1 (`##[error]Process completed with exit code 1` on the 11-26 self-hosted-routing experiment). They are 12 days old, branch-only, and superseded; they do not change the scheduled verdict but they are *not* zero-job runs.
+
+**Sheet:** G/H/Q/R for these 18 rows are OWED — the Drive connector is not registered in this session. Nothing claimed as written.
+
+## PR + ISSUE TRIAGE SNAPSHOT — 2026-12-10 06:40 EST — hermes-deepseek-flash-psc
+
+Open PRs: 3 (GraphQL). Since the 05:55 snapshot: #1983 (unmask ueps-pick-runner) **MERGED** 11:18Z; #1985 (gitleaks allowlist) was **closed without merging**.
+
+| PR | state | files | verdict |
+|---|---|---|---|
+| #1962 pip wheel cache walk-forward-backtest | MERGEABLE/CLEAN, all checks SUCCESS | 2 (+44) | **LAND** — cache-only, mirrors the proven copy-trader pattern; its Gitleaks check is green on the current head (the earlier blocker is gone), though note #1985 was closed unmerged, so do not assume the allowlist fix is what cleared it |
+| #1991 circuit breaker reads wrong win-rate field | MERGEABLE/UNSTABLE (1 check pending) | 2 (+53) | **LAND after the pending check** — claim independently verified on main: `forward_test.yml:94` reads `data.get('win_rate', 0)` while `alpha_engine/survivor_backtest.py:2140` writes `win_rate_pct`; the breaker can therefore never fire, which is why run 48508202071 concluded success while its own log printed CIRCUIT BREAKERS TRIGGERED |
+| #1824 DEDUP methodology + Kilo review + COMS drafts | CONFLICTING/DIRTY, 129 files (+27,835/-168), last commit 12-09T17:07Z | 129 | **SPLIT or CLOSE** — stale mega-PR, unchanged recommendation from the 05:55 snapshot |
+
+Open issues: 11. Two are new since the last snapshot and both check out against live source:
+
+- **#1993** `.gitleaks.toml` pattern allowlists do not suppress default-rule findings — four attempts including an exact-literal allowlist, each still failing. **Triage: probably already fixed upstream of the report.** `secret-scan.yml:63-67` now sets `GITLEAKS_CONFIG: .gitleaks.toml` with a comment stating that gitleaks-action v3 does *not* auto-detect a repo-root config (v2 did), "without this the .gitleaks.toml allowlist is inert for PR diffs" — exactly the symptom #1993 proves, and consistent with #1962's Gitleaks check turning green on current head while #1985 (the allowlist PR) was closed unmerged. Ask: re-run the exact-literal repro against current main before filing it as a gitleaks defect.
+- **#1994** `forward_test` ignores its workflow inputs — verified: `survivor_backtest.py` has no `argparse` at all (only `ALL_SYMBOLS` in `main()`), so `--strategy/--symbols/--mode/--output` from `forward_test.yml:53-55` are dead arguments and the job always runs the historical survivor backtest. REAL_DEFECT; complements #1991 but is a separate change.
+
+Carried forward (all analysis-grade, no untriaged issue): #1984 (176 workflows with uncached pip; its point — `cache: pip` is inert for ad-hoc installs — is now folded into the audit's cache claims), #1980 (724/1143 live strategies without backtest coverage, +56/day), #1966 (7 defect classes), #1950, #1972, #1931, #1917, #1899, #1843.
+
+No issue closed this tick; no PR merged by this seat (docs-only mandate).
