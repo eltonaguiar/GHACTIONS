@@ -713,3 +713,9 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 ## FALSE-SUCCESS SCAN — batch 7 (15) 2026-12-09 — 1 real
 - **daily-stock-refresh (success)**: import step fetches a URL that returns an HTML `<h2>Error 404</h2>` page (also `##[warning]Import returned HTTP 404`) — the stock import silently fails, run is green. FIX: correct the 404 import source URL and treat import failure as loud.
 - Others clean: crypto-test-portfolios, crypto-winner-scan, daily-feed-summary, daily-miracle-scan, daily-picks-snapshot, daily-prices-yf-refresh, daily-scrutiny-engine, daily-top-picks-filter, daily_runs, darwin-evolution, dashboard-pick-trader, data-pipeline-test, db-backup-email, db-freshness-guardian.
+
+## FALSE-SUCCESS SCAN — batch 8 (15) 2026-12-09 — 1 real
+- **deploy-vetted-picks (success)**: `fatal: pathspec 'signal_aggregator/data/master_picks_history.json' did not match any file(s) known to git` — the commit tried to stage a MISSING file and the run still concluded success (the artifact was not committed). FIX: correct the path / generate the file before add, and fail on pathspec error.
+- deploy-riseoftheclaw: Yahoo quoteSummary 404 (handled, known upstream data).
+- discord-bot: cancelled (disabled/heavy - known).
+- Others clean: db-sync-bidirectional, db-sync-to-mirror, deals-refresh, decile-separation-test, deploy-battleground-ftp, deploy-findcryptopairs-ftp, discord-heartbeat, discord_status, dna-mutation-cycle, dna_strategy_pipeline, dxy-state-update, dynamic-alpha-engine.
