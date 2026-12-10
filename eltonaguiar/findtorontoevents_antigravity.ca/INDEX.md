@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: BY_DESIGN=49, COST_DEFECT=1, GREEN_VERIFIED=404, NEVER_RAN=1, RED=1, SILENT_FAILURE=4
+Verdicts: BY_DESIGN=49, COST_DEFECT=1, GREEN_VERIFIED=405, NEVER_RAN=1, RED=1, SILENT_FAILURE=3
 
-Final states: ACTIVE_WORK=79, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=342 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=78, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=343 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=15, Q4=225, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -21,7 +21,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 |---|---|---|---|---|---|---|---|---|---|---|
 | RED | Q4 | schedule | `rapid-validation-CLAUDECODE_Feb152026` | 0 | - | - | 48442889483 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48398458121 | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48285387294 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48292246878 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48401342749 | ACTIVE_WORK | - | - |
 | COST_DEFECT | Q3 | schedule | `audit-dashboard` | 7 | 5,649 | 1,540 | 48396214860 | ACTIVE_WORK | - | hermes-deepseek-flash |
@@ -119,6 +118,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `copytrader-tracker` | 6 | 131 | 0 | 48400895854 | STABLE | 48400895854 | - |
 | GREEN_VERIFIED | Q4 | schedule | `correlation-monitor` | 1 | 75 | 0 | 48377327777 | STABLE | 48377327777 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q2 | schedule | `cross-aggregator` | 2 | 1,344 | 0 | 48410549333 | STABLE | 48410549333 | - |
+| GREEN_VERIFIED | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48285387294 | STABLE | 48285387294 | - |
 | GREEN_VERIFIED | Q2 | schedule | `crypto-ml-tracker` | 0 | 311 | 0 | 48414326857 | STABLE | 48414326857 | - |
 | GREEN_VERIFIED | Q4 | schedule | `crypto-ohlcv-refresh` | 7 | 360 | 0 | 48403260992 | STABLE | 48403260992 | - |
 | GREEN_VERIFIED | Q4 | schedule | `crypto-smart-picks` | 1 | 134 | 0 | 48401161333 | STABLE | 48401161333 | - |

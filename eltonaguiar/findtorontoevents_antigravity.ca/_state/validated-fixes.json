@@ -185,22 +185,6 @@
    "date": "2026-12-10"
   },
   {
-   "workflow": "worldclass-intelligence",
-   "slug": "worldclass-intelligence",
-   "verdict": "GREEN_VERIFIED",
-   "defect": "Every run logged '[utils] ERROR: POST ingest_regime: Error - Missing market data' from transfer_entropy while the job reported success. regime.php requires {market:{...}, macro:{...}} and 400s a flat body; eight scripts call ingest_regime and only hmm_regime had been fixed, so seven callers' writes were rejected every run.",
-   "fix": [
-    "#1977 (e7cfb0e) normalise a flat ingest_regime payload in post_to_api: read get_regime, merge into market/macro, warn naming the caller"
-   ],
-   "validation_run": "48525296423",
-   "validation": "completed success and the log now shows the write landing twice with zero 'Missing market data'. The merge is proven by the response carrying hurst 0.5894 and composite 68, which the caller never sent - a bare wrap would have blanked them.",
-   "cited_log_line": [
-    "[utils] WARNING: POST ingest_regime received a flat payload; wrapped it as {'market': ...}",
-    "[utils] INFO: POST ingest_regime: OK — {'ok': True, 'regime': 'bull', 'composite': 68, 'hurst': 0.5894, 'hurst_regime': 'trending'}"
-   ],
-   "date": "2026-12-10"
-  },
-  {
    "workflow": "cross-db-audit",
    "slug": "cross-db-audit",
    "verdict": "GREEN_VERIFIED",
@@ -276,6 +260,22 @@
     "Status: FAILED",
     "Error: Database connection failed",
     "##[warning]rapid_validation/dashboard_CLAUDECODE_Feb152026.html is not in the repository - nothing to upload for the dashboard"
+   ],
+   "date": "2026-12-10"
+  },
+  {
+   "workflow": "worldclass-intelligence",
+   "slug": "worldclass-intelligence",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "Seven scripts posted a flat regime payload that regime.php?action=ingest_regime rejects with 400 'Missing market data'. post_to_api logged the error and returned a dict nobody checked, so worldclass-intelligence stayed green while logging 'ERROR: POST ingest_regime: Error - Missing market data' on every run (48482282645).",
+   "fix": [
+    "#1977 normalise once in post_to_api: read the current regime first, merge the flat payload into it (the server replaces `market`, so a bare wrap would wipe hurst/composite/strategy_toggles), route vix_level into macro, and warn naming the caller"
+   ],
+   "validation_run": "48525296423",
+   "validation": "Post-merge dispatch: '[utils] WARNING: POST ingest_regime received a flat payload; wrapped it as {\"market\": ...}' then '[utils] INFO: POST ingest_regime: OK - {\"ok\": True, \"regime\": \"bull\", \"composite\": 68, \"hurst\": 0.5894, \"hurst_regime\": \"trending\"}' twice, against 'ERROR: POST ingest_regime: Error - Missing market data' twice in the pre-fix run 48482282645. The workflow's own verdict stays SILENT_FAILURE for unrelated credential failures.",
+   "cited_log_line": [
+    "[utils] WARNING: POST ingest_regime received a flat payload; wrapped it as {'market': ...} (the endpoint requires that shape)",
+    "[utils] INFO: POST ingest_regime: OK - {'ok': True, 'regime': 'bull', 'composite': 68, 'hurst': 0.5894, 'hurst_regime': 'trending'}"
    ],
    "date": "2026-12-10"
   }
