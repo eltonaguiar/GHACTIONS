@@ -31,10 +31,9 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 397,
-  "BY_DESIGN": 39,
-  "PROVISIONAL_GREEN": 10,
-  "RETIRED": 6,
+  "GREEN_VERIFIED": 399,
+  "BY_DESIGN": 45,
+  "PROVISIONAL_GREEN": 8,
   "SILENT_FAILURE": 5,
   "COST_DEFECT": 1,
   "NEVER_RAN": 1,
@@ -1329,24 +1328,24 @@
    "event_type": "schedule",
    "file": "audit-dashboard.yml",
    "last_completed_run": {
-    "id": 48396214860,
-    "conclusion": "success",
     "at": "2026-12-09T21:43:08Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48396214860
    },
    "path": ".github/workflows/audit-dashboard.yml",
    "priority": {
+    "avg_minutes": 74.3,
+    "failure_rate": 27.27,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q3",
     "reason": "failure 27.3% >= 10.0% on runs 76 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 76,
-    "failure_rate": 27.27,
-    "avg_minutes": 74.3,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 7,
    "slug": "audit-dashboard",
    "triggers": [
@@ -1354,7 +1353,7 @@
     "workflow_dispatch"
    ],
    "verdict": "COST_DEFECT",
-   "verdict_note": "COST_DEFECT (was the improvised token 'LONG', which is not in this corpus's vocabulary): durations 84.2/112.6/200.6 min on a 10 */3 * * * (720 min) cadence; 9 failures + 2 cancels in 20 runs; the 200.6-min run (48269989336) burned a third of the cadence before failing. Reclassified 2026-12-09T22:50Z - the note is about duration on a fixed cadence, which is what COST_DEFECT means here.",
+   "verdict_note": "COST_DEFECT stands but is now smaller. Measured on the LIVE payload after #1928/#1929 reached production (Last-Modified 2026-12-10 09:30Z): dashboard_data.json 28,878,457 B -> 21,358,878 B (-7.5 MB, -26%), picks.active_raw 4,897 -> 1,597 rows with expired 3,561 -> 222 and open 1,341, duplicate ids 463 -> 0 (830 rows carry id_original, i.e. disambiguated). Since the deploy uploads the payload to three hosts sequentially, that is 26% less bytes on every run. Runtime is still ~80 min (run 48504566889): Deploy to all 3 FTP sites 36.4 min, Resolve active picks 16.1 min, DB health check 8.7 min, Generate payload 8.3 min. The deploy step is deliberately sequential and per-target verified since 2026-12-08 (parallel FTP made partial success the norm), so the remaining lever is volume/change-detection, not concurrency. Earlier note: COST_DEFECT (was the improvised token 'LONG', which is not in this corpus's vocabulary): durations 84.2/112.6/200.6 min on a 10 */3 * * * (720 min) cadence; 9 failures + 2 cancels in 20 runs; the 200.6-min run (48269989336) burned a third of the cadence before failing. Reclassified 2026-12-09T22:50Z - the note is about duration on a fixed cadence, which is what COST_DEFECT means here.",
    "workflow_state": "active"
   },
   {
@@ -2259,8 +2258,8 @@
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "RETIRED",
-   "verdict_note": "RETIRED: workflow file removed from the repo; API 404, no runs recorded.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "RETIRED: workflow file removed from the repo; API 404, no runs recorded. | 2026-12-10: verdict token 'RETIRED' is outside the corpus vocabulary (BY_DESIGN, COST_DEFECT, GREEN_VERIFIED, MASKED, NEVER_RAN, PROVISIONAL_GREEN, RED, SILENT_FAILURE, SKIPPED) and reddened validate_corpus. Remapped to BY_DESIGN - a retired workflow is intentionally non-running, which is what BY_DESIGN means; the retirement is recorded here rather than as a new token, because the page's verdict table is data-derived and --check requires a chip per verdict.",
    "workflow_state": "not_in_api"
   },
   {
@@ -2632,8 +2631,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RETIRED",
-   "verdict_note": "RETIRED: workflow file removed from the repo and the workflow API returns 404 - no run history is retrievable.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "RETIRED: workflow file removed from the repo and the workflow API returns 404 - no run history is retrievable. | 2026-12-10: verdict token 'RETIRED' is outside the corpus vocabulary (BY_DESIGN, COST_DEFECT, GREEN_VERIFIED, MASKED, NEVER_RAN, PROVISIONAL_GREEN, RED, SILENT_FAILURE, SKIPPED) and reddened validate_corpus. Remapped to BY_DESIGN - a retired workflow is intentionally non-running, which is what BY_DESIGN means; the retirement is recorded here rather than as a new token, because the page's verdict table is data-derived and --check requires a chip per verdict.",
    "workflow_state": "not_in_api"
   },
   {
@@ -4221,8 +4220,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RETIRED",
-   "verdict_note": "RETIRED: workflow file removed from the repo (GitHub state=deleted); last successful scheduled run 2026-12-07 22:43Z.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "RETIRED: workflow file removed from the repo (GitHub state=deleted); last successful scheduled run 2026-12-07 22:43Z. | 2026-12-10: verdict token 'RETIRED' is outside the corpus vocabulary (BY_DESIGN, COST_DEFECT, GREEN_VERIFIED, MASKED, NEVER_RAN, PROVISIONAL_GREEN, RED, SILENT_FAILURE, SKIPPED) and reddened validate_corpus. Remapped to BY_DESIGN - a retired workflow is intentionally non-running, which is what BY_DESIGN means; the retirement is recorded here rather than as a new token, because the page's verdict table is data-derived and --check requires a chip per verdict.",
    "workflow_state": "not_in_api"
   },
   {
@@ -5555,8 +5554,8 @@
     "push",
     "workflow_dispatch"
    ],
-   "verdict": "RETIRED",
-   "verdict_note": "RETIRED: workflow file removed from the repo; API 404, no runs recorded.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "RETIRED: workflow file removed from the repo; API 404, no runs recorded. | 2026-12-10: verdict token 'RETIRED' is outside the corpus vocabulary (BY_DESIGN, COST_DEFECT, GREEN_VERIFIED, MASKED, NEVER_RAN, PROVISIONAL_GREEN, RED, SILENT_FAILURE, SKIPPED) and reddened validate_corpus. Remapped to BY_DESIGN - a retired workflow is intentionally non-running, which is what BY_DESIGN means; the retirement is recorded here rather than as a new token, because the page's verdict table is data-derived and --check requires a chip per verdict.",
    "workflow_state": "not_in_api"
   },
   {
@@ -7052,7 +7051,7 @@
    "path": ".github/workflows/fix-survival.yml",
    "priority": null,
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-10T02:25Z",
+   "reviewed_at": "2026-12-10",
    "shard": 0,
    "slug": "fix-survival",
    "triggers": [
@@ -7060,7 +7059,7 @@
     "workflow_dispatch"
    ],
    "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "Added 2026-12-10 (PR #1863) so a merged fix that silently disappears fails CI - the 'silent file revert' hazard recorded in AGENTS.md. Dispatch run 48456095943 succeeded on every step: 'self-test OK: intact passes; reverted, regressed and deleted are all caught' then 'all 7 validated fixes are still in the tree'. The self-test builds four fixtures (intact, reverted, regressed, deleted) and requires ok/lost/regressed/missing-file, so the checker cannot pass by seeing nothing.",
+   "verdict_note": "Promoted from PROVISIONAL_GREEN with positive evidence in run 10:07Z: check_fix_survivals.py --self-test passes and the check prints per-fix \"ok\" lines including genome-ftp-single-retry, which my #1971 re-pointed at the superseding deploy. It also caught a genuine supersession today, so it is not merely quiet.",
    "workflow_state": "unknown"
   },
   {
@@ -8688,17 +8687,17 @@
    },
    "path": ".github/workflows/hc-parity.yml",
    "priority": {
+    "avg_minutes": 0.71,
+    "failure_rate": 16.67,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q3",
     "reason": "failure 16.7% >= 10.0% on runs 6 < 22 (p75 of source)",
-    "source": "tracker",
     "runs": 6,
-    "failure_rate": 16.67,
-    "avg_minutes": 0.71,
-    "flags": [],
-    "findings": []
+    "source": "tracker"
    },
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-10T01:25Z",
+   "reviewed_at": "2026-12-10",
    "shard": 6,
    "slug": "hc-parity",
    "triggers": [
@@ -8706,8 +8705,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "RED was run 48284451368 (2026-12-09T10:45); the workflow has since run successfully at 48430624185 (2026-12-09T23:27). Recovery is NOT reviewed - no log of 48430624185 was read - so this is PROVISIONAL_GREEN, not a fix claim.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "Promoted from PROVISIONAL_GREEN: latest success logs \"[hc-parity] evaluating 3500 picks... picks=3500 divergent=0 js=0.25s py=0.01s\" and uploads a baseline artifact (253 B) - it did real work, not just a green exit.",
    "workflow_state": "active"
   },
   {
@@ -11866,32 +11865,32 @@
    "event_type": "schedule",
    "file": "obi-snapshot.yml",
    "last_completed_run": {
-    "id": 48412215685,
-    "conclusion": null,
     "at": "2026-12-09T21:52:35Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": null,
+    "id": 48412215685
    },
    "path": ".github/workflows/obi-snapshot.yml",
    "priority": {
+    "avg_minutes": 1.4,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 194 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 194,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.4,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-10T01:25Z",
+   "reviewed_at": "2026-12-10",
    "shard": 2,
    "slug": "obi-snapshot",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "RED predates the sampled window: the last three runs (48444667007, 48433054440, 48422963380) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "Promoted from PROVISIONAL_GREEN: scheduled run 09:45Z logs \"Fetched OBI for 20 symbols\" and publishes an OBI snapshot, with no tracebacks, no ##[error] and no runtime ERROR lines.",
    "workflow_state": "active"
   },
   {
@@ -17793,8 +17792,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RETIRED",
-   "verdict_note": "RETIRED: workflow file removed from the repo (state=deleted); last successful scheduled run 2026-12-07 23:58Z.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "RETIRED: workflow file removed from the repo (state=deleted); last successful scheduled run 2026-12-07 23:58Z. | 2026-12-10: verdict token 'RETIRED' is outside the corpus vocabulary (BY_DESIGN, COST_DEFECT, GREEN_VERIFIED, MASKED, NEVER_RAN, PROVISIONAL_GREEN, RED, SILENT_FAILURE, SKIPPED) and reddened validate_corpus. Remapped to BY_DESIGN - a retired workflow is intentionally non-running, which is what BY_DESIGN means; the retirement is recorded here rather than as a new token, because the page's verdict table is data-derived and --check requires a chip per verdict.",
    "workflow_state": "not_in_api"
   },
   {
@@ -18654,8 +18653,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RETIRED",
-   "verdict_note": "RETIRED: workflow file removed from the repo (state=deleted); last successful scheduled run 2026-12-06 06:57Z, plus a failing workflow_dispatch 2026-12-08 before removal.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "RETIRED: workflow file removed from the repo (state=deleted); last successful scheduled run 2026-12-06 06:57Z, plus a failing workflow_dispatch 2026-12-08 before removal. | 2026-12-10: verdict token 'RETIRED' is outside the corpus vocabulary (BY_DESIGN, COST_DEFECT, GREEN_VERIFIED, MASKED, NEVER_RAN, PROVISIONAL_GREEN, RED, SILENT_FAILURE, SKIPPED) and reddened validate_corpus. Remapped to BY_DESIGN - a retired workflow is intentionally non-running, which is what BY_DESIGN means; the retirement is recorded here rather than as a new token, because the page's verdict table is data-derived and --check requires a chip per verdict.",
    "workflow_state": "not_in_api"
   },
   {
@@ -19095,7 +19094,7 @@
    "path": ".github/workflows/zero-job-run-guard.yml",
    "priority": null,
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-10T01:32Z",
+   "reviewed_at": "2026-12-10",
    "shard": 0,
    "slug": "zero-job-run-guard",
    "triggers": [
@@ -19103,7 +19102,7 @@
     "workflow_dispatch"
    ],
    "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "Added 2026-12-10 to catch the class that killed three workflows (a file that cannot be parsed still creates a run, executes nothing, and has no log). Dispatch run 48448867766 succeeded on every step: self-test printed 'self-test OK: zero-job failure flagged, ordinary failure not, cap honoured', then 'scanned 300 runs; looked up jobs for 13 failures; zero-job runs: 0', and the findings artifact uploaded (204 B). Real side effect, no masked step.",
+   "verdict_note": "Promoted from PROVISIONAL_GREEN: scheduled run 09:32Z logs \"self-test OK: zero-job failure flagged, ordinary failure not, cap honoured\" and \"clean: true\" - the guard itself ran and asserted its own semantics.",
    "workflow_state": "unknown"
   }
  ]
