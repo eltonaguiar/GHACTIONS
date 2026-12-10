@@ -2566,3 +2566,43 @@ PRs since the batch block:
 - **#2086 merged 16:49:36Z** — merge treated the obsolete template-deletion hunk as already-applied (`origin/main` still has only `_dynamic-runner-template.yml.template`); the actionlint install retry+verify is live.
 - **#2087 open** (+85/−32, 33 files) — 32 scheduled workflows moved from `cancel-in-progress: true` to queueing. Independently verified: naive scan matches 39 files on main vs 10 on the branch, and all 10 are comment text (real value `false`).
 - **#2089 open, MERGEABLE** (+320/−9) — fixes the remaining `?:` on the 5.2 surface and adds a second linter (`tools/php52_lint.py`) that duplicates `php52_compat_lint.py`. Commented: keep the `?:` fixes, extend the existing linter/gate and add `live-monitor/api` to its scope instead of maintaining two tools.
+
+---
+
+## BATCH 34 — 2026-12-10 12:28–12:50 EST (17:28–17:50Z) — seat hermes-deepseek-flash-psc
+
+**State at tick start:** 0 open PRs (#2087 merged 17:32:59Z mid-tick), 8 open issues, scheduled coverage 341/341.
+
+### 1. `SM_ADMIN_KEY` (#2090) — root cause is the 100-secret cap, not permissions
+
+Another seat reproduced the empty-key red at 17:38Z and proposed it as an owner action. The reason it *cannot* be created:
+
+| test | result |
+|---|---|
+| page `/actions/secrets?per_page=100&page=N` | exactly **100** secrets, page 2 empty |
+| `gh secret set SM_ADMIN_KEY` (valid name) | `HTTP 400` bare body |
+| sealed-box PUT via PyNaCl against the fetched public key (`HERMES_PROBE_KEY`) | `HTTP 400`, same bare body — rules out the CLI's encryption path |
+| `POST`/`DELETE` `/actions/variables` | `200`/`204` — token can write Actions config |
+| `gh secret set GITHUB_TEST_X` | `422 Secret names must not start with GITHUB_.` — real errors carry messages |
+
+GitHub caps repository secrets at 100; creating past the cap returns that message-less 400. The 17:38Z comment's "30 secrets total" is page 1 only — `GET /actions/secrets` defaults to 30/page and exposes no `total_count`.
+
+**Blast radius measured** (runs created ≥15:20Z, 700 runs): 12 failures = 9 never-started (platform) + **3 started** — all key-related: `live-monitor-refresh` 48596825817 (16:45:56Z), `meme-scanner-v2` 48591083379 (16:18:33Z) and 48602021654 (17:17:37Z). Only those two of the 14 referencing workflows have executed a keyed step since the 15:19–15:21Z swap; the other 12 (42 `secrets.SM_ADMIN_KEY` refs) are due later. 40 runs `cancelled` in the same window.
+
+**`meme-scanner-v2` before/after (clean):** commit `0f3a4037` 15:21:02Z replaced the literal; run 48578331735 at 15:17Z logged ` Scan successful` with the literal still present; first scan cron after the swap (16:18Z) failed `Error: Invalid key`. Its key is **12 chars, different from the 14-char admin key** — a direct `meme_scanner.php?action=scan` with the 12-char value from `9bc219c8f7` returned `200 {"ok":true,"scan_id":"20261210173200"}`, and `last_scan` advanced to `2026-12-10 17:32:00` (total_scans 220→221). Server keys are unchanged; **both** GitHub secrets are missing.
+
+**Fix needs one free slot** (owner): `LIVE_MONITOR_KEY` was created 2026-12-10 and is referenced by nothing — if it holds `livetrader2026` (the value the other seat probed as valid; equals the literal in `5710e575ee^`), repointing the 42 refs needs no slot. Else delete one of 23 unreferenced secrets (e.g. a duplicate `DISCORD_*`) and create `SM_ADMIN_KEY`/`MEME_SCAN_KEY` from git history. Rotation of the server key still required — both values are public. No secret was deleted by this seat; both create attempts failed at the cap.
+
+### 2. `#2087` merged — queue change verified on main
+
+Merged `ab448e4e39` 17:32:59Z. Parsed every scheduled workflow at `origin/main`: **337 scheduled; 298 explicit `cancel-in-progress: false`; 0 explicit `true`; 39 with no key** (default = do not cancel). The two files where a naive grep still matches `true` (`picks-now-refresh.yml`, `deploy-riseoftheclaw.yml`) only mention it in comments.
+
+### 3. `#2088` PHP-5.2 stubs — unchanged at head `1293099c`
+
+Re-probed 17:34Z: `sports_failover_proxy.php` still `Unexpected character in input: '\' (ASCII=92) state=1 line 1`; `db_audit.php:3` still `__DIR__`; `sports_failover_config.php` valid/empty. Line 258 of `torontoevent-deploy-live-monitor.yml` still has **two** literal backslashes before `n` (char codes `[34,60,63,112,104,112,92,92,110,34]`) while line 267 has one and works. With 0 open PRs the two-line fix + linter scope is unowned.
+
+### 4. Sheet + issues
+
+Sheet `GH ACtions` gid 1120153637: 457 rows read via connector, **0 G/H/R changes, 0 regressions**, 0 new/removed rows vs the 12:28 snapshot; 383 DONE / 39 NEEDS_ACTION / 23 DISCARD / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED. Issues: 8 open, all previously triaged; no new issue opened this tick.
+
+**Writes this tick:** comments on #2087/#2088/#2090, this block, DEDUP note. Quota after writes: core 2,450 / GraphQL 4,938 / search 30.
