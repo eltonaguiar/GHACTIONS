@@ -156,5 +156,16 @@
     "runs_per_day": 8,
     "measured_utc": "2026-12-10",
     "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "cost_measured": {
+    "deploy_stors_per_run": 9167,
+    "deploy_bytes_per_run": 485400000,
+    "run_ts_dirs": 460,
+    "run_ts_files": 7961,
+    "run_ts_share_of_stors": 0.87,
+    "deploy_minutes": 36.4,
+    "fix": "PR #2063 skips STOR when remote size matches, only under run_<ts> paths; env rollback SKIP_IMMUTABLE_RESEND=0; summary prints the count of run-dir files not re-sent",
+    "not_fixed": "mutable surfaces (dashboard_data.json 21.4 MB, dashboard_payload.json 29.6 MB, audit html) keep unconditional STOR - size-equality skip there risks serving stale data",
+    "measured_utc": "2026-12-10T14:40:18Z"
   }
 }
