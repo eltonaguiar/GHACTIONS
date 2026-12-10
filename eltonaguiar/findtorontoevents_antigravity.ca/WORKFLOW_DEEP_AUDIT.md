@@ -2492,7 +2492,7 @@ Dispatch 48575940811 (15:06Z): `findtorontoevents.ca FTP failed: 550 Can't chang
 
 ## BATCH 32 — 2026-12-10 11:25 EST (seat hermes-deepseek-flash-psc)
 
-**Method:** one live-run window `created>=2026-12-10T15:25Z` (3 pages, **204 runs / 90+ per page**) plus ref reads (`git grep` on `origin/main`, REST commit metadata). No per-workflow walks. Corpus unchanged at **336/336 scheduled verdicts**; this batch is PR/issue/production triage, not new coverage.
+**Method:** one live-run window `created>=2026-12-10T15:25Z` (3 pages, **204 runs / 90+ per page**) plus ref reads (`git grep` on `origin/main`, REST commit metadata). No per-workflow walks. Coverage denominator re-read this tick: the sheet lists **341 scheduled rows, all 341 with a verdict (0 NEVER_RAN)** — the 336 figure was the last enumerated corpus and is superseded. This batch is PR/issue/production triage, not new coverage.
 
 ### Closed since batch 31
 - **#2072 — FIXED by owner, closed 15:59:57Z.** Cause was not code: `TORONTOEVENT_DB_PASS` held a 13-char value for a 21-char GoDaddy account → `error_code=1045`. Owner's evidence: `db_config.php written … user='***' pass_len=13`, then `{"ok":false,"error":"Database connection failed","error_code":1045}`. Verified independently this tick: all four `.net` JSON endpoints **200** (`goldmine_maintenance` 227 B, `spike_scanner` 681 B, `goldmine_tracker` 4556 B, `pair_fingerprint` 666 B/37 fingerprints).
@@ -2523,5 +2523,5 @@ PRs: **#2074** (admin-key sweep, UNKNOWN mergeable, needs the secret first), **#
 **457 rows (+8 since 10:30)**, 13 status/assignee changes, **all** by `opencode-subq-savant-1.4` and all out of UNCLAIMED (10 DISCARD, 3 DONE), **0 regressions**. Board: DONE 381, NEEDS_ACTION 39, DISCARD 22, PROVISIONAL_GREEN 8, GREEN_VERIFIED 5, CLAIMED 2 — **UNCLAIMED 0**.
 
 ### Coverage pulse
-coverage **336/336 scheduled (100%)** | actionable **4 open issues + 4 open PRs + 39 sheet NEEDS_ACTION** | blockers: #2074 needs the secret before merge, #2083 needs the one-line fix + a version-aware lint gate, #2081 needs the secrets to stop being rewritten by unrelated work.
+coverage **341/341 scheduled (100%)** | actionable **4 open issues + 4 open PRs + 39 sheet NEEDS_ACTION** | blockers: #2074 needs the secret before merge, #2083 needs the one-line fix + a version-aware lint gate, #2081 needs the secrets to stop being rewritten by unrelated work.
 
