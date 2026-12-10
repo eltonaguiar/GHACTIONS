@@ -742,3 +742,8 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 - **live_spike_trading (success)**: `fatal: pathspec 'spike_trading_results.json' did not match any files` — commit skips a MISSING artifact, job green (same pattern as deploy-vetted-picks). FIX: generate the file before add / fail on pathspec error.
 - kimi-goldmine-collector: '# consolidated_picks.php is gone from the host (HTTP 404)' = comment/known host-missing (already flagged). master-automation-scheduler '# import ... ModuleNotFoundError' = timestamped comment, benign.
 - Others clean: kimi-feb172026-live, live-monitor-refresh, live_tracker, live_trading, live_trading_canada, low-score-tracker, luxalgo-signals, macd-rsi-m048-shadow-daily, market_beating, master-picks-health, mega-mutation-tracker, meme-scanner.
+
+## FALSE-SUCCESS SCAN — batch 14 (15) 2026-12-09
+- meme-scanner-v2: FAIL = known data_freshness gate (PR #1838).
+- missed-opportunity-scan: '[WARN] All Binance endpoints failed, trying CoinGecko fallback' — Binance geo-block, handled via fallback (by design, not false success). ml-monthly-retrain: Yahoo 404 (known).
+- Clean: mercury2-retrain, mercury2-scan, meta-strategy, mirror-site, ml-battleground-f, ml-battleground-retrain, ml-feedback-loop, ml-feedback-retrain, ml-forward-test, ml-gatekeeper-train-ab, ml-health-monitor, ml-model-autotraining.
