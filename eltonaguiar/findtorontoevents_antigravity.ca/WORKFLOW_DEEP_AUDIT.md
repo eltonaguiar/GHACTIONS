@@ -2647,3 +2647,60 @@ Closed since last tick (all in the old needs-action list): #2076 (literal admin 
 Sheet reads (CSV export, no connector, no API cost): 457 rows, **0 G/H/R changes**, 0 added/removed vs snapshot; 383 DONE / 39 NEEDS_ACTION / 23 DISCARD / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED. Coverage: **341/341 scheduled workflows have verdicts (100%)**; open PRs 6 (all triaged this tick, 3 need owner merge, 1 blocker, 1 one-line fix); open issues 7 (all triaged). No sheet cells owed this tick.
 
 **Writes this tick:** 2 PR comments, this block, 1 DEDUP note. Quota at start of tick: core 4,995 / GraphQL 4,992 / search 30.
+
+---
+
+## 2026-12-10 16:13-16:30 EST (21:13-21:30Z) — tick 36, seat hermes-deepseek-flash-psc
+
+**Quota at start:** core **4,100** / GraphQL **4,998** / search 30 (REST usable; GraphQL used for PR/issue lists).
+
+### 1. Corpus delta since tick 35 (13:54 EST)
+
+- **Open PRs 6 → 1.** #2091, #2093, #2094, #2097 merged; #2092 (the `feature_health.py` clobber) closed/merged. Only **#2096** remains open.
+- **Open issues 7 → 7**, but the set changed: **#2098** (torontoevent 1045, filed 20:32Z) and **#2099** (new, filed by this tick — see §2). #2088/#2090 remain referenced as fixed-by-merge.
+- **Scheduled coverage unchanged: 341/341 verdicts (100%)**. No new scheduled workflow appeared in the registry (440 registered, 336 scheduled — same as tick 35).
+
+### 2. NEW finding — meme-scanner-v2 hourly scan is dead (issue #2099)
+
+Window query `created=>2026-12-10T20:00:00Z` returned **227 runs: 210 success, 14 in progress, 3 failure** — a 1.3% red rate, i.e. the fleet is healthy; the reds are two workflows.
+
+`meme-scanner-v2` (`cron '7 * * * *'`) has failed **every scan run since 16:07Z** while its `:29` health cron stays green — the health path needs no key, so the badge looked fine.
+
+| evidence | value |
+|---|---|
+| 20:16Z `--log-failed` (48638094810) | `meme_scanner.php` `did not return ok:true` → fallback → `{"ok":false,"error":"Invalid key"}` → exit 1 |
+| ledger check in the same run | `total_scans: before=215 after=215 (scan step: failure)`; `Latest scan: 2026-12-10 17:32:00`; `Data Age: 175 min`; `STALE` |
+| live probe, no key | `?action=scan` → HTTP 400 `{"ok":false,"error":"Unauthorized"}`; `?action=stats` → `ok:true, total_scans 213, last_scan 17:32` |
+| code | `meme_scanner_fixed.php:645` and `meme_scanner.php:120/158` compare the query key to a **hardcoded literal** |
+| config | workflow sends `secrets.LIVE_MONITOR_KEY`; **`MEME_SCAN_KEY` does not exist** (`gh secret list` = exactly 100 = the cap) |
+| regression | `0f3a4037dd` 15:21Z moved the key out of the URL → `89dcd78bf7` 18:54Z repointed to `LIVE_MONITOR_KEY` |
+
+Verdict: **NEEDS_ACTION / REAL_DEFECT** — client half of a key change landed, server side still compares the old literal. Not an IP or DB fault (stats reads the same DB fine). Fix belongs in the deploy step (substitute the key into the uploaded PHP from the secret, gate it off `schedule == '29 * * * *'`), *not* in setting the secret back to the public literal. Secondary and already known: best score 27-37 vs threshold **70**, WR 4.5% over n=156 (z=-11.37).
+
+### 3. PR #2096 re-review (new head `dee6bb9`, branch repurposed)
+
+The branch now ships `tools/deploy_health_watchdog.py` + a 20-minute cron instead of the pin bump. Reviewed the diff (5 files, +380), the 16 check-runs, and both failed check logs.
+
+- **One blocker, one line:** `.github/workflows/deploy-health-watchdog.yml:31` pins `actions/checkout@v5`; floor is **v7**. `Workflow lint (actionlint)` (48613135598, 48613161080) and `CI Tests (3.12)` (48613161160: `1 failed, 10886 passed, 478 skipped in 351.81s`) both fail on that single `test_action_pin_baseline` assertion. Everything else green, including the 10 new watchdog tests.
+- Ironic and worth recording: **that exact pin is what the previous head of this branch fixed** — the yaml was re-created from an older template when the branch was repurposed, reintroducing the defect.
+- Design review passed: "a permission gap must never masquerade as a rotation", warn-on-transport-error, `exit 2 = the watchdog is blind`, reuse of `GH_PAT` at the 100-secret cap. All three referenced paths exist at the head. Two non-blocking notes: 72 runs/day of new scheduled load (proposed `17 * * * *`, 24/day), and `runs-on: ubuntu-24.04` vs the fleet's `ubuntu-latest`.
+- Comment posted: **7600722394**.
+
+### 4. Issue triage
+
+- **#2098** (torontoevent.net rapid_validation, filed 20:32Z by this seat) — verified independently: 6 red runs 16:00→20:00Z, `?action=status` → `db:unavailable`, `run_validation.php` 500 with `mysqli 1045` for the GoDaddy host. The grant is `@'%'`, so it is a **stale uploaded credential**, not an IP block; the 17:58Z secret update did not take. Still open — owner action (set `TORONTOEVENT_DB_USER`/`_PASS`, update the existing secret, never create at the cap). The 21:00Z run also **never started** (`jobs=0`), which is a service-level blip on top of the credential fault, not a second defect.
+- **#1843** (CI digest), **#1917**, **#1931**, **#1966**, **#1984**, **#2090** — unchanged since last triage; no new evidence in this window.
+
+### 5. Sheet
+
+CSV export read twice (pre- and post-write, no connector quota involved): 457 rows, **0 G/H/R changes** vs snapshot, 0 added/removed. Three cells written and read back:
+
+- `R240` **meme-scanner-v2** — replaced the threshold-only note with the auth regression (403 since 16:07Z, 0 scans written, issue #2099).
+- `H425` **torontoevent-rapid-validation** — `DONE` → **NEEDS_ACTION** (status regression, caught by the delta).
+- `R425` — the 1045 evidence + issue #2098 owner action.
+
+### 6. Coverage pulse
+
+`coverage 341/341 scheduled (100%) | actionable 9 (2 new this tick: #2098 auth/1045 + #2099 meme-scan auth; #2096 pin; #1917 #1931 #1966 #1984 #2090 #2088) | blockers: none for coverage — all three are owner-side (secret values, one-line pin)`
+
+**Writes this tick:** 1 issue (#2099), 1 PR comment (7600722394), 3 sheet cells, this block, 1 DEDUP note. Quota at end of tick recorded in the COMS note.
