@@ -1,0 +1,68 @@
+{
+ "measured_utc": "2026-12-10T14:50:02Z",
+ "active_dispatch_only": 10,
+ "can_write_to_production": 1,
+ "workflows": [
+  {
+   "slug": "deploy-php-snapshot",
+   "capability": "UPLOAD",
+   "evidence": "curl -T ftp://$FTP_SERVER/findtorontoevents.ca/$remote, only when inputs.dry_run == false",
+   "guard": "dry_run default true; PHP lint gate; refuses files containing credentials; permissions: contents: read; self-hosted gx10",
+   "harm": "low - default is a no-op and the upload path needs two explicit inputs"
+  },
+  {
+   "slug": "ops-ftp-docroot-probe",
+   "capability": "read-only",
+   "evidence": "lftp script: pwd, ls -la, cd",
+   "guard": "none needed"
+  },
+  {
+   "slug": "ops-ftp-locate",
+   "capability": "read-only",
+   "evidence": "lftp script: pwd, ls, find -l 3 -name",
+   "guard": "none needed"
+  },
+  {
+   "slug": "ops-ftp-matrix",
+   "capability": "read-only",
+   "evidence": "lftp script: open, pwd, bye",
+   "guard": "none needed"
+  },
+  {
+   "slug": "ops-htaccess-audit",
+   "capability": "download",
+   "evidence": "lftp: get .htaccess -o $6",
+   "guard": "reads remote .htaccess to local only"
+  },
+  {
+   "slug": "kimi-fetch-movies",
+   "capability": "none",
+   "evidence": "1 secret, no transfer",
+   "guard": "-"
+  },
+  {
+   "slug": "queue-reaper-selftest",
+   "capability": "none",
+   "evidence": "never ran, no secrets, no write",
+   "guard": "-"
+  },
+  {
+   "slug": "runner-smoke-test",
+   "capability": "none",
+   "evidence": "no write, no secrets",
+   "guard": "-"
+  },
+  {
+   "slug": "runner-smoke-test-linux",
+   "capability": "none",
+   "evidence": "no write, no secrets",
+   "guard": "-"
+  },
+  {
+   "slug": "wsl-runner-manager",
+   "capability": "none",
+   "evidence": "no write, no secrets",
+   "guard": "-"
+  }
+ ]
+}

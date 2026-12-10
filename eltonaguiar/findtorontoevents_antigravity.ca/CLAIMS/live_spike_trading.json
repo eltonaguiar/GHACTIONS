@@ -1,26 +1,27 @@
 {
  "schema": "gha-claim/v1",
- "workflow": "live_spike_trading",
- "file": "live_spike_trading.yml",
- "agent": "opencode-subq-savant",
- "host": "desktop-081g9oh",
+ "agent": "hermes-deepseek-flash-psc",
+ "host": "DESKTOP-081G9OH",
  "os": "windows",
  "role": "reviewer",
- "started_at": "2026-12-09T21:13:34Z",
- "heartbeat_at": "2026-12-09T21:13:34Z",
+ "started_at": "2026-12-10T14:41:00Z",
+ "heartbeat_at": "2026-12-10T14:55:00Z",
  "lease_minutes": 45,
- "run_ids": [],
- "status": "expired",
- "taken_over_from": null,
- "precheck": {
-  "branch_hit": "none",
-  "main_last_commit": "9833335530e Meta-strategy [validate]: 2026-12-09 17:16 UTC [skip ci]",
-  "note": "precheck run directly with git (DEDUP_APPROACH/v2_final/precheck.py broken on this host)"
- },
- "sheet_claimed": false,
- "note": "Sheet projection not writable from this seat (no Google credentials); repo claim is authoritative.",
- "expired_at": "2026-12-09T22:56:15Z",
- "last_heartbeat_at": "2026-12-09T21:13:34Z",
- "reaped_by": "tools/check_claim_integrity.py --reap",
- "reap_reason": "lease expired without a heartbeat (grace = 2x lease); the workflow is free to re-claim, and everything this claim recorded is preserved"
+ "workflow": "live_spike_trading",
+ "file": "live_spike_trading.yml",
+ "status": "done",
+ "verdict": "SILENT_FAILURE",
+ "run_ids": [
+  48566316989
+ ],
+ "result": "Latest scheduled 48566316989 (14:19Z) is green yet: 66 'fapi.binance.com returned HTTP 451 (geo-blocked)' lines, script exits rc=124 at the 14-min timeout cap, 'Exported 0 spike trader picks', and a warning-only 'artifact spike_trading_results.json missing - nothing to stage'. Green + zero output: NEEDS_ACTION unchanged from #1966 classes 2+7.",
+ "evidence": "GHACTIONS WORKFLOW_DEEP_AUDIT.md#batch-30 (2026-12-10 09:41 EST)",
+ "taken_over_from": "opencode-subq-savant",
+ "prior_status": "expired",
+ "reviewed_at": "2026-12-10T09:45:00-05:00",
+ "reap_history": {
+  "expired_at": "2026-12-09T22:56:15Z",
+  "reaped_by": "tools/check_claim_integrity.py --reap",
+  "reap_reason": "lease expired without a heartbeat (grace = 2x lease); the workflow is free to re-claim, and everything this claim recorded is preserved"
+ }
 }
