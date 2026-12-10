@@ -31,12 +31,13 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 405,
+  "GREEN_VERIFIED": 404,
   "BY_DESIGN": 49,
-  "SILENT_FAILURE": 3,
+  "RED": 2,
+  "SILENT_FAILURE": 2,
   "COST_DEFECT": 1,
   "NEVER_RAN": 1,
-  "RED": 1
+  "PROVISIONAL_GREEN": 1
  },
  "workflows": [
   {
@@ -4372,24 +4373,24 @@
    "event_type": "schedule",
    "file": "dashboard-pick-trader.yml",
    "last_completed_run": {
-    "id": 48412063359,
-    "conclusion": "success",
     "at": "2026-12-09T21:42:57Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48412063359
    },
    "path": ".github/workflows/dashboard-pick-trader.yml",
    "priority": {
+    "avg_minutes": 1.2,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 192 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 192,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.2,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 3,
    "slug": "dashboard-pick-trader",
    "triggers": [
@@ -4397,7 +4398,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Post-merge verified after PR #1671; latest scheduled run 48273819896 succeeded",
+   "verdict_note": "Pip wheel cache PROVEN to restore: run 48538212440 (11:43Z) logs 'Cache restored from key: pip-Linux-2c82...-wheel-v1' (#1982).",
    "workflow_state": "active"
   },
   {
@@ -11890,7 +11891,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Promoted from PROVISIONAL_GREEN: scheduled run 09:45Z logs \"Fetched OBI for 20 symbols\" and publishes an OBI snapshot, with no tracebacks, no ##[error] and no runtime ERROR lines.",
+   "verdict_note": "Pip wheel cache PROVEN to restore: run 48538304155 (11:43Z) logs 'Cache restored from key: pip-Linux-2c82ba415c0d7bd16616a996eb1b884a441af3ef423de2dbb4ea5c68dd2616f0-wheel-v1'. This is the #1982 wheel cache actually working, not merely merged.",
    "workflow_state": "active"
   },
   {
@@ -13749,32 +13750,32 @@
    "event_type": "schedule",
    "file": "prediction-quality-tracker.yml",
    "last_completed_run": {
-    "id": 48411692654,
-    "conclusion": "success",
     "at": "2026-12-09T21:41:08Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48411692654
    },
    "path": ".github/workflows/prediction-quality-tracker.yml",
    "priority": {
+    "avg_minutes": 1.1,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 192 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 192,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.1,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 4,
    "slug": "prediction-quality-tracker",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "Wheel cache added (#1982) but the first post-merge run 48537865790 (11:41Z) was a COLD MISS - 'Cache not found for input keys: pip-...-wheel-v1'. Expected: the cache is saved at the end of that run. Next scheduled run must show a restore before this becomes GREEN_VERIFIED; do not treat merge as proof.",
    "workflow_state": "active"
   },
   {
@@ -15583,24 +15584,24 @@
    "event_type": "schedule",
    "file": "signal-recorder.yml",
    "last_completed_run": {
-    "id": 48411681463,
-    "conclusion": "success",
     "at": "2026-12-09T21:42:19Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48411681463
    },
    "path": ".github/workflows/signal-recorder.yml",
    "priority": {
+    "avg_minutes": 3.7,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 202 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 202,
-    "failure_rate": 0.0,
-    "avg_minutes": 3.7,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 6,
    "slug": "signal-recorder",
    "triggers": [
@@ -15608,7 +15609,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict_note": "Cache restores, but note WHICH cache: run 48537853917 (11:41Z) logs 'Cache restored from key: setup-python-Linux-x64-...-pip-...' - that is setup-python's own cache: pip entry (it has a requirements file), not the wheel cache from #1982. Recorded so nobody double-counts the same win.",
    "workflow_state": "active"
   },
   {
@@ -17707,15 +17708,15 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 7,
    "slug": "torontoevent-rapid-validation",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review || 2026-12-10 MASKING FOUND IN CODE, FIX MERGED, AWAITING A RUN (#1997, merged f6e3a381): the workflow carried continue-on-error: true on BOTH the deploy and the trigger step, every curl -T ended in '|| true', the deploy block ended with an unconditional 'echo \" Files deployed to torontoevent.net\"', the trigger step ended in '|| echo \"$RESP\"', the literal endpoint key was printed twice per run (script echo + Summary step), the parser did json.load(sys.stdin) then print(sys.stdin.read()) so its diagnostic was always empty, and the status check printed 'last_updated: Never' while exiting 0. All removed: uploads now count failures and exit 1, ok:false or non-JSON exits 1, 'last_updated: Never' exits 1 with ::error, and the key comes from the RAPID_VALIDATION_KEY secret. Six embedded-program cases were verified pre-merge. The verdict is NOT yet changed because the post-merge dispatch could not run - the GitHub API quota hit 403 (rate limit exceeded) on the same minute, so no run exists to cite. Next run (hourly at :57) decides: SILENT_FAILURE if it goes green while printing 'Status: FAILED' or 'Last updated: Never', RED if it now fails honestly.",
+   "verdict": "RED",
+   "verdict_note": "in-parent batch review || 2026-12-10 MASKING FOUND IN CODE, FIX MERGED, AWAITING A RUN (#1997, merged f6e3a381): the workflow carried continue-on-error: true on BOTH the deploy and the trigger step, every curl -T ended in '|| true', the deploy block ended with an unconditional 'echo \" Files deployed to torontoevent.net\"', the trigger step ended in '|| echo \"$RESP\"', the literal endpoint key was printed twice per run (script echo + Summary step), the parser did json.load(sys.stdin) then print(sys.stdin.read()) so its diagnostic was always empty, and the status check printed 'last_updated: Never' while exiting 0. All removed: uploads now count failures and exit 1, ok:false or non-JSON exits 1, 'last_updated: Never' exits 1 with ::error, and the key comes from the RAPID_VALIDATION_KEY secret. Six embedded-program cases were verified pre-merge. The verdict is NOT yet changed because the post-merge dispatch could not run - the GitHub API quota hit 403 (rate limit exceeded) on the same minute, so no run exists to cite. Next run (hourly at :57) decides: SILENT_FAILURE if it goes green while printing 'Status: FAILED' or 'Last updated: Never', RED if it now fails honestly. || 2026-12-10 VERIFIED RED (#1997 merged f6e3a381). Run 48539116485 (11:48Z): step 'Trigger validation on torontoevent.net server' conclusion=failure where it used to be success; '##[warning]rapid_validation/dashboard_CLAUDECODE_Feb152026.html is not in the repository - nothing to upload for the dashboard' fired; 'Files deployed to torontoevent.net' (API php uploads succeeded); the literal key no longer appears in the log at all. The body was empty, so the parser said 'Response (unparseable):' with no status - fixed in #2000. Run 48539825018 (11:52Z) then produced the diagnostic this was for: 'run_validation.php returned HTTP 500, 0 bytes' + '##[error]empty response from run_validation.php (HTTP 500)', and 'Check deployed status' now RUNS (if: always()) instead of being skipped, and fails too. So both PHP endpoints are server-side broken - a 500, not a credential or masking problem. That is the outstanding defect and it is not in this repo.",
    "workflow_state": "active"
   },
   {
@@ -18983,8 +18984,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "SILENT_FAILURE",
-   "verdict_note": "SILENT_FAILURE stands until the next run proves the new summary. Evidence: run 48482282645 (05:47Z, conclusion SUCCESS) contains a real 'Access denied for user ejaguiar1_stocks@13.71.231.37' from scripts/onchain_analytics.py:44, and that script is placeholder scaffolding (coins = [('ETH','0x...')], bare 'except: return {whale_count: 0}'), so it failed on every run unnoticed. Ten steps use the same shape: failure becomes a single ::warning line and the job stays green, so green says nothing about them. FIX #1979: each step now records ENRICH_OK/ENRICH_FAIL in $RUNNER_TEMP/enrich.txt and a final if:always() step prints 'Enrichment: N ok, M failed' plus ONE aggregated warning naming the failures. Nothing became fatal - visibility only. Verified: yaml parses, all 20 run blocks pass bash -n, summary logic exercised with 2-ok/3-failed, all-ok and missing-file inputs. PENDING: the next scheduled run has to show the summary line before this can move to GREEN. | 2026-12-10 (#1977): run 48482282645 completed SUCCESS while logging '[utils] ERROR: POST ingest_regime: Error - Missing market data' (transfer_entropy). regime.php requires {\"market\":{...},\"macro\":{...}} and 400s a flat body; eight scripts call ingest_regime and only hmm_regime had been fixed, so seven callers' writes were rejected on every run inside green jobs. post_to_api now merges a flat payload into the current regime (read get_regime first - the server replaces market, so a bare wrap would blank hurst/composite_score/strategy_toggles), routes vix_level into macro, and warns naming the caller. Verified with stubbed requests/call_api across four cases; real-run verification pending on dispatch 48525296423. | 2026-12-10 #1977 VERIFIED on run 48525296423 (success): the log now shows '[utils] WARNING: POST ingest_regime received a flat payload; wrapped it as {market: ...}' followed by '[utils] INFO: POST ingest_regime: OK - {ok: True, regime: bull, composite: 68, hurst: 0.5894, hurst_regime: trending}' TWICE, with zero 'Missing market data'. The merge is what makes this a real fix rather than a wrapper: hurst 0.5894 and composite 68 came from the read-merge, so a flat caller no longer blanks the fields it does not send. The warning names the caller each time, so the seven flat callers remain visible rather than silently repaired. || 2026-12-10 SUB-FIX VERIFIED (#1977): run 48525296423 (10:28Z dispatch, post-merge) logs '[utils] WARNING: POST ingest_regime received a flat payload; wrapped it as {\"market\": ...} ...' immediately followed by '[utils] INFO: POST ingest_regime: OK - {\"ok\": True, \"regime\": \"bull\", \"composite\": 68, \"hurst\": 0.5894, \"hurst_regime\": \"trending\"}' twice, where the pre-fix run 48482282645 logged 'ERROR: POST ingest_regime: Error - Missing market data' plus '[options_flow]/[transfer_entropy] WARNING: API post error' twice. The caller name in the warning confirms the chokepoint normalisation is doing what it was written to do. ALSO FIXED same day (#1995, merged 5d807e72): scripts/onchain_analytics.py had a placeholder contract ('0x...') plus 'except: return {\"whale_count\": 0}', so it stored zeros it never measured while its MySQL 1045 vanished into the step; it now returns None and warns, or raises ::error on a store failure. The verdict stays SILENT_FAILURE because the credential-dependent failures in the note above are not fixed - only the silence around them.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "PROMOTED on a real run, not on the PR. Run 48536307687 (2026-12-10 11:31Z, first cron after #1979 merged) shows the new step working: 'Enrichment: 8 ok, 0 failed (of 8 recorded)' - so each of the ten optional steps records its outcome and the run reports the tally once. Annotations from the same run also show onchain now failing safe instead of crashing: 'skipping ETH: no contract address configured (placeholder 0x...)' plus 'onchain summary written=0 skipped=1'. Remaining design note: a failed enrichment still only warns (run stays green), but it is now counted and named in one place rather than buried in the log.",
    "workflow_state": "active"
   },
   {

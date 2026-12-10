@@ -41,7 +41,7 @@
  },
  "path": ".github/workflows/torontoevent-rapid-validation.yml",
  "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 7,
@@ -50,8 +50,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "in-parent batch review || 2026-12-10 MASKING FOUND IN CODE, FIX MERGED, AWAITING A RUN (#1997, merged f6e3a381): the workflow carried continue-on-error: true on BOTH the deploy and the trigger step, every curl -T ended in '|| true', the deploy block ended with an unconditional 'echo \" Files deployed to torontoevent.net\"', the trigger step ended in '|| echo \"$RESP\"', the literal endpoint key was printed twice per run (script echo + Summary step), the parser did json.load(sys.stdin) then print(sys.stdin.read()) so its diagnostic was always empty, and the status check printed 'last_updated: Never' while exiting 0. All removed: uploads now count failures and exit 1, ok:false or non-JSON exits 1, 'last_updated: Never' exits 1 with ::error, and the key comes from the RAPID_VALIDATION_KEY secret. Six embedded-program cases were verified pre-merge. The verdict is NOT yet changed because the post-merge dispatch could not run - the GitHub API quota hit 403 (rate limit exceeded) on the same minute, so no run exists to cite. Next run (hourly at :57) decides: SILENT_FAILURE if it goes green while printing 'Status: FAILED' or 'Last updated: Never', RED if it now fails honestly.",
+ "verdict": "RED",
+ "verdict_note": "in-parent batch review || 2026-12-10 MASKING FOUND IN CODE, FIX MERGED, AWAITING A RUN (#1997, merged f6e3a381): the workflow carried continue-on-error: true on BOTH the deploy and the trigger step, every curl -T ended in '|| true', the deploy block ended with an unconditional 'echo \" Files deployed to torontoevent.net\"', the trigger step ended in '|| echo \"$RESP\"', the literal endpoint key was printed twice per run (script echo + Summary step), the parser did json.load(sys.stdin) then print(sys.stdin.read()) so its diagnostic was always empty, and the status check printed 'last_updated: Never' while exiting 0. All removed: uploads now count failures and exit 1, ok:false or non-JSON exits 1, 'last_updated: Never' exits 1 with ::error, and the key comes from the RAPID_VALIDATION_KEY secret. Six embedded-program cases were verified pre-merge. The verdict is NOT yet changed because the post-merge dispatch could not run - the GitHub API quota hit 403 (rate limit exceeded) on the same minute, so no run exists to cite. Next run (hourly at :57) decides: SILENT_FAILURE if it goes green while printing 'Status: FAILED' or 'Last updated: Never', RED if it now fails honestly. || 2026-12-10 VERIFIED RED (#1997 merged f6e3a381). Run 48539116485 (11:48Z): step 'Trigger validation on torontoevent.net server' conclusion=failure where it used to be success; '##[warning]rapid_validation/dashboard_CLAUDECODE_Feb152026.html is not in the repository - nothing to upload for the dashboard' fired; 'Files deployed to torontoevent.net' (API php uploads succeeded); the literal key no longer appears in the log at all. The body was empty, so the parser said 'Response (unparseable):' with no status - fixed in #2000. Run 48539825018 (11:52Z) then produced the diagnostic this was for: 'run_validation.php returned HTTP 500, 0 bytes' + '##[error]empty response from run_validation.php (HTTP 500)', and 'Check deployed status' now RUNS (if: always()) instead of being skipped, and fails too. So both PHP endpoints are server-side broken - a 500, not a credential or masking problem. That is the outstanding defect and it is not in this repo.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 22,
@@ -69,5 +69,18 @@
   "avg_minutes": 1.0,
   "flags": [],
   "findings": []
+ },
+ "reviewed_by": "hermes-deepseek-flash",
+ "output_chain": {
+  "measured_utc": "2026-12-10T11:55Z",
+  "writes": "rapid_validation/api/*.php (including the generated db_config.php) uploaded by curl -T over FTP to torontoevent.net; the validation results live in that host's MySQL.",
+  "on_main": true,
+  "on_main_note": "the PHP sources are on main under rapid_validation/api/; the generated db_config.php is written in-run and never committed",
+  "non_writer_readers": 1,
+  "reader_paths": [
+   "KIMI_RISEOFTHECLAW/live_scanner.py"
+  ],
+  "state": "partial-api",
+  "detail": "The chain is broken at the HTTP layer, not at the deploy: run 48539825018 shows 'run_validation.php returned HTTP 500, 0 bytes' and the status endpoint failing as well, while the deploy step reports 'Files deployed to torontoevent.net' with no upload error. So the artefacts are in the webroot and the PHP they execute returns 500 - a server-side defect. Nothing in the /audit payload reads rapid_validation; the only in-repo reference is KIMI_RISEOFTHECLAW/live_scanner.py."
  }
 }
