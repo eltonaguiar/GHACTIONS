@@ -2558,3 +2558,11 @@ Secrets: `total_count: 100`, page 2 empty, **no `SM_ADMIN_KEY`**; 7 variables, n
 ### Coverage pulse
 coverage **341/341 scheduled (100%)** | actionable **2 open PRs + 7 open issues + 39 sheet NEEDS_ACTION** | blockers: #2088 (deploy stub + 3 files), #2090 (missing secret, hourly red), #2086 (rebase), 39 NEEDS_ACTION rows still needing owners.
 
+### BATCH 33 addendum (12:12 EST) — the gate already exists, and its scope is the defect
+
+`tools/php52_compat_lint.py` + `.github/workflows/php52-compat-lint.yml` (and `php52-gate.yml`) already lint PHP 5.2 compatibility with a wider rule set than anything new: `closure`, `closure-use`, `null-coalesce`, `short-array`, `call-array-deref`, `http-response-code`, `array_column`, `json_last_error`, `hash_equals`, `<=>`, `fn()`, comment+string aware, with a baseline file and `// php52-allow:` escapes. Their `DEFAULT_ROOTS` and workflow `paths:` cover only `TORONTOEVENTS_ANTIGRAVITY/MOVIESHOWS2|3` and `favcreators/docs`. **`live-monitor/api` is out of scope**, which is why the tree with four live-broken endpoints has no gate. Running that linter against `origin/main`'s `live-monitor/api` yields **243 findings** including all four live defects. Two-line fix: add `live-monitor/api` to `DEFAULT_ROOTS` and the workflow paths, baseline the 243, block new ones.
+
+PRs since the batch block:
+- **#2086 merged 16:49:36Z** — merge treated the obsolete template-deletion hunk as already-applied (`origin/main` still has only `_dynamic-runner-template.yml.template`); the actionlint install retry+verify is live.
+- **#2087 open** (+85/−32, 33 files) — 32 scheduled workflows moved from `cancel-in-progress: true` to queueing. Independently verified: naive scan matches 39 files on main vs 10 on the branch, and all 10 are comment text (real value `false`).
+- **#2089 open, MERGEABLE** (+320/−9) — fixes the remaining `?:` on the 5.2 surface and adds a second linter (`tools/php52_lint.py`) that duplicates `php52_compat_lint.py`. Commented: keep the `?:` fixes, extend the existing linter/gate and add `live-monitor/api` to its scope instead of maintaining two tools.
