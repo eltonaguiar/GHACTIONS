@@ -12,15 +12,15 @@
  "verdicts": {
   "BY_DESIGN": 48,
   "NEVER_RAN": 1,
-  "GREEN_VERIFIED": 401,
+  "GREEN_VERIFIED": 403,
   "SILENT_FAILURE": 4,
   "COST_DEFECT": 1,
-  "PROVISIONAL_GREEN": 5
+  "PROVISIONAL_GREEN": 3
  },
  "final_states": {
   "COST_ONLY": 1,
-  "ACTIVE_WORK": 80,
-  "STABLE": 341,
+  "ACTIVE_WORK": 79,
+  "STABLE": 342,
   "ONE_OFF_ARCHIVE": 35,
   "DISABLED_FEATURE_RESIDUAL": 3
  },
@@ -11345,7 +11345,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "PROVISIONAL_GREEN",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
@@ -11360,16 +11360,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10T01:25Z",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "id": 48308791351,
     "conclusion": "success",
     "at": "2026-12-09T13:09:00Z",
     "branch": "main"
    },
-   "final_state": "ACTIVE_WORK",
+   "final_state": "STABLE",
    "last_verified_run_id": "48308791351",
-   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 16.0,
     "runs": 8,
@@ -11377,7 +11377,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED was run 48284618928 (2026-12-09T10:46); the workflow has since run successfully at 48308791351 (2026-12-09T13:07). Recovery is NOT reviewed - no log of 48308791351 was read - so this is PROVISIONAL_GREEN, not a fix claim."
+   "verdict_note": "RED was run 48284618928 (2026-12-09T10:46); the workflow has since run successfully at 48308791351 (2026-12-09T13:07). Recovery is NOT reviewed - no log of 48308791351 was read - so this is PROVISIONAL_GREEN, not a fix claim. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48473253379: 'Retrain summary saved to .../retrain_summary.json' and '1 file changed, 1 insertion(+), 1 deletion(-)' after git add of the three models/ dirs - so the retrain ran and committed. Magnitude is one file, consistent with the summary JSON rather than new weights; the workflow's own 'No model changes' guard was not taken, and that distinction is recorded rather than rounded up."
   },
   {
    "slug": "ml-feedback-loop",
@@ -18878,7 +18878,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "PROVISIONAL_GREEN",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
@@ -18893,7 +18893,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10T01:25Z",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "id": 48413935763,
     "conclusion": null,
@@ -18910,7 +18910,7 @@
     "avg_minutes_per_run": 4.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED predates the sampled window: the last three runs (48443167252, 48434517429, 48430044752) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim."
+   "verdict_note": "RED predates the sampled window: the last three runs (48443167252, 48434517429, 48430044752) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48529507276: the deploy evidence was two steps past the earlier search window - 'Deployed 67 files to torontoevent.net in 50.6s', 'Deployed 67 files to findtorontoevents.ca (50webs)', then 'torontoevent.net main: 200' and 'findtorontoevents.ca main: 200'. Note the echoed script text contains a '::warning::GoDaddy FTP credentials not set' string that is NOT runtime output - the same run deployed 67 files."
   },
   {
    "slug": "torontoevent-goldmine-tracker",

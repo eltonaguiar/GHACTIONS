@@ -31,10 +31,10 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 401,
+  "GREEN_VERIFIED": 403,
   "BY_DESIGN": 48,
-  "PROVISIONAL_GREEN": 5,
   "SILENT_FAILURE": 4,
+  "PROVISIONAL_GREEN": 3,
   "COST_DEFECT": 1,
   "NEVER_RAN": 1
  },
@@ -10602,15 +10602,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-10T01:25Z",
+   "reviewed_at": "2026-12-10",
    "shard": 0,
    "slug": "ml-battleground-retrain",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "RED was run 48284618928 (2026-12-09T10:46); the workflow has since run successfully at 48308791351 (2026-12-09T13:07). Recovery is NOT reviewed - no log of 48308791351 was read - so this is PROVISIONAL_GREEN, not a fix claim.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "RED was run 48284618928 (2026-12-09T10:46); the workflow has since run successfully at 48308791351 (2026-12-09T13:07). Recovery is NOT reviewed - no log of 48308791351 was read - so this is PROVISIONAL_GREEN, not a fix claim. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48473253379: 'Retrain summary saved to .../retrain_summary.json' and '1 file changed, 1 insertion(+), 1 deletion(-)' after git add of the three models/ dirs - so the retrain ran and committed. Magnitude is one file, consistent with the summary JSON rather than new weights; the workflow's own 'No model changes' guard was not taken, and that distinction is recorded rather than rounded up.",
    "workflow_state": "active"
   },
   {
@@ -17622,15 +17622,15 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-10T01:25Z",
+   "reviewed_at": "2026-12-10",
    "shard": 5,
    "slug": "torontoevent-deploy-riseoftheclaw",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "RED predates the sampled window: the last three runs (48443167252, 48434517429, 48430044752) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "RED predates the sampled window: the last three runs (48443167252, 48434517429, 48430044752) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48529507276: the deploy evidence was two steps past the earlier search window - 'Deployed 67 files to torontoevent.net in 50.6s', 'Deployed 67 files to findtorontoevents.ca (50webs)', then 'torontoevent.net main: 200' and 'findtorontoevents.ca main: 200'. Note the echoed script text contains a '::warning::GoDaddy FTP credentials not set' string that is NOT runtime output - the same run deployed 67 files.",
    "workflow_state": "active"
   },
   {
