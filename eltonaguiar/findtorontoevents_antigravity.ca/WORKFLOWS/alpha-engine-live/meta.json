@@ -79,5 +79,13 @@
  ],
  "verdict": "SILENT_FAILURE",
  "verdict_note": "Two modules degrade silently on EVERY run while the workflow reads green: sports_edge_finder gets MySQL 1045 for 'ejaguiar1_sportsbet'@'<rotating runner IP>' and then scans an empty dict ('No odds rows from DB; edges empty.'), and pm_sync got HTTP 406 (FIXED in #1918: Gamma requires Accept-Encoding: gzip for limit>50; verified live 100 events / 44 signals). Identical in 3/3 recent runs (48472928005 04:34Z, 02:35Z, 00:52Z). Server-side grant issue, tracked in #1917; deliberately not converted to a hard failure until the grant exists.",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "output_chain": {
+  "writes": "alpha_engine/data/active_picks.json",
+  "on_main": true,
+  "non_writer_readers": 333,
+  "state": "partial-api",
+  "note": "Measured 2026-12-10: the workflow commits alpha_engine/data/ (git add alpha_engine/data/) and 333 files on main reference alpha_engine/data/active_picks.json, including audit-dashboard.yml, so the link to the page is intact. State is partial-api because the content is degraded upstream, not the delivery: sports_edge_finder authenticates against 'ejaguiar1_sportsbet' from a rotating runner IP and gets MySQL 1045, then scans an empty dict, so the sports edges are absent from a file that is delivered correctly; pm_sync returned HTTP 406 (fixed in #1918 - Gamma requires Accept-Encoding). The file reaches the reader; the rows inside it are incomplete.",
+  "measured_utc": "2026-12-10T07:20Z"
+ }
 }
