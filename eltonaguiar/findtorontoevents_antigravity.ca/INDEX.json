@@ -10,15 +10,14 @@
   "main": 43
  },
  "verdicts": {
-  "BY_DESIGN": 57,
+  "COST_DEFECT": 2,
+  "BY_DESIGN": 56,
   "GREEN_VERIFIED": 399,
   "SILENT_FAILURE": 2,
-  "COST_DEFECT": 1,
   "NEVER_RAN": 1
  },
  "final_states": {
-  "COST_ONLY": 1,
-  "ACTIVE_WORK": 74,
+  "ACTIVE_WORK": 75,
   "STABLE": 347,
   "ONE_OFF_ARCHIVE": 35,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -56,7 +55,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "BY_DESIGN",
+   "verdict": "COST_DEFECT",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -78,9 +77,9 @@
     "at": "2026-12-09T12:24:07Z",
     "branch": "main"
    },
-   "final_state": "COST_ONLY",
+   "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "avg 122.2 min/run over 6 runs (733.0 min total) is a cost defect, not a failure (verdict=BY_DESIGN, last conclusion=None)",
+   "feature_disabled_note": "last_completed_run conclusion=None (verdict=COST_DEFECT); not STABLE",
    "cost": {
     "minutes": 733.0,
     "runs": 6,
@@ -88,7 +87,7 @@
     "avg_minutes_per_run": 122.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "green but 122.2 min/run over 6 runs (733 min, 0.0% fail)"
+   "verdict_note": "green but 122.2 min/run over 6 runs (733 min, 0.0% fail)\n\n2026-12-10T15:26:47Z RECLASSIFIED -> COST_DEFECT with measurements. cron '5 12 * * 1-5' (weekdays). Four successful runs measured: 121.7, 121.5, 122.6, 121.4 min -> median 121.6, mean 121.8; a FAILING run cost 126.5 min, so failure does not reduce the spend. That is ~10.2 runner-hours/week (~44/month) for an artifact with NO consumer: 0 references to REAL_CHALLENGE_RESULTS or REAL_CHALLENGE_FINAL on /audit, /audit2 or /audit3 (HTTP probe of all three), and the independent Q6 client-side scan in updates/2026-12-10-q6-client-side-consumers.md lists REAL_CHALLENGE_RESULTS.json as a genuine orphan after it removed 78 false positives - two different methods, same answer. The same script (python real_2hour_challenge.py) is ALSO run by real_2hour_challenge.yml, which is dispatch-only and last succeeded 2026-11-26, so the duplicate costs nothing; the daily cron is the whole cost. Recommendation: retire the weekday cron (or wire the artifact into a page). Not disabled here because the output may be read by a human and that is an owner call, but the cost is 2 runner-hours per weekday with no machine reader."
   },
   {
    "slug": "_dynamic-runner-template",
