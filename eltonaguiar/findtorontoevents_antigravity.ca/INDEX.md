@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 458 workflows | 9 shards
 
-Verdicts: BY_DESIGN=39, COST_DEFECT=1, GREEN_VERIFIED=392, MASKED=4, NEVER_RAN=7, PROVISIONAL_GREEN=1, RED=7, SILENT_FAILURE=7
+Verdicts: BY_DESIGN=39, COST_DEFECT=1, GREEN_VERIFIED=392, MASKED=4, NEVER_RAN=7, PROVISIONAL_GREEN=1, RED=8, SILENT_FAILURE=6
 
 Final states: ACTIVE_WORK=86, COST_ONLY=1, ONE_OFF_ARCHIVE=37, STABLE=334 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -19,13 +19,13 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
+| RED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48406731372 | ACTIVE_WORK | - | - |
 | RED | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | 48412095589 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | RED | Q3 | schedule | `hc-parity` | 6 | 6 | 4 | 48276057930 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | RED | Q4 | schedule | `ml-battleground-retrain` | 0 | 16 | 0 | 48308791351 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | RED | Q2 | schedule | `obi-snapshot` | 2 | 277 | 0 | 48412215685 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | RED | Q4 | schedule | `sign-coherence-gate` | 0 | 20 | 0 | 48230629190 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | RED | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 48413935763 | ACTIVE_WORK | - | hermes-deepseek-flash |
-| SILENT_FAILURE | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48406731372 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `blacklist-reconciler` | 1 | 17 | 0 | 48228893278 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `claude-gainer-tracker` | 4 | 155 | 0 | 48395352665 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48285387294 | ACTIVE_WORK | - | - |
