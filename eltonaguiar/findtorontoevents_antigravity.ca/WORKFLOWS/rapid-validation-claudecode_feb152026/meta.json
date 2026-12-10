@@ -1,73 +1,36 @@
 {
  "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.1,
-  "failure_pct": 0.0,
-  "minutes": 57.0,
-  "runs": 50,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
+ "claimed_by": "hermes-deepseek-flash",
  "crons": 1,
  "event_type": "schedule",
  "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/rapid-validation-claudecode_feb152026/logs/",
-   "run_id": 48152846102
-  },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/rapid-validation-claudecode_feb152026/jobs_48152846102.json",
-   "run_id": 48152846102
-  },
   "workflow_yml": {
-   "sha256": "2a25ebe7a9c672d26a7a08f25084a7ad5b071925076486c89f792ed1e11a579b",
-   "bytes": 4466,
-   "git_blob_sha": "bebcb02d30a1225851deb88bebd5a5457ff4938e",
-   "captured_at": "2026-12-09T16:06:12Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+   "bytes": 4277,
+   "captured_at": "2026-12-10T01:32:00Z",
+   "sha256": "239c11464bbef55543f7d1dd1daf9f52de909a323f3fbb0110d1219089edde05",
+   "source": "origin/main (captured by hand; gh-spawn blocked on this host)"
   }
  },
  "file": "rapid-validation-CLAUDECODE_Feb152026.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48397206772,
+  "at": "2026-12-10T00:47:47Z",
+  "branch": "main",
   "conclusion": "success",
-  "at": "2026-12-09T20:24:40Z",
-  "branch": "main"
+  "id": 48442889483
  },
  "path": ".github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml",
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10T01:32Z",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 0,
- "slug": "rapid-validation-claudecode_feb152026",
+ "slug": "rapid-validation-CLAUDECODE_Feb152026",
  "triggers": [
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 8,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.59,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 50 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 50,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.1,
-  "flags": [],
-  "findings": []
- }
+ "verdict": "PROVISIONAL_GREEN",
+ "verdict_note": "This was a DARK workflow: 1,207 runs total and no corpus row until 2026-12-10, so every review on this page was blind to it. Cron is '19 */4 * * *' (6/day) although the file's own header comment says 'Auto-run every 15 minutes' - the comment is stale, the cron is not 15-minute. Last three runs (48442889483 00:47, 48397206772 20:24, 48349179428 16:27) all concluded success, so this is PROVISIONAL_GREEN: the run conclusion is all that is known, no log was read."
 }

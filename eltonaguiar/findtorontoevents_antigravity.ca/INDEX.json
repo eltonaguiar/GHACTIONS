@@ -4,7 +4,7 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "derived_from": "WORKFLOWS/*/meta.json",
  "counts": {
-  "scheduled": 338,
+  "scheduled": 339,
   "dispatch": 48,
   "residue": 30,
   "main": 42
@@ -12,28 +12,28 @@
  "verdicts": {
   "BY_DESIGN": 39,
   "NEVER_RAN": 7,
-  "GREEN_VERIFIED": 393,
+  "GREEN_VERIFIED": 392,
   "COST_DEFECT": 1,
-  "PROVISIONAL_GREEN": 7,
+  "PROVISIONAL_GREEN": 9,
   "SILENT_FAILURE": 6,
   "MASKED": 4,
   "RED": 1
  },
  "final_states": {
   "COST_ONLY": 1,
-  "ACTIVE_WORK": 84,
-  "STABLE": 335,
+  "ACTIVE_WORK": 86,
+  "STABLE": 334,
   "ONE_OFF_ARCHIVE": 38
  },
  "quadrants": {
-  "Q4": 223,
+  "Q4": 224,
   "Q?": 131,
   "Q2": 88,
   "Q3": 15,
   "Q1": 1
  },
  "event_types": {
-  "schedule": 346,
+  "schedule": 347,
   "workflow_call": 3,
   "workflow_dispatch": 56,
   "pull_request": 24,
@@ -42,9 +42,9 @@
   "workflow_run": 4
  },
  "cost_totals": {
-  "minutes": 156398.0,
+  "minutes": 156341.0,
   "wasted_minutes": 11686.0,
-  "workflows_with_cost": 378
+  "workflows_with_cost": 377
  },
  "workflows": [
   {
@@ -15302,7 +15302,7 @@
    "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md"
   },
   {
-   "slug": "rapid-validation-claudecode_feb152026",
+   "slug": "rapid-validation-CLAUDECODE_Feb152026",
    "file": "rapid-validation-CLAUDECODE_Feb152026.yml",
    "path": ".github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml",
    "category": "scheduled",
@@ -15312,39 +15312,24 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
-   "claimed_by": null,
-   "workflow_state": "active",
+   "verdict": "PROVISIONAL_GREEN",
+   "claimed_by": "hermes-deepseek-flash",
+   "workflow_state": "unknown",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
-   "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 50 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 50,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.1,
-    "flags": [],
-    "findings": []
-   },
-   "reviewed_at": "2026-12-09",
+   "priority": null,
+   "reviewed_at": "2026-12-10T01:32Z",
    "last_completed_run": {
-    "id": 48397206772,
+    "at": "2026-12-10T00:47:47Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-09T20:24:40Z",
-    "branch": "main"
+    "id": 48442889483
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48397206772,
-   "feature_disabled_note": "",
-   "cost": {
-    "minutes": 57.0,
-    "runs": 50,
-    "failure_pct": 0.0,
-    "avg_minutes_per_run": 1.1,
-    "wasted_minutes": 0.0
-   },
-   "verdict_note": "parallel review: recent runs success"
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "workflow_state=unknown; cannot be STABLE while inactive/unmeasured",
+   "cost": null,
+   "verdict_note": "This was a DARK workflow: 1,207 runs total and no corpus row until 2026-12-10, so every review on this page was blind to it. Cron is '19 */4 * * *' (6/day) although the file's own header comment says 'Auto-run every 15 minutes' - the comment is stale, the cron is not 15-minute. Last three runs (48442889483 00:47, 48397206772 20:24, 48349179428 16:27) all concluded success, so this is PROVISIONAL_GREEN: the run conclusion is all that is known, no log was read."
   },
   {
    "slug": "real_2hour_challenge",
@@ -20447,6 +20432,36 @@
     "wasted_minutes": 4.0
    },
    "verdict_note": "Hosted ubuntu runner has no WSL; skip path is intentional by design"
+  },
+  {
+   "slug": "zero-job-run-guard",
+   "file": "zero-job-run-guard.yml",
+   "path": ".github/workflows/zero-job-run-guard.yml",
+   "category": "scheduled",
+   "shard": 0,
+   "triggers": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": 1,
+   "verdict": "PROVISIONAL_GREEN",
+   "claimed_by": "hermes-deepseek-flash",
+   "workflow_state": "unknown",
+   "event_type": "schedule",
+   "priority_quadrant": "Q4",
+   "priority": null,
+   "reviewed_at": "2026-12-10T01:32Z",
+   "last_completed_run": {
+    "at": "2026-12-10T01:30:17Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48448867766
+   },
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "workflow_state=unknown; cannot be STABLE while inactive/unmeasured",
+   "cost": null,
+   "verdict_note": "Added 2026-12-10 to catch the class that killed three workflows (a file that cannot be parsed still creates a run, executes nothing, and has no log). Dispatch run 48448867766 succeeded on every step: self-test printed 'self-test OK: zero-job failure flagged, ordinary failure not, cap honoured', then 'scanned 300 runs; looked up jobs for 13 failures; zero-job runs: 0', and the findings artifact uploaded (204 B). Real side effect, no masked step."
   }
  ]
 }
