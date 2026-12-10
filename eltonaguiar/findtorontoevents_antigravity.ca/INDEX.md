@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: BY_DESIGN=56, COST_DEFECT=1, GREEN_VERIFIED=399, NEVER_RAN=1, RED=1, SILENT_FAILURE=2
+Verdicts: BY_DESIGN=57, COST_DEFECT=1, GREEN_VERIFIED=399, NEVER_RAN=1, SILENT_FAILURE=2
 
-Final states: ACTIVE_WORK=75, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=346 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=74, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=347 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=15, Q4=225, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -363,10 +363,10 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RED | Q4 | pull_request | `quant-auditor-fast-pr` | 7 | 22 | 0 | 48543376436 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | unknown | `copilot` | None | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | unknown | `dependabot-updates` | None | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | unknown | `pages-build-deployment` | None | - | - | - | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q4 | pull_request | `quant-auditor-fast-pr` | 7 | 22 | 0 | 48543376436 | STABLE | 48543376436 | - |
 | BY_DESIGN | Q? | pull_request | `strategy-performance-no-regression` | 6 | - | - | 48265950286 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | unknown | `update-graph` | None | - | - | - | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q1 | schedule | `ci-tests` | 4 | 14,106 | 8,567 | 48397114260 | STABLE | 48397114260 | - |

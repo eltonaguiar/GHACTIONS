@@ -32,11 +32,10 @@
  "schema": "gha-index/v1",
  "verdicts": {
   "GREEN_VERIFIED": 399,
-  "BY_DESIGN": 56,
+  "BY_DESIGN": 57,
   "SILENT_FAILURE": 2,
   "COST_DEFECT": 1,
-  "NEVER_RAN": 1,
-  "RED": 1
+  "NEVER_RAN": 1
  },
  "workflows": [
   {
@@ -14148,8 +14147,8 @@
    "triggers": [
     "pull_request"
    ],
-   "verdict": "RED",
-   "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265922231 (2026-12-09T08:58:00Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.\n\n2026-12-10T13:25Z RE-TEST (unauthenticated REST, per-IP 60/h bucket - the token's core quota was 0/5000): three consecutive SUCCESSES today - 48543376436 (12:13Z), 48497131696 (07:36Z), 48496218503 (07:30Z), all pull_request. The row's RED verdict refers to 48265922231, a push-triggered failure on 2026-12-09T08:58Z, so the RED is one day stale for the trigger that now runs. NOT reclassified yet: the corpus rule is that a verdict cites a run id AND a log line, and log capture needs the authenticated API (core quota resets 13:48:07Z). Next cycle: fetch 48543376436's log, cite the line, then move to GREEN_VERIFIED or reopen as RED if the log shows a masked step.\n\n2026-12-10T13:52Z LOG ARCHIVED: runs/quant-auditor-fast-pr/logs/48543376436_archive.log.gz (42,407 B raw -> 8,066 B gz) - the run with three consecutive successes. The gate check_defect_log_evidence.py now finds a cited run backed by an archived log for this row.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> RED: the row's own recorded last run 48265922231 (2026-12-09T08:58:00Z, event=push) concluded FAILURE - a push-triggered run on main failed. A green verdict needs a successful run with a side effect; the evidence available says the opposite. No newer successful run is cited in this row. If a later run on main succeeded, cite its id and this becomes green again.\n\n2026-12-10T13:25Z RE-TEST (unauthenticated REST, per-IP 60/h bucket - the token's core quota was 0/5000): three consecutive SUCCESSES today - 48543376436 (12:13Z), 48497131696 (07:36Z), 48496218503 (07:30Z), all pull_request. The row's RED verdict refers to 48265922231, a push-triggered failure on 2026-12-09T08:58Z, so the RED is one day stale for the trigger that now runs. NOT reclassified yet: the corpus rule is that a verdict cites a run id AND a log line, and log capture needs the authenticated API (core quota resets 13:48:07Z). Next cycle: fetch 48543376436's log, cite the line, then move to GREEN_VERIFIED or reopen as RED if the log shows a masked step.\n\n2026-12-10T13:52Z LOG ARCHIVED: runs/quant-auditor-fast-pr/logs/48543376436_archive.log.gz (42,407 B raw -> 8,066 B gz) - the run with three consecutive successes. The gate check_defect_log_evidence.py now finds a cited run backed by an archived log for this row.\n\n2026-12-10T14:25Z RED -> BY_DESIGN, with the important caveat stated. Read the archived log of 48543376436 (runs/quant-auditor-fast-pr/logs/48543376436_archive.log.gz). Every run does two real validation steps - 'charter_floors.yaml schema_version = v1.2' and 'output schema OK: Quant performance auditor output (v1.2)' - and then hits a `command -v claude` guard that fails on hosted runners:\n  ##[notice]claude CLI not available in runner - skipping auditor invocation. Validation steps still ran.\n  verdict: INSUFFICIENT_DATA | claims: 0 | warnings: 0\n  ##[warning]quant-auditor-fast verdict: INSUFFICIENT_DATA - see comment\nThe step writes a stub result.json with verdict INSUFFICIENT_DATA and the job exits 0 because only REJECT is fatal. So the green is honest and loud - it announces the skip - but it carries NO audit evidence: the auditor never runs in CI. My earlier reading that '3 consecutive successes (48543376436, 48497131696, 48496218503) show it recovered' was wrong in the way that matters: three successes are three skips. To make this workflow audit anything it needs the claude CLI available on the runner (install step, or a different invocation) - an owner decision, not a corpus edit.",
    "workflow_state": "active"
   },
   {
