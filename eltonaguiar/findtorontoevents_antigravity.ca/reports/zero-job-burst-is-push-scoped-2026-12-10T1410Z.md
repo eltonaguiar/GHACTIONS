@@ -1,3 +1,9 @@
+> **CORRECTION 2026-12-10T14:15Z:** the "4 bare push triggers" table below is WRONG. Corrected analysis: **0** active
+> workflows have a bare push trigger; `ops-log-audit` is branch-scoped (`branches: [ops/log-audit]`) and `deploy-pages` is
+> only present as `.disabled`. The paths-filter optimisation proposed here is WITHDRAWN - none is needed. The trigger-scoped
+> finding (192/227 push vs 0/32 scheduled) is unaffected: it comes from run objects, not YAML parsing. See
+> `correction-zero-bare-push-triggers-2026-12-10T1415Z.md`.
+
 # The zero-job burst is a `push` phenomenon: 192 of 227 push runs, 0 of 32 scheduled
 
 **Measured 2026-12-10T14:10Z.** This resolves the open question left by the 355-workflow burst: the zero-job class is
