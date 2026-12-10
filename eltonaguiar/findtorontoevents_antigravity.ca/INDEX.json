@@ -19001,7 +19001,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "in-parent batch review || 2026-12-10 MASKING FOUND IN CODE, FIX MERGED, AWAITING A RUN (#1997, merged f6e3a381): the workflow carried continue-on-error: true on BOTH the deploy and the trigger step, every curl -T ended in '|| true', the deploy block ended with an unconditional 'echo \" Files deployed to torontoevent.net\"', the trigger step ended in '|| echo \"$RESP\"', the literal endpoint key was printed twice per run (script echo + Summary step), the parser did json.load(sys.stdin) then print(sys.stdin.read()) so its diagnostic was always empty, and the status check printed 'last_updated: Never' while exiting 0. All removed: uploads now count failures and exit 1, ok:false or non-JSON exits 1, 'last_updated: Never' exits 1 with ::error, and the key comes from the RAPID_VALIDATION_KEY secret. Six embedded-program cases were verified pre-merge. The verdict is NOT yet changed because the post-merge dispatch could not run - the GitHub API quota hit 403 (rate limit exceeded) on the same minute, so no run exists to cite. Next run (hourly at :57) decides: SILENT_FAILURE if it goes green while printing 'Status: FAILED' or 'Last updated: Never', RED if it now fails honestly."
   },
   {
    "slug": "torontoevent-spike-scanner",

@@ -1,6 +1,6 @@
 {
  "schema": "gha-validated-fixes/v1",
- "generated_at": "2026-12-10T11:24:10Z",
+ "generated_at": "2026-12-10T11:37:25Z",
  "generated_by": "hermes audit loop",
  "purpose": "the corpus reported 'Failure reproduced / validated fix: 0 recorded'. These are fixes with a real validation run and a cited log line -- the two things that class requires. Nothing here is a stub.",
  "entries": [
@@ -278,11 +278,24 @@
     "[utils] INFO: POST ingest_regime: OK - {'ok': True, 'regime': 'bull', 'composite': 68, 'hurst': 0.5894, 'hurst_regime': 'trending'}"
    ],
    "date": "2026-12-10"
+  },
+  {
+   "workflow": "torontoevent-rapid-validation",
+   "slug": "torontoevent-rapid-validation",
+   "verdict": "PENDING_VALIDATION",
+   "defect": "continue-on-error: true on the deploy and trigger steps, every curl -T ending in '|| true', an unconditional 'Files deployed to torontoevent.net', a '|| echo \"$RESP\"' tail on the trigger, the literal endpoint key printed twice per run, a parser whose except branch read an already-consumed stdin, and a status check that printed 'last_updated: Never' and exited 0.",
+   "fix": [
+    "#1997 upload failures counted and exit 1; ok:false or non-JSON exits 1; 'Never' exits 1 with ::error; key moved to the RAPID_VALIDATION_KEY secret and dropped from the Summary; parser reads stdin once; comments corrected to the cron"
+   ],
+   "validation_run": "",
+   "validation": "NOT YET VALIDATED: the post-merge workflow_dispatch failed with 'HTTP 403: API rate limit exceeded' in the same minute the merge landed, so no run exists to cite. Six embedded-program cases were verified locally before merge (trigger ok:false/garbage -> rc 1; status Never/garbage -> rc 1). Success condition for the next run: either 'Status: SUCCESS' with a real 'Last updated:' timestamp, or a red run naming its reason.",
+   "cited_log_line": [],
+   "date": "2026-12-10"
   }
  ],
  "summary": {
   "validated": 14,
-  "pending": 2,
+  "pending": 3,
   "reviewed_no_fix": 1
  }
 }
