@@ -3,13 +3,13 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: BY_DESIGN=56, COST_DEFECT=2, GREEN_VERIFIED=399, NEVER_RAN=1, SILENT_FAILURE=2
+Verdicts: BY_DESIGN=56, COST_DEFECT=1, GREEN_VERIFIED=400, NEVER_RAN=1, SILENT_FAILURE=2
 
 Final states: ACTIVE_WORK=75, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=347 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
-Quadrants: Q1=1, Q2=88, Q3=15, Q4=225, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
+Quadrants: Q1=1, Q2=88, Q3=14, Q4=225, Q?=132 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
-Events: schedule=347, workflow_dispatch=56, pull_request=24, unknown=15, push=11, workflow_run=4, workflow_call=3
+Events: schedule=346, workflow_dispatch=56, pull_request=24, unknown=15, push=11, workflow_run=4, workflow_call=3, None=1
 
 Cost (usage export): **156,341 minutes**, **11,686 wasted on failures**, 377 workflows with cost data.
 
@@ -21,7 +21,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 |---|---|---|---|---|---|---|---|---|---|---|
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48398458121 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48401342749 | ACTIVE_WORK | - | - |
-| COST_DEFECT | Q3 | schedule | `audit-dashboard` | 7 | 5,649 | 1,540 | 48396214860 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | COST_DEFECT | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48301182003 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | schedule | `ai-tournament-pipeline` | 5 | - | - | 48101686557 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
@@ -31,6 +30,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q4 | schedule | `discord_status` | 7 | 191 | 0 | 48199479468 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |
 | BY_DESIGN | Q2 | schedule | `tv-paper-tpsl-watchdog` | 2 | 701 | 0 | 48407454296 | STABLE | 48407454296 | - |
+| GREEN_VERIFIED | Q? | ? | `audit-dashboard` | 7 | 5,649 | 1,540 | 48128876395 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48545110198 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `qa-market-validation` | 2 | 2,177 | 242 | 48406197985 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `copy-trader-intelligence` | 0 | 6,750 | 144 | 48403532100 | ACTIVE_WORK | - | - |

@@ -19,6 +19,13 @@ concurrency:
   group: mutations
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
+# Least privilege (2026-12-10): this workflow inherited the repository write-all default. It commits
+# results and needs nothing else; the Q3 write-all-default rule flagged it as P1.
+# jobs already declare contents: write; only the reusable-call job inherits, and it needs read.
+
 jobs:
   mutate:
     runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
@@ -34,6 +41,7 @@ jobs:
         with:
           update-environment: true
           python-version: "3.11"
+          cache: 'pip'
 
       - name: Install dependencies
         run: pip install numpy
@@ -53,7 +61,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add alpha_engine/data/massive_mutation_results.json
           git diff --cached --quiet || git commit -m "Overnight mutation results $(date -u +%Y-%m-%d) [skip ci]"
-          git pull --rebase origin main
           bash .github/scripts/safe_push.sh
 
 

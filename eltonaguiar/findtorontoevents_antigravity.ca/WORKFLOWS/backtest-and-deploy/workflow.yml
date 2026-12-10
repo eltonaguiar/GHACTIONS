@@ -30,6 +30,20 @@ on:
 
 # issue #141: serialize auto-commit workflows so concurrent runs cannot race
 # each other into the main branch and produce conflict markers in data files.
+
+# Python import path for every step in this workflow.
+# `python <subdir>/script.py` puts ONLY that subdir on sys.path, so a top-level
+# `import transaction_costs` (the module lives in alpha_engine/) raised
+# ModuleNotFoundError, live_scanner caught it, and each run silently fell back to
+# the 0.7% default cost model while still reporting success -- 50 such swallowed
+# failures across the four deploy workflows (tracker module_not_found findings,
+# 2026-12-08). Publishing the repo root and alpha_engine here fixes it for the
+# whole job instead of per-script sys.path patching.
+env:
+  PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/alpha_engine
+permissions:
+  contents: read
+
 concurrency:
   group: auto-commit-main-${{ github.workflow }}
   cancel-in-progress: false
@@ -57,6 +71,7 @@ jobs:
         with:
           update-environment: true
           python-version: '3.11'
+          cache: 'pip'
 
       - name: Install dependencies
         run: |
@@ -123,8 +138,23 @@ jobs:
           REMOTE_BASE = os.environ.get("FTP_REMOTE_BASE", "")
 
           print(f" Connecting to {host}...")
-          ftp = ftplib.FTP(host)
-          ftp.login(user, pwd)
+          import time
+          # 2026-12-10: a stalled shared host used to fail the whole deploy on the first attempt.
+          # torontoevent.net connected fine from the same runners minutes apart - the difference
+          # between the workflows that survive and the ones that fail is retry.
+          ftp = None
+          for _attempt in range(1, 4):
+              try:
+                  ftp = ftplib.FTP(host, timeout=30)
+                  ftp.login(user, pwd)
+                  break
+              except Exception as _e:
+                  print(f"connect attempt {_attempt}/3 failed: {_e}")
+                  ftp = None
+                  if _attempt == 3:
+                      raise
+                  time.sleep(10)
+
           print(" Connected")
 
           def ensure_dir(ftp, remote_dir):
@@ -218,7 +248,7 @@ jobs:
           FTP_PASS: ${{ secrets.FTPGODADDYPASS }}
         run: |
           python - <<'PYEOF'
-          import ftplib, os
+          import ftplib, os, time
           from pathlib import Path
 
           host = os.environ.get("FTP_HOST", "")
@@ -232,8 +262,23 @@ jobs:
               print("No updates/index.html, skipping")
               exit(0)
 
-          ftp = ftplib.FTP(host)
-          ftp.login(user, pwd)
+          import time
+          # 2026-12-10: a stalled shared host used to fail the whole deploy on the first attempt.
+          # torontoevent.net connected fine from the same runners minutes apart - the difference
+          # between the workflows that survive and the ones that fail is retry.
+          ftp = None
+          for _attempt in range(1, 4):
+              try:
+                  ftp = ftplib.FTP(host, timeout=30)
+                  ftp.login(user, pwd)
+                  break
+              except Exception as _e:
+                  print(f"connect attempt {_attempt}/3 failed: {_e}")
+                  ftp = None
+                  if _attempt == 3:
+                      raise
+                  time.sleep(10)
+
 
           remote_dir = "updates"
           ftp.cwd("/")

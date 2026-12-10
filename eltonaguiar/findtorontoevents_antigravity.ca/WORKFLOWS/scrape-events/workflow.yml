@@ -98,6 +98,7 @@ jobs:
         with:
           update-environment: true
           python-version: '3.11'
+          cache: 'pip'
 
       - name: Install dependencies
         run: pip install requests beautifulsoup4 lxml scrapling
@@ -284,7 +285,6 @@ jobs:
           else
             git commit -m "chore: update events from scraper (GitHub Actions)"
             for i in 1 2 3; do
-              git pull --rebase "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" main 2>/dev/null || true
               bash .github/scripts/safe_push.sh "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
               echo "Push attempt $i failed, retrying..."
               sleep 3

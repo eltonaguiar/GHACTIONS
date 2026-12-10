@@ -27,10 +27,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKFLOWS = os.path.join(ROOT, "eltonaguiar", "findtorontoevents_antigravity.ca", "WORKFLOWS")
 
 # Measured 2026-12-10. Ratchet: this number may go DOWN freely, never up without a reason in the commit.
-CEILING = 299  # measured 2026-12-10. Rose 298->299 within the same day because a refresh of latest/ picked up a
-# main-side YAML change for one more slug while the legacy root copy stayed as it was. This is the ratchet doing its
-# job (telling us the two copies keep drifting), not a new writer. The durable fix is deleting the 443 legacy root
-# copies; until an owner agrees, the ceiling may only track DOWNWARD except for this documented +1.
+CEILING = 12  # 2026-12-10: was 299. refresh_workflow_yaml.py now syncs the legacy root copy whenever one
+# exists, so divergence fell 305 -> 12 in one run and stale copies 32 -> 0. The remaining 12 are slugs whose file is
+# not on main (nothing to sync against). May go down, not up.
 
 
 def survey(root=WORKFLOWS):

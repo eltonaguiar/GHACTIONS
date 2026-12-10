@@ -134,6 +134,7 @@ def main():
                   f"origin; re-run without the override to check against a fresh clone")
         same = stale = missing = 0
         refreshed = []
+        synced_roots = []
         wdir = os.path.join(a.root, WORKFLOWS)
         for slug in sorted(os.listdir(wdir)):
             mp = os.path.join(wdir, slug, "meta.json")
@@ -153,6 +154,16 @@ def main():
                           f"is not on main - a green row for a workflow that cannot run")
                 continue
             new = open(candidate, "rb").read()
+            # 2026-12-10: keep the legacy root copy in step when one exists. Only latest/ was ever
+            # rewritten, so every main-side change silently widened root/latest divergence
+            # (298 -> 299 -> 305 inside one day) and the duplicates ratchet had to be re-baselined
+            # every cycle - a ratchet that must be bumped is reporting the copies exist, not that
+            # anyone wrote one. Readers prefer latest/; this keeps the leftovers honest.
+            root_yp = os.path.join(wdir, slug, "workflow.yml")
+            if a.write and os.path.exists(root_yp):
+                if open(root_yp, "rb").read() != new:
+                    open(root_yp, "wb").write(new)
+                    synced_roots.append(slug)
             old = open(yp, "rb").read() if os.path.exists(yp) else b""
             if old == new:
                 same += 1

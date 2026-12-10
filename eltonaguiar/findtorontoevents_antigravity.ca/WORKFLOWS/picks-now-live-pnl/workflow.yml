@@ -9,7 +9,7 @@ name: Picks-Now Live PnL (hourly)
 
 on:
   schedule:
-    - cron: "24 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -33,6 +33,7 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.11"
+          cache: 'pip'
 
       - name: Install dependencies
         run: |

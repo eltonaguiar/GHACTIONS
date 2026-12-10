@@ -44,7 +44,7 @@ on:
         options: ["true", "false"]
   schedule:
     # Daily 05:41 UTC. Off the hour to avoid the cron storm at :00.
-    - cron: "41 5 * * *"
+    - cron: "3 5 * * *"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -82,6 +82,13 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Cache pip wheels
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-${{ hashFiles('**/requirements*.txt') }}-wheel-v1
+          restore-keys: |
+            pip-${{ runner.os }}-
       - name: Install deps
         run: pip install pymysql
 

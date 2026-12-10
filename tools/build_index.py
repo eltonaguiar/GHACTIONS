@@ -157,7 +157,8 @@ def main():
         "counts": dict(Counter(r["category"] for r in rows)),
         "verdicts": dict(Counter(r["verdict"] for r in rows)),
         "final_states": dict(Counter(r["final_state"] for r in rows)),
-        "quadrants": dict(Counter(r["priority_quadrant"] for r in rows)),
+        "quadrants": dict(Counter((r["priority_quadrant"] or "Q?") for r in rows)),  # None -> "Q?": a null quadrant is unmeasured, not a sortable label
+        # (line 186 crashed with TypeError comparing None with str, so the index could not be rebuilt at all)
         "event_types": dict(Counter(r["event_type"] for r in rows)),
         "cost_totals": {
             "minutes": round(sum((r["cost"] or {}).get("minutes") or 0 for r in rows), 1),
