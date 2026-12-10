@@ -24,20 +24,20 @@
    "run_id": 48160131098
   },
   "workflow_yml": {
-   "sha256": "bb7d07e9d3d75d58625bdb569f27b4efbffe128a32b9d5efa3f9e50c1b36cd76",
    "bytes": 4390,
-   "git_blob_sha": "7cac58d256071c315df7b797fc8ff46ac163a014",
    "captured_at": "2026-12-10T17:31:47Z",
+   "git_blob_sha": "7cac58d256071c315df7b797fc8ff46ac163a014",
+   "sha256": "bb7d07e9d3d75d58625bdb569f27b4efbffe128a32b9d5efa3f9e50c1b36cd76",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "gha-quality-framework.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-09T18:21:54Z",
+  "at": "2026-12-10T18:23:22Z",
   "branch": "main",
   "conclusion": "success",
-  "id": 48372725131
+  "id": 48615602056
  },
  "last_reviewed_utc": "2026-12-09T12:50:00Z",
  "last_verified_run_id": "48442089579",
@@ -55,6 +55,25 @@
   "on_main": true,
   "state": "none",
   "writes": "GHACTIONS_LIVE/gha_quality.json"
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "missing_on_main": [],
+  "non_writer_readers": 1,
+  "per_path": {
+   "GHACTIONS_LIVE/gha_quality.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "tools/gha_quality_framework.py"
+    ]
+   }
+  },
+  "runs_per_day": 4,
+  "writes": [
+   "GHACTIONS_LIVE/gha_quality.json"
+  ]
  },
  "path": ".github/workflows/gha-quality-framework.yml",
  "priority": {
@@ -79,25 +98,6 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "MASKED was correct when written and went stale ~3h later. Its two claims are now both false: GHACTIONS_LIVE/ is NOT absent from main (gha_quality_baseline.json is 9,709 B there), and the gate DOES fire - run 48442089579 printed '--check (baseline): 0 NEW blocking violation(s) of 52 total'. The note also quoted that very line while concluding the gate cannot fire. Timeline: at 18:21Z run 48372725131 had no baseline; at 23:16Z commit 528fefed758 ('Update DNA picks ... [skip ci]') carried the baseline in incidentally; at 00:42Z run 48442089579 enforced. Caveat worth keeping: nothing in the workflow writes the baseline, so it can be lost again and the gate silently returns to advisory. The 52 baselined findings are mostly Q1 cron stampede (13 workflows share minute :1, 14 share :41). | 2026-12-10 hermes: Was MASKED: the sheet said the baseline was absent so the Q-rule gate could not block. Both halves are fixed - GHACTIONS_LIVE/gha_quality_baseline.json is on main, absence is now '::error ... exit 1', and --check --baseline does 'return 1 if new else 0'. Run 48488098109: '--check (baseline): 0 NEW blocking violation(s) of 8 total', report rewritten and 'no change - nothing to commit'. The 8 findings are a ratchet, not a waiver.",
- "workflow_state": "active",
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "GHACTIONS_LIVE/gha_quality.json"
-  ],
-  "missing_on_main": [],
-  "non_writer_readers": 1,
-  "per_path": {
-   "GHACTIONS_LIVE/gha_quality.json": {
-    "non_writer_readers": 1,
-    "sample": [
-     "tools/gha_quality_framework.py"
-    ]
-   }
-  },
-  "runs_per_day": 4,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict_note": "runs every 6h; six consecutive schedule successes through 2026-12-10T18:23Z (48615602056); prior dispatch successes 48462972980/48465451033",
+ "workflow_state": "active"
 }

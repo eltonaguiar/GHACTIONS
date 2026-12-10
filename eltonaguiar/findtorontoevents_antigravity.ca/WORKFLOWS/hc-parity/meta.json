@@ -34,10 +34,10 @@
  "file": "hc-parity.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-09T09:58:29Z",
-  "branch": "main",
+  "at": "2026-12-09T23:27:25Z",
+  "branch": "fix/hc-parity-class-floor-drift-20261209",
   "conclusion": "success",
-  "id": 48276057930
+  "id": 48430624185
  },
  "last_reviewed_utc": "2026-12-09T12:50:00Z",
  "last_verified_run_id": "48430624185",
@@ -55,6 +55,14 @@
   "on_main": true,
   "state": "none",
   "writes": "tools/data/hc_parity_baseline.json"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "writes": []
  },
  "path": ".github/workflows/hc-parity.yml",
  "priority": {
@@ -80,14 +88,6 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "Promoted from PROVISIONAL_GREEN: latest success logs \"[hc-parity] evaluating 3500 picks... picks=3500 divergent=0 js=0.25s py=0.01s\" and uploads a baseline artifact (253 B) - it did real work, not just a green exit.",
- "workflow_state": "active",
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict_note": "claim held verdict RED for the 2026-12-07 divergence (run 47860290193, picks=3500 divergent=1, exit 1). That defect is fixed: PR #1852 (nine drifted class floors in the python gate mirror) MERGED 2026-12-09T23:42Z, and the fixed code ran green in 48430624185 on the fix branch 15 minutes before the merge. Schedule is weekly (Mon 15:57Z), so the next confirming run is 2026-12-14; GREEN_VERIFIED is carried on the fix-branch run, not on the stale 12-07 red.",
+ "workflow_state": "active"
 }

@@ -8643,10 +8643,10 @@
    },
    "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "at": "2026-12-09T18:21:54Z",
+    "at": "2026-12-10T18:23:22Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 48372725131
+    "id": 48615602056
    },
    "final_state": "STABLE",
    "last_verified_run_id": "48442089579",
@@ -8658,7 +8658,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 38.5
    },
-   "verdict_note": "MASKED was correct when written and went stale ~3h later. Its two claims are now both false: GHACTIONS_LIVE/ is NOT absent from main (gha_quality_baseline.json is 9,709 B there), and the gate DOES fire - run 48442089579 printed '--check (baseline): 0 NEW blocking violation(s) of 52 total'. The note also quoted that very line while concluding the gate cannot fire. Timeline: at 18:21Z run 48372725131 had no baseline; at 23:16Z commit 528fefed758 ('Update DNA picks ... [skip ci]') carried the baseline in incidentally; at 00:42Z run 48442089579 enforced. Caveat worth keeping: nothing in the workflow writes the baseline, so it can be lost again and the gate silently returns to advisory. The 52 baselined findings are mostly Q1 cron stampede (13 workflows share minute :1, 14 share :41). | 2026-12-10 hermes: Was MASKED: the sheet said the baseline was absent so the Q-rule gate could not block. Both halves are fixed - GHACTIONS_LIVE/gha_quality_baseline.json is on main, absence is now '::error ... exit 1', and --check --baseline does 'return 1 if new else 0'. Run 48488098109: '--check (baseline): 0 NEW blocking violation(s) of 8 total', report rewritten and 'no change - nothing to commit'. The 8 findings are a ratchet, not a waiver."
+   "verdict_note": "runs every 6h; six consecutive schedule successes through 2026-12-10T18:23Z (48615602056); prior dispatch successes 48462972980/48465451033"
   },
   {
    "slug": "gha-queue-audit",
@@ -8760,24 +8760,24 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 2.9,
+    "failure_rate": 9.09,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 9.1% < 10.0% and runs 22 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 22,
-    "failure_rate": 9.09,
-    "avg_minutes": 2.9,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "id": 48398146989,
+    "at": "2026-12-10T22:28:25Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-09T20:31:42Z",
-    "branch": "main"
+    "id": 48662713232
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48398146989,
+   "last_verified_run_id": 48662713232,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 64.0,
@@ -8786,7 +8786,7 @@
     "avg_minutes_per_run": 2.9,
     "wasted_minutes": 5.8
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "hourly-ish schedule; all six sampled runs on 2026-12-10 succeeded (latest 48662713232 @22:28Z); gate still reports skipped runs, which is its purpose"
   },
   {
    "slug": "gha-stale-workflows-audit",
@@ -9314,10 +9314,10 @@
    },
    "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "at": "2026-12-09T09:58:29Z",
-    "branch": "main",
+    "at": "2026-12-09T23:27:25Z",
+    "branch": "fix/hc-parity-class-floor-drift-20261209",
     "conclusion": "success",
-    "id": 48276057930
+    "id": 48430624185
    },
    "final_state": "STABLE",
    "last_verified_run_id": "48430624185",
@@ -9329,7 +9329,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 3.6
    },
-   "verdict_note": "Promoted from PROVISIONAL_GREEN: latest success logs \"[hc-parity] evaluating 3500 picks... picks=3500 divergent=0 js=0.25s py=0.01s\" and uploads a baseline artifact (253 B) - it did real work, not just a green exit."
+   "verdict_note": "claim held verdict RED for the 2026-12-07 divergence (run 47860290193, picks=3500 divergent=1, exit 1). That defect is fixed: PR #1852 (nine drifted class floors in the python gate mirror) MERGED 2026-12-09T23:42Z, and the fixed code ran green in 48430624185 on the fix branch 15 minutes before the merge. Schedule is weekly (Mon 15:57Z), so the next confirming run is 2026-12-14; GREEN_VERIFIED is carried on the fix-branch run, not on the stale 12-07 red."
   },
   {
    "slug": "hierarchical-bayes",
@@ -12056,24 +12056,24 @@
    "event_type": "schedule",
    "priority_quadrant": "Q3",
    "priority": {
+    "avg_minutes": 5.0,
+    "failure_rate": 20.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q3",
     "reason": "failure 20.0% >= 10.0% on runs 11 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 11,
-    "failure_rate": 20.0,
-    "avg_minutes": 5.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
-    "at": "2026-12-09T07:00:00Z",
+    "at": "2026-12-10T07:01:46Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 48248370872
+    "id": 48492164860
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48248370872,
+   "last_verified_run_id": 48492164860,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 55.0,
@@ -12082,7 +12082,7 @@
     "avg_minutes_per_run": 5.0,
     "wasted_minutes": 11.0
    },
-   "verdict_note": "Clean run on main (run 48248370872, pushed d6759e7d)"
+   "verdict_note": "daily schedule; 2026-12-10T07:01Z run 48492164860 success (the two 12-09 failures were push runs on fix/* branches, not main)"
   },
   {
    "slug": "monthly-calibrator-refit",
