@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: BY_DESIGN=48, COST_DEFECT=1, GREEN_VERIFIED=401, NEVER_RAN=1, PROVISIONAL_GREEN=5, SILENT_FAILURE=4
+Verdicts: BY_DESIGN=48, COST_DEFECT=1, GREEN_VERIFIED=403, NEVER_RAN=1, PROVISIONAL_GREEN=3, SILENT_FAILURE=4
 
-Final states: ACTIVE_WORK=80, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=341 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=79, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=342 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=15, Q4=225, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -222,6 +222,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `mirror-site` | 5 | 959 | 0 | 48374774562 | STABLE | 48374774562 | - |
 | GREEN_VERIFIED | Q4 | schedule | `missed-opportunity-scan` | 6 | 202 | 0 | 48409264014 | STABLE | 48409264014 | - |
 | GREEN_VERIFIED | Q2 | schedule | `ml-battleground-f` | 1 | 237 | 0 | 48410771412 | STABLE | 48410771412 | - |
+| GREEN_VERIFIED | Q4 | schedule | `ml-battleground-retrain` | 0 | 16 | 0 | 48308791351 | STABLE | 48308791351 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `ml-feedback-loop` | 3 | 39 | 0 | 48373387557 | STABLE | 48373387557 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ml-feedback-retrain` | 2 | 26 | 0 | 48301797571 | STABLE | 48301797571 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ml-forward-test` | 7 | 93 | 0 | 48403618205 | STABLE | 48403618205 | - |
@@ -333,6 +334,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `test-portfolios` | 3 | 209 | 0 | 48408365039 | STABLE | 48408365039 | - |
 | GREEN_VERIFIED | Q4 | schedule | `top-gainers-scan` | 4 | 90 | 0 | 48388302753 | STABLE | 48388302753 | - |
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-backtest-and-deploy` | 7 | 809 | 0 | 48414367861 | STABLE | 48414367861 | - |
+| GREEN_VERIFIED | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 48413935763 | ACTIVE_WORK | 48443167252 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `torontoevent-goldmine-tracker` | 5 | 25 | 0 | 48372773295 | STABLE | 48372773295 | - |
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-rapid-validation` | 7 | 200 | 0 | 48404122360 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-spike-scanner` | 4 | 425 | 0 | 48410670296 | STABLE | 48410670296 | - |
@@ -355,9 +357,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `winner-pattern-scanner` | 5 | 777 | 0 | 48414231671 | STABLE | 48414231671 | - |
 | GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 48448867766 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
-| PROVISIONAL_GREEN | Q4 | schedule | `ml-battleground-retrain` | 0 | 16 | 0 | 48308791351 | ACTIVE_WORK | 48308791351 | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q4 | schedule | `rapid-validation-CLAUDECODE_Feb152026` | 0 | - | - | 48442889483 | ACTIVE_WORK | - | hermes-deepseek-flash |
-| PROVISIONAL_GREEN | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 48413935763 | ACTIVE_WORK | 48443167252 | hermes-deepseek-flash |
 
 ## main (43)
 
