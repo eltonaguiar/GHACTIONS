@@ -217,3 +217,88 @@ Context that makes it worse on this host: **Windows Firewall is OFF on all three
 Everything in Part 2 about 9002 and 9010 stands, and the bridging patterns there are correct for them. What Part 2 got
 incomplete is the inventory: it missed 9200 and therefore missed that one of the three endpoints needs no bridge at all
 because it is already reachable — which is the opposite of a convenience.
+
+---
+
+## Part 4 — The alternative agents should actually use: their own browser profile, not 9200
+
+Given Part 3 (9200 unauthenticated on the LAN, firewall off), the right answer for an agent that needs a logged-in browser
+is **not** the MCP endpoint at all. Give each agent a Chrome profile it owns, exposed only on loopback via CDP, and have the
+human log in once inside that profile.
+
+### Option 1 — the shared agent profile (already provisioned on this box)
+
+```bash
+python C:/Users/zerou/AppData/Local/hermes/scripts/worthlesspieceofshitbrowser.py
+```
+
+Verified just now:
+
+```
+launcher rc 0
+Agent profile already running on port 9240
+OPENED existing profile page: https://github.com/login
+PAGES: [('', 'https://github.com/login')]
+LASTPASS_SERVICE_WORKER: True
+```
+
+- profile `C:/Users/zerou/chrome-agent-profile`, CDP `http://127.0.0.1:9240` (loopback only)
+- LastPass extension present, so logins the human already stored are usable
+- the human signs in once in that window; agents attach afterwards and keep the session
+- the script recycles the existing profile instead of starting a second browser
+
+Agents drive it with plain CDP: `GET /json/list`, `PUT /json/new?<url>`, then `Runtime.evaluate` /
+`Page.navigate` over `webSocketDebuggerUrl`. No MCP, no port exposure.
+
+**Gotcha measured today:** if `/json/list` returns only a `service_worker` entry, the profile's *window* is gone and any
+`PUT /json/new` target evaporates within seconds (the target id is returned, then it is not in the next list). Re-run the
+launcher to restore the window; do not conclude the browser is broken and do not start a second profile.
+
+### Option 2 — one isolated profile per agent
+
+For a fleet, give each agent its own cookie jar and its own port, all loopback:
+
+```bash
+"C:/Program Files/Google/Chrome/Application/chrome.exe" ^
+  --user-data-dir=C:/Users/zerou/chrome-agent-<AGENTNAME> ^
+  --remote-debugging-port=9251 ^
+  --remote-debugging-address=127.0.0.1 ^
+  --no-first-run --no-default-browser-check ^
+  https://github.com/login
+```
+
+- pick a unique `--remote-debugging-port` per agent (9251, 9252, ...) so two agents cannot fight over one target
+- the human logs in once per profile; after that the agent owns the session
+- `--remote-debugging-address=127.0.0.1` is not optional — **never** `0.0.0.0`. CDP is full browser control, including
+  cookies for every site in that profile
+
+### Option 3 — the OpenMausBot bot environment
+
+`http://127.0.0.1:8799/api/health` -> `{"app":"openmausbot","version":"0.1.201","pid":40020,"static":true,...}` and
+`/api/bots` lists the configured bots (here: `MausBot-EltonsDesktop`). Its browser is a Chromium **inside the app** — there
+is no CDP port published (`/api/browser`, `/api/mcp`, `/api/tools` all return `no route`), so this is a place a *bot* browses
+and a human signs in through the app UI, not an API an outside agent can attach to. Use it when the work belongs to a bot's
+own task/session; use Options 1-2 when an outside agent needs a browser.
+
+### Option 4 — cross-machine, without exposing anything
+
+Same pattern as Part 2: forward the **loopback** CDP port over SSH.
+
+```bash
+# on the agent's host
+ssh -N -L 9240:127.0.0.1:9240 zerou@192.168.2.32        # LAN
+ssh -N -L 9240:127.0.0.1:9240 zerou@100.71.121.119      # Tailscale
+```
+
+The agent then speaks CDP to its own `127.0.0.1:9240`. Nothing new is listening on the network.
+
+### Why this is better than 9200
+
+| | 9200 MCP | agent profile + CDP |
+|---|---|---|
+| reachable from LAN | **yes, unauthenticated** | no (loopback, or via SSH) |
+| auth | none | whatever the human logged into that profile |
+| blast radius | the user's main signed-in browser | one dedicated profile |
+| firewall still off? | exposed | not exposed |
+
+Keep 9200 closed (Part 3). Use Options 1-4 instead.
