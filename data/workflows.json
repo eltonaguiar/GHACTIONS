@@ -36,8 +36,8 @@
   "PROVISIONAL_GREEN": 10,
   "NEVER_RAN": 7,
   "SILENT_FAILURE": 5,
+  "ACTION_REQUIRED": 1,
   "COST_DEFECT": 1,
-  "MASKED": 1,
   "RED": 1
  },
  "workflows": [
@@ -2887,15 +2887,15 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-10T01:50Z",
+   "reviewed_at": "2026-12-10",
    "shard": 3,
    "slug": "claude-gainer-ml-live",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "MASKED",
-   "verdict_note": "MASKED verdict stands for the earlier run (empty book reported as success), but the specific defect was fixed 2026-12-10 in PR #1857 (merged 638f732d4c47): generate_picks now emits '::warning title=claude-gainer book stays empty::' naming the sell threshold, the relative floor and the observed maximum, and claude_live_picks.json carries top_probability / relative_floor / empty_reason. Validated by run 48446162076: '##[warning]nothing reached the sell threshold 0.60 or the relative floor 0.50; the highest probability across 342 ranked coins was 0.466' and empty_reason written to the file. The workflow still produces no picks - raising the model's ceiling or lowering the floor is an owner decision, not a masking fix.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "Supersedes MASKED. The masked git-add failure ('pathspec claude_gainer_ml/data/' + 'Nothing to push') was fixed in PR #1857, which also added the explicit 'book stays empty' warning with threshold diagnostics. Verified on run 48489613829: models present at that commit (claude_rf 1,167,172 B / claude_scaler 1,303 B / claude_xgb 1,067,907 B) and runtime output '[MODEL] Loaded RF + XGB ensemble' + 'Coins: top 200 | Threshold: 0.65'. LOG TRAP: the step's fail-open branch echoes ::warning::No model .joblib files ... in EVERY log even when not executed, so grepping 'no_models' yields a false skip; check for '[MODEL] Loaded' instead.",
    "workflow_state": "active"
   },
   {
@@ -12169,14 +12169,14 @@
     ]
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 6,
    "slug": "ops-ftp-names",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: read-only filename probe, last run 2026-11-26T19:28Z, no cost row. Inert.",
+   "verdict": "ACTION_REQUIRED",
+   "verdict_note": "Dispatch-only production PHP upload/delete probe, not read-only; unchecked errors and cleanup, fixed credential-bearing temporary scripts, and disabled TLS verification. See 2026-12-10 review.",
    "workflow_state": "active"
   },
   {
@@ -19002,24 +19002,24 @@
    "event_type": "schedule",
    "file": "worldclass-pipeline.yml",
    "last_completed_run": {
-    "id": 48401342749,
-    "conclusion": "success",
     "at": "2026-12-09T20:53:55Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48401342749
    },
    "path": ".github/workflows/worldclass-pipeline.yml",
    "priority": {
+    "avg_minutes": 11.8,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 11 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 11,
-    "failure_rate": 0.0,
-    "avg_minutes": 11.8,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "shard": 4,
    "slug": "worldclass-pipeline",
    "triggers": [
@@ -19027,7 +19027,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "re-read 48157445404 (2026-12-08T20:45Z on main): logs '[utils] ERROR: POST ingest_regime: Error - Missing market data' and '[options_flow] WARNING: API post error: Missing market data' while concluding success, under continue-on-error:8. The macro POST succeeds later, so the run has one working side effect and one failed one. Earlier note claiming module_not_found x7 does not reproduce (0 hits). branch=main, not the 0-job branch run.",
+   "verdict_note": "SILENT_FAILURE stands. Run 48401342749 (2026-12-09T20:45Z, success) has five runtime failures. FIXED since: portfolio_optimizer and transfer_entropy ('Adj Close', #1903/#1905) and regime_detector (float() on a Series from yfinance MultiIndex, #1921). REMAINING, all credential/environment: MySQL 1045 for 'ejaguiar1_stocks'@'172.190.109.211' (host-scoped grant, #1917), FRED 400 across T10Y2Y/UNRATE/VIXCLS/FEDFUNDS/DGS10 (key present but rejected - fred_macro.py logs a different 'not set - skipping' message when the key is absent, so this is an expired/invalid FRED_API_KEY), and 'POST ingest_regime: Missing market data'.",
    "workflow_state": "active"
   },
   {
