@@ -24,25 +24,51 @@
    "run_id": 48160131098
   },
   "workflow_yml": {
-   "sha256": "4aef518633e9160cb5bf1f992bd0f8b7ef62d4a7367f2266f495a225547aef15",
    "bytes": 3756,
-   "git_blob_sha": "b2fead7e2b979b9963066ee183be6d67a153963f",
    "captured_at": "2026-12-09T16:06:11Z",
+   "git_blob_sha": "b2fead7e2b979b9963066ee183be6d67a153963f",
+   "sha256": "4aef518633e9160cb5bf1f992bd0f8b7ef62d4a7367f2266f495a225547aef15",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "gha-quality-framework.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48372725131,
-  "conclusion": "success",
   "at": "2026-12-09T18:21:54Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48372725131
  },
  "last_reviewed_utc": "2026-12-09T12:50:00Z",
+ "last_verified_run_id": "48442089579",
+ "metrics_measured": {
+  "avg_minutes": 1.09,
+  "failure_rate": 42.86,
+  "failures": 3,
+  "runs": 7,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "bytes": 107266,
+  "detail": "107 KB Q1-Q10 report committed beside gha_quality.md, with a baseline file compared on each run. One non-writer reference (the markdown generator). Masked step: the report refresh is committed even when a rule fails, so a red Q-score is written and pushed rather than failing the job.",
+  "non_writer_readers": 1,
+  "on_main": true,
+  "state": "none",
+  "writes": "GHACTIONS_LIVE/gha_quality.json"
+ },
  "path": ".github/workflows/gha-quality-framework.yml",
+ "priority": {
+  "avg_minutes": 1.1,
+  "failure_rate": 68.75,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q3",
+  "reason": "failure 68.8% >= 10.0% on runs 52 < 192 (p75 of source)",
+  "runs": 52,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q3",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10T03:20Z",
  "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -52,32 +78,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "MASKED",
- "verdict_note": "run 48129000161 (12-08) failed with '10 NEW blocking violation(s) of 89'; run 48372725131 (12-09) prints 'no baseline yet - advisory mode' and '0 NEW blocking violation(s) of 52'. GHACTIONS_LIVE/ is absent from main and the commit step never writes gha_quality_baseline.json, so the blocking gate cannot fire.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 7,
-  "failures": 3,
-  "failure_rate": 42.86,
-  "avg_minutes": 1.09,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q3",
-  "reason": "failure 68.8% >= 10.0% on runs 52 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 52,
-  "failure_rate": 68.75,
-  "avg_minutes": 1.1,
-  "flags": [],
-  "findings": []
- },
- "output_chain": {
-  "writes": "GHACTIONS_LIVE/gha_quality.json",
-  "on_main": true,
-  "bytes": 107266,
-  "non_writer_readers": 1,
-  "state": "none",
-  "detail": "107 KB Q1-Q10 report committed beside gha_quality.md, with a baseline file compared on each run. One non-writer reference (the markdown generator). Masked step: the report refresh is committed even when a rule fails, so a red Q-score is written and pushed rather than failing the job."
- }
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "MASKED was correct when written and went stale ~3h later. Its two claims are now both false: GHACTIONS_LIVE/ is NOT absent from main (gha_quality_baseline.json is 9,709 B there), and the gate DOES fire - run 48442089579 printed '--check (baseline): 0 NEW blocking violation(s) of 52 total'. The note also quoted that very line while concluding the gate cannot fire. Timeline: at 18:21Z run 48372725131 had no baseline; at 23:16Z commit 528fefed758 ('Update DNA picks ... [skip ci]') carried the baseline in incidentally; at 00:42Z run 48442089579 enforced. Caveat worth keeping: nothing in the workflow writes the baseline, so it can be lost again and the gate silently returns to advisory. The 52 baselined findings are mostly Q1 cron stampede (13 workflows share minute :1, 14 share :41).",
+ "workflow_state": "active"
 }
