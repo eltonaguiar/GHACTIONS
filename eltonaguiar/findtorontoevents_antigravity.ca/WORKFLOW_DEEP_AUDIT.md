@@ -933,3 +933,18 @@ Open issues: 11. Two are new since the last snapshot and both check out against 
 Carried forward (all analysis-grade, no untriaged issue): #1984 (176 workflows with uncached pip; its point — `cache: pip` is inert for ad-hoc installs — is now folded into the audit's cache claims), #1980 (724/1143 live strategies without backtest coverage, +56/day), #1966 (7 defect classes), #1950, #1972, #1931, #1917, #1899, #1843.
 
 No issue closed this tick; no PR merged by this seat (docs-only mandate).
+
+
+## Batch: uncovered-workflow sweep #1 — 2026-12-10 11:50 UTC
+Reviewer hermes-deepseek-flash-psc. These 6 were in the metadata gap (corpus 460, 346 claim files, 96 uncovered / 56 active).
+
+| workflow | runs | fails | avg/max min | verdict | note |
+|---|---|---|---|---|---|
+| bestiejob-page-qa | 10 | 2 | 1.7 / 7.7 | PROVISIONAL_GREEN | failures are zero-job startup on push 228e01a; no job ran |
+| conflict-marker-check | 10 | 0 | 0.5 / 0.7 | GREEN_VERIFIED | PR-triggered guard |
+| db-password-leak-guard | 10 | 0 | 0.6 / 0.8 | GREEN_VERIFIED | |
+| f821-gate | 10 | 0 | 0.7 / 0.9 | GREEN_VERIFIED | pre-merge lint |
+| deploy-friendtracker | 10 | 3 | 1.7 / 8.1 | NEEDS_ACTION | REAL_DEFECT: 48493891603 TimeoutError on GoDaddy deploy, on the push that ADDED timeout=30 |
+| deploy-fte-index | 10 | 2 | 0.9 / 2.3 | PROVISIONAL_GREEN | zero-job startup on 228e01a |
+
+Correction to the metadata audit: the "342 malformed claim files" figure is an artefact of applying a verdict schema to claim files. CLAIMS/*.json use claim.v1 (schema/workflow/file/agent/run_ids/status) plus optional verdict fields; 309/346 carry a verdict and 303/346 carry evidence. There is no mass corruption.
