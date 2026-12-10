@@ -1,6 +1,6 @@
 {
  "schema": "gha-validated-fixes/v1",
- "generated_at": "2026-12-10T00:29:51Z",
+ "generated_at": "2026-12-10T10:55:28Z",
  "generated_by": "hermes audit loop",
  "purpose": "the corpus reported 'Failure reproduced / validated fix: 0 recorded'. These are fixes with a real validation run and a cited log line -- the two things that class requires. Nothing here is a stub.",
  "entries": [
@@ -165,11 +165,106 @@
    "validation": "workflow_dispatch on main after the merge: 13 steps, all success, including 'Commit results'. Log shows a rebase, then 'Pushed successfully on attempt 1', and the ref moved b00e35ae7..04e03490f HEAD -> main. The happy path is unchanged and the guard did not fire, which is what a working retry looks like; the failing path is what the ::error:: line now makes loud.",
    "cited_log_line": "Pushed successfully on attempt 1 | b00e35ae7..04e03490f  HEAD -> main",
    "effect_present": true
+  },
+  {
+   "workflow": "genome-daily-pipeline",
+   "slug": "genome-daily-pipeline",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "Deploy to tdotevent.ca failed with FTPError: 530 on six consecutive runs. The step used FTP_*_TDOTEVENT with server-dir /findtorontoevents.ca/genome/ - the directory the FTP_*_50WEBS step directly above it had already written, on the same host - so the retry ladder could only re-upload identical bytes and fail.",
+   "fix": [
+    "#1969 (25f2abc) replace the three-attempt ladder with one deploy on FTP_*_50WEBS to /tdotevent.ca/genome/",
+    "#1943 add failure() to both third-attempt conditions - the conditional was true and still skipped"
+   ],
+   "validation_run": "48519081761",
+   "validation": "completed success; deploy-to-ftp has exactly two steps, both success. Side effect checked beyond the badge: findtorontoevents.ca/genome/ and tdotevent.ca/genome/ return byte-identical content (39,267 B, sha256 1f877724fe4b2d5a) so the mirror received this run's output.",
+   "cited_log_line": [
+    "success   Deploy to findtorontoevents.ca",
+    "success   Deploy to tdotevent.ca"
+   ],
+   "evidence_note": "SamKirkland/FTP-Deploy-Action prints nothing on success, so there is no deploy log line to quote. The evidence is the step conclusions from the jobs API plus the hash equality of the two served URLs; that is a stronger side-effect check than a log line would be, and it is recorded here as what it is.",
+   "date": "2026-12-10"
+  },
+  {
+   "workflow": "worldclass-intelligence",
+   "slug": "worldclass-intelligence",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "Every run logged '[utils] ERROR: POST ingest_regime: Error - Missing market data' from transfer_entropy while the job reported success. regime.php requires {market:{...}, macro:{...}} and 400s a flat body; eight scripts call ingest_regime and only hmm_regime had been fixed, so seven callers' writes were rejected every run.",
+   "fix": [
+    "#1977 (e7cfb0e) normalise a flat ingest_regime payload in post_to_api: read get_regime, merge into market/macro, warn naming the caller"
+   ],
+   "validation_run": "48525296423",
+   "validation": "completed success and the log now shows the write landing twice with zero 'Missing market data'. The merge is proven by the response carrying hurst 0.5894 and composite 68, which the caller never sent - a bare wrap would have blanked them.",
+   "cited_log_line": [
+    "[utils] WARNING: POST ingest_regime received a flat payload; wrapped it as {'market': ...}",
+    "[utils] INFO: POST ingest_regime: OK — {'ok': True, 'regime': 'bull', 'composite': 68, 'hurst': 0.5894, 'hurst_regime': 'trending'}"
+   ],
+   "date": "2026-12-10"
+  },
+  {
+   "workflow": "cross-db-audit",
+   "slug": "cross-db-audit",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "cross_db_consistency.py logged 'Orphaned live strategies: 668' at INFO and exited 0 unless the audit was vacuous, so a large inconsistency was indistinguishable from a clean run.",
+   "fix": [
+    "#1945 (0eeebf3) emit_orphan_annotation() prints '::warning title=cross-db audit: N orphaned live strategies::' on every run with orphans, plus --max-orphans for callers that want to fail"
+   ],
+   "validation_run": "48507155070",
+   "validation": "completed success with the annotation on the page; the live count is 724 orphans against 419 matched.",
+   "cited_log_line": [
+    "##[warning]724 production strategies have no backtest coverage (matched=419, generated 2026-12-10T08:43:23.524078+00:00) - see cross_db_audit.json"
+   ],
+   "date": "2026-12-10"
+  },
+  {
+   "workflow": "ci-tests",
+   "slug": "ci-tests",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "20 failures in ~98 runs over 48h, each a COLLECTION error that aborted all 10,000+ tests: scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert (sys.modules wins over sys.path), and then scripts/utils.py inserted scripts/ at sys.path[0] unconditionally so alpha_engine's 'from config import DATA_DIR' resolved to scripts/config.py.",
+   "fix": [
+    "#1958 (acbb9fe) relative .utils/.config import in hmm_regime with an absolute fallback",
+    "#1961 (288b1c7) insert scripts/ only when __package__ is unset; drop hmm_regime's redundant insert"
+   ],
+   "validation_run": "48513913741",
+   "validation": "both matrix legs success; 10,777 tests passed on each.",
+   "cited_log_line": [
+    "= 10777 passed, 475 skipped, 87 deselected, 2 xfailed, 1 xpassed, 4 warnings in 469.10s (0:07:49) =",
+    "= 10777 passed, 475 skipped, 87 deselected, 2 xfailed, 1 xpassed, 9 warnings in 583.55s (0:09:43) ="
+   ],
+   "date": "2026-12-10"
+  },
+  {
+   "workflow": "meme-scanner-v2",
+   "slug": "meme-scanner-v2",
+   "verdict": "GREEN_VERIFIED",
+   "defect": "The deployed stats endpoint reported 'significance {is_significant: false, p_value: 0.9995, z_score: -11.24}' for 153 resolved signals at a 4.6% win rate. _mc_binomial_significance() mirrored the p-value for negative z and required z > 0, so a below-chance result was unreportable.",
+   "fix": [
+    "#1951 (acbb9fe parent chain) two-sided p, explicit direction, significantly_below_chance verdict, rungs at |z| 1.00/0.674/0.25, abs_z rounded",
+    "#1955 (d729a4b) Print stats consumes the verdict and emits an annotation"
+   ],
+   "validation_run": "48511023109",
+   "validation": "completed success with the new warning in the log; the PHP half was verified against the live endpoint (is_significant true, direction below_chance, p_value 0.001, 95% CI 2.2-9.1) after deploy run 48509154409.",
+   "cited_log_line": [
+    "##[warning]WR 4.6% over n=153 resolved signals, z=-11.24 p=0.001, 95% CI 2.2-9.1."
+   ],
+   "date": "2026-12-10"
+  },
+  {
+   "workflow": "audit-dashboard",
+   "slug": "audit-dashboard",
+   "verdict": "PENDING_VALIDATION",
+   "defect": "dashboard_freshness.js fetched every tracked source with '?_=' + Date.now() and cache:'no-store', including the 28 MB payload it reads only for generated_at - a second full download and parse per visit (measured: 2 requests, 40.7 MB decoded, the duplicate 1.1 MB gzipped / 1.5 s).",
+   "fix": [
+    "#1976 delegate that one source to window.loadAuditDashboardData()"
+   ],
+   "validation_run": "",
+   "validation": "not yet validated: ships with the next audit-dashboard regen. Success condition measured in the browser is payload_requests: 1 (down from 2) with the heap staying near 49 MB.",
+   "cited_log_line": [],
+   "date": "2026-12-10"
   }
  ],
  "summary": {
-  "validated": 8,
-  "pending": 1,
+  "validated": 13,
+  "pending": 2,
   "reviewed_no_fix": 1
  }
 }
