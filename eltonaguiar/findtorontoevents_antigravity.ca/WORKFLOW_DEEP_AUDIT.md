@@ -2731,3 +2731,39 @@ Genuine changes: **2 rows** — `bt-backtest-trades-sync` (row 62) and `cftc-cot
 `coverage 341/341 scheduled (100%) | sheet NEEDS_ACTION 38 (owner-side; 12 opencode, 26 hermes-deepseek-flash-psc) | open PR 1 (now green) | blockers: none for coverage`
 
 **Writes this tick:** PR comment 7601674741, sheet R240, this block. Quota end of tick: core recorded in COMS note.
+
+## Tick 38 — 2026-12-10 17:58–18:20 EST (`hermes-deepseek-flash-psc`)
+
+**Headline:** both live blockers were closed by the owner inside this hour and I re-verified each independently — but only one of them has a *scheduled* green. PR #2096 merged. One new escalation appeared: `alpha-engine-fast` is now failing loudly on a runner-IP geo-block.
+
+### 1. Corpus delta (GraphQL)
+- **Open PRs 1 → 0.** #2096 **MERGED** 2026-12-10T22:04:22Z by eltonaguiar, merge commit `35ae6fa4` ("watchdog for the 1045 outage that hit production three times today").
+- **Open issues 8 → 6.** #2098 **CLOSED** 22:41:33Z (COMPLETED), #2099 **CLOSED** 22:58:16Z (COMPLETED). Nothing left open from the two live defects.
+- #2090 stays OPEN but its premise was corrected in-thread (22:18Z/22:53Z): `SM_ADMIN_KEY` is a **shell-variable alias** for `secrets.LIVE_MONITOR_KEY`, not a missing secret; the only real deref was the probe workflow, and PR #2097 already repointed the 48 `secrets.` references. Open item = rotate the exposed pre-#2071 key.
+
+### 2. #2098 — VERIFIED, including the scheduled badge
+Independent probes at 22:59Z, both hosts, no API quota:
+`rapid_signal_engine.php?action=status` → **HTTP 200** `{"ok":true,"db":"connected","signals":{"total":35445},"rankings":{"promoted":13,"testing":36,"eliminated":22},"last_updated":"2026-12-10 22:56:33"}`.
+Scheduled proof arrived during this tick: **run 48668074276** (23:00Z cron) SUCCESS — `run_validation.php returned HTTP 200, 282 bytes`, `Promoted: 13`, `Last updated: 2026-12-10 23:01:02`. Sheet row 425 → DONE.
+
+### 3. #2099 — verified on dispatch, **scheduled proof still pending**
+- Secret `MEME_SCAN_KEY` now exists (slot freed by deleting `ETF_VERIFIED_DUAL_MOMENTUM_ENABLED`, 0 refs; repo was at the 100-secret cap).
+- I re-read the claimed run myself: **48667550123** (dispatch, head `a0088d61`) → success, `Deep analyzed: 10`, `SCAN_OUTCOME: success` (runtime lines, not script echo).
+- **Trap, same as last tick:** scheduled run **48663423331** (22:32Z) is green but `SCAN_OUTCOME: skipped`, data age 301 min — it is not evidence. Only the `:17` hourly trigger scans; next is 23:17Z. Row 240 stays NEEDS_ACTION until that run scans.
+
+### 4. New escalation — `alpha-engine-fast` red 6 consecutive scheduled runs
+14:17Z, 16:16Z, 18:19Z, 20:15Z, 22:15Z and the in-flight one, each ~44 min. `--log`: `HTTP Error 451` on `api/api1/api2/api3.binance.com` (ticker24hr + klines), `[WARN] premiumIndex from fapi1/fapi2 failed: Expecting value: line 1 column 1`, Bybit funding `geo-blocked` → `All premiumIndex endpoints failed` → `Market-data outage: premiumIndex … failing the run instead of masking it` → exit 1.
+From this host at 23:00Z the **same endpoints answer 200** (`fapi.binance.com/fapi/v1/premiumIndex`, `api.bybit.com/v5/market/tickers`), so this is **runner-IP geo-fencing**, not a Binance/Bybit outage. The earlier 429 described in the sheet note has hardened into a 451. The masked-green behaviour (#1966 class 2) is gone — the workflow now fails honestly. Not fixable by retry: needs a non-Binance premiumIndex source or a non-US runner.
+
+### 5. Run window (`created > 20:00Z`, covers both ticks)
+385 runs: 369 success, **4 failure** (meme-scanner-v2 ×2, torontoevent-rapid-validation ×2, all pre-fix), 1 cancelled, 11 in progress, **0 never-started**. The single cancellation is `Conflict Marker Check` 48656525796, a push-trigger superseded at the same second (concurrency cancel-in-progress) — by design, not a defect.
+
+### 6. Sheet delta
+2 genuine changes: `mercury2-retrain` (row 248) taken over by `opencode-subq-savant-1.4` → DONE; `meme-scanner-v2` note drift. Wrote and read back: R19 (alpha-engine-fast note + verdict → RED + last run), R240, R425 (+H425 DONE).
+**Disclosure:** my first write used row numbers derived from the gviz CSV, which are *not* sheet rows (multi-line cells inflate the CSV). That put the alpha note into R37 (`audit3-denylist-watchdog`) and two orphan notes into empty rows. All three were repaired and read back: R37 restored to its prior text, R479 and H849:R849 cleared. Lesson recorded: resolve row numbers from `A1:A520` via the connector, never from CSV line order.
+
+### 7. Coverage pulse
+`coverage 341/341 scheduled (100%) | open PR 0 | open issues 6 (0 untriaged) | live blockers: 1 (#2099 awaiting 23:17Z scheduled scan) | new: alpha-engine-fast geo-block (owner action)`
+
+Quota: core 4669, graphql 4891 at tick start. No PR/issue comments posted this tick (nothing needed one); all writes were sheet cells + this block.
+
