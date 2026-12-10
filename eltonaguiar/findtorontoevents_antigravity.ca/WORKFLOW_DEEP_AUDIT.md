@@ -699,3 +699,9 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 - Note: auto-shutdown-monitor latest run now clean (earlier pymysql TypeError was on an older run).
 - Caching present: autonomous_trading 6, baby-strat-forward-paper 6, backfill 4, backtest-and-deploy 4.
 - Clean: audit3-evidence/health/ledger, auto-retire-daily, auto-shutdown-monitor, automated-reporting, autonomous_trading, baby-strat-forward-paper, backfill, backfill-features, backtest-and-deploy, backtest-trades-import, backup-verify, battle_test, benchmark-comparison.
+
+## FALSE-SUCCESS SCAN — batch 5 (15) 2026-12-09 — 2 REAL
+- **claude-gainer-ml-live (run 48420280511, success)**: STRONG false-success. Log: `[WARN] data_fetcher.py not found - using legacy CoinGecko mode`; `...sh: line 2: scanner: command not found`; `No claude_performance.json found`; `Synced 0 active picks`; `Wrote 0 resolved picks`. The ML scanner literally never ran, produced ZERO picks, yet the job is green. FIX: the invoked `scanner` command/path is wrong and data_fetcher.py is missing; make the step fail when it produces 0 picks / command not found.
+- **cftc-cot-refresh (success)**: `fatal: No url found for submodule path '.kb/harvest-merge' in .gitmodules` — broken submodule config (warning swallowed). FIX: add the URL or remove the submodule entry; don't let submodule init fail silently.
+- branch-large-file-dup-guard: FAIL = by design (branch bloat) - known.
+- Others clean: beta-portfolio-refresh, blacklist-reconciler, bond-agent, breakout-arena, bt-backtest-trades-sync, buy-now-analysis, check-streamer-status, claude-gainer-short-term, claude-gainer-tracker, claudes-test-portfolios, clean-ledger-v2-rebuild, coinglass-scanner.
