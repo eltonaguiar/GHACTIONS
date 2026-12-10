@@ -9,7 +9,7 @@ Final states: ACTIVE_WORK=73, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=225, Q?=132 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
-Events: schedule=346, workflow_dispatch=56, pull_request=24, unknown=15, push=11, workflow_run=4, workflow_call=3, None=1
+Events: schedule=345, workflow_dispatch=57, pull_request=24, unknown=15, push=11, workflow_run=4, workflow_call=3, None=1
 
 Cost (usage export): **156,341 minutes**, **11,686 wasted on failures**, 377 workflows with cost data.
 
@@ -26,7 +26,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | schedule | `ai-tournament-pipeline` | 5 | - | - | 48101686557 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | schedule | `branch-large-file-dup-guard` | 2 | 741 | 0 | 48213939782 | ACTIVE_WORK | - | - |
-| BY_DESIGN | Q4 | schedule | `discord-bot` | 7 | 11,338 | 0 | 48197059481 | ONE_OFF_ARCHIVE | - | - |
+| BY_DESIGN | Q4 | workflow_dispatch | `discord-bot` | 7 | 11,338 | 0 | 48197059481 | ONE_OFF_ARCHIVE | - | - |
 | BY_DESIGN | Q4 | schedule | `discord-heartbeat` | 7 | 48 | 0 | 48197398222 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q4 | schedule | `discord_status` | 7 | 191 | 0 | 48199479468 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |

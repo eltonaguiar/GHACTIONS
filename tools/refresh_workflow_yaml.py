@@ -119,7 +119,6 @@ def main():
     # WFY_SELFTEST_SRC substitutes a fixture tree for the sparse clone so the negative path can run offline.
     # Unset in normal use, where the clone is the only source of truth.
     override = os.environ.get("WFY_SELFTEST_SRC")
-    git = None if override else git_exe()
     git = git_exe()
     tmp = tempfile.mkdtemp(prefix="wfclone-")
     try:
@@ -129,7 +128,7 @@ def main():
             # with WFY_SELFTEST_SRC at a local clone whose origin/main was b00e74c while GitHub main was be5e81d,
             # --check reported "current 440 | stale 0" - a gate passing vacuously on stale input. Print the sha so
             # the result is visibly about that tree, not about origin.
-            _sha = _sp.run([git, "-C", src, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()[:12]
+            _sha = subprocess.run([git, "-C", src, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()[:12]
             print(f"::warning::source tree supplied via WFY_SELFTEST_SRC at {_sha} - freshness NOT verified against "
                   f"origin; re-run without the override to check against a fresh clone")
         same = stale = missing = 0
