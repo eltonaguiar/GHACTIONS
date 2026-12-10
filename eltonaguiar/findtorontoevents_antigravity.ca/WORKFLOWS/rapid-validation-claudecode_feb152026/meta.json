@@ -19,6 +19,18 @@
   "conclusion": "success",
   "id": 48442889483
  },
+ "output_chain": {
+  "detail": "Run 48505311263 shows the producer side working and the consumer side empty: the deploy step uploaded the dashboard and api files to the webroot, then GET run_validation.php answered {'ok': false, 'error': 'Database connection failed'} and action=status answered 'Initialized: True', 'Last updated: Never', 'Promoted: 0', 'Testing: 0', 'Eliminated: 0'. So the dashboard is reachable but has never had a ranking to show - the chain is broken at the engine's database, not at the page. Nothing in /audit reads it: the audit payload has no rapid_validation source.",
+  "measured_utc": "2026-12-10T11:30Z",
+  "non_writer_readers": 1,
+  "on_main": true,
+  "on_main_note": "the source files are on main under rapid_validation/; the OUTPUT (rankings) is server-side and never committed",
+  "reader_paths": [
+   "KIMI_RISEOFTHECLAW/live_scanner.py"
+  ],
+  "state": "empty-producer",
+  "writes": "rapid_validation/dashboard_CLAUDECODE_Feb152026.html and rapid_validation/api/*.php on findtorontoevents.ca, pushed by curl -T over FTP (step 'Deploy PHP validation script to server'). The rankings themselves live in the server-side MySQL the PHP reads, not in the repo."
+ },
  "path": ".github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml",
  "priority_quadrant": "Q4",
  "reviewed_at": "2026-12-10",
@@ -32,17 +44,5 @@
   "workflow_dispatch"
  ],
  "verdict": "RED",
- "verdict_note": "This was a DARK workflow: 1,207 runs total and no corpus row until 2026-12-10, so every review on this page was blind to it. Cron is '19 */4 * * *' (6/day) although the file's own header comment says 'Auto-run every 15 minutes' - the comment is stale, the cron is not 15-minute. Last three runs (48442889483 00:47, 48397206772 20:24, 48349179428 16:27) all concluded success, so this is PROVISIONAL_GREEN: the run conclusion is all that is known, no log was read. 2026-12-10 demoted from PROVISIONAL_GREEN to SILENT_FAILURE on run 48505311263, which concluded success while printing 'Status: FAILED' / 'Error: Database connection failed', with the very next step reporting 'Initialized: True', 'Last updated: Never', 'Promoted: 0', 'Testing: 0', 'Eliminated: 0' - the engine had produced no ranking at all. It was held green by continue-on-error: true plus a trailing '|| echo \"$RESP\"'. The same run also echoed a literal endpoint key twice (the step-script echo and the Summary step). Fixed in PR #1989: key moved to secret RAPID_VALIDATION_KEY, ok:false or non-JSON now exits 1, FTP upload failures raise ::error instead of an unconditional 'Files deployed'. Next run must be RED with 'Error: Database connection failed' until the server-side DB is repaired - a green run with 'Status: FAILED' in it must not reappear. 2026-12-10 VERIFIED FIXED (masking): post-merge dispatch 48534610219 now fails at 'Trigger validation on server' with 'Status: FAILED' / 'Error: Database connection failed' in the log, where the pre-fix run 48505311263 concluded success with the same lines. #1989 moved the endpoint key to secret RAPID_VALIDATION_KEY (the literal no longer occurs in the log at all - it appeared twice before), made ok:false and non-JSON exit 1, and #1990 made the never-existing dashboard asset a ::warning ('rapid_validation/dashboard_CLAUDECODE_Feb152026.html is not in the repository - nothing to upload for the dashboard', visible in that run) instead of a silent failure. The workflow's own verdict is RED, not green: the server-side engine still answers 'Database connection failed' and 'Last updated: Never', so nothing is being produced. The defect this review found - a green badge over a failed validation - is gone; the underlying DB failure is not mine to fix.",
- "output_chain": {
-  "measured_utc": "2026-12-10T11:30Z",
-  "writes": "rapid_validation/dashboard_CLAUDECODE_Feb152026.html and rapid_validation/api/*.php on findtorontoevents.ca, pushed by curl -T over FTP (step 'Deploy PHP validation script to server'). The rankings themselves live in the server-side MySQL the PHP reads, not in the repo.",
-  "on_main": true,
-  "on_main_note": "the source files are on main under rapid_validation/; the OUTPUT (rankings) is server-side and never committed",
-  "non_writer_readers": 1,
-  "reader_paths": [
-   "KIMI_RISEOFTHECLAW/live_scanner.py"
-  ],
-  "state": "empty-producer",
-  "detail": "Run 48505311263 shows the producer side working and the consumer side empty: the deploy step uploaded the dashboard and api files to the webroot, then GET run_validation.php answered {'ok': false, 'error': 'Database connection failed'} and action=status answered 'Initialized: True', 'Last updated: Never', 'Promoted: 0', 'Testing: 0', 'Eliminated: 0'. So the dashboard is reachable but has never had a ranking to show - the chain is broken at the engine's database, not at the page. Nothing in /audit reads it: the audit payload has no rapid_validation source."
- }
+ "verdict_note": "RED for a SERVER-SIDE reason, not a workflow fault. Run 48534610219 (11:21Z, workflow_dispatch) step 'Trigger validation on server' failed with: 'Status: FAILED / Error: Database connection failed' and exit 1 - the workflow correctly surfaced it. Probed 11:33Z: rapid_signal_engine.php?action=status returns ok:true initialized:true (BUT rankings promoted/testing/eliminated all 0 and signals.total 0), and run_validation.php answers HTTP 200 - so the endpoint is up and its PHP cannot reach its database. Also note this workflow was invisible to the corpus until 2026-12-10 (1,207 runs, no row): it is a 'dark workflow'. Next step is the host-side DB for rapid_validation, not a YAML change."
 }
