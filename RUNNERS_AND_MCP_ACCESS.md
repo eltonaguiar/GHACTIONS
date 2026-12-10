@@ -302,3 +302,51 @@ The agent then speaks CDP to its own `127.0.0.1:9240`. Nothing new is listening 
 | firewall still off? | exposed | not exposed |
 
 Keep 9200 closed (Part 3). Use Options 1-4 instead.
+
+---
+
+## Part 5 — Tailscale inventory and the endpoint map (verified 2026-12-10 16:2xZ)
+
+### Tailnet
+
+`zerounderscore@gmail.com`, MagicDNS suffix `tail11125f.ts.net`.
+
+| role | host | tailnet IPv4 | LAN | OS | state |
+|---|---|---|---|---|---|
+| **browsers live here** | `DESKTOP-081G9OH` (`desktop-081g9oh.tail11125f.ts.net`) | **100.71.121.119** | **192.168.2.32** | windows | online, sshd up (key auth `zerou@`, both addresses) |
+| runners + openmausbot | `gx10-c9b9.local` | 100.125.17.75 | 192.168.2.52 | linux | online (own Funnel 443 -> 8801) |
+| phone | `Elton's S25 Ultra` | 100.116.36.8 | — | android | online |
+| — | `nvsync-desktop-081g9oh` | 100.79.185.26 | — | windows | offline |
+| — | `nvsync-gx10-c9b9` | 100.105.170.70 | — | linux | offline |
+| — | `DESKTOP-8J9KDM2` | 100.126.104.103 | — | windows | offline |
+| — | `Elton2026` | 100.105.167.25 | — | windows | offline |
+| — | `localhost` ×2 | 100.100.214.124, 100.104.82.76 | — | android | offline |
+
+`tailscale serve status` / `funnel status` on the Windows box: **No serve config.**
+
+### Endpoints, re-probed after the #2082/#2084 merges
+
+| port | what | loopback | LAN | tailnet | verdict |
+|---|---|---|---|---|---|
+| 9002 | `browseros_mcp` 0.0.168 | 200 | closed | closed | peer-guarded |
+| 9010 | `browseros-neo` 0.0.104 | 200 | closed | closed | peer-guarded |
+| **9200** | `browseros_server.exe` | 200 | **200** | **200** | **open, unauthenticated, tool `tabs`** |
+| 9240 | agent Chrome profile (CDP) | 200 | closed | closed | loopback-bound |
+| 9100 / 9110 / 9210 | CDP + claw-server | 200/404 | — | — | bound to 127.0.0.1 only |
+
+Windows Firewall: **OFF on all three profiles** — the 9200 block rule exists and is inert until profiles are enabled.
+
+### Access matrix — what an agent should actually do
+
+| situation | do this |
+|---|---|
+| agent can SSH to this box (any OS) | `ssh -N -L 9010:127.0.0.1:9010 zerou@100.71.121.119` (or `@192.168.2.32` on the LAN), then use your own `127.0.0.1:9010`. For the browser profile: `-L 9240:127.0.0.1:9240`. |
+| agent cannot SSH in (gx10) | from the Windows box: `ssh -N -R 9202:127.0.0.1:9010 eaguiar2015@100.125.17.75`, then on gx10 use `127.0.0.1:9202`. Verified rc=0. |
+| agent needs a logged-in browser | skip neo: `python .../scripts/worthlesspieceofshitbrowser.py` -> profile `chrome-agent-profile`, CDP on **127.0.0.1:9240**, human logs in once. Fleet: one `--user-data-dir` + one 9251+ port per agent, `--remote-debugging-address=127.0.0.1` always. |
+| you want a named tailnet URL | `tailscale serve --bg --https=443 --set-path=/neo http://127.0.0.1:9010`. It works *because* it proxies from loopback, so the peer guard is satisfied. Requires HTTPS certs on the tailnet, and exposes the endpoint to every tailnet device with only tailnet identity — tighten with ACLs first. Never do this for 9200. |
+
+Keep tunnels alive: `-o ServerAliveInterval=30 -o ExitOnForwardFailure=yes`, under autossh/systemd (Linux) or a supervisor
+(Windows). A dead tunnel is indistinguishable from a dead browser.
+
+Never: bind these to `0.0.0.0`, expose 9200 as-is (it lists the user's tabs to any LAN peer — proved), or set
+`--remote-debugging-address=0.0.0.0` on CDP.
