@@ -1,3 +1,9 @@
+> **CORRECTION 2026-12-10T13:33Z:** the 48/day tier below is **672 runs/day, not 768** - three of the sixteen
+> (`claude-gainer-short-term`, `claude-gainer-ml-live`, `gainer-predictor`) run 12/12/24 per day on live `main`. This
+> report parsed the STORED corpus copy of each workflow, which predates those cron reductions. So the 3,469 total here
+> is an UPPER BOUND and at least 96 of the overstatement is named. See
+> `correction-48-per-day-tier-is-672-not-768-2026-12-10T1333Z.md`.
+
 # Frequency census, re-measured: 3,469 runs/day across 343 workflows — and two derived chains are wrong
 
 **Measured 2026-12-10T13:05Z** by parsing `cron:` out of each stored `WORKFLOWS/<slug>/workflow.yml` (the copy at the slug
