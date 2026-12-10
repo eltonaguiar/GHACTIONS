@@ -1,0 +1,30 @@
+{
+ "measured_utc": "2026-12-10T16:10:59Z",
+ "runs_per_pr": 12,
+ "checks_per_pr": {
+  "distinct_names": 9,
+  "duplicated": [
+   "actionlint x2",
+   "conflict-marker-scan x2",
+   "guard x3"
+  ]
+ },
+ "pair_24h": {
+  "conflict-marker-check": {
+   "total": 200,
+   "push_main": 42,
+   "push_branch": 97,
+   "pr_dispatch": 61
+  },
+  "workflow-lint": {
+   "total": 200,
+   "push_main": 36,
+   "push_branch": 105,
+   "pr_dispatch": 59
+  }
+ },
+ "proposed_then_reverted": "push.branches ['**'] -> ['main'] for both; would remove 202 runs/day",
+ "why_reverted": "conflict-marker-check.yml's own 2026-12-09 comment: ['**'] was widened from [main,'copilot/**','codebuff/**'] after a conflicted merge left 20 workflow files dying at YAML parse time with zero jobs on fix/forward-trackers-20261209, because the gate never ran on that branch. 115 fix/* + 96 claude/* branches make a prefix allow-list infeasible.",
+ "remaining_observability_defect": "three workflows name their job 'guard' (guard-bare-git-add, Workflow PYTHONPATH Guard, Protected Path Guard)",
+ "alternative_if_wanted": "keep push ['**'], drop pull_request (halves runs, keeps coverage, breaks for fork PRs)"
+}
