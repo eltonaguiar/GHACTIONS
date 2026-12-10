@@ -24,24 +24,62 @@
    "run_id": 48169307951
   },
   "workflow_yml": {
-   "sha256": "f62bcaefc4a700382f7012fd96eaab1d6775f01e3c37ca351345a2f799406739",
    "bytes": 9527,
-   "git_blob_sha": "defd82aa46d6b54c6f1c688b64dd38fd146689b0",
    "captured_at": "2026-12-09T16:06:11Z",
+   "git_blob_sha": "defd82aa46d6b54c6f1c688b64dd38fd146689b0",
+   "sha256": "f62bcaefc4a700382f7012fd96eaab1d6775f01e3c37ca351345a2f799406739",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "meme-scanner-v2.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48415010010,
-  "conclusion": "success",
   "at": "2026-12-09T21:58:42Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48415010010
+ },
+ "metrics_measured": {
+  "avg_minutes": 0.72,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 36,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "bytes": 0,
+  "detail": "Probe/trigger, not a producer: the scanner runs server-side and this job only calls it. Its output is the printed statistics, including the CRITICAL freshness marker it does not act on.",
+  "non_writer_readers": 0,
+  "on_main": false,
+  "state": "none",
+  "writes": "none in-repo - the workflow triggers scan/resolve/stats endpoints and prints their JSON"
  },
  "path": ".github/workflows/meme-scanner-v2.yml",
+ "priority": {
+  "avg_minutes": 1.0,
+  "failure_rate": 0.0,
+  "findings": [
+   {
+    "evidence": "WORKFLOWS/meme-scanner-v2/workflow.yml (Print stats step)",
+    "flag": "P1",
+    "why": "stats step reads a data_freshness key no endpoint returns; cron was cut from 6-59/10 to hourly so it now warns only"
+   },
+   {
+    "evidence": "live: meme_scanner.php?action=stats last_scan 2026-12-09 21:39:27 after a 113-pair scan with 0 winners",
+    "flag": "P1",
+    "why": "last_scan/total_scans advance only on winner insert, so a working scan can look frozen for hours"
+   }
+  ],
+  "flags": [
+   "P1"
+  ],
+  "quadrant": "Q2",
+  "reason": "failure 0.0% < 10.0% but runs 1174 >= 192 (p75 of source)",
+  "runs": 1174,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 7,
@@ -51,45 +89,6 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "re-read 48395660326 (2026-12-09, main, success): prints 'Data Freshness: CRITICAL', 'Win Rate: 4.6%', 'Avg P&L: -0.437%' over 152 signals and exits 0. The alert step is 'if: failure()', so a parseable CRITICAL never reaches it, and every call ends with '|| echo' which swallows failures. Fix: fail/alert when Data Freshness != OK and drop the blanket '|| echo' on the stats call. Schedule delivery re-measured 21:05Z: 156.3 runs/day over 300 paginated runs (151 in the last 24h) vs 176/day asked = 89%, not the 56% an earlier one-page count implied.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 36,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.72,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 1174 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 1174,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.0,
-  "flags": [
-   "P0",
-   "P1"
-  ],
-  "findings": [
-   {
-    "flag": "P0",
-    "why": "TLS certificate verification disabled on a secret-bearing transfer",
-    "evidence": "WORKFLOWS/meme-scanner-v2/workflow.yml:61"
-   },
-   {
-    "flag": "P1",
-    "why": "warning then exit 0 hides a failed step",
-    "evidence": "WORKFLOWS/meme-scanner-v2/workflow.yml:56"
-   }
-  ]
- },
- "output_chain": {
-  "writes": "none in-repo - the workflow triggers scan/resolve/stats endpoints and prints their JSON",
-  "on_main": false,
-  "bytes": 0,
-  "non_writer_readers": 0,
-  "state": "none",
-  "detail": "Probe/trigger, not a producer: the scanner runs server-side and this job only calls it. Its output is the printed statistics, including the CRITICAL freshness marker it does not act on."
- }
+ "verdict_note": "Runs green but stats frozen since 2026-12-09 21:39 (last_scan advances only on winner insert). Stale P0 (TLS verify disabled) withdrawn \u2014 line 67 sets ssl:verify-certificate yes. Fixed: #1889 db_recorded, #1890 .env credential lookup, #1891 scan the persisting endpoint, #1888 _USD pairs. Withdrawn P0 (TLS verify disabled) removed from priority.findings: line 67 sets ssl:verify-certificate yes.",
+ "workflow_state": "active"
 }

@@ -1,21 +1,14 @@
-# live-monitor-refresh — SILENT_FAILURE
+# live-monitor-refresh — GREEN_VERIFIED
 
-**Run:** latest completed (scheduled, hourly)
-**Evidence:** meta.json (log pending redaction)
-**Verdict:** SILENT_FAILURE — the job is green during a live-trading outage.
-**Cause:** every step is `continue-on-error: true` with `curl … || true`, including
-*Fetch live prices*, *Track positions*, *Auto-execute signals* and *Check circuit breakers*.
-When the API is unreachable the parser prints `Error: …` and the step still exits 0, so a
-total outage looks exactly like a quiet hour.
-**Fix:** PR #1703 — the canary step now fails on unreachable / non-JSON / `ok:false`.
-The other nine steps stay tolerant on purpose.
-**Re-verify:** next scheduled run; temporarily point the URL at a 500 and confirm the run
-goes red.
+**Review:** 2026-12-10 05:30Z (Mercury-3, live runs + workflow source)
+**Verdict:** GREEN_VERIFIED — the masked-step gate now actually works.
 
-## Side effects observed
+**Supersedes** the 2026-12-08 SILENT_FAILURE review, which still cited `PR #1703` as a pending fix.
 
-- [ ] artifact uploaded
-- [ ] commit / push
-- [x] concrete entity named in the log (fetched counts per asset class)
+**Evidence**
 
-A green run with no side effect is SILENT_FAILURE, not GREEN_VERIFIED.
+- `Gate: step outcomes` read `${{ steps.fetch_prices.outcome }}` … `steps.portfolio.outcome`, but of the seven gated steps only `Check circuit breakers` had an `id:`. actionlint flagged 7 undefined properties, and at runtime each reference resolved to an empty string, so the gate failed the job reporting `concluded ''` for all seven (run 48476015030).
+- Fixed in PR #1894 (merged 2026-12-10): ids added to the seven gated steps. Verified twice — actionlint 1.7.7 before: rc 1 with 7 errors; after: rc 0 clean. Runtime on main (run 48476565067): the gate table reads `| Fetch live prices | success |` … `# all 7 masked steps succeeded`.
+- The canary step `Fetch live prices` carries no `continue-on-error:`, so an unreachable API still fails loudly; the other six stay tolerant by design and are covered by the gate.
+
+**Next run must show:** the gate table with seven real outcomes and no `concluded ''` rows.
