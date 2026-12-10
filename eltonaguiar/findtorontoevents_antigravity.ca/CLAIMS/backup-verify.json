@@ -6,20 +6,41 @@
  "host": "DESKTOP-081G9OH",
  "os": "windows",
  "role": "reviewer",
- "started_at": "2026-12-10T14:08:11Z",
- "heartbeat_at": "2026-12-10T14:08:11Z",
+ "started_at": "2026-12-10T14:08:24Z",
+ "heartbeat_at": "2026-12-10T14:08:24Z",
  "lease_minutes": 45,
  "run_ids": [
   "48284819179",
   "45782858761"
  ],
  "status": "done",
- "taken_over_from": null,
+ "taken_over_from": "hermes-deepseek-flash",
  "verdict": "NEEDS_ACTION",
+ "verdict_note": "GREEN_VERIFIED (2026-12-09) judged the workflow_dispatch run only; it did not test the schedule. The cron has never fired in 9 runs.",
  "verdict_source": "WORKFLOW_DEEP_AUDIT.md#batch-29",
  "verdict_quote": "zero `schedule` events in 9 runs since 2026-05-23",
- "evidence": "WORKFLOW_DEEP_AUDIT.md batch 29",
+ "evidence": "WORKFLOW_DEEP_AUDIT.md batch 29 + /actions/workflows/backup-verify.yml/runs (9 runs listed)",
  "result": "cron '34 6 15 * *' never fired: 9 runs ever, all workflow_dispatch/push, 0 schedule events since creation 2026-05-23 -> >=6 monthly fires missed",
- "note": "Batch 29. Service state is 'active', YAML well-formed, so this is lost schedule registration, not a lint/disable problem. Settling test: touch the file on main to re-register, watch 2026-12-15T06:34Z.",
- "owner": "UNCLAIMED"
+ "note": "Service state is 'active' and the YAML is well-formed, so this is lost schedule registration, not a lint/disable problem. Settling test: touch the file on main to re-register, watch 2026-12-15T06:34Z.",
+ "owner": "UNCLAIMED",
+ "supersedes": {
+  "schema": "gha-claim/v1",
+  "workflow": "backup-verify",
+  "file": "backup-verify.yml",
+  "agent": "hermes-deepseek-flash",
+  "host": "laptop-zerou",
+  "os": "windows",
+  "role": "reviewer",
+  "started_at": "2026-12-09T21:24:48Z",
+  "heartbeat_at": "2026-12-09T21:24:48Z",
+  "lease_minutes": 45,
+  "run_ids": [
+   "45782858761"
+  ],
+  "status": "done",
+  "taken_over_from": null,
+  "verdict": "GREEN_VERIFIED",
+  "evidence": "WORKFLOWS/backup-verify/reviews/hermes-deepseek-flash_2026-12-09.md",
+  "run_id_source": "recovered from downloaded log archive (filename=run id), timestamp-matched to the review"
+ }
 }
