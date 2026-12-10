@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 460 workflows | 9 shards
 
-Verdicts: BY_DESIGN=48, COST_DEFECT=1, GREEN_VERIFIED=403, NEVER_RAN=1, PROVISIONAL_GREEN=3, SILENT_FAILURE=4
+Verdicts: BY_DESIGN=49, COST_DEFECT=1, GREEN_VERIFIED=404, NEVER_RAN=1, SILENT_FAILURE=5
 
 Final states: ACTIVE_WORK=79, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=342 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -21,10 +21,12 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 |---|---|---|---|---|---|---|---|---|---|---|
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48398458121 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48285387294 | ACTIVE_WORK | - | - |
+| SILENT_FAILURE | Q4 | schedule | `rapid-validation-CLAUDECODE_Feb152026` | 0 | - | - | 48442889483 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | SILENT_FAILURE | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48292246878 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48401342749 | ACTIVE_WORK | - | - |
 | COST_DEFECT | Q3 | schedule | `audit-dashboard` | 7 | 5,649 | 1,540 | 48396214860 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | BY_DESIGN | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48301182003 | COST_ONLY | - | - |
+| BY_DESIGN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q4 | schedule | `discord-bot` | 7 | 11,338 | 0 | 48197059481 | ONE_OFF_ARCHIVE | - | - |
 | BY_DESIGN | Q4 | schedule | `discord_status` | 7 | 191 | 0 | 48199479468 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |
@@ -356,8 +358,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `what-worked-insights` | 1 | 53 | 0 | 48402622014 | STABLE | 48402622014 | - |
 | GREEN_VERIFIED | Q2 | schedule | `winner-pattern-scanner` | 5 | 777 | 0 | 48414231671 | STABLE | 48414231671 | - |
 | GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 48448867766 | ACTIVE_WORK | - | hermes-deepseek-flash |
-| PROVISIONAL_GREEN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
-| PROVISIONAL_GREEN | Q4 | schedule | `rapid-validation-CLAUDECODE_Feb152026` | 0 | - | - | 48442889483 | ACTIVE_WORK | - | hermes-deepseek-flash |
 
 ## main (43)
 
@@ -386,6 +386,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | push | `dispatch-registry-changed` | 5 | 3 | 0 | 48157061140 | STABLE | 48157061140 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `f821-gate` | 1 | 173 | 0 | 48325246447 | STABLE | 48325246447 | - |
 | GREEN_VERIFIED | Q? | push | `fix-battleground` | 6 | 9 | 0 | 48164839223 | STABLE | 48164839223 | - |
+| GREEN_VERIFIED | Q4 | push | `fix-survival` | 0 | - | - | 48456095943 | ACTIVE_WORK | 48456095943 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q? | push | `guard-ops-workflows` | 6 | 6 | 0 | 46935675646 | STABLE | 46935675646 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `hypothesis-registry-guard` | 4 | 44 | 0 | 48168663759 | STABLE | 48168663759 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `masking-policy-lint` | 4 | 349 | 0 | 48276454298 | STABLE | 48276454298 | - |
@@ -405,7 +406,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | pull_request | `validation-gates` | 4 | 371 | 0 | 48321305102 | STABLE | 48321305102 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `walkforward-gate` | 5 | 173 | 0 | 45750630635 | STABLE | 45750630635 | - |
 | GREEN_VERIFIED | Q? | pull_request | `workflow-pythonpath-guard` | 3 | - | - | 48324911029 | STABLE | 48324911029 | - |
-| PROVISIONAL_GREEN | Q4 | push | `fix-survival` | 0 | - | - | 48456095943 | ACTIVE_WORK | 48456095943 | hermes-deepseek-flash |
 
 ## dispatch (48)
 

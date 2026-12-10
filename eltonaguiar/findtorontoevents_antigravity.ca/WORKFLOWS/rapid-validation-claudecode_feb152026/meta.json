@@ -21,7 +21,7 @@
  },
  "path": ".github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml",
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-10T01:32Z",
+ "reviewed_at": "2026-12-10",
  "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -31,6 +31,18 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "PROVISIONAL_GREEN",
- "verdict_note": "This was a DARK workflow: 1,207 runs total and no corpus row until 2026-12-10, so every review on this page was blind to it. Cron is '19 */4 * * *' (6/day) although the file's own header comment says 'Auto-run every 15 minutes' - the comment is stale, the cron is not 15-minute. Last three runs (48442889483 00:47, 48397206772 20:24, 48349179428 16:27) all concluded success, so this is PROVISIONAL_GREEN: the run conclusion is all that is known, no log was read."
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "This was a DARK workflow: 1,207 runs total and no corpus row until 2026-12-10, so every review on this page was blind to it. Cron is '19 */4 * * *' (6/day) although the file's own header comment says 'Auto-run every 15 minutes' - the comment is stale, the cron is not 15-minute. Last three runs (48442889483 00:47, 48397206772 20:24, 48349179428 16:27) all concluded success, so this is PROVISIONAL_GREEN: the run conclusion is all that is known, no log was read. 2026-12-10 demoted from PROVISIONAL_GREEN to SILENT_FAILURE on run 48505311263, which concluded success while printing 'Status: FAILED' / 'Error: Database connection failed', with the very next step reporting 'Initialized: True', 'Last updated: Never', 'Promoted: 0', 'Testing: 0', 'Eliminated: 0' - the engine had produced no ranking at all. It was held green by continue-on-error: true plus a trailing '|| echo \"$RESP\"'. The same run also echoed a literal endpoint key twice (the step-script echo and the Summary step). Fixed in PR #1989: key moved to secret RAPID_VALIDATION_KEY, ok:false or non-JSON now exits 1, FTP upload failures raise ::error instead of an unconditional 'Files deployed'. Next run must be RED with 'Error: Database connection failed' until the server-side DB is repaired - a green run with 'Status: FAILED' in it must not reappear.",
+ "output_chain": {
+  "measured_utc": "2026-12-10T11:30Z",
+  "writes": "rapid_validation/dashboard_CLAUDECODE_Feb152026.html and rapid_validation/api/*.php on findtorontoevents.ca, pushed by curl -T over FTP (step 'Deploy PHP validation script to server'). The rankings themselves live in the server-side MySQL the PHP reads, not in the repo.",
+  "on_main": true,
+  "on_main_note": "the source files are on main under rapid_validation/; the OUTPUT (rankings) is server-side and never committed",
+  "non_writer_readers": 1,
+  "reader_paths": [
+   "KIMI_RISEOFTHECLAW/live_scanner.py"
+  ],
+  "state": "empty-producer",
+  "detail": "Run 48505311263 shows the producer side working and the consumer side empty: the deploy step uploaded the dashboard and api files to the webroot, then GET run_validation.php answered {'ok': false, 'error': 'Database connection failed'} and action=status answered 'Initialized: True', 'Last updated: Never', 'Promoted: 0', 'Testing: 0', 'Eliminated: 0'. So the dashboard is reachable but has never had a ranking to show - the chain is broken at the engine's database, not at the page. Nothing in /audit reads it: the audit payload has no rapid_validation source."
+ }
 }
