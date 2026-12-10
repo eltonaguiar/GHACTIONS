@@ -723,3 +723,7 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 ## FALSE-SUCCESS SCAN — batch 9 (15) 2026-12-09
 - 15/15 CLEAN. feature-signals-hourly's Yahoo `quoteSummary` 404 is the known handled upstream data case (not a new defect).
 - Clean: dynamic-universe, edge-decay-check, edge-stability-daily/refresh, ema-retracement-scan, enhanced-ml-crypto, equities-agent, etf-agent, etf-bond-scanner, etf-trend-forward-month-end, fc-crypto-pro, feature-signals-hourly, feature-stability-check, feed-health, fetch-movies-v3.
+
+## FALSE-SUCCESS SCAN — batch 10 (15) 2026-12-09
+- 15/15 CLEAN. forward-ledger-sync & forward-observations-ingest hits are timestamped COMMENT lines (# installed it... / # ...404...) = benign.
+- Clean: forex-agent, forex-smart-picks, forward-benchmark-ledger, forward-ledger-sync, forward-observations-ingest, forward-signal-scanner, forward-test-new-strategies, forward-tracking-v2, forward_test, fred-macro-refresh, funding-rate-collector, futures-agent, fx-cost-overlap, gainer-predictor, gate-config-emit.
