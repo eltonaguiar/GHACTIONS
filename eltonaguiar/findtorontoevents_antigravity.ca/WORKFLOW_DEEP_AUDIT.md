@@ -758,3 +758,8 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 - **penny-stock-picks (success)**: `[penny_picks] WARNING: store_picks: HTTP 404 - trea...` — store_picks endpoint 404 (upstream path). Check endpoint.
 - Known: pead-shadow-collector (yfinance 404), penny-skyrocket-runner (Yahoo 404), peer-claim-verification (SKIP = benign).
 - Clean: non-crypto-ab-test, now-scanner, obi-snapshot, operator-review-today, ops-log-audit, optimize-score-thresholds, outcome-resolver, overnight-mutations, paper-pilot-daily, parquet-ingest.
+
+## FALSE-SUCCESS SCAN — batch 17 (15) 2026-12-09
+- **picks-now-live-pnl: CANCELLED** (`##[error]The operation was canceled.`) — investigate cause (concurrency cancel vs timeout).
+- picks-now-refresh: Yahoo quoteSummary 404 x211 (known). poc-picks-checkpoint: Traceback in an OLD run (2026-11-26) — stale, low prio. polymarket-signals: IN_PROGRESS now.
+- Clean: pick-data-quality-gate, pick-funnel-nightly, pick-monitor-30min, pod-emission-audit, pod-h201-forward-clock, populate-alpha-macro-daily, portfolio-tracker(s), pre-spike-scan, prediction-market-agents, prediction-quality-tracker.
