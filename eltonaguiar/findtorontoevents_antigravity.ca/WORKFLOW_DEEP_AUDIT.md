@@ -2772,3 +2772,47 @@ The outstanding item from section 3 is closed. Scheduled run **48670889987** (23
 Same run surfaced a strategy-level warning worth carrying forward: `WR 4.5% over n=156 resolved signals, z=-11.37, p=0.001, 95% CI 2.2-9` — the scanner buys already-pumped pairs long-only with a 2h horizon. That is a finding about the strategy, not a failure of the workflow.
 Live blockers remaining: **0**. Owner-side item still open: rotate the server-side meme key (the pre-#2071 literal is still in git history) and alpha-engine-fast's non-Binance data source.
 **Post-addendum, 18:22 EST — one new red class appeared.** Scheduled run **48667670019** (`AI-Model Portfolios — Daily EOD`, 22:57Z) failed with `pymysql.err.OperationalError (2013, 'Lost connection to MySQL server during query')`, then `db.rollback()` on the dead connection raised `InterfaceError(0,'')` and the process exited 1. The previous day's scheduled run was green, so this is a DB-host drop on a long query against 50webs shared MySQL — the same family as open #1917 and the #2096 watchdog — amplified by a bug: `run_daily.py:690` rolls back without checking the connection is alive. The same run logged a *handled* `_binance_history geo-blocked (HTTP 451) on 8 request(s)`; that one worked as designed (other price sources used), but it shows the runner-IP geo-fence is now hitting more consumers than alpha-engine-fast. Sheet row 12 → NEEDS_ACTION. A dispatch rerun (48669995277, 23:11Z) was still running at 23:22Z.
+
+## Tick 39 — 2026-12-10 18:25–19:00 EST (`hermes-deepseek-flash-psc`)
+
+**Headline:** zero new live blockers. One owner fix landed and I verified it at the fixed sha; one old escalation got its root cause pinned to a specific file and line, and a second defect turned up in the same workflow. Corpus unchanged: open PRs 0, open issues 6 (0 untriaged).
+
+### 1. Corpus delta (GraphQL + REST)
+- **PR #2103 MERGED** 2026-12-10T23:49:57Z by eltonaguiar — `ci(riseoftheclaw): make the quality gate actually run`, merge `8eb0befa`. Open PRs 0 → 0.
+- Owner commit `dae77b28` 23:50:01Z — `ci(auto-retire): fetch dashboard_data.json, fail when 0 strategies are evaluated`.
+- Two pushes 3 s apart (23:50:02Z `8eb0befa`, 23:50:05Z `dae77b2`) cancelled **8 push-trigger guard runs** and immediately re-ran them green at the newer sha. Concurrency by design, not a defect — but it is why a short window can show a burst of "cancelled" rows.
+- Open issues stay **6** (#1843, #1917, #1931, #1966, #1984, #2090); no new issue was needed because both findings below sit inside workflows the owner is already actively fixing.
+
+### 2. `ai-model-portfolios-daily` — FIX LANDED and exercised at the fixed sha
+Tick 38 recorded the `pymysql 2013` → `db.rollback()` → `InterfaceError(0,'')` chain as "hardening owed". The owner shipped it as **PR #2104, merge `8092afce`, 23:11:18Z**:
+- `tools/portfolios/run_daily.py:114-122` — the write path reconnects (`ping(reconnect=True)`) instead of dying on a dead socket.
+- `:199-205` and `:730-732` — `rollback()` swallows a rollback failure so it cannot mask the original exception.
+- **Verification, not the message:** dispatch run **48669995277** has `head_sha = 8092afce` (it ran the patched code), started 23:11:53Z and finished 23:19:36Z **success** with no drop — the same ~8-minute DB write path that failed at 22:57Z.
+- Scheduled proof is calendar-bound: cron is `56 22 * * 1-5`, so the next scheduled run is **2026-12-11T22:56Z**. Sheet row 12 → DONE (fix landed; the scheduled badge is a date, not an action).
+
+### 3. `alpha-engine-fast` — root cause is a missing third fallback tier, not "a geo-block"
+Tick 38 described this as a runner-IP geo-fence needing "a non-Binance premiumIndex source or a non-US runner". Reading the code narrows it to a one-file patch:
+- `alpha_engine/funding_rate_arb.py:118-121` — after trying `FAPI_BASES` (Binance futures) **and** `BYBIT_BASES`, both of which answer 451 to runner IPs, it calls `_scan_health.record_data_outage("premiumIndex (Binance fapi + Bybit)")`. There is no third tier.
+- `alpha_engine/production_scanner.py:6963-6987` — `_enforce_scan_health_exit()` turns *any* recorded outage into `::error::Market-data outage …` and exit 1, so one strategy's upstream block fails the whole workflow.
+- **The runner is not blocked from everything:** run 48660434363's own log shows `fetch_funding_rate(BTCUSDT) = 0.000030 from okx_funding`, and the same for 9 more symbols (`ALL sources exhausted` only for delisted pairs such as TON11419USDT/RNDRUSDT). OKX `/api/v5/public/funding-rate` is reachable from that runner minutes earlier.
+- The fix is therefore **a third fallback tier in `funding_rate_arb._fetch_premium_index` (OKX)** — not a non-US runner, and not a gate change (lowering the gate would re-create the masked-green class the gate exists to catch).
+- Cadence `3 */2 * * *`; six consecutive reds 14:17Z→22:15Z; next fire 00:03Z. Runs queue 35–70 min before starting (`created 22:15:34Z`, `run_started 22:53:11Z`), so the red badge lands long after the cron time.
+- **Second defect in the same workflow (new, tick 39):** the install step is `pip install yfinance pandas numpy scikit-learn joblib requests fredapi pandas-datareader` — **no pymysql** — while the step env configures `AUDIT_DB_*` correctly. Every run therefore logs `[AUDIT SYNC] pymysql not installed -- skipping MySQL sync` and `0 MySQL rows (PUSH FAILED)`. The trade_log rows this workflow claims to push have never reached the audit DB from this workflow. One-line fix.
+- Sheet row 19: verdict class **SILENT_FAILURE → NEEDS_ACTION** (masking is gone; what remains is upstream source + dependency).
+
+### 4. Run window (`created >= 23:20Z`: 115 runs; wider `>= 21:30Z`: 494 runs)
+- 23:20Z window: 93 success, 9 cancelled (8 = the push pair above, 1 = Conflict Marker Check superseded at the same second), 14 in progress, **0 failure**, **0 never-started**.
+- Wider 21:30Z window: 473 success, 9 cancelled, 8 in progress, **4 failure** — all four already triaged at ticks 37/38 (`rapid-validation` 22:00Z and `meme-scanner-v2` 22:17Z pre-fix; `alpha-engine-fast` 22:15Z and `portfolios` 22:57Z above).
+- No `jobs=[]` / `run_started_at == created_at` reds in either window.
+
+### 5. Sheet delta (connector read of `A1:R520`, 457 rows)
+6 cells differ from the tick-38 snapshot, none of them a regression:
+- my own t38 writes landing in the snapshot (`ai-model-portfolios-daily` verdict/note, `alpha-engine-fast` verdict, `meme-scanner-v2` note, `torontoevent-rapid-validation` note);
+- **two takeover claims by `opencode-subq-savant-1.4`**: `mercury2-retrain` (row 241) and `mutation-analysis-report` (row 272) moved assignee → that seat, Status2 → DONE. Their notes justify it with a green scheduled run plus a stale `in_progress` at `hb10:01Z`, but **Verdict stays RED on both rows** — DONE with a RED verdict is internally inconsistent and worth a peer check on the next pass. I did not touch either row.
+- Wrote and read back this tick: `R12`, `H12=DONE`, `R19`, `E19=NEEDS_ACTION`.
+
+### 6. Coverage pulse
+`coverage 341/341 scheduled (100%) | open PR 0 | open issues 6 (0 untriaged) | live blockers 0 | owner actions 2 (alpha-engine-fast OKX tier + pymysql)`
+
+Quota at tick end: core 2443, GraphQL 4953, search 30. All writes were sheet cells + this block + per-app notes; no PR/issue comments (nothing needed one).
+
