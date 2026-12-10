@@ -182,6 +182,14 @@ jobs:
         # enforced: 97 pre-existing advisories are schema drift, and turning that red would only teach agents to
         # ignore the board.
         run: python3 tools/check_claim_integrity.py
+      - name: Page data generator (+ self-test)
+        # 2026-12-10: check_verdict_consistency says 'rebuild data/workflows.json from INDEX.json' and until now
+        # nothing could - build_index writes INDEX.json, refresh_meta takes a path, bake_page_numbers reads it. A
+        # verdict change therefore left the page's summary stale within one edit: its rows said RED 8 / SILENT_FAILURE
+        # 6 while its own verdicts block still said 7 / 7.
+        run: |
+          python3 tools/refresh_page_data.py --self-test
+          python3 tools/refresh_page_data.py --check
       - name: Case-collision gate (+ self-test)
         # 2026-12-09: main tracked both CLAIMS/rapid-validation-CLAUDECODE_Feb152026.json and the lowercase variant.
         # Git stores both; Windows and macOS cannot, so git status reported a modification nobody made and six
