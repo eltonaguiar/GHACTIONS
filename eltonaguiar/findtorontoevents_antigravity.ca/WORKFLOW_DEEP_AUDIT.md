@@ -2525,3 +2525,36 @@ PRs: **#2074** (admin-key sweep, UNKNOWN mergeable, needs the secret first), **#
 ### Coverage pulse
 coverage **341/341 scheduled (100%)** | actionable **4 open issues + 4 open PRs + 39 sheet NEEDS_ACTION** | blockers: #2074 needs the secret before merge, #2083 needs the one-line fix + a version-aware lint gate, #2081 needs the secrets to stop being rewritten by unrelated work.
 
+## BATCH 33 — 2026-12-10 12:05 EST (seat hermes-deepseek-flash-psc)
+
+**Scope:** the two open PRs, the issue list, a live-run window `created>=16:00Z` (333 runs, page 1 of 4), and a live probe of every PHP file in `live-monitor/api/`.
+
+### NEW — the 50webs deploy writes its own "PHP-5.2-safe" stub with literal backslash-n (issue #2088)
+Probed all **32** PHP files under `https://findtorontoevents.ca/live-monitor/api/` (`X-Powered-By: PHP/5.2.17`). Four are dead, all returning HTTP 200 with PHP error text:
+- `sports_failover_proxy.php` — `Unexpected character in input: '\' (ASCII=92) state=1 on line 1`. Root cause: `torontoevent-deploy-live-monitor.yml:249` opens a **quoted** heredoc (`<<'PYEOF'`) and lines 257–266 hold `"<?php\\n"`-style double escapes, so Python writes a literal backslash-n. Line 267 (`cfg = "<?php\n..."`) uses single escapes and is valid — the contrast proves the typo. Every deploy re-breaks the endpoint.
+- `db_audit.php:3` — `__DIR__` (5.3+) → path becomes `__DIR__/db_config.php`, fatal.
+- `sports_value_analyze_lib.php:191` — closure → `unexpected T_FUNCTION`.
+- `sports_value_analyze_cli.php:32` — `http_response_code()` (5.4+) → fatal on the deny path; same 5.4 call at `pair_fingerprint.php:59` and `db_connect.php:33` on their DB-failure paths.
+Blind spots: the deploy's verify step curls only `torontoevent.net` (PHP 8); `sports-smoke-and-e2e.yml` verifies `sports_value_analyze_lib.php` by repo-vs-FTP sha256, so a byte-identical parse error passes; broken endpoints answer 200 so `curl -f` callers do not fail.
+
+### #2083 CLOSED — fix merged and verified on the deployed host
+#2085 merged 16:47Z (`33fa70e`). `pair_fingerprint.php?action=status` → 200 `{"ok":true,...,"fingerprints":47}` on 3 probes 16:47–16:56Z under `PHP/5.2.17`, versus `Parse error ... line 67` on 3 probes at 16:05–16:12Z. Residual 5.4-only `http_response_code` at line 59 folded into #2088.
+
+### NEW — SM_ADMIN_KEY does not exist and already produced a red run (issue #2090)
+Secrets: `total_count: 100`, page 2 empty, **no `SM_ADMIN_KEY`**; 7 variables, none match. Main references it **98 times across 14 workflow files** (top: sports-betting-refresh 18, worldclass-intelligence 16, worldclass-pipeline 14, live-monitor-refresh 10, smart-money-tracker 8). #2071 (merged 15:54:21Z) replaced the literal key with the secret in `live-monitor-refresh.yml`; the first run after it, **48596825817** (16:45:56Z), failed with `SM_ADMIN_KEY:` blank and `##[error]live_prices.php did not answer`, cascading 7 annotations from the step-outcome gate. Seven prior hourly runs (09:46–15:46Z) were green. This closes the loop on the #2071 finding from batch 32 with a live failure.
+
+### Live-run window (333 runs since 16:00Z, 2 failures)
+- 48596825817 Live Trading Monitor Auto Refresh — the empty-key red above (REAL_DEFECT → #2090).
+- 48595988420 Run Backtests & Deploy Dashboards — `TimeoutError: timed out` connecting to the FTP host inside "Deploy dashboard to torontoevent.net via FTP"; previous run 14:58Z green → UPSTREAM/transient, no code defect.
+
+### PR triage
+- **#2085** merged (PHP 5.2 ternary) — verified live (above).
+- **#2086** open (+78/−76): actionlint install retry+verify is sound (check green on head `1b83413`; the one `cancelled` actionlint is the superseded run). But its template-deletion hunk is obsolete: #2082 already retired the file by renaming it to `_dynamic-runner-template.yml.template` at 16:15Z, so the branch (merge base 15:45Z) deletes a path that no longer exists and `mergeable` stays `null/unknown`. Commented: rebase drops that commit, keep the lint fix.
+- Merged since batch 32: #2078, #2079, #2080, #2081's follow-ups, #2082, #2084. Closed: #2074 (superseded by #2071+#2064).
+
+### Sheet
+458 rows read (+1), 457 workflow rows. Two changes, both by `opencode-subq-savant-1.4`: `paper-trading` CLAIMED→DISCARD, `sports-forensics-weekly` CLAIMED→DONE. **0 regressions.** Board: DONE 382, NEEDS_ACTION 39, DISCARD 23, PROVISIONAL_GREEN 8, GREEN_VERIFIED 5, UNCLAIMED 0.
+
+### Coverage pulse
+coverage **341/341 scheduled (100%)** | actionable **2 open PRs + 7 open issues + 39 sheet NEEDS_ACTION** | blockers: #2088 (deploy stub + 3 files), #2090 (missing secret, hourly red), #2086 (rebase), 39 NEEDS_ACTION rows still needing owners.
+
