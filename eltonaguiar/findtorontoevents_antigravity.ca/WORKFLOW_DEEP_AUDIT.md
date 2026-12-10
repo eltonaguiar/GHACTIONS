@@ -827,3 +827,43 @@ Method: live `gh api repos/<repo>/actions/workflows/<id>/runs?branch=main&per_pa
 - **Systemic re-adjudication:** ~24 rows still carried RED from the 2026-12-09T10:44-10:48Z push storm (67 push runs and ~496 total runs in 20 min; 34 workflows produced zero-job startup failures with no log). zero-job-run-guard's latest scan (48525970428) reports `zero-job runs: 0` across 300 runs, so the condition is not recurring. Weekly/monthly crons in that set cannot re-confirm until their next tick; their last real execution is green.
 - **genome-daily-pipeline** is the only actionable row this batch: FTP 530 on tdotevent.ca is a credential/owner gap, retried 3x inside the run and still failing on the 09:18 schedule, while a 09:52 manual dispatch passed. Owner should rotate/verify the tdotevent.ca FTP secret or whitelist the runner IP.
 - **Sheet mirror gap:** zero-job-run-guard is a live hourly scheduled workflow with no row in tracker `GH ACtions` (sheet has 341 scheduled rows vs 343 live schedule-trigger workflows). Owed: one row inserted alphabetically at "zero-job-run-guard".
+
+
+## Batch: alpha-engine-fast, alpha-engine-live, claude-gainer-ml-live, meme-scanner-v2 — 2026-12-10 05:59 EST
+Reviewer: hermes-deepseek-flash-psc (deepseek-flash). Method: last-10 run metrics from Actions API + full `gh run view --log` on the latest completed run; classified on real `##[error]`/`##[warning]` annotations and timestamped runtime lines, NOT echoed script source.
+
+| workflow | latest run | conclusion | fails/10 | avg/max min | verdict | defect |
+|---|---|---|---|---|---|---|
+| alpha-engine-fast | 48523286219 | success | 0/10 | 25.2 / 32.1 | NEEDS_ACTION | MASKED |
+| alpha-engine-live | 48506056586 | success | 0/10 | 42.9 / 55.2 | NEEDS_ACTION | MASKED |
+| claude-gainer-ml-live | 48525684460 | success | 0/10 | 6.5 / 11.8 | NEEDS_ACTION | REAL_DEFECT |
+| meme-scanner-v2 | 48526431740 | success | 0/10 | 0.9 / 1.4 | NEEDS_ACTION | REAL_DEFECT |
+
+### alpha-engine-fast — MASKED false success
+`##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)` → `No data retrieved. Exiting.` and the run is still `success`.
+- premiumIndex: `fapi1.binance.com` and `fapi2.binance.com` both `429 Too Many Requests` (rate limit, not geo).
+- openInterest/ticker: `HTTP 451` geo-block (Binance Futures), failover to Bybit also reports geo-blocked.
+- `FRED_API_KEY rejected (HTTP 400 …)` → keyed FRED macro inputs disabled for the run.
+Fix: exit non-zero when `No data retrieved`; back off on 429 (shared IP) and rotate the FRED secret.
+
+### alpha-engine-live — MASKED (swallowed steps)
+Green, 0 `##[error]`, `Pushed successfully`, picks synced. Two continue-on-error steps swallow real failures:
+- `Compute institutional cycle metrics` → `Traceback (most recent call last)` 09:14:40Z
+- `Strategy Consensus Matrix` → `[ERROR] No payload data found. Exiting.` 09:14:40Z
+Fix: surface these as annotations / fail the step when there is no payload.
+Perf: 42.9 min avg (max 55.2) — 2 runs/hour ⇒ ~21 h/day of runner time.
+
+### claude-gainer-ml-live — REAL_DEFECT (threshold above attainable range)
+Green and commits, but: `##[warning]all 334 ranked coins below the relative floor 0.50 (highest 0.462) — the threshold is above the model's attainable range, so no scan can produce a pick` + `[PICKS] 0 new picks (3 total)`.
+Also: `sh: line 2: scanner: command not found` and `No claude_performance.json found` → scorecard not synced.
+Fix: recalibrate the 0.50 floor to the model's actual distribution (max seen 0.462) or fix the score normalisation; repair the `scanner` reference.
+
+### meme-scanner-v2 — REAL_DEFECT (threshold unreachable, ledger frozen)
+Green, 0 `##[error]`, but 3 real `##[warning]`:
+- `monitor reported ISSUES DETECTED - the scanner has not produced fresh data`
+- `best score this scan is 37, below the 70 threshold - mc_winners receives nothing, so total_scans and last_scan freeze even though the scan ran`
+- `SCAN_OUTCOME=skipped`; `total_scans: before=unknown after=216`
+So the earlier "data_freshness not fresh" is now explained: score 37 < 70 → mc_winners empty → total_scans/last_scan frozen. Not a connectivity fault.
+Fix: lower/justify the 70 threshold against observed score distribution, or stop deriving freshness from a ledger that only advances on winners.
+
+Sheet: G/H/Q/R cells owed (blocked — Drive connector 404 on spreadsheet 19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMo).
