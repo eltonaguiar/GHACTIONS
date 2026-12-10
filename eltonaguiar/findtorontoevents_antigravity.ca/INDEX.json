@@ -12,17 +12,17 @@
  "verdicts": {
   "BY_DESIGN": 39,
   "NEVER_RAN": 7,
-  "GREEN_VERIFIED": 392,
+  "GREEN_VERIFIED": 393,
   "COST_DEFECT": 1,
-  "PROVISIONAL_GREEN": 1,
+  "PROVISIONAL_GREEN": 7,
   "SILENT_FAILURE": 6,
   "MASKED": 4,
-  "RED": 8
+  "RED": 1
  },
  "final_states": {
   "COST_ONLY": 1,
-  "ACTIVE_WORK": 85,
-  "STABLE": 334,
+  "ACTIVE_WORK": 84,
+  "STABLE": 335,
   "ONE_OFF_ARCHIVE": 38
  },
  "quadrants": {
@@ -4008,7 +4008,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
@@ -4023,7 +4023,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
     "id": 48412095589,
     "conclusion": "failure",
@@ -4031,8 +4031,8 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "run 48412095589: '##[warning]commit/push budget 600s is spent - not starting git' -> 'Commit/push budget 600s exhausted before backoff; aborting'.",
+   "last_verified_run_id": "48441890802",
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 957.0,
     "runs": 377,
@@ -4040,7 +4040,7 @@
     "avg_minutes_per_run": 2.5,
     "wasted_minutes": 31.2
    },
-   "verdict_note": "run 48412095589: '##[warning]commit/push budget 600s is spent - not starting git' -> 'Commit/push budget 600s exhausted before backoff; aborting'."
+   "verdict_note": "RED predates the sampled window: the last three runs (48441890802, 48432922243, 48428683555) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim."
   },
   {
    "slug": "crypto-ml-tracker",
@@ -5971,13 +5971,13 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "RED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "workflow_dispatch",
    "priority_quadrant": "Q?",
    "priority": null,
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
     "id": 48330703533,
     "conclusion": "failure",
@@ -5985,10 +5985,10 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "new corpus entry - this workflow was the one 'dark' workflow the gate reported (live in Actions, no corpus row). Latest run 48330703533 (2026-12-09T14:59:51Z, dispatch, main) FAILED at step 'Refuse credentials and lint every file' with '::error::refusing to deploy deployed_snapshot/findstocks2_global/api/db_config2.sample.php - configuration stays on the host'. The run one minute earlier (48330485169, 14:58:46Z) succeeded, so the same manual trigger both deploys and is refused depending on payload.",
+   "last_verified_run_id": "48416044579",
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": null,
-   "verdict_note": "new corpus entry - this workflow was the one 'dark' workflow the gate reported (live in Actions, no corpus row). Latest run 48330703533 (2026-12-09T14:59:51Z, dispatch, main) FAILED at step 'Refuse credentials and lint every file' with '::error::refusing to deploy deployed_snapshot/findstocks2_global/api/db_config2.sample.php - configuration stays on the host'. The run one minute earlier (48330485169, 14:58:46Z) succeeded, so the same manual trigger both deploys and is refused depending on payload."
+   "verdict_note": "RED was run 48330703533 (2026-12-09T14:59); the workflow has since run successfully at 48416044579 (2026-12-09T22:03). Recovery is NOT reviewed - no log of 48416044579 was read - so this is PROVISIONAL_GREEN, not a fix claim."
   },
   {
    "slug": "deploy-riseoftheclaw",
@@ -9276,7 +9276,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
@@ -9291,7 +9291,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
     "at": "2026-12-09T09:58:29Z",
     "branch": "main",
@@ -9299,8 +9299,8 @@
     "id": 48276057930
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "run 47860290193: '[hc-parity] picks=3500 divergent=1 js=0.15s py=0.01s' then exit 1 - a real JS/Python divergence.",
+   "last_verified_run_id": "48430624185",
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 6.0,
     "runs": 6,
@@ -9308,7 +9308,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 3.6
    },
-   "verdict_note": "run 47860290193: '[hc-parity] picks=3500 divergent=1 js=0.15s py=0.01s' then exit 1 - a real JS/Python divergence."
+   "verdict_note": "RED was run 48284451368 (2026-12-09T10:45); the workflow has since run successfully at 48430624185 (2026-12-09T23:27). Recovery is NOT reviewed - no log of 48430624185 was read - so this is PROVISIONAL_GREEN, not a fix claim."
   },
   {
    "slug": "hierarchical-bayes",
@@ -11317,7 +11317,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
@@ -11332,7 +11332,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
     "id": 48308791351,
     "conclusion": "success",
@@ -11340,8 +11340,8 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "run 48229737040: 'Python 3.10 was not found' then 'ERROR: Could not find a version that satisfies the requirement scikit-learn>=1.9.1' -> No matching distribution. requirements demand >=1.9.1 (needs >=3.12) while the job pins 3.10.",
+   "last_verified_run_id": "48308791351",
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 16.0,
     "runs": 8,
@@ -11349,7 +11349,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "run 48229737040: 'Python 3.10 was not found' then 'ERROR: Could not find a version that satisfies the requirement scikit-learn>=1.9.1' -> No matching distribution. requirements demand >=1.9.1 (needs >=3.12) while the job pins 3.10."
+   "verdict_note": "RED was run 48284618928 (2026-12-09T10:46); the workflow has since run successfully at 48308791351 (2026-12-09T13:07). Recovery is NOT reviewed - no log of 48308791351 was read - so this is PROVISIONAL_GREEN, not a fix claim."
   },
   {
    "slug": "ml-feedback-loop",
@@ -12689,7 +12689,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
@@ -12704,7 +12704,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
     "id": 48412215685,
     "conclusion": null,
@@ -12712,8 +12712,8 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "run 48412215685: 'commit/push budget 360s exhausted before backoff; aborting' - same push-budget defect as crypto-intraday-sim, same minute.",
+   "last_verified_run_id": "48444667007",
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 277.0,
     "runs": 194,
@@ -12721,7 +12721,7 @@
     "avg_minutes_per_run": 1.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "run 48412215685: 'commit/push budget 360s exhausted before backoff; aborting' - same push-budget defect as crypto-intraday-sim, same minute."
+   "verdict_note": "RED predates the sampled window: the last three runs (48444667007, 48433054440, 48422963380) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim."
   },
   {
    "slug": "operator-review-today",
@@ -16518,7 +16518,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
@@ -16533,16 +16533,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
     "id": 48230629190,
     "conclusion": "success",
     "at": "2026-12-09T04:44:58Z",
     "branch": "main"
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "run 46578166289: FLIPS 1 > BASELINE 0 -> ##[error]Sign-flip count regressed. Working gate, real regression; fix the resolver, not the baseline.",
+   "final_state": "STABLE",
+   "last_verified_run_id": "48447745569",
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 20.0,
     "runs": 11,
@@ -16550,7 +16550,7 @@
     "avg_minutes_per_run": 1.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "run 46578166289: FLIPS 1 > BASELINE 0 -> ##[error]Sign-flip count regressed. Working gate, real regression; fix the resolver, not the baseline."
+   "verdict_note": "RED was two zero-JOB runs: main's sign-coherence-gate.yml carried NESTED conflict markers at 73ce5df9 and ce4e7c97 (lines 48/49 double <<<<<<< HEAD, then two ======= and two >>>>>>> closers), so GitHub created the run and executed nothing. The file is 6,201 B on main and parses; dispatched run 48447745569 succeeded with a real side effect - 'Found 0 sign-flips', 'Full report written to reports/sign_coherence_2026-12-10.json', committed as [main 305c42dd]."
   },
   {
    "slug": "signal-engine",
@@ -18865,7 +18865,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
@@ -18880,7 +18880,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T01:25Z",
    "last_completed_run": {
     "id": 48413935763,
     "conclusion": null,
@@ -18888,7 +18888,7 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
+   "last_verified_run_id": "48443167252",
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 2833.0,
@@ -18897,7 +18897,7 @@
     "avg_minutes_per_run": 4.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "run 48413935763: torontoevent.net FTP attempt 1/2/3 timed out -> FTP failed after 3 attempts."
+   "verdict_note": "RED predates the sampled window: the last three runs (48443167252, 48434517429, 48430044752) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim."
   },
   {
    "slug": "torontoevent-goldmine-tracker",

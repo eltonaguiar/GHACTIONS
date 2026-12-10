@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 458 workflows | 9 shards
 
-Verdicts: BY_DESIGN=39, COST_DEFECT=1, GREEN_VERIFIED=392, MASKED=4, NEVER_RAN=7, PROVISIONAL_GREEN=1, RED=8, SILENT_FAILURE=6
+Verdicts: BY_DESIGN=39, COST_DEFECT=1, GREEN_VERIFIED=393, MASKED=4, NEVER_RAN=7, PROVISIONAL_GREEN=7, RED=1, SILENT_FAILURE=6
 
-Final states: ACTIVE_WORK=85, COST_ONLY=1, ONE_OFF_ARCHIVE=38, STABLE=334 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=84, COST_ONLY=1, ONE_OFF_ARCHIVE=38, STABLE=335 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=15, Q4=223, Q?=131 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -20,12 +20,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
 | RED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 48406731372 | ACTIVE_WORK | - | - |
-| RED | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | 48412095589 | ACTIVE_WORK | - | hermes-deepseek-flash |
-| RED | Q3 | schedule | `hc-parity` | 6 | 6 | 4 | 48276057930 | ACTIVE_WORK | - | hermes-deepseek-flash |
-| RED | Q4 | schedule | `ml-battleground-retrain` | 0 | 16 | 0 | 48308791351 | ACTIVE_WORK | - | hermes-deepseek-flash |
-| RED | Q2 | schedule | `obi-snapshot` | 2 | 277 | 0 | 48412215685 | ACTIVE_WORK | - | hermes-deepseek-flash |
-| RED | Q4 | schedule | `sign-coherence-gate` | 0 | 20 | 0 | 48230629190 | ACTIVE_WORK | - | hermes-deepseek-flash |
-| RED | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 48413935763 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | SILENT_FAILURE | Q4 | schedule | `blacklist-reconciler` | 1 | 17 | 0 | 48228893278 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `claude-gainer-tracker` | 4 | 155 | 0 | 48395352665 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48285387294 | ACTIVE_WORK | - | - |
@@ -292,6 +286,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | schedule | `secret-rotation-reminder` | 3 | 1 | 0 | 46615989161 | STABLE | 46615989161 | - |
 | GREEN_VERIFIED | Q2 | schedule | `send-accountability-reminders` | 7 | 196 | 0 | 48220431863 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q4 | schedule | `sidecar-status-update` | 3 | 50 | 0 | 48395501117 | STABLE | 48395501117 | - |
+| GREEN_VERIFIED | Q4 | schedule | `sign-coherence-gate` | 0 | 20 | 0 | 48230629190 | STABLE | 48447745569 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q2 | schedule | `signal-engine` | 4 | 1,376 | 0 | 48411953237 | STABLE | 48411953237 | - |
 | GREEN_VERIFIED | Q2 | schedule | `signal-integrator` | 7 | 451 | 0 | 48408560504 | STABLE | 48408560504 | - |
 | GREEN_VERIFIED | Q2 | schedule | `signal-quality-monitor` | 5 | 383 | 0 | 48407578808 | STABLE | 48407578808 | - |
@@ -353,10 +348,15 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `what-worked-insights` | 1 | 53 | 0 | 48402622014 | STABLE | 48402622014 | - |
 | GREEN_VERIFIED | Q2 | schedule | `winner-pattern-scanner` | 5 | 777 | 0 | 48414231671 | STABLE | 48414231671 | - |
 | MASKED | Q3 | schedule | `gha-quality-framework` | 5 | 56 | 38 | 48372725131 | ACTIVE_WORK | - | hermes-deepseek-flash |
+| PROVISIONAL_GREEN | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | 48412095589 | ACTIVE_WORK | 48441890802 | hermes-deepseek-flash |
+| PROVISIONAL_GREEN | Q3 | schedule | `hc-parity` | 6 | 6 | 4 | 48276057930 | ACTIVE_WORK | 48430624185 | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
 | MASKED | Q2 | schedule | `claude-gainer-ml-live` | 3 | 680 | 0 | 48398239323 | ACTIVE_WORK | - | - |
+| PROVISIONAL_GREEN | Q4 | schedule | `ml-battleground-retrain` | 0 | 16 | 0 | 48308791351 | ACTIVE_WORK | 48308791351 | hermes-deepseek-flash |
 | MASKED | Q2 | schedule | `multi-asset-scanner` | 5 | 1,016 | 0 | 48412998720 | ACTIVE_WORK | - | hermes-deepseek-flash |
+| PROVISIONAL_GREEN | Q2 | schedule | `obi-snapshot` | 2 | 277 | 0 | 48412215685 | ACTIVE_WORK | 48444667007 | hermes-deepseek-flash |
 | MASKED | Q4 | schedule | `pick-data-quality-gate` | 7 | 11 | 0 | 48313091589 | ACTIVE_WORK | - | hermes-deepseek-flash |
+| PROVISIONAL_GREEN | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 48413935763 | ACTIVE_WORK | 48443167252 | hermes-deepseek-flash |
 
 ## main (42)
 
@@ -409,7 +409,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RED | Q? | workflow_dispatch | `deploy-php-snapshot` | 0 | - | - | 48330703533 | ACTIVE_WORK | - | - |
 | NEVER_RAN | Q? | workflow_call | `_schedule-fields` | 5 | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q3 | workflow_dispatch | `wsl-runner-manager` | 2 | 6 | 4 | 48165216814 | STABLE | 48165216814 | - |
 | BY_DESIGN | Q? | workflow_call | `_dynamic-runner-template` | 4 | - | - | 48266133011 | ACTIVE_WORK | - | - |
@@ -457,6 +456,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `test-fast` | 6 | - | - | 45783502986 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `torontoevent-algorithm-refresh` | 2 | 2 | 0 | 47641426488 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `won-pnl-contradiction-backfill` | 1 | 2 | 0 | 47817781673 | ACTIVE_WORK | - | - |
+| PROVISIONAL_GREEN | Q? | workflow_dispatch | `deploy-php-snapshot` | 0 | - | - | 48330703533 | ACTIVE_WORK | 48416044579 | - |
 
 ## residue (30)
 

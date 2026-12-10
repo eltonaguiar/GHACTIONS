@@ -41,7 +41,7 @@
  },
  "path": ".github/workflows/obi-snapshot.yml",
  "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10T01:25Z",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 2,
@@ -50,8 +50,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "RED",
- "verdict_note": "run 48412215685: 'commit/push budget 360s exhausted before backoff; aborting' - same push-budget defect as crypto-intraday-sim, same minute.",
+ "verdict": "PROVISIONAL_GREEN",
+ "verdict_note": "RED predates the sampled window: the last three runs (48444667007, 48433054440, 48422963380) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 22,
@@ -78,5 +78,6 @@
   "non_writer_readers": 0,
   "state": "orphaned",
   "detail": "One file in ml_crypto_predictor/enhanced_models/data/orderbook_cache/ on main and nothing tracked reads the path: the snapshot is collected and committed, and no committed code consumes it."
- }
+ },
+ "last_verified_run_id": "48444667007"
 }
