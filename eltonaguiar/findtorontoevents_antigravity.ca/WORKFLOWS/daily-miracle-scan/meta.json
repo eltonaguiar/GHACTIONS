@@ -41,7 +41,7 @@
  },
  "path": ".github/workflows/daily-miracle-scan.yml",
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 4,
@@ -51,7 +51,7 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "HTTP probe, not a producer: calls daily_scan2.php, which runs the scan server-side in PHP, and exits 1 on a FAILED step, unparseable response or ok:false. 'scanned=66 signals=0 saved=0' is the server's report. Blind spot: it cannot tell 'no setups qualified' from 'scanner quietly broken but returns ok' - a monitor coverage limit, not a masked step. Produces and commits nothing in the repo.",
+ "verdict_note": "HTTP probe, not a producer: calls daily_scan2.php, which runs the scan server-side in PHP, and exits 1 on a FAILED step, unparseable response or ok:false. 'scanned=66 signals=0 saved=0' is the server's report. Blind spot: it cannot tell 'no setups qualified' from 'scanner quietly broken but returns ok' - a monitor coverage limit, not a masked step. Produces and commits nothing in the repo. | 2026-12-10 hermes: Was SILENT_FAILURE on masking. Run 48183150280 (12-08) printed '=== Scan completed successfully ===' over ['Schema: FAILED','Resolve: FAILED','Learning: FAILED','Scanner: FAILED','Dashboard: FAILED'] - the pipeline was dead and reported green. Run 48334033910 (12-09) received the same all-FAILED body and the new gate fired: '##[error]Scan reported ok but 5 step(s) FAILED'. Today 48488609737 is healthy (Schema: OK, Resolve W:0 L:0 E:0, Learning 8 adjustments, Scanner scanned=66 signals=0). signals=0 is the scanner's own outcome (strict per-strategy entry conditions), not a pipeline failure - but the book behind it is 249 picks, 5.65% WR, PF 0.1826, unchanged across 12-09 and 12-10, which is a product finding, not this workflow's verdict.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 4,
@@ -69,5 +69,6 @@
   "avg_minutes": 1.0,
   "flags": [],
   "findings": []
- }
+ },
+ "reviewed_by": "hermes-deepseek-flash"
 }
