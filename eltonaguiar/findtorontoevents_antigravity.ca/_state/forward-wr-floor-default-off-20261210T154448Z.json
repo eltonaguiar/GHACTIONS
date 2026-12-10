@@ -1,0 +1,60 @@
+{
+ "measured_utc": "2026-12-10T15:44:48Z",
+ "per_class": {
+  "CRYPTO": {
+   "N": 1898,
+   "WR": 37.1,
+   "gross": -0.583
+  },
+  "EQUITY": {
+   "N": 801,
+   "WR": 45.6,
+   "gross": 0.062
+  },
+  "ETF": {
+   "N": 593,
+   "WR": 43.8,
+   "gross": 0.03
+  },
+  "FOREX": {
+   "N": 165,
+   "WR": 30.9,
+   "gross": -0.005
+  },
+  "BOND": {
+   "N": 36,
+   "WR": 38.9,
+   "gross": -0.126
+  },
+  "COMMODITY": {
+   "N": 7,
+   "WR": 57.1,
+   "gross": 1.462
+  }
+ },
+ "extreme_fear": {
+  "N": 188,
+  "class": "CRYPTO",
+  "WR": 29.3,
+  "gross": -2.053,
+  "contrib_pp": -431,
+  "still_emitting": true,
+  "newest_closed": "2026-12-10T04:18:20Z",
+  "rows_this_month": 69,
+  "fields": {
+   "forward_wr": 38.4,
+   "forward_trades": 544,
+   "wf_verdict": "FAILING",
+   "trust_score": 1
+  }
+ },
+ "root_cause": {
+  "file": "audit_trail/quality_gates.py",
+  "line": 9093,
+  "rule": "both CRYPTO and non-CRYPTO forward-WR floors are gated on os.environ.get('PER_ASSET_QUALITY_ACTIVE_PERMISSIVE','1') == '0'",
+  "default": "'1' = permissive = floors never execute",
+  "documented_tradeoff": "previous 7-filter hard-gate rejected 96% of picks (364 -> 14), starving the dashboard"
+ },
+ "recommendation": "set PER_ASSET_QUALITY_ACTIVE_PERMISSIVE=0 (owner decision; documented cost 364 -> 14 displayed picks)",
+ "active_gate_failed": "5 of 11 displayed rows carry _gate_passed: False"
+}
