@@ -89,7 +89,7 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-10T01:50Z",
+ "reviewed_at": "2026-12-10",
  "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -99,7 +99,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "MASKED",
- "verdict_note": "MASKED verdict stands for the earlier run (empty book reported as success), but the specific defect was fixed 2026-12-10 in PR #1857 (merged 638f732d4c47): generate_picks now emits '::warning title=claude-gainer book stays empty::' naming the sell threshold, the relative floor and the observed maximum, and claude_live_picks.json carries top_probability / relative_floor / empty_reason. Validated by run 48446162076: '##[warning]nothing reached the sell threshold 0.60 or the relative floor 0.50; the highest probability across 342 ranked coins was 0.466' and empty_reason written to the file. The workflow still produces no picks - raising the model's ceiling or lowering the floor is an owner decision, not a masking fix.",
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "Supersedes MASKED. The masked git-add failure ('pathspec claude_gainer_ml/data/' + 'Nothing to push') was fixed in PR #1857, which also added the explicit 'book stays empty' warning with threshold diagnostics. Verified on run 48489613829: models present at that commit (claude_rf 1,167,172 B / claude_scaler 1,303 B / claude_xgb 1,067,907 B) and runtime output '[MODEL] Loaded RF + XGB ensemble' + 'Coins: top 200 | Threshold: 0.65'. LOG TRAP: the step's fail-open branch echoes ::warning::No model .joblib files ... in EVERY log even when not executed, so grepping 'no_models' yields a false skip; check for '[MODEL] Loaded' instead.",
  "workflow_state": "active"
 }
