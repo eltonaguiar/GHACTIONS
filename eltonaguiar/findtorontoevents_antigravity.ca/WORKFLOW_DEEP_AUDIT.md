@@ -719,3 +719,7 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 - deploy-riseoftheclaw: Yahoo quoteSummary 404 (handled, known upstream data).
 - discord-bot: cancelled (disabled/heavy - known).
 - Others clean: db-sync-bidirectional, db-sync-to-mirror, deals-refresh, decile-separation-test, deploy-battleground-ftp, deploy-findcryptopairs-ftp, discord-heartbeat, discord_status, dna-mutation-cycle, dna_strategy_pipeline, dxy-state-update, dynamic-alpha-engine.
+
+## FALSE-SUCCESS SCAN — batch 9 (15) 2026-12-09
+- 15/15 CLEAN. feature-signals-hourly's Yahoo `quoteSummary` 404 is the known handled upstream data case (not a new defect).
+- Clean: dynamic-universe, edge-decay-check, edge-stability-daily/refresh, ema-retracement-scan, enhanced-ml-crypto, equities-agent, etf-agent, etf-bond-scanner, etf-trend-forward-month-end, fc-crypto-pro, feature-signals-hourly, feature-stability-check, feed-health, fetch-movies-v3.
