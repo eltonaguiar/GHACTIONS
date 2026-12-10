@@ -12,17 +12,17 @@
  "verdicts": {
   "BY_DESIGN": 39,
   "NEVER_RAN": 7,
-  "GREEN_VERIFIED": 394,
+  "GREEN_VERIFIED": 395,
   "COST_DEFECT": 1,
   "PROVISIONAL_GREEN": 10,
   "SILENT_FAILURE": 5,
-  "MASKED": 3,
+  "MASKED": 2,
   "RED": 1
  },
  "final_states": {
   "COST_ONLY": 1,
-  "ACTIVE_WORK": 85,
-  "STABLE": 336,
+  "ACTIVE_WORK": 84,
+  "STABLE": 337,
   "ONE_OFF_ARCHIVE": 38
  },
  "quadrants": {
@@ -8635,31 +8635,31 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "MASKED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q3",
    "priority": {
+    "avg_minutes": 1.1,
+    "failure_rate": 68.75,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q3",
     "reason": "failure 68.8% >= 10.0% on runs 52 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 52,
-    "failure_rate": 68.75,
-    "avg_minutes": 1.1,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10T03:20Z",
    "last_completed_run": {
-    "id": 48372725131,
-    "conclusion": "success",
     "at": "2026-12-09T18:21:54Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48372725131
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "last_completed_run conclusion='success' (verdict=MASKED); not STABLE",
+   "final_state": "STABLE",
+   "last_verified_run_id": "48442089579",
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 56.0,
     "runs": 52,
@@ -8667,7 +8667,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 38.5
    },
-   "verdict_note": "run 48129000161 (12-08) failed with '10 NEW blocking violation(s) of 89'; run 48372725131 (12-09) prints 'no baseline yet - advisory mode' and '0 NEW blocking violation(s) of 52'. GHACTIONS_LIVE/ is absent from main and the commit step never writes gha_quality_baseline.json, so the blocking gate cannot fire."
+   "verdict_note": "MASKED was correct when written and went stale ~3h later. Its two claims are now both false: GHACTIONS_LIVE/ is NOT absent from main (gha_quality_baseline.json is 9,709 B there), and the gate DOES fire - run 48442089579 printed '--check (baseline): 0 NEW blocking violation(s) of 52 total'. The note also quoted that very line while concluding the gate cannot fire. Timeline: at 18:21Z run 48372725131 had no baseline; at 23:16Z commit 528fefed758 ('Update DNA picks ... [skip ci]') carried the baseline in incidentally; at 00:42Z run 48442089579 enforced. Caveat worth keeping: nothing in the workflow writes the baseline, so it can be lost again and the gate silently returns to advisory. The 52 baselined findings are mostly Q1 cron stampede (13 workflows share minute :1, 14 share :41)."
   },
   {
    "slug": "gha-queue-audit",
