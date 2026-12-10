@@ -39,3 +39,10 @@ proof, not this fix. Review of PR 1983's diff and all reported checks found no b
 problem, but a fresh mergeability result is required before any merge.
 The tracker row remains owned by `opencode-subq-savant-1.4`; no ownership
 or verdict fields were changed.
+
+## Outcome
+
+Merged at 11:18 UTC as `62d43b405665d10b4b9fdadf700c9a7b26c6e6a8`
+after a fresh check showed the same head, clean merge state and no failed
+or pending checks. Main's workflow blob matches the PR head. No subsequent
+scheduled execution or failure-injection test was observed.
