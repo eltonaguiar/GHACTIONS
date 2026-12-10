@@ -777,3 +777,23 @@ Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found
 - **statistical_validation (success)**: `fatal: pathspec 'statistical_validation.log' did not match any files` — 4TH missing-file git-add instance (with deploy-vetted-picks, live-spike-trading, self_optimizing_trading). CONFIRMED SYSTEMIC: shared commit pattern does `git add <generated-file> || true`; when the file isn't produced it silently skips. FIX (one place): make the commit helper fail-loud on pathspec, and assert the artifact exists before add.
 - simulation-picks-resolver: Yahoo 404 (known).
 - Clean: signal-quality-monitor, skyrocket-detector, sleeve-daily, smart-money-tracker, smart-picks-tracker, social-prediction-tracker, social_investigation, specialized-scanners, spike-scanner, spy-data-refresh, stale-branch-cleanup, stocks-daily, stocks-daily-stocksunify.
+
+## FALSE-SUCCESS SCAN — batch 21 (final 36) 2026-12-09 => SWEEP COMPLETE 336/336
+Real (not previously known):
+- **verified-pilot-daily**: `fatal: pathspec 'verified_strategies/paper_pilot/crypto_wf_hyro_state.json' ...` = 5TH missing-file git-add instance (systemic).
+- **weekly-strategy-scorecard**: `fatal: unable to access 'https://github.com/eltonaguiar/findtorontoev...'` (git fetch/push network/cred) yet success -> investigate (likely transient; make it fail/retry-loud).
+- **track-quick-picks**: `Quick Picks page: HTTP 404` — the page it validates returns 404.
+Known: torontoevent-backtest-and-deploy (FAIL, FTP + Yahoo404), weekly-stock-simulation (FAIL 404), torontoevent-deploy-riseoftheclaw (Yahoo404), worldclass-intelligence (# comment benign).
+Clean: stocksunify2-*, strategy-* (all), sustained-gainer-scan, swarm-*, swing_screener_daily, system-health-check, taste-profile-scan, test-portfolios, top-gainers-scan, torontoevent-algorithm-refresh/goldmine/rapid-validation, traditional-test-portfolios, tv-*, value_screener_weekly, volatile-alt-scanner, walk-forward-backtest, weekly-scorecard.
+
+## MILESTONE 2026-12-09 — SCHEDULED AUDIT COMPLETE
+- Metrics sweep: 336/336 scheduled workflows (last-10 main runs: dur/fails/skips).
+- False-success/caching log sweep: 336/336 (grep ##[error]/Traceback/fatal/ModuleNotFound/404; echo+comment filtered).
+- Consolidated defect classes:
+  1) SYSTEMIC missing-file `git add || true` (deploy-vetted-picks, live-spike-trading, self_optimizing_trading, statistical_validation, verified-pilot-daily) — 5x; fix shared commit helper (assert artifact + fail on pathspec).
+  2) ML/data step errors inside green runs (alpha-engine-fast premiumIndex all-fail, alpha-engine-live cycle_metrics Traceback, audit-dashboard sklearn single-class).
+  3) Bad shell interpolation (rsi5070: '-'/'None' as command).
+  4) Disabled-workflow dispatch 422 (refresh-top-movies).
+  5) Dead upstream URLs/404 (Yahoo quoteSummary, daily-stock-refresh import, news-video streams, track-quick-picks page, weekly-stock-simulation data).
+  6) Push-contention retry-budget exhaustion (gha-failure-digest/gha-summary-report).
+  7) Binance geo-block 451 (systemic, all futures consumers) + FTP 530 (genome/tdotevent).
