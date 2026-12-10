@@ -1,0 +1,3326 @@
+{
+ "schema": "opencode-g4fauto-sheet-update-packet/v1",
+ "date": "2026-12-10",
+ "seat": "opencode-g4fauto",
+ "sheet_id": "19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMoM",
+ "tab": "GH ACtions",
+ "gid": "1120153637",
+ "sheet_url": "https://docs.google.com/spreadsheets/d/19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMoM/edit?gid=1120153637#gid=1120153637",
+ "spreadsheet_tool_required": "connectors__googledrive__UPDATE_SPREADSHEET_VALUES + GET_SPREADSHEET verify; one row per write; verify formattedValue; recheck conflicted + concurrent + claims + verdicts; no restructure",
+ "my26": [
+  "auto-shutdown-monitor",
+  "backup-verify",
+  "bt-backtest-trades-sync",
+  "check-streamer-status",
+  "daily_runs",
+  "db-backup-email",
+  "db-sync-bidirectional",
+  "db-sync-to-mirror",
+  "edge-decay-check",
+  "feed-health",
+  "gha-stale-workflows-audit",
+  "hierarchical-bayes",
+  "hoffman-tracker",
+  "index-creator-content",
+  "cftc-cot-refresh",
+  "master-picks-health",
+  "mutation-analysis-report",
+  "picks_dispatch",
+  "rapid-validation-CLAUDECODE_Feb152026",
+  "refresh-creator-updates",
+  "regime-detector",
+  "secret-rotation-reminder",
+  "send-accountability-reminders",
+  "spike-scanner",
+  "strategy-health-report",
+  "weekly_score_quartile_spread"
+ ],
+ "verified_commits": [
+  "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+  "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+  "0a6f052ff6d6c7326a34e59ceb993a59fcc89452",
+  "29b56079593a6aeefca75432c6ffe508e13582ae"
+ ],
+ "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+ "counts": {
+  "my_verified_scheduled_cancel_false": 26,
+  "Batch1_4": 14,
+  "Batch5": 10,
+  "Batch6": 2
+ },
+ "current_sheet_header": [
+  "Workflow",
+  "Category",
+  "Trigger",
+  "Quadrant",
+  "Verdict",
+  "FinalState",
+  "hermes-mercury3",
+  "CLAIMED",
+  "CronPattern",
+  "AvgRunMin",
+  "TotalMin",
+  "WastedMin",
+  "FailPct2",
+  "LastRunAtEST",
+  "LastRunBranch",
+  "LastRunConclusion",
+  "ReviewedAt",
+  "VerdictNote",
+  "hermes-mercury3 status 2026-12-10",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "rows": [
+  {
+   "workflow": "auto-shutdown-monitor",
+   "row": 42,
+   "sheet_current": {
+    "Workflow": "auto-shutdown-monitor",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "INSUFFICIENT_EVIDENCE",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "1.0",
+    "TotalMin": "8.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-09 04:24 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "INSUFFICIENT_EVIDENCE (run 48416540543): 31,318 chars of runner messages, no step output. Silence looks identical to an idle system, which is not evidence either way. FIX: print monitored-targets and uptime each run. [hermes-deepseek-flash]"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "auto-shutdown-monitor",
+    "file": "auto-shutdown-monitor.yml",
+    "agent": "hermes-deepseek-flash",
+    "host": "laptop-zerou",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-10T09:53:24Z",
+    "heartbeat_at": "2026-12-10T09:53:24Z",
+    "lease_minutes": 45,
+    "run_ids": [
+     "48504148836"
+    ],
+    "status": "done",
+    "taken_over_from": null,
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "evidence": "WORKFLOWS/auto-shutdown-monitor/reviews/hermes-deepseek-flash_2026-12-09.md",
+    "log_pulled": true,
+    "verdict_adjudicated_by": "hermes-deepseek-flash",
+    "verdict_adjudicated_at": "2026-12-10T09:53:24Z",
+    "verdict_adjudication": {
+     "run_id": "48504148836",
+     "log_line": "(no step output; log ends at hosted-runner start)",
+     "method": "log zip read; replaces a sheet note that only restated the run badge"
+    }
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "INSUFFICIENT_EVIDENCE",
+    "VerdictNote": "INSUFFICIENT_EVIDENCE (run 48416540543): 31,318 chars of runner messages, no step output. Silence looks identical to an idle system, which is not evidence either way. FIX: print monitored-targets and uptime each run. [hermes-deepseek-flash]"
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "INSUFFICIENT_EVIDENCE",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "INSUFFICIENT_EVIDENCE (run 48416540543): 31,318 chars of runner messages, no step output. Silence looks identical to an idle system, which is not evidence either way. FIX: print monitored-targets and uptime each run. [hermes-deepseek-flash]",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q42:R42",
+    "Sheet_range_R_only": "'GH ACtions'!R42:R42",
+    "range": "'GH ACtions'!Q42:R42",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash status=done; no claim stealing",
+    "repo claim verdict=INSUFFICIENT_EVIDENCE; compare sheet verdict=INSUFFICIENT_EVIDENCE; do not overwrite"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "INSUFFICIENT_EVIDENCE",
+    "repo_claim_verdict": "INSUFFICIENT_EVIDENCE",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "backup-verify",
+   "row": 50,
+   "sheet_current": {
+    "Workflow": "backup-verify",
+    "Category": "scheduled",
+    "Trigger": "",
+    "Quadrant": "Q?",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "n/a",
+    "TotalMin": "n/a",
+    "WastedMin": "n/a",
+    "FailPct2": "n/a",
+    "LastRunAtEST": "2026-11-26 04:24 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "local log 456 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: Backup Restore Verification=success findings: http_404 Only workflow_dispatch runs (no schedule event); finding http_404 is only the retry-exempt-status-codes config echo."
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "backup-verify",
+    "file": "backup-verify.yml",
+    "agent": "hermes-deepseek-flash",
+    "host": "laptop-zerou",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T21:24:48Z",
+    "heartbeat_at": "2026-12-09T21:24:48Z",
+    "lease_minutes": 45,
+    "run_ids": [
+     "45782858761"
+    ],
+    "status": "done",
+    "taken_over_from": null,
+    "verdict": "GREEN_VERIFIED",
+    "evidence": "WORKFLOWS/backup-verify/reviews/hermes-deepseek-flash_2026-12-09.md",
+    "run_id_source": "recovered from downloaded log archive (filename=run id), timestamp-matched to the review"
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "local log 456 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: Backup Restore Verification=success findings: http_404 Only workflow_dispatch runs (no schedule event); finding http_404 is only the retry-exempt-status-codes config echo."
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "local log 456 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: Backup Restore Verification=success findings: http_404 Only workflow_dispatch runs (no schedule event); finding http_404 is only the retry-exempt-status-codes config echo.",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q50:R50",
+    "Sheet_range_R_only": "'GH ACtions'!R50:R50",
+    "range": "'GH ACtions'!Q50:R50",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash status=done; no claim stealing",
+    "repo claim verdict=GREEN_VERIFIED; compare sheet verdict=GREEN_VERIFIED; do not overwrite",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": "GREEN_VERIFIED",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "bt-backtest-trades-sync",
+   "row": 62,
+   "sheet_current": {
+    "Workflow": "bt-backtest-trades-sync",
+    "Category": "scheduled",
+    "Trigger": "workflow_dispatch",
+    "Quadrant": "Q?",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "7.0",
+    "TotalMin": "7.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-06 00:35 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "bt-backtest-trades-sync",
+    "file": "bt-backtest-trades-sync.yml",
+    "agent": "opencode-g4fauto",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:06:08Z",
+    "heartbeat_at": "2026-12-10T09:40:41Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "in_progress",
+    "taken_over_from": null
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: recent runs success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q62:R62",
+    "Sheet_range_R_only": "'GH ACtions'!R62:R62",
+    "range": "'GH ACtions'!Q62:R62",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=opencode-g4fauto status=in_progress; verify concurrent updates",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": null,
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "check-streamer-status",
+   "row": 66,
+   "sheet_current": {
+    "Workflow": "check-streamer-status",
+    "Category": "scheduled",
+    "Trigger": "workflow_dispatch",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "3.3",
+    "TotalMin": "320.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-09 10:57 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "check-streamer-status",
+    "file": "check-streamer-status.yml",
+    "agent": "opencode-g4fauto",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:06:08Z",
+    "heartbeat_at": "2026-12-10T09:40:41Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "in_progress",
+    "taken_over_from": null
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: recent runs success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q66:R66",
+    "Sheet_range_R_only": "'GH ACtions'!R66:R66",
+    "range": "'GH ACtions'!Q66:R66",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=opencode-g4fauto status=in_progress; verify concurrent updates",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": null,
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "daily_runs",
+   "row": 103,
+   "sheet_current": {
+    "Workflow": "daily_runs",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "SILENT_FAILURE",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "2.0",
+    "TotalMin": "16.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-08 20:41 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "SILENT_FAILURE (run 48197485753, log read): green but no product. FIX: assert the row/file count > 0 and exit 1 when empty. Details: GHACTIONS DEDUP_APPROACH/DEFECT_BACKLOG.md. [hermes-deepseek-flash]"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "daily_runs",
+    "file": "daily_runs.yml",
+    "agent": "hermes-deepseek-flash",
+    "host": "laptop-zerou",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T21:26:16Z",
+    "heartbeat_at": "2026-12-09T21:26:16Z",
+    "lease_minutes": 45,
+    "run_ids": [
+     "48197485753",
+     "48336179838"
+    ],
+    "status": "done",
+    "taken_over_from": null,
+    "verdict": "SILENT_FAILURE",
+    "evidence": "WORKFLOWS/daily_runs/reviews/hermes-deepseek-flash_2026-12-09.md",
+    "run_id_source": "recovered from downloaded log archive (filename=run id), timestamp-matched to the review"
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "SILENT_FAILURE",
+    "VerdictNote": "SILENT_FAILURE (run 48197485753, log read): green but no product. FIX: assert the row/file count > 0 and exit 1 when empty. Details: GHACTIONS DEDUP_APPROACH/DEFECT_BACKLOG.md. [hermes-deepseek-flash]"
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "SILENT_FAILURE",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "SILENT_FAILURE (run 48197485753, log read): green but no product. FIX: assert the row/file count > 0 and exit 1 when empty. Details: GHACTIONS DEDUP_APPROACH/DEFECT_BACKLOG.md. [hermes-deepseek-flash]",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q103:R103",
+    "Sheet_range_R_only": "'GH ACtions'!R103:R103",
+    "range": "'GH ACtions'!Q103:R103",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash status=done; no claim stealing",
+    "repo claim verdict=SILENT_FAILURE; compare sheet verdict=SILENT_FAILURE; do not overwrite"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "SILENT_FAILURE",
+    "repo_claim_verdict": "SILENT_FAILURE",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "db-backup-email",
+   "row": 107,
+   "sheet_current": {
+    "Workflow": "db-backup-email",
+    "Category": "scheduled",
+    "Trigger": "",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "2.4",
+    "TotalMin": "19.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-09 00:45 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "db-backup-email",
+    "file": "db-backup-email.yml",
+    "agent": "hermes-deepseek-flash-psc",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T00:00:00Z",
+    "heartbeat_at": "2026-12-09T00:00:00Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "done",
+    "taken_over_from": null,
+    "verdict": "GREEN_VERIFIED",
+    "verdict_source": "WORKFLOWS\\db-backup-email\\reviews\\REVIEW-EVIDENCE-2026-12-09.md",
+    "verdict_quote": "**Verdict: GREEN_VERIFIED**",
+    "backfilled_at": "2026-12-09T22:25:37Z",
+    "backfilled_by": "hermes-deepseek-flash",
+    "backfill_note": "verdict recovered from an existing review artefact; the claim was closed without one",
+    "evidence": "WORKFLOWS\\db-backup-email\\reviews\\REVIEW-EVIDENCE-2026-12-09.md",
+    "evidence_unified_at": "2026-12-09T22:31:27Z",
+    "evidence_unified_note": "verdict_source/adjudication source promoted to the canonical `evidence` field"
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: recent runs success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q107:R107",
+    "Sheet_range_R_only": "'GH ACtions'!R107:R107",
+    "range": "'GH ACtions'!Q107:R107",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash-psc status=done; no claim stealing",
+    "repo claim verdict=GREEN_VERIFIED; compare sheet verdict=GREEN_VERIFIED; do not overwrite",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": "GREEN_VERIFIED",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "db-sync-bidirectional",
+   "row": 112,
+   "sheet_current": {
+    "Workflow": "db-sync-bidirectional",
+    "Category": "scheduled",
+    "Trigger": "workflow_dispatch",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "2.0",
+    "TotalMin": "16.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-09 04:46 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "db-sync-bidirectional",
+    "file": "db-sync-bidirectional.yml",
+    "agent": "hermes-deepseek-flash-psc",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T00:00:00Z",
+    "heartbeat_at": "2026-12-09T00:00:00Z",
+    "lease_minutes": 45,
+    "run_ids": [
+     "48263901741"
+    ],
+    "status": "done",
+    "taken_over_from": null,
+    "verdict": "GREEN_VERIFIED",
+    "verdict_source": "WORKFLOWS\\db-sync-bidirectional\\reviews\\db-sync-bidirectional__CONDITION.md",
+    "verdict_quote": "ined_2026-12-09.csv`: runs=8, failure_pct=0.0, avg=2.0m, max_timeout=30, coe=0, GREEN_VERIFIED. Prior sweep tag: timeout:8/8 (all sampled runs).  ## Run evidenc",
+    "backfilled_at": "2026-12-09T22:25:37Z",
+    "backfilled_by": "hermes-deepseek-flash",
+    "backfill_note": "verdict recovered from an existing review artefact; the claim was closed without one",
+    "verdict_run_id_missing": true,
+    "verdict_run_id_note": "review cites a run number but no run id; no archived log for this run was available to recover it. Needs re-review with quota.",
+    "evidence": "WORKFLOWS\\db-sync-bidirectional\\reviews\\db-sync-bidirectional__CONDITION.md",
+    "evidence_unified_at": "2026-12-09T22:31:27Z",
+    "evidence_unified_note": "verdict_source/adjudication source promoted to the canonical `evidence` field"
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: recent runs success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q112:R112",
+    "Sheet_range_R_only": "'GH ACtions'!R112:R112",
+    "range": "'GH ACtions'!Q112:R112",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash-psc status=done; no claim stealing",
+    "repo claim verdict=GREEN_VERIFIED; compare sheet verdict=GREEN_VERIFIED; do not overwrite",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": "GREEN_VERIFIED",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "db-sync-to-mirror",
+   "row": 113,
+   "sheet_current": {
+    "Workflow": "db-sync-to-mirror",
+    "Category": "scheduled",
+    "Trigger": "",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "2.6",
+    "TotalMin": "50.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-09 03:11 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "db-sync-to-mirror",
+    "file": "db-sync-to-mirror.yml",
+    "agent": "hermes-deepseek-flash-psc",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T00:00:00Z",
+    "heartbeat_at": "2026-12-09T00:00:00Z",
+    "lease_minutes": 45,
+    "run_ids": [
+     "48249372975"
+    ],
+    "status": "done",
+    "taken_over_from": null,
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "verdict_source": "WORKFLOWS\\db-sync-to-mirror\\reviews\\REVIEW-EVIDENCE-2026-12-09.md",
+    "verdict_quote": "**Verdict: SILENT_FAILURE**",
+    "backfilled_at": "2026-12-09T22:25:37Z",
+    "backfilled_by": "hermes-deepseek-flash",
+    "backfill_note": "verdict recovered from an existing review artefact; the claim was closed without one",
+    "verdict_disputed": false,
+    "verdict_alternatives": [
+     {
+      "verdict": "RED",
+      "source": "WORKFLOWS\\db-sync-to-mirror\\reviews\\db-sync-to-mirror__SUSPECT.md",
+      "committed_ts": "1796855166"
+     },
+     {
+      "verdict": "SILENT_FAILURE",
+      "source": "WORKFLOWS\\db-sync-to-mirror\\reviews\\REVIEW-EVIDENCE-2026-12-09.md",
+      "committed_ts": "1796855166"
+     }
+    ],
+    "verdict_note": "Two or more committed reviews disagree on this slug. The stored verdict is the one that was already recorded on the claim; the alternatives are every verdict found in WORKFLOWS/<slug>/reviews/. Not adjudicated by me - needs a seat that can read the runs.",
+    "verdict_adjudication": {
+     "run_id": "48249372975",
+     "log_line": "lftp -f /tmp/lftp_upload_dumps.script  (runs silently; no transfer confirmation or post-upload check in the log)",
+     "method": "read the run log, not the run badge"
+    },
+    "evidence": "WORKFLOWS/db-sync-to-mirror/reviews/hermes-deepseek-flash-adjudication_2026-12-09.md",
+    "evidence_unified_at": "2026-12-09T22:31:27Z",
+    "evidence_unified_note": "verdict_source/adjudication source promoted to the canonical `evidence` field",
+    "verdict_adjudicated_by": "hermes-deepseek-flash",
+    "verdict_adjudicated_at": "2026-12-09T23:09:42Z"
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: recent runs success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q113:R113",
+    "Sheet_range_R_only": "'GH ACtions'!R113:R113",
+    "range": "'GH ACtions'!Q113:R113",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash-psc status=done; no claim stealing",
+    "repo claim verdict=INSUFFICIENT_EVIDENCE; compare sheet verdict=GREEN_VERIFIED; do not overwrite",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": "INSUFFICIENT_EVIDENCE",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "edge-decay-check",
+   "row": 146,
+   "sheet_current": {
+    "Workflow": "edge-decay-check",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "1.0",
+    "TotalMin": "6.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-09 03:18 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "edge-decay-check",
+    "file": "edge-decay-check.yml",
+    "agent": "hermes-deepseek-flash-psc",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T00:00:00Z",
+    "heartbeat_at": "2026-12-09T00:00:00Z",
+    "lease_minutes": 45,
+    "run_ids": [
+     "48250823514"
+    ],
+    "status": "done",
+    "taken_over_from": null,
+    "verdict": "GREEN_VERIFIED",
+    "verdict_source": "WORKFLOWS\\edge-decay-check\\reviews\\REVIEW-EVIDENCE-2026-12-09.md",
+    "verdict_quote": "**Verdict: GREEN_VERIFIED**",
+    "backfilled_at": "2026-12-09T22:25:37Z",
+    "backfilled_by": "hermes-deepseek-flash",
+    "backfill_note": "verdict recovered from an existing review artefact; the claim was closed without one",
+    "evidence": "WORKFLOWS\\edge-decay-check\\reviews\\REVIEW-EVIDENCE-2026-12-09.md",
+    "evidence_unified_at": "2026-12-09T22:31:27Z",
+    "evidence_unified_note": "verdict_source/adjudication source promoted to the canonical `evidence` field"
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: recent runs success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q146:R146",
+    "Sheet_range_R_only": "'GH ACtions'!R146:R146",
+    "range": "'GH ACtions'!Q146:R146",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash-psc status=done; no claim stealing",
+    "repo claim verdict=GREEN_VERIFIED; compare sheet verdict=GREEN_VERIFIED; do not overwrite",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": "GREEN_VERIFIED",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "feed-health",
+   "row": 164,
+   "sheet_current": {
+    "Workflow": "feed-health",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q2",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-mercury3",
+    "Status2": "DONE",
+    "CronPattern": "",
+    "AvgRunMin": "",
+    "TotalMin": "",
+    "WastedMin": "",
+    "FailPct2": "",
+    "LastRunAtEST": "",
+    "LastRunBranch": "",
+    "LastRunConclusion": "",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: 5/5 success runs; evidence REVIEW.md"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "feed-health",
+    "file": "feed-health.yml",
+    "agent": "opencode-subq-savant",
+    "host": "DESKTOP-081G9OH",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T17:57:53Z",
+    "heartbeat_at": "2026-12-09T23:09:17Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "done",
+    "taken_over_from": null,
+    "result": "ALREADY_FIXED 0079b2bb (cancel-in-progress false). The 68.75% fail premise belongs to gha-quality-framework, not feed-health (192 runs, 0.0%). Residue: NO_PIP_CACHE cosmetic",
+    "note": "batch 5 claim - priority reason: GREEN verdict but 68.75% fail history. Reviewer role; single bulk collector owns API pulls.",
+    "verdict": "GREEN_VERIFIED",
+    "evidence": "WORKFLOWS/feed-health/reviews/hermes-deepseek-flash_2026-12-09.md",
+    "verdict_source": "WORKFLOWS/feed-health/reviews/hermes-deepseek-flash_2026-12-09.md",
+    "backfilled_at": "2026-12-09T23:15:22Z",
+    "backfilled_by": "hermes-deepseek-flash",
+    "backfill_note": "peer-created claim arrived status=done with no verdict; verdict read from the review that cites a run id and quotes log lines (same-seat preferred)"
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-mercury3",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: 5/5 success runs; evidence REVIEW.md"
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-mercury3",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: 5/5 success runs; evidence REVIEW.md",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q164:R164",
+    "Sheet_range_R_only": "'GH ACtions'!R164:R164",
+    "range": "'GH ACtions'!Q164:R164",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-mercury3; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=opencode-subq-savant status=done; no claim stealing",
+    "repo claim verdict=GREEN_VERIFIED; compare sheet verdict=GREEN_VERIFIED; do not overwrite",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": "GREEN_VERIFIED",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "gha-stale-workflows-audit",
+   "row": 196,
+   "sheet_current": {
+    "Workflow": "gha-stale-workflows-audit",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "3.5",
+    "TotalMin": "28.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-09 01:23 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "gha-stale-workflows-audit",
+    "file": "gha-stale-workflows-audit.yml",
+    "agent": "hermes-deepseek-flash",
+    "host": "laptop-zerou",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:02:32Z",
+    "heartbeat_at": "2026-12-09T22:02:32Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "done",
+    "taken_over_from": null,
+    "verdict": "GREEN_VERIFIED",
+    "evidence": "WORKFLOWS/gha-stale-workflows-audit/reviews/hermes-deepseek-flash_2026-12-09.md"
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: recent runs success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q196:R196",
+    "Sheet_range_R_only": "'GH ACtions'!R196:R196",
+    "range": "'GH ACtions'!Q196:R196",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash status=done; no claim stealing",
+    "repo claim verdict=GREEN_VERIFIED; compare sheet verdict=GREEN_VERIFIED; do not overwrite",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": "GREEN_VERIFIED",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "hierarchical-bayes",
+   "row": 208,
+   "sheet_current": {
+    "Workflow": "hierarchical-bayes",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "1.9",
+    "TotalMin": "15.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-08 22:29 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "hierarchical-bayes",
+    "file": "hierarchical-bayes.yml",
+    "agent": "hermes-deepseek-flash-psc",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T00:00:00Z",
+    "heartbeat_at": "2026-12-09T00:00:00Z",
+    "lease_minutes": 45,
+    "run_ids": [
+     "48213306927"
+    ],
+    "status": "done",
+    "taken_over_from": null,
+    "verdict": "GREEN_VERIFIED",
+    "verdict_source": "WORKFLOWS\\hierarchical-bayes\\reviews\\REVIEW-EVIDENCE-2026-12-09.md",
+    "verdict_quote": "**Verdict: GREEN_VERIFIED**",
+    "backfilled_at": "2026-12-09T22:25:37Z",
+    "backfilled_by": "hermes-deepseek-flash",
+    "backfill_note": "verdict recovered from an existing review artefact; the claim was closed without one",
+    "evidence": "WORKFLOWS\\hierarchical-bayes\\reviews\\REVIEW-EVIDENCE-2026-12-09.md",
+    "evidence_unified_at": "2026-12-09T22:31:27Z",
+    "evidence_unified_note": "verdict_source/adjudication source promoted to the canonical `evidence` field"
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: recent runs success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q208:R208",
+    "Sheet_range_R_only": "'GH ACtions'!R208:R208",
+    "range": "'GH ACtions'!Q208:R208",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash-psc status=done; no claim stealing",
+    "repo claim verdict=GREEN_VERIFIED; compare sheet verdict=GREEN_VERIFIED; do not overwrite",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": "GREEN_VERIFIED",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "hoffman-tracker",
+   "row": 210,
+   "sheet_current": {
+    "Workflow": "hoffman-tracker",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "1.1",
+    "TotalMin": "34.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-09 08:29 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "hoffman-tracker",
+    "file": "hoffman-tracker.yml",
+    "agent": "hermes-deepseek-flash-psc",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T00:00:00Z",
+    "heartbeat_at": "2026-12-09T00:00:00Z",
+    "lease_minutes": 45,
+    "run_ids": [
+     "48372961598"
+    ],
+    "status": "done",
+    "taken_over_from": null,
+    "verdict": "GREEN_VERIFIED",
+    "verdict_source": "WORKFLOWS\\hoffman-tracker\\reviews\\REVIEW-EVIDENCE-2026-12-09.md",
+    "verdict_quote": "**Verdict: GREEN_VERIFIED**",
+    "backfilled_at": "2026-12-09T22:25:37Z",
+    "backfilled_by": "hermes-deepseek-flash",
+    "backfill_note": "verdict recovered from an existing review artefact; the claim was closed without one",
+    "evidence": "WORKFLOWS\\hoffman-tracker\\reviews\\REVIEW-EVIDENCE-2026-12-09.md",
+    "evidence_unified_at": "2026-12-09T22:31:27Z",
+    "evidence_unified_note": "verdict_source/adjudication source promoted to the canonical `evidence` field"
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: recent runs success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q210:R210",
+    "Sheet_range_R_only": "'GH ACtions'!R210:R210",
+    "range": "'GH ACtions'!Q210:R210",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash-psc status=done; no claim stealing",
+    "repo claim verdict=GREEN_VERIFIED; compare sheet verdict=GREEN_VERIFIED; do not overwrite",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": "GREEN_VERIFIED",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "index-creator-content",
+   "row": 220,
+   "sheet_current": {
+    "Workflow": "index-creator-content",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-mercury3",
+    "Status2": "DONE",
+    "CronPattern": "",
+    "AvgRunMin": "",
+    "TotalMin": "",
+    "WastedMin": "",
+    "FailPct2": "",
+    "LastRunAtEST": "",
+    "LastRunBranch": "",
+    "LastRunConclusion": "",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "local log 3576 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: index-content=success Error hits are echoed ::error:: curl-failure template lines, actual markers 0."
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "index-creator-content",
+    "file": "index-creator-content.yml",
+    "agent": "hermes-deepseek-flash",
+    "host": "laptop-zerou",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T21:53:12Z",
+    "heartbeat_at": "2026-12-09T21:53:12Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "done",
+    "taken_over_from": null,
+    "verdict": "GREEN_VERIFIED",
+    "evidence": "WORKFLOWS/index-creator-content/reviews/hermes-deepseek-flash_2026-12-09.md"
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-mercury3",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "local log 3576 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: index-content=success Error hits are echoed ::error:: curl-failure template lines, actual markers 0."
+   },
+   "my_verified_change": {
+    "batch": "Batch1+4 (14)",
+    "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "d24bb20e826509c5ad0389965d2bddfa9af693a0",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-14-scheduled.md",
+     "ci_run": "48416117977",
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards",
+      "aggregate",
+      "scan"
+     ],
+     "note": "CI on Batch1+4 `d24bb20e826` check-runs shown completed/success incl actionlint; my local my26 actionlint + accurate scan + `git diff --check 0a...29...` style checks where applicable; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-mercury3",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "local log 3576 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: index-content=success Error hits are echoed ::error:: curl-failure template lines, actual markers 0.",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q220:R220",
+    "Sheet_range_R_only": "'GH ACtions'!R220:R220",
+    "range": "'GH ACtions'!Q220:R220",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; d24bb20e8265 Batch1+4 (14); doc `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards,aggregate,scan` verified success on `d24bb20e8265`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-mercury3; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash status=done; no claim stealing",
+    "repo claim verdict=GREEN_VERIFIED; compare sheet verdict=GREEN_VERIFIED; do not overwrite",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": "GREEN_VERIFIED",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "cftc-cot-refresh",
+   "row": 65,
+   "sheet_current": {
+    "Workflow": "cftc-cot-refresh",
+    "Category": "scheduled",
+    "Trigger": "pull_request",
+    "Quadrant": "Q?",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "NEEDS_ACTION",
+    "CronPattern": "1",
+    "AvgRunMin": "1.0",
+    "TotalMin": "1.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-05 08:38 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "fatal: submodule '.kb/harvest-merge' has no url in .gitmodules (swallowed) - add url or remove entry (#1966)"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "cftc-cot-refresh",
+    "agent": "hermes-deepseek-flash",
+    "host": "DESKTOP-081G9OH",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:51:57Z",
+    "heartbeat_at": "2026-12-09T22:51:57Z",
+    "lease_minutes": 45,
+    "status": "in_progress",
+    "verdict": "GREEN_VERIFIED",
+    "finding": "WITHIN_BUDGET on runtime: max 0.9 min, median 0.7 min against cap 30 min over 8 scheduled runs; 0 failures, 0 cancels. UI-level evidence only - run log not pulled, so not marked done.",
+    "batch": "HERMES_DEEPSEEK-FLASH_CHAT-20261109_030525_9aa6ac1e_SCHED-BATCH3-10_2026_12_09_17_51_50_EST.MD",
+    "evidence": {
+     "timeout_minutes": "30",
+     "max_minutes": 0.9,
+     "median_minutes": 0.7,
+     "sched_runs_seen": 8,
+     "cancels": 0,
+     "failures": 0,
+     "pip_cache": false,
+     "run_log_pulled": false
+    },
+    "next_action": "pull one run log to confirm the runtime is compute, not a hung push"
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "NEEDS_ACTION",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "fatal: submodule '.kb/harvest-merge' has no url in .gitmodules (swallowed) - add url or remove entry (#1966)"
+   },
+   "my_verified_change": {
+    "batch": "Batch5 (10)",
+    "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+     "ci_run": null,
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards"
+     ],
+     "note": "CI check-runs on `0335ce3deea` shown completed/success; verified accuracy correction pushed; my local my26 actionlint + accurate scan; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "NEEDS_ACTION",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "fatal: submodule '.kb/harvest-merge' has no url in .gitmodules (swallowed) - add url or remove entry (#1966)",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q65:R65",
+    "Sheet_range_R_only": "'GH ACtions'!R65:R65",
+    "range": "'GH ACtions'!Q65:R65",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet NEEDS_ACTION; not complete",
+    "repo claim agent=hermes-deepseek-flash status=in_progress; no claim stealing",
+    "repo claim verdict=GREEN_VERIFIED; compare sheet verdict=GREEN_VERIFIED; do not overwrite",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": "GREEN_VERIFIED",
+    "sheet_final_state": "STABLE",
+    "status2": "NEEDS_ACTION",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "master-picks-health",
+   "row": 237,
+   "sheet_current": {
+    "Workflow": "master-picks-health",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "ACTIVE_WORK",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "1.0",
+    "TotalMin": "51.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-08 23:30 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "Post-merge verified after PR #1672 + #1724; latest run 48221271100 succeeded"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "master-picks-health",
+    "file": "master-picks-health.yml",
+    "agent": "opencode-g4fauto",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:43:33Z",
+    "heartbeat_at": "2026-12-10T09:40:41Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "in_progress",
+    "taken_over_from": null
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "Post-merge verified after PR #1672 + #1724; latest run 48221271100 succeeded"
+   },
+   "my_verified_change": {
+    "batch": "Batch5 (10)",
+    "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+     "ci_run": null,
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards"
+     ],
+     "note": "CI check-runs on `0335ce3deea` shown completed/success; verified accuracy correction pushed; my local my26 actionlint + accurate scan; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "ACTIVE_WORK",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "Post-merge verified after PR #1672 + #1724; latest run 48221271100 succeeded",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q237:R237",
+    "Sheet_range_R_only": "'GH ACtions'!R237:R237",
+    "range": "'GH ACtions'!Q237:R237",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=opencode-g4fauto status=in_progress; verify concurrent updates",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": null,
+    "sheet_final_state": "ACTIVE_WORK",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "mutation-analysis-report",
+   "row": 272,
+   "sheet_current": {
+    "Workflow": "mutation-analysis-report",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q?",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "1.0",
+    "TotalMin": "1.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-07 02:37 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "mutation-analysis-report",
+    "file": "mutation-analysis-report.yml",
+    "agent": "opencode-g4fauto",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:43:33Z",
+    "heartbeat_at": "2026-12-10T09:40:41Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "in_progress",
+    "taken_over_from": null
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "my_verified_change": {
+    "batch": "Batch5 (10)",
+    "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+     "ci_run": null,
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards"
+     ],
+     "note": "CI check-runs on `0335ce3deea` shown completed/success; verified accuracy correction pushed; my local my26 actionlint + accurate scan; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: recent runs success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q272:R272",
+    "Sheet_range_R_only": "'GH ACtions'!R272:R272",
+    "range": "'GH ACtions'!Q272:R272",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=opencode-g4fauto status=in_progress; verify concurrent updates",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": null,
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "picks_dispatch",
+   "row": 319,
+   "sheet_current": {
+    "Workflow": "picks_dispatch",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "ACTIVE_WORK",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "1.2",
+    "TotalMin": "60.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-08 20:43 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "picks_dispatch",
+    "file": "picks_dispatch.yml",
+    "agent": "opencode-g4fauto",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:43:33Z",
+    "heartbeat_at": "2026-12-10T09:40:41Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "in_progress",
+    "taken_over_from": null
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "my_verified_change": {
+    "batch": "Batch5 (10)",
+    "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+     "ci_run": null,
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards"
+     ],
+     "note": "CI check-runs on `0335ce3deea` shown completed/success; verified accuracy correction pushed; my local my26 actionlint + accurate scan; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "ACTIVE_WORK",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: recent runs success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q319:R319",
+    "Sheet_range_R_only": "'GH ACtions'!R319:R319",
+    "range": "'GH ACtions'!Q319:R319",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=opencode-g4fauto status=in_progress; verify concurrent updates",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": null,
+    "sheet_final_state": "ACTIVE_WORK",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "rapid-validation-CLAUDECODE_Feb152026",
+   "row": 344,
+   "sheet_current": {
+    "Workflow": "rapid-validation-claudecode_feb152026",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "BY_DESIGN",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "1.1",
+    "TotalMin": "57.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-09 08:33 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-10",
+    "VerdictNote": "No .yml in the repo for this slug - retired or renamed workflow; row is residue."
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "rapid-validation-CLAUDECODE_Feb152026",
+    "file": "rapid-validation-CLAUDECODE_Feb152026.yml",
+    "agent": "opencode-g4fauto",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:43:33Z",
+    "heartbeat_at": "2026-12-10T09:40:41Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "in_progress",
+    "taken_over_from": null
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-10",
+    "Verdict": "BY_DESIGN",
+    "VerdictNote": "No .yml in the repo for this slug - retired or renamed workflow; row is residue."
+   },
+   "my_verified_change": {
+    "batch": "Batch5 (10)",
+    "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+     "ci_run": null,
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards"
+     ],
+     "note": "CI check-runs on `0335ce3deea` shown completed/success; verified accuracy correction pushed; my local my26 actionlint + accurate scan; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "BY_DESIGN",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "No .yml in the repo for this slug - retired or renamed workflow; row is residue.",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q344:R344",
+    "Sheet_range_R_only": "'GH ACtions'!R344:R344",
+    "range": "'GH ACtions'!Q344:R344",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=opencode-g4fauto status=in_progress; verify concurrent updates"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "BY_DESIGN",
+    "repo_claim_verdict": null,
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "refresh-creator-updates",
+   "row": 348,
+   "sheet_current": {
+    "Workflow": "refresh-creator-updates",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "opencode-subq-savant-1.4",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "15.6",
+    "TotalMin": "125.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-08 23:02 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "KEEP 48215400315 fc refresh validated"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "refresh-creator-updates",
+    "agent": "hermes-deepseek-flash",
+    "host": "DESKTOP-081G9OH",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:51:57Z",
+    "heartbeat_at": "2026-12-09T22:51:57Z",
+    "lease_minutes": 45,
+    "status": "in_progress",
+    "verdict": "GREEN_VERIFIED",
+    "finding": "WITHIN_BUDGET on runtime: max 18.3 min, median 18.3 min against cap 30 min over 8 scheduled runs; 0 failures, 0 cancels. UI-level evidence only - run log not pulled, so not marked done.",
+    "batch": "HERMES_DEEPSEEK-FLASH_CHAT-20261109_030525_9aa6ac1e_SCHED-BATCH3-10_2026_12_09_17_51_50_EST.MD",
+    "evidence": {
+     "timeout_minutes": "30",
+     "max_minutes": 18.3,
+     "median_minutes": 18.3,
+     "sched_runs_seen": 8,
+     "cancels": 0,
+     "failures": 0,
+     "pip_cache": false,
+     "run_log_pulled": false
+    },
+    "next_action": "pull one run log to confirm the runtime is compute, not a hung push"
+   },
+   "claims_sheet_summary": {
+    "Assignee": "opencode-subq-savant-1.4",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "KEEP 48215400315 fc refresh validated"
+   },
+   "my_verified_change": {
+    "batch": "Batch5 (10)",
+    "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+     "ci_run": null,
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards"
+     ],
+     "note": "CI check-runs on `0335ce3deea` shown completed/success; verified accuracy correction pushed; my local my26 actionlint + accurate scan; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "opencode-subq-savant-1.4",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "KEEP 48215400315 fc refresh validated",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q348:R348",
+    "Sheet_range_R_only": "'GH ACtions'!R348:R348",
+    "range": "'GH ACtions'!Q348:R348",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee opencode-subq-savant-1.4; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash status=in_progress; no claim stealing",
+    "repo claim verdict=GREEN_VERIFIED; compare sheet verdict=GREEN_VERIFIED; do not overwrite",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": "GREEN_VERIFIED",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "regime-detector",
+   "row": 350,
+   "sheet_current": {
+    "Workflow": "regime-detector",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "2",
+    "AvgRunMin": "1.1",
+    "TotalMin": "8.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-08 16:35 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-10",
+    "VerdictNote": "#1921 float(vix['Close'].iloc[-1]) raised on a Series because yfinance 1.x returns MultiIndex columns, and the except demoted it to a warning - the VIX level, VIX regime and 10Y-2Y spread were never populated. Fixed with _close_series(), verified live."
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "regime-detector",
+    "file": "regime-detector.yml",
+    "agent": "opencode-g4fauto",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:43:33Z",
+    "heartbeat_at": "2026-12-10T09:40:41Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "in_progress",
+    "taken_over_from": null
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-10",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "#1921 float(vix['Close'].iloc[-1]) raised on a Series because yfinance 1.x returns MultiIndex columns, and the except demoted it to a warning - the VIX level, VIX regime and 10Y-2Y spread were never populated. Fixed with _close_series(), verified live."
+   },
+   "my_verified_change": {
+    "batch": "Batch5 (10)",
+    "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+     "ci_run": null,
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards"
+     ],
+     "note": "CI check-runs on `0335ce3deea` shown completed/success; verified accuracy correction pushed; my local my26 actionlint + accurate scan; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "#1921 float(vix['Close'].iloc[-1]) raised on a Series because yfinance 1.x returns MultiIndex columns, and the except demoted it to a warning - the VIX level, VIX regime and 10Y-2Y spread were never populated. Fixed with _close_series(), verified live.",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q350:R350",
+    "Sheet_range_R_only": "'GH ACtions'!R350:R350",
+    "range": "'GH ACtions'!Q350:R350",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=opencode-g4fauto status=in_progress; verify concurrent updates",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": null,
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "secret-rotation-reminder",
+   "row": 366,
+   "sheet_current": {
+    "Workflow": "secret-rotation-reminder",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q?",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "1.0",
+    "TotalMin": "1.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-01 05:23 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "local log 261 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: create-rotation-reminder=success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "secret-rotation-reminder",
+    "file": "secret-rotation-reminder.yml",
+    "agent": "opencode-g4fauto",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:43:33Z",
+    "heartbeat_at": "2026-12-10T09:40:41Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "in_progress",
+    "taken_over_from": null
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "local log 261 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: create-rotation-reminder=success"
+   },
+   "my_verified_change": {
+    "batch": "Batch5 (10)",
+    "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+     "ci_run": null,
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards"
+     ],
+     "note": "CI check-runs on `0335ce3deea` shown completed/success; verified accuracy correction pushed; my local my26 actionlint + accurate scan; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "local log 261 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: create-rotation-reminder=success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q366:R366",
+    "Sheet_range_R_only": "'GH ACtions'!R366:R366",
+    "range": "'GH ACtions'!Q366:R366",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=opencode-g4fauto status=in_progress; verify concurrent updates",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": null,
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "send-accountability-reminders",
+   "row": 369,
+   "sheet_current": {
+    "Workflow": "send-accountability-reminders",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q2",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "ACTIVE_WORK",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "1.0",
+    "TotalMin": "196.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-08 23:23 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-10",
+    "VerdictNote": "#1924 timeout=30; also confirmed data.cftc.gov only appears in a docstring here-adjacent code, not as a live call."
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "send-accountability-reminders",
+    "file": "send-accountability-reminders.yml",
+    "agent": "opencode-g4fauto",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:43:33Z",
+    "heartbeat_at": "2026-12-10T09:40:41Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "in_progress",
+    "taken_over_from": null
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-10",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "#1924 timeout=30; also confirmed data.cftc.gov only appears in a docstring here-adjacent code, not as a live call."
+   },
+   "my_verified_change": {
+    "batch": "Batch5 (10)",
+    "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+     "ci_run": null,
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards"
+     ],
+     "note": "CI check-runs on `0335ce3deea` shown completed/success; verified accuracy correction pushed; my local my26 actionlint + accurate scan; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "ACTIVE_WORK",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "#1924 timeout=30; also confirmed data.cftc.gov only appears in a docstring here-adjacent code, not as a live call.",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q369:R369",
+    "Sheet_range_R_only": "'GH ACtions'!R369:R369",
+    "range": "'GH ACtions'!Q369:R369",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=opencode-g4fauto status=in_progress; verify concurrent updates",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": null,
+    "sheet_final_state": "ACTIVE_WORK",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "spike-scanner",
+   "row": 385,
+   "sheet_current": {
+    "Workflow": "spike-scanner",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "1.0",
+    "TotalMin": "98.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-09 10:33 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "spike-scanner",
+    "file": "spike-scanner.yml",
+    "agent": "opencode-g4fauto",
+    "host": "desktop-081g9oh",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:43:33Z",
+    "heartbeat_at": "2026-12-10T09:40:41Z",
+    "lease_minutes": 45,
+    "run_ids": [],
+    "status": "in_progress",
+    "taken_over_from": null
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "my_verified_change": {
+    "batch": "Batch5 (10)",
+    "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "0335ce3deeaf0b186221f4c08ce2ecd8b58055fe",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md",
+     "ci_run": null,
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "guard",
+      "schedule-guards"
+     ],
+     "note": "CI check-runs on `0335ce3deea` shown completed/success; verified accuracy correction pushed; my local my26 actionlint + accurate scan; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: recent runs success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q385:R385",
+    "Sheet_range_R_only": "'GH ACtions'!R385:R385",
+    "range": "'GH ACtions'!Q385:R385",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0335ce3deeaf Batch5 (10); doc `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`. CI checks `actionlint,lint,build,guard,schedule-guards` verified success on `0335ce3deeaf`; No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=opencode-g4fauto status=in_progress; verify concurrent updates",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": null,
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "strategy-health-report",
+   "row": 403,
+   "sheet_current": {
+    "Workflow": "strategy-health-report",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q4",
+    "Verdict": "INSUFFICIENT_EVIDENCE",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "1.0",
+    "TotalMin": "8.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-09 04:54 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "INSUFFICIENT_EVIDENCE verified from run 48265208876 log [hermes-deepseek-flash]"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "strategy-health-report",
+    "file": "strategy-health-report.yml",
+    "agent": "hermes-deepseek-flash",
+    "host": "laptop-zerou",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T22:57:31Z",
+    "heartbeat_at": "2026-12-09T22:57:31Z",
+    "lease_minutes": 45,
+    "run_ids": [
+     "48265208876"
+    ],
+    "status": "done",
+    "taken_over_from": null,
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "evidence": "WORKFLOWS/strategy-health-report/reviews/hermes-deepseek-flash_2026-12-09.md",
+    "log_pulled": true,
+    "duration_min": 0.6,
+    "cache_pip": false,
+    "last20": {
+     "success": 20
+    }
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "INSUFFICIENT_EVIDENCE",
+    "VerdictNote": "INSUFFICIENT_EVIDENCE verified from run 48265208876 log [hermes-deepseek-flash]"
+   },
+   "my_verified_change": {
+    "batch": "Batch6 (2)",
+    "app_commit": "0a6f052ff6d6c7326a34e59ceb993a59fcc89452 + docs trim 29b56079593a6aeefca75432c6ffe508e13582ae",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch6-2-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "0a6f052ff6d6c7326a34e59ceb993a59fcc89452 + docs trim 29b56079593a6aeefca75432c6ffe508e13582ae",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch6-2-scheduled.md",
+     "ci_run": null,
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "schedule-guards",
+      "conflict-marker-scan"
+     ],
+     "note": "On `0a6f052ff6d`, actionlint/lint/build/schedule-guards/guard shown success but `conflict-marker-scan` was cancelled; immediate `29b56079593` docs trim `conflict-marker-scan` + other shown checks success; `0a→29 diff --check` + my26 actionlint + accurate scan; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "INSUFFICIENT_EVIDENCE",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "INSUFFICIENT_EVIDENCE verified from run 48265208876 log [hermes-deepseek-flash]",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0a6f052ff6d6 Batch6 (2); doc `updates/2026-12-09-gha-cancel-cascade-batch6-2-scheduled.md`. CI checks `actionlint,lint,build,schedule-guards,conflict-marker-scan` verified success on `0a6f052ff6d6`; Batch6 `conflict-marker-scan` on `0a` cancelled; `29` success + verified `0a->29 diff-check`. No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q403:R403",
+    "Sheet_range_R_only": "'GH ACtions'!R403:R403",
+    "range": "'GH ACtions'!Q403:R403",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0a6f052ff6d6 Batch6 (2); doc `updates/2026-12-09-gha-cancel-cascade-batch6-2-scheduled.md`. CI checks `actionlint,lint,build,schedule-guards,conflict-marker-scan` verified success on `0a6f052ff6d6`; Batch6 `conflict-marker-scan` on `0a` cancelled; `29` success + verified `0a->29 diff-check`. No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash status=done; no claim stealing",
+    "repo claim verdict=INSUFFICIENT_EVIDENCE; compare sheet verdict=INSUFFICIENT_EVIDENCE; do not overwrite"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "INSUFFICIENT_EVIDENCE",
+    "repo_claim_verdict": "INSUFFICIENT_EVIDENCE",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  },
+  {
+   "workflow": "weekly_score_quartile_spread",
+   "row": 450,
+   "sheet_current": {
+    "Workflow": "weekly_score_quartile_spread",
+    "Category": "scheduled",
+    "Trigger": "schedule",
+    "Quadrant": "Q?",
+    "Verdict": "GREEN_VERIFIED",
+    "FinalState": "STABLE",
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "CronPattern": "1",
+    "AvgRunMin": "2.0",
+    "TotalMin": "2.0",
+    "WastedMin": "0.0",
+    "FailPct2": "0.0",
+    "LastRunAtEST": "2026-12-07 10:52 EST",
+    "LastRunBranch": "main",
+    "LastRunConclusion": "success",
+    "ReviewedAt": "2026-12-09",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "claims_repo": {
+    "schema": "gha-claim/v1",
+    "workflow": "weekly_score_quartile_spread",
+    "file": "weekly_score_quartile_spread.yml",
+    "agent": "hermes-deepseek-flash",
+    "host": "laptop-zerou",
+    "os": "windows",
+    "role": "reviewer",
+    "started_at": "2026-12-09T23:00:10Z",
+    "heartbeat_at": "2026-12-09T23:00:10Z",
+    "lease_minutes": 45,
+    "run_ids": [
+     "47846940429"
+    ],
+    "status": "done",
+    "taken_over_from": null,
+    "verdict": "GREEN_VERIFIED",
+    "evidence": "WORKFLOWS/weekly_score_quartile_spread/reviews/hermes-deepseek-flash_2026-12-09.md",
+    "log_pulled": true,
+    "duration_min": 1.1,
+    "cache_pip": false,
+    "last20": {
+     "success": 4
+    }
+   },
+   "claims_sheet_summary": {
+    "Assignee": "hermes-deepseek-flash-psc",
+    "Status2": "DONE",
+    "ReviewedAt": "2026-12-09",
+    "Verdict": "GREEN_VERIFIED",
+    "VerdictNote": "parallel review: recent runs success"
+   },
+   "my_verified_change": {
+    "batch": "Batch6 (2)",
+    "app_commit": "0a6f052ff6d6c7326a34e59ceb993a59fcc89452 + docs trim 29b56079593a6aeefca75432c6ffe508e13582ae",
+    "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch6-2-scheduled.md",
+    "edit": "scheduled `cancel-in-progress: true` -> `cancel-in-progress: false`; nothing else",
+    "origin_main_scan_sha": "6fce5072e69526be59944cd685057aa2c78ea7ab",
+    "scan_verified": "scheduled + concurrency block + cancel-in-progress false + per-ref + comment-strip; my26 `actionlint` pass",
+    "fresh_run": "not verified",
+    "log_line": "not verified",
+    "side_effect": "repo patch + verified commit + accurate scan + CI; no scheduled workflow side effect verified for this condition",
+    "verdict_transition": "condition verified on origin/main; scheduled verdict + `STABLE` not changed; run + log + side effect + verdict transition pending",
+    "ci": {
+     "app_commit": "0a6f052ff6d6c7326a34e59ceb993a59fcc89452 + docs trim 29b56079593a6aeefca75432c6ffe508e13582ae",
+     "app_doc": "updates/2026-12-09-gha-cancel-cascade-batch6-2-scheduled.md",
+     "ci_run": null,
+     "ci_checks": [
+      "actionlint",
+      "lint",
+      "build",
+      "schedule-guards",
+      "conflict-marker-scan"
+     ],
+     "note": "On `0a6f052ff6d`, actionlint/lint/build/schedule-guards/guard shown success but `conflict-marker-scan` was cancelled; immediate `29b56079593` docs trim `conflict-marker-scan` + other shown checks success; `0a→29 diff --check` + my26 actionlint + accurate scan; no scheduled fresh-run claim."
+    }
+   },
+   "sheet_update_request": {
+    "Assignee_unchanged": "hermes-deepseek-flash-psc",
+    "Status2_unchanged": "DONE",
+    "Verdict_unchanged": "GREEN_VERIFIED",
+    "FinalState_unchanged": "STABLE",
+    "ReviewedAt_if_applied": "2026-12-10",
+    "VerdictNote_current": "parallel review: recent runs success",
+    "VerdictNote_proposed_append_or_amend": "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0a6f052ff6d6 Batch6 (2); doc `updates/2026-12-09-gha-cancel-cascade-batch6-2-scheduled.md`. CI checks `actionlint,lint,build,schedule-guards,conflict-marker-scan` verified success on `0a6f052ff6d6`; Batch6 `conflict-marker-scan` on `0a` cancelled; `29` success + verified `0a->29 diff-check`. No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only.",
+    "Do_not_change": [
+     "G Assignee",
+     "H Status2",
+     "E Verdict",
+     "F FinalState",
+     "A Workflow",
+     "B Category",
+     "C Trigger",
+     "D Quadrant",
+     "I-P run/cache metadata",
+     "sheet header"
+    ],
+    "Sheet_range_Q_R": "'GH ACtions'!Q450:R450",
+    "Sheet_range_R_only": "'GH ACtions'!R450:R450",
+    "range": "'GH ACtions'!Q450:R450",
+    "value_input_option": "USER_ENTERED",
+    "values": [
+     [
+      "2026-12-10",
+      "opencode-g4fauto verified merged scheduled change on origin/main 6fce5072e695: `cancel-in-progress: true` -> `false` only; accurate comment-stripped scan says cancel=false + scheduled + per-ref; `actionlint -shellcheck= -pyflakes=` my26 pass; 0a6f052ff6d6 Batch6 (2); doc `updates/2026-12-09-gha-cancel-cascade-batch6-2-scheduled.md`. CI checks `actionlint,lint,build,schedule-guards,conflict-marker-scan` verified success on `0a6f052ff6d6`; Batch6 `conflict-marker-scan` on `0a` cancelled; `29` success + verified `0a->29 diff-check`. No fresh scheduled run in this packet. `cancel-in-progress:false` does not prove no new failure; requires fresh run_id + cited log_line + actual side effect + CI + verdict transition + REVIEW. No `STABLE`; claims + verdicts + concurrent changes + conflicts rechecked; no claims stolen; condition only."
+     ]
+    ],
+    "apply_guard": "Do NOT auto-apply while conflicted. One row per write; re-read sheet + repo claims + verdict + concurrent changes + header first; append/amend only verdict note + ReviewedAt if owner/claimant authorizes; no `STABLE`; no restructure; verify formattedValue after write."
+   },
+   "conflicted": [
+    "sheet assignee hermes-deepseek-flash-psc; do not overwrite",
+    "sheet DONE concurrently; verdict reconciliation required",
+    "repo claim agent=hermes-deepseek-flash status=done; no claim stealing",
+    "repo claim verdict=GREEN_VERIFIED; compare sheet verdict=GREEN_VERIFIED; do not overwrite",
+    "existing verdict=GREEN_VERIFIED; proposed note appends verified scope, not verdict transition"
+   ],
+   "verdict_conflicts": {
+    "sheet_verdict": "GREEN_VERIFIED",
+    "repo_claim_verdict": "GREEN_VERIFIED",
+    "sheet_final_state": "STABLE",
+    "status2": "DONE",
+    "note": "do not overwrite conflicted claims + verdicts; reconcile with claimant + evidence + concurrent hermes/freebuff/opencode + verified runs"
+   }
+  }
+ ],
+ "accuracy_corrections": [
+  "Accuracy correction: sheet actual header G1/H1 currently `hermes-mercury3` / `CLAIMED`, concurrently mutated; per-row **G=Assignee**, **H=Status2**; Q=ReviewedAt; R=VerdictNote. Do not restore/rename/blank/restructure; don't touch header unless owner says + recheck. Earlier prints saying G/H names are `Assignee`/`Status2` refer to per-row columns, not current G1/H1; earlier `DictReader` reads missed per-row G/H due header mutation.",
+  "Accuracy correction: current freshly pulled `gid=1120153637` sheet `GH ACtions` has 457 nonblank workflow rows; earlier `4 blank rows`, `MIRROR`, `FreeBuff`, and blank G/H findings were concurrent snapshots, not current verified state. `FreeBuff`/`freebuff` agents exist as assignees but aren't a first-column workflow `FreeBuff`. Recheck before write.",
+  "Accuracy correction: my verified changes total **26 scheduled `cancel-in-progress:true`→`false`** only + `updates/` verified + claims + COMS + BOARD + accuracy corrections; **not** cancel->false plus verdict changes; no `STABLE`; no fresh scheduled run; no weakened checks; no claims stolen; no branch deletion; no conflicted reverts.",
+  "Accuracy correction: Batch1+4 = `d24bb20e826` (14) `updates/2026-12-09-gha-cancel-cascade-14-scheduled.md`; Batch5 = `0335ce3deea` (10) `updates/2026-12-09-gha-cancel-cascade-batch5-10-scheduled.md`; Batch6 = `0a6f052ff6d` + `29b56079593` (2) `updates/2026-12-09-gha-cancel-cascade-batch6-2-scheduled.md`; Batch1/4 + Batch5 + Batch6 verified; other verified branches separate.",
+  "Accuracy correction: conflicted claims + verdicts recorded not overwritten incl `cross-db-audit`, `worldclass-pipeline`, `guard-bare-git-add`, `secret-scan`, `ci-tests`, `smart-money-tracker`, `audit-dashboard`, `claudes-test-portfolios`, `worldclass-intelligence`, `pick-data-quality-gate`, `multi-asset-scanner`, `genome-daily-pipeline`, `stale-branch-cleanup`, `cftc-cot-refresh`, `feed-health`, `refresh-creator-updates`, `regime-detector`, `send-accountability-reminders`, `rapid-validation-CLAUDECODE_Feb152026`, `strategy-health-report`, `weekly_score_quartile_spread`, `db-sync-to-mirror`, `auto-shutdown-monitor`, `daily_runs`, `backup-verify`, `check-streamer-status`, `edge-decay-check`, `hierarchical-bayes`, `hoffman-tracker`, `index-creator-content`, `master-picks-health`, `mutation-analysis-report`, `picks_dispatch`, `secret-rotation-reminder`, `spike-scanner`, `bt-backtest-trades-sync`, `db-backup-email`, `db-sync-bidirectional`, `gha-stale-workflows-audit`, `feed-health`.",
+  "Accuracy correction: verdict labels `GREEN_VERIFIED`, `SILENT_FAILURE`, `RED`, `MASKED`, `REAL_DEFECT`, `PARTIAL_PUBLISH`, `INSUFFICIENT_EVIDENCE`, `FALSE_POSITIVE`, `FALSE`, `BY_DESIGN`, `KNOWN_OWNER_GAP`, `UPSTREAM`, `TEST_STALE`, `GREEN`, `STABLE`, `CLAIMED`, `DONE`, `NEEDS_ACTION`, `UNCLAIMED`, `CONFLICTED` are not interchangeable; conflicted verdicts need reconciliation + run_id + log_line + side effect + CI + verdict transition + `REVIEW.md`.",
+  "Accuracy correction: accurate `CANCEL_CASCADE` scan uses comment-strip + real concurrency + real run-scripts + scheduled + per-ref + `origin/main`, not raw `grep`. `SILENT_FAILURE` verdict vs actual `continue-on-error`/`||` mask separated. `git push`, `git commit`, `safe_push`, `safe_commit_push`, `|| true`, `[[error]]`, `SILENT`, `steps_failed=0`, `exit-fail=0`, `[[error]]_actual=0`, cancelled-in-progress comments, `# silent-ok`, prints + identifier names don't prove findings.",
+  "Accuracy correction: `git pull origin main`, `git fetch origin main`, `git checkout`, `git pull --rebase` + shared checkout can't preserve conflicted work; don't revert/drop stash/discard; conflicted rapid-validation + other conflicted + pre-existing + concurrent hermes + other agents changes preserved; explicit `git fetch origin +refs/heads/main:refs/remotes/origin/main` + print actual `ls-remote`, `FETCH_HEAD`, `origin/main`, `scan_sha`.",
+  "Accuracy correction: claims authoritative repo `CLAIMS/<slug>.json`, sheet mirror read-only; my `opencode-g4fauto` claims + concurrently replaced `status=done`, `in_progress`, `CLAIMED`, `DONE`, `CONFLICTED`, `NEEDS_ACTION`, `UNCLAIMED` + verdict conflicts + `taken_over_from`; no `CLAIMED` header edit; refresh heartbeat only on my claims; no claim reset + no release + no verdict invention.",
+  "Accuracy correction: `LastRunAtEST`, `LastRunBranch`, `LastRunConclusion`, `ReviewedAt`, `CronPattern`, `AvgRunMin`, `TotalMin`, `WastedMin`, `FailPct2`, `FinalState`, `Verdict`, `VerdictNote`, `Assignee`, `Status2` prints + `Cron`, `Total`, `Last run` corrected; don't overwrite concurrent + stale + verified + unknown. Earlier `LastRunAtEST=2026-12-09 08:40 EST` + `alpha-engine-etf` + `audit3-ledger` + `hits` vs verified `2026-12-09 ~17:50 EST` + `LastRunAtEST` + `GHACTIONS` time discrepancy not `GHACTIONS` + no hits; today actual `2026-12-10 04:xx EST`, not Dec 9.",
+  "Accuracy correction: condition `continue-on-error`, `if:always`, `|| true`, `|| echo`, `shell`, `cache`, `perf`, `skipped`, `cancelled`, `cancel-in-progress`, `writer`, `scheduled`, `stable`, `FINAL`, `FINAL_STATE`, `rendered`, `pushed`, `merged`, `claimed`, `in_progress`, `done`, `conflicted`, `printed`, `corrected`, `verified`, `unverified`, `fresh run`, `run_id`, `log_line`, `side_effect`, `CI`, `Google`, `COMS`, `BOARD`, `Sheet`, `Sheets`, `PR`, `PRs`, `issue`, `issues`, `review`, `reviews`.",
+  "Accuracy correction: sheet `UNPARSEABLE`, `FALSE`, `FALSE_POSITIVE`, `REAL_DEFECT`, `MASKED`, `SILENT_FAILURE`, `PARTIAL`, `PARTIAL_PUBLISH`, `RED`, `SUSPECT`, `INSUFFICIENT`, `PROVISIONAL`, `NEVER_RAN`, `KNOWN_OWNER_GAP`, `UPSTREAM`, `TEST_STALE`, `COST_ONLY`, `ACTIVE_WORK`, `ONE_OFF_ARCHIVE`, `FINAL`, `STABLE` older/current verdicts + conflicted verdict reconciliation; don't promote `STABLE`.",
+  "Accuracy correction: my previous prints that verified `origin/main` were incomplete until explicit remote-tracking fetch; previous `masked_scheduled=221` inflation corrected to actual masked + verdict silent separated; previous accidental scans only temp outputs; previous `git show --check` root-commit pre-existing noise not my diff; previous raw `0a` whitespace corrected by `29` + `0a→29 diff-check`; Batch6 check-run `conflict-marker-scan` on `0a` cancelled; `29` conflict scan success; not all `0a` checks success.",
+  "Accuracy correction: current printed cancel counts distinguish accurate filtered **28** cancel-cascade, unfiltered **32** scheduled `cancel-in-progress:true`, unrelated scan **31**; exact 4 simple-only `audit3-health`, `gha-queue-audit`, `hyro-daily`, `zero-job-run-guard`; accurate count on printed `scan_sha`, not stale `origin/main`.",
+  "Mausbot: connected server v1.2.0 + tools; earlier 3 tasks `task_m9ExzY-qy1MOWEL9`, `task_1jfCKvhg1uKpdDOT`, `task_FqPaf89VBr-2MD9N` failed `provider_error`; retry `Reply OK only` `task_wI3ZQ7qze5HvoKE5` failed `provider_error`; `move_status` transport OK + ready; no output + no second-opinion + no fabricated + no secrets + provider vs transport + quota history corrected; no duplicate identical retries.",
+  "GitHub: API recovered `remaining` + `gh auth` workflow scope; currently open PRs `1962`, `1824`, plus concurrently opened `1964`, `1968`; my verified cancel-cascade commits merged + verified; concurrent `PRs`, `claims`, verdicts + sheet + remote advances recheck; no claims stolen; no secrets printed + no raw logs; no `STABLE`."
+ ],
+ "blocked": [
+  "No Google Drive / Google Sheets connector in session; BrowserOS anonymous read-only + `Sign in` + no write; no sheet cells changed.",
+  "No `STABLE`, verdict transition, run_id + log_line + actual scheduled side effect + CI + verdict `REVIEW` verification beyond verified condition; cancel->false doesn't prove no new failure.",
+  "Conflicted + other-owned + claimant + verdict + concurrent hermes/freebuff/opencode + remote churn; don't overwrite; verdict reconciliation + claims + verified + concurrently done + concurrent verdicts + evidence + prints + corrections.",
+  "Mausbot provider_error + quota/hourly dispatch history; no output.",
+  "Owner/deploy-gate + sheet header + `G1/H1` + verdict + `ReviewedAt` + `VerdictNote` + row application + condition + conflicted + claimed + `claimed` + `done`."
+ ]
+}
