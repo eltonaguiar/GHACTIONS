@@ -10,10 +10,10 @@
   "main": 43
  },
  "verdicts": {
-  "BY_DESIGN": 45,
+  "BY_DESIGN": 48,
   "NEVER_RAN": 1,
-  "GREEN_VERIFIED": 403,
-  "SILENT_FAILURE": 5,
+  "GREEN_VERIFIED": 401,
+  "SILENT_FAILURE": 4,
   "COST_DEFECT": 1,
   "PROVISIONAL_GREEN": 5
  },
@@ -21,7 +21,8 @@
   "COST_ONLY": 1,
   "ACTIVE_WORK": 80,
   "STABLE": 341,
-  "ONE_OFF_ARCHIVE": 38
+  "ONE_OFF_ARCHIVE": 35,
+  "DISABLED_FEATURE_RESIDUAL": 3
  },
  "quadrants": {
   "Q4": 225,
@@ -12882,9 +12883,9 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "BY_DESIGN",
    "claimed_by": null,
-   "workflow_state": "active",
+   "workflow_state": "disabled",
    "event_type": "workflow_dispatch",
    "priority_quadrant": "Q?",
    "priority": {
@@ -12905,18 +12906,18 @@
      }
     ]
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "id": 45883005741,
     "conclusion": "success",
     "at": "2026-11-26T19:21:10Z",
     "branch": "main"
    },
-   "final_state": "ONE_OFF_ARCHIVE",
-   "last_verified_run_id": 45883005741,
-   "feature_disabled_note": "",
+   "final_state": "DISABLED_FEATURE_RESIDUAL",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "workflow_state=disabled; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: workflow_dispatch FTP WRITE probe - uploads a test file into the production docroot then deletes it. Investigation of the db-sync-to-mirror 404, last run 2026-11-26T19:21Z. An interrupted run leaves a stray file on a live web host; no cost row, so it is invisible to every cost/failure analysis. Owner should disable it now that the investigation is closed."
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: workflow_dispatch FTP WRITE probe - uploads a test file into the production docroot then deletes it. Investigation of the db-sync-to-mirror 404, last run 2026-11-26T19:21Z. An interrupted run leaves a stray file on a live web host; no cost row, so it is invisible to every cost/failure analysis. Owner should disable it now that the investigation is closed. 2026-12-10: DISABLED (disabled_manually, verified via the workflows API). This is a dispatch-only FTP WRITE probe: it uploads a .php file into the live production docroot and deletes it. If a run is cancelled or times out between `put` and `rm`, an executable probe file stays on the public site. It is a one-shot diagnostic from 2026-11-26 whose question is already answered, so the standing capability to write .php into prod from a button is not worth keeping. Read-only FTP probes (ops-ftp-matrix, ops-ftp-locate, ops-ftp-docroot-probe) are left enabled. Leftover check after disabling: all of _probe.php, _dbprobe.php, _export_tmp.php, _db_export_tmp.php, db_export_tmp.php, zz_probe2.txt and zz_docroot_probe.txt return 404 at both https://findtorontoevents.ca/ and /findstocks2_global/, so no probe was stranded by a past run."
   },
   {
    "slug": "ops-ftp-locate",
@@ -13020,9 +13021,9 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "BY_DESIGN",
    "claimed_by": null,
-   "workflow_state": "active",
+   "workflow_state": "disabled",
    "event_type": "workflow_dispatch",
    "priority_quadrant": "Q?",
    "priority": {
@@ -13050,11 +13051,11 @@
     "at": "2026-11-26T19:28:33Z",
     "branch": "main"
    },
-   "final_state": "ONE_OFF_ARCHIVE",
+   "final_state": "DISABLED_FEATURE_RESIDUAL",
    "last_verified_run_id": null,
-   "feature_disabled_note": "Dispatch-only production PHP upload/delete probe, not read-only; unchecked errors and cleanup, fixed credential-bearing temporary scripts, and disabled TLS verification. See 2026-12-10 review. | Token corrected 2026-12-10: the review used ACTION_REQUIRED, which is outside the corpus vocabulary (a token no gate knows is worse than a wrong verdict). SILENT_FAILURE is the honest subset - the step opens with `set +e` and checks nothing, so a failed upload, a failed curl and a failed cleanup are all indistinguishable. The reviewer's disposition (ONE_OFF_ARCHIVE, needs a human decision on the TLS/credential handling) is unchanged.",
+   "feature_disabled_note": "workflow_state=disabled; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "Dispatch-only production PHP upload/delete probe, not read-only; unchecked errors and cleanup, fixed credential-bearing temporary scripts, and disabled TLS verification. See 2026-12-10 review. | Token corrected 2026-12-10: the review used ACTION_REQUIRED, which is outside the corpus vocabulary (a token no gate knows is worse than a wrong verdict). SILENT_FAILURE is the honest subset - the step opens with `set +e` and checks nothing, so a failed upload, a failed curl and a failed cleanup are all indistinguishable. The reviewer's disposition (ONE_OFF_ARCHIVE, needs a human decision on the TLS/credential handling) is unchanged."
+   "verdict_note": "Dispatch-only production PHP upload/delete probe, not read-only; unchecked errors and cleanup, fixed credential-bearing temporary scripts, and disabled TLS verification. See 2026-12-10 review. | Token corrected 2026-12-10: the review used ACTION_REQUIRED, which is outside the corpus vocabulary (a token no gate knows is worse than a wrong verdict). SILENT_FAILURE is the honest subset - the step opens with `set +e` and checks nothing, so a failed upload, a failed curl and a failed cleanup are all indistinguishable. The reviewer's disposition (ONE_OFF_ARCHIVE, needs a human decision on the TLS/credential handling) is unchanged. 2026-12-10: DISABLED (disabled_manually, verified via the workflows API). This is a dispatch-only FTP WRITE probe: it uploads a .php file into the live production docroot and deletes it. If a run is cancelled or times out between `put` and `rm`, an executable probe file stays on the public site. It is a one-shot diagnostic from 2026-11-26 whose question is already answered, so the standing capability to write .php into prod from a button is not worth keeping. Read-only FTP probes (ops-ftp-matrix, ops-ftp-locate, ops-ftp-docroot-probe) are left enabled. Leftover check after disabling: all of _probe.php, _dbprobe.php, _export_tmp.php, _db_export_tmp.php, db_export_tmp.php, zz_probe2.txt and zz_docroot_probe.txt return 404 at both https://findtorontoevents.ca/ and /findstocks2_global/, so no probe was stranded by a past run."
   },
   {
    "slug": "ops-ftp-php-test",
@@ -13066,9 +13067,9 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "BY_DESIGN",
    "claimed_by": null,
-   "workflow_state": "active",
+   "workflow_state": "disabled",
    "event_type": "workflow_dispatch",
    "priority_quadrant": "Q?",
    "priority": {
@@ -13089,18 +13090,18 @@
      }
     ]
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-10",
    "last_completed_run": {
     "id": 45883470956,
     "conclusion": "success",
     "at": "2026-11-26T19:24:54Z",
     "branch": "main"
    },
-   "final_state": "ONE_OFF_ARCHIVE",
-   "last_verified_run_id": 45883470956,
-   "feature_disabled_note": "",
+   "final_state": "DISABLED_FEATURE_RESIDUAL",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "workflow_state=disabled; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: workflow_dispatch FTP WRITE probe - uploads a trivial .php beside _db_export_tmp.php, fetches it, deletes both. Last run 2026-11-26T19:24Z. Uploading executable code to production to answer a question is a one-off, not a standing tool; no cost row. Owner should disable it."
+   "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: workflow_dispatch FTP WRITE probe - uploads a trivial .php beside _db_export_tmp.php, fetches it, deletes both. Last run 2026-11-26T19:24Z. Uploading executable code to production to answer a question is a one-off, not a standing tool; no cost row. Owner should disable it. 2026-12-10: DISABLED (disabled_manually, verified via the workflows API). This is a dispatch-only FTP WRITE probe: it uploads a .php file into the live production docroot and deletes it. If a run is cancelled or times out between `put` and `rm`, an executable probe file stays on the public site. It is a one-shot diagnostic from 2026-11-26 whose question is already answered, so the standing capability to write .php into prod from a button is not worth keeping. Read-only FTP probes (ops-ftp-matrix, ops-ftp-locate, ops-ftp-docroot-probe) are left enabled. Leftover check after disabling: all of _probe.php, _dbprobe.php, _export_tmp.php, _db_export_tmp.php, db_export_tmp.php, zz_probe2.txt and zz_docroot_probe.txt return 404 at both https://findtorontoevents.ca/ and /findstocks2_global/, so no probe was stranded by a past run."
   },
   {
    "slug": "ops-htaccess-audit",

@@ -5,7 +5,7 @@
  "path": ".github/workflows/ops-ftp-php-test.yml",
  "category": "dispatch",
  "shard": 6,
- "kind": "active",
+ "kind": "disabled",
  "triggers": [
   "workflow_dispatch"
  ],
@@ -17,8 +17,8 @@
   "at": "2026-11-26T19:24:54Z",
   "branch": "main"
  },
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: workflow_dispatch FTP WRITE probe - uploads a trivial .php beside _db_export_tmp.php, fetches it, deletes both. Last run 2026-11-26T19:24Z. Uploading executable code to production to answer a question is a one-off, not a standing tool; no cost row. Owner should disable it.",
+ "verdict": "BY_DESIGN",
+ "verdict_note": "ONE_OFF_ARCHIVE 2026-12-09: workflow_dispatch FTP WRITE probe - uploads a trivial .php beside _db_export_tmp.php, fetches it, deletes both. Last run 2026-11-26T19:24Z. Uploading executable code to production to answer a question is a one-off, not a standing tool; no cost row. Owner should disable it. 2026-12-10: DISABLED (disabled_manually, verified via the workflows API). This is a dispatch-only FTP WRITE probe: it uploads a .php file into the live production docroot and deletes it. If a run is cancelled or times out between `put` and `rm`, an executable probe file stays on the public site. It is a one-shot diagnostic from 2026-11-26 whose question is already answered, so the standing capability to write .php into prod from a button is not worth keeping. Read-only FTP probes (ops-ftp-matrix, ops-ftp-locate, ops-ftp-docroot-probe) are left enabled. Leftover check after disabling: all of _probe.php, _dbprobe.php, _export_tmp.php, _db_export_tmp.php, db_export_tmp.php, zz_probe2.txt and zz_docroot_probe.txt return 404 at both https://findtorontoevents.ca/ and /findstocks2_global/, so no probe was stranded by a past run.",
  "evidence": {
   "log": {
    "run_id": 45883470956,
@@ -39,10 +39,10 @@
   }
  },
  "claimed_by": null,
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-10",
  "event_type": "workflow_dispatch",
  "priority_quadrant": "Q?",
- "workflow_state": "active",
+ "workflow_state": "disabled",
  "metrics_measured": {
   "runs": 2,
   "failures": 0,
@@ -68,5 +68,6 @@
    }
   ]
  },
- "final_state": "ONE_OFF_ARCHIVE"
+ "final_state": "DISABLED_FEATURE_RESIDUAL",
+ "reviewed_by": "hermes-deepseek-flash"
 }
