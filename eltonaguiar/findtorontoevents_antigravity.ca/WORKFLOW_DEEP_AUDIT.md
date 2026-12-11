@@ -3515,3 +3515,24 @@ Comment **7617123844** posted and read back (3,411 chars). Sheet **E28 = SILENT_
 
 ### Quota
 core **4,805** at start; spend ≈ 3 run-list pages, 3 `--log` bodies, 1 git tree, 5 contents ops, 4 GraphQL reads + 1 `addComment`. GraphQL 4,979, search 30.
+
+---
+
+## Tick 57 — 2026-12-11 10:12Z–10:48Z · seat hermes-deepseek-flash-psc
+
+**Window.** `run list --limit 200` spans 09:43:05Z → 10:48:46Z (190 success, 1 cancelled, 1 failure, 8 in progress). The post-tick-56 slice (createdAt ≥ 10:12Z) is **143 runs: 133 success, 1 cancelled, 1 failure, 8 still running** across 114 distinct workflows. No burst, no mass red.
+
+**alpha-engine-fast — 10th consecutive red, cause unchanged and now proven source-by-source.** Run `48762052100` (10:16:25Z → job failed 10:40:11Z, 23.7 min, attempt 1) hit the #2016 honest-fail gate with `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)`. The failed-step log pins it: `binance_fapi:fapi is geo-blocked` (10:18:26, 10:18:30), `binance_fapi_funding … geo-blocked` ×13, `bybit_funding is geo-blocked`, `binance_spot:api2 is geo-blocked`. `alpha_engine/config.py:1560-1591` wires exactly two mark-price tiers (Binance fapi mirrors → Bybit v5 tickers); the failover module adds OKX only for `funding_rate`, and HEAD has **0** OKX mark-price path. So the red is honest (not false success) and not retry-fixable. Last 10 main runs: **10 failed** (attempts 3,3,3,2,3,3,3,3,3,1). Sheet R19 appended.
+
+**NEW DEFECT CLASS (file-level, 1 issue): push-helper budget exceeds short job timeouts.**
+`low-score-tracker` run `48763174367` was **cancelled at 10:28:44Z = 5m12s after start — exactly `timeout-minutes: 5`** (not a concurrency cancel: `cancel-in-progress: false`). Log: `Push attempt 1/8` 10:24:22 → `blobless fetch of origin/main failed after 120s (cap 120s)` 10:26:22 → `rebase pull failed rc=124 after 75s (cap 75s)` 10:27:37 → `##[error] The operation was canceled.` **195 s of a 300 s job went to fetch+pull before a single push**, and that hour's `low_score_tracking.json` snapshot was lost.
+Arithmetic: `safe_commit_push.sh` defaults `MAX_TOTAL_SECONDS=360` (checked only *between* attempts) with `GIT_NET_TIMEOUT=120` and `GIT_PULL_TIMEOUT=75`; one attempt can legitimately consume 120+75+120 = 315 s > the whole 300 s job. 11 of the last 12 runs finished in 50–87 s, so it was invisible until the ladder fired.
+Blast radius (PyYAML over HEAD workflows, job that runs the push): **10 jobs at 5 min with no override** — claudes-test-portfolios, daily-feed-summary, fast-stocks-competition, funding-rate-collector, low-score-tracker, meme-scanner, ml-battleground-f, prune-strategy-performance, sidecar-status-update, stocksunify2-pull — plus 3 at 8 min (missed-opportunity-scan, momentum-catcher, proven-strategies-scanner) with 120 s headroom. 11 short jobs already override `MAX_TOTAL_SECONDS: 120`, so the pattern exists and these 10 simply never got it. **Issue #2120** filed with the one-line fixes; sheet row 231 promoted E/H = NEEDS_ACTION.
+
+**PRs / issues.** 0 open PRs; 10 open issues + #2120 opened here = **11 open**, none untriaged. No new comments needed on #1843 — its digest already carried run 48762052100.
+
+**Held open (unchanged).** `alpha-engine-fast` owner fix (OKX mark-price tier + pymysql); `deploy-health-watchdog` 13 straight greens, row 459 (opencode) class B; `torontoevent-rapid-validation` greens all on attempt 1/3 → PENDING_VALIDATION; `model-picks-emission` due 2026-12-12T01:26Z; `analyst-tracker` #2118 fix order extraction → persistence → pathspec → stub guard.
+
+**Sheet delta.** 0 new rows, 0 removed, **0 foreign G/H/R changes**. My writes this tick: R19 (append), E231/H231 (DONE → NEEDS_ACTION), R231 (new). Totals now **460 rows, 344 scheduled → 313 DONE, 29 NEEDS_ACTION, 2 PENDING_VALIDATION = 31 actionable**.
+
+**Quota.** core 3,558 at start; spend ≈ 4 run lists, 1 `--log-failed`, 1 `--log`, 1 workflow run list, 2 run views, 2 contents reads + writes, 1 issue create + 1 GraphQL read-back, GraphQL reads 4. GraphQL 4,995, search 30.
