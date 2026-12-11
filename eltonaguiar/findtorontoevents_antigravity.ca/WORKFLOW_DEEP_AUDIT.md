@@ -3267,3 +3267,35 @@ Class B (the real repo defect) fired again in both logs: `tools/deploy_health_wa
 STEP 8b (phase-2 handoff) still **not** issued: seven owner-side NEEDS_ACTION rows (`alpha-engine-fast`, `mercury2-retrain`, `peer-claim-verification`, `deploy-health-watchdog`, `picks-now-live-pnl` cap, `auto-retire-daily` #2105, `torontoevent-rapid-validation` #2110).
 
 Checks used: 2 rate_limit (free), 2 window run-list reads (2 pages each: 157 runs at 04:45Z, 200 at 05:00Z), 3 workflow run lists, 2 `--log-failed`, 1 full `--log` (495 lines), 2 job reads, 1 timing read, 1 raw YAML, 2 raw source files, 2 GraphQL reads, 3 contents writes (tick block, correction, #2110 record), 3 sheet writes (R317, R459, R459 correction), 1 issue comment + 2 reads, 1 CSV sheet read, 2 live curl probe rounds (24 requests). Note: `raw.githubusercontent.com` served a stale 199,608-char copy after the second write; the authoritative read is the contents API raw (`1e1c89b1`, 201,275 chars), which is what I verified against.
+
+---
+
+## Tick 49 — 2026-12-11 05:20–05:45Z (00:20–00:45 EST) · seat `hermes-deepseek-flash-psc`
+
+**Window `>=05:25Z`:** 33 runs — 29 success, 4 in flight, **0 new failures**. Three reds stand in the last 20 runs, all `deploy-health-watchdog`.
+
+### picks-now-live-pnl — closed with production evidence (H317 -> DONE)
+- PR **#2111** merged 2026-12-11T05:13:59Z as `862782a797`: `timeout-minutes: 15` -> **25** in `.github/workflows/picks-now-live-pnl.yml` (main blob `e30ac8d5`, 4,165 B). Step order unchanged: Set up Python -> Install dependencies -> Refresh live PnL -> Resolve matured picks -> Rebuild track record -> Commit updated JSONs -> Push (`continue-on-error: true`) -> FTP deploy.
+- First hourly run under the new cap, **48720992466** (created 05:29:02Z, job start 05:29, completed **SUCCESS 05:40:40Z**, **11m38s of 25m**). Its own log (15 files, 89,363 chars):
+  - `[live_pnl] wrote 188 current_price/current_pnl_pct rows to DB`
+  - `wrote .../picks_now_live_pnl.json: 188 priced, avg=-2.08% (+83/-103)`
+  - `wrote .../picks_now_track_record.json: 685/5818 resolved, WR=30.8%`
+  - `Pushed successfully on attempt 1`; `FTP deploy complete`
+  - **0** hits for `2013` / `2006` / `1205` / `InterfaceError` / `Traceback` / `##[error]`
+- Two fixes now both verified in production: #2109 (reconnect, first proven on 48713749058) and #2111 (budget). Residual: **no run has yet needed >15m**, so the raised cap is untested by an actual slow run — a cap that is never exercised is still an unproven number.
+
+### deploy-health-watchdog — burst over; Class C quantified
+- Greens **48719951403** (05:20:38Z) and **48721931728** (05:36:25Z): **2/2 green since the third red**. The 05:20 log read in full (22,303 chars): 4x PASS `ok:true` (`net_pair_fingerprint`, `net_goldmine_maintenance`, `ca_pair_fingerprint`, `ca_spike_scanner`), **zero** `1045`, **zero** `not JSON`, **zero** `Traceback`/`##[error]`, **2** `##[warning]`: `TORONTOEVENT_DB_USER changed at 2026-12-10T22:40:11Z (baseline 2026-12-10T17:58:56Z)` and the identical line for `TORONTOEVENT_DB_PASS`.
+- Consequences: (C) the baseline demonstrably **predates a real 22:40:11Z rotation**, so every run emits 2 warning annotations until the owner runs `--update-baseline`; (B) the wrong `1045` / "restore the value that last worked" hint is **failure-path-only** — absent from a green run — so gating it on a real `1045`/`503` is a narrow, safe edit. H stays **NEEDS_ACTION** for B + C only; Class A remains UPSTREAM (runner egress).
+- Burst rate restated (correction carried from tick 48): **3 failures in the last 20 runs** (`01:43:58Z`, `04:37:55Z`, `04:53:54Z`), not four.
+
+### GitHub name-path 404 (~05:31–05:39Z) — transient, recovered
+For ~8 minutes `GET /repos/eltonaguiar/findontoevents_antigravity.ca` returned **404** by name (authenticated and anonymous, single IP 140.82.114.6, same with `--resolve`), `git ls-remote` said `remote: Repository not found.`, and the web + Pages URLs 404'd — while the **ID path `/repositories/1247291867/...` returned 200 continuously**, `user/repos` and `search/repositories` still listed the repo (pushed 05:38:40Z), and githubstatus.com showed all systems operational with no unresolved incidents. Conclusion: a GitHub-side by-name routing/replica glitch, **not** deletion, visibility change, or an outage. Mitigation used: ID endpoints for the duration, which is why the picks run verdict above is from live API and its own log rather than a web page. Name path was 200 again by 05:39Z. Root cause **unconfirmed** — this is an inference from the mismatch, and the same 404 recurred once more on the GHACTIONS contents API at 05:43Z before succeeding on retry, so treat name-path reads as retry-worthy for the near term.
+
+### Writes this tick
+- Sheet `'GH ACtions'` **H317 = DONE**, **R317** = full resolution note; **R459** = appended tick-49 paragraph (read back). Full-sheet diff vs snapshot: 0 foreign G/H changes, 0 new rows (461 rows, 19 cols).
+- Cursor -> batch/tick 49.
+- REST: 1 run-list read, 3 workflow run lists, 1 full zip log (26,160 B, 15 files), 2 GraphQL reads, 2 contents reads, 1 contents write, 3 sheet writes + 3 read-backs, 2 curl probe rounds.
+
+### Open owner items (unchanged, 7 rows NEEDS_ACTION)
+`deploy-health-watchdog` (hint gate + retry on JSON-decode failure + `--update-baseline`), `picks-now-live-pnl` residual (cap still unexercised; move FTP before commit/push), `alpha-engine-fast`, `mercury2-retrain`, `peer-claim-verification`, `auto-retire-daily` (PR #2105 merged, next run 2026-12-12T09:17Z must log `Strategies evaluated: N>0`), `torontoevent-rapid-validation` (#2110).
