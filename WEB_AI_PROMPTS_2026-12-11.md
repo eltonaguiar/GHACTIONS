@@ -198,3 +198,147 @@ actually help a writer that collides with another transaction holding a lock for
 make the second writer wait rather than fail (SELECT ... FOR UPDATE ordering, advisory locks, application-level
 serialisation)?
 ```
+
+---
+
+# Round 4 — 2026-12-11 (appended after the fixes below landed)
+
+What changed since round 3, so you do not re-diagnose it: the two dead `fapi1`/`fapi2` futures hosts are retired (they
+answer HTTP 202 with `text/html`); the hygiene check no longer counts comments as secret references; `analyst-tracker` no
+longer swallows a failed `git add`. The prompts below are the decisions that remain, each with fresh measurements.
+
+Same standing instruction: **if you cannot verify a live fact from a page you actually read, write "unverified" instead of
+estimating.** Two confident platform claims in this project were disproved by a single run log.
+
+## 9. [OWNER DECISION] Classify 78 undefined secret names without wiring a key to the wrong vendor
+
+```
+A public repo is at the hard GitHub cap of 100 secrets, so no new secret names can be created (deleting an
+existing one destroys a value that cannot be recovered). 78 secret names referenced by workflows do not exist.
+
+Measured 2026-12-11 over 423 workflow files, counting `secrets.NAME` only inside ${{ }}:
+  comment-only sites            5 sites /  4 names
+  live, but has a || fallback  71 sites / 12 names
+  live, NO fallback           120 sites / 78 names
+Top of the list by site count: COINGECKO_API_KEY (8), CRYPTOCOMPARE_API_KEY (4), ASTERDEX_API_KEY (4),
+ASTERDEX_API_SECRET (4), BINANCE_API_KEY (3), CRYPTOPANIC_API_KEY (3), FC_API_ENV_EXTRAS (3),
+GOOGLE_SECRET_CLIENTID (3), GOOGLE_SERCRET_CLOUD (3).
+
+Important trap I already hit: name-similarity matching is dangerous here. COINGECKO_API_KEY scores 0.74 against
+TIINGO_API_KEY and 0.67 against INCEPTION_API_KEY; wiring that would attribute one vendor's credential to
+another vendor's endpoint and produce a silent 401 instead of a silent empty string.
+
+Deliver:
+1. A decision table with one row per name, columns: name / site count / is it a credential or plain config
+   (host, user, database name) / does the calling script treat empty as "feature disabled" (reason from the
+   code if you can read it) / recommended action. Allowed actions ONLY: (a) alias to a NAMED existing secret,
+   (b) move to a per-environment secret, (c) plain configuration -> repository variable or checked-in config,
+   (d) delete the lookup because the vendor endpoint needs no key, (e) leave and make the step fail visibly.
+   If a row needs information you do not have, put "unverified" rather than a guess.
+2. Verify with documentation: for a repository owned by a USER (not an organization), are environment secrets a
+   SEPARATE pool from repository secrets, and is the limit 100 per environment? Cite the page. Also state what
+   happens to `secrets.NAME` in a job that does NOT declare `environment:` - does it see environment secrets at
+   all?
+3. The cheapest correct wiring for the case "one existing secret already holds this value under a different
+   name", expressed as the exact `${{ }}` expression, and whether `||` chains are safe when both names may be
+   absent.
+4. Which of the 78 you would delete outright, with the reason (vendor free tier needs no key, or the feature was
+   abandoned), and which must be made to FAIL loudly because the credential is mandatory.
+
+Repo: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
+Workflows: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/tree/main/.github/workflows
+Tracking issue: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/issues/2116
+```
+
+## 10. [OWNER DECISION] Where should analyst-tracker keep its sqlite state?
+
+```
+A workflow publishes an analyst leaderboard. It has been a 124-byte stub ({"leaderboard": [], "total_analysts": 0})
+since 2026-03-26 while every run reported success.
+
+Facts, measured:
+  - the scrape job uses sqlite at predictions/data/predictions.db
+  - the same job runs `git reset predictions/data/*.db predictions/data/*.db-journal`, so the DB is never committed
+  - two separate jobs (scrape-analysts, validate-prices) must agree on state; the validation job cannot see the
+    scrape job's database at all
+  - the staging bug that hid this is fixed (an unmatched *.csv glob used to abort the whole git add); staging is
+    now honest, persistence still does not exist
+  - the repo already has MySQL credentials available to many other workflows
+
+Read:
+  https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/blob/main/.github/workflows/analyst-tracker.yml
+
+Deliver:
+1. Options table for state in an Actions-only environment: commit the .db / upload+download as an artifact /
+   actions/cache / move to the MySQL instance already in use. Columns: does it survive a fork, repo size growth
+   over 12 months, behaviour under two concurrent runs, what happens on a cancelled run mid-write, and how a
+   reviewer audits a state change.
+2. Which you would choose given MySQL is already available, and the migration shape (tables, keys, idempotency) -
+   not full code.
+3. Whether "commit the sqlite file" is ever defensible for a public repo, and the specific failure it causes
+   (binary diffs, merge conflicts, unbounded growth) with a source if one exists.
+4. State plainly which parts are engineering and which are a product decision about where state should live.
+```
+
+## 11. [OWNER DECISION] FTP deploys from hosted runners: bigger retry budget, self-hosted, or fail fast?
+
+```
+A GitHub-hosted runner intermittently cannot open FTP connections to a GoDaddy/50webs host.
+
+Measured:
+  - one deploy died on `curl: (28) Connection timed out after 30002 ms` with no retry, in 2m01s (run 48709985515)
+  - control runs minutes apart on the same host were green (4m04s and 45s), so the host and credentials were fine
+  - after adding a retry ladder (3 attempts; curl --retry 2 --retry-delay 5 --retry-connrefused --retry-all-errors;
+    --connect-timeout 20 --max-time 120) a dispatched run was green in 1m20s, logging
+    "uploaded ... (attempt 1/3)"
+  - a sibling workflow uses 4 x 45s and still consumes ~7.5 minutes before going red
+  - a third deploy uses python ftplib with its own MAX_RETRIES loop, not curl
+
+Deliver:
+1. The real worst case for a nested budget: `curl --retry 2` inside a 3-attempt shell loop - how many transfer
+   attempts can that produce, and is a single retry layer strictly better? Show the arithmetic.
+2. The stage-specific diagnostics that separate DNS failure, TCP connect failure, FTP banner timeout, TLS
+   handshake failure, authentication rejection and a passive data-channel timeout, using only what a workflow
+   can observe. For each stage: the check, and whether it should be retried.
+3. Which failures must NEVER be retried (bad credentials, certificate rejection, missing directory) and how to
+   classify them from curl's exit code in a `case` statement.
+4. Ranked options with wall-clock numbers: hosted runner with a bigger budget / self-hosted runner with a stable
+   IP / fail fast and alert. For each: what outage it survives, and what it hides.
+5. One specific security question for a PUBLIC repo: what are the risks of routing deploys to a self-hosted
+   runner, and what isolation would make that acceptable? Cite GitHub's own warning.
+
+Files:
+  https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/blob/main/.github/workflows/torontoevent-deploy-riseoftheclaw.yml
+  https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/blob/main/.github/workflows/torontoevent-rapid-validation.yml
+```
+
+## 12. [OWNER DECISION] Keep Binance in the failover chain at all from CI egress?
+
+```
+Two Binance futures hosts were retired today because they answer HTTP 202 with content-type text/html and an
+empty body, i.e. a catch-all, not the API. The chain is now: fapi.binance.com, then Bybit linear tickers
+(attributed in the log).
+
+Contradictory evidence:
+  - from a Canadian workstation: GET https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT -> HTTP 200,
+    application/json, 968 rows with lastFundingRate populated
+  - the repo's own code comments record HTTP 451/403 from US-hosted GitHub runners
+  - a sibling job logged 1078 x "[SKIP] <SYM> - price fetch failed all sources" across 38 symbols
+  - api.binance.com/api/v3/klines returned 200 application/json from the workstation for all three spot hosts
+
+Deliver:
+1. From the vendor documentation: is HTTP 451 from US cloud egress to Binance's futures API documented policy,
+   region licensing, or a WAF? Cite what Binance (or the licence terms for US persons) actually says. If it is
+   not documented, say unverified - do not present a guess as policy.
+2. Keyless futures funding-rate sources other than Binance and Bybit that are documented, with the exact
+   endpoint that returns per-symbol funding rate plus next funding time. State reachability as unverified unless
+   you can cite something.
+3. The code contract you would implement at the provider layer: what a caller must receive when every provider
+   fails (exception vs empty list), and how to avoid overwriting a good snapshot with a misleading empty one.
+4. Whether treating 429 as retryable is correct, or whether Binance's documented behaviour makes backoff the
+   only safe response. Cite it.
+
+Files:
+  https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/blob/main/alpha_engine/funding_rate_arb.py
+  https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/blob/main/tools/portfolios/run_daily.py
+```
