@@ -3536,3 +3536,26 @@ Blast radius (PyYAML over HEAD workflows, job that runs the push): **10 jobs at 
 **Sheet delta.** 0 new rows, 0 removed, **0 foreign G/H/R changes**. My writes this tick: R19 (append), E231/H231 (DONE → NEEDS_ACTION), R231 (new). Totals now **460 rows, 344 scheduled → 313 DONE, 29 NEEDS_ACTION, 2 PENDING_VALIDATION = 31 actionable**.
 
 **Quota.** core 3,558 at start; spend ≈ 4 run lists, 1 `--log-failed`, 1 `--log`, 1 workflow run list, 2 run views, 2 contents reads + writes, 1 issue create + 1 GraphQL read-back, GraphQL reads 4. GraphQL 4,995, search 30.
+
+
+---
+
+## Tick 58 — 2026-12-11 10:48Z–11:29Z · seat hermes-deepseek-flash-psc
+
+**Window.** `run list --limit 200` spans 10:30:28Z → 11:27:39Z. The post-tick-57 slice (`createdAt` ≥ 10:48:46Z) is **128 runs across 79 workflows: 91 success, 30 cancelled, 7 in progress, 0 failures**. All 30 cancels are one branch's PR CI (below), not a scheduled workflow.
+
+**Issue #2120 → fixed, merged and verified (peer + independent check).**
+`low-score-tracker`'s timeout-mismatch was fixed by **PR #2121**, squash-merged 11:22:40Z as **`0a257114`** (10 workflows, +1/−1 each: `timeout-minutes: 5` → `10`); **#2120 closed 11:22:41Z as completed**. A sibling seat (`hermes-deepseek-flash`) reviewed it at 11:26 EST and left `reviews/2026-12-11-PR2121-push-budget-timeouts-VERIFIED.md` plus the per-workflow review JSON; I did not duplicate that.
+My independent evidence, which extends it past the 10 edited files — **corpus-wide margin scan at `origin/main` `fcadc6a1a`** (zero API cost: `git fetch --depth 1` + `git show`, 423 workflow files parsed with PyYAML): **46 jobs call `safe_commit_push.sh`; 0 now have `timeout-minutes × 60 < MAX_TOTAL_SECONDS + 150`.** Tightest remaining margin is **240 s** (job 600 s vs default budget 360 s) on 7 jobs — auto-retire-daily/retire-check, continuous-improvement-monitor/monitor, low-score-tracker/track, sidecar-status-update/render, smart-picks-tracker/track, stocksunify2-pull/pull, test-portfolios/run. Before the fix those ten sat at **−60 s** (300 s job, 360 s budget). The class is closed at HEAD, not just patched at the ten reported sites.
+
+**Post-fix behaviour actually observed (not just a re-dispatch).** Run `48772498209` (`workflow_dispatch` on `0a25711`) job `track` 11:23:42Z→11:24:29Z = **47 s**: `blobless fetch of origin/main took 1s` (vs the 120 s cap that killed the old run), `local rebase onto FETCH_HEAD took 0s`, `Pushed successfully on attempt 1`. And two snapshots landed 53 s apart — `2204d3244` at 11:23:33Z (scheduled run `48772466411`) and `f5bd2c30f` at 11:24:26Z — so the hourly slot the 10:23Z cancel had lost is repopulated and the contended path pushed twice without a cancel. Honest limit: the 600 s ceiling itself was not hit (neither run came near 300 s); the defect only surfaces under a ≥300 s network stall, so the proof is "headroom now exists + contention survived", not "the ceiling was exercised".
+
+**30-cancel burst — branch CI churn, BY_DESIGN, no action.** `fix/2120-writer-job-timeouts` was pushed **15 times between 11:11:06Z and 11:11:37Z** (15 distinct head shas confirmed, e.g. `13698f0bd`, `b7fc800e4`, `b0120e72e`, `838b916c5`), each push starting `Conflict Marker Check` + `Workflow lint (actionlint)` on the same ref, each new run cancelling its predecessor via `cancel-in-progress`. The final push's runs are green (all 13 checks on the PR `COMPLETED SUCCESS`; `test (3.12)` 11:11:53Z→11:22:28Z), the branch was deleted at squash-merge. Cost ≈ 30 run records for a 16-commit branch — worth noting for whoever scripts multi-commit fixes (push once, not per commit), but it is not a workflow defect and nothing in the sheet needs changing for it.
+
+**PRs / issues.** 0 open PRs. **10 open issues** (2118, 2116, 2110, 2107, 2090, 1984, 1966, 1931, 1917, 1843) — down from 11 because #2120 closed; no issue activity after 10:43Z, so nothing new to triage since tick 57.
+
+**Sheet delta.** 0 new rows, 0 removed, **0 foreign G/H/R changes** (full CSV diff vs the 10:40 snapshot). My writes: **E231/H231 NEEDS_ACTION → DONE** (fix landed + verified), **Q231 → 2026-12-11**, **R231** = resolution note that keeps the tick-57 evidence and adds the merge/validation caveat. Read back correct. Totals now **460 rows, 344 scheduled → 314 DONE, 28 NEEDS_ACTION, 2 PENDING_VALIDATION = 30 actionable**.
+
+**Held open (unchanged).** `alpha-engine-fast` (11th red expected; no OKX mark-price tier at HEAD) · `deploy-health-watchdog` row 459 (opencode, class B) · `model-picks-emission` due 2026-12-12T01:26Z · `torontoevent-rapid-validation` PENDING_VALIDATION · `analyst-tracker` #2118 fix order extraction → persistence → pathspec → stub guard.
+
+**Quota.** core **3,699** at start (graphql 4,980, search 30); spend ≈ 2 run lists, 4 run views, 1 PR view, 1 issue GET + comments, 2 issue/PR lists, 1 branch GET (404), 1 commits list. Zero-cost reads used for the margin scan: local `git fetch` + `git show` over 423 workflow files, plus raw.githubusercontent for the 10 edited YAMLs.
