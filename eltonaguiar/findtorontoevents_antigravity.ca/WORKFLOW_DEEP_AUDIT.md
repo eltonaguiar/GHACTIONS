@@ -2970,6 +2970,11 @@ unanswerable from logs) plus the scanner's 70-vs-best-33 quality gate, which bel
 1 guardian fix (sample-window `never_run` + signature-level exclusion), auto-retire validation at 09:17Z, and now #2107.
 `ALPHA ENGINE FAST` is red on every 2-hourly slot 16:16Z–00:37Z (5 runs); next expected 02:37Z.
 
+### Issue comments posted this tick (read back)
+- #1966 (7 defect classes): `issuecomment-7612942390` (1,985 B) — dead `fapi1`/`fapi2` legs, silent Bybit branch, 451-vs-200 egress split, OKX third-tier fix shape.
+- #1917 (MySQL silently disables modules): `issuecomment-7612942705` (1,140 B) — alpha-engine-fast.yml omits `pymysql` while alpha-engine-live.yml installs it; 502 trade rows + 3 ML metrics per run never reach MySQL.
+- Confirmed after the tick's writes: 48733019631 (07:02:10Z) SUCCESS — the post-merge scheduled run is green. 48728402730 attempt 2 still in progress at 07:20Z; no new failures anywhere since 07:00Z.
+
 ### Quota
 start 1,036 core / end 980 core; graphql 4,988; search 30. REST stayed >500 throughout, so run lists and `--log-failed` used it (4 logs + 6 run reads); PR/issue lists were GraphQL.
 
