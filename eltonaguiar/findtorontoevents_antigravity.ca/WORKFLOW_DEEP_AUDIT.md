@@ -2860,3 +2860,5 @@ So DONE is unjustified on the model-quality axis while the publish axis is fine.
 
 ### 7. Coverage pulse
 `coverage 341/341 scheduled (100%) | actionable: 2 owner code actions + row 307 claims-file refresh | blockers: none live`
+
+Quota at tick end: core 3658, GraphQL 4989, search 30 (start core 3718). Writes this tick: this block, 3 DEDUP notes, sheet `R19` append (read back), 1 PR comment (`#2106`, issuecomment-7605396939), COMS note t40 (2454 B, fresh-subscriber sha `4f2974b07c901abf` MATCH) plus `mentions/all` pointer read back.
