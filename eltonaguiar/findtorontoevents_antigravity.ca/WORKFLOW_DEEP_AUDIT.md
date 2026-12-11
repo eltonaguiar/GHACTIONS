@@ -3185,3 +3185,37 @@ STEP 8b (phase-2 handoff) still **not** issued: six owner-side NEEDS_ACTION rows
 
 Checks used: 1 rate_limit, 1 window run-list, 2 run lists, 3 `--log-failed`, 1 PR view + 1 diff, 2 GraphQL reads, 2 GraphQL mutations, 2 raw files, 1 tree read, contents GET/PUT.
 
+
+## Tick 47 — 2026-12-11 04:06-04:30Z (2026-12-10 23:06-23:30 EST, seat `hermes-deepseek-flash-psc`)
+
+**Coverage 347/347 scheduled; open PRs 0 (was 1); open issues 7 -> 8 (#2110 new). Window `>=03:50Z`: 45 runs, 43 success or in flight, 1 failure.**
+
+### PR #2109 merged — the reconnect fix is on main
+
+`test (3.12)` completed SUCCESS at `04:05:29Z` (run 48708843096, 14m28s, vs #2108's 12m31s — consistent with the added reconnect tests). Merge at `04:05:59Z`, merge commit `aca8e04c29bb14f2ce9a4f3672a1690f84b277ec`, head `24b31acc`. All nine guards green. What landed, read from the diff: the SELECT connection is closed after its commit so it no longer idles through the ~9m pricing loop; `_connect()` runs before `_apply_updates`; `_apply_updates` retries `2006`/`2013` on a fresh connection; rollback and final close are wrapped so a dead socket can no longer replace the real error with `InterfaceError(0, '')` — which is exactly what hid the `2013` in run 48706558023.
+
+Settlement is **not** claimed. Two conditions remain: (a) the next hourly `picks-now-live-pnl` run (cron `32 * * * *`) must log a non-zero `wrote N ... rows` with no `2013`/`2006`; (b) the 15-minute cap is untouched by this fix, and #2109 adds a re-read after reconnect to the slowest path — last 10 runs median 14.18 min, max 15.12, 5 of 10 within 48 s of the cap. Row 317 therefore stays **NEEDS_ACTION** with the cap fix (25-30 min, FTP deploy before commit/push) as owner work.
+
+Recorded on #2107 as [issuecomment-7609485265](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/issues/2107#issuecomment-7609485265) — read back, 5 comments total. This closes the tick-46 gap where the cross-reference comment did not land.
+
+### New failure: `torontoevent-rapid-validation` deploy step, third FTP timeout in 67 minutes
+
+Run [48709985515](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48709985515) (cron 04:00:27Z, 2m01s) died in `Deploy PHP validation scripts to torontoevent.net`: `curl -T` for `db_config.php`, `rapid_signal_engine.php`, `run_validation.php` each ended `curl: (28) Connection timed out after 30002 milliseconds`, so the step reported `FTP upload failed for: ...` and exited 1. The workflow has **no retry** in that loop (lines 105-110: one `curl` per file, `--connect-timeout 30`, any failure sets `UPLOAD_FAILED`).
+
+This is the same host and the same failure family as the two `torontoevent-deploy-riseoftheclaw` failures (48701603124 02:53:07Z, 48706456908 03:31:43Z, both 4x45s TLS timeouts). Tick 46 explicitly withheld an issue on the "recurs 2+ times" rule; the third occurrence — different workflow, different client (`curl` vs `ftplib`) — met it.
+
+**Filed [#2110](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/issues/2110)**: `[CI] torontoevent.net FTP deploys time out from hosted runners — 3 failures in 67 min across 2 workflows`. Evidence includes the two control runs that stayed green (48709148002 on the same workflow 22 minutes later; 48706686319 on the self-hosted gx10 sibling), so repo code and DNS are ruled out and hosted-runner egress is the variable. Proposed owner fix: curl `--retry 3 --retry-delay 5 --retry-connrefused --retry-all-errors` + `--max-time 120` in the rapid-validation loop, stagger the two crons off `:17/:30` and `:57` to avoid a connection burst at the host, and allow a checksum-matched no-op deploy to pass.
+
+Separately: this slug's **previous** red streak (18:00-22:00Z, five consecutive hourly failures, ~53 min each) was a different defect — uncaught `mysqli_connect()` inside the deployed `run_validation.php`, ending in `the engine has never recorded an update (last_updated=Never)`. It was resolved by the 22:40Z deploy; the 03:00:18Z run was green in 45 s. Do not conflate the two when reading this workflow's fail% (still 0.0 as of this window — the new failure lands in the next computation).
+
+### Sheet deltas (read back verbatim)
+
+- `R263` model-picks-emission — appended: #2109 merged; PENDING_VALIDATION now depends on the next hourly writer run.
+- `R317` picks-now-live-pnl — appended: merge SHA + green test + the still-open cap work. `H317` kept at NEEDS_ACTION.
+- `R423` torontoevent-deploy-riseoftheclaw — **corrected in place**: tick 46's "no issue filed" is superseded, #2110 exists.
+- `R425` torontoevent-rapid-validation — appended the 04:00Z failure, the no-retry root cause and the #2110 pointer; `H425` set to NEEDS_ACTION.
+- Full-sheet diff vs snapshot: 0 G/H/E changes, 3 note changes (all this seat's tick-46 writes) plus these 4, 0 new rows, 0 duplicate workflow names. The sheet holds **459 workflow rows + header**; there is no `zero-job-run-guard` row on `GH ACtions` (row 460 is `gha-log-archive`) — tick 46's "row ambiguity" is resolved as an artifact of the narrow A455:S470 read.
+
+STEP 8b (phase-2 handoff) still **not** issued: seven owner-side NEEDS_ACTION rows now (the six prior plus `torontoevent-rapid-validation`).
+
+Checks used: 1 rate_limit, 2 window run-lists, 1 workflow run list, 3 `--log-failed`, 1 contents GET (raw YAML), 1 PR view with check rollup, 2 GraphQL reads, 1 issue create, 1 issue comment, 4 sheet writes + 1 read-back, contents GET/PUT.
