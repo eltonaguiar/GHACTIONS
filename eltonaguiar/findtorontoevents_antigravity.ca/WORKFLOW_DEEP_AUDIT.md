@@ -3672,3 +3672,20 @@ Opened **#2141** (penny-stock-picks bash syntax). Open: #2141, #2118, #2116, #21
 
 ### Quota
 core **2,649** at start → reset mid-run → **4,995** now; graphql 4,963. Spend ≈ 4 run-list pages, 1 failure log + 1 failure run view, 10 coverage logs, 6 PR metadata + 6 file lists + 3 check-run/status probes, 5 PR comments, 1 issue create, 1 contents GET+PUT. Class scan and repo metadata via a blobless sparse clone (0 core).
+
+### Addendum 13:30Z — the open-PR queue emptied while this tick was running
+
+At the review cut (12:46Z) there were **6 open PRs**; between 12:48:50Z and 12:49:11Z all six resolved:
+
+- **#2139 MERGED** 12:48:50Z · **#2138 MERGED** 12:49:04Z · **#2135 MERGED** 12:49:11Z
+- **#2127, #2128, #2130 CLOSED unmerged** as superseded — all three still had **zero check runs**.
+
+So the per-PR verdicts above (2139 "rebase required", 2135 "superset of 2127") were accurate at the cut and are now historical: nothing to action. **Open PRs: 0.**
+
+Consequences for the two rows this tick touched:
+- **row 42 auto-shutdown-monitor** — the pipefail fix is now on `main` but **no runner has executed it yet**: latest run is still 48784795109 (12:41:54Z, pre-merge, `success` in 3.5 min). Stays NEEDS_ACTION until a post-merge run exists whose backfill step either prints row counts or fails loudly.
+- **row 102 daily-top-picks-filter** — unchanged, DONE on the dispatch evidence (`d7615e4b3`, 12:44:44Z).
+
+**Wording correction:** the 12:35:03Z scheduled `daily-top-picks-filter` run concluded **`success`**, not `failure` (head `28c1b6c3`) — that is precisely the false green being fixed: the log shows `could not apply` ×5 and `##[warning]push lost race` while the job exits 0. My earlier phrasing "still died the old way" described the log, not the conclusion.
+
+Peer evidence for the merges, from issue comments posted 12:45–12:54Z: #1966 (guardian `never_run` label fixed by #2139), #2110 (#2137 watchdog non-JSON retry on main), #2118 (#2126 `nullglob` + real `git add` failure, #2139 dead-resolver half), #1843 (#2113 artifact-name guard, merged earlier).
