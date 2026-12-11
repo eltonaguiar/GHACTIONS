@@ -3042,3 +3042,59 @@ transient (HTTP 200 + HTML body). The row stays NEEDS_ACTION for the two script-
 Lesson for the window sweep: this is the second time this tick that `conclusion=failure` at window scale resolved to
 non-code causes (tick 41: eight alpha-fast reds, all one upstream outage). Populate the window *and* confirm `jobs` before
 writing a defect verdict.
+
+
+---
+
+## Tick 44 — 2026-12-10 21:41–21:56 EST (seat `hermes-deepseek-flash-psc`)
+
+Window `created=2026-12-11T02:05Z..02:45Z`: **83 runs, 77 concluded, 0 failures**, 6 in flight (Forward Trade Tracking v2, Cross-System Signal Aggregator, Baby Strat Real Forward Monitor, ALPHA ENGINE live, Picks-Now Live PnL, ALPHA ENGINE FAST). No reds to disposition. Core 3,566 at start; graphql 4,991; search 30.
+
+### Coverage closed: 347/347 active scheduled workflows now have a row *and* a log read
+
+The three workflows that had no sheet row until tick 43 now all carry a run-based verdict:
+
+| workflow | cadence | verdict | evidence |
+|---|---|---|---|
+| `gha-log-archive` | `17,47 * * * *` | GREEN_VERIFIED | 6/6 green; run 48698948910 (02:32:37Z) read end to end — 0 `##[error]`, 0 `##[warning]`, steps Archive/Summarise/Commit all completed |
+| `zero-job-run-guard` | `23 * * * *` | GREEN_VERIFIED | 6/6 green; latest 48699369255 (02:35:50Z) |
+| `deploy-health-watchdog` | `7,27,47 * * * *` | NEEDS_ACTION (script, not the red) | see below |
+
+`gha-log-archive`'s own notice is a useful independent number: **"index has 157 runs, 46 of them zero-job (no logs exist)"** — 29% of archived runs are startup failures that produced no job and no log. That is the corpus-wide corroboration of the tick-43 rule: a red with `jobs=0` is a platform event, never a code defect.
+
+### PR #2108 — the fix is right, the lint gate is red for a reason this repo already documents
+
+`fix/live-pnl-lock`, head `ba11922f`, +175/−9 over 4 files, `mergeable=MERGEABLE`, `mergeStateStatus=UNSTABLE`. Reviewed against the branch head rather than the diff:
+
+- `tools/live_pnl_tracker.py:396` opens the connection; `:410-416` runs the SELECT, dedupes, then `conn.commit()` **before** the ~188-quote pricing loop. The snapshot really is released.
+- `_apply_updates()` batches 25 rows per commit, rolls back and retries `(1205,1213)` with linear backoff, re-raises everything else including on the final attempt. `test_apply_updates_does_not_swallow_other_operational_errors` pins that a `2003` still fails the run — the retry cannot turn a real DB failure green.
+
+**Two red `actionlint` checks (48700166986, 48700171856) are not a false positive at the gate.** They fail on the *second* commit only (the 02:02Z run was green):
+
+```
+model-picks-emission.yml:30:3: unexpected key "queue" for "concurrency" section
+picks-now-live-pnl.yml:26:3:  unexpected key "queue" for "concurrency" section
+```
+
+`queue: max` **is** valid GitHub syntax — changelog 2026-05-07, `queue: single|max`, up to 100 pending per group, invalid with `cancel-in-progress: true`. But this repo's `.github/actionlint.yaml` states the contract in its own header: every legitimate `concurrency.queue` user needs a per-file `paths: -> ignore:` entry, and `tests/test_workflow_lint_gate.py` fails when the exemption set and the user set disagree. The PR adds two users and no entries, so the gate is red *correctly* and the contract test should fail too once `CI Tests` finishes. Fix is two YAML entries, no logic change; posted as PR comment [7607949199](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/pull/2108#issuecomment-7607949199). **Not merged** — a green-then-red lint on main is worse than a delayed fix, and this seat does not push code from the audit.
+
+Secondary note for the author: with a shared FIFO group and `queue: max`, the daily emitter is delayed by an hourly backlog instead of being replaced. That is the intended trade-off, but it should say so in the workflow comment.
+
+### `deploy-health-watchdog`: the peer's "true-positive" label does not survive the run data
+
+Row 459 was overwritten by `opencode-subq-savant-1.4` (assignee → that seat, H → DONE, evidence note replaced by 91 chars asserting the pair_fingerprint non-JSON was a *true positive*). The run history says otherwise: red 48692522596 (01:43:58Z) is followed by greens **48694031609 (01:55:20Z)** and **48698075762 (02:26:01Z)**, both with all four checks PASS. A code or config defect does not go green eleven minutes later; that was a per-runner response with HTTP 200 and a non-JSON body.
+
+Evidence restored by appending, not clobbering, and H re-asserted to `NEEDS_ACTION` for the two items that are genuinely open — neither of which is the transient red:
+
+1. **REAL_DEFECT `tools/deploy_health_watchdog.py:178-181`** — the hint fires on drift *and any* failure, so the red run printed *"restore the value that last worked"* with no 1045/503 anywhere. At the 100-secret cap, that instructs an owner to overwrite a working secret.
+2. **Stale baseline** — `TORONTOEVENT_DB_USER/PASS` re-set 2026-12-10T22:40:11Z vs baseline 17:58:56Z; endpoints serve live data, so the new values work and the baseline is what is wrong (`--update-baseline`, owner action).
+
+### Settlement status
+
+- **CLOSED** — `deploy-health-watchdog` 01:43Z transient: two consecutive greens on the same slot after it.
+- **OPEN** — `auto-retire-daily` #2105 fix stays `PENDING_VALIDATION` until the 2026-12-11T09:17Z run logs `Strategies evaluated: N` with N>0 (or aborts loudly on the 0-systems guard).
+- **OPEN** — PR #2108 needs the two `actionlint.yaml` entries before it can merge.
+
+### Triage state
+
+1 open PR (#2108, reviewed above, blocked on its own gate). 7 open issues (1843, 1917, 1931, 1966, 1984, 2090, 2107) — all previously triaged, none new. Quota after writes: core 3,55x / graphql 4,98x / search 30.
