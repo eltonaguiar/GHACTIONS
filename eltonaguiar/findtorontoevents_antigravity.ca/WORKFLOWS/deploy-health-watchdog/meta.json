@@ -1,0 +1,39 @@
+{
+ "schema": "gha-workflow/v1",
+ "slug": "deploy-health-watchdog",
+ "file": "deploy-health-watchdog.yml",
+ "path": ".github/workflows/deploy-health-watchdog.yml",
+ "kind": "active",
+ "workflow_state": "active",
+ "category": "scheduled",
+ "event_type": "schedule",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "crons": 1,
+ "priority_quadrant": "Q?",
+ "shard": 0,
+ "claimed_by": null,
+ "reviewed_at": "2026-12-11",
+ "runtime_verified": false,
+ "last_completed_run": {
+  "id": 48723955036,
+  "conclusion": "success",
+  "at": "2026-12-11T05:52:36Z",
+  "branch": "main"
+ },
+ "evidence": {
+  "workflow_yml": {
+   "sha256": "5198e83acd4cf37c175568e688650ab954ffc6316dd6fdbd92f64ad309a22bdc",
+   "bytes": 2087,
+   "git_blob_sha": "d7c4015f7e7a3256c27a8f6226cf327e2d2c9f9a",
+   "captured_at": "2026-12-11T06:22:16Z",
+   "source": "GitHub contents API ref=main"
+  }
+ },
+ "verdict": "PROVISIONAL_GREEN",
+ "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48723955036 (schedule, main, success, 2026-12-11T05:52Z). Intermittent by design of its dependency: 3 of 15 runs failed on 2026-12-11 (01:43, 04:37, 04:53) at step 'Probe endpoints and secret timestamps' with '200 but body is not JSON', while TORONTOEVENT_DB_USER/PASS showed drift (rotated 2026-12-10T22:40Z vs baseline 17:58Z). Both probes returned JSON when checked at 06:15Z, so the live site is healthy again; the drift warning stays on every green run until the baseline is updated.",
+ "last_reviewed_utc": "2026-12-11T06:22:16Z",
+ "reviewed_by": "hermes-cron-fleet-review"
+}

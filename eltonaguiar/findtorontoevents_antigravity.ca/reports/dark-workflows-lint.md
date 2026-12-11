@@ -1,16 +1,20 @@
 # Dark-workflow lint — Actions vs corpus
 
 Repo: `eltonaguiar/findtorontoevents_antigravity.ca`  
-Live workflows: **435**  
-Corpus entries: **455**  
+Live workflows: **440**  
+Corpus entries: **461**  
 Dark ACTIVE (live, no corpus entry): **0**  
-Dark but disabled (parked): **0**  
+Dark but disabled (parked): **1**  
 GitHub-managed dynamic (ignored): **4**  
-Corpus-only (residue/renamed): **24**
+Corpus-only (residue/renamed): **26**
 
 ## PASS
 
 Every active non-dynamic workflow has a corpus entry.
+
+## Parked (disabled, no corpus entry — acceptable)
+
+- `.github/workflows/discord-bot.yml`
 
 ## Ignored (not YAML)
 

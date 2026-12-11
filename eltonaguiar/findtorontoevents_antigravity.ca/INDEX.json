@@ -4,8 +4,8 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "derived_from": "WORKFLOWS/*/meta.json",
  "counts": {
-  "scheduled": 339,
-  "dispatch": 48,
+  "scheduled": 341,
+  "dispatch": 50,
   "residue": 30,
   "main": 43
  },
@@ -15,10 +15,11 @@
   "GREEN_VERIFIED": 400,
   "RED": 1,
   "SILENT_FAILURE": 1,
+  "PROVISIONAL_GREEN": 4,
   "NEVER_RAN": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 72,
+  "ACTIVE_WORK": 76,
   "STABLE": 349,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
@@ -26,18 +27,18 @@
  },
  "quadrants": {
   "Q4": 225,
-  "Q?": 132,
+  "Q?": 136,
   "Q2": 88,
   "Q3": 14,
   "Q1": 1
  },
  "event_types": {
-  "schedule": 345,
+  "schedule": 347,
   "workflow_call": 3,
-  "workflow_dispatch": 57,
+  "workflow_dispatch": 58,
   "null": 1,
   "pull_request": 24,
-  "push": 11,
+  "push": 12,
   "unknown": 15,
   "workflow_run": 4
  },
@@ -5751,6 +5752,36 @@
    "verdict_note": "local log 617 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: deploy=success Latest main is push run 2026-12-08; Dec 9 push failures are on fix/forward-trackers-20261209, excluded by branch=main."
   },
   {
+   "slug": "deploy-health-watchdog",
+   "file": "deploy-health-watchdog.yml",
+   "path": ".github/workflows/deploy-health-watchdog.yml",
+   "category": "scheduled",
+   "shard": 0,
+   "triggers": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": 1,
+   "verdict": "PROVISIONAL_GREEN",
+   "claimed_by": null,
+   "workflow_state": "active",
+   "event_type": "schedule",
+   "priority_quadrant": "Q?",
+   "priority": null,
+   "reviewed_at": "2026-12-11",
+   "last_completed_run": {
+    "id": 48723955036,
+    "conclusion": "success",
+    "at": "2026-12-11T05:52:36Z",
+    "branch": "main"
+   },
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
+   "cost": null,
+   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48723955036 (schedule, main, success, 2026-12-11T05:52Z). Intermittent by design of its dependency: 3 of 15 runs failed on 2026-12-11 (01:43, 04:37, 04:53) at step 'Probe endpoints and secret timestamps' with '200 but body is not JSON', while TORONTOEVENT_DB_USER/PASS showed drift (rotated 2026-12-10T22:40Z vs baseline 17:58Z). Both probes returned JSON when checked at 06:15Z, so the live site is healthy again; the drift warning stays on every green run until the baseline is updated."
+  },
+  {
    "slug": "deploy-movies-status-oracle",
    "file": "deploy-movies-status-oracle.yml",
    "path": ".github/workflows/deploy-movies-status-oracle.yml",
@@ -8616,6 +8647,36 @@
    "verdict_note": "gh jobs: census=success, steps_failed=0 gh log 950 lines, ##[error]=0 exit-fail=0 traceback=0 gh fallback (post-tracker run). Older runs' http_404 findings are expected skipped-repo test warnings."
   },
   {
+   "slug": "gha-log-archive",
+   "file": "gha-log-archive.yml",
+   "path": ".github/workflows/gha-log-archive.yml",
+   "category": "scheduled",
+   "shard": 0,
+   "triggers": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": 1,
+   "verdict": "PROVISIONAL_GREEN",
+   "claimed_by": null,
+   "workflow_state": "active",
+   "event_type": "schedule",
+   "priority_quadrant": "Q?",
+   "priority": null,
+   "reviewed_at": "2026-12-11",
+   "last_completed_run": {
+    "id": 48723849245,
+    "conclusion": "success",
+    "at": "2026-12-11T05:51:45Z",
+    "branch": "main"
+   },
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
+   "cost": null,
+   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48723849245 (schedule, main, success, 2026-12-11T05:51Z); log-level review pending."
+  },
+  {
    "slug": "gha-quality-framework",
    "file": "gha-quality-framework.yml",
    "path": ".github/workflows/gha-quality-framework.yml",
@@ -10159,6 +10220,36 @@
     "wasted_minutes": 0.0
    },
    "verdict_note": "in-parent batch review"
+  },
+  {
+   "slug": "literal-secret-ratchet",
+   "file": "literal-secret-ratchet.yml",
+   "path": ".github/workflows/literal-secret-ratchet.yml",
+   "category": "dispatch",
+   "shard": 0,
+   "triggers": [
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": 0,
+   "verdict": "PROVISIONAL_GREEN",
+   "claimed_by": null,
+   "workflow_state": "active",
+   "event_type": "push",
+   "priority_quadrant": "Q?",
+   "priority": null,
+   "reviewed_at": "2026-12-11",
+   "last_completed_run": {
+    "id": 48719113012,
+    "conclusion": "success",
+    "at": "2026-12-11T05:14:03Z",
+    "branch": "main"
+   },
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
+   "cost": null,
+   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48719113012 (push, main, success, 2026-12-11T05:14Z); log-level review pending."
   },
   {
    "slug": "live-monitor-refresh",
@@ -12818,6 +12909,35 @@
    "feature_disabled_note": "residue/disabled corpus file (category='residue' or non-yml file state); not an active workflow",
    "cost": null,
    "verdict_note": "Dark workflow: present in /actions/workflows with this state, but no YAML on main - it lives on a side branch or was deleted from the default branch while remaining registered. Added 2026-12-09 so the corpus counts reconcile with the live API (which listed 434 workflows against 421 corpus rows)."
+  },
+  {
+   "slug": "ops-db-egress-probe",
+   "file": "ops-db-egress-probe.yml",
+   "path": ".github/workflows/ops-db-egress-probe.yml",
+   "category": "dispatch",
+   "shard": 0,
+   "triggers": [
+    "workflow_dispatch"
+   ],
+   "crons": 0,
+   "verdict": "PROVISIONAL_GREEN",
+   "claimed_by": null,
+   "workflow_state": "active",
+   "event_type": "workflow_dispatch",
+   "priority_quadrant": "Q?",
+   "priority": null,
+   "reviewed_at": "2026-12-11",
+   "last_completed_run": {
+    "id": 48668798620,
+    "conclusion": "success",
+    "at": "2026-12-10T23:04:33Z",
+    "branch": "main"
+   },
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
+   "cost": null,
+   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48668798620 (workflow_dispatch, main, success, 2026-12-10T23:04Z); dispatch-only probe, log-level review pending."
   },
   {
    "slug": "ops-ftp-docroot-probe",

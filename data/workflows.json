@@ -5,25 +5,25 @@
   "workflows_with_cost": 377
  },
  "counts": {
-  "scheduled": 339,
-  "dispatch": 48,
+  "scheduled": 341,
+  "dispatch": 50,
   "main": 43,
   "residue": 30
  },
  "derived_from": "WORKFLOWS/*/meta.json",
  "event_types": {
-  "schedule": 345,
-  "workflow_dispatch": 57,
+  "schedule": 347,
+  "workflow_dispatch": 58,
   "pull_request": 24,
   "unknown": 15,
-  "push": 11,
+  "push": 12,
   "workflow_run": 4,
   "workflow_call": 3,
   "None": 1
  },
  "quadrants": {
   "Q4": 225,
-  "Q?": 131,
+  "Q?": 135,
   "Q2": 88,
   "Q3": 14,
   "None": 1,
@@ -35,6 +35,7 @@
  "verdicts": {
   "GREEN_VERIFIED": 400,
   "BY_DESIGN": 56,
+  "PROVISIONAL_GREEN": 4,
   "COST_DEFECT": 1,
   "NEVER_RAN": 1,
   "RED": 1,
@@ -5364,6 +5365,33 @@
    "workflow_state": "active"
   },
   {
+   "category": "scheduled",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 1,
+   "event_type": "schedule",
+   "file": "deploy-health-watchdog.yml",
+   "last_completed_run": {
+    "id": 48723955036,
+    "conclusion": "success",
+    "at": "2026-12-11T05:52:36Z",
+    "branch": "main"
+   },
+   "path": ".github/workflows/deploy-health-watchdog.yml",
+   "priority": null,
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-11",
+   "shard": 0,
+   "slug": "deploy-health-watchdog",
+   "triggers": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48723955036 (schedule, main, success, 2026-12-11T05:52Z). Intermittent by design of its dependency: 3 of 15 runs failed on 2026-12-11 (01:43, 04:37, 04:53) at step 'Probe endpoints and secret timestamps' with '200 but body is not JSON', while TORONTOEVENT_DB_USER/PASS showed drift (rotated 2026-12-10T22:40Z vs baseline 17:58Z). Both probes returned JSON when checked at 06:15Z, so the live site is healthy again; the drift warning stays on every green run until the baseline is updated.",
+   "workflow_state": "active"
+  },
+  {
    "category": "dispatch",
    "claimed_by": null,
    "cost": {
@@ -8035,6 +8063,33 @@
   },
   {
    "category": "scheduled",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 1,
+   "event_type": "schedule",
+   "file": "gha-log-archive.yml",
+   "last_completed_run": {
+    "id": 48723849245,
+    "conclusion": "success",
+    "at": "2026-12-11T05:51:45Z",
+    "branch": "main"
+   },
+   "path": ".github/workflows/gha-log-archive.yml",
+   "priority": null,
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-11",
+   "shard": 0,
+   "slug": "gha-log-archive",
+   "triggers": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48723849245 (schedule, main, success, 2026-12-11T05:51Z); log-level review pending.",
+   "workflow_state": "active"
+  },
+  {
+   "category": "scheduled",
    "claimed_by": "hermes-deepseek-flash",
    "cost": {
     "minutes": 56.0,
@@ -9474,6 +9529,33 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "in-parent batch review",
+   "workflow_state": "active"
+  },
+  {
+   "category": "dispatch",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "push",
+   "file": "literal-secret-ratchet.yml",
+   "last_completed_run": {
+    "id": 48719113012,
+    "conclusion": "success",
+    "at": "2026-12-11T05:14:03Z",
+    "branch": "main"
+   },
+   "path": ".github/workflows/literal-secret-ratchet.yml",
+   "priority": null,
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-11",
+   "shard": 0,
+   "slug": "literal-secret-ratchet",
+   "triggers": [
+    "push",
+    "workflow_dispatch"
+   ],
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48719113012 (push, main, success, 2026-12-11T05:14Z); log-level review pending.",
    "workflow_state": "active"
   },
   {
@@ -11954,6 +12036,32 @@
    "verdict": "BY_DESIGN",
    "verdict_note": "Dark workflow: present in /actions/workflows with this state, but no YAML on main - it lives on a side branch or was deleted from the default branch while remaining registered. Added 2026-12-09 so the corpus counts reconcile with the live API (which listed 434 workflows against 421 corpus rows).",
    "workflow_state": "disabled_manually"
+  },
+  {
+   "category": "dispatch",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "workflow_dispatch",
+   "file": "ops-db-egress-probe.yml",
+   "last_completed_run": {
+    "id": 48668798620,
+    "conclusion": "success",
+    "at": "2026-12-10T23:04:33Z",
+    "branch": "main"
+   },
+   "path": ".github/workflows/ops-db-egress-probe.yml",
+   "priority": null,
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-11",
+   "shard": 0,
+   "slug": "ops-db-egress-probe",
+   "triggers": [
+    "workflow_dispatch"
+   ],
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48668798620 (workflow_dispatch, main, success, 2026-12-10T23:04Z); dispatch-only probe, log-level review pending.",
+   "workflow_state": "active"
   },
   {
    "category": "dispatch",
