@@ -3844,3 +3844,27 @@ Bonus: `backtest-and-deploy` 48808208589 GREEN_VERIFIED (61 uploaded, 0 failed).
 Sheet Status2 unchanged: 393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION. Cells not written.
 
 Quota end core/graphql recorded in COMS note.
+
+
+## Tick 66 — 2026-12-11 11:27 EST — hermes-deepseek-flash-psc
+
+Coverage batch (12 scheduled logs, all `branch=main` last-10 all success):
+
+| slug | run | verdict | taxonomy | note |
+|---|---|---|---|---|
+| backup-verify | 45782858761 dispatch 2026-11-26 | GREEN_VERIFIED | BY_DESIGN | Restore verification; trading_picks proxy SKIPPED (dashboard_data.json absent). Echoed fetch-guard, not runtime fail. |
+| benchmark-comparison | 48736836562 schedule | GREEN_VERIFIED | BY_DESIGN | Daily green; 0 runtime ##[error]. |
+| beta-portfolio-refresh | 46591557410 schedule 2026-12-01 | GREEN_VERIFIED | BY_DESIGN | Monthly; last-8 all success. |
+| bond-agent | 48798846163 schedule | GREEN_VERIFIED | BY_DESIGN | Commit Bond agent 2026-12-11 14:08 UTC scan; Binance futures disabled + skip-merge are source, not swallowed errors. |
+| breakout-arena | 48818624565 schedule | GREEN_VERIFIED | BY_DESIGN | 10/10 success. |
+| bt-backtest-trades-sync | 47608382340 schedule | GREEN_VERIFIED | BY_DESIGN | Draft cross-DB sync; 10/10 success. |
+| buy-now-analysis | 48785164561 schedule | GREEN_VERIFIED | BY_DESIGN | 10/10 success. |
+| cftc-cot-refresh | 47520692610 schedule | GREEN_VERIFIED | KNOWN_OWNER_GAP | 11 symbols ok, 132 weekly rows upserted; then ##[warning] git exit 128 (GITHUB_TOKEN Contents: read). Data path healthy. |
+| check-streamer-status | 48807501001 schedule | GREEN_VERIFIED | BY_DESIGN | Upload+commit present; 0 runtime errors. |
+| claude-gainer-short-term | 48806017011 schedule | GREEN_VERIFIED | BY_DESIGN | 10/10 success. |
+| backtest-and-deploy | 48808208589 | GREEN_VERIFIED | BY_DESIGN | Confirmed tick 65 sample; last-10 all success. |
+| backtest-trades-import | 48719441759 | GREEN_VERIFIED | BY_DESIGN | Confirmed tick 65 sample. |
+
+Window created=2026-12-11T16:00:00Z..16:30:00Z: 69 runs (59 success, 10 in_progress, 0 failure). Open PRs 0. Open issues 1 (#1843). Analyst: 48814870580 FAIL; 48824107979 in flight 16:21Z. Penny last schedule still 48782104616 fail. dynamic-alpha last green 48784187630.
+
+Sheet Status2 393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION. Cells not written.
