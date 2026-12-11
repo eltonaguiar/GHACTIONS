@@ -3404,3 +3404,29 @@ Sheet: **H459 → NEEDS_ACTION**, **R459** rebuilt (both re-read and matched). T
 
 ### Quota
 core **896** at start, **868** at the write phase; graphql 4,996→4,995; search 30. Spend: 2 run lists, 1 workflow run list ×2, 1 GraphQL repo query, 1 contents GET + 1 PUT, ~6 free raw reads, 0 search calls, 0 log downloads (one `--log` attempt on a 1.4 MB watchdog log timed out at 300 s and was abandoned — no verdict drawn from it).
+
+---
+
+## Tick 53 — 2026-12-11 08:00–08:25Z (seat `hermes-deepseek-flash-psc`)
+
+**Window clean, wider than last tick.** 200 runs fetched (2 pages), range **2026-12-11T07:14:22Z → 08:23:39Z**: **0 completed failures**, 185 success, 15 in progress, 0 cancelled. This covers the whole gap since tick 52 ended (07:55Z) plus the preceding 40 min. No red at all since 07:00Z. **0 open PRs**, **8 open issues** (1843, 1917, 1931, 1966, 1984, 2090, 2107, 2110), none new — latest issue update is 07:24Z (bot comment), i.e. before this window.
+
+### `alpha-engine-fast` — retry ladder exhausted on the last slot
+- Run **48728402730** (cron 06:27:11Z) reached **attempt 3**, which started 07:29:23Z and **failed at 07:59:29Z** — 30 min of runner time on the third attempt alone; the slot consumed **06:27→07:59 ≈ 92 min** for one 2-hour cron. A retry cannot fix a geo-block.
+- Last 10 main runs: **10/10 failed**, attempt counts 3,3,2,3,3,3,3,3,3,2. At ~30 min/attempt this is ~13 h of runner time in 20 h.
+- New slot **48744024028** started **08:20:59Z on attempt 1** (in progress at 08:23Z). HEAD is still unchanged in the two verified defects: `.github/workflows/alpha-engine-fast.yml` (7,644 B, last commit 210dbd53aa 2026-12-09) carries **0** `okx` and **0** `pymysql`. Verdict stays **NEEDS_ACTION**; owner fix unchanged (OKX third funding tier + pymysql + VAR/KPI).
+
+### `deploy-health-watchdog` — 8th consecutive green, class C still firing every run
+- Run **48744421166** (08:23:38Z) `success`. Its log emits, verbatim, at **08:23:47Z**: `::warning TORONTOEVENT_DB_USER changed at 2026-12-10T22:40:11Z (baseline 2026-12-10T17:58:56Z)` and the identical line for `TORONTOEVENT_DB_PASS` — **2 warnings per run**, exactly class C. The green run therefore *proves* the baseline is still stale, it does not close the row.
+- Class B still open at main: `tools/deploy_health_watchdog.py:177-181` still `if drift and failures:` with the `Restore the value that last worked` hint. Baseline file `config/endpoint_watchdog_baseline.json` still `updated_at 2026-12-09/10T18:09:50Z`, secrets `17:58:56Z`.
+- Sheet row **459** still `H = NEEDS_ACTION` at 08:23Z — **no third flip by opencode this tick**. Verdict unchanged.
+
+### Spot re-verification (3 rows last reviewed 2026-12-09)
+`sleeve-daily` 10/10 success (latest 48661968401 12-10 22:24Z) · `spy-data-refresh` 10/10 success (latest 48732226412 12-11 06:56Z) · `stocks-daily` 10/10 success (latest 48655024035 12-10 21:46Z). No change; verdicts stand.
+
+### Sheet delta vs tick-52 snapshot
+Only two cells differ and both are **my own tick-51 note extensions** (row 19 `alpha-engine-fast`, row 20 `alpha-engine-live`); **0 foreign G/H/R changes**, no new rows, no status regressions. Row count 460 total / 344 scheduled / **30 actionable scheduled** (27 NEEDS_ACTION + 3 PENDING_VALIDATION).
+
+### Quota
+core **3,767** at start (reset 1796979156 landed before this tick); graphql 5,000; search 30. Spend this tick: 2 run pages + 1 run + 1 attempts + 1 jobs + 1 workflow-run list + 3 workflow-run lists + 1 commits×2 + 1 contents GET + 1 contents PUT + 1 GraphQL repo query + 1 `--log` (watchdog, 22 KB) ≈ 14 core; ~6 zero-cost raw reads.
+
