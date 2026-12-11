@@ -4096,3 +4096,28 @@ Open PRs: **0** (#2192 no longer open). Issue **#2190** digest still: QA Market 
 ### Sheet
 Status2 unchanged 393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION. No G/H/R writes. Owed: live_trading, live_trading_canada, macd-rsi-m048-shadow-daily + prior ml-forward, reviver, mysql-stale, hoffman, bayes.
 
+
+
+## Tick 76 — 2026-12-11 17:37 EST — hermes-deepseek-flash-psc
+
+Quota start core 4050 / graphql 4883; end TBD. Open PRs 0. Issue #2190 digest unchanged.
+
+| slug | run | verdict | taxonomy | note |
+|---|---|---|---|---|
+| bt-backtest-trades-sync-2 | n/a | RETIRED | BY_DESIGN | file `bt-backtest-trades-sync.yml.draft` not_in_api (404 workflow) |
+| master-picks-health | 48221271100 | RETIRED | BY_DESIGN | workflow `disabled_manually`; last dispatch 2026-12-09 health score sent |
+| mega-mutation-tracker | 48881407180 | GREEN_VERIFIED | BY_DESIGN | full mode; 0 valid open / 1405 closed; hygiene reject 3; pushed a48294a6 attempt 1 |
+| meme-scanner | 48887169284 | SILENT_FAILURE | KNOWN_OWNER_GAP | Total Signals 156 but Exported 0 picks to meme_scanner_active.json; still pushed |
+| mercury2-scan | 48882786255 | GREEN_VERIFIED | BY_DESIGN | Active 5 Closed 503 New 2; audit 2/5; pushed attempt 2 |
+| meta-strategy | 48887518630 | GREEN_VERIFIED | BY_DESIGN | hourly validate (not full permute); Validated 0 signals; pushed |
+| missed-opportunity-scan | 48889292355 | GREEN_VERIFIED | BY_DESIGN | committed 3 files / large review list; pushed |
+| ml-battleground-f | 48890250902 | SILENT_FAILURE | UPSTREAM | Active 10 WR 40.6%; Battleground_F 0/10 audit push (MySQL wrote no rows); git still pushed |
+| ml-battleground-retrain | 48714401445 | SILENT_FAILURE | TEST_STALE | Systems A/B no existing model; C skip 5/10 trades; summary still pushed |
+| ml-feedback-loop | 48847283509 | GREEN_VERIFIED | BY_DESIGN | circuit breaker 10 consecutive losses; commit+push attempt 1 |
+| ml-feedback-retrain | 48782388953 | GREEN_VERIFIED | BY_DESIGN | 9211 closed trades (+4116); model saved; push attempt 7 |
+| now-scanner | 48887184307 | GREEN_VERIFIED | BY_DESIGN | 50 pairs / 3 signals; 7 expired resolves; pushed |
+| obi-snapshot | 48881846773 | GREEN_VERIFIED | BY_DESIGN | Fetched OBI for 20 symbols; index-only push 47b55d0a6 |
+
+Sheet: no G/H/R writes. Status2 snapshot unchanged 393 DONE / 31 NEEDS_ACTION. Owed: meme-scanner, ml-battleground-f, ml-battleground-retrain + prior dry_run/macd/ml-forward/reviver/mysql-stale/hoffman/bayes.
+
+coverage 246/341 scheduled (72%) | actionable 31+3 new silent
