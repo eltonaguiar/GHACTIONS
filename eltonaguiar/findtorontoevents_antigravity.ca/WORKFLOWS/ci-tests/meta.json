@@ -34,17 +34,18 @@
  "file": "ci-tests.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48783141835,
-  "conclusion": "success",
-  "at": "2026-12-11T12:44:51Z",
-  "branch": "main"
+  "id": 48864154233,
+  "conclusion": "failure",
+  "at": "2026-12-11T20:08:00Z",
+  "branch": "main",
+  "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48864154233"
  },
- "last_reviewed_utc": "2026-12-09T12:50:00Z",
+ "last_reviewed_utc": "2026-12-11T20:30:00Z",
  "path": ".github/workflows/ci-tests.yml",
  "priority_quadrant": "Q1",
  "reviewed_at": "2026-12-09",
  "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
+ "runtime_verified": false,
  "schema": "gha-workflow/v1",
  "shard": 4,
  "slug": "ci-tests",
@@ -55,8 +56,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "GREEN_VERIFIED on main after two fixes. Was failing/flaky: 20 failures in ~98 ci-tests runs over 48h, each a COLLECTION error that aborted all 747 tests. Two stacked sys.path defects: (1) scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert, which cannot work once pytest has imported the repo-root utils package (sys.modules is consulted before sys.path) - fixed relatively in #1958; (2) scripts/utils.py then inserted scripts/ at sys.path[0] unconditionally, so alpha_engine modules doing 'from config import DATA_DIR' got scripts/config.py instead - fixed in #1961 by inserting only when __package__ is unset. VERIFIED: dispatch 48513913741 on main, 'test (3.11): success', 'test (3.12): success'.\n\n2026-12-10T14:43Z Q1 IS STALE - re-measured live from the API. The stored cost block (849 runs / 14,106 min / 60.73% failure) comes from a 2026-12 usage export that predates the 2026-12-09 fixes to this file (PR single-leg matrix 96ec27ca84 'trim ci-tests PR matrix', the path filters, and the latest-wins concurrency group). Measured today across the last 100 runs fetched (95 completed) covering 2026-12-10T09:42Z..14:35Z: 72 success, 23 cancelled, **0 failures**, median duration 11.9 min, 19.5 runs/hour, events 86 pull_request / 8 push / 1 schedule. 995 runner-minutes over 4.9 h = 204 runner-min/hour = ~81.5 runner-hours/day if that rate holds - roughly 10x the export's ~470 min/day, because today is a PR storm, not because of defects. By the corpus's own definition that is Q2 (failure < 10%, runs >= 100 = reliable but busy), not Q1 - but the published quadrant stays derived from the export, because build_index.py computes it from the cost CSV and an override field no code reads would be a lie in the data. The staleness is recorded here and in reports/ instead. The cost lever left is RUNTIME, not matrix: xdist was tried and reverted because 7 tests mutate shared global state (documented at the matrix block, 311 s vs 409 s parallel but 7 failures), so the only safe saving is making those 7 hermetic first. Cancelled runs are 24% of starts and still burn ~3.4 min median each.",
+ "verdict": "NEEDS_ACTION",
+ "verdict_note": "GREEN_VERIFIED on main after two fixes. Was failing/flaky: 20 failures in ~98 ci-tests runs over 48h, each a COLLECTION error that aborted all 747 tests. Two stacked sys.path defects: (1) scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert, which cannot work once pytest has imported the repo-root utils package (sys.modules is consulted before sys.path) - fixed relatively in #1958; (2) scripts/utils.py then inserted scripts/ at sys.path[0] unconditionally, so alpha_engine modules doing 'from config import DATA_DIR' got scripts/config.py instead - fixed in #1961 by inserting only when __package__ is unset. VERIFIED: dispatch 48513913741 on main, 'test (3.11): success', 'test (3.12): success'.\n\n2026-12-10T14:43Z Q1 IS STALE - re-measured live from the API. The stored cost block (849 runs / 14,106 min / 60.73% failure) comes from a 2026-12 usage export that predates the 2026-12-09 fixes to this file (PR single-leg matrix 96ec27ca84 'trim ci-tests PR matrix', the path filters, and the latest-wins concurrency group). Measured today across the last 100 runs fetched (95 completed) covering 2026-12-10T09:42Z..14:35Z: 72 success, 23 cancelled, **0 failures**, median duration 11.9 min, 19.5 runs/hour, events 86 pull_request / 8 push / 1 schedule. 995 runner-minutes over 4.9 h = 204 runner-min/hour = ~81.5 runner-hours/day if that rate holds - roughly 10x the export's ~470 min/day, because today is a PR storm, not because of defects. By the corpus's own definition that is Q2 (failure < 10%, runs >= 100 = reliable but busy), not Q1 - but the published quadrant stays derived from the export, because build_index.py computes it from the cost CSV and an override field no code reads would be a lie in the data. The staleness is recorded here and in reports/ instead. The cost lever left is RUNTIME, not matrix: xdist was tried and reverted because 7 tests mutate shared global state (documented at the matrix block, 311 s vs 409 s parallel but 7 failures), so the only safe saving is making those 7 hermetic first. Cancelled runs are 24% of starts and still burn ~3.4 min median each.\n\n2026-12-11T20:30Z recheck: prior GREEN_VERIFIED is stale. Main runs 48864154233/48864095635 failed with no coverage-data artifacts after the writer filename changed without the upload path. PR #2188 merged 20:22:55Z and #2187 closed. PR run 48866208035 downloaded 3 coverage-data artifacts and passed the ratchet (16.72%, baseline 8.22%, tolerance 0.10pp). Post-merge main runs 48868373260/48868198827 still in progress at sample; issue #2182 remains OPEN pending green main. No full workflow audit claimed.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 37,
