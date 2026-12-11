@@ -1,0 +1,43 @@
+{
+  "captured_at_utc": "2026-12-11T15:12:00Z",
+  "scope": ["eltonaguiar/findtorontoevents_antigravity.ca"],
+  "repo": "eltonaguiar/findtorontoevents_antigravity.ca",
+  "method": "gh run list --limit 400; latest run per workflowName; 155 workflows observed",
+  "open_prs": 0,
+  "open_issues": [
+    {"number": 2163, "title": "analyst-tracker: the hourly job exports zeros over the committed exports, so the export guard fails every hour", "state": "OPEN", "owner": "peer-agent"},
+    {"number": 1843, "title": "[CI] GitHub Actions failure digest", "state": "OPEN", "owner": "living tracker"}
+  ],
+  "closed_this_pass": [
+    {"number": 2164, "title": "[BLOCKER] torontoevent.net DB creds deploy placeholder user 'johndoe'", "state": "CLOSED", "closed_at_utc": "2026-12-11T15:01:50Z", "resolution": "TORONTOEVENT_DB_USER/PASS restored to the rotated ejaguiar1_stocks pair; endpoint now reports db:connected, 35451 signals"}
+  ],
+  "merged_this_pass": [
+    {"number": 2162, "merge_commit": "dd461b94a13d899060b2226737f9afe0b47a2dc3", "title": "fix(alpha): stop `or`-ing DataFrames in novel_strategies", "main_ci_after": "success"},
+    {"number": 2165, "merge_commit": "944ffec8b9486528bb38507961a2405122702b47", "title": "fix(engine): Coinbase-first spot klines when Binance 451", "merged_at_utc": "2026-12-11T15:09:17Z", "pr_ci": "success"}
+  ],
+  "workflows_total": 155,
+  "workflows_not_green_on_latest_run": 3,
+  "persistently_red_scheduled": 0,
+  "not_green": [
+    {"workflow": "Analyst Tracker  Top 20 Crypto Analysts", "latest_conclusion": "failure", "latest_at_utc": "2026-12-11T14:34:03Z", "class": "real-defect-correctly-surfaced", "issue": 2163, "note": "guard added by 6bfc9f2d175 / PR #2144 at 13:34Z; total_analysts has been 0 since 2026-03-26 (a9bac47f0b0)"},
+    {"workflow": "Continuous Improvement Monitor", "latest_conclusion": "cancelled", "latest_at_utc": "2026-12-11T14:20:38Z", "class": "concurrency-churn", "action": "none"},
+    {"workflow": "Deploy Health Watchdog", "latest_conclusion": "failure", "latest_at_utc": "2026-12-11T14:52:36Z", "class": "flapping-transient", "note": "torontoevent.net live-monitor bodies intermittently non-JSON; 13:35/13:52/14:20/14:35Z all passed, manual probes at 14:49Z returned ok:true"}
+  ],
+  "verified_live": [
+    {"url": "https://torontoevent.net/rapid_validation/api/rapid_signal_engine.php?action=status", "before": "ok:false db:unavailable signals:0", "after": "ok:true db:connected signals:35451 closed:35451 last_updated:2026-12-11 15:00:09"},
+    {"url": "https://torontoevent.net/live-monitor/api/pair_fingerprint.php?action=status", "result": "ok:true fingerprints:37"},
+    {"url": "https://torontoevent.net/live-monitor/api/goldmine_maintenance.php?action=status", "result": "ok:true active_alerts:10"},
+    {"url": "https://findtorontoevents.ca/live-monitor/api/pair_fingerprint.php?action=status", "result": "ok:true fingerprints:47"},
+    {"url": "https://findtorontoevents.ca/findcryptopairs/api/meme_scanner.php?action=scan&key=memescan2026", "result": "ok:true tier1_found:8 tier2_found:4 elapsed:4.18s"}
+  ],
+  "transient_excluded": [
+    {"workflow": "Penny Stock Daily Picks", "failed_at_utc": "2026-12-11T12:24:44Z", "cause": "shell heredoc syntax error in track-picks step", "resolved_by": "PR #2143 landed 12:57Z", "confirmation": "workflow_dispatch 48788075167 success 13:02Z"},
+    {"workflow": "Meme Coin Scanner v2  Fixed & Monitored", "failed_at_utc": "2026-12-10T22:27:11Z", "cause": "Error: Invalid key on both meme_scanner endpoints", "current": "ok:true on meme_scanner.php and meme_scanner_fixed.php"},
+    {"workflow": "Picks-Now Live PnL (hourly)", "failed_at_utc": "2026-12-11T03:32:32Z", "cause": "pymysql 2013 lost connection, then rollback() raised InterfaceError(0,'') masking it", "class": "error-masking-smell"},
+    {"workflow": "AI-Model Portfolios — Daily EOD", "failed_at_utc": "2026-12-10T22:57:48Z", "cause": "same pymysql 2013 + InterfaceError pattern in tools/portfolios/run_daily.py:171; Binance 451 on 8 requests also logged", "class": "error-masking-smell"}
+  ],
+  "residual_risks": [
+    "tools/portfolios/run_daily.py:171 and the live-PnL refresh call conn.rollback() in the except path after a dead connection, replacing OperationalError(2013) with InterfaceError(0,'')",
+    "torontoevent-rapid-validation.yml wraps every curl -T in `|| true` and marks deploy/trigger/status steps continue-on-error, so a total FTP failure reports success and surfaces later as a MySQL auth error"
+  ]
+}
