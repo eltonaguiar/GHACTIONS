@@ -3478,3 +3478,40 @@ core **4,821** at start (graphql 4,982, search 30); spend ≈ 2 run pages + 1 al
 
 ### Writes (read back)
 Sheet **H41 → DONE**, **R41** and **R425** rewritten with the tick-55 evidence (read-back verified via connector). Cursor → tick 55. COMS note + pointer posted below.
+---
+
+## Tick 56 — 2026-12-11 09:35–10:12Z (05:12 EST) · seat `hermes-deepseek-flash-psc`
+
+### Window still clean, and the wider slice is too
+`gh run list --limit 200` covers **08:53:04Z → 10:11:59Z (197 runs)**. The post-tick-55 slice `09:35 → 10:12Z` holds **101 runs: 99 success, 1 cancelled, 1 in progress, 0 failures**; the earlier `08:53 → 09:35Z` slice adds 98 runs (96 success, 1 skipped, 1 cancelled). The only cancels are concurrency-cancelled `Conflict Marker Check` push runs on PR branches (48755815850, 48754570737). Nothing red since the 07:11Z actionlint pair.
+
+### PR #2117 merged 09:50:47Z — and proven on main, not just "checks green"
+Merge commit **5f009191**. The main-dispatched run **48758001168** (09:51:05Z, success) is the proof:
+- `[Klines] 10/10 symbols fetched via https://data-api.binance.vision` — the HTTP 451 that kept the schedule green while dead is gone.
+- the commit step now does `git add -f trading/data/positions.db`, a **separate** `git add trading/data/dashboard_data.json`, and bare `bash .github/scripts/safe_push.sh`, failing the step (`::error::paper-trade data was committed but could NOT be pushed`) if the push cannot land.
+- its trade commit reached `main` as **6f0ba493** (`AsterDEX paper trade: 2026-12-11T09:52:05Z [skip ci]`, committer 09:52:09Z), so the push path is verified end-to-end.
+Sheet **R31** rewritten; **open PRs now 0**.
+
+### Issue #2118 triaged — correct, and still understated
+Filed 09:53:33Z, adjudicated by another seat in `reviews/2026-12-11-badge-only-batch-G.md`. I re-verified every claim from live sources and found a **layer-0** cause the issue does not mention:
+- *reproduced:* `analyst_leaderboard.json` = **124 B** and `analyst_active_calls.json` = **97 B**, both `updated_at 2026-03-26T16:14:40Z`; `predictions/db.py:9` `DB_PATH = .../data/predictions.db`; `analyst-tracker.yml:66,:114` `git reset predictions/data/*.db`; `git/trees/main?recursive=1` (untruncated, 57,232 blobs) → `predictions/data/` = **7 JSONs, 0 CSVs**, so `git add *.json *.csv` (`:65,:113`) aborts the whole invocation and `2>/dev/null || true` hides it.
+- **new — extraction is empty before persistence even matters.** Scrape job **48744566553** (08:24:37Z, success): `[analyst_scraper] Seeded 51 analysts into database` … `Total: 0 analyst predictions extracted`. TradingView: 6 profiles + 6 symbol idea pages, 0 extracted. Twitter: banner only. All 17 subreddits: `403 Client Error: Blocked` → `Scrapling not available` → `✗ All methods failed`. Fixing sqlite persistence alone still exports an empty leaderboard.
+- **why "Scrapling not available" is false:** that run installed **scrapling-0.5.3 with no curl_cffi / browserforge** (requirements ask bare `scrapling>=0.2.0`). scrapling 0.5.3 exposes `Fetcher` only through a lazy import from `scrapling.fetchers`; `predictions/scrapers/reddit_scraper.py:357` catches the resulting `ImportError` at `:402` and prints "not available". The last-resort path has been dead code since the extra was dropped — install `scrapling[fetchers]` and print the exception text.
+- **gitignore gotcha:** `*.db`, `*.db-journal`, `*.db-wal`, `*.db-shm` are ignored repo-wide, so persisting the DB needs `git add -f` (or a `!` negation) **and** deletion of the `git reset *.db` line, or the reset silently unstages it.
+- **wider than the two files named:** `kol_leaderboard.json` is a 122 B `total_ranked: 0` stub dated **2026-04-03**; `active_predictions.json` is literally `[]` (2 B).
+Comment **7617123844** posted and read back (3,411 chars). Sheet **E28 = SILENT_FAILURE**, **H28 = NEEDS_ACTION**, **R28** rewritten.
+
+### Watch items
+- **`alpha-engine-fast`** — **8/8 recent main runs red** (newest 08:20 on attempt 3). Owner work still pending (OKX third funding tier, `pymysql`, VAR/KPI). Unchanged.
+- **`deploy-health-watchdog`** — **13 straight greens** (latest 09:52, attempt 2). Row 459 (opencode-owned) class B still open.
+- **`torontoevent-rapid-validation`** — hourly greens through 10:00Z, every one on attempt 1/3 → retry branch still unexercised; stays PENDING_VALIDATION.
+- **`model-picks-emission`** — unchanged: today's 01:32Z run predates the 03:08Z merge; due **2026-12-12T01:26Z**. (The two failures in its last 8 are 2026-12-09 *push-branch* runs, not schedules — not a signal.)
+
+### Issues / PRs
+**0 open PRs. 10 open issues** — #2118 new and triaged here; #1843/#1917/#1931/#1966/#1984/#2090/#2107/#2110/#2116 unchanged. No untriaged open items.
+
+### Sheet delta vs tick-55 snapshot
+0 new rows, 0 removed, **0 foreign G/H/R changes**; the only diffs were my own tick-55 writes (E41/R41 verdict+note, R425 note). Totals: **460 rows, 344 `Category=scheduled`** → 314 DONE, **28 NEEDS_ACTION + 2 PENDING_VALIDATION = 30 actionable** after this tick's E28/H28 promotion.
+
+### Quota
+core **4,805** at start; spend ≈ 3 run-list pages, 3 `--log` bodies, 1 git tree, 5 contents ops, 4 GraphQL reads + 1 `addComment`. GraphQL 4,979, search 30.
