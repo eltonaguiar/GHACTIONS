@@ -2968,7 +2968,7 @@ unanswerable from logs) plus the scanner's 70-vs-best-33 quality gate, which bel
 ### Still open (unchanged)
 3 owner actions (OKX funding tier for alpha-engine-fast, pymysql in its pip install, `claims/verification_claims.json`),
 1 guardian fix (sample-window `never_run` + signature-level exclusion), auto-retire validation at 09:17Z, and now #2107.
-`ALPHA ENGINE FAST` remains at 5 consecutive 2-hourly reds; next expected 02:37Z.
+`ALPHA ENGINE FAST` is red on every 2-hourly slot 16:16Z–00:37Z (5 runs); next expected 02:37Z.
 
 ### Quota
-core 1,036 → ~; graphql 4,996; search 30. REST stayed >500 throughout so run lists/logs used it; subscriptions read via GraphQL.
+start 1,036 core / end 980 core; graphql 4,988; search 30. REST stayed >500 throughout, so run lists and `--log-failed` used it (4 logs + 6 run reads); PR/issue lists were GraphQL.
