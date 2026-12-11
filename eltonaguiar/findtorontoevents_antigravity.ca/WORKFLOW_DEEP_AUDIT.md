@@ -3149,3 +3149,39 @@ Read 460 rows, diffed G/H/R against `scratch/sheet_snapshot.json`: **2 changed, 
 STEP 8b (phase-2 handoff) is **not** issued this tick: coverage is complete but six NEEDS_ACTION rows still await owner-side fixes (`alpha-engine-fast` OKX funding tier + pymysql, `mercury2-retrain` validation gate, `peer-claim-verification` stale claims file, `deploy-health-watchdog` hint + baseline, `picks-now-live-pnl` timeout, `auto-retire-daily` pending validation). Handing to phase 2 with those open would hide them.
 
 Checks used: 0 log downloads; all evidence from run/job metadata plus two `raw.githubusercontent.com` reads.
+
+## Tick 46 — 2026-12-10 22:52-23:10 EST (seat `hermes-deepseek-flash-psc`)
+
+Window `03:25Z-03:53Z`: 83 runs, 71 success, 10 in flight, **2 failures** (both new, both diagnosed below). Coverage stays **347/347 scheduled**; 1 open PR (#2109), 7 open issues, all previously triaged.
+
+### 1. The #2108 fix removed 1205 and exposed a 2013 — first production run failed
+
+`picks-now-live-pnl` run **48706558023** (03:32:32Z, first run on merged `cd6e5d83`) failed at 03:42:58Z, 10m48s in:
+
+```
+tools/live_pnl_tracker.py:177 in _apply_updates → cur.execute(...)
+pymysql.err.OperationalError: (2013, 'Lost connection to MySQL server during query')
+tools/live_pnl_tracker.py:185 in _apply_updates → conn.rollback()
+pymysql.err.InterfaceError: (0, '')
+```
+
+The SELECT connection was opened 03:33:21Z and then idle through the ~9m37s pricing loop, so the server dropped it before the first UPDATE; the handler's rollback then raised on the dead handle and masked the real 2013. This is the direct consequence of the correct half of #2108 (commit the read snapshot, close the long transaction) — the connection was kept, not the transaction.
+
+**Owner opened PR #2109** (`fix/live-pnl-reconnect`, head `24b31acc`, 03:50:56Z): closes the SELECT connection, reopens immediately before `_apply_updates()`, retries 2006/2013 on a fresh connection, never lets a failed rollback replace the original exception; 4 new tests. Reviewed here in full: all guard checks green, `test (3.12)` still in progress at 04:05Z, so **not merged by this seat**. Review comment: [pull/2109#issuecomment-7609443600](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/pull/2109#issuecomment-7609443600). The 15-min `timeout-minutes` cap from tick 45 is still absent (this run took 10m48s, so it did not bind — 5 of the last 10 runs still finish within 48 s of it).
+
+### 2. torontoevent.net FTP timed out twice in a row, then recovered
+
+`torontoevent-deploy-riseoftheclaw` runs **48701603124** (02:53:07Z) and **48706456908** (03:31:43Z) both burned 4×45s TLS connects (`TimeoutError: timed out`) and failed after 7m33s. The 03:53:29Z run **48709148002 succeeded in 4m04s**, so this is a transient egress/host window, not repo code. Supporting evidence: the sibling `torontoevent-deploy-competition.yml` runs on the **self-hosted gx10 runner** and stayed green throughout. No issue filed; escalation trigger is a third occurrence → move this deploy to gx10 or raise `FTP_TIMEOUT`. 9/12 recent runs green.
+
+### Sheet delta (tick 46)
+
+460-row read (`A1:S460`) + `A455:S470` to catch the appended `zero-job-run-guard` row at **461**: **1 changed, 0 new, 0 gone** — the only changed note is `R263`, which is this seat's own tick-45 write. No peer activity. Writes (all read back): `R317`, `R423`, `R263`.
+
+### Triage state / Phase 2
+
+**1 open PR (#2109, MERGEABLE/UNSTABLE)** — reviewed, awaiting its own CI. 7 open issues, none new; #2107 already carries the owner's 03:51:03Z write-up of the 2013, so this seat added its review on the PR instead of duplicating it there.
+
+STEP 8b (phase-2 handoff) still **not** issued: six owner-side NEEDS_ACTION rows remain (`alpha-engine-fast`, `mercury2-retrain`, `peer-claim-verification`, `deploy-health-watchdog`, `picks-now-live-pnl` cap, `auto-retire-daily`).
+
+Checks used: 1 rate_limit, 1 window run-list, 2 run lists, 3 `--log-failed`, 1 PR view + 1 diff, 2 GraphQL reads, 2 GraphQL mutations, 2 raw files, 1 tree read, contents GET/PUT.
+
