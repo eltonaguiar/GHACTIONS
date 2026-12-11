@@ -21,7 +21,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 |---|---|---|---|---|---|---|---|---|---|---|
 | RED | Q4 | schedule | `ai-model-portfolios-daily` | 4 | 30 | 0 | 48181795771 | ACTIVE_WORK | 48667670019 | - |
 | RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 48781704240 | ACTIVE_WORK | - | - |
-| RED | Q2 | schedule | `torontoevent-rapid-validation` | 7 | 200 | 0 | 48797706150 | ACTIVE_WORK | - | - |
+| RED | Q2 | schedule | `torontoevent-rapid-validation` | 7 | 200 | 0 | - | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48784058855 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 48781652909 | ACTIVE_WORK | 48712238165 | - |
 | COST_DEFECT | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48781823674 | ACTIVE_WORK | - | - |

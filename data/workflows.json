@@ -9572,10 +9572,11 @@
    "event_type": "schedule",
    "file": "live-monitor-refresh.yml",
    "last_completed_run": {
-    "id": 48795321824,
+    "at": "2026-12-11T13:46:11Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T13:54:18Z",
-    "branch": "main"
+    "id": 48795321824,
+    "attempt": 2
    },
    "path": ".github/workflows/live-monitor-refresh.yml",
    "priority": {
@@ -9589,7 +9590,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-11",
    "shard": 1,
    "slug": "live-monitor-refresh",
    "triggers": [
@@ -9597,7 +9598,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED: run 48665714676 — 7/7 masked steps success, SM_ADMIN_KEY present (was empty: issue #2090), no 'Invalid admin key' on the learning path. Prior RED note retained: hourly reds at 16:46/17:46/18:48Z were #2090 + one 'Fetch live prices' curl 403; the learning step still only prints on its error path ('Learning:'/'Apply:'), so a silent no-op there would not fail the run — watch it, it is not covered by the step-outcome gate.",
+   "verdict_note": "GREEN_VERIFIED: run 48665714676 — 7/7 masked steps success, SM_ADMIN_KEY present (was empty: issue #2090), no 'Invalid admin key' on the learning path. Prior RED note retained: hourly reds at 16:46/17:46/18:48Z were #2090 + one 'Fetch live prices' curl 403; the learning step still only prints on its error path ('Learning:'/'Apply:'), so a silent no-op there would not fail the run — watch it, it is not covered by the step-outcome gate. | 2026-12-11 14:10Z recheck: scheduled run 48795321824 attempt 1 failed with a live-prices curl timeout and skipped downstream steps; attempt 2 succeeded. Next scheduled run not verified. See reviews/2026-12-11T1410Z-first-attempt-timeout.md.",
    "workflow_state": "active"
   },
   {
@@ -17785,10 +17786,11 @@
    "event_type": "schedule",
    "file": "torontoevent-rapid-validation.yml",
    "last_completed_run": {
-    "id": 48797706150,
-    "conclusion": "failure",
-    "at": "2026-12-11T14:01:02Z",
-    "branch": "main"
+    "at": "2026-12-11T14:00:21Z",
+    "note_2026_12_10": "set from the run this row's note cites; the stored value 2026-12-09T21:01:22Z predated the verification",
+    "run_id": "48797706150",
+    "branch": "main",
+    "conclusion": "failure"
    },
    "path": ".github/workflows/torontoevent-rapid-validation.yml",
    "priority": {
@@ -17810,7 +17812,7 @@
     "workflow_dispatch"
    ],
    "verdict": "RED",
-   "verdict_note": "RED 2026-12-11 14:0xZ: latest schedule run 48797706150 (14:00Z) FAILED. Cited line: \"Error: fatal: Uncaught mysqli_sql_exception: Access denied for user '***'@'132.148.176.163' (using password: YES) in /home/od9pbhr321dt/public_html/rapid_validation/api/run_validation.php:66\" (Status: FAILED from the trigger step). Same shape as before #2021: the endpoint authenticates with a password literal/config that no longer matches the DB. It is the .net host this time -- previously it was .ca. Because the failure is inside the PHP endpoint, the workflow cannot detect it from the HTTP status alone; it reports the body's Status field. Previous GREEN_VERIFIED (2026-12-10) still described the plumbing honestly; it does not survive a 2026-12-11 password mismatch.",
+   "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced. | 2026-12-11 14:10Z recheck: scheduled 13:00Z and 14:00Z failed after a 12:00Z success; job 150027166742 logged mysqli access denied and last_updated=Never. Cause and next scheduled recovery unverified. See reviews/2026-12-11T1410Z-db-denied-recheck.md.",
    "workflow_state": "active"
   },
   {

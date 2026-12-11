@@ -1,0 +1,47 @@
+{
+  "schema": "sheet-update-packet/v1",
+  "spreadsheet_id": "19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMoM",
+  "tab": "GH ACtions",
+  "gid": 1120153637,
+  "prepared_at": "2026-12-11T14:25:00Z",
+  "prepared_by": "freebuff (buffy)",
+  "why_not_written": "this seat has no googledrive connector; SHEET_WRITE_GUIDANCE.md rule 6 says a seat without the connector must not report a cell as written",
+  "instruction": "re-resolve every row from live column A before writing (GET 'GH ACtions'!A1:A458, row = index of slug + 1). The row numbers below come from DEDUP_APPROACH/feedback_v2/draft/sheet_fix/FIX_sheet_gid1120153637_full.csv, which was generated 2026-12-09 and may have drifted. Write ONE row per call, verify by reading the formattedValue back.",
+  "row_numbers_from": "DEDUP_APPROACH/feedback_v2/draft/sheet_fix/FIX_sheet_gid1120153637_full.csv (2026-12-09 mirror)",
+  "writes": [
+    {
+      "slug": "torontoevent-rapid-validation",
+      "mirror_row": 437,
+      "reason": "now genuinely RED, and red since 2026-12-09 - the mirror still says GREEN_VERIFIED/STABLE",
+      "ranges": [
+        {"range": "'GH ACtions'!E437:E437", "values": [["RED"]]},
+        {"range": "'GH ACtions'!F437:F437", "values": [["NEEDS_ACTION"]]},
+        {"range": "'GH ACtions'!N437:P437", "values": [["2026-12-11 09:00 EST", "main", "failure"]]},
+        {"range": "'GH ACtions'!Q437:R437", "values": [["2026-12-11", "RED 2026-12-11: run 48797706150 fails at run_validation.php:66 - Uncaught mysqli_sql_exception: Access denied for user '***'@'132.148.176.163' (using password: YES); status endpoint then answers last_updated=None. Red since 2026-12-09T08:59Z, last success 2026-12-07T06:46Z. NOT caused by the 12:43:36Z TORONTOEVENT_DB_* rotation. Owner-blocked: grant remote MySQL to 132.148.176.163 or drop a correct rapid_validation/api/db_config.php on torontoevent.net (the file is absent from the repo)."]]}
+      ]
+    },
+    {
+      "slug": "ci-tests",
+      "mirror_row": 48,
+      "reason": "the __spec__ collection failure that made this red on every PR is fixed; main is green",
+      "ranges": [
+        {"range": "'GH ACtions'!F48:F48", "values": [["STABLE"]]},
+        {"range": "'GH ACtions'!N48:P48", "values": [["2026-12-11 09:01 EST", "main", "success"]]},
+        {"range": "'GH ACtions'!Q48:R48", "values": [["2026-12-11", "GREEN 2026-12-11: test (3.12) passed in 10m0s on PR #2153 (job 150022040333) and again on main (run 48797869266, 14:01Z). Cause was a MagicMock in sys.modules['genome'] raising AttributeError: __spec__ at collection (exit 2, zero tests); #2153 replaced the stub with types.ModuleType. The genome pin-floor cause also closed via #2149. FinalState NEEDS_ACTION -> STABLE."]]}
+      ]
+    },
+    {
+      "slug": "alpha-engine-live",
+      "mirror_row": 131,
+      "reason": "the Full-cycle step the perf issue #1931 profiles was changed by #2154; last run is green",
+      "ranges": [
+        {"range": "'GH ACtions'!N131:P131", "values": [["2026-12-11 07:37 EST", "main", "success"]]},
+        {"range": "'GH ACtions'!Q131:R131", "values": [["2026-12-11", "GREEN 2026-12-11: run 48784058855 success. #2154 (merged 14:01Z) added alpha_engine/phase_timing.py and wrapped generation/validation in timed_phase so the 30.3-min Full cycle (issue #1931) now emits per-phase wall-clock lines; the scanner call was also made to fail loud instead of continuing silently."]]}
+      ]
+    }
+  ],
+  "do_not_touch": [
+    "conflict-marker-check (row 49), f821-gate (row 61), deploy-health-watchdog (row 140/others): already GREEN_VERIFIED/STABLE and their 14:00Z red appearances were cancellations, not failures. Re-stamping ReviewedAt without a state change would imply a review that did not happen.",
+    "any row outside the three above - rule 5: do not restructure the sheet, the sheet is alphabetical and other seats are writing to it"
+  ]
+}

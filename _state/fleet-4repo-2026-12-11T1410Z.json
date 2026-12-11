@@ -1,0 +1,154 @@
+{
+ "generated_at": "2026-12-11T14:10Z",
+ "operator": "freebuff-hermes-runtime (desktop-081g9oh)",
+ "method": "gh pr list / gh issue list / gh run list (200-400 per repo) + gh run view --log-failed on every red",
+ "repos": {
+  "eltonaguiar/findtorontoevents_antigravity.ca": {
+   "open_prs": 0,
+   "open_issues": 3,
+   "issue_numbers": [
+    2116,
+    1966,
+    1843
+   ],
+   "prs_handled": {
+    "merged": [
+     2153,
+     2154,
+     2156,
+     2157
+    ],
+    "closed": [
+     2155
+    ]
+   },
+   "skipped_latest": [],
+   "failing_latest": [
+    {
+     "workflow": "[torontoevent.net] Rapid Validation Engine",
+     "run": 48797706150,
+     "branch": "main",
+     "at": "2026-12-11T14:00Z",
+     "cause": "status endpoint last_updated=None \u2014 engine has never recorded an update (deploy-side)",
+     "class": "DEPLOY"
+    },
+    {
+     "workflow": "masking-policy-lint",
+     "run": 48794802322,
+     "branch": "copilot/gha-audit-correction",
+     "at": "2026-12-11T13:43Z",
+     "cause": "pre-#2153 genome __spec__ collection error; branch merged, log purged",
+     "class": "STALE_BRANCH_PRE_FIX"
+    },
+    {
+     "workflow": "walkforward-gate",
+     "run": 48794802312,
+     "branch": "copilot/gha-audit-correction",
+     "at": "2026-12-11T13:43Z",
+     "class": "STALE_BRANCH_PRE_FIX"
+    },
+    {
+     "workflow": "Tribunal Runtime Gate",
+     "run": 48794802316,
+     "branch": "copilot/gha-audit-correction",
+     "at": "2026-12-11T13:43Z",
+     "class": "STALE_BRANCH_PRE_FIX"
+    },
+    {
+     "workflow": "Validation Gates (P0.0h)",
+     "run": 48794802281,
+     "branch": "copilot/gha-audit-correction",
+     "at": "2026-12-11T13:43Z",
+     "class": "STALE_BRANCH_PRE_FIX"
+    },
+    {
+     "workflow": "Quant Auditor (fast PR check)",
+     "run": 48794774345,
+     "branch": "copilot/perf-alpha-engine-live-split-full-cycle",
+     "at": "2026-12-11T13:43Z",
+     "class": "STALE_BRANCH_PRE_FIX"
+    }
+   ],
+   "post_merge_main_green": [
+    "CI",
+    "Literal Secret Ratchet",
+    "F821 undefined names",
+    "guard-bare-git-add",
+    "panel-filename-guard",
+    "Workflow lint (actionlint)",
+    "No stale DB passwords",
+    "Workflow PYTHONPATH Guard",
+    "Conflict Marker Check",
+    "Fix Survival",
+    "Schedule Guard Gate"
+   ],
+   "pending_at_snapshot": [
+    {
+     "workflow": "CI Tests",
+     "run": 48797869266,
+     "sha": "3f8e8fc8"
+    }
+   ],
+   "secret_census": {
+    "workflow_files": 424,
+    "distinct_names": 152,
+    "store_names": 99,
+    "store_total_count": 99,
+    "absent_names": 79,
+    "absent_sites": 130,
+    "false_positive_example": "py (secrets.py string in literal-secret-ratchet.yml:17)"
+   }
+  },
+  "eltonaguiar/antigravity_review_Nov192026": {
+   "open_prs": 0,
+   "open_issues": 0,
+   "prs_handled": {
+    "merged": [
+     60
+    ],
+    "closed_issues": [
+     51
+    ]
+   },
+   "skipped_latest": [],
+   "failing_latest": [
+    {
+     "workflow": "hardening gates",
+     "run": 48797985262,
+     "branch": "main",
+     "sha": "dd683877",
+     "at": "2026-12-11T14:01:53Z",
+     "sub_gates": [
+      "readiness.html quotes 14 pass / 1 fail vs gate_stamp.json 13 pass / 2 fail",
+      "check_dsr_disclosure: 2 of 37 DSR survivor counts carry no basis",
+      "emitter_fill_remint --check: no reminted trade found; ledger back on pre-fix fills",
+      "test_rows_publish_the_enforced_gate_not_the_stale_bar: 2.24 back on the page as a bar",
+      "T4 recon within_25bps_pct 29.51 vs threshold 80.0 over 67317 rows"
+     ],
+     "class": "PAGE_VS_STAMP_DRIFT"
+    }
+   ]
+  },
+  "eltonaguiar/bestiejob": {
+   "open_prs": 0,
+   "open_issues": 0,
+   "skipped_latest": [],
+   "failing_latest": [],
+   "note": "13:54Z board-invariants red (vendor-sales 6>5 on 37a4ec10) resolved by #65; local replay on f1a6608f errors=0, no kind grew; CI green 14:00:01Z"
+  },
+  "eltonaguiar/agent_folderframework": {
+   "open_prs": 0,
+   "open_issues": 0,
+   "skipped_latest": [],
+   "failing_latest": [],
+   "note": "COMS acceptance: 8 historical failures (2026-11-20, 2026-12-05); latest run green"
+  }
+ },
+ "residual_risk": [
+  "PR-only gates (masking-policy-lint, walkforward-gate, Validation Gates P0.0h, Tribunal Runtime Gate) never re-ran on the merged tree; no required-status policy exists, so the merges are landed-but-unverified for those four",
+  "alpha-engine-live next scheduled run 14:25Z is the evidence run for #2154 phase timings and #2156 exit-code change",
+  "torontoevent.net engine has never recorded an update \u2014 deploy-side owner action",
+  "hardening gates: regenerate pages against gate_stamp.json; re-decide the T4 80% floor",
+  "#2116: owner decision on 79 absent names + a ratchet so the count cannot grow; exclude the secrets.py false positive"
+ ]
+}
