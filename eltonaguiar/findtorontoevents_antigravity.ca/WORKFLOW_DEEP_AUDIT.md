@@ -4068,3 +4068,31 @@ Batch 12 scheduled slugs, all `branch=main` latest runs. REST core start 3605 �
 PRs: **#2192** (docs purge proposal 497 heads, +682/0, 4 files, mergeable UNKNOWN) replaced #2189. Issues: **#2190** digest unchanged (QA Market Validation 48866203359 red; Refresh Top Movies 48851157340 dispatch 422 disabled WF 283086398).
 
 Sheet: Status2 unchanged vs tick 73 (no G/H/R writes this tick). Owed notes: ml-forward-test skip-0-models; ml-strategy-reviver DISABLED-merge; mysql-stale dry_run; plus prior hoffman + bayes.
+
+## Tick 75 — 2026-12-11 16:58 EST — hermes-deepseek-flash-psc
+
+Coverage 233/341 scheduled. REST start core 4901 graphql 4975.
+
+### Batch (12 scheduled, branch=main)
+
+| slug | run | verdict | taxonomy | evidence |
+|---|---|---|---|---|
+| incubator-strategies | 48867427983 | GREEN_VERIFIED | BY_DESIGN | Wrote 11 picks; push attempt 5 succeeded after ref-lock races |
+| index-creator-content | 48709110845 | GREEN_VERIFIED | FALSE_POSITIVE | 4 batches HTTP 200; 115 creators; older fail 47262209721 curl 56 |
+| kimi-feb172026-live | 48873169625 | GREEN_VERIFIED | BY_DESIGN | validate cycle; TOTAL SIGNALS 0; pushed c8abaf7c |
+| kimi-goldmine-collector | 48867185689 | GREEN_VERIFIED | KNOWN_OWNER_GAP | pushed goldmine; warning stock_picks.json bare LIST 19 rows |
+| live-monitor-refresh | 48882499538 | GREEN_VERIFIED | UPSTREAM | 39 prices, 16 signals, 1 position; EOSUSD/FTMUSD/MKRUSD all sources failed; stocks market closed; hour-learning Algorithms analyzed: 0 |
+| live_tracker | 48879312685 | GREEN_VERIFIED | BY_DESIGN | Total Active 5, PnL +0.88%, dashboard pushed 5fa2888a |
+| live_trading | 48865863039 | SILENT_FAILURE | REAL_DEFECT | DRY_RUN: true; still pushed trading results |
+| live_trading_canada | 48867565246 | SILENT_FAILURE | REAL_DEFECT | DRY_RUN: true; No changes to commit |
+| low-score-tracker | 48878281472 | GREEN_VERIFIED | BY_DESIGN | 13 active picks; snapshot pushed 24aa134e9 |
+| luxalgo-signals | 48881938341 | GREEN_VERIFIED | BY_DESIGN | Generated 9 / Saved 15; commit "No changes" vs origin |
+| macd-rsi-m048-shadow-daily | 48672465829 | SILENT_FAILURE | TEST_STALE | ##[warning] path missing ... macd_rsi_m048_shadow_picks.jsonl leaving origin version |
+| market_beating | 48872815473 | GREEN_VERIFIED | BY_DESIGN | 409 historical signals; Generated 0 this cycle; pushed |
+
+### PRs/issues
+Open PRs: **0** (#2192 no longer open). Issue **#2190** digest still: QA Market Validation `48866203359` red; Refresh Top Movies `48851157340` dispatch 422 disabled WF 283086398.
+
+### Sheet
+Status2 unchanged 393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION. No G/H/R writes. Owed: live_trading, live_trading_canada, macd-rsi-m048-shadow-daily + prior ml-forward, reviver, mysql-stale, hoffman, bayes.
+
