@@ -41,7 +41,7 @@
  },
  "path": ".github/workflows/ai-model-portfolios-daily.yml",
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-11",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 4,
@@ -50,8 +50,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
+ "verdict": "RED",
+ "verdict_note": "schedule run 48667670019 FAILED (2026-12-10T22:57Z). MySQL 2013 'Lost connection during query' raised in run_daily.py log_event (line 584 -> 504 db.execute -> 155), then main()'s handler called db.rollback() on the dead connection (line 690 -> 171) and raised pymysql InterfaceError (0,''), which replaces the real cause; ##[error]Process completed with exit code 1. The newest run for this workflow ",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 4,
@@ -92,5 +92,6 @@
   "runs_per_day": 1,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ },
+ "last_verified_run_id": 48667670019
 }

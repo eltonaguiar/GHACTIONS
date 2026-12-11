@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 1,
   "BY_DESIGN": 56,
-  "GREEN_VERIFIED": 400,
-  "RED": 1,
-  "SILENT_FAILURE": 1,
+  "GREEN_VERIFIED": 398,
+  "RED": 2,
+  "SILENT_FAILURE": 2,
   "PROVISIONAL_GREEN": 4,
   "NEVER_RAN": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 76,
-  "STABLE": 349,
+  "ACTIVE_WORK": 78,
+  "STABLE": 347,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -482,7 +482,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -497,16 +497,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "last_completed_run": {
     "id": 48181795771,
     "conclusion": "success",
     "at": "2026-12-08T23:05:17Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48181795771,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": 48667670019,
+   "feature_disabled_note": "schedule run 48667670019 FAILED (2026-12-10T22:57Z). MySQL 2013 'Lost connection during query' raised in run_daily.py log_event (line 584 -> 504 db.execute -> 155), then main()'s handler called db.rollback() on the dead connection (line 690 -> 171) and raised pymysql InterfaceError (0,''), which replaces the real cause; ##[error]Process completed with exit code 1. The newest run for this workflow ",
    "cost": {
     "minutes": 30.0,
     "runs": 6,
@@ -514,7 +514,7 @@
     "avg_minutes_per_run": 5.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "schedule run 48667670019 FAILED (2026-12-10T22:57Z). MySQL 2013 'Lost connection during query' raised in run_daily.py log_event (line 584 -> 504 db.execute -> 155), then main()'s handler called db.rollback() on the dead connection (line 690 -> 171) and raised pymysql InterfaceError (0,''), which replaces the real cause; ##[error]Process completed with exit code 1. The newest run for this workflow "
   },
   {
    "slug": "ai-tournament-pipeline",
@@ -589,7 +589,7 @@
      }
     ]
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "last_completed_run": {
     "id": 48189462274,
     "conclusion": "success",
@@ -597,7 +597,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48189462274,
+   "last_verified_run_id": 48675209488,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 155.0,
@@ -606,7 +606,7 @@
     "avg_minutes_per_run": 22.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "3771 open picks re-priced, 392 resolved (207 wins, 52.8% WR), leaderboard rebuilt (34 ranked / 12 building), pushed f7fecb33b. Data gap measured in the same log: 799 '[SKIP] <SYM> - price fetch failed all sources' events across 32 distinct symbols including BTCUSDT, ETHUSDT and BNBUSDT -- those picks silently keep their old marks for the run."
   },
   {
    "slug": "algorithm-competition-refresh",
@@ -745,7 +745,7 @@
      }
     ]
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "last_completed_run": {
     "id": 48174734009,
     "conclusion": "success",
@@ -753,7 +753,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48174734009,
+   "last_verified_run_id": 48661436943,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 22.0,
@@ -762,7 +762,7 @@
     "avg_minutes_per_run": 3.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "19 picks generated, report written to alpha_engine/output, picks deployed to the live URL findstocks/alpha/latest_picks.json (deploy step printed the target and exited 0). Real side effect on a published surface."
   },
   {
    "slug": "alpha-engine-etf",
@@ -790,7 +790,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "last_completed_run": {
     "id": 48375042541,
     "conclusion": "success",
@@ -798,7 +798,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48375042541,
+   "last_verified_run_id": 48730759029,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 125.0,
@@ -807,7 +807,7 @@
     "avg_minutes_per_run": 3.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "12 ETF picks written, 2 decay-short picks, committed aad4c21f and pushed on attempt 2 after a 'cannot lock ref' rejection on attempt 1. Sector emitter skipped by its own VIX>25 gate, which is the workflow working, not a failure."
   },
   {
    "slug": "alpha-engine-fast",
@@ -933,7 +933,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "last_completed_run": {
     "id": 48181497298,
     "conclusion": "success",
@@ -941,7 +941,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48181497298,
+   "last_verified_run_id": 48667296339,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 11.0,
@@ -950,7 +950,7 @@
     "avg_minutes_per_run": 1.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "scanned 32 symbols in dry_run=False and produced 0 qualifying picks; 'No new picks to commit' is the commit step correctly finding nothing. Zero here is a scan result, not a skipped evaluation (contrast auto-retire-daily, which evaluates 0 strategies)."
   },
   {
    "slug": "alpha-gainer-capture",
@@ -978,7 +978,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-11",
    "last_completed_run": {
     "id": 48620176569,
     "conclusion": "success",
@@ -986,7 +986,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48620176569,
+   "last_verified_run_id": 48738857420,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 789.0,
@@ -995,7 +995,7 @@
     "avg_minutes_per_run": 2.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-verified 48620176569 (2026-12-10T18:46Z): one pick STRKUSDT @ 0.04461 (TP 0.0499632 / SL 0.0419334), commit d7cab26 '2 files changed, 151 insertions(+), 95 deletions(-)', 'Pushed successfully on attempt 1'."
+   "verdict_note": "3 picks (momentum-portfolio only; the other two strategies returned 0), state + picks committed b71a378 and pushed on attempt 1."
   },
   {
    "slug": "alpha-quant-stack",
@@ -1023,7 +1023,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "last_completed_run": {
     "id": 48411264124,
     "conclusion": "success",
@@ -1031,7 +1031,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48411264124,
+   "last_verified_run_id": 48741205261,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 402.0,
@@ -1040,7 +1040,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "was VACUOUS_NOOP: scan mode imported the registry, printed three names and exited -- 48 runs/day, 60/60 green, median 64 s (~51 runner-minutes/day, zero output). The strategies are executed by alpha_engine/scanner.py in dynamic-alpha-engine.yml. Fixed in PR #2114 (squash b9956455): scan mode now asserts registry contents, callability and both scanner.py merge lines, cron dropped to '17 6 * * *'. V"
   },
   {
    "slug": "alpha-suite-daily-refresh",
@@ -1092,7 +1092,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -1107,16 +1107,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "last_completed_run": {
     "id": 48395458655,
     "conclusion": "success",
     "at": "2026-12-09T20:15:47Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48395458655,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": 48712238165,
+   "feature_disabled_note": "computed one live signal (SELL AVAX-USD) and then ended at 'Post job cleanup' -- no save line, no commit, no artifact. The workflow commits only in backtest mode, so every scheduled run produces output that is discarded while the badge stays green.",
    "cost": {
     "minutes": 67.0,
     "runs": 48,
@@ -1124,7 +1124,7 @@
     "avg_minutes_per_run": 1.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "computed one live signal (SELL AVAX-USD) and then ended at 'Post job cleanup' -- no save line, no commit, no artifact. The workflow commits only in backtest mode, so every scheduled run produces output that is discarded while the badge stays green."
   },
   {
    "slug": "alpha-verify-predictions",
