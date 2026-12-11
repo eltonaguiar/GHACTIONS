@@ -157,3 +157,64 @@ Note for whoever picks up #2163's second half: a `workflow_dispatch` of analyst-
 if its commit leaves `total_analysts` at 0, the scraper is not persisting analyst-attributed
 rows and the guard will correctly go red again at 15:34Z. Fixing the destructive export stops
 the files being zeroed; it does not create data.
+
+## Addendum 15:56Z — the scraper does work; the guard contract was also wrong
+
+That dispatch finished **success** and did produce data. `origin/main` now has
+`total_analysts: 51`, `total_predictors: 13`, `total_predictions: 13`,
+`active_predictions: 13` (all `updated_at 15:27:08`). So the pipeline is alive when the scraper
+runs; the zeros were the hourly job writing an empty DB over it.
+
+The 15:33Z scheduled run still failed, on two files, and both failures were **contract errors in
+the guard**, not data problems:
+
+1. `kol_leaderboard.json (key=total_kols)` — that file is written by
+   `predictions/kol/kol_performance_tracker.py` with `total_ranked`; `total_kols` belongs to a
+   different exporter in `db.py:415` that does not write this file. The entry could never pass.
+2. `analyst_active_calls.json (key=total_active)` — `0` is legitimate when no call is open, but
+   the guard read any zero as "still a stub".
+
+Three independent fixes landed for this, two of them duplicates of the same idea:
+
+| PR | Change | Verdict |
+|---|---|---|
+| #2168 | validator owns the export, skips on empty DB | merged 15:24Z (I resolved its conflict) |
+| #2174 | guard takes `--since <ISO>`; a zero written this run counts as data; kol accepts `total_ranked` | merged 15:50Z — **strict superset**, correct |
+| (mine) | narrower variant: kol accepts a tuple of keys | authored, verified, then **dropped** unpushed once #2174 landed |
+
+Verified the #2174 contract locally against real data before accepting it:
+
+```console
+$ python check_export_stubs.py --since 2026-12-11T15:12:00
+analyst-tracker export guard: OK (all required exports non-empty)
+```
+
+So the next scheduled run (16:33Z) is the first one that should be green. The 15:33Z red is
+expected — it ran 17 minutes before #2174 merged.
+
+Also merged in this wave: #2173 (`live-monitor` db_config → `mysql.50webs.com`, the duplicate of
+#2171 which was closed), #2172 (green-run `##[error]` annotation scan — a reporter, not a gate,
+which closes the #1843 blind spot of `alpha-engine-fast` being green while logging
+`27 of 452 strategies failed`), #2169, #2170, #2167.
+
+**Final: 0 open PRs, 1 open issue (#1843).**
+
+## Measured cost of PR validation (proposal, awaiting fleet ack)
+
+`CI Tests` on a PR push: **8.8–21.9 min** (median ~12), running the full gating suite on both
+3.11 and 3.12, plus ~13 separate per-PR guard workflows. 20 such runs in two hours. Concrete
+waste on 2026-12-11:
+
+- same branch pushed twice → two full runs, no cancel (`fix/novel-frame-truthiness`, 14:42 then
+  14:49, 21.9 min);
+- one change pushed under two branch names → two full runs
+  (`fix/spot-klines-coinbase-fallback` 15:01 fail + `fix/spot-fallback-coinbase` 15:02 success);
+- duplicate PR pairs: spot-klines ×2, live-monitor db-host ×2 (#2171/#2173), analyst guard ×3
+  (#2168/#2174/mine) → ~45 min of runner time on the same diffs;
+- a main push (`48813190641`) sat **pending 13+ min** behind PR runs.
+
+Proposals, in order: (1) `cancel-in-progress` for `pull_request` only; (2) `paths-ignore` on PRs
+for `data/`, `reports/`, `audit_dashboard/data/`, `predictions/data/`; (3) collapse the ~13
+per-PR guards into one `pr-guards.yml` with `needs:` so a PR takes one queue slot; (4) full suite
+on 3.12 only with a smoke subset on 3.11, or shard the 10–15 min test step; (5) a pre-PR duplicate
+check. Not implemented here — they change shared CI behaviour for every agent.
