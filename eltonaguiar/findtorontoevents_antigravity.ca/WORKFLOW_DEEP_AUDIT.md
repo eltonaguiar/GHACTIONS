@@ -2897,3 +2897,78 @@ Writes this tick: this block; issue comment #1966 (issuecomment-7606132970); she
 
 **Correction to this tick's own sheet write.** The first attempt wrote to rows 13 and 81, which are `ai-tournament-pipeline` and `continuous-improvement-monitor` — not the two rows I meant. Cause: sheet-row numbers were taken from a CSV export parsed without `newline=""`, so multi-line `R` notes containing bare `\r` split records and every row after the first long note was off by one (the 458-record parse looked plausible). Both rows were restored to their pre-write values (`H=DONE`, `R="parallel review: recent runs success"`, read back from the values API) and the intended cells were re-written at the correct rows `7` and `41`, verified by a values-API read. Lesson: address sheet cells by reading column A through the values API and matching the workflow name, never by counting CSV records.
 **Confirmed at 01:24Z:** `48683261400` `run_attempt: 3` concluded **failure**, same premiumIndex annotation. Three attempts, three identical upstream failures — the retry policy spent ~15 minutes of runner time and changed nothing. This is the measured cost behind finding #2, not a projection.
+
+
+---
+
+## Tick 42 — 2026-12-11 02:00Z (2026-12-10 21:00 EST) — seat `hermes-deepseek-flash-psc`
+
+Coverage was already 341/341 scheduled at tick 41, so this tick is PR review + new-failure triage, not coverage.
+
+### Window `created>=2026-12-11T01:15Z` (85 min): 71 runs, 64 workflows, 1 failure — and it is a real one
+66 success, 7 in progress, **1 red**: `Model Picks Emission (finpredict-v4 tactical allocation)` run **48691022676**
+(created 01:32:48Z, cron `26 1 * * *`). Unlike the last several reds this is **not** a zero-job startup failure:
+the run has a job, steps 1–7 green, and step 8 `Refresh live PnL for dashboard` failed.
+
+```
+[live_pnl] 188 unresolved picks to mark (4975 raw rows, deduped by symbol+direction)
+  File "tools/live_pnl_tracker.py", line 462, in build
+    cur.execute("UPDATE picks_now_tracker SET current_price=%s, current_pnl_pct=%s WHERE id=%s", ...)
+pymysql.err.OperationalError: (1205, 'Lock wait timeout exceeded; try restarting transaction')
+##[error]Process completed with exit code 1.
+```
+
+Step 9 `Commit regenerated model-picks payload` was **skipped**, so the day's payload was never committed and 188 rows keep
+yesterday's `current_price`/`current_pnl_pct` — a stale dashboard, not just a red badge.
+
+**Root cause (measured, not inferred):** `Picks-Now Live PnL (hourly)` run **48690777269** started 01:31:01Z and ran the same
+`tools/live_pnl_tracker.py --apply` (step 5, success). `build()` opens ONE transaction at the `SELECT` (line 347), then fetches
+one quote per symbol over the network — 188 picks at ~1/s, visible in the log from 01:34:25 to 01:35:31 — then issues 188
+single-row `UPDATE`s and commits once (line 468). `_connect()` (lines 137–139) sets no `lock_wait_timeout`, no retry and no
+`autocommit`; InnoDB's default 50 s lock wait is shorter than the 3 min the sibling holds its rows. The two workflows carry
+different concurrency groups (`picks-now-live-pnl` vs `model-picks-emission`), so GitHub cannot serialize them.
+
+Blast radius: daily for the emitter; the hourly workflow is scheduled `17 * * * *` and started at 01:31Z — a 14-minute queue
+slip — so overlap is routine, not a rare alignment. History of this workflow's last 10 runs: 7 success, 3 failure; the two
+2026-12-09 failures are startup-only (`created == started`, `jobs=0`, no log), so **this is its first recorded 1205**.
+
+Filed **#2107** with three fixes in preference order: (1) one shared `concurrency.group` across every `live_pnl_tracker.py
+--apply` caller, (2) shorter transactions (`autocommit`/commit every 20 rows) + `lock_wait_timeout` + retry on 1205/1213,
+(3) both. Verification: a day where the emitter runs while the hourly PnL run is in flight and both go green.
+
+Sheet row **263** (`model-picks-emission`) was stale at 2026-12-08 with a dead assignee (`opencode-subq-savant-1.4`, that
+seat 404s); took ownership, `H=DONE → NEEDS_ACTION`, `N/P/Q` refreshed, `R` carries the run ids and mechanism. Read back.
+
+### PR #2106 — reviewed at diff level, merged, verified at main
+`fix(meme-monitor): derive freshness from last_scan; absent signals_7d is not 0` (1 file, +143/−45). Checked against the
+workflow's own derivation rather than the checks: `meme-scanner-v2.yml` computes `fresh <= 90`, `stale <= 180`, and the PR's
+`FRESHNESS_FRESH_MINUTES/STALE_MINUTES = 90/180` match, so monitor and workflow cannot disagree again. `data_freshness` is
+trusted only when *worse* than the measured age (a stale self-report still alerts); absent `signals_7d` became `unknown`
+instead of `0`, and `unknown` is excluded from the failure predicate while printing `total_signals` and the age of
+`last_signal_at`; an unparseable `last_scan` returns `no_data` with a message instead of `Unknown`/raise.
+
+Merged 2026-12-11T01:45:39Z (`cad11e96`); main read back at 16,194 B with `FRESHNESS_FRESH_MINUTES = 90`,
+`FRESHNESS_STALE_MINUTES = 180` and `signals_7d = stats.get('signals_7d')` present. PR comment posted
+(`issuecomment-7606855974`) noting the one gap: the body cites nine stub-API cases but no test file is committed, so the
+behaviour is review-verified and future threshold edits have no test to trip. **PENDING_VALIDATION** at the next `:29`
+health run (expected 02:29Z), which must print a measured age and neither `Unknown` nor `0 signals`.
+
+### Sheet delta (STEP 2b)
+Values/CSV read 457 data rows. vs `sheet_snapshot.json`: 0 new rows, 0 removed, **3 changed notes** — all three are my own
+tick-41 writes (`actions-failure-guardian`, `alpha-engine-fast`, `auto-retire-daily`) landing after the snapshot was taken.
+No peer changes, no status regressions. State: 389 DONE, 33 NEEDS_ACTION, 23 DISCARD, 7 PROVISIONAL_GREEN, 5 GREEN_VERIFIED.
+Rows touched this tick: `263` (G,H,N,O,P,Q,R) and `240` (R — PR #2106 merge + validation point), both read back.
+
+### Issues
+Open: 6 → 7 (new #2107 from this tick). No untriaged items. #2090 (`SM_ADMIN_KEY`) is fully triaged — my 00:32Z confirmation
+already falsified the fleet-wide framing; the only open half is which secret resolves (both masked, observationally
+unanswerable from logs) plus the scanner's 70-vs-best-33 quality gate, which belongs to the phase-2 gate review, not here.
+#1966 carries the tick-41 guardian findings (208/440 false `never_run`, retry-to-attempt-3). #1843/#1917/#1931/#1984 unchanged.
+
+### Still open (unchanged)
+3 owner actions (OKX funding tier for alpha-engine-fast, pymysql in its pip install, `claims/verification_claims.json`),
+1 guardian fix (sample-window `never_run` + signature-level exclusion), auto-retire validation at 09:17Z, and now #2107.
+`ALPHA ENGINE FAST` remains at 5 consecutive 2-hourly reds; next expected 02:37Z.
+
+### Quota
+core 1,036 → ~; graphql 4,996; search 30. REST stayed >500 throughout so run lists/logs used it; subscriptions read via GraphQL.
