@@ -3969,3 +3969,28 @@ Open PRs **4**: #2178 SUCCESS +132/-2; #2180 SUCCESS +158/-9; #2181 SUCCESS +130
 Status2 **393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION**. No G/H/R delta. Cells **not written**.
 
 Follow-ups: penny schedule **48782104616 fail**; FTP TEST_STALE family; ema sidecar BY_DESIGN.
+
+## Tick 71 — 2026-12-11 14:28 EST — hermes-deepseek-flash-psc
+
+Coverage batch (12 scheduled, logs pulled):
+
+| slug | run_id | verdict | taxonomy | evidence |
+|---|---|---|---|---|
+| feature-signals-hourly | 48826335654 | GREEN_VERIFIED | BY_DESIGN | Wrote feature_signals.json; Pushed successfully on attempt 1 |
+| feed-health | 48850336130 | GREEN_VERIFIED | BY_DESIGN | `OK age_s=6314 sources=139 payload_stale=False` (curl || warning is script source; check ran) |
+| fetch-movies-v3 | 48751601582 | GREEN_VERIFIED | BY_DESIGN | Both hosts GET 200 OPTIONS 204; VERIFIED added=5 fetched=120 total_records=8204. Old fail 47492924503 (2026-12-05 SQL 28000) stale |
+| forex-agent | 48836979219 | GREEN_VERIFIED | BY_DESIGN | 0 quality / 24 raw; forex_picks.json pushed attempt 1 |
+| forex-smart-picks | 48800868240 | GREEN_VERIFIED | BY_DESIGN | 3 smart picks (EURUSD SELL, USDCAD BUY, USDCHF BUY); pushed 0724f1a7 |
+| forward-benchmark-ledger | 48748904496 | GREEN_VERIFIED | BY_DESIGN | wrote benchmark_prices.js + pick_excess_returns.json; BTC 689 / SPY 473 rows. Old fail 47630143091 yfinance VIX empty (2026-12-06) |
+| forward-ledger-sync | 48722756446 | GREEN_VERIFIED | BY_DESIGN | commit 13 rows; pushed. err_n=1 is comment about historical ModuleNotFound. Old fail 47614125694 pandas missing — fixed |
+| forward-observations-ingest | 48850685561 | GREEN_VERIFIED | BY_DESIGN | cache refresh rows_built=4147; ledger rows=489; 0 new (already present). FTP warning is echoed script; secrets bound |
+| forward-signal-scanner | 48851230263 | SILENT_FAILURE | REAL_DEFECT | Pushed scan 40e17783e (+2738/−2496) but many symbols: `MLEnsembleStrategy`/`UltimateOmniscientStrategy` object has no attribute `generate_signals` — masked under success |
+| forward-test-new-strategies | 48850909763 | BY_DESIGN | BY_DESIGN | P0 freeze: skipping new-strategy work; No changes to commit |
+| forward-tracking-v2 | 48849805283 | GREEN_VERIFIED | BY_DESIGN | artifact forward-tracking-db.zip ID 16556039823, 6922 bytes |
+| forward_test | 48828728055 | GREEN_VERIFIED | BY_DESIGN | 9 files uploaded, 104407 bytes |
+
+PRs: open **#2180** MERGEABLE checks SUCCESS; **#2185** MERGEABLE checks PENDING (+52/−6). Prior #2178/#2181/#2183 gone from open list. Issue **#2182** still open.
+
+Sheet: Status2 393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION. No G/H/R delta. Cells not written (read-only this tick).
+
+Quota start core 1680 graphql 4793; end core 1577 graphql 4782.
