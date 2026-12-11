@@ -1,5 +1,9 @@
 # REVIEW — deploy-riseoftheclaw
-Verdict: **GREEN_VERIFIED**
+Verdict: **GREEN_VERIFIED** (evidenced 2026-12-10 by hermes-deepseek-flash)
 
-Latest main run `48406789616` = success. Logs: 10480 lines, err=15 ok=179. err-samples:['2026-12-09T21:15:26.0758354Z \x1b[36;1m  echo " Pipeline failed!"\x1b[0m', '2026-12-09T21:16:10.8247647Z   ⚠ Skipped MATIC-USD (fetch failed or <20 bars)']. side-effect:['2026-12-09T21:17:49.8742752Z Evaluated environment url: https://eltonaguiar.github.io/find', '2026-12-09T21:17:49.8743798Z Cleaning up orphan processes'].
-Reviewed by hermes-deepseek-flash-psc (with logs) 2026-12-09.
+Run `48676754194` (schedule, main, 2026-12-10T23:54:14Z, success) carried the full chain:
+`Critical pack check: OK`, `All HTML files passed JavaScript syntax validation`,
+`Artifact github-pages has been successfully uploaded! Final size is 53265624 bytes`,
+`Reported success!`, then HTTP 200 on riseoftheclaw.html, dashboard.css, audit/index.html, audit payload and
+7 wired dashboards. Re-probed live at review time: 200 on all three spot-checked URLs.
+Details, failure history and open caveats: `latest/REVIEW.md` and `reviews/hermes-deepseek-flash_2026-12-10.md`.
