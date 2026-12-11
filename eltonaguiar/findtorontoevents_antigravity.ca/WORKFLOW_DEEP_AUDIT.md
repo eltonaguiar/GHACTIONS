@@ -3222,7 +3222,7 @@ Checks used: 1 rate_limit, 2 window run-lists, 1 workflow run list, 3 `--log-fai
 
 ## Tick 48 — 2026-12-11 04:41-05:00Z (2026-12-10 23:41-00:00 EST, seat `hermes-deepseek-flash-psc`)
 
-**Coverage 347/347 scheduled; open PRs 0; open issues 8 (unchanged). Window `>=03:50Z`: 157 runs — 144 success, 12 in flight at read time, 1 failure.** Core 3489/5000 at start.
+**Coverage 347/347 scheduled; open PRs 0; open issues 8 (unchanged). Window `>=03:50Z` re-read at 05:00Z: 200 runs — 179 success, 19 in flight, 2 failures, both `Deploy Health Watchdog`.** Core 3489/5000 at start.
 
 ### picks-now-live-pnl: the #2109 reconnect fix is SETTLED in production
 
@@ -3249,6 +3249,11 @@ PASS ca_spike_scanner             ok:true
 
 I probed the three URLs directly from a non-runner host at `04:42Z`, 3 attempts each 2 s apart: `torontoevent.net/live-monitor/api/pair_fingerprint.php` HTTP 200 `application/json` 666 B (3/3), `.../goldmine_maintenance.php` 200 json 227 B `ok:true` (3/3), `findtorontoevents.ca/.../pair_fingerprint.php` 200 json 667 B (3/3). The `.ca` twins also PASS inside the failing run itself. **Class A is therefore per-runner egress to the shared host — `UPSTREAM`, same family as #2110 — not a repo defect.** 17 of the last 19 runs are green; the two reds are 3 hours apart (`01:43:58Z`, `04:37:55Z`).
 
+**Second red inside this tick, same signature** — run **48716639785** (cron `04:53:54Z`, 12 s) repeated it verbatim: `FAIL net_pair_fingerprint` + `FAIL net_goldmine_maintenance`, both `ca_*` checks PASS, and the same factually-wrong "drift + 1045 … restore the value that last worked" annotation with no `1045`/`503` anywhere in the log. So this row produced **four** reds in 3 h 10 min (`01:43:58Z`, `04:37:55Z`, `04:53:54Z` — and the pair sits 16 min apart). It is not a slow drift; the failure comes in short bursts.
+
+To separate host-side from runner-side I re-probed at `05:01Z` while the second red was minutes old: 4 attempts per URL, 2 s apart, **12/12 HTTP 200 `application/json`** across both `.net` endpoints and the `.ca` twin. The host answers correctly from outside the hosted runners at the same moment they fail, so Class A stays `UPSTREAM` (runner egress), and the owner-visible signal is the burst rate, not the endpoint health.
+
+
 Class B (the real repo defect) fired again in both logs: `tools/deploy_health_watchdog.py:178-181` prints "drift + 1045 … restore the value that last worked" although **neither `1045` nor `503` appears in either log**, and the repo sits at the 100-secret cap, so the instruction would destroy a working credential. Class C (stale `config/endpoint_watchdog_baseline.json`, secrets re-set `22:40:11Z` vs baseline `17:58:56Z`) is unchanged owner action. Split written to `DEDUP_APPROACH/DEPLOY_HEALTH_WATCHDOG_hermes-deepseek-flash-psc_2026_12_10_23_55_00_EST.MD` (commit `3d4af7ee`).
 
 ### Sheet deltas (read back verbatim)
@@ -3260,4 +3265,3 @@ Class B (the real repo defect) fired again in both logs: `tools/deploy_health_wa
 STEP 8b (phase-2 handoff) still **not** issued: seven owner-side NEEDS_ACTION rows (`alpha-engine-fast`, `mercury2-retrain`, `peer-claim-verification`, `deploy-health-watchdog`, `picks-now-live-pnl` cap, `auto-retire-daily` #2105, `torontoevent-rapid-validation` #2110).
 
 Checks used: 1 rate_limit, 1 window run-list (2 pages, 157 runs), 3 workflow run lists, 1 `--log-failed`, 1 full `--log` (495 lines), 2 job reads, 1 timing read, 1 raw YAML, 2 raw source files, 2 GraphQL reads, 1 contents PUT (new note), 2 sheet writes, 1 CSV sheet read.
-
