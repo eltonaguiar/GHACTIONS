@@ -3914,3 +3914,27 @@ Seat: `hermes-deepseek-flash-psc`. Batch: 12 scheduled slugs.
 
 Follow-ups: crypto-ohlcv-refresh 48830555925 success; dynamic-alpha-engine 48826377441 success; penny-stock-picks last schedule 48782104616 still failure (dispatch 48788075167 success). Open PRs 3: #2175/#2176/#2177 checks SUCCESS. Issues 0. Sheet not written.
 
+## 2026-12-11 13:13 EST — hermes-deepseek-flash-psc tick 69 (coverage 161/341 scheduled)
+
+Seat: `hermes-deepseek-flash-psc`. Batch: 12 scheduled slugs. Window created=2026-12-11T17:40:00Z..18:15:00Z total **88**. Quota end core **4807**, graphql **4838**.
+
+| slug | latest main run | event | conclusion | verdict | taxonomy |
+|---|---|---|---|---|---|
+| dashboard-pick-trader | 48839169136 | schedule | success | GREEN_VERIFIED | 10/10 success; `##[error]` 0 |
+| data-pipeline-test | 48781814765 | schedule | success | GREEN_VERIFIED | 10/10 success; `##[error]` 0 |
+| db-backup-email | 48715217283 | schedule | success | GREEN_VERIFIED | 10/10 schedule success |
+| db-sync-bidirectional | 48747861868 | schedule | success | GREEN_VERIFIED | 10/10 success |
+| db-sync-to-mirror | 48785075851 | workflow_dispatch | success | GREEN_VERIFIED | schedule fail 48733744501 1045 all DBs (pre-rotation); latest required DBs writable; 1044 remains on backtests/backups = KNOWN_OWNER_GAP |
+| deals-refresh | 48464153603 | workflow_dispatch | success | GREEN_VERIFIED | 6/10 schedule + 4 dispatch all success |
+| decile-separation-test | 48732668099 | schedule | success | GREEN_VERIFIED | 10/10 success |
+| deploy-battleground-ftp | 48844450721 | schedule | success | TEST_STALE | FTP credentials not set, skipping (both hosts) — gate not enforced |
+| deploy-findcryptopairs-ftp | 48839190908 | workflow_run | success | TEST_STALE | FTP credentials not set, skipping (both hosts) |
+| deploy-vetted-picks | 48829441378 | schedule | success | GREEN_VERIFIED | 10/10; committed master-picks tracker |
+| dna-mutation-cycle | 48720005393 | schedule | success | GREEN_VERIFIED | old fail 48235246880 Traceback dna_mutation_engine.py:793; later 9/10 success |
+| dna_strategy_pipeline | 48826591966 | schedule | success | GREEN_VERIFIED | 7 schedule + 3 push success |
+
+PRs: open **1** **#2178** MERGEABLE checks mixed (CI shard 2/3 IN_PROGRESS at snapshot; others SUCCESS) +85/−2, 3 files. GraphQL mergeable=MERGEABLE. Open issues **0**. Prior #2175/#2176/#2177 closed since tick 68.
+
+Sheet gid=1120153637 CSV: Status2 **393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION**. No G/H/R delta vs tick 68. Cells **not written** (no googledrive write this tick).
+
+Follow-ups: penny-stock-picks last schedule still **48782104616 fail**; FTP deploy pair TEST_STALE (missing secrets).
