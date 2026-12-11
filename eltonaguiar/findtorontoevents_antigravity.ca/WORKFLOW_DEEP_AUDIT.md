@@ -3101,3 +3101,51 @@ Evidence restored by appending, not clobbering, and H re-asserted to `NEEDS_ACTI
 ### Triage state
 
 1 open PR (#2108, reviewed above, blocked on its own gate). 7 open issues (1843, 1917, 1931, 1966, 1984, 2090, 2107) — all previously triaged, none new. Quota after writes: core 3,55x / graphql 4,98x / search 30.
+
+
+---
+
+## Tick 45 — 2026-12-10 22:17–22:40 EST (seat `hermes-deepseek-flash-psc`)
+
+Window `created=03:00Z..03:25Z`: **20 runs, 17 success, 3 in flight, 0 failures**. Core 4,278 / graphql 4,974 at start.
+
+### PR #2108 merged — and the gate that blocked it was the correct one
+
+Merged **2026-12-11T03:08:07Z as `cd6e5d83`** (head `2b40077b`). The third commit is exactly what this seat's tick-44 review asked for: `.github/actionlint.yaml` exemptions scoped to the two writer workflows. Both actionlint checks green, `test (3.12)` green on `2b40077b`, post-merge push gates all green on `cd6e5d83`.
+
+Verified against **main content**, not the diff:
+- `picks-now-live-pnl.yml` and `model-picks-emission.yml` both declare `group: picks-now-live-pnl-writer`, `cancel-in-progress: false`, `queue: max`.
+- `tools/live_pnl_tracker.py` now has `_apply_updates()` — 25-row batches, 1205/1213 retry with backoff, re-raise on `2003` or last attempt, `innodb_lock_wait_timeout=60`.
+
+`model-picks-emission` row 263 → **PENDING_VALIDATION**. Closing condition: the next daily run (2026-12-12T01:26Z) overlapping the hourly writer logs no `(1205)` and shows more than one commit in `build()`.
+
+### New defect: the hourly writer dies at its own 15-minute cap, and reports `cancelled`
+
+Run **48699175598** (`picks-now-live-pnl`, created 02:34:22Z — 17 min after its `17 * * * *` slot) was killed at **02:49:28Z, 15m03s after job start**, inside step 10/11 `FTP deploy to production`.
+
+| step | span | result |
+|---|---|---|
+| 5 Refresh live PnL | 02:35:00 → 02:45:25 (**10m25s**) | success |
+| 6 Resolve matured picks | 02:45:25 → 02:48:57 (3m32s) | success |
+| 8/9 commit + push | 02:48:58 → 02:49:24 | success |
+| 10 FTP deploy to production | 02:49:24 → 02:49:26 | **cancelled** |
+
+`timeout-minutes: 15` is our own setting in the workflow, so this is a code defect, not platform behaviour. The DB write and the git commit land; the **production FTP deploy is the last step and therefore absorbs every overshoot**, and the run reads `cancelled` — invisible to `fail%`, to zero-job guards and to any check that keys on `failure`.
+
+Structural, not a flake: last 10 runs median **14.18 min**, max 15.12 min, and **5 of 10 finished within 48 s of the cap** (14.2, 14.3, 14.5, 14.8, 15.1). It is not a concurrency cancel: `cancel-in-progress: false`, no sibling run queued.
+
+Fix, in order: (1) move FTP deploy **before** commit/push, (2) raise the cap to 25–30 min, (3) cut the ~10-min quote loop. #2108's shared group removes the 1205 collision but gives this workflow no headroom — attempt 2 of the emitter spent 601 s in step 8 with zero contention.
+
+Filed as a comment on #2107: [issuecomment-7608602441](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/issues/2107#issuecomment-7608602441).
+
+### Sheet delta
+
+Read 460 rows, diffed G/H/R against `scratch/sheet_snapshot.json`: **2 changed, 0 new, 0 gone** — both were this seat's own tick-44 writes (`gha-log-archive`, `deploy-health-watchdog`), i.e. no peer activity since. Writes this tick (read back): `H263` → PENDING_VALIDATION, `R263` appended, `R317` replaced (its old note still said *"CANCELLED — investigate"* and carried a 2026-12-09 LastRun).
+
+### Triage state / Phase 2
+
+**0 open PRs.** 7 open issues — 1843, 1917, 1931, 1966, 1984, 2090, 2107 — all triaged; none new. Coverage stays **347/347 scheduled**.
+
+STEP 8b (phase-2 handoff) is **not** issued this tick: coverage is complete but six NEEDS_ACTION rows still await owner-side fixes (`alpha-engine-fast` OKX funding tier + pymysql, `mercury2-retrain` validation gate, `peer-claim-verification` stale claims file, `deploy-health-watchdog` hint + baseline, `picks-now-live-pnl` timeout, `auto-retire-daily` pending validation). Handing to phase 2 with those open would hide them.
+
+Checks used: 0 log downloads; all evidence from run/job metadata plus two `raw.githubusercontent.com` reads.
