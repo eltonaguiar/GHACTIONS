@@ -7,23 +7,23 @@
  "counts": {
   "scheduled": 341,
   "dispatch": 50,
-  "residue": 30,
-  "main": 43
+  "main": 43,
+  "residue": 30
  },
  "derived_from": "WORKFLOWS/*/meta.json",
  "event_types": {
-  "schedule": 345,
-  "workflow_dispatch": 57,
+  "schedule": 347,
+  "workflow_dispatch": 58,
   "pull_request": 24,
   "unknown": 15,
-  "push": 11,
+  "push": 12,
   "workflow_run": 4,
   "workflow_call": 3,
   "None": 1
  },
  "quadrants": {
   "Q4": 225,
-  "Q?": 131,
+  "Q?": 135,
   "Q2": 88,
   "Q3": 14,
   "None": 1,
@@ -33,13 +33,13 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "COST_DEFECT": 1,
-  "BY_DESIGN": 56,
   "GREEN_VERIFIED": 400,
-  "RED": 1,
-  "SILENT_FAILURE": 1,
+  "BY_DESIGN": 56,
+  "PROVISIONAL_GREEN": 4,
+  "COST_DEFECT": 1,
   "NEVER_RAN": 1,
-  "PROVISIONAL_GREEN": 4
+  "RED": 1,
+  "SILENT_FAILURE": 1
  },
  "workflows": [
   {
@@ -791,7 +791,7 @@
     "workflow_dispatch"
    ],
    "verdict": "RED",
-   "verdict_note": "market-data outage (Binance 451, coinmetrics 403, Bybit premiumIndex) \u2014 5 consecutive scheduled failures 2026-12-10; run 48660434363",
+   "verdict_note": "market-data outage (Binance 451, coinmetrics 403, Bybit premiumIndex) — 5 consecutive scheduled failures 2026-12-10; run 48660434363",
    "workflow_state": "active"
   },
   {
@@ -5365,6 +5365,33 @@
    "workflow_state": "active"
   },
   {
+   "category": "scheduled",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 1,
+   "event_type": "schedule",
+   "file": "deploy-health-watchdog.yml",
+   "last_completed_run": {
+    "id": 48723955036,
+    "conclusion": "success",
+    "at": "2026-12-11T05:52:36Z",
+    "branch": "main"
+   },
+   "path": ".github/workflows/deploy-health-watchdog.yml",
+   "priority": null,
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-11",
+   "shard": 0,
+   "slug": "deploy-health-watchdog",
+   "triggers": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48723955036 (schedule, main, success, 2026-12-11T05:52Z). Intermittent by design of its dependency: 3 of 15 runs failed on 2026-12-11 (01:43, 04:37, 04:53) at step 'Probe endpoints and secret timestamps' with '200 but body is not JSON', while TORONTOEVENT_DB_USER/PASS showed drift (rotated 2026-12-10T22:40Z vs baseline 17:58Z). Both probes returned JSON when checked at 06:15Z, so the live site is healthy again; the drift warning stays on every green run until the baseline is updated.",
+   "workflow_state": "active"
+  },
+  {
    "category": "dispatch",
    "claimed_by": null,
    "cost": {
@@ -8036,6 +8063,33 @@
   },
   {
    "category": "scheduled",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 1,
+   "event_type": "schedule",
+   "file": "gha-log-archive.yml",
+   "last_completed_run": {
+    "id": 48723849245,
+    "conclusion": "success",
+    "at": "2026-12-11T05:51:45Z",
+    "branch": "main"
+   },
+   "path": ".github/workflows/gha-log-archive.yml",
+   "priority": null,
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-11",
+   "shard": 0,
+   "slug": "gha-log-archive",
+   "triggers": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48723849245 (schedule, main, success, 2026-12-11T05:51Z); log-level review pending.",
+   "workflow_state": "active"
+  },
+  {
+   "category": "scheduled",
    "claimed_by": "hermes-deepseek-flash",
    "cost": {
     "minutes": 56.0,
@@ -9478,6 +9532,33 @@
    "workflow_state": "active"
   },
   {
+   "category": "dispatch",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "push",
+   "file": "literal-secret-ratchet.yml",
+   "last_completed_run": {
+    "id": 48719113012,
+    "conclusion": "success",
+    "at": "2026-12-11T05:14:03Z",
+    "branch": "main"
+   },
+   "path": ".github/workflows/literal-secret-ratchet.yml",
+   "priority": null,
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-11",
+   "shard": 0,
+   "slug": "literal-secret-ratchet",
+   "triggers": [
+    "push",
+    "workflow_dispatch"
+   ],
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48719113012 (push, main, success, 2026-12-11T05:14Z); log-level review pending.",
+   "workflow_state": "active"
+  },
+  {
    "category": "scheduled",
    "claimed_by": null,
    "cost": {
@@ -9516,7 +9597,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED: run 48665714676 \u2014 7/7 masked steps success, SM_ADMIN_KEY present (was empty: issue #2090), no 'Invalid admin key' on the learning path. Prior RED note retained: hourly reds at 16:46/17:46/18:48Z were #2090 + one 'Fetch live prices' curl 403; the learning step still only prints on its error path ('Learning:'/'Apply:'), so a silent no-op there would not fail the run \u2014 watch it, it is not covered by the step-outcome gate.",
+   "verdict_note": "GREEN_VERIFIED: run 48665714676 — 7/7 masked steps success, SM_ADMIN_KEY present (was empty: issue #2090), no 'Invalid admin key' on the learning path. Prior RED note retained: hourly reds at 16:46/17:46/18:48Z were #2090 + one 'Fetch live prices' curl 403; the learning step still only prints on its error path ('Learning:'/'Apply:'), so a silent no-op there would not fail the run — watch it, it is not covered by the step-outcome gate.",
    "workflow_state": "active"
   },
   {
@@ -11955,6 +12036,32 @@
    "verdict": "BY_DESIGN",
    "verdict_note": "Dark workflow: present in /actions/workflows with this state, but no YAML on main - it lives on a side branch or was deleted from the default branch while remaining registered. Added 2026-12-09 so the corpus counts reconcile with the live API (which listed 434 workflows against 421 corpus rows).",
    "workflow_state": "disabled_manually"
+  },
+  {
+   "category": "dispatch",
+   "claimed_by": null,
+   "cost": null,
+   "crons": 0,
+   "event_type": "workflow_dispatch",
+   "file": "ops-db-egress-probe.yml",
+   "last_completed_run": {
+    "id": 48668798620,
+    "conclusion": "success",
+    "at": "2026-12-10T23:04:33Z",
+    "branch": "main"
+   },
+   "path": ".github/workflows/ops-db-egress-probe.yml",
+   "priority": null,
+   "priority_quadrant": "Q?",
+   "reviewed_at": "2026-12-11",
+   "shard": 0,
+   "slug": "ops-db-egress-probe",
+   "triggers": [
+    "workflow_dispatch"
+   ],
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48668798620 (workflow_dispatch, main, success, 2026-12-10T23:04Z); dispatch-only probe, log-level review pending.",
+   "workflow_state": "active"
   },
   {
    "category": "dispatch",
@@ -19089,113 +19196,6 @@
    ],
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "Promoted from PROVISIONAL_GREEN: scheduled run 09:32Z logs \"self-test OK: zero-job failure flagged, ordinary failure not, cap honoured\" and \"clean: true\" - the guard itself ran and asserted its own semantics. | 2026-12-10 promoted from GREEN_VERIFIED on run 48525970428: completed success 10:31:58Z. The guard uploads its finding as an artifact and the action reports the upload: \"Artifact zero-job-runs has been successfully uploaded! Final size is 203 bytes. Artifact ID is 16394981400.\" A zero-job sweep that produces a 203-byte artifact is a sweep that found nothing to report, and the upload proves it ran.",
-   "workflow_state": "active"
-  },
-  {
-   "category": "scheduled",
-   "claimed_by": null,
-   "cost": null,
-   "crons": 1,
-   "event_type": "schedule",
-   "file": "deploy-health-watchdog.yml",
-   "last_completed_run": {
-    "id": 48723955036,
-    "conclusion": "success",
-    "at": "2026-12-11T05:52:36Z",
-    "branch": "main"
-   },
-   "path": ".github/workflows/deploy-health-watchdog.yml",
-   "priority": null,
-   "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-11",
-   "shard": 0,
-   "slug": "deploy-health-watchdog",
-   "triggers": [
-    "schedule",
-    "workflow_dispatch"
-   ],
-   "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48723955036 (schedule, main, success, 2026-12-11T05:52Z). Intermittent by design of its dependency: 3 of 15 runs failed on 2026-12-11 (01:43, 04:37, 04:53) at step 'Probe endpoints and secret timestamps' with '200 but body is not JSON', while TORONTOEVENT_DB_USER/PASS showed drift (rotated 2026-12-10T22:40Z vs baseline 17:58Z). Both probes returned JSON when checked at 06:15Z, so the live site is healthy again; the drift warning stays on every green run until the baseline is updated.",
-   "workflow_state": "active"
-  },
-  {
-   "category": "scheduled",
-   "claimed_by": null,
-   "cost": null,
-   "crons": 1,
-   "event_type": "schedule",
-   "file": "gha-log-archive.yml",
-   "last_completed_run": {
-    "id": 48723849245,
-    "conclusion": "success",
-    "at": "2026-12-11T05:51:45Z",
-    "branch": "main"
-   },
-   "path": ".github/workflows/gha-log-archive.yml",
-   "priority": null,
-   "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-11",
-   "shard": 0,
-   "slug": "gha-log-archive",
-   "triggers": [
-    "schedule",
-    "workflow_dispatch"
-   ],
-   "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48723849245 (schedule, main, success, 2026-12-11T05:51Z); log-level review pending.",
-   "workflow_state": "active"
-  },
-  {
-   "category": "dispatch",
-   "claimed_by": null,
-   "cost": null,
-   "crons": 0,
-   "event_type": "push",
-   "file": "literal-secret-ratchet.yml",
-   "last_completed_run": {
-    "id": 48719113012,
-    "conclusion": "success",
-    "at": "2026-12-11T05:14:03Z",
-    "branch": "main"
-   },
-   "path": ".github/workflows/literal-secret-ratchet.yml",
-   "priority": null,
-   "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-11",
-   "shard": 0,
-   "slug": "literal-secret-ratchet",
-   "triggers": [
-    "push",
-    "workflow_dispatch"
-   ],
-   "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48719113012 (push, main, success, 2026-12-11T05:14Z); log-level review pending.",
-   "workflow_state": "active"
-  },
-  {
-   "category": "dispatch",
-   "claimed_by": null,
-   "cost": null,
-   "crons": 0,
-   "event_type": "workflow_dispatch",
-   "file": "ops-db-egress-probe.yml",
-   "last_completed_run": {
-    "id": 48668798620,
-    "conclusion": "success",
-    "at": "2026-12-10T23:04:33Z",
-    "branch": "main"
-   },
-   "path": ".github/workflows/ops-db-egress-probe.yml",
-   "priority": null,
-   "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-11",
-   "shard": 0,
-   "slug": "ops-db-egress-probe",
-   "triggers": [
-    "workflow_dispatch"
-   ],
-   "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48668798620 (workflow_dispatch, main, success, 2026-12-10T23:04Z); dispatch-only probe, log-level review pending.",
    "workflow_state": "active"
   }
  ]
