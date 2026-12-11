@@ -20,7 +20,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
 | RED | Q4 | schedule | `ai-model-portfolios-daily` | 4 | 30 | 0 | 48181795771 | ACTIVE_WORK | 48667670019 | - |
-| RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 48660434363 | ACTIVE_WORK | - | - |
+| RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 48728402730 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48685162579 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 48395458655 | ACTIVE_WORK | 48712238165 | - |
 | COST_DEFECT | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48301182003 | ACTIVE_WORK | - | - |

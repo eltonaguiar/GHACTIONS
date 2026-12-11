@@ -33,13 +33,13 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 400,
+  "GREEN_VERIFIED": 398,
   "BY_DESIGN": 56,
   "PROVISIONAL_GREEN": 4,
+  "RED": 2,
+  "SILENT_FAILURE": 2,
   "COST_DEFECT": 1,
-  "NEVER_RAN": 1,
-  "RED": 1,
-  "SILENT_FAILURE": 1
+  "NEVER_RAN": 1
  },
  "workflows": [
   {
@@ -466,15 +466,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "shard": 4,
    "slug": "ai-model-portfolios-daily",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "RED",
+   "verdict_note": "schedule run 48667670019 FAILED (2026-12-10T22:57Z). MySQL 2013 'Lost connection during query' raised in run_daily.py log_event (line 584 -> 504 db.execute -> 155), then main()'s handler called db.rollback() on the dead connection (line 690 -> 171) and raised pymysql InterfaceError (0,''), which replaces the real cause; ##[error]Process completed with exit code 1. The newest run for this workflow ",
    "workflow_state": "active"
   },
   {
@@ -552,7 +552,7 @@
     ]
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "shard": 0,
    "slug": "ai-tournament-price-tracker",
    "triggers": [
@@ -560,7 +560,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "3771 open picks re-priced, 392 resolved (207 wins, 52.8% WR), leaderboard rebuilt (34 ranked / 12 building), pushed f7fecb33b. Data gap measured in the same log: 799 '[SKIP] <SYM> - price fetch failed all sources' events across 32 distinct symbols including BTCUSDT, ETHUSDT and BNBUSDT -- those picks silently keep their old marks for the run.",
    "workflow_state": "active"
   },
   {
@@ -699,7 +699,7 @@
     ]
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "shard": 7,
    "slug": "alpha-engine-daily-picks",
    "triggers": [
@@ -707,7 +707,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "19 picks generated, report written to alpha_engine/output, picks deployed to the live URL findstocks/alpha/latest_picks.json (deploy step printed the target and exited 0). Real side effect on a published surface.",
    "workflow_state": "active"
   },
   {
@@ -741,7 +741,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "shard": 4,
    "slug": "alpha-engine-etf",
    "triggers": [
@@ -749,7 +749,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "12 ETF picks written, 2 decay-short picks, committed aad4c21f and pushed on attempt 2 after a 'cannot lock ref' rejection on attempt 1. Sector emitter skipped by its own VIX>25 gate, which is the workflow working, not a failure.",
    "workflow_state": "active"
   },
   {
@@ -766,10 +766,10 @@
    "event_type": "schedule",
    "file": "alpha-engine-fast.yml",
    "last_completed_run": {
-    "at": "2026-12-10T22:15:34Z",
+    "at": "2026-12-11T06:27:00Z",
     "branch": "main",
     "conclusion": "failure",
-    "id": 48660434363
+    "id": 48728402730
    },
    "path": ".github/workflows/alpha-engine-fast.yml",
    "priority": {
@@ -783,7 +783,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-11",
    "shard": 3,
    "slug": "alpha-engine-fast",
    "triggers": [
@@ -791,7 +791,7 @@
     "workflow_dispatch"
    ],
    "verdict": "RED",
-   "verdict_note": "market-data outage (Binance 451, coinmetrics 403, Bybit premiumIndex) — 5 consecutive scheduled failures 2026-12-10; run 48660434363",
+   "verdict_note": "market-data outage (Binance fapi geo-blocked, Bybit premiumIndex failed) — 10 consecutive scheduled failures 2026-12-10T12:24Z..2026-12-11T06:27Z; latest run 48728402730. No reachable premiumIndex provider on the US runner fleet; needs a geo-neutral source.",
    "workflow_state": "active"
   },
   {
@@ -875,7 +875,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "shard": 6,
    "slug": "alpha-equity-breakout",
    "triggers": [
@@ -883,7 +883,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "scanned 32 symbols in dry_run=False and produced 0 qualifying picks; 'No new picks to commit' is the commit step correctly finding nothing. Zero here is a scan result, not a skipped evaluation (contrast auto-retire-daily, which evaluates 0 strategies).",
    "workflow_state": "active"
   },
   {
@@ -917,7 +917,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-11",
    "shard": 3,
    "slug": "alpha-gainer-capture",
    "triggers": [
@@ -925,7 +925,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48620176569 (2026-12-10T18:46Z): one pick STRKUSDT @ 0.04461 (TP 0.0499632 / SL 0.0419334), commit d7cab26 '2 files changed, 151 insertions(+), 95 deletions(-)', 'Pushed successfully on attempt 1'.",
+   "verdict_note": "3 picks (momentum-portfolio only; the other two strategies returned 0), state + picks committed b71a378 and pushed on attempt 1.",
    "workflow_state": "active"
   },
   {
@@ -959,7 +959,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "shard": 4,
    "slug": "alpha-quant-stack",
    "triggers": [
@@ -967,7 +967,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict_note": "was VACUOUS_NOOP: scan mode imported the registry, printed three names and exited -- 48 runs/day, 60/60 green, median 64 s (~51 runner-minutes/day, zero output). The strategies are executed by alpha_engine/scanner.py in dynamic-alpha-engine.yml. Fixed in PR #2114 (squash b9956455): scan mode now asserts registry contents, callability and both scanner.py merge lines, cron dropped to '17 6 * * *'. V",
    "workflow_state": "active"
   },
   {
@@ -1037,15 +1037,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "shard": 3,
    "slug": "alpha-trend-catcher",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "computed one live signal (SELL AVAX-USD) and then ended at 'Post job cleanup' -- no save line, no commit, no artifact. The workflow commits only in backtest mode, so every scheduled run produces output that is discarded while the badge stays green.",
    "workflow_state": "active"
   },
   {

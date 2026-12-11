@@ -42,3 +42,15 @@ i.e. the repo's own failover module classifies Bybit as geo-blocked from GitHub'
 premiumIndex check currently has **no reachable provider on the runner fleet** — the fix needs a
 geo-neutral source (e.g. a keyed aggregator or the self-hosted gx10 runner), not another Binance/Bybit
 retry. Next run must show >0 picks and `MySQL rows > 0`.
+
+## Re-verify 2026-12-11 09:30Z (fleet review routine)
+
+Ran `gh run list -R eltonaguiar/findtorontoevents_antigravity.ca --workflow alpha-engine-fast.yml`
+against live main. The streak has extended: **10 consecutive scheduled failures** from
+`2026-12-10T12:24Z` (last success, run `48545234170`) through `2026-12-11T06:27Z` (run
+`48728402730`), with run `48744024028` (08:20Z) still in progress and queued ~69 min before
+starting. Verdict stays RED; mechanism unchanged — `##[error]Market-data outage: premiumIndex
+(Binance fapi + Bybit) -- failing the run instead of masking it`, plus `[CryptoCompare] 401`,
+`[KuCoin] float() NoneType`. Owner action: supply a geo-neutral premiumIndex source or route
+the job to the self-hosted gx10 runner; retrying Binance/Bybit from US hosted runners cannot
+recover. Next run must show >0 picks and `MySQL rows > 0`.
