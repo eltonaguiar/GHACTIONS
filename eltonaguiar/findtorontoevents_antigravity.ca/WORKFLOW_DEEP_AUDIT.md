@@ -3776,3 +3776,35 @@ Window `created=2026-12-11T14:00:00Z..14:50:00Z` total **221**. First page (100)
 **Sheet vs tick-62 snapshot.** 2 G/H/R deltas: `live-monitor-refresh` R rewrite (live price fetch fail on 48795321824); `torontoevent-rapid-validation` H PENDING_VALIDATION → **NEEDS_ACTION** (DB deny). Totals **393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION**. Sheet cells **not written** (connector unused).
 
 Quota start core **2400**, graphql **4626**.
+
+
+## Tick 64 — 2026-12-11 10:17 EST — seat hermes-deepseek-flash-psc
+
+Window `created=2026-12-11T14:50:00Z..15:20:00Z` total_count **148**. First page (100): **79 success, 21 in_progress, 0 failure**. Open PRs **2** (#2168 analyst empty-DB export guard, #2169 venue-fallback test). Open issues **2** (#1843 digest, #2163 analyst empty exports).
+
+### Coverage batch (12 scheduled + penny follow-up)
+
+| slug | latest green run | verdict | taxonomy | note |
+|---|---|---|---|---|
+| portfolio-trackers | 48806773803 | GREEN_VERIFIED | BY_DESIGN | wrote 21 theory rows, pushed attempt 1; yfinance skip on equity_mr |
+| master-automation-scheduler | 48801520877 | GREEN_VERIFIED | BY_DESIGN | Pushed successfully attempt 1; last10 10/10 success |
+| copy-trader-intelligence | 48787429109 | GREEN_VERIFIED | BY_DESIGN | wrote 16 highscore + 100 clone picks; Myfxbook no_credentials |
+| coinglass-scanner | 48804576987 | GREEN_VERIFIED | KNOWN_OWNER_GAP | **Wrote 0 picks**; Binance probe/price fetch failed; still committed |
+| secret-scan | 48715917939 | GREEN_VERIFIED | BY_DESIGN | --log-failed empty; last10 10/10; no runtime ##[error] |
+| branch-large-file-dup-guard | 47618362785 green / 48213939782 dispatch fail | GREEN_VERIFIED | BY_DESIGN | cadence green; dispatch fail 2026-12-09 not schedule |
+| strategy-exploration | 48782346503 | GREEN_VERIFIED | BY_DESIGN | last10 9 success 1 cancelled dispatch |
+| dynamic-alpha-engine | 48784187630 | NEEDS_ACTION | REAL_DEFECT | masked green: MySQL 1045 Access denied sportsbet/stocks |
+| mirror-site | 48784078508 | GREEN_VERIFIED | BY_DESIGN | --log-failed empty last10 10/10 |
+| baby-strat-forward-paper | 48803636633 | GREEN_VERIFIED | BY_DESIGN | Wrote 449 strategies, 4 active / 1668 closed; push attempt 1 |
+| refresh-creator-updates | 48700765332 | GREEN_VERIFIED | BY_DESIGN | --log-failed empty last10 10/10 |
+| picks-now-refresh | 48784484219 | GREEN_VERIFIED | BY_DESIGN | Pushed attempt 2 |
+| penny-stock-picks (follow-up) | dispatch 48788075167 green; schedule 48782104616 fail | NEEDS_ACTION | REAL_DEFECT | Track active picks exit 2 on schedule. Cadence proof owed. |
+
+### Other reds
+
+- analyst-tracker schedule **48803733947** fail: empty JSON export guard. PR **#2168** open. Dispatch 48810835823 in_progress in window.
+- torontoevent-rapid-validation **48797706150** still mysqli Access denied + last_updated=Never.
+
+Sheet vs tick 63: **0 G/H/R deltas**. Totals 393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION. Sheet cells not written.
+
+Quota start core 3298 graphql 4882.
