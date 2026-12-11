@@ -4044,3 +4044,27 @@ Coverage batch:
 
 Sheet: Status2 snapshot unchanged vs tick 72 (393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION). No G/H/R writes this tick (owed: hoffman-tracker + hierarchical-bayes NEEDS_ACTION notes).
 
+
+
+## 2026-12-11 16:21 EST — tick 74 seat hermes-deepseek-flash-psc (coverage 221/341 scheduled)
+
+Batch 12 scheduled slugs, all `branch=main` latest runs. REST core start 3605 → 3510.
+
+| slug | run_id | hist/10 | verdict | taxonomy | evidence |
+|---|---|---|---|---|---|
+| ml-forward-test | 48874137181 | 10 success | SILENT_FAILURE | TEST_STALE | `Found 0 model files` then `Too few models (0). Skipping forward test.` — named 1745-model job never runs |
+| ml-staleness-watchdog | 48794540617 | 10 success | GREEN_VERIFIED | BY_DESIGN | `fresh=10 stale=0 missing=2`; artifact `ml-staleness-report` 634 B id 16526899356 |
+| ml-strategy-reviver | 48866778490 | 10 success | REAL_DEFECT | MASKED | `[ML REVIVER] DISABLED … No picks emitted` then `Merged 8 reviver picks into active_picks.json` (stale git-add -f) |
+| momentum-catcher | 48877631177 | 10 success | GREEN_VERIFIED | BY_DESIGN | 798 pairs / 47 pumping / 9 picks; `Pushed successfully on attempt 1` |
+| momentum-scanner | 48871979655 | 10 success | GREEN_VERIFIED | BY_DESIGN | `TOTAL: 0 momentum picks from 6 new symbols`; still pushed tracked artifacts |
+| momentum-tracker | 48874041644 | 10 success | GREEN_VERIFIED | BY_DESIGN | Saved 2 momentum picks; `Pushed successfully on attempt 1` |
+| multi-asset-scanner | 48877837357 | 10 success | GREEN_VERIFIED | BY_DESIGN | Bridge summary (alpha 7 / CTA 4 / forex 6 …); `Pushed successfully on attempt 1` (`::error::` only in echoed fail-loud script) |
+| mutation-lab | 48849978695 | 9s/1f | GREEN_VERIFIED | BY_DESIGN | Latest success; `Pushed successfully on attempt 1` |
+| mutation-lifecycle-runner | 48720231300 | 10 success | GREEN_VERIFIED | BY_DESIGN | `promote=0 kill=0 stale_expire=3321 hold=736` |
+| mysql-stale-picks-resolver | 48714300363 | 10 success | SILENT_FAILURE | KNOWN_OWNER_GAP | win=135 loss=194 errors=0 **`dry_run: True`** — no DB writes |
+| mysql-trading-sync | 48874392608 | 10 success | GREEN_VERIFIED | BY_DESIGN | `Sync complete: 4054 upserted, 7075 dedup skipped, 0 errors`; 2 rows updated / 1 rule |
+| non-crypto-ab-test | 48856919584 | 10 success | GREEN_VERIFIED | BY_DESIGN | Report saved; `Pushed successfully on attempt 1` |
+
+PRs: **#2192** (docs purge proposal 497 heads, +682/0, 4 files, mergeable UNKNOWN) replaced #2189. Issues: **#2190** digest unchanged (QA Market Validation 48866203359 red; Refresh Top Movies 48851157340 dispatch 422 disabled WF 283086398).
+
+Sheet: Status2 unchanged vs tick 73 (no G/H/R writes this tick). Owed notes: ml-forward-test skip-0-models; ml-strategy-reviver DISABLED-merge; mysql-stale dry_run; plus prior hoffman + bayes.
