@@ -1,0 +1,101 @@
+{
+  "schema": "gha-live-state/v1",
+  "generated_at": "2026-12-11T14:25:00Z",
+  "generated_by": "freebuff (buffy)",
+  "scope": "the four repos put in scope by eltonaguiar on 2026-12-11",
+  "measured_from": "gh api runs?per_page=40-100 per repo, plus gh pr/issue list, at 14:10-14:25Z",
+  "repos": {
+    "eltonaguiar/findtorontoevents_antigravity.ca": {
+      "open_prs": 0,
+      "open_issues": [2116, 1966, 1843],
+      "merged_this_session": [2153, 2154, 2155, 2156, 2157, 2158],
+      "merged_earlier_this_session": [2133, 2129, 2134, 2135, 2137, 2138, 2139, 2140, 2143, 2144, 2145, 2147, 2148, 2149, 2150, 2151],
+      "red_workflows": [
+        {
+          "workflow": "torontoevent-rapid-validation",
+          "sheet_row_mirror": 437,
+          "run_id": 48797706150,
+          "created_at": "2026-12-11T14:00:21Z",
+          "conclusion": "failure",
+          "first_failure_seen": "2026-12-09T08:59:10Z",
+          "last_success_seen": "2026-12-07T06:46:16Z",
+          "failure_domain": "server-side PHP on torontoevent.net",
+          "root_cause_line": "Uncaught mysqli_sql_exception: Access denied for user '***'@'132.148.176.163' (using password: YES) in /home/od9pbhr321dt/public_html/rapid_validation/api/run_validation.php:66",
+          "secondary_line": "the engine has never recorded an update (last_updated=Never)",
+          "not_the_cause": "the 12:43:36Z rotation of TORONTOEVENT_DB_USER/PASS in GitHub secrets - the workflow was already red on 2026-12-09, two days earlier",
+          "fixable_from_here": false,
+          "owner_action": "grant remote MySQL access for 132.148.176.163 to ejaguiar1_events, or write the correct db_config.php on the host"
+        }
+      ],
+      "green_after_merge": [
+        {"workflow": "CI Tests", "note": "test (3.12) passed in 10m0s on PR #2153 and again at 14:01Z on main"},
+        {"workflow": "Conflict Marker Check", "conclusion": "success", "at": "2026-12-11T14:01Z"},
+        {"workflow": "F821 undefined names", "conclusion": "success", "at": "2026-12-11T14:01Z"},
+        {"workflow": "Workflow lint (actionlint)", "conclusion": "success", "at": "2026-12-11T14:01Z"},
+        {"workflow": "No stale DB passwords", "conclusion": "success", "at": "2026-12-11T14:01Z"},
+        {"workflow": "Literal Secret Ratchet", "conclusion": "success", "at": "2026-12-11T14:01Z"},
+        {"workflow": "Fix Survival", "conclusion": "success", "at": "2026-12-11T14:01Z"},
+        {"workflow": "panel-filename-guard", "conclusion": "success", "at": "2026-12-11T14:01Z"},
+        {"workflow": "Workflow PYTHONPATH Guard", "conclusion": "success", "at": "2026-12-11T14:01Z"},
+        {"workflow": "Deploy Health Watchdog", "conclusion": "success", "at": "2026-12-11T13:52Z", "note": "same run id 48796332558 first read as failure, then resolved success - the non-JSON 200 bodies on torontoevent.net are transient, all three endpoints parse now"},
+        {"workflow": "Live Trading Monitor Auto Refresh", "conclusion": "success", "at": "2026-12-11T13:46Z", "note": "its 13:46 failure was a 45s curl timeout on live_prices.php; the same URL answers 200 with valid JSON in 0.10s"}
+      ],
+      "cancelled_burst": {
+        "at": "2026-12-11T14:00-14:01Z",
+        "count": 17,
+        "cause": "three merges plus scheduled data commits landed in the same minute; concurrency groups cancelled the superseded runs",
+        "is_a_defect": false
+      }
+    },
+    "eltonaguiar/antigravity_review_Nov192026": {
+      "open_prs": 0,
+      "open_issues": [51],
+      "merged_this_session": [60],
+      "red_workflows": [
+        {
+          "workflow": "hardening gates",
+          "run_id": 48794044783,
+          "conclusion": "failure",
+          "count_recent": 17,
+          "failing_test": "tests/test_t4_convention_split.py::test_no_daily_bar_engine_fills_on_its_own_bar",
+          "assertion": "within_25bps_pct 29.51 >= 80.0",
+          "measured": {"rows_scored": 67317, "within_25bps": 19866, "within_25bps_pct": 29.51, "threshold_pct": 80.0},
+          "failure_domain": "quant research result, not a code defect",
+          "fixable_from_here": false,
+          "owner_action": "decide whether T4 is a gate to meet or a metric to publish beside the gate"
+        }
+      ],
+      "green": [
+        {"workflow": "refresh data sources", "conclusion": "success", "at": "2026-12-11T13:55Z", "note": "state.json freshness gate closed; the producer cron 70845c1c7096 refreshed docs/state.json at 13:36Z (commit c872aa5b) after being resumed"},
+        {"workflow": "Deploy GitHub Pages", "conclusion": "success", "at": "2026-12-11T14:01Z"}
+      ]
+    },
+    "eltonaguiar/bestiejob": {
+      "open_prs": 0,
+      "open_issues": [],
+      "merged_this_session": [65],
+      "red_workflows": [],
+      "green": [
+        {"workflow": "board invariants", "conclusion": "success", "at": "2026-12-11T14:00Z", "note": "errors 7 -> 0 after PR #65 removed six vendor-sales rows and re-dated the clock-stamped Workday row"},
+        {"workflow": "README job-row guard", "conclusion": "success", "at": "2026-12-11T13:54Z"}
+      ],
+      "stale_red_on_abandoned_branches": [
+        {"workflow": "Inbox submission guard", "branch": "fix/inbox-guard-vendor-sales", "at": "2026-12-10T22:28Z"},
+        {"workflow": "README job-row guard", "branch": "fix/purge-vendor-sales-rows", "at": "2026-12-10T22:04Z"}
+      ]
+    },
+    "eltonaguiar/agent_folderframework": {
+      "open_prs": 0,
+      "open_issues": [],
+      "red_workflows": [],
+      "green": [{"workflow": "COMS acceptance", "conclusion": "success", "at": "2026-12-11T13:59-14:03Z", "note": "every red run of this workflow is on a 2026-11-20 or 2026-12-05 branch, never on main"}]
+    }
+  },
+  "summary": {
+    "open_prs_total": 0,
+    "open_issues_total": 4,
+    "genuinely_red_workflows": 2,
+    "of_which_owner_blocked": 2,
+    "network_or_timing_flakes_seen_and_resolved": 2
+  }
+}
