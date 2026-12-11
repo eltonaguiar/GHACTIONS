@@ -1,6 +1,9 @@
+> **Superseded 2026-12-11.** Kept as history. The current verdict is `GREEN_VERIFIED`, established on
+> run `48643622286` (2026-12-10T20:45:37Z) in `2026-12-11-recovered-green.md`.
+
 # worldclass-pipeline - evidence review 2026-12-09
 
-**Verdict: SILENT_FAILURE**  
+**Historical verdict (superseded): SILENT_FAILURE**  
 **confidence HIGH** - run concluded success but the log contains module_not_found x7, missing_file x8, http_401_403 x42, rate_limited x2, traceback x14
 
 ## Run under review

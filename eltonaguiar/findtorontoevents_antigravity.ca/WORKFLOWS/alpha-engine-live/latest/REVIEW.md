@@ -36,3 +36,48 @@ silent degradation for a permanently red scheduled run without making it fixable
 
 **Next run must show:** either the two lines disappear (grants/endpoint fixed) or they are replaced by a
 single explicit `::error` that names the module — the current state (green + empty output) is the defect.
+
+---
+
+## Re-check 2026-12-11 03:15Z — the old two defects are gone; two different ones remain
+
+Run `48685162579` (schedule 2026-12-11T00:50:58Z, conclusion `success`, 36 min) — verdict stays
+`SILENT_FAILURE`, but the evidence has moved:
+
+**Fixed since the 2026-12-10 review**
+
+- `[pm_sync] HTTP Error 406` — **gone** (PR #1918 gzip fix is in this run).
+- `sports_edge_finder` `1045 Access denied` — **gone**. The module now connects and reports the real
+  problem instead of an empty dict:
+
+```
+00:54:33 [alpha_engine.sports_edge_finder] Scanning {} for +EV edges (min_ev={})...
+00:54:34 [alpha_engine.sports_edge_finder] No odds rows from DB for {} in the next 48h;
+         lm_sports_odds has 54965 rows, newest commence_time 2026-09-07 04:00:00 (95 days old)
+         - a stale table looks ...
+```
+
+So the DB grant is effective and the remaining sports-edge defect is **data staleness** — the odds
+table has not been written for 95 days. The log's own format bug (`{}` placeholders never filled) is
+cosmetic.
+
+**Still failing, and still swallowed (new evidence)**
+
+```
+00:59:27 ##[error]pm_momentum emitted 0 rows because upstream fetch/parse FAILED (20 error(s)):
+         HTTP 410 fetching https://clob.polymarket.com/prices-history?market=42558905...
+01:01:05 ERROR: .../audit_trail/data/dashboard_payload.json not found
+01:01:07 [ERROR] No payload data found. Exiting.
+```
+
+- `pm_momentum` emits **0 rows** on 20 × HTTP 410 from Polymarket's prices-history endpoint (the
+  endpoint has retired that shape; #1918 fixed Gamma, not this one).
+- The dashboard payload step exits because the gitignored live file is absent in the checkout — the
+  step is dead in CI by construction.
+
+The decisive detail: the `##[error]` annotation at 00:59:27 did **not** fail the step — the run
+concluded `success`. An error is emitted and then masked, which is the definition of this verdict.
+
+**Next run must show:** either `pm_momentum` rows > 0 (endpoint migrated) and a real payload path, or
+one non-masked failure naming the module. A green run with 0 rows remains the defect.
+

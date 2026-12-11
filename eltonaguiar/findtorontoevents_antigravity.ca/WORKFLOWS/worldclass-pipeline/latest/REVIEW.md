@@ -1,40 +1,17 @@
-# World-Class Algorithm Pipeline — SILENT_FAILURE, with two of its modules now fixed
+# World-Class Algorithm Pipeline — GREEN_VERIFIED
 
-**Review:** 2026-12-10 07:45Z (Mercury-3)
+**Review:** 2026-12-11 03:15Z (`hermes-deepseek-flash`) · run `48643622286` (2026-12-10T20:45:37Z, success)
 
-Scheduled run **48401342749** (2026-12-09T20:45Z) concluded **success**. The runtime output — its own
-module timestamps, not the echoed script — contains five distinct failures.
+Supersedes the 2026-12-10 SILENT_FAILURE review. That review's five defects were all absent from this
+run's own 3,810 log lines:
 
-## Fixed since that run (12-10)
+- zero `1045` / `Access denied for user` (was twice) — DB grant effective from this runner IP
+- zero `[fred_macro] ERROR ... 400 Client Error` (was five series) — FRED key accepted
+- zero `ingest_regime: Missing market data`; both posts returned `ok: True`
+- `portfolio_optimizer` completed on 251 days × 12 tickers (`risk_parity` selected)
+- `transfer_entropy` and `regime_detector` posted successfully; no `'Adj Close'` / `VIX fetch failed`
 
-| module | error in that run | fixed by |
-|---|---|---|
-| `portfolio_optimizer` | `ERROR: Cannot fetch historical returns` | #1903 — `Adj Close` removed by yfinance ≥ 0.2.51 |
-| `transfer_entropy` | `ERROR: Data fetch failed: 'Adj Close'` | #1903 + #1905 (business-day calendar) |
-| `regime_detector` | `WARNING: VIX fetch failed: float() argument must be … not 'Series'` (and the same for the yield curve) | #1921 — `_close_series()` unwraps yfinance's MultiIndex columns |
+One warning remains and is cosmetic: a caller still posts a flat `ingest_regime` payload and `utils`
+wraps it. Full evidence: `reviews/2026-12-11-recovered-green.md`.
 
-## Still failing (all environmental / credential — no code path fixes them)
-
-```
-[utils] ERROR: POST ingest_regime: Error — Missing market data
-mysql.connector.errors.ProgrammingError: 1045 (28000): Access denied for user
-  'ejaguiar1_stocks'@'172.190.109.211' (using password: YES)        (twice, with tracebacks)
-[fred_macro] ERROR: FRED fetch failed for T10Y2Y / UNRATE / VIXCLS / FEDFUNDS / DGS10:
-  400 Client Error: Bad Request
-```
-
-- **MySQL 1045** — host-scoped grant vs rotating runner IPs (this run: `172.190.109.211`); see #1917.
-- **FRED 400** — `scripts/fred_macro.py` sends `api_key` from `FRED_API_KEY` and, when the key is
-  absent, logs `FRED_API_KEY not set — skipping <series>` instead. A 400 therefore means the key is
-  present but **rejected** (expired/invalid) — rotate the secret.
-- **`ingest_regime: Missing market data`** — the payload the API expects is empty, which is consistent
-  with the macro/regime inputs above being unavailable.
-
-## Verdict
-
-`SILENT_FAILURE` stands: the pipeline reports success while its macro/regime DB writes and its FRED
-overlay are dead. The two code-side defects are fixed; what remains needs the DB grant (#1917) and a
-valid FRED key.
-
-**Next run must show:** the three fixed modules silent, and either the 1045/FRED lines gone or replaced by
-one explicit `::error` naming the missing credential.
+**Next run must show:** the same — no 1045 and no FRED 400 in the runtime output.

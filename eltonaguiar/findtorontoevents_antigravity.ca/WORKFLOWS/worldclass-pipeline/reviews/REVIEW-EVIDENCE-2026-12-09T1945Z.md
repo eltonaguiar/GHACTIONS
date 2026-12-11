@@ -1,7 +1,10 @@
+> **Superseded 2026-12-11.** Kept as history. The current verdict is `GREEN_VERIFIED`, established on
+> run `48643622286` (2026-12-10T20:45:37Z) in `2026-12-11-recovered-green.md`.
+
 # worldclass-pipeline — SILENT_FAILURE (a correction to my own correction)
 
 **Run:** 48157445404 (2026-12-08T20:45Z, `schedule` `45 20 * * 1-5` on `main`, conclusion: success)
-**Verdict:** SILENT_FAILURE — I first promoted this to GREEN_VERIFIED on the strength of a successful
+**Historical verdict (superseded):** SILENT_FAILURE — I first promoted this to GREEN_VERIFIED on the strength of a successful
 API write, then found an ERROR line that the same run masked.
 
 ## Real work, real external side effect

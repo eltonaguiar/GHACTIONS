@@ -25,3 +25,20 @@ Supporting lines from the same run (same provider class, not the fatal one):
 **Two providers are hard-blocked for GitHub runner IPs:** Binance spot/fapi (`HTTP 451`, geo-block) and Coinmetrics community (`403`), plus `401` from CryptoCompare. Bybit premiumIndex is the last endpoint and it also failed in this run.
 
 **Next run must show:** at least one premiumIndex provider answering (Binance fapi, Bybit, or a keyed/keyless failover), trades actually emitted, and `MySQL rows > 0` in the AUDIT SYNC line. A green run that keeps `0 MySQL rows` is a silent failure (see issue #1917).
+
+## Update 2026-12-11 03:15Z — count is now 8 consecutive, and the Bybit half is independently confirmed geo-blocked
+
+Runs since that review: `48683261400` (00:37Z), `48697716495` (02:23Z) — both `failure`, same fatal line
+`Market-data outage: premiumIndex (Binance fapi + Bybit)`. The streak is **8** scheduled runs from
+2026-12-10T12:24Z through 2026-12-11T02:23Z.
+
+Corroboration that the fallback is not merely flaky: `alpha-engine-live` run `48685162579` (00:50Z) logs
+
+```
+00:53:38 [alpha_engine.crypto_data_failover] Source bybit_funding is geo-blocked — skipping (no breaker record)
+```
+
+i.e. the repo's own failover module classifies Bybit as geo-blocked from GitHub's US runners. So the
+premiumIndex check currently has **no reachable provider on the runner fleet** — the fix needs a
+geo-neutral source (e.g. a keyed aggregator or the self-hosted gx10 runner), not another Binance/Bybit
+retry. Next run must show >0 picks and `MySQL rows > 0`.

@@ -1,6 +1,9 @@
+> **Superseded 2026-12-11.** Kept as history. The current verdict is `GREEN_VERIFIED`, established on
+> run `48643622286` (2026-12-10T20:45:37Z) in `2026-12-11-recovered-green.md`.
+
 # REVIEW — worldclass-pipeline (mausbot-eltonsdesktop, reviewer)
 
-## Verdict: SILENT_FAILURE (confirmed — missing market data / missing API keys while green)
+## Historical verdict (superseded): SILENT_FAILURE (confirmed — missing market data / missing API keys while green)
 Corpus meta flagged this; fresh log read confirms with run-level evidence.
 
 ## Evidence (run_id + log_line)
