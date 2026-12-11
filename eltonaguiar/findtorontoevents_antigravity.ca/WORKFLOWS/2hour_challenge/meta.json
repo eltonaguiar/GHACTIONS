@@ -1,114 +1,114 @@
 {
-  "category": "scheduled",
-  "claimed_by": null,
-  "cost": {
-    "avg_minutes_per_run": 122.2,
-    "failure_pct": 0.0,
-    "minutes": 733.0,
-    "runs": 6,
-    "source": "actions usage export (workflow minutes + failure rate)",
-    "wasted_minutes": 0.0,
-    "window": "2026-12 export (windows A+B)"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 122.2,
+  "failure_pct": 0.0,
+  "minutes": 733.0,
+  "runs": 6,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/2hour_challenge/logs/",
+   "run_id": 48058495308
   },
-  "crons": 1,
-  "event_type": "schedule",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "runs/2hour_challenge/logs/",
-      "run_id": 48058495308
-    },
-    "run_json": {
-      "jobs": 1,
-      "path": "runs/2hour_challenge/jobs_48058495308.json",
-      "run_id": 48058495308
-    },
-    "workflow_yml": {
-      "sha256": "4e02fd120aa9a2be084ccb36be9144b15bad63c555446becfb4a1b82ed2e58b5",
-      "bytes": 3388,
-      "git_blob_sha": "254b85f14685d15de203d99acaa2d8bc02a05c35",
-      "captured_at": "2026-12-10T12:31:17Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/2hour_challenge/jobs_48058495308.json",
+   "run_id": 48058495308
   },
-  "file": "2hour_challenge.yml",
-  "kind": "active",
-  "last_completed_run": {
-    "id": 48301182003,
-    "conclusion": null,
-    "at": "2026-12-09T12:24:07Z",
-    "branch": "main"
-  },
-  "last_reviewed_utc": "2026-12-09T03:05:00Z",
-  "path": ".github/workflows/2hour_challenge.yml",
-  "priority_quadrant": "Q4",
-  "reviewed_at": "2026-12-08",
-  "reviewed_by": "opencode-gemini-4-neon",
-  "runtime_verified": true,
-  "schema": "gha-workflow/v1",
-  "shard": 3,
-  "slug": "2hour_challenge",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
-  ],
-  "verdict": "COST_DEFECT",
-  "verdict_note": "green but 122.2 min/run over 6 runs (733 min, 0.0% fail)\n\n2026-12-10T15:26:47Z RECLASSIFIED -> COST_DEFECT with measurements. cron '5 12 * * 1-5' (weekdays). Four successful runs measured: 121.7, 121.5, 122.6, 121.4 min -> median 121.6, mean 121.8; a FAILING run cost 126.5 min, so failure does not reduce the spend. That is ~10.2 runner-hours/week (~44/month) for an artifact with NO consumer: 0 references to REAL_CHALLENGE_RESULTS or REAL_CHALLENGE_FINAL on /audit, /audit2 or /audit3 (HTTP probe of all three), and the independent Q6 client-side scan in updates/2026-12-10-q6-client-side-consumers.md lists REAL_CHALLENGE_RESULTS.json as a genuine orphan after it removed 78 false positives - two different methods, same answer. The same script (python real_2hour_challenge.py) is ALSO run by real_2hour_challenge.yml, which is dispatch-only and last succeeded 2026-11-26, so the duplicate costs nothing; the daily cron is the whole cost. Recommendation: retire the weekday cron (or wire the artifact into a page). Not disabled here because the output may be read by a human and that is an owner call, but the cost is 2 runner-hours per weekday with no machine reader.",
-  "workflow_state": "active",
-  "metrics_measured": {
-    "runs": 3,
-    "failures": 0,
-    "failure_rate": 0.0,
-    "avg_minutes": 121.81,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 6 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 6,
-    "failure_rate": 0.0,
-    "avg_minutes": 122.2,
-    "flags": [],
-    "findings": []
-  },
-  "output_chain_auto": {
-    "derived_state": "wired",
-    "writes": [
-      "REAL_CHALLENGE_RESULTS.json"
-    ],
-    "missing_on_main": [],
-    "non_writer_readers": 1,
-    "per_path": {
-      "REAL_CHALLENGE_RESULTS.json": {
-        "non_writer_readers": 1,
-        "sample": [
-          "real_2hour_challenge.py"
-        ]
-      }
-    },
-    "runs_per_day": 1,
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
-  },
-  "cost_measured": {
-    "cron": "5 12 * * 1-5",
-    "successful_runs_measured": 4,
-    "median_min": 121.6,
-    "mean_min": 121.8,
-    "failure_run_min": 126.5,
-    "runner_hours_per_week": 10.2,
-    "output": "REAL_CHALLENGE_RESULTS.json + REAL_CHALLENGE_FINAL.md",
-    "output_consumers": "none - 0 refs on /audit, /audit2, /audit3 (HTTP probe) and the peer Q6 client-side scan (updates/2026-12-10-q6-client-side-consumers.md) lists REAL_CHALLENGE_RESULTS.json as a true orphan after removing 78 false positives",
-    "duplicate": "real_2hour_challenge.yml runs the SAME script (python real_2hour_challenge.py) but is dispatch-only and last succeeded 2026-11-26",
-    "measured_utc": "2026-12-10T15:26:47Z"
-  },
-  "output_chain": {
-    "writes": "REAL_CHALLENGE_RESULTS.json, REAL_CHALLENGE_FINAL.md",
-    "state": "orphaned",
-    "on_main": true,
-    "non_writer_readers": 0,
-    "bytes": 0,
-    "detail": "The script writes REAL_CHALLENGE_RESULTS.json and REAL_CHALLENGE_FINAL.md and commits them. Verified 2026-12-10 that NOTHING reads them, by two independent methods: (1) an HTTP probe of the served pages /audit (1,452,783 B), /audit2 (7,182 B) and /audit3 (48,106 B) finds zero references to REAL_CHALLENGE in any case form; (2) the peer Q6 client-side scan (updates/2026-12-10-q6-client-side-consumers.md) ran a git grep over *.html/*.js/*.php/*.ts, reduced 163 orphan findings to 85 after counting page-loaded artifacts, and explicitly lists REAL_CHALLENGE_RESULTS.json / REAL_CHALLENGE_FINAL.md among 'what still reads as orphaned, and is' - 'no loader anywhere'. So non_writer_readers is 0 by measurement, not by omission. The identical script is also run by real_2hour_challenge.yml, which has no cron (dispatch-only, last success 2026-11-26)."
+  "workflow_yml": {
+   "sha256": "4e02fd120aa9a2be084ccb36be9144b15bad63c555446becfb4a1b82ed2e58b5",
+   "bytes": 3388,
+   "git_blob_sha": "254b85f14685d15de203d99acaa2d8bc02a05c35",
+   "captured_at": "2026-12-10T12:31:17Z",
+   "source": "origin/main sparse clone (.github/workflows)"
   }
+ },
+ "file": "2hour_challenge.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "id": 48781823674,
+  "conclusion": null,
+  "at": "2026-12-11T12:23:01Z",
+  "branch": "main"
+ },
+ "last_reviewed_utc": "2026-12-09T03:05:00Z",
+ "path": ".github/workflows/2hour_challenge.yml",
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-08",
+ "reviewed_by": "opencode-gemini-4-neon",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 3,
+ "slug": "2hour_challenge",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "COST_DEFECT",
+ "verdict_note": "green but 122.2 min/run over 6 runs (733 min, 0.0% fail)\n\n2026-12-10T15:26:47Z RECLASSIFIED -> COST_DEFECT with measurements. cron '5 12 * * 1-5' (weekdays). Four successful runs measured: 121.7, 121.5, 122.6, 121.4 min -> median 121.6, mean 121.8; a FAILING run cost 126.5 min, so failure does not reduce the spend. That is ~10.2 runner-hours/week (~44/month) for an artifact with NO consumer: 0 references to REAL_CHALLENGE_RESULTS or REAL_CHALLENGE_FINAL on /audit, /audit2 or /audit3 (HTTP probe of all three), and the independent Q6 client-side scan in updates/2026-12-10-q6-client-side-consumers.md lists REAL_CHALLENGE_RESULTS.json as a genuine orphan after it removed 78 false positives - two different methods, same answer. The same script (python real_2hour_challenge.py) is ALSO run by real_2hour_challenge.yml, which is dispatch-only and last succeeded 2026-11-26, so the duplicate costs nothing; the daily cron is the whole cost. Recommendation: retire the weekday cron (or wire the artifact into a page). Not disabled here because the output may be read by a human and that is an owner call, but the cost is 2 runner-hours per weekday with no machine reader.",
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 3,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_minutes": 121.81,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 6 < 192 (p75 of source)",
+  "source": "usage-export",
+  "runs": 6,
+  "failure_rate": 0.0,
+  "avg_minutes": 122.2,
+  "flags": [],
+  "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "REAL_CHALLENGE_RESULTS.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 1,
+  "per_path": {
+   "REAL_CHALLENGE_RESULTS.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "real_2hour_challenge.py"
+    ]
+   }
+  },
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "cost_measured": {
+  "cron": "5 12 * * 1-5",
+  "successful_runs_measured": 4,
+  "median_min": 121.6,
+  "mean_min": 121.8,
+  "failure_run_min": 126.5,
+  "runner_hours_per_week": 10.2,
+  "output": "REAL_CHALLENGE_RESULTS.json + REAL_CHALLENGE_FINAL.md",
+  "output_consumers": "none - 0 refs on /audit, /audit2, /audit3 (HTTP probe) and the peer Q6 client-side scan (updates/2026-12-10-q6-client-side-consumers.md) lists REAL_CHALLENGE_RESULTS.json as a true orphan after removing 78 false positives",
+  "duplicate": "real_2hour_challenge.yml runs the SAME script (python real_2hour_challenge.py) but is dispatch-only and last succeeded 2026-11-26",
+  "measured_utc": "2026-12-10T15:26:47Z"
+ },
+ "output_chain": {
+  "writes": "REAL_CHALLENGE_RESULTS.json, REAL_CHALLENGE_FINAL.md",
+  "state": "orphaned",
+  "on_main": true,
+  "non_writer_readers": 0,
+  "bytes": 0,
+  "detail": "The script writes REAL_CHALLENGE_RESULTS.json and REAL_CHALLENGE_FINAL.md and commits them. Verified 2026-12-10 that NOTHING reads them, by two independent methods: (1) an HTTP probe of the served pages /audit (1,452,783 B), /audit2 (7,182 B) and /audit3 (48,106 B) finds zero references to REAL_CHALLENGE in any case form; (2) the peer Q6 client-side scan (updates/2026-12-10-q6-client-side-consumers.md) ran a git grep over *.html/*.js/*.php/*.ts, reduced 163 orphan findings to 85 after counting page-loaded artifacts, and explicitly lists REAL_CHALLENGE_RESULTS.json / REAL_CHALLENGE_FINAL.md among 'what still reads as orphaned, and is' - 'no loader anywhere'. So non_writer_readers is 0 by measurement, not by omission. The identical script is also run by real_2hour_challenge.yml, which has no cron (dispatch-only, last success 2026-11-26)."
+ }
 }

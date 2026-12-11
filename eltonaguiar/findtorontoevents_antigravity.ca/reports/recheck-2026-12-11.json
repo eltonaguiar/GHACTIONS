@@ -1,0 +1,159 @@
+{
+ "generated_at": "2026-12-11T14:30Z",
+ "repos": {
+  "eltonaguiar/findtorontoevents_antigravity.ca": {
+   "open_issues": [
+    1966,
+    1843
+   ],
+   "open_prs": [],
+   "prs_resolved_today": {
+    "2153": "merged 13:59:45Z",
+    "2154": "merged 14:01:09Z",
+    "2155": "closed 13:59:57Z",
+    "2156": "merged 14:00:46Z",
+    "2157": "merged 14:00:51Z",
+    "2158": "closed 13:54:50Z"
+   },
+   "issues_closed_today": [
+    2116,
+    1931
+   ]
+  },
+  "eltonaguiar/antigravity_review_Nov192026": {
+   "open_issues": [],
+   "open_prs": []
+  },
+  "eltonaguiar/bestiejob": {
+   "open_issues": [],
+   "open_prs": []
+  },
+  "eltonaguiar/agent_folderframework": {
+   "open_issues": [],
+   "open_prs": []
+  }
+ },
+ "live_scan": {
+  "method": "repos/{r}/actions/runs per_page=100 pages=1..30, latest completed run per workflow name",
+  "runs_scanned": 3000,
+  "workflows_matched": 345,
+  "window_start": "2026-12-11T02:27Z",
+  "conclusions": {
+   "success": 334,
+   "failure": 7,
+   "cancelled": 4
+  }
+ },
+ "failures": [
+  {
+   "run": 48781704240,
+   "workflow": "ALPHA ENGINE FAST Tighter TP/SL, Shorter Holds",
+   "event": "schedule",
+   "at": "2026-12-11T12:22Z",
+   "cause": "##[error]Market-data outage: premiumIndex (Binance fapi + Bybit) -- failing the run instead of masking it",
+   "detail": "Binance 451 geo-block on api*.binance.com; Bybit premiumIndex also unreachable; step failed after 1817.9s",
+   "class": "external dependency + fail-loud gate"
+  },
+  {
+   "run": 48792908229,
+   "workflow": "Mutation Lab Strategy Evolution Pipeline",
+   "event": "workflow_dispatch",
+   "at": "2026-12-11T13:31Z",
+   "cause": "error: failed to push some refs to 'https://github.com/eltonaguiar/findtorontoevents_antigravity.ca'",
+   "class": "push race / non-fast-forward"
+  },
+  {
+   "run": 48797706150,
+   "workflow": "[torontoevent.net] Rapid Validation Engine",
+   "event": "schedule",
+   "at": "2026-12-11T14:00Z",
+   "cause": "mysqli_sql_exception: Access denied for user '***'@'132.148.176.163' (using password: YES) in run_validation.php:66",
+   "class": "credential drift (verdict set RED)"
+  },
+  {
+   "run": 48794774345,
+   "workflow": "Quant Auditor (fast PR check)",
+   "event": "pull_request",
+   "at": "2026-12-11T13:43Z",
+   "cause": "zero-job run: jobs total_count=0, conclusion failure, no log",
+   "class": "zero-job PR gate (branch copilot/perf-alpha-engine-live-split-full-cycle)"
+  },
+  {
+   "run": 48794802316,
+   "workflow": "Tribunal Runtime Gate",
+   "event": "pull_request",
+   "at": "2026-12-11T13:43Z",
+   "cause": "zero-job run",
+   "class": "zero-job PR gate (copilot/gha-audit-correction)"
+  },
+  {
+   "run": 48794802281,
+   "workflow": "Validation Gates (P0.0h)",
+   "event": "pull_request",
+   "at": "2026-12-11T13:43Z",
+   "cause": "zero-job run",
+   "class": "zero-job PR gate (copilot/gha-audit-correction)"
+  },
+  {
+   "run": 48794802312,
+   "workflow": "walkforward-gate",
+   "event": "pull_request",
+   "at": "2026-12-11T13:43Z",
+   "cause": "zero-job run",
+   "class": "zero-job PR gate (copilot/gha-audit-correction)"
+  }
+ ],
+ "cancelled": [
+  {
+   "run": 48797810804,
+   "workflow": "CI Tests",
+   "event": "push",
+   "class": "cancel-in-progress"
+  },
+  {
+   "run": 48782201972,
+   "workflow": "Continuous Improvement Monitor",
+   "event": "schedule",
+   "class": "cancelled run"
+  },
+  {
+   "run": 48800345833,
+   "workflow": "Workflow lint (actionlint)",
+   "event": "push",
+   "class": "cancel-in-progress"
+  },
+  {
+   "run": 48800345844,
+   "workflow": "Workflow PYTHONPATH Guard",
+   "event": "push",
+   "class": "cancel-in-progress"
+  }
+ ],
+ "skipped": [],
+ "nov192026_gates": {
+  "mode": "push main, repeating ~1-2s apart 14:08-14:09Z; latest 48799399209",
+  "findings": [
+   "Published gate claims match the gate stamp: FAIL readiness.html quotes 14 pass / 1 fail but gate_stamp.json reads 13 pass / 2 fail",
+   "check_dsr_disclosure: FAIL - 2 of 37 published DSR survivor count(s) carry no basis",
+   "emitter_fill_remint --check: FAIL - no reminted trade found; the ledger is back on the pre-fix fills",
+   "Forward-table Bonferroni bar: FAIL test_rows_publish_the_enforced_gate_not_the_stale_bar - 2.24 is back on the page as a bar",
+   "Gate acceptance tests: exit 1"
+  ]
+ },
+ "merged_verification": {
+  "alpha-engine-live.yml": {
+   "parses": true,
+   "cycle_metrics_fail_step": true,
+   "adv_warm_step": true,
+   "phase_timing_module": true
+  }
+ },
+ "verdict_changes": [
+  {
+   "slug": "torontoevent-rapid-validation",
+   "from": "GREEN_VERIFIED",
+   "to": "RED",
+   "run": 48797706150
+  }
+ ]
+}

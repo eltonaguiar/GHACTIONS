@@ -1,193 +1,193 @@
 {
-  "category": "scheduled",
-  "claimed_by": null,
-  "cost": {
-    "avg_minutes_per_run": 26.0,
-    "failure_pct": 13.04,
-    "minutes": 1947.0,
-    "runs": 75,
-    "source": "actions usage export (workflow minutes + failure rate)",
-    "wasted_minutes": 253.9,
-    "window": "2026-12 export (windows A+B)"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 26.0,
+  "failure_pct": 13.04,
+  "minutes": 1947.0,
+  "runs": 75,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 253.9,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/genome-daily-pipeline/logs/",
+   "run_id": 48168663555
   },
-  "crons": 1,
-  "event_type": "schedule",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "runs/genome-daily-pipeline/logs/",
-      "run_id": 48168663555
-    },
-    "run_json": {
-      "jobs": 4,
-      "path": "runs/genome-daily-pipeline/jobs_48168663555.json",
-      "run_id": 48168663555
-    },
-    "workflow_yml": {
-      "sha256": "e53629bb3edb0bbc70c92e794ee53902a5bb3ef0c7ace4a5d4464be77283cc4d",
-      "bytes": 13827,
-      "git_blob_sha": "ef96d716ef7aad34d4567ea64c9514c658da30dc",
-      "captured_at": "2026-12-10T13:02:01Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
+  "run_json": {
+   "jobs": 4,
+   "path": "runs/genome-daily-pipeline/jobs_48168663555.json",
+   "run_id": 48168663555
   },
-  "file": "genome-daily-pipeline.yml",
-  "kind": "active",
-  "last_completed_run": {
-    "id": 48545110198,
-    "conclusion": "success",
-    "at": "2026-12-10T12:23:43Z",
-    "branch": "main"
-  },
-  "metrics_measured": {
-    "avg_minutes": 25.0,
-    "failure_rate": 8.33,
-    "failures": 1,
-    "runs": 12,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "output_chain": {
-    "bytes": 0,
-    "detail": "First host deploy reports success; the tdotevent.ca deploy fails with FTP 530 under continue-on-error, so one of two surfaces is silently missing the data. Log 147.5 MB / 905,184 lines.",
-    "non_writer_readers": 0,
-    "on_main": true,
-    "state": "partial-api",
-    "writes": "genome data -> FTP to findtorontoevents.ca and tdotevent.ca"
-  },
-  "path": ".github/workflows/genome-daily-pipeline.yml",
-  "priority": {
-    "avg_minutes": 26.0,
-    "failure_rate": 13.04,
-    "findings": [],
-    "flags": [],
-    "quadrant": "Q3",
-    "reason": "failure 13.0% >= 10.0% on runs 75 < 192 (p75 of source)",
-    "runs": 75,
-    "source": "usage-export"
-  },
-  "priority_quadrant": "Q3",
-  "reviewed_at": "2026-12-10",
-  "reviewed_by": "hermes-deepseek-flash",
-  "runtime_verified": true,
-  "schema": "gha-workflow/v1",
-  "shard": 0,
-  "slug": "genome-daily-pipeline",
-  "triggers": [
-    "push",
-    "schedule",
-    "workflow_dispatch"
-  ],
-  "verdict": "GREEN_VERIFIED",
-  "verdict_note": "GREEN_VERIFIED as of run 48519081761 (2026-12-10 09:52Z, success). The RED verdict was deploy-only: data-collection, strategy-permutation and quality-scoring always passed and only deploy-to-ftp failed (FTP connect timeouts). Verified in that run: job deploy-to-ftp = success with steps 'Deploy to findtorontoevents.ca' SUCCESS and 'Deploy to tdotevent.ca' SUCCESS, and ZERO 'Pause before retrying' lines - i.e. the new single-attempt deploy ran, not the old 3-attempt ladder (the 09:18 run, which predated the fix, did show the ladder and failed). Earlier note: GREEN_VERIFIED. Run 48519081761 (workflow_dispatch, 09:52Z) completed success with all four jobs green - data-collection, strategy-permutation, quality-scoring, deploy-to-ftp - and deploy-to-ftp contains exactly two deploy steps, both success: 'Deploy to findtorontoevents.ca' (FTP_*_50WEBS -> /findtorontoevents.ca/genome/) and 'Deploy to tdotevent.ca' (FTP_*_50WEBS -> /tdotevent.ca/genome/). This closes six consecutive 530 failures. The three-attempt ladder against FTP_*_TDOTEVENT was removed in #1969: the same host (162.210.101.60) answered a 50WEBS deploy in the same job, and the ladder's server-dir was /findtorontoevents.ca/genome/ - the directory the preceding step had already written - so it re-deployed identical bytes and turned the job red. Verified beyond the badge: https://findtorontoevents.ca/genome/ and https://tdotevent.ca/genome/ now return byte-identical content (39,267 B, sha256 1f877724fe4b2d5a...), so the mirror's own docroot received this run's output. Removed with it: two sleep 300 steps (600 s of dead time per failing run). Earlier: #1943 had made the third attempt reachable, which proved all three attempts failed over ~10 min and prompted the account/path diagnosis.\n\n2026-12-10T13:10Z LOG-VOLUME DEFECT (separate from the deploy verdict): run 48545110198 emitted 907,600 log lines / 157,571,355 bytes for ONE run. 900,438 of those lines (99.2%) are three INFO messages from the GA loop repeated 300,146x each: 'DNAEngine - INFO - Created offspring: combo_...', 'StrategyRegistry - INFO - Strategy combo_... created', 'StrategyRegistry - INFO - Permutation combo_...'. The upload itself was trivial by comparison: 'Uploading: 0 B -- Deleting: 0 B -- Replacing: 2.84 MB' then 'Sync complete. Saving current server state to /tdotevent.ca/genome/.ftp-deploy-sync-state.json'. This is why log review of this row is expensive: the interesting lines are ~1 in 900,000. Fix is at the source (those three per-item INFO calls should be debug-level), not in the workflow. Concurrency was NOT the cause of the earlier 530s: 48519081761 succeeded at 09:52Z while audit-dashboard was mid-deploy (09:30-10:06Z), and 48499756358 failed at 07:54Z with no deploy overlapping.\n\n2026-12-10T13:12Z FIX MERGED: PR #2030 (da3436e9) demotes the three per-item logger.info calls to debug in genome/dna_engine.py:369 and genome/strategy_registry.py:373,561. Read-back on main confirms debug at all three sites. CORRECTION to my own first figure: this workflow's cron is '5 */3 * * *' = 8 runs/day, so 157 MB/run is ~1.26 GB/day (~38 GB/month), not the ~4.7 GB/month I first wrote assuming one run/day. Validation run 48553548895 was auto-queued by the push trigger at 13:11:39Z and is pending behind 48551403517 (concurrency genome-daily, cancel-in-progress false). PASS = that run's log is thousands of lines, not ~907,600, and still contains 'Generated N permutations' + 'Sync complete'.",
-  "workflow_state": "active",
-  "output_chain_auto": {
-    "derived_state": "wired",
-    "writes": [
-      "alpha_engine/data/promotion_gate_report.json",
-      "genome/active_picks.json",
-      "genome/data/battleground_mutation_picks.json",
-      "genome/data/confluence_mutation_picks.json",
-      "genome/data/dna_winner_picks.json",
-      "genome/data/macd_mutation_picks.json",
-      "genome/data/pumpwatch_mutation_picks.json",
-      "genome/data/pumpwatch_v2_picks.json",
-      "genome/data/rapid_fire_mutation_picks.json",
-      "genome/data/signal_engine_mutation_picks.json"
-    ],
-    "missing_on_main": [],
-    "non_writer_readers": 429,
-    "per_path": {
-      "alpha_engine/data/promotion_gate_report.json": {
-        "non_writer_readers": 2,
-        "sample": [
-          "alpha_engine/portfolio_theories.py",
-          "alpha_engine/validation/promotion_gate.py"
-        ]
-      },
-      "genome/active_picks.json": {
-        "non_writer_readers": 397,
-        "sample": [
-          "2026-11-14/finpredict-v2_20261114-1602/raw/js_dashboard_enhancements.js",
-          "2026-11-14/finpredict-v3/2026-11-14T155500Z/tools/pi_data_hygiene.py",
-          "KIMI_RISEOFTHECLAW/deploy_dashboard_new.py",
-          "KIMI_RISEOFTHECLAW/js/audit-trail.js",
-          "KIMI_RISEOFTHECLAW/js/dashboard.js",
-          "KIMI_RISEOFTHECLAW/live_scanner.py"
-        ]
-      },
-      "genome/data/battleground_mutation_picks.json": {
-        "non_writer_readers": 4,
-        "sample": [
-          "alpha_engine/isolated_signal_integrator.py",
-          "audit_trail/dashboard_generator.py",
-          "audit_trail/universal_pick_resolver.py",
-          "ml_battleground/battleground_mutations.py"
-        ]
-      },
-      "genome/data/confluence_mutation_picks.json": {
-        "non_writer_readers": 4,
-        "sample": [
-          "alpha_engine/isolated_signal_integrator.py",
-          "audit_trail/dashboard_generator.py",
-          "audit_trail/universal_pick_resolver.py",
-          "genome/dna_confluence_mutations.py"
-        ]
-      },
-      "genome/data/dna_winner_picks.json": {
-        "non_writer_readers": 6,
-        "sample": [
-          "alpha_engine/isolated_signal_integrator.py",
-          "audit_dashboard/portfolio_manager.py",
-          "audit_dashboard/qa_protocol.py",
-          "audit_trail/dashboard_generator.py",
-          "audit_trail/universal_pick_resolver.py",
-          "genome/dna_winner_mutations.py"
-        ]
-      },
-      "genome/data/macd_mutation_picks.json": {
-        "non_writer_readers": 3,
-        "sample": [
-          "alpha_engine/isolated_signal_integrator.py",
-          "audit_trail/dashboard_generator.py",
-          "audit_trail/universal_pick_resolver.py"
-        ]
-      },
-      "genome/data/pumpwatch_mutation_picks.json": {
-        "non_writer_readers": 3,
-        "sample": [
-          "alpha_engine/isolated_signal_integrator.py",
-          "audit_trail/dashboard_generator.py",
-          "audit_trail/universal_pick_resolver.py"
-        ]
-      },
-      "genome/data/pumpwatch_v2_picks.json": {
-        "non_writer_readers": 2,
-        "sample": [
-          "alpha_engine/isolated_signal_integrator.py",
-          "genome/dna_pumpwatch_v2_mutations.py"
-        ]
-      },
-      "genome/data/rapid_fire_mutation_picks.json": {
-        "non_writer_readers": 4,
-        "sample": [
-          "alpha_engine/isolated_signal_integrator.py",
-          "audit_trail/dashboard_generator.py",
-          "audit_trail/universal_pick_resolver.py",
-          "genome/dna_rapid_fire_mutations.py"
-        ]
-      },
-      "genome/data/signal_engine_mutation_picks.json": {
-        "non_writer_readers": 4,
-        "sample": [
-          "alpha_engine/isolated_signal_integrator.py",
-          "audit_trail/dashboard_generator.py",
-          "audit_trail/universal_pick_resolver.py",
-          "genome/dna_signal_engine_mutations.py"
-        ]
-      }
-    },
-    "runs_per_day": 8,
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  "workflow_yml": {
+   "sha256": "e53629bb3edb0bbc70c92e794ee53902a5bb3ef0c7ace4a5d4464be77283cc4d",
+   "bytes": 13827,
+   "git_blob_sha": "ef96d716ef7aad34d4567ea64c9514c658da30dc",
+   "captured_at": "2026-12-10T13:02:01Z",
+   "source": "origin/main sparse clone (.github/workflows)"
   }
+ },
+ "file": "genome-daily-pipeline.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "id": 48781624226,
+  "conclusion": "success",
+  "at": "2026-12-11T12:44:17Z",
+  "branch": "main"
+ },
+ "metrics_measured": {
+  "avg_minutes": 25.0,
+  "failure_rate": 8.33,
+  "failures": 1,
+  "runs": 12,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "bytes": 0,
+  "detail": "First host deploy reports success; the tdotevent.ca deploy fails with FTP 530 under continue-on-error, so one of two surfaces is silently missing the data. Log 147.5 MB / 905,184 lines.",
+  "non_writer_readers": 0,
+  "on_main": true,
+  "state": "partial-api",
+  "writes": "genome data -> FTP to findtorontoevents.ca and tdotevent.ca"
+ },
+ "path": ".github/workflows/genome-daily-pipeline.yml",
+ "priority": {
+  "avg_minutes": 26.0,
+  "failure_rate": 13.04,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q3",
+  "reason": "failure 13.0% >= 10.0% on runs 75 < 192 (p75 of source)",
+  "runs": 75,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q3",
+ "reviewed_at": "2026-12-10",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 0,
+ "slug": "genome-daily-pipeline",
+ "triggers": [
+  "push",
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "GREEN_VERIFIED as of run 48519081761 (2026-12-10 09:52Z, success). The RED verdict was deploy-only: data-collection, strategy-permutation and quality-scoring always passed and only deploy-to-ftp failed (FTP connect timeouts). Verified in that run: job deploy-to-ftp = success with steps 'Deploy to findtorontoevents.ca' SUCCESS and 'Deploy to tdotevent.ca' SUCCESS, and ZERO 'Pause before retrying' lines - i.e. the new single-attempt deploy ran, not the old 3-attempt ladder (the 09:18 run, which predated the fix, did show the ladder and failed). Earlier note: GREEN_VERIFIED. Run 48519081761 (workflow_dispatch, 09:52Z) completed success with all four jobs green - data-collection, strategy-permutation, quality-scoring, deploy-to-ftp - and deploy-to-ftp contains exactly two deploy steps, both success: 'Deploy to findtorontoevents.ca' (FTP_*_50WEBS -> /findtorontoevents.ca/genome/) and 'Deploy to tdotevent.ca' (FTP_*_50WEBS -> /tdotevent.ca/genome/). This closes six consecutive 530 failures. The three-attempt ladder against FTP_*_TDOTEVENT was removed in #1969: the same host (162.210.101.60) answered a 50WEBS deploy in the same job, and the ladder's server-dir was /findtorontoevents.ca/genome/ - the directory the preceding step had already written - so it re-deployed identical bytes and turned the job red. Verified beyond the badge: https://findtorontoevents.ca/genome/ and https://tdotevent.ca/genome/ now return byte-identical content (39,267 B, sha256 1f877724fe4b2d5a...), so the mirror's own docroot received this run's output. Removed with it: two sleep 300 steps (600 s of dead time per failing run). Earlier: #1943 had made the third attempt reachable, which proved all three attempts failed over ~10 min and prompted the account/path diagnosis.\n\n2026-12-10T13:10Z LOG-VOLUME DEFECT (separate from the deploy verdict): run 48545110198 emitted 907,600 log lines / 157,571,355 bytes for ONE run. 900,438 of those lines (99.2%) are three INFO messages from the GA loop repeated 300,146x each: 'DNAEngine - INFO - Created offspring: combo_...', 'StrategyRegistry - INFO - Strategy combo_... created', 'StrategyRegistry - INFO - Permutation combo_...'. The upload itself was trivial by comparison: 'Uploading: 0 B -- Deleting: 0 B -- Replacing: 2.84 MB' then 'Sync complete. Saving current server state to /tdotevent.ca/genome/.ftp-deploy-sync-state.json'. This is why log review of this row is expensive: the interesting lines are ~1 in 900,000. Fix is at the source (those three per-item INFO calls should be debug-level), not in the workflow. Concurrency was NOT the cause of the earlier 530s: 48519081761 succeeded at 09:52Z while audit-dashboard was mid-deploy (09:30-10:06Z), and 48499756358 failed at 07:54Z with no deploy overlapping.\n\n2026-12-10T13:12Z FIX MERGED: PR #2030 (da3436e9) demotes the three per-item logger.info calls to debug in genome/dna_engine.py:369 and genome/strategy_registry.py:373,561. Read-back on main confirms debug at all three sites. CORRECTION to my own first figure: this workflow's cron is '5 */3 * * *' = 8 runs/day, so 157 MB/run is ~1.26 GB/day (~38 GB/month), not the ~4.7 GB/month I first wrote assuming one run/day. Validation run 48553548895 was auto-queued by the push trigger at 13:11:39Z and is pending behind 48551403517 (concurrency genome-daily, cancel-in-progress false). PASS = that run's log is thousands of lines, not ~907,600, and still contains 'Generated N permutations' + 'Sync complete'.",
+ "workflow_state": "active",
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/promotion_gate_report.json",
+   "genome/active_picks.json",
+   "genome/data/battleground_mutation_picks.json",
+   "genome/data/confluence_mutation_picks.json",
+   "genome/data/dna_winner_picks.json",
+   "genome/data/macd_mutation_picks.json",
+   "genome/data/pumpwatch_mutation_picks.json",
+   "genome/data/pumpwatch_v2_picks.json",
+   "genome/data/rapid_fire_mutation_picks.json",
+   "genome/data/signal_engine_mutation_picks.json"
+  ],
+  "missing_on_main": [],
+  "non_writer_readers": 429,
+  "per_path": {
+   "alpha_engine/data/promotion_gate_report.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "alpha_engine/portfolio_theories.py",
+     "alpha_engine/validation/promotion_gate.py"
+    ]
+   },
+   "genome/active_picks.json": {
+    "non_writer_readers": 397,
+    "sample": [
+     "2026-11-14/finpredict-v2_20261114-1602/raw/js_dashboard_enhancements.js",
+     "2026-11-14/finpredict-v3/2026-11-14T155500Z/tools/pi_data_hygiene.py",
+     "KIMI_RISEOFTHECLAW/deploy_dashboard_new.py",
+     "KIMI_RISEOFTHECLAW/js/audit-trail.js",
+     "KIMI_RISEOFTHECLAW/js/dashboard.js",
+     "KIMI_RISEOFTHECLAW/live_scanner.py"
+    ]
+   },
+   "genome/data/battleground_mutation_picks.json": {
+    "non_writer_readers": 4,
+    "sample": [
+     "alpha_engine/isolated_signal_integrator.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "ml_battleground/battleground_mutations.py"
+    ]
+   },
+   "genome/data/confluence_mutation_picks.json": {
+    "non_writer_readers": 4,
+    "sample": [
+     "alpha_engine/isolated_signal_integrator.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "genome/dna_confluence_mutations.py"
+    ]
+   },
+   "genome/data/dna_winner_picks.json": {
+    "non_writer_readers": 6,
+    "sample": [
+     "alpha_engine/isolated_signal_integrator.py",
+     "audit_dashboard/portfolio_manager.py",
+     "audit_dashboard/qa_protocol.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "genome/dna_winner_mutations.py"
+    ]
+   },
+   "genome/data/macd_mutation_picks.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "alpha_engine/isolated_signal_integrator.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py"
+    ]
+   },
+   "genome/data/pumpwatch_mutation_picks.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "alpha_engine/isolated_signal_integrator.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py"
+    ]
+   },
+   "genome/data/pumpwatch_v2_picks.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "alpha_engine/isolated_signal_integrator.py",
+     "genome/dna_pumpwatch_v2_mutations.py"
+    ]
+   },
+   "genome/data/rapid_fire_mutation_picks.json": {
+    "non_writer_readers": 4,
+    "sample": [
+     "alpha_engine/isolated_signal_integrator.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "genome/dna_rapid_fire_mutations.py"
+    ]
+   },
+   "genome/data/signal_engine_mutation_picks.json": {
+    "non_writer_readers": 4,
+    "sample": [
+     "alpha_engine/isolated_signal_integrator.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "genome/dna_signal_engine_mutations.py"
+    ]
+   }
+  },
+  "runs_per_day": 8,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ }
 }
