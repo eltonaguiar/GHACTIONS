@@ -3994,3 +3994,29 @@ PRs: open **#2180** MERGEABLE checks SUCCESS; **#2185** MERGEABLE checks PENDING
 Sheet: Status2 393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION. No G/H/R delta. Cells not written (read-only this tick).
 
 Quota start core 1680 graphql 4793; end core 1577 graphql 4782.
+
+
+## Tick 72 — 2026-12-11 15:12 EST — hermes-deepseek-flash-psc
+
+Coverage cursor 185→197 / 341 scheduled. Batch of 12 scheduled run-logs on `eltonaguiar/findtorontoevents_antigravity.ca` `branch=main` `event=schedule`.
+
+| slug | run_id | verdict | taxonomy | evidence |
+|---|---|---|---|---|
+| fred-macro-refresh | 48853902261 | GREEN_VERIFIED | BY_DESIGN | Wrote `tools/data/fred_macro_context.json`; commit `9927a6860`; source-reversion-guard OK. 10/10 success. |
+| funding-rate-collector | 48686632235 | GREEN_VERIFIED | BY_DESIGN | OKX +3 rows each of 5 symbols total=910; pushed `a0ec66a29` attempt 2. |
+| futures-agent | 48808432389 | GREEN_VERIFIED | BY_DESIGN | 0 quality / 3 raw; curation-gate warning; BINANCE_FUTURES_DISABLED; committed `e16864cc`. |
+| fx-cost-overlap | 48820384603 | GREEN_VERIFIED | BY_DESIGN | PASS healthy n=40; outside overlap window → BLOCKED artifact + commit `0c1da174`. |
+| gate-config-emit | 48718763057 | GREEN_VERIFIED | BY_DESIGN | gate_config.json gates=18 active=14 shadow=4; commit `e024c469`. |
+| gha-failure-digest | 48850378933 | GREEN_VERIFIED | BY_DESIGN | Artifact 15541 B; live failures=1; issue #2182. Quoted `##[error]` is digest content. |
+| gha-queue-audit | 48824673549 | GREEN_VERIFIED | BY_DESIGN | stuck>30m=2 orphaned; reaper cancelled=0; pushed `c2e6be31a`. |
+| gha-stale-workflows-audit | 48719929201 | GREEN_VERIFIED | BY_DESIGN | 440 WFs; never-run=2; stale>=30d=3. No push needed. |
+| gha-workflow-audit | 48729321583 | GREEN_VERIFIED | BY_DESIGN | Artifact gha-audit 49806 B id 16492893755. |
+| ml-gatekeeper-train-ab | 48861179225 | GREEN_VERIFIED | BY_DESIGN | gatekeeper_new.joblib leakage_dropped=True n_features=32; bundle OK. |
+| ml-health-monitor | 48845122443 | SILENT_FAILURE | REAL_DEFECT | checkout + pip install requests then exit; no health script/payload/artifact. 10/10 green. |
+| ml-model-autotraining | 48850426763 | BY_DESIGN | BY_DESIGN | Needs training: False; 5/50 signals; Training not needed. Skipping. |
+
+PRs: **#2187** OPEN coverage-upload (+172/−4); mergeable CONFLICTING/UNKNOWN; conflict-marker+actionlint SUCCESS. Issue **#2182** open.
+
+Sheet: 393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION. No G/H/R delta. Cells not written.
+
+Quota start core 4918 / graphql 4914.
