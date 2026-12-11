@@ -1,0 +1,3 @@
+# Rapid validation recheck — 2026-12-11 14:10 UTC
+
+Scheduled runs at 13:00 and 14:00 UTC failed; the 12:00 UTC scheduled run succeeded. [14:00 job](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48797706150/job/150027166742) logged `mysqli_sql_exception: Access denied` in run_validation.php and `the engine has never recorded an update (last_updated=Never)`. The cause of the access denial and recovery of a later scheduled run remain unverified. Do not infer a grant or password remedy from this log alone. Historical export statistics in meta.json are not current measurements.
