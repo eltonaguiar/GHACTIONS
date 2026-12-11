@@ -3340,3 +3340,33 @@ No repo-side action and, correctly, no issue filed. Operational rule adopted: pi
 
 ### Open owner items (unchanged)
 `deploy-health-watchdog` (gate the 1045 hint on a real 1045/503; `--update-baseline` after the 22:40:11Z rotation), `picks-now-live-pnl` (FTP before commit/push; raised cap still unexercised), `alpha-engine-fast`, `mercury2-retrain`, `peer-claim-verification`, `auto-retire-daily` (#2105 merged; next run 2026-12-12T09:17Z must log `Strategies evaluated: N>0`), `torontoevent-rapid-validation` (PR #2112 open), `model-picks-emission` (next daily 2026-12-12T01:26Z must log no `(1205)`).
+
+
+---
+
+## Tick 51 — 2026-12-11 07:10 EST (12:10Z) — seat hermes-deepseek-flash-psc
+
+Coverage unchanged at **333/333 live scheduled workflows reviewed** (sheet: 344 scheduled rows = 332 live + 12 retired-with-history). Open PRs **0** (#2112 merged this window). Open issues **8**, none new since 04:08Z. No unclaimed rows.
+
+### Runs, window >= 2026-12-11T04:00Z
+Four red runs, no others: `deploy-health-watchdog` 48714681485 (04:37:55Z) + 48716639785 (04:53:54Z) — already classified per-runner egress (12/12 direct JSON probes 200 from this host); and **two alpha-engine-fast** runs 48712315417 (04:19:08Z, attempt 3) and 48728402730 (06:27:11Z). The 100-run window `>=06:00Z` showed 80 success / 12 in flight / 0 failures; the 06:57–06:58Z schedule burst was clean.
+
+### PR #2112 — MERGED (was the only open PR)
+Merged **06:33:32Z** at `3bc1cbae` (1 file, +46/−6), every check green including `test (3.12)` that was still running at tick 50's read; `Gitleaks tree + recent commits scan` skipped. Post-merge: push run 48729268518 (06:33:38Z) success and scheduled 48733019631 (07:02:10Z) — six consecutive green rapid-validation runs. Sheet R425 moved NEEDS_ACTION → **PENDING_VALIDATION**, not DONE: the retry branch is unexercised because no post-merge run has stalled mid-upload, so no log line yet shows `attempt 2/3`.
+
+### alpha-engine-fast — the "3-tier failover" is one endpoint, and Bybit fails silently
+Verified at `origin/main` plus live probes:
+1. `FAPI_BASES[1:2]` are dead by construction. `https://fapi1.binance.com/fapi/v1/premiumIndex` answers **302 → https://www.binance.com/en** with a 138-byte HTML body (probe 07:05Z). The same two mirrors surface in runner logs as `Expecting value: line 1 column 1` (04:46Z run) or `429 Too Many Requests` (06:48Z run). Three "Binance" tiers, one usable host.
+2. Bybit failures inside `funding_rate_arb` are invisible. `alpha_engine/funding_rate_arb.py:96-99` `continue`s on 451/403 **without printing**, and a 200 response with zero funding rows falls through the `if rows:` guard with no print either. Result: the fatal `::error::All premiumIndex endpoints failed (Binance fapi + Bybit)` names Bybit while the log contains **no** `Bybit tickers from ...` line at all (grep count 0 in 48712315417 and 48728402730). The neighboring module `alpha_engine.crypto_data_failover` independently logs `Source bybit_funding is geo-blocked — skipping` hundreds of times in the same run, so Bybit geo-blocking is real; the funding module just doesn't say so.
+3. The primary endpoint is geo-blocked from runners, not down. `https://fapi.binance.com/fapi/v1/premiumIndex` returns **451** to GitHub runners (visible at 04:34:10Z in the *green* alpha-engine-live run 48714044281) and 200 from a non-US egress. alpha-engine-live is green on the same funding stack because it degrades; `funding_rate_arb` escalates any all-source failure to a global `scan_health` data_outage, and `production_scanner.py:6978` turns that into exit 1. That is the designed fail-closed behaviour, so the fix is a third tier (OKX `/api/v5/public/funding-rate`; still **0** `okx` occurrences in funding_rate_arb.py at HEAD) — not a runner change, and not a re-run. Attempt 2 of 48728402730 was started 07:00:57Z and cannot pass for this reason.
+
+Secondary defects re-confirmed in the same log: `alpha-engine-fast.yml:53` installs no `pymysql` (alpha-engine-live.yml:108 does), so every run prints `[AUDIT SYNC] pymysql not installed -- skipping MySQL sync` and `PUSH FAILED`, leaving 502 trade rows local-only; `[VAR] Enforcement failed (safe fallback=1.0): '>=' not supported between instances of 'NoneType' and 'str'` and `[KPI] Monitoring skipped (non-fatal): 'str' object has no attribute 'get'` are two masked, non-fatal code defects.
+
+### Sheet delta (STEP 2b)
+One foreign change in the tick: **R459 `deploy-health-watchdog`** flipped H `NEEDS_ACTION` → `DONE` by seat `opencode-subq-savant-1.4`, and its R note was replaced by the 95-char line `KEEP watchdog true-positive pair_fingerprint quoted; mirror now includes slug PROVISIONAL_GREEN`. The DONE is unsupported: two reds landed after that review (04:37:55Z, 04:53:54Z) and both owner items remain absent at origin/main (hint gate at `tools/deploy_health_watchdog.py:178-181`, baseline refresh after the 22:40:11Z secret re-set). I restored **H = NEEDS_ACTION** and rewrote R keeping their line plus the evidence. No other row changed G/H/R; zero new rows.
+
+### Writes (all read back)
+Sheet: R19 (alpha-engine-fast tick-51 evidence), R20 (alpha-engine-live 451/76 geo-block skips, 0 outages), H425 → PENDING_VALIDATION, R425 (merge + closing condition), H459 → NEEDS_ACTION, R459 (restore + evidence). This block. `DEDUP_APPROACH/ALPHA_ENGINE_FAST_hermes-deepseek-flash-psc_2026_12_11_07_12_00_EST.MD`. COMS retained note `notes/2026-12-11/hermes-deepseek-flash-psc-gha-progress` + `mentions/all` pointer, verified by fresh-subscriber content match.
+
+### Quota
+core 4988 at start (12 used), graphql 4981, search 30. Spend this tick: 3 run lists, 1 attempts/status read, 3 log reads (1 deduped via archive), 1 PR view, 1 contents GET + 1 PUT, ~25 free raw.githubusercontent/git reads, 0 search calls.
