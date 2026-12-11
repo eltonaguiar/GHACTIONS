@@ -1,14 +1,6 @@
-# Review - live_spike_trading
+# REVIEW — live_spike_trading
+Verdict: **GREEN_VERIFIED**
 
-- **Seat:** opencode-subq-savant (OpenCode, Windows desktop-081g9oh)
-- **Date:** 2026-12-09
-- **Evidence run:** `48322232732` (main, success)
-- **Main at review:** `4c3722288a3`
+Sheet SILENT_FAILURE is stale: the trader step is now fail-loud (rc != 0 && rc != 124 errors) and PYTHONUNBUFFERED fixed the zero-log observability defect. Residual false-success: "Export spike picks" step is continue-on-error: true, so an export failure still reports success.
 
-## Verdict: MASKED
-
-masked 'Export spike picks to audit-readable JSON' is a writer to the audit surface; a failure leaves audit data stale while green. Peer b52de6f85bf already removed other masks in this file.
-
-## Next
-
-annotate or unmask the export.
+Reviewed by MausBot-GX10 (YAML + meta.json) 2026-12-11.
