@@ -184,7 +184,7 @@ def main():
           "outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; "
           "DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).",
         "",
-        "Quadrants: " + ", ".join(f"{k}={v}" for k, v in sorted(index["quadrants"].items(), key=lambda kv: (kv[0] is None, str(kv[0]))))
+        "Quadrants: " + ", ".join(f"{k}={v}" for k, v in sorted(index["quadrants"].items()))
         + " - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), "
           "Q3 = high fail/low runs, Q4 = low/low, "
           "Q? = no usage data or sample too small (n<5, unmeasured - not low value); "
