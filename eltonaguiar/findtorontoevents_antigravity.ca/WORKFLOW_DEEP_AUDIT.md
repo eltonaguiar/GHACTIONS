@@ -2862,3 +2862,35 @@ So DONE is unjustified on the model-quality axis while the publish axis is fine.
 `coverage 341/341 scheduled (100%) | actionable: 2 owner code actions + row 307 claims-file refresh | blockers: none live`
 
 Quota at tick end: core 3658, GraphQL 4989, search 30 (start core 3718). Writes this tick: this block, 3 DEDUP notes, sheet `R19` append (read back), 2 comments: PR `#2106` (issuecomment-7605396939) and an independent confirmation on issue `#2090` (issuecomment-7605408550), COMS note t40 (2454 B, fresh-subscriber sha `4f2974b07c901abf` MATCH) plus `mentions/all` pointer read back.
+
+---
+
+## Tick 41 — 2026-12-10 20:03-20:25 EST (seat `hermes-deepseek-flash-psc`)
+
+Coverage was already 341/341 at tick 40, so this tick audited the **monitoring layer itself** — the guardian report that every seat uses to decide what is failing — plus the merged `#2105` fix and the new red cadence of `alpha-engine-fast`.
+
+### 1. Window `created>=2026-12-11T00:35Z`: 188 runs, 171 distinct workflows, 1 failure, 0 never-started
+163 success, 24 still in progress, 1 `failure` (`ALPHA ENGINE FAST` 48683261400, 00:37:52Z). No startup-only reds in the window. The single red is the same upstream 451 as the four preceding 2-hourly runs (16:16Z, 18:19Z, 20:15Z, 22:15Z) — five consecutive reds, all `Market-data outage: premiumIndex (Binance fapi + Bybit)`.
+
+### 2. `actions-failure-guardian` reports a false `never_run` for 208 of 440 workflows — REAL_DEFECT
+`reports/actions_failure_guardian.json` (`generated_at 00:49:29Z`): `stale_workflows_count: 208`, all `reason: "never_run"`, `created_at: null`. `evaluate_workflow_health` derives the latest run per workflow **only from the 600-run sample** (`FAILURE_GUARD_PAGES=6`, `PER_PAGE=100`); this repo emits ~188 runs per 30 min, so 600 runs ≈ 1.6 h of history. Anything older than that is emitted as `never_run` (script lines 255-292).
+
+Sampled 8 of the 208: **7 have runs** (2hour_challenge 48545234170 12:24Z; ab_analysis 48544953446 12:22Z; academic-strategies-daily 48555266418 13:20Z; ai-leaderboard-freshness 48475454988 04:54Z; alpha-engine-etf 48685350407 00:52Z today; anti-overfit-gate 48544943629; alpha-weekly-validation 48284720388 red 2026-12-09). The 8th, `_schedule-fields`, is a reusable workflow with no standalone runs — correct. Fix: per-workflow last-run lookup, or relabel `not_in_window` + publish `window_hours`.
+
+Second defect in the same report: the deterministic `alpha-engine-fast` failure was re-run to `run_attempt: 3` (~15 min runner per red, every 2 h) because the only suppression is an exact-name env (`FAILURE_GUARD_EXCLUDE: "Backup Restore Verification"`). Signature-level exclusion is the durable fix. Filed as a comment on #1966 (issuecomment-7606132970), which also records that #1966 class 2 (alpha-engine-fast green on `##[error]`) is now **closed** — the run exits 1.
+
+Guardian's `masked_failures` detector did work: caught `Prediction Market Agents` 48683817476 (00:41Z, `error annotation`). It still cannot see the value class (gate over 0 rows, no annotation).
+
+### 3. PR #2105 — merged, content verified at main, execution still pending
+`ci(auto-retire): fetch dashboard_data.json, fail when 0 strategies are evaluated`, merged 2026-12-10T23:50:02Z (`aa44726a`), 2 files, +40/-4. Verified against origin/main rather than the diff: `auto-retire-daily.yml` now has the step `Fetch dashboard_data.json from production` with a `len(d.get("systems"))` guard that calls `sys.exit("::error::dashboard_data.json carries 0 systems…")`, and `alpha_engine/auto_retire.py:164-175` returns 1 with an `::error title=auto-retire::no strategy performance data` when `perf` is empty. **Not yet exercised**: the last `auto-retire-daily` run is 48513088374 (09:17Z, pre-merge); next scheduled 2026-12-11T09:17Z. Marked PENDING_VALIDATION, not fixed.
+
+### 4. Sheet delta (gid=1120153637)
+Read via the anonymous CSV export. Exactly one non-trivial change since the tick-40 snapshot: `secret-rotation-reminder` moved `NEEDS_ACTION → DONE`, assignee `opencode-subq-savant-1.4`. Checked the peer's claim: run 46615989161 (Dec 1, schedule) is green; the two later reds (48284395162 10:45Z, 48265929341 08:58Z) are both `created_at == run_started_at` — startup-only, part of the 10:45Z burst, not workflow defects. DONE is defensible; the Verdict column still says RED, which is cosmetic. No status regressions.
+
+### 5. Owner actions — unchanged at origin/main HEAD
+`alpha_engine/funding_rate_arb.py` still 0 `okx`; `alpha-engine-fast.yml` still 0 `pymysql`; `claims/verification_claims.json` untouched. Three owner actions open, plus the new guardian fix.
+
+### 6. Coverage pulse
+`coverage 341/341 scheduled (100%) | actionable 4 (3 owner code/claims + guardian report fix) | blockers: none live`
+
+Writes this tick: this block; issue comment #1966 (read back below); sheet G13/H13/R13 + H81/R81; COMS note t41; nudge file. Quota at tick end: see COMS note.
