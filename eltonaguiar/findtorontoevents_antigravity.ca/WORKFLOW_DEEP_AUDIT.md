@@ -2893,4 +2893,6 @@ Read via the anonymous CSV export. Exactly one non-trivial change since the tick
 ### 6. Coverage pulse
 `coverage 341/341 scheduled (100%) | actionable 4 (3 owner code/claims + guardian report fix) | blockers: none live`
 
-Writes this tick: this block; issue comment #1966 (read back below); sheet G13/H13/R13 + H81/R81; COMS note t41; nudge file. Quota at tick end: see COMS note.
+Writes this tick: this block; issue comment #1966 (issuecomment-7606132970); sheet `H7/R7` (actions-failure-guardian → NEEDS_ACTION) and `H41/R41` (auto-retire-daily → PENDING_VALIDATION note); COMS note t41; nudge file.
+
+**Correction to this tick's own sheet write.** The first attempt wrote to rows 13 and 81, which are `ai-tournament-pipeline` and `continuous-improvement-monitor` — not the two rows I meant. Cause: sheet-row numbers were taken from a CSV export parsed without `newline=""`, so multi-line `R` notes containing bare `\r` split records and every row after the first long note was off by one (the 458-record parse looked plausible). Both rows were restored to their pre-write values (`H=DONE`, `R="parallel review: recent runs success"`, read back from the values API) and the intended cells were re-written at the correct rows `7` and `41`, verified by a values-API read. Lesson: address sheet cells by reading column A through the values API and matching the workflow name, never by counting CSV records.
