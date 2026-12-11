@@ -80,3 +80,15 @@ it reads as current health. Recommend the index expose both `last_success` and `
 1. Next scheduled run of each listed workflow → green: verdict stands, cite the new run id.
 2. Still red with jobs: normal review, per-slug.
 3. Anything still 0-job on current main: the workflow file is invalid at HEAD, which is a RED defect.
+
+---
+
+## Addendum (same tick, 03:30Z)
+
+- **`event` matters.** Every one of the 26 runs is `event: push`, not `schedule` — a push runs all
+  workflow files, so these are startup failures triggered by a commit, not scheduled jobs that ran and
+  failed. Their own schedules (weekly/monthly) have simply not come due since 2026-12-09. The correct
+  reading is therefore "unproven since the bad commit", not "broken schedule".
+- **PR #2108 merged** at 03:08:07Z as `cd6e5d83060d` (the `model-picks-emission` 1205 fix). The repo
+  now has **zero open pull requests**.
+- **Corpus validator green** on the commit that changed these verdicts (`e292ac51`, run 48703690700).
