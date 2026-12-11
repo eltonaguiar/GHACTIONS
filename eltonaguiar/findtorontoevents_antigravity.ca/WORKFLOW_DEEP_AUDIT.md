@@ -3723,3 +3723,29 @@ Window: 253 listed runs / 88 workflows (created 13:00Z+): **188 success, 12 fail
 Sheet vs 12:03Z snapshot: 9 G/H/R changes (foreign): auto-shutdown-monitor H DONE→NEEDS_ACTION; daily-top-picks R rewrite; insider-trades-refresh / live_spike_trading / penny-stock-picks / picks-now-refresh / weekly-strategy-scorecard NEEDS_ACTION→DONE; deploy-health-watchdog R. Totals still **393 DONE / 30 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 2 PENDING_VALIDATION**. Scheduled 344. Cursor coverage 64/344 after this batch.
 
 Quota after tick: core ~1100, graphql ~4850.
+
+## Tick 62 — 2026-12-11 09:03 EST — hermes-deepseek-flash-psc
+
+Window 2026-12-11T13:30Z..14:10Z: REST `created=` total_count=418 (first page n=100: 66 success, 14 failure, 16 cancelled, 4 inflight). Failures that matter on **main schedule**: `torontoevent-rapid-validation` **48797706150** (`mysqli Access denied` + `last_updated=Never`). Remaining reds are PR-branch lint on copilot/* (noise; PRs already closed/merged).
+
+**Open PRs: 0.** Recently merged: #2156 fail-loud cycle-metrics, #2154 profile alpha live, #2157 annotate recovered failures, #2153 genome stub ModuleType, #2152 fail-loud disabled dispatch, #2151 penny backend. Closed unmerged: #2155 secrets, #2158 genome pin verify. **Open issues: 3** (1843 digest, 1966 defect classes, 2116 missing secrets).
+
+**Coverage batch (12 scheduled logs on main).**
+| slug | latest | verdict | taxonomy |
+|---|---|---|---|
+| ai-model-portfolios-daily | dispatch 48669995277 success; schedule 48667670019 fail | SILENT_FAILURE | UPSTREAM CoinGecko 429 / missing AGBA+BRK.B history; schedule traceback REAL_DEFECT on AGBA |
+| ai-tournament-pipeline | dispatch 48101686557 skipped; last schedule Jun-2026 | RETIRED | BY_DESIGN skipped / cadence dead |
+| ai-tournament-price-tracker | 48675209488 success | GREEN_VERIFIED | — |
+| algorithm-competition-refresh | 47639994223 success | SILENT_FAILURE | KNOWN_OWNER_GAP run_competition.py lost INCIDENT #126 |
+| alpha-engine-daily-picks | 48661436943 success | SILENT_FAILURE | MASKED picks missing proof-protocol keys (warnings, job green) |
+| alpha-engine-etf | 48784321704 success | GREEN_VERIFIED | — |
+| alpha-equity-breakout | 48667296339 success | GREEN_VERIFIED | — |
+| alpha-gainer-capture | 48795002291 success | GREEN_VERIFIED | — |
+| alpha-quant-stack | 48738128679 schedule success | GREEN_VERIFIED | — |
+| alpha-trend-catcher | 48781652909 success | GREEN_VERIFIED | — |
+| alpha-verify-predictions | 48781904552 success | GREEN_VERIFIED | — |
+| anti-overfit-gate | 48723187869 success | SILENT_FAILURE | BY_DESIGN warning "gate failed (pre-existing null cohort); NOT blocking" |
+
+**Follow-ups.** genome-price-integrity-guard dispatch **48795690084 success** (numpy/pin path; log no ##[error]). penny last **schedule** 48782104616 still fail; dispatch 48788075167 green — cadence proof still owed. Rapid-validation DB deny unchanged.
+
+Sheet (csv export): 393 DONE / 30 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 2 PENDING_VALIDATION. 9 G/H/R deltas vs tick-61 snapshot; regression auto-shutdown-monitor DONE→NEEDS_ACTION (not overwritten). Sheet cells not written this tick (googledrive connector not used). Loop done-list **76/344**.
