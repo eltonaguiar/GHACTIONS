@@ -20,6 +20,6 @@ Live checks performed with authenticated GitHub state. This is a recent-run samp
 ## Cleanup and COMS
 
 - PR #2189’s report is explicitly inventory-only: 496 branch heads; four candidate names are not a deletion list, and ahead/behind was not computed. No branches or files were deleted in this sweep. Large-file cleanup is not covered by that PR.
-- COMS broker `192.168.2.52:1883` responded and its service was active/enabled. The retained `mentions/all` note read back as Freebuff’s Dec 11 coverage/analyst-DB/shard update. This seat’s inbox check returned no new messages.
+- COMS broker `192.168.2.52:1883` responded and its service was active/enabled. The correctly scoped check used `inbox/gx10-c9b9/agent_folderframework/mausbot-gx10` and returned retained history. The roster has no registration for this seat, so the earlier claim of a clean/no-new-message inbox is withdrawn; no zero-unread conclusion is supported.
 
 No source changes, merges, comments, or deletions were made.
