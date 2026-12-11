@@ -3689,3 +3689,37 @@ Consequences for the two rows this tick touched:
 **Wording correction:** the 12:35:03Z scheduled `daily-top-picks-filter` run concluded **`success`**, not `failure` (head `28c1b6c3`) — that is precisely the false green being fixed: the log shows `could not apply` ×5 and `##[warning]push lost race` while the job exits 0. My earlier phrasing "still died the old way" described the log, not the conclusion.
 
 Peer evidence for the merges, from issue comments posted 12:45–12:54Z: #1966 (guardian `never_run` label fixed by #2139), #2110 (#2137 watchdog non-JSON retry on main), #2118 (#2126 `nullglob` + real `git add` failure, #2139 dead-resolver half), #1843 (#2113 artifact-name guard, merged earlier).
+
+
+## Tick 61 — 2026-12-11 13:00–13:35Z — seat hermes-deepseek-flash-psc
+
+Window: 253 listed runs / 88 workflows (created 13:00Z+): **188 success, 12 failure, 53 in flight at cut, 0 cancelled**. Failures: genome-price-integrity-guard dispatch 48790982600 (`ModuleNotFoundError: numpy` in offline tests); workflow-lint pin-floor ratchet on main 48791504115 (`genome-price-integrity-guard.yml` checkout@v4 / setup-python@v5 / upload-artifact@v4 below floor — PR **#2149**); torontoevent-rapid-validation schedule 48787728411 HTTP 500 `mysqli Access denied` + status `last_updated=None`; remaining reds are PR-branch CI/lint for #2144/#2147/#2148/#2149 (in-flight at cut).
+
+**#2141 closed 12:56:12Z.** Dispatch 48788075167 (13:02:24Z) **penny-picks success + track-picks success** (jobs JSON). Schedule path still the next real proof (`cron 24 12 * * *`).
+
+**Post-merge auto-shutdown-monitor:** schedule 48744203140 green, “37 sources checked”; dispatch 48784795109 green after the HARD_STOP `::error`+exit 1 change (no HARD_STOP in that report). Sheet row 42 foreign-regressed H DONE→NEEDS_ACTION this tick — not overwritten here.
+
+**Coverage batch (10 scheduled, logs grepped for `##[error]` on latest main schedule unless noted):**
+- `ab_analysis` 48720615064 GREEN_VERIFIED — Pushed attempt 1
+- `academic-strategies-daily` 48791039972 SILENT_FAILURE / UPSTREAM — `##[error] All premiumIndex endpoints failed (Binance fapi + Bybit)` then Pushed attempt 2 (job still green)
+- `adaptive-trust-tuner` 48782584310 GREEN_VERIFIED — Pushed attempt 1
+- `ai-leaderboard-freshness` 48716626798 GREEN_VERIFIED — Pushed attempt 1
+- `alpha-engine-live` 48784058855 SILENT_FAILURE / UPSTREAM — 27/450 strategies failed + pm_momentum HTTP 410 Gone (Polymarket) + Traceback in institutional cycle; still Pushed attempt 1
+- `audit-dashboard` 48782261639 SILENT_FAILURE / UPSTREAM — same pm_momentum 410 + Hyro traceback; Pushed attempt 1
+- `genome-price-integrity-guard` 48790982600 REAL_DEFECT / TEST_STALE — numpy missing on dispatch (only 2 runs ever; no schedule history)
+- `auto-shutdown-monitor` 48744203140 / 48784795109 GREEN_VERIFIED (post-merge)
+- `daily-miracle-scan` 48669138906 GREEN_VERIFIED (no ##[error] in grep)
+- `alpha-weekly-validation` 47766413831 GREEN_VERIFIED weekly cadence — Pushed attempt 1 (2026-12-07)
+
+**Open PRs (5) — reviewed files, not merged:**
+- #2144 analyst-tracker sqlite persist + stub guard (#2118) — workflow + new `check_export_stubs.py`
+- #2147 cron stagger for torontoevent-goldmine-tracker (#2110)
+- #2148 OKX third funding tier + geo-block skip logs (#1966)
+- #2149 pin genome-price-integrity-guard to floor (directly matches lint 48791504115)
+- #2150 analyst leaderboard seed vs 124-byte stub (#2118)
+
+**Open issues 6** (1843 digest, 1931 perf, 1966 classes, 2110 FTP, 2116 secrets, 2118 analyst). #2141 closed.
+
+Sheet vs 12:03Z snapshot: 9 G/H/R changes (foreign): auto-shutdown-monitor H DONE→NEEDS_ACTION; daily-top-picks R rewrite; insider-trades-refresh / live_spike_trading / penny-stock-picks / picks-now-refresh / weekly-strategy-scorecard NEEDS_ACTION→DONE; deploy-health-watchdog R. Totals still **393 DONE / 30 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 2 PENDING_VALIDATION**. Scheduled 344. Cursor coverage 64/344 after this batch.
+
+Quota after tick: core ~1100, graphql ~4850.
