@@ -3624,3 +3624,51 @@ Opened **#2125**; commented **#2123** (class-wide scan) and PR **#2122**. Open: 
 
 ### Quota
 core **4,872** at start, **4,620** at 12:15Z; spend ≈ 1 run-list slice, 1 failure log, 3 watchdog run views, 8 PR run views, 8 coverage lists, 8 daily-top-picks run logs + 1 path-commits, 3 issue/PR writes. Source reads via local `git show`/`git grep` (0 core).
+
+
+---
+
+## Tick 60 — 2026-12-11 12:03Z–13:00Z (seat `hermes-deepseek-flash-psc`)
+
+### Window (315 runs / 140 workflows since 12:02:53Z)
+286 success, 25 still in flight at the cut, 3 cancelled, **1 failure**. Cancels were 2 schedule runs (`alpha-gainer-capture` 12:25:27Z, `continuous-improvement-monitor` 12:25:20Z) killed by a push-wave concurrency group, plus one superseded `auto-shutdown-monitor` dispatch (12:15:40Z) that a second dispatch (12:41:54Z) replaced.
+
+### New defect: `penny-stock-picks` track job is a bash parse error → issue #2141
+Run [48782104616](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48782104616) (`schedule`, 12:24:44Z) failed at step 5 `Track active picks` with `line 50: syntax error near unexpected token '('`, exit 2 — before Python starts. Cause: `python -c "…"` whose body contains `f"{API_BASE}/…{__import__('os').environ['SM_ADMIN_KEY']}"`; the inner `f"` closes the bash string and the `(` in `__import__('os')` is then shell syntax. Introduced by `447c24572` (12-10T15:21Z, the SM_ADMIN_KEY-as-URL-parameter fix) and touched again by `89dcd78bf` (#2097); last green schedule was 48545591148 at 12-10T12:26Z.
+
+**Class scan, exact rather than sampled:** parsed all **423** workflow files at `main` and ran `bash -n` over **2,125** `run:` blocks (after substituting `${{ … }}`, skipping `shell: python/pwsh`). **1 syntax error — this one.** No other workflow in the fleet has an unparseable `run:` body.
+
+**Why the gate missed it:** `workflow-lint.yml` disables shellcheck on purpose (`-shellcheck=`), and actionlint alone only parses YAML — so `Workflow lint (actionlint)` is green (run 48784245, 12:42:45Z) on a commit that cannot execute this step. The issue proposes a `bash -n` scan, which flags only "cannot run at all" and avoids the 1,131 style notes that motivated the shellcheck decision.
+
+### Validation closed: `daily-top-picks-filter` (#2125) → **DONE**
+Chain, all at the artifact level: fix merged as **`e53e29e16`** (PR #2137) 12:42:41Z → issue #2125 closed 12:42:43Z → dispatch run **48784952529** printed `Pushed d7615e4b on index-only attempt 1` at 12:44:46Z → `audit_dashboard/data/daily_top_picks_filter.json`'s newest commit is now **`d7615e4b3`** (12:44:44Z), replacing `0dc0a29a5` from 2026-12-05T08:26Z. The 12:35:03Z **scheduled** run still died the old way (`could not apply 28c1b6c3`, `##[warning]push lost race after 5 retries`) because it started seven minutes before the merge; the next cron run is the schedule-path check, and the pending item is narrowed to that.
+
+### `auto-shutdown-monitor` — #2122 merged, row 42 stays NEEDS_ACTION
+PR #2122 merged 12:15:34Z (`c7ef8558`), so the duplicate-`connect_timeout` TypeError is gone. The **remaining** false green is bash-level and independent of it: no `pipefail` anywhere in the workflow, so `python3 tools/backfill_null_pnl.py 2>&1 | tail -5` returns *tail's* status (0), which makes the `::error` HARD_STOP branch unreachable. Pre-fix evidence: dispatch 48784795109 (12:41:54Z) finished `success` in 3.5 min. Fix is PR **#2138** (`shell: bash -euo pipefail {0}` at job level); reviewed, tab-checked — the workflow's only two pipelines are `| tail -5` and `| tee`, both of which drain, so no SIGPIPE/141 false failure is introduced.
+
+### PR triage (6 open, was 1)
+| PR | state | verdict |
+|---|---|---|
+| **#2138** auto-shutdown pipefail | PENDING checks | **sound**; reviewed with the pipeline audit above; needs a post-merge run |
+| **#2139** analyst/guardian/scrapling | PENDING checks | **rebase required** — its `daily-top-picks-filter.yml` hunk is byte-identical to merged `e53e29e16`; the rest (guardian `not_in_window`, scrapling `[fetchers]`) is fine |
+| **#2135** FTP deploy diagnostics | SUCCESS | **superset** — keep `::error`/exit 1, adds `tools/ftp_deploy_guard.py` + 90 test lines |
+| **#2127** FTP creds observability | **0 check runs** | subset of #2135 on the same file → merge one, close the other |
+| **#2128** futures sources | **0 check runs** | substance good; needs a CI verdict before merge |
+| **#2130** analyst-tracker pathspec | **0 check runs** | substance good; needs a CI verdict before merge |
+
+The three zero-check PRs were measured three ways (GraphQL `statusCheckRollup: null`; `GET /commits/<sha>/check-runs` → `total_count: 0`; `GET /commits/<sha>/status` → `total_count: 0`) while `ci-tests.yml`'s `pull_request.paths` covers `alpha_engine/*.py`, `tests/**` and `.github/workflows/**` — every file these PRs touch. Commented on all six.
+
+### Coverage batch — 10 scheduled workflows, all GREEN_VERIFIED
+`actions-failure-guardian` (push retry → `Pushed successfully on attempt 3`), `analyst-tracker` (`Scrape complete: 12 total predictions extracted`, pushed attempt 1), `audit-hourly-update`, `claude-gainer-ml-live` (scan 311 s, pushed), `crypto-intraday-sim` (index-only attempt 1 rejected → `Pushed 253a36183 on index-only attempt 2` — the safe_commit_push ladder working as designed), `daily-feed-summary` (one caught `Read timed out` on the news feed, summary still written + FTP'd), `deploy-riseoftheclaw` (Pages deploy; the 50webs FTP target is marked unavailable in the step's own summary — the credential/observability gap PRs #2127/#2135 target), `gha-workflow-census`, `kalshi-snapshot`, `hindsight-learner` (`Evaluations written: 2`). Zero `##[error]` annotations across all ten logs. `deploy-riseoftheclaw` is the only one where "green" depends on a fallback rather than the primary target.
+
+### Sheet delta (full CSV diff vs the 12:03Z snapshot)
+**Foreign:** none this window — 461 rows, 0 foreign G/H/R changes.
+**Mine:** row **102** `daily-top-picks-filter` NEEDS_ACTION → **DONE** (R carries the merge→push→artifact chain, Q `2026-12-11 tick60`) · row **42** `auto-shutdown-monitor` R appended with the #2122/#2138 split, H left NEEDS_ACTION. Both read back by content.
+**Flag:** row **309** `penny-stock-picks` (owner `MausBot-GX10`) is `DONE` with "track job best-effort by design" — falsified by 48782104616. Not overwritten (foreign owner); recorded in #2141.
+**Totals:** 461 rows (460 workflows) → **393 DONE, 30 NEEDS_ACTION, 7 PROVISIONAL_GREEN, 5 GREEN_VERIFIED, 23 DISCARD, 2 PENDING_VALIDATION** = 32 actionable (NEEDS_ACTION + PENDING_VALIDATION).
+
+### Issues
+Opened **#2141** (penny-stock-picks bash syntax). Open: #2141, #2118, #2116, #2110, #1984, #1966, #1931, #1843 = **8**. Closed since last tick: #2125 (fixed by #2137), #2123 (fixed by #2122).
+
+### Quota
+core **2,649** at start → reset mid-run → **4,995** now; graphql 4,963. Spend ≈ 4 run-list pages, 1 failure log + 1 failure run view, 10 coverage logs, 6 PR metadata + 6 file lists + 3 check-run/status probes, 5 PR comments, 1 issue create, 1 contents GET+PUT. Class scan and repo metadata via a blobless sparse clone (0 core).
