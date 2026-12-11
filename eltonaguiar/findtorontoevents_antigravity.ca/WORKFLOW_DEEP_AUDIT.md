@@ -3032,3 +3032,13 @@ REST was spent on 4 run reads, 2 green-run logs and 3 per-workflow run lists.
 3 owner actions (OKX funding tier for alpha-engine-fast, pymysql in its pip install, `claims/verification_claims.json`),
 1 guardian fix (sample-window `never_run` + signature-level exclusion), the deploy-health-watchdog hint fix + baseline refresh,
 auto-retire validation at 2026-12-11T09:17Z, and #2107 for the live-PnL lock.
+
+### Settlement (same tick, 02:06Z) — the watchdog red was transient
+Runs at 01:55:20Z: **48694031609 GREEN** — all four endpoint checks PASS (`net_pair_fingerprint`, `net_goldmine_maintenance`,
+`ca_pair_fingerprint`, `ca_spike_scanner`), **0 `##[error]`**, and the same two drift warnings. A run 11 minutes after the red,
+on the same workflow and the same endpoints, cannot fail on a code defect. Disposition: the **liveness question is closed** (green on the next slot); the 01:43:58Z red is recorded as a per-runner
+transient (HTTP 200 + HTML body). The row stays NEEDS_ACTION for the two script-side items only — the drift+failure hint that fabricates a 1045, and the stale baseline snapshot.
+
+Lesson for the window sweep: this is the second time this tick that `conclusion=failure` at window scale resolved to
+non-code causes (tick 41: eight alpha-fast reds, all one upstream outage). Populate the window *and* confirm `jobs` before
+writing a defect verdict.
