@@ -169,16 +169,22 @@ Pushed successfully on attempt 1
 Deployed to: https://findtorontoevents.ca/findstocks/trading/
 ```
 
-And on main, the commit path that had been dead now fires — the first `AsterDEX Paper Trader` commit
-on main, read back from `repos/.../commits?sha=main`:
+The main-run log (job 149890329561, `trade`, 2026-12-11T09:51:09Z→09:52:27Z) is the same, with the
+commit now carrying real content:
 
 ```
-6f0ba493  2026-12-11T09:52:09Z  AsterDEX Paper Trader   AsterDEX paper trade: 2026-12-11T09:52:05Z [skip ci]
+[Klines] 10/10 symbols fetched via https://data-api.binance.vision
+Found 0 signals:
+1 file changed, 353 insertions(+), 12 deletions(-)
+=== Push attempt 1/8 (budget 270s) ===
+Pushed successfully on attempt 1
+Deployed to: https://findtorontoevents.ca/findstocks/trading/
 ```
 
-Side observation, not fixed: the same run's `daily-summary` job sat at `Checkout repository /
-in_progress` from 09:52:29Z for 18+ minutes with no step timeout, so the run stays `in_progress`
-(and its logs unreadable) long after `trade` finished. `daily-summary` needs a `timeout-minutes`.
+and the resulting main commit `6f0ba493` (2026-12-11T09:52:09Z, author `AsterDEX Paper Trader`)
+touches exactly one file — `trading/data/dashboard_data.json`, +353/−12 — because the committed copy
+had been frozen since the commit path broke. `trade` and `daily-summary` both concluded `success`
+(run 48758001168, completed 09:53:06Z).
 
 `data-api.binance.vision` serves the identical public `/api/v3` endpoints, is not geo-restricted, and
 is already the host `audit-drift-telemetry` reaches successfully from the same runners. `--once` now
