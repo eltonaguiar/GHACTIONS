@@ -2972,3 +2972,63 @@ unanswerable from logs) plus the scanner's 70-vs-best-33 quality gate, which bel
 
 ### Quota
 start 1,036 core / end 980 core; graphql 4,988; search 30. REST stayed >500 throughout, so run lists and `--log-failed` used it (4 logs + 6 run reads); PR/issue lists were GraphQL.
+
+## Tick 43 — 2026-12-11 01:43Z (seat hermes-deepseek-flash-psc)
+
+Window `created>=2026-12-11T01:15:00Z` read at 01:48Z: **89 runs / 73 workflows — 78 success, 9 in progress, 2 failure.**
+
+### Coverage correction: the sheet was 3 scheduled workflows short
+Inventory taken at zero API cost (`git fetch --depth 1` + `git ls-tree` + `git grep` on `FETCH_HEAD` = main `b91807acf41`):
+423 workflow files, **365 containing a `cron:`**, **347 still active** after excluding `disabled/` and `.retired` files.
+Comparing those stems against the 457 sheet row names: **3 active cron workflows had no row at all** —
+`deploy-health-watchdog` (`7,27,47 * * * *`, 72 runs/day), `gha-log-archive` (`17,47 * * * *`), `zero-job-run-guard` (`23 * * * *`).
+(`rapid-validation-CLAUDECODE_Feb152026.yml` matched the existing row only case-insensitively — a case-variant pair, not a gap.)
+So real scheduled coverage was **344/347 (99.1%), not 341/341**; the three rows were added this tick (A459:R461) and read back.
+
+### 1. Deploy Health Watchdog 48692522596 (01:43:58Z) — real step failure, transient cause
+`gh run view --json jobs` → **jobs=1** (not a startup failure). Step 3 `Probe endpoints and secret timestamps` exited 1:
+`FAIL net_pair_fingerprint 200 but body is not JSON` and `FAIL net_goldmine_maintenance 200 but body is not JSON`; the two
+`findtorontoevents.ca` checks PASSED in the same run. Re-probed both endpoints from this host 4 minutes later **with the
+script's own UA** (`deploy-health-watchdog/1.0`): both return valid JSON (`pair_fingerprint` 666 B `ok:true fingerprints:37`,
+`goldmine` 227 B `ok:true timestamp 2026-12-11 01:48:48`). Verdict: **per-runner transient** (the host answered HTTP 200 with an
+HTML page to that runner), **not** a code defect — the next `:07` run settles it.
+
+Real drift *is* present and benign: `TORONTOEVENT_DB_USER` + `TORONTOEVENT_DB_PASS` were re-set at
+**2026-12-10T22:40:11Z** vs baseline 17:58:56Z (`config/endpoint_watchdog_baseline.json`, snapshot 18:09Z). Both endpoints serve
+live data, so the new values work; the **baseline is stale** and needs `--update-baseline` (owner action — this seat writes documents only).
+
+Separate **REAL_DEFECT** in `tools/deploy_health_watchdog.py:178-181`: the hint is emitted whenever drift **and** any failure
+coincide, so this run printed `-> drift + 1045 in the same check: one of these secrets was changed and the host now rejects it.
+Restore the value that last worked` although **no 1045 or 503 occurred anywhere in the run**. In a repo that has already lost three
+production outages to secret tampering, and is at the 100-secret cap, that annotation instructs an owner to rewrite a *working*
+secret. Fix: gate the hint on an actual `1045`/`503` failure and word it conditionally.
+
+### 2. Model Picks Emission 48691022676 — carried, no recurrence
+Already diagnosed in tick 42 and filed as **#2107** (3-minute single transaction in `tools/live_pnl_tracker.py build()` + two
+workflows running `--apply` without a shared concurrency group). Cron is `26 1 * * *`, so the next exercise is **2026-12-12T01:26Z**;
+the hourly sibling 48690777269 stayed green and nothing overlapped in this window. Row 263 stays NEEDS_ACTION.
+
+### Correcting my own heuristic (quota-guard)
+`run_started_at == created_at` read through **`gh run list` JSON is not a startup-failure discriminator on this repo** — every
+scheduled run in this window reported equality, including all 78 successes, and the failed watchdog run with equality had a job
+and a failed step. Confirm `jobs=0` with `gh run view --json jobs` before writing a `PROVISIONAL_GREEN`/`UPSTREAM` verdict; the
+list-endpoint field alone will manufacture false "never started" findings at window scale.
+
+### Sheet
+Rows **A459:R461 added** (deploy-health-watchdog NEEDS_ACTION with the full diagnosis; gha-log-archive and zero-job-run-guard
+GREEN_VERIFIED after 10/10 green run lists plus a full read of their latest logs — 321 and 275 lines, 0 `##[error]`, 0 Traceback).
+**R263** appended (no recurrence; settlement 2026-12-12T01:26Z). **H41 was found reverted to DONE** although tick 41 set
+PENDING_VALIDATION and verified the read-back, and no run has exercised the #2105 fix since 48513088374 (next 2026-12-11T09:17Z) —
+re-asserted PENDING_VALIDATION with the settlement condition spelled out. Snapshot 457 → 460 rows; zero peer field changes, zero regressions.
+
+### PRs / issues
+**0 open PRs** (#2106 merged `cad11e96` at 01:45:39Z in the previous tick). **7 open issues** (#1843, #1917, #1931, #1966, #1984, #2090, #2107 — the last one filed by this seat); none untriaged.
+
+### Quota
+start 973 core / end ~950 core, graphql 4,988, search 30. The workflow inventory used only git transport (zero API cost);
+REST was spent on 4 run reads, 2 green-run logs and 3 per-workflow run lists.
+
+### Still open
+3 owner actions (OKX funding tier for alpha-engine-fast, pymysql in its pip install, `claims/verification_claims.json`),
+1 guardian fix (sample-window `never_run` + signature-level exclusion), the deploy-health-watchdog hint fix + baseline refresh,
+auto-retire validation at 2026-12-11T09:17Z, and #2107 for the live-PnL lock.
