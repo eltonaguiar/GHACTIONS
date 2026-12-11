@@ -130,3 +130,30 @@ job on a pipeline that has produced no analyst rows since 2026-03-26, not a CI d
 `Deploy Health Watchdog` remains flappy against `torontoevent.net` (passed 13:35 / 13:52 /
 14:20 / 14:35Z, failed 14:52Z); manual probes at 14:49Z returned `ok:true` on all three
 endpoints, so it is upstream intermittency rather than a code defect.
+
+## Addendum 15:30Z — #2168 landed; red set is now empty
+
+PR #2168 (`fix(analyst-tracker): never export zeros from an empty predictions DB`) arrived
+while this pass was running and was **`CONFLICTING`**. Cause: main had guarded the standalone
+`Export analyst JSON` step (skip when `SELECT COUNT(*)` is 0), while the PR deleted that step
+because `validate_all()` now owns the export and skips on an empty DB. Both were fixing the
+same hole from opposite ends.
+
+Resolved in favour of the PR side, after verifying `_export_prediction_jsons()` in
+`predictions/validation/price_validator.py` calls both `export_leaderboard_json` and
+`export_analyst_json` on every non-empty path — so deleting the duplicate step loses no
+coverage, it just removes the second zeroing route. Merge commit `430cdbb6de8` pushed to
+`fix/analyst-tracker-empty-db-export`; YAML re-parsed and step order confirmed
+(`Run price validation` → `Guard against empty/stub exports` → `Commit results`). The PR was
+then merged (squash) and auto-closed #2163.
+
+Final re-count at 15:26Z over **153 workflows**: **1 settled non-success** —
+`Continuous Improvement Monitor` at 14:20Z `cancelled`, which is concurrency churn, not a
+failure. **0 open PRs, 1 open issue** (#1843, the living digest). Main CI for the merge runs
+`48813166957` / `48813190641` were still in flight at capture time.
+
+Note for whoever picks up #2163's second half: a `workflow_dispatch` of analyst-tracker
+(`48810835823`, 15:12Z) was in the `scrape-analysts` job at capture. That is the right test —
+if its commit leaves `total_analysts` at 0, the scraper is not persisting analyst-attributed
+rows and the guard will correctly go red again at 15:34Z. Fixing the destructive export stops
+the files being zeroed; it does not create data.
