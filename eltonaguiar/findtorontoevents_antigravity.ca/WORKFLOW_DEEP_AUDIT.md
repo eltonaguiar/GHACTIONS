@@ -4020,3 +4020,27 @@ PRs: **#2187** OPEN coverage-upload (+172/−4); mergeable CONFLICTING/UNKNOWN; 
 Sheet: 393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION. No G/H/R delta. Cells not written.
 
 Quota start core 4918 / graphql 4914.
+
+## 2026-12-11 15:47 EST — tick 73 hermes-deepseek-flash-psc (12 scheduled)
+
+Quota start this tick core 3603 / graphql 4728; mid ~3529 / 4999.
+
+Open PRs: **#2189** docs read-only 496-branch inventory (+627/−0, 3 files under reports/branch-inventory-2026-12-11 + updates/). mergeable UNKNOWN. Docs-only; KEEP main/gh-pages; not a delete list. Issue **#2190** digest (replaces #2182): latest mix failure=2 success=197 unknown=3. Live reds: QA Market Validation run 48866203359 (Run QA ledger exit 1); Refresh Top Movies Data 48851157340 dispatch 422 disabled workflow 283086398.
+
+Coverage batch:
+
+- **GREEN_VERIFIED** `ghcopilot-paper-monitor` 48869137433 — pytest 23 passed; observations=0; commit `3f23cf3d` ledger + push attempt 1.
+- **SILENT_FAILURE / TEST_STALE+UPSTREAM** `goldmine-tracker` 48850051161 — archive/health `Unauthorized`; maintenance `ok:true` 14 alerts; penny: no new picks 73 days (alert_date 2026-04-30). Masked curl `|| echo ok:false`.
+- **GREEN_VERIFIED** `h004-backtest` 47764827921 (weekly 2026-12-07) — UHN quote 404 delisted → UNTESTED synthetic fallback; cache write; `Pushed successfully on attempt 1`.
+- **SILENT_FAILURE / REAL_DEFECT MASKED** `hierarchical-bayes` 48699147006 — 4/4 strategies `Insufficient assets (0)` then `|| echo ::warning::Bayesian model failed` (ema_crossover, bollinger_bounce, crypto_momentum_trend, rsi_mean_reversion). Job green, no model fit.
+- **SILENT_FAILURE / REAL_DEFECT** `hoffman-tracker` 48846876451 — checkout + `pip install pymysql requests` then job ends. No tracker script, no DB write, no artifact. Same class as ml-health-monitor.
+- **GREEN_VERIFIED** `honest-kill-switch` 48786769743 — KILLED 50 / SURVIVORS 13; pushed attempt 1.
+- **GREEN_VERIFIED** `hourly-master-picks` 48862330200 — Active systems 4/10, 46 signals, 30 consensus; velocity_* local JSON extra-data; push attempt 2 after race.
+- **GREEN_VERIFIED** `hub-sync` 48866986410 — Exported 0 winning combos; still committed `9b24f549` + push attempt 1.
+- **GREEN_VERIFIED** `hyro-bridge-regen` 48721851970 — Wrote hyro_quan_bridge.json (15 symbols); commit `acbc6fe2`.
+- **GREEN_VERIFIED** `hyro-daily` 48789166067 — scanned 11, 0 passed Hyro filters (BY_DESIGN empty picks); 35 backtest rows; artifact hyro-json-48789166067 4279 B.
+- **GREEN_VERIFIED** `incidents-enhancements-nightly` 48716835162 — incidents.html 1,198,418 B + feed 1,253,676 B; push attempt 1 race then FTP uploads 5/12/19.
+- **GREEN_VERIFIED** `incubator-pipeline` 48732713782 — Saved 35 candidates SQLite+MySQL; uploaded incubator.html/report/paper_ready.
+
+Sheet: Status2 snapshot unchanged vs tick 72 (393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION). No G/H/R writes this tick (owed: hoffman-tracker + hierarchical-bayes NEEDS_ACTION notes).
+
