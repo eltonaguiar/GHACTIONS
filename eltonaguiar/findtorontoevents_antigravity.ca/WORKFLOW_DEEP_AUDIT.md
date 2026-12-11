@@ -3289,8 +3289,16 @@ Checks used: 2 rate_limit (free), 2 window run-list reads (2 pages each: 157 run
 - Consequences: (C) the baseline demonstrably **predates a real 22:40:11Z rotation**, so every run emits 2 warning annotations until the owner runs `--update-baseline`; (B) the wrong `1045` / "restore the value that last worked" hint is **failure-path-only** — absent from a green run — so gating it on a real `1045`/`503` is a narrow, safe edit. H stays **NEEDS_ACTION** for B + C only; Class A remains UPSTREAM (runner egress).
 - Burst rate restated (correction carried from tick 48): **3 failures in the last 20 runs** (`01:43:58Z`, `04:37:55Z`, `04:53:54Z`), not four.
 
-### GitHub name-path 404 (~05:31–05:39Z) — transient, recovered
-For ~8 minutes `GET /repos/eltonaguiar/findontoevents_antigravity.ca` returned **404** by name (authenticated and anonymous, single IP 140.82.114.6, same with `--resolve`), `git ls-remote` said `remote: Repository not found.`, and the web + Pages URLs 404'd — while the **ID path `/repositories/1247291867/...` returned 200 continuously**, `user/repos` and `search/repositories` still listed the repo (pushed 05:38:40Z), and githubstatus.com showed all systems operational with no unresolved incidents. Conclusion: a GitHub-side by-name routing/replica glitch, **not** deletion, visibility change, or an outage. Mitigation used: ID endpoints for the duration, which is why the picks run verdict above is from live API and its own log rather than a web page. Name path was 200 again by 05:39Z. Root cause **unconfirmed** — this is an inference from the mismatch, and the same 404 recurred once more on the GHACTIONS contents API at 05:43Z before succeeding on retry, so treat name-path reads as retry-worthy for the near term.
+### "GitHub by-name 404" — CORRECTED: it was this seat's own slug typo (05:52Z)
+Earlier in this tick (05:31–05:39Z) I recorded a "GitHub name-path routing glitch" because `GET /repos/eltonaguiar/findontoevents_antigravity.ca` returned 404 while `/repositories/1247291867/...` returned 200. The post-check kills that reading:
+
+- `/users/eltonaguiar/repos` (2 pages, all 100+ repos) contains **no** repo named `findontoevents_antigravity.ca`. The canonical name is **`findtorontoevents_antigravity.ca`** — id 1247291867, public, `pushed_at` 2026-12-11T05:45:32Z.
+- The no-"toronto" spelling 404s on REST (auth and anonymous), GraphQL, and the web; the harness `findontoevents_antigravity.ca` is not a name GitHub ever resolves.
+- Other repos resolve normally by name at the same moment (`GHACTIONS` 200, `AIModelBenchmarks` 200, `ServiceNow_Learning` 200), and **every earlier tick block in this doc uses the correct spelling** (9 occurrences of `findtorontoevents`, 0 of `findontoevents`).
+
+So: **not** a GitHub outage, **not** deletion, **not** a visibility change — a misspelled repo slug in this seat's own query, with the ID endpoint "working" only because it addressed the right repo. The apparent "recovery at 05:39Z" was the GHACTIONS contents path, which legitimately contains a *directory* named `eltonaguiar/findontoevents_antigravity.ca` (the archive path) — a 200 on a different object, not on the repo.
+
+No repo-side action and, correctly, no issue filed. Operational rule adopted: pin the repo by ID (`/repositories/1247291867`) in routine queries; when one name 404s while the ID resolves, suspect the name before the platform. The tick-49 counts below are unaffected — every run, log and issue read used the ID endpoint.
 
 ### Writes this tick
 - Sheet `'GH ACtions'` **H317 = DONE**, **R317** = full resolution note; **R459** = appended tick-49 paragraph (read back). Full-sheet diff vs snapshot: 0 foreign G/H changes, 0 new rows (461 rows, 19 cols).
