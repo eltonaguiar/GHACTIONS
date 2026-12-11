@@ -4121,3 +4121,29 @@ Quota start core 4050 / graphql 4883; end TBD. Open PRs 0. Issue #2190 digest un
 Sheet: no G/H/R writes. Status2 snapshot unchanged 393 DONE / 31 NEEDS_ACTION. Owed: meme-scanner, ml-battleground-f, ml-battleground-retrain + prior dry_run/macd/ml-forward/reviver/mysql-stale/hoffman/bayes.
 
 coverage 246/341 scheduled (72%) | actionable 31+3 new silent
+
+
+## 2026-12-11 18:14 EST — tick 77 hermes-deepseek-flash-psc (12 scheduled)
+
+Quota start core 4995 / graphql 4914; mid ~4937/4905.
+
+| slug | run | hist last10 | verdict | taxonomy | evidence |
+|---|---|---|---|---|---|
+| operator-review-today | 48736737301 | 10 success | GREEN_VERIFIED | — | wrote operator_review_today.json picks=2; pushed 3d1b08c |
+| ops-log-audit | 48890894979 (latest 48896291653 in_progress skipped) | 9 success + 1 in_progress | GREEN_VERIFIED | — | artifacts audit-shard-0/1/2 uploaded |
+| optimize-score-thresholds | 48704994765 | 9 success / 1 fail (47027143974 2026-12-03) | GREEN_VERIFIED | TEST_STALE old fail | 3500 picks WR=39.4%; wrote thresholds; pushed f653fb54 |
+| outcome-resolver | 48892437082 | 10 success | GREEN_VERIFIED | UPSTREAM mysql timeout warning | resolved 1 stale + 2 unresolved; active_picks_sync DRY-RUN reports; pushed; ##[warning] MySQL 2013 timeout on backfill summary |
+| overnight-mutations | 48491829468 | 9 success / 1 cancelled | SILENT_FAILURE | UPSTREAM | Binance HTTP 451 all mirrors + CoinGecko 400; still pushed 2-line skip-ci |
+| paper-pilot-daily | 48794172247 | 10 success | SILENT_FAILURE | TEST_STALE | ##[warning] harness non-zero; no status JSON; no artifacts |
+| parquet-ingest | 48871031157 | 10 success | SILENT_FAILURE | BY_DESIGN | Ingested 15000 bars; `data/parquet` gitignored; nothing to push |
+| pead-shadow-collector | 48887676433 | 10 success | GREEN_VERIFIED | — | 499 files commit 16d74a96; pushed |
+| penny-skyrocket-runner | 48805013844 | 10 success | SILENT_FAILURE | KNOWN_OWNER_GAP | 0 picks / 42 symbols; still pushed |
+| pick-data-quality-gate | 48792755172 | 9 success / 1 fail (48479747827 crash, recovered) | GREEN_VERIFIED | — | PASS 2251 rows; gate verdict non-blocking by design |
+| pick-funnel-nightly | 48715527517 | 10 success | GREEN_VERIFIED | — | wrote pick_funnel jsons; MySQL 1062 duplicate on tournament_rating_algorithms |
+| pick-monitor-30min | 48886871402 | 10 success | GREEN_VERIFIED | — | 72 active picks; all valid; pushed 0cdcf1e3 |
+
+PRs open: 0. Issue #2190 still the digest.
+
+Sheet Status2 unchanged 393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION. Wrote R300/R303/R305/R308 only.
+
+coverage 258/341 scheduled (76%) | remaining ~83 scheduled
