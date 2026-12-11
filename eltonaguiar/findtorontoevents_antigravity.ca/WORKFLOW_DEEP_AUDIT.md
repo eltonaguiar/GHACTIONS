@@ -3749,3 +3749,30 @@ Window 2026-12-11T13:30Z..14:10Z: REST `created=` total_count=418 (first page n=
 **Follow-ups.** genome-price-integrity-guard dispatch **48795690084 success** (numpy/pin path; log no ##[error]). penny last **schedule** 48782104616 still fail; dispatch 48788075167 green — cadence proof still owed. Rapid-validation DB deny unchanged.
 
 Sheet (csv export): 393 DONE / 30 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 2 PENDING_VALIDATION. 9 G/H/R deltas vs tick-61 snapshot; regression auto-shutdown-monitor DONE→NEEDS_ACTION (not overwritten). Sheet cells not written this tick (googledrive connector not used). Loop done-list **76/344**.
+## Tick 63 — 2026-12-11 09:39 EST — hermes-deepseek-flash-psc
+
+Window `created=2026-12-11T14:00:00Z..14:50:00Z` total **221**. First page (100): **78 success, 1 failure, 21 in flight**. Main-schedule red: `Analyst Tracker Top 20 Crypto Analysts` **48803733947**. Rapid-validation still red on later hours (48797706150 / 48787728411) `mysqli Access denied`.
+
+**Open PRs: 0.** Open issues **2** (GraphQL): **1843** digest, **1966** defect classes. **#2116** no longer open vs tick 62.
+
+**Coverage batch — 12 scheduled logs (main, latest completed).**
+| slug | latest | verdict | taxonomy |
+|---|---|---|---|
+| gha-quality-framework | 48782369441 success | GREEN_VERIFIED | UPSTREAM cache reserve fail non-blocking |
+| genome-evolution | 48491826120 dispatch success; last schedule 47619831989 | GREEN_VERIFIED | weekly cadence |
+| gha-summary-report | 48786843369 success | GREEN_VERIFIED | — |
+| self_optimizing_trading | 48782503373 success | GREEN_VERIFIED | — |
+| money-ready-snapshot | 48732876300 success | GREEN_VERIFIED | MASKED push attempt 1 lost race; **Pushed attempt 2** |
+| gha-health-audit | 48785730103 success | GREEN_VERIFIED | — |
+| hc-parity | latest 48276057930 dispatch success; fail 47860290193 | GREEN_VERIFIED | REAL_DEFECT historical `divergent=1` then dispatch green |
+| backfill | 48785535677 success (48805040003 in flight) | GREEN_VERIFIED | — |
+| db-freshness-guardian | 48800533338 success | GREEN_VERIFIED | — |
+| qa-market-validation | 48799913973 success | GREEN_VERIFIED | — |
+| regime-terminal | 48800811544 success | GREEN_VERIFIED | MASKED push attempt 1; **Pushed attempt 2** |
+| quan-engine-live | 48801671025 success | GREEN_VERIFIED | — |
+
+**Follow-ups.** penny last **schedule** 48782104616 still fail; dispatch 48788075167 green — cadence proof still owed. Rapid-validation DB deny unchanged. Analyst-tracker new red **48803733947**.
+
+**Sheet vs tick-62 snapshot.** 2 G/H/R deltas: `live-monitor-refresh` R rewrite (live price fetch fail on 48795321824); `torontoevent-rapid-validation` H PENDING_VALIDATION → **NEEDS_ACTION** (DB deny). Totals **393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION**. Sheet cells **not written** (connector unused).
+
+Quota start core **2400**, graphql **4626**.
