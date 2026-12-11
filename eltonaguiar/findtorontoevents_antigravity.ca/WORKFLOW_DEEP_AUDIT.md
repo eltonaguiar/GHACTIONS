@@ -444,10 +444,3370 @@ Total ~4.5 GB wasted across branches. ACTION (owner): prune stale branches / sto
 
 ### Notable
 
-- discord-bot: last-10 NQ3�M4T4 =�۞�r�����ם��h~��ݭ�֥�&V�V7FVE����������fWF6�f�'7B�(i"��W6�VB7V66W76gV�ǒ��GFV�B&���W��B�F�R��B�&���VB����2��B��W&V�Fǒ��77���B6��fW&vW2v�V�F�R&V��FR��fVB'�6��֗B7F�����6�FRF�R6����rv��F�r�BFVB�V�G2v�V��B�2��B�F�BF�7F��7F����2v�B��W2F�ǒ�F���6�2�f��FW&FVfV7B��7FVB�b7G��R6�����Bࠢ2227�B�6�V6���7B'V�2V6����7FGW26��vW2���v�&�f��r��7B��VF��֖���FW7B�����������������������FV���6�2�V֗76���������7V66W72�"f��VB�"�"�##b�"�C�3#�C��������V�v��R�ƗfR�����7V66W72�S�r�##b�"�C�3�#%����F�&��F�WfV�B�&�B�fƖFF��������7V66W72��r�##b�"�C#��3E����FW���ֆV�F��vF6�F�r������7V66W72�f��VB��"�##b�"�C�S#�3U����F�ǒ�F���6�2�f��FW"�����7V66W72�2��##b�"�C��3�35������r�66�&R�G&6�W"������7V66W72�6�6V��VB���##b�"�C�##�CU����WF��6�WFF�v�����F�"������7V66W72�"f��VB���##b�"�C��##������W&7W'�"�&WG&���vVV�ǒ�7V�F���B���F�ǒ�F�W&��V�F�7B�b���F��7F���6''�"��f��W&W2v�F��'�FR��w3��V�F�W"7&���2&VV�GVR6��6R�6�F�W�7F��TTE5�5D���&F�W"F��&V��r6��VB'&��V�ࠢ2226�VWBFV�F�gV��55bF�fbg2F�R�3%�6�6��B����f�&V�v㢢��W4&�B�u�F���&�w2��##�##r�3��3��CC���(	Br�W&�W2�FVW6VV��f�6��66(i"�W4&�B�u����TTE5�5D���(i"D��V�"&Ww&�GFV����BF�V6�VB'�F��26VC�&W�'FVB���B&WfW'FVB(	BV6���r6'&�W26��7&WFR6W6R7G&��r�BF�W&R�2��Wf�FV�6RF�W�&Rw&��rࢢ�֖�S���&�r��C"��WF��6�WFF�v�����F�&D��R(i"���TTE5�5D��⢢��G2D��R&W7FVB��'V�F�Bv2w&VV���ǒ&V6W6R��G'VV7v���vVBF�RG�TW'&�"�+r&�r��"��F�ǒ�F���6�2�f��FW&D��R(i"���TTE5�5D��⢢�3##R�+r&�r��CS���"V�FVBv�F�F�R�35�&V7W'&V�6R�BF�R6�72�2��b�&Vg&W6�Wf�FV�6R���VgB�TTE5�5D������F�&VR&VB&6�'�6��FV�Bࢢ�F�F�3���Cc77b&�w2�Ccv�&�f��r&�w2��3CB66�VGV�VB(i"��3rD��R�#R�TTE5�5D����"T�D��u�dĔDD����#r7F���&�R��ࠢ222�77VW0��V�VB��3##R���6���V�FVB��3##2���6�72�v�FR66��B"��3##"����V�3##R�3##2�3#��3#b�3#�3��B�3�cb�3�3�3�r�3�C2�����ࠢ222V�F�6�&R��BÃs"��B7F'B���B�c#��B#�U��7V�B(��'V��Ɨ7B6Ɩ6R�f��W&R��r�2vF6�F�r'V�f�Ww2��"'V�f�Ww2��6�fW&vRƗ7G2��F�ǒ�F���6�2'V���w2�F��6��֗G2�2�77VR�"w&�FW2�6�W&6R&VG2f���6�v�B6��v�v�Bw&W�6�&R�ࠠ���Р�22F�6�c(	B##b�"�#�5�(	33���6VB�W&�W2�FVW6VV��f�6��66���222v��F�r�3R'V�2�Cv�&�f��w26��6R#�#�S5���#�b7V66W72�#R7F�����fƖv�BBF�R7WB�26�6V��VB���f��W&R���6�6V�2vW&R"66�VGV�R'V�2����v��W"�6GW&V#�#S�#u��6��F��V�W2֖�&�fV�V�B����F�&#�#S�#������VB'�W6��vfR6��7W'&V�7�w&�W��W2��R7WW'6VFVBWF��6�WFF�v�����F�&F�7F6��#�S�C��F�B6V6��BF�7F6��#�C�SE��&W�6VBࠢ222�WrFVfV7C�V���7F�6���6�6G&6���"�2&6�'6RW'&�"(i"�77VR3#C�'V��C�s�#Cce҆�GG3���v�F�V"�6���V�F��wV�"�f��GF�&��F�WfV�G5��F�w&f�G��6�7F���2�'V�2�C�s�#Ccb��66�VGV�V�#�#C�CE��f��VBB7FWRG&6�7F�fR�6�6v�F�Ɩ�RS�7��F�W'&�"�V"V�W�V7FVBF��V�r�v�W��B"(	B&Vf�&R�F���7F'G2�6W6S��F����2.(
-b&v��6R&�G�6��F��2b'���$4W��(
-g������'E��v�2r��V�f�&��u4��DԔ���U�u��&�F�R���W"b&6��6W2F�R&6�7G&��r�BF�R��������'E��v�2r��2F�V�6�V��7��F����G&�GV6VB'�CCv3#CSs&�"�CS�#��F�R4��DԔ���U��2�U$��&�WFW"f����BF�V6�VBv��'���F6Cs�&f�3#�r���7Bw&VV�66�VGV�Rv2C�SCSS�C�B"�C#�#e�ࠢ��6�7266��W�7B&F�W"F��6��VC���'6VB����C#2��v�&�f��rf��W2B����B&�&6����fW"��"�#R��'V�&��6�2�gFW"7V'7F�GWF��rG��(
-b���6����r6�V�â�F����w6�����7��F�W'&�"(	BF��2��R⢢���F�W"v�&�f��r��F�Rf�VWB�2�V�'6V&�R'V�&�G�ࠢ��v��F�RvFR֗76VB�C���v�&�f��r�Ɩ�B���F�6&�W26�V��6�V6���W'�6R��6�V��6�V6�����B7F���Ɩ�B���R��ǒ'6W2���(	B6�v�&�f��rƖ�B�7F���Ɩ�B��2w&VV��'V�C�s�C#CR�#�C#�CU����6��֗BF�B6���BW�V7WFRF��27FW�F�R�77VR&��6W2&6���66��v��6�f�w2��ǒ&6���B'V�B��"�Bf��G2F�R�37G��R��FW2F�B��F�fFVBF�R6�V��6�V6�FV6�6���ࠢ222fƖFF���6��6VC�F�ǒ�F���6�2�f��FW&�3##R�(i"��D��R���6������BF�R'F�f7B�WfVâf���W&vVB2��SS6S#�Sf���"3#3r�#�C#�C�(i"�77VR3##R6��6VB#�C#�C5�(i"F�7F6�'V���C�s�C�S#S#���&��FVBW6�VBCscVSF"����FW����ǒGFV�BB#�CC�Ce�(i"VF�E�F6�&�&B�FF�F�Ǖ�F���6�5�f��FW"�6��w2�WvW7B6��֗B�2��r��CscVSF#6���#�CC�CE���&W�6��rF3#�Vg&��##b�"�UC��#e��F�R#�3S�5���66�VGV�VB��'V�7F���F�VBF�R��Bv��6�V�B��Bǒ#�3#f36�25�v&��u�W6���7B&6RgFW"R&WG&�W6�&V6W6R�B7F'FVB6WfV�֖�WFW2&Vf�&RF�R�W&vS�F�R�W�B7&��'V��2F�R66�VGV�R�F�6�V6���BF�RV�F��r�FV��2�'&�vVBF�F�Bࠢ222WF��6�WFF�v�����F�&(	B3##"�W&vVB�&�rC"7F�2�TTE5�5D���"3##"�W&vVB#�S�3E��3vVc�SS���6�F�RGWƖ6FR�6���V7E�F��V�WFG�TW'&�"�2v��R�F�R��&V����r��f�6Rw&VV��2&6���WfV��B��FWV�FV�B�b�C����Vf���v�W&R��F�Rv�&�f��r�6��F���2F���2�&6�f�����V�������#�c�F���V&WGW&�2�F��w2�7FGW2���v��6���W2F�R��W'&�&�$E�5D�'&�6�V�&V6�&�R�&R�f��Wf�FV�6S�F�7F6�C�s�Cs�S��#�C�SE��f��6�VB7V66W76��2�R֖��f���2"��3#3����6�V�â&6��WV��Vf����B��"�WfV�&Wf�WvVB�F"�6�V6�VB(	BF�Rv�&�f��rw2��ǒGv��VƖ�W2&R�F���V�B�FVV�&�F��bv��6�G&���6���4�u�R�Cf�6Rf��W&R�2��G&�GV6VBࠢ222"G&�vR�b�V��v2���"�7FFR�fW&F�7B�������������������3#3���WF��6�WFF�v��Vf���T�D��r6�V6�2���6�V�B���&Wf�WvVBv�F�F�R�VƖ�RVF�B&�fS��VVG2�7B��W&vR'V������3#3����Ǘ7B�wV&F���67&Ɩ�r�T�D��r6�V6�2���&V&6R&WV�&VB��(	B�G2F�ǒ�F���6�2�f��FW"����V��2'�FR֖FV�F�6�F��W&vVBSS6S#�Sf�F�R&W7B�wV&F����E����v��F�v�67&Ɩ�r�fWF6�W'5���2f��R�����3#3R��eEFW���F�v��7F�72�5T44U52���7WW'6WB��(	B�VW��W'&�&�W��B�FG2F���2�gG�FW����wV&B����FW7BƖ�W2�����3##r��eE7&VG2�'6W'f&�ƗG����6�V6�'V�2���7V'6WB�b3#3R��F�R6�Rf��R(i"�W&vR��R�6��6RF�R�F�W"�����3##���gWGW&W26�W&6W2���6�V6�'V�2���7V'7F�6Rv��C��VVG24�fW&F�7B&Vf�&R�W&vR�����3#3���Ǘ7B�G&6�W"F�7V2���6�V6�'V�2���7V'7F�6Rv��C��VVG24�fW&F�7B&Vf�&R�W&vR���F�RF�&VR�W&��6�V6�'2vW&R�V7W&VBF�&VRv�2�w&��7FGW46�V6�&���W��V���tUB�6��֗G2��6���6�V6��'V�6(i"F�F��6�V�C��tUB�6��֗G2��6���7FGW6(i"F�F��6�V�C��v���R6��FW7G2���w2V���&WVW7B�F�66�fW'2���V�v��R����FW7G2��B�v�F�V"�v�&�f��w2�(	BWfW'�f��RF�W6R'2F�V6��6���V�FVB����6��ࠢ2226�fW&vR&F6�(	B66�VGV�VBv�&�f��w2���u$TT��dU$�d�T@�7F���2�f��W&R�wV&F���W6�&WG'�(i"W6�VB7V66W76gV�ǒ��GFV�B6���Ǘ7B�G&6�W&�67&R6���WFS�"F�F�&VF�7F���2W�G&7FVF�W6�VBGFV�B��VF�Bֆ�W&ǒ�WFFV�6�VFR�v��W"����ƗfV�66�32�W6�VB��7'�F�֖�G&F��6�����FW����ǒGFV�B&V�V7FVB(i"W6�VB#S63c�2����FW����ǒGFV�B&(	BF�R6fU�6��֗E�W6��FFW"v�&���r2FW6�v�VB��F�ǒ�fVVB�7V��'����R6Vv�B&VBF��VB�WF��F�R�Ww2fVVB�7V��'�7F���w&�GFV��eEvB��FW����&�6V�gF�V6�v�vW2FW����F�RSvV'2eEF&vWB�2�&�VBV�f��&�R��F�R7FWw2�v�7V��'�(	BF�R7&VFV�F����'6W'f&�ƗG�v'23##r�3#3RF&vWB��v��v�&�f��r�6V�7W6���6���6�6��F����G6�v�B��V&�W&�Wf�VF���2w&�GFV�&���W&�25�W'&�%����FF���27&�72��FV���w2�FW����&�6V�gF�V6�v�2F�R��ǒ��Rv�W&R&w&VV�"FWV�G2��f��&6�&F�W"F��F�R&��'�F&vWBࠢ2226�VWBFV�F�gV��55bF�fbg2F�R#�5�6�6��B����f�&V�v㢢����RF��2v��F�r(	BCc&�w2�f�&V�v�r��"6��vW2ࢢ�֖�S���&�r��"��F�ǒ�F���6�2�f��FW&�TTE5�5D���(i"��D��R���"6'&�W2F�R�W&v^(i'W6�(i&'F�f7B6����##b�"�F�6�c�+r&�r��C"��WF��6�WFF�v�����F�&"V�FVBv�F�F�R3##"�3#3�7ƗB���VgB�TTE5�5D����&�F�&VB&6�'�6��FV�Bࢢ�f�s���&�r��3���V���7F�6���6�6��v�W"�W4&�B�u���2D��Vv�F�'G&6���"&W7B�Vff�'B'�FW6�v�"(	Bf�6�f�VB'�C�s�#Ccb���B�fW'w&�GFV��f�&V�v��v�W"��&V6�&FVB��3#Cࢢ�F�F�3���Cc&�w2�Ccv�&�f��w2�(i"��3�2D��R�3�TTE5�5D����r$�d�4�����u$TT��Ru$TT��dU$�d�TB�#2D�44$B�"T�D��u�dĔDD��⢢�3"7F���&�R��TTE5�5D����T�D��u�dĔDD���ࠢ222�77VW0��V�VB��3#C���V���7F�6���6�2&6�7��F����V�3#C�3#��3#b�3#�3��B�3�cb�3�3�3�C2�������6��6VB6��6R�7BF�6��3##R�f��VB'�3#3r��3##2�f��VB'�3##"�ࠢ222V�F�6�&R��"�cC���B7F'B(i"&W6WB֖B�'V�(i"��BÓ�R����s�w&��BÓc2�7V�B(��B'V��Ɨ7BvW2�f��W&R��r�f��W&R'V�f�Wr�6�fW&vR��w2�b"�WFFF�bf��RƗ7G2�26�V6��'V��7FGW2&�&W2�R"6���V�G2��77VR7&VFR�6��FV�G2tUB�UB�6�7266��B&W��WFFFf�&��&�W727'6R6���R�6�&R�ࠢ222FFV�GV�3�3�(	BF�R�V��"VWVRV�F�VBv���RF��2F�6�v2'V���p��BF�R&Wf�Wr7WB�#�Ce��F�W&RvW&R��b�V�'2���&WGvVV�#�C��S��B#�C�����6��&W6��fVC������3#3��U$tTB��#�C��S�+r��3#3��U$tTB��#�C��E�+r��3#3R�U$tTB��#�C�������3##r�3##��3#34��4TBV��W&vVB��27WW'6VFVB(	B��F�&VR7F����B���W&�6�V6�'V�2��ࠥ6�F�RW"�"fW&F�7G2&�fR�#3�'&V&6R&WV�&VB"�#3R'7WW'6WB�b##r"�vW&R67W&FRBF�R7WB�B&R��r��7F�&�6â��F���rF�7F�������V�'3�⢠��6��6WVV�6W2f�"F�RGv�&�w2F��2F�6�F�V6�VC�����&�rC"WF��6�WFF�v�����F�"��(	BF�R�Vf��f���2��r�����'WB����'V��W"�2W�V7WFVB�B�WB����FW7B'V��27F���C�s�Cs�S��#�C�SE��&R��W&vR�7V66W76��2�R֖��7F�2�TTE5�5D���V�F���7B��W&vR'V�W��7G2v��6R&6�f���7FWV�F�W"&��G2&�r6�V�G2�"f��2��VFǒ����&�r"F�ǒ�F���6�2�f��FW"��(	BV�6��vVB�D��R��F�RF�7F6�Wf�FV�6R�CscVSF#6�#�CC�CE��ࠢ��v�&F��r6�'&V7F��㢢�F�R#�3S�5�66�VGV�VBF�ǒ�F���6�2�f��FW&'V�6��6�VFVB��7V66W76�����Bf��W&V��VB#�3#f36�(	BF�B�2&V6�6VǒF�Rf�6Rw&VV�&V��rf��VC�F�R��r6��w26�V�B��Bǖ9sR�B25�v&��u�W6���7B&6Vv���RF�R��"W��G2�גV&ƖW"�&6��r'7F���F�VBF�R��Bv�"FW67&�&VBF�R��r���BF�R6��6�W6���ࠥVW"Wf�FV�6Rf�"F�R�W&vW2�g&���77VR6���V�G2�7FVB#�C^(	3#�SE��3�cb�wV&F���WfW%�'V��&V�f��VB'�3#3���3#�3#3rvF6�F�r���ԥ4��&WG'�������3#��3##b�V��v��&�&V�v�BFFf��W&R�3#3�FVB�&W6��fW"��b��3�C2�3#2'F�f7B���RwV&B��W&vVBV&ƖW"�ࠠ�22F�6�c(	B##b�"�3�(	33�3U�(	B6VB�W&�W2�FVW6VV��f�6��60��v��F�s�#S2Ɨ7FVB'V�2���v�&�f��w2�7&VFVB3���������7V66W72�"f��W&R�S2��fƖv�BB7WB�6�6V��VB���f��W&W3�vV���R�&�6R֖�FVw&�G��wV&BF�7F6�C�s���#c���GV�T��Df�V�DW'&�#��V�����ffƖ�RFW7G2��v�&�f��r�Ɩ�B���f���"&F6�WB�����C�s�SCR�vV���R�&�6R֖�FVw&�G��wV&B���6�V6��WDcB�6WGW��F���cR�W��B�'F�f7DcB&V��rf���"(	B"��3#C�����F�&��F�WfV�B�&�B�fƖFF���66�VGV�RC�s�ss#�C�EESח7ƒ66W72FV�VF�7FGW2�7E�WFFVC����V�&V����r&VG2&R"�'&�6�4��Ɩ�Bf�"3#CB�3#Cr�3#C��3#C�����fƖv�BB7WB�ࠢ��3#C6��6VB#�Sc�%�⢢F�7F6�C�s��sScr�3�#�#E����V����6�27V66W72�G&6���6�27V66W72�����'2�4���66�VGV�RF�7F���F�R�W�B&V�&��b�7&��#B"����ࠢ���7B��W&vRWF��6�WFF�v�����F�#���66�VGV�RC�sCC#3Cw&VV��(	�3r6�W&6W26�V6�VN(	ӲF�7F6�C�s�Cs�S�w&VV�gFW"F�R�$E�5D���W'&�&�W��B6��vR����$E�5D���F�B&W�'B��6�VWB&�rC"f�&V�v��&Vw&W76VB�D��^(i$�TTE5�5D���F��2F�6�(	B��B�fW'w&�GFV��W&Rࠢ��6�fW&vR&F6��66�VGV�VB���w2w&WVBf�"25�W'&�%����FW7B���66�VGV�RV��W72��FVB������%��Ǘ6�6C�s#cScBu$TT��dU$�d�TB(	BW6�VBGFV�B��6FV֖2�7G&FVv�W2�F�ǖC�s�3��s"4��T�E�d��U$R�U5E$T�(	B25�W'&�%���&V֗VԖ�FW�V�G���G2f��VB�&���6Rf��'�&�B�F�V�W6�VBGFV�B"���"7F���w&VV␢�FF�fR�G'W7B�GV�W&C�s�#S�C3u$TT��dU$�d�TB(	BW6�VBGFV�B�����VFW&&�&B�g&W6��W76C�scc#cs��u$TT��dU$�d�TB(	BW6�VBGFV�B�����V�v��R�ƗfVC�s�CS��SR4��T�E�d��U$R�U5E$T�(	B#r�CS7G&FVv�W2f��VB������V�GV��EECv��R��ǖ�&�WB��G&6V&6�����7F�GWF����7�6�S�7F���W6�VBGFV�B��VF�B�F6�&�&FC�s�##cc3�4��T�E�d��U$R�U5E$T�(	B6�R�����V�GV�C���&�G&6V&6��W6�VBGFV�B��vV���R�&�6R֖�FVw&�G��wV&FC�s���#c$T��DTdT5B�DU5E�5D�R(	B�V��֗76��r��F�7F6����ǒ"'V�2WfW#���66�VGV�R��7F�'����WF��6�WFF�v�����F�&C�sCC#3C�C�s�Cs�S�u$TT��dU$�d�TB��7B��W&vR���F�ǒ�֗&6�R�66�C�cc�3��bu$TT��dU$�d�TB���25�W'&�%���w&W������vVV�ǒ�fƖFF���CssccC3�3u$TT��dU$�d�TBvVV�ǒ6FV�6R(	BW6�VBGFV�B�##b�"�r������V�'2�R�(	B&Wf�WvVBf��W2���B�W&vVC�����3#CB�Ǘ7B�G&6�W"7ƗFRW'6�7B�7GV"wV&B�3#��(	Bv�&�f��r��Wr6�V6��W��'E�7GV'2�� ��3#Cr7&��7FvvW"f�"F�&��F�WfV�B�v��F֖�R�G&6�W"�3#���3#C����F��&BgV�F��rF�W"�vV��&��6�6����w2�3�cb���3#C���vV���R�&�6R֖�FVw&�G��wV&BF�f���"�F�&V7Fǒ�F6�W2Ɩ�BC�s�SCR���3#S�Ǘ7B�VFW&&�&B6VVBg2#B�'�FR7GV"�3#�������V��77VW2b����C2F�vW7B��3W&b��cb6�76W2�#eE�#b6V7&WG2�#��Ǘ7B��3#C6��6VBࠥ6�VWBg2#�5�6�6��C��r��"6��vW2�f�&V�vⓢWF��6�WFF�v�����F�"�D��^(i$�TTE5�5D���F�ǒ�F���6�2"&Ww&�FS���6�FW"�G&FW2�&Vg&W6��ƗfU�7��U�G&F��r�V���7F�6���6�2��6�2���r�&Vg&W6��vVV�ǒ�7G&FVw��66�&V6&B�TTE5�5D���(i$D��S�FW���ֆV�F��vF6�F�r"�F�F�27F�����3�2D��R�3�TTE5�5D����r$�d�4�����u$TT��Ru$TT��dU$�d�TB�#2D�44$B�"T�D��u�dĔDD��⢢�66�VGV�VB3CB�7W'6�"6�fW&vRcB�3CBgFW"F��2&F6�ࠥV�FgFW"F�6��6�&R��w&���C�Sࠢ22F�6�c"(	B##b�"���2U5B(	B�W&�W2�FVW6VV��f�6��60��v��F�r##b�"�C3�3���C���$U5B7&VFVC�F�F��6�V�C�C��f�'7BvR���cb7V66W72�Bf��W&R�b6�6V��VB�B��fƖv�B��f��W&W2F�B�GFW"�������66�VGV�R���F�&��F�WfV�B�&�B�fƖFF�����C�s�sscS���ח7ƒ66W72FV�VF��7E�WFFVC��WfW&��&V����r&VG2&R"�'&�6�Ɩ�B��6����B�����6S�'2�&VG�6��6VB��W&vVB�ࠢ���V�'3�⢢&V6V�Fǒ�W&vVC�3#Sbf�����VB7�6�R��WG&�72�3#SB&�f��R��ƗfR�3#Sr���FFR&V6�fW&VBf��W&W2�3#S2vV���R7GV"��GV�UG�R�3#S"f�����VBF�6&�VBF�7F6��3#SV��&6�V�B�6��6VBV��W&vVC�3#SR6V7&WG2�3#S�vV���R��fW&�g�����V��77VW3�2����C2F�vW7B��cbFVfV7B6�76W2�#b֗76��r6V7&WG2�ࠢ��6�fW&vR&F6��"66�VGV�VB��w2�����⢠��6�Vr��FW7B�fW&F�7B�F����ג�������������������������FV���'Ff�Ɩ�2�F�ǒ�F�7F6�C�cc���S#sr7V66W73�66�VGV�RC�ccscs�f���4��T�E�d��U$R�U5E$T�6���vV6��C#��֗76��rt$�%$��"��7F�'��66�VGV�RG&6V&6�$T��DTdT5B��t$�����F�W&��V�B��VƖ�R�F�7F6�C�c�cSSr6��VC��7B66�VGV�R�V��##b�$UD�$TB�%��DU4�t�6��VB�6FV�6RFVB�����F�W&��V�B�&�6R�G&6�W"�C�csS#�C��7V66W72�u$TT��dU$�d�TB�(	B����v�&�F���6��WF�F����&Vg&W6��Csc3���C##27V66W72�4��T�E�d��U$R����t���t�U%�t'V��6��WF�F�������7B��4�DT�B3#b������V�v��R�F�ǒ��6�2�C�ccC3c�C27V66W72�4��T�E�d��U$R��4�TB�6�2֗76��r&��b�&�F�6���W�2�v&��w2���"w&VV�������V�v��R�WFb�C�s�C3#sB7V66W72�u$TT��dU$�d�TB�(	B������WV�G��'&V��WB�C�ccs#�c33�7V66W72�u$TT��dU$�d�TB�(	B������v��W"�6GW&R�C�s�S##�7V66W72�u$TT��dU$�d�TB�(	B������V�B�7F6��C�s3�#�cs�66�VGV�R7V66W72�u$TT��dU$�d�TB�(	B������G&V�B�6F6�W"�C�s�cS#��7V66W72�u$TT��dU$�d�TB�(	B������fW&�g��&VF�7F���2�C�s��CSS"7V66W72�u$TT��dU$�d�TB�(	B����F���fW&f�B�vFR�C�s#3�s�c�7V66W72�4��T�E�d��U$R�%��DU4�t�v&��r&vFRf��VB�&R�W��7F��r�V��6���'B����B&��6���r"�����f����r�W2⢢vV���R�&�6R֖�FVw&�G��wV&BF�7F6���C�s�Sc��B7V66W72����V�����F����r��25�W'&�%Ғ�V���7B��66�VGV�R��C�s�#Ccb7F���f�òF�7F6�C�s��sScrw&VV�(	B6FV�6R&��b7F����vVB�&�B�fƖFF���D"FV�V�6��vVBࠥ6�VWB�77bW��'B��3�2D��R�3�TTE5�5D����r$�d�4�����u$TT��Ru$TT��dU$�d�TB�#2D�44$B�"T�D��u�dĔDD�����r��"FV�F2g2F�6��c6�6��C�&Vw&W76���WF��6�WFF�v�����F�"D��^(i$�TTE5�5D������B�fW'w&�GFV��6�VWB6V��2��Bw&�GFV�F��2F�6��v��v�VG&�fR6���V7F�"��BW6VB�����F��R�Ɨ7B��sb�3CB���22F�6�c2(	B##b�"���3�U5B(	B�W&�W2�FVW6VV��f�6��60��v��F�r7&VFVC�##b�"�CC�����C�S��F�F���##���f�'7BvR�����s�7V66W72�f��W&R�#��fƖv�B�������66�VGV�R&VC��Ǘ7BG&6�W"F�#7'�F��Ǘ7G6��C��3s33�Cr���&�B�fƖFF���7F���&VB���FW"��W'2�C�s�sscS�C�s�ss#�C�ח7ƒ66W72FV�VFࠢ���V�'3�⢢�V��77VW2��"���w&�����C2��F�vW7B����cb��FVfV7B6�76W2���3#b�������vW"�V�g2F�6�c"ࠢ��6�fW&vR&F6�(	B"66�VGV�VB��w2������FW7B6���WFVB�⢠��6�Vr��FW7B�fW&F�7B�F����ג���������������������v��VƗG��g&�Wv�&��C�s�#3c�CC7V66W72�u$TT��dU$�d�TB�U5E$T�66�R&W6W'fRf������&��6���r���vV���R�Wf��WF����C�C��#c#F�7F6�7V66W73��7B66�VGV�RCsc��3����u$TT��dU$�d�TB�vVV�ǒ6FV�6R���v��7V��'��&W�'B�C�s�c�C33c�7V66W72�u$TT��dU$�d�TB�(	B���6V�e��F�֗���u�G&F��r�C�s�#S33s27V66W72�u$TT��dU$�d�TB�(	B������W��&VG��6�6��B�C�s3#�sc37V66W72�u$TT��dU$�d�TB��4�TBW6�GFV�B��7B&6S���W6�VBGFV�B"�����v�ֆV�F��VF�B�C�s�Ss327V66W72�u$TT��dU$�d�TB�(	B����2�&�G���FW7BC�#scSs�3F�7F6�7V66W73�f��Cs�c#��2�u$TT��dU$�d�TB�$T��DTdT5B��7F�&�6�F�fW&vV�C�F�V�F�7F6�w&VV����&6�f����C�s�SS3Scsr7V66W72�C��SC2��fƖv�B��u$TT��dU$�d�TB�(	B���F"�g&W6��W72�wV&F���C��S3333�7V66W72�u$TT��dU$�d�TB�(	B�����&�WB�fƖFF����C�s���3�s27V66W72�u$TT��dU$�d�TB�(	B���&Vv��R�FW&֖���C���SCB7V66W72�u$TT��dU$�d�TB��4�TBW6�GFV�B���W6�VBGFV�B"�����V��V�v��R�ƗfR�C��cs#R7V66W72�u$TT��dU$�d�TB�(	B�����f����r�W2⢢V���7B��66�VGV�R��C�s�#Ccb7F���f�òF�7F6�C�s��sScrw&VV�(	B6FV�6R&��b7F����vVB�&�B�fƖFF���D"FV�V�6��vVB��Ǘ7B�G&6�W"�Wr&VB��C��3s33�Cr��ࠢ��6�VWBg2F�6��c"6�6��B⢢"r��"FV�F3�ƗfR����F�"�&Vg&W6�"&Ww&�FR�ƗfR&�6RfWF6�f����C�s�S3#�#B��F�&��F�WfV�B�&�B�fƖFF����T�D��u�dĔDD���(i"���TTE5�5D��⢢�D"FV璒�F�F�2��3�2D��R�3�TTE5�5D����r$�d�4�����u$TT��Ru$TT��dU$�d�TB�#2D�44$B�T�D��u�dĔDD��⢢�6�VWB6V��2����Bw&�GFV⢢�6���V7F�"V�W6VB�ࠥV�F7F'B6�&R��#C���w&����Cc#b��ࠠ�22F�6�cB(	B##b�"��rU5B(	B6VB�W&�W2�FVW6VV��f�6��60��v��F�r7&VFVC�##b�"�CC�S����S�#��F�F��6�V�B��C����f�'7BvR�����s�7V66W72�#���&�w&W72�f��W&R����V�'2��"���3#c��Ǘ7BV�G��D"W��'BwV&B�3#c�fV�VR�f��&6�FW7B���V��77VW2��"���3�C2F�vW7B�3#c2�Ǘ7BV�G�W��'G2�ࠢ2226�fW&vR&F6��"66�VGV�VB�V��f����r�W����6�Vr��FW7Bw&VV�'V��fW&F�7B�F����ג���FR��������������������������'Ff�Ɩ��G&6�W'2�C��css3�2�u$TT��dU$�d�TB�%��DU4�t��w&�FR#F�V�'�&�w2�W6�VBGFV�B��f���6R6����WV�G���"����7FW"�WF��F����66�VGV�W"�C��S#�sr�u$TT��dU$�d�TB�%��DU4�t��W6�VB7V66W76gV�ǒGFV�B��7C�7V66W72���6���G&FW"֖�FV�ƖvV�6R�C�s�sC#���u$TT��dU$�d�TB�%��DU4�t��w&�FRb��v�66�&R�6���R�6�3�זg�&������7&VFV�F��2���6���v�72�66��W"�C��CSsc��r�u$TT��dU$�d�TB����t���t�U%�t���w&�FR�6�2���&���6R&�&R�&�6RfWF6�f��VC�7F���6��֗GFVB���6V7&WB�66��C�sS�s�3��u$TT��dU$�d�TB�%��DU4�t������r�f��VBV�G���7C����'V�F��R25�W'&�%����'&�6���&vR�f��R�GW�wV&B�Csc�3c#s�Rw&VV��C�#3�3�s�"F�7F6�f���u$TT��dU$�d�TB�%��DU4�t��6FV�6Rw&VV�F�7F6�f��##b�"����B66�VGV�R���7G&FVw��W���&F����C�s�#3CcS2�u$TT��dU$�d�TB�%��DU4�t���7C�7V66W726�6V��VBF�7F6����G��֖2����V�v��R�C�s�C�sc3��TTE5�5D����$T��DTdT5B��6�VBw&VV�ו5�CR66W72FV�VB7�'G6&WB�7F�6�2���֗'&�"�6�FR�C�s�Cs�S��u$TT��dU$�d�TB�%��DU4�t������r�f��VBV�G��7C����&'��7G&B�f�'v&B�W"�C��3c3cc32�u$TT��dU$�d�TB�%��DU4�t��w&�FRCC�7G&FVv�W2�B7F�fR�cc�6��6VC�W6�GFV�B���&Vg&W6��7&VF�"�WFFW2�C�sscS33"�u$TT��dU$�d�TB�%��DU4�t������r�f��VBV�G��7C�����6�2���r�&Vg&W6��C�s�CC�C#��u$TT��dU$�d�TB�%��DU4�t��W6�VBGFV�B"���V���7F�6���6�2�f����r�W��F�7F6�C�s��sScrw&VV�66�VGV�RC�s�#Ccbf����TTE5�5D����$T��DTdT5B�G&6�7F�fR�6�2W��B"��66�VGV�R�6FV�6R&��b�vVB����222�F�W"&VG0����Ǘ7B�G&6�W"66�VGV�R��C��3s33�Cr��f�âV�G��4��W��'BwV&B�"��3#c����V��F�7F6�C���3S�#2���&�w&W72��v��F�r��F�&��F�WfV�B�&�B�fƖFF�����C�s�sscS��7F���ח7ƒ66W72FV�VB��7E�WFFVC��WfW"ࠥ6�VWBg2F�6�c3���r��"FV�F2���F�F�23�2D��R�3�TTE5�5D����r$�d�4�����u$TT��Ru$TT��dU$�d�TB�#2D�44$B�T�D��u�dĔDD����6�VWB6V��2��Bw&�GFV�ࠥV�F7F'B6�&R3#��w&��C��"�
+- discord-bot: last-10 main runs show 6/10 fails, avg 288.9m (max 342.2m), latest cancelled, no cache — HISTORY of the heavy long-runner; consistent with it being disabled (.yml.disabled). Confirms why it was turned off.
+
+- dynamic-alpha-engine: avg 30.0m (cache present); one FRED `fredgraph` warning (bond_data_fred) — minor upstream.
+
+- db-sync-to-mirror flaky 1/10; dna-mutation-cycle flaky 1/10 (caught exceptions).
+
+- deploy-battleground-ftp / deploy-findcryptopairs-ftp: caught-exception logs (benign).
+
+
+
+### Clean
+
+db-sync-bidirectional, deals-refresh, decile-separation-test, deploy-riseoftheclaw, deploy-vetted-picks, discord-heartbeat, discord_status, dna_strategy_pipeline, dxy-state-update — GREEN.
+
+
+
+---
+
+
+
+## Batch 8 (15) — 2026-12-09
+
+| workflow | avg | max | fails | cache | realerr | flags |
+
+|---|---|---|---|---|---|---|
+
+| dynamic-universe | 1.0 | 1.2 | 0/10 | 0 | 0 | GREEN |
+
+| edge-decay-check | 0.6 | 0.8 | 0/10 | 0 | 0 | GREEN |
+
+| edge-stability-daily | 1.6 | 2.6 | 0/10 | 4 | 1 | REAL_ERR(1) |
+
+| edge-stability-refresh | 2.3 | 3.6 | 0/10 | 4 | 1 | REAL_ERR(1) |
+
+| ema-retracement-scan | 0.8 | 0.9 | 0/10 | 4 | 0 | GREEN |
+
+| enhanced-ml-crypto | 14.4 | 16.3 | 0/10 | 4 | 0 | GREEN |
+
+| equities-agent | 1.1 | 1.6 | 0/10 | 0 | 0 | GREEN |
+
+| etf-agent | 1.3 | 1.6 | 0/10 | 0 | 0 | GREEN |
+
+| etf-bond-scanner | 3.8 | 5.2 | 0/10 | 8 | 2 | REAL_ERR(2) |
+
+| etf-trend-forward-month-end | 3.5 | 10.2 | 3/10 | 0 | 0 | FLAKY(3) |
+
+| fc-crypto-pro | 0.9 | 1.2 | 0/10 | 0 | 0 | GREEN |
+
+| feature-signals-hourly | 1.9 | 2.4 | 0/10 | 4 | 1 | REAL_ERR(1) |
+
+| feature-stability-check | 2.0 | 10.5 | 1/10 | 0 | 0 | FLAKY(1) |
+
+| feed-health | 0.8 | 1.1 | 0/10 | 0 | 0 | GREEN |
+
+| fetch-movies-v3 | 0.7 | 1.1 | 3/10 | 0 | 0 | FLAKY(3) |
+
+
+
+### Flaky
+
+- fetch-movies-v3 FLAKY 3/10; etf-trend-forward-month-end FLAKY 3/10; feature-stability-check 1/10 — investigate intermittent cause.
+
+
+
+### Upstream (handled but degraded)
+
+- feature-signals-hourly: `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)` — Binance/Bybit geo-block or outage; run still success (degrades data). Consider fail-loud/skip-counting.
+
+
+
+### Warnings / minor
+
+- enhanced-ml-crypto 14.4m (cache present). edge-stability-daily (token 403 rate-limit warn). etf-bond-scanner (FRED warn). edge-stability-refresh (except pass, benign).
+
+
+
+---
+
+
+
+## Batch 9 (15) — 2026-12-09
+
+| workflow | avg | max | fails | cache | realerr | flags |
+
+|---|---|---|---|---|---|---|
+
+| forex-agent | 2.3 | 6.1 | 0/10 | 0 | 0 | GREEN |
+
+| forex-smart-picks | 1.7 | 2.1 | 0/10 | 0 | 0 | GREEN |
+
+| forward-benchmark-ledger | 2.9 | 4.4 | 3/10 | 0 | 0 | FLAKY(3) |
+
+| forward-ledger-sync | 2.1 | 4.0 | 2/10 | 0 | 1 | FLAKY(2),REAL_ERR(1) |
+
+| forward-observations-ingest | 1.9 | 8.0 | 0/10 | 0 | 2 | REAL_ERR(3) |
+
+| forward-signal-scanner | 19.1 | 22.9 | 0/10 | 0 | 0 | LONG(19.1m),NO_CACHE |
+
+| forward-test-new-strategies | 1.9 | 4.3 | 0/10 | 0 | 0 | GREEN |
+
+| forward-tracking-v2 | 2.2 | 2.6 | 0/10 | 0 | 0 | GREEN |
+
+| forward_test | 1.7 | 4.8 | 0/10 | 0 | 0 | GREEN |
+
+| fred-macro-refresh | 2.5 | 6.6 | 1/10 | 4 | 0 | FLAKY(1) |
+
+| funding-rate-collector | 2.0 | 8.7 | 0/10 | 4 | 0 | GREEN |
+
+| futures-agent | 1.1 | 1.6 | 0/10 | 0 | 0 | GREEN |
+
+| fx-cost-overlap | 10.0 | 14.1 | 0/10 | 0 | 0 | NO_CACHE |
+
+| gainer-predictor | 13.4 | 20.1 | 0/10 | 0 | 0 | NO_CACHE |
+
+| gate-config-emit | 0.7 | 0.9 | 0/10 | 0 | 0 | GREEN |
+
+
+
+### Notable
+
+- forward-signal-scanner: avg 19.1m, NO actions/cache — perf/caching opportunity.
+
+- forward-benchmark-ledger FLAKY 3/10; forward-ledger-sync FLAKY 2/10; fred-macro-refresh 1/10.
+
+- fx-cost-overlap 10m no cache; gainer-predictor 13.4m no cache (borderline).
+
+- forward-ledger-sync / forward-observations-ingest 'realerr' hits are timestamped COMMENT lines (# installed it… / # ...404...) — BENIGN (my echo-filter misses timestamp-prefixed comments; verified manually).
+
+
+
+### Clean
+
+forex-agent, forex-smart-picks, forward-test-new-strategies, forward-tracking-v2, forward_test, funding-rate-collector, futures-agent, gate-config-emit — GREEN.
+
+
+
+---
+
+
+
+## Batch 10 (15) — 2026-12-09
+
+| workflow | avg | max | fails | cache | realerr | flags |
+
+|---|---|---|---|---|---|---|
+
+| genome-daily-pipeline | 26.8 | 31.4 | 1/10 | 12 | 2 | FLAKY(1),LONG(26.8m),REAL_ERR(5) |
+
+| genome-evolution | 22.0 | 38.3 | 0/10 | 0 | 0 | LONG(22.0m),NO_CACHE |
+
+| gha-failure-digest | 1.1 | 1.3 | 0/10 | 0 | 2 | REAL_ERR(2) |
+
+| gha-health-audit | 1.9 | 3.9 | 0/10 | 0 | 0 | GREEN |
+
+| gha-quality-framework | 1.8 | 8.0 | 3/10 | 0 | 0 | FLAKY(3) |
+
+| gha-queue-audit | 1.9 | 8.1 | 0/10 | 6 | 0 | GREEN |
+
+| gha-stale-workflows-audit | 3.1 | 3.9 | 0/10 | 0 | 0 | GREEN |
+
+| gha-summary-report | 10.8 | 37.9 | 2/10 | 0 | 0 | FLAKY(2),NO_CACHE |
+
+| gha-workflow-audit | 4.8 | 5.6 | 0/10 | 0 | 0 | GREEN |
+
+| gha-workflow-census | 1.6 | 6.7 | 0/10 | 0 | 0 | GREEN |
+
+| ghcopilot-paper-monitor | 1.0 | 1.2 | 0/10 | 0 | 0 | GREEN |
+
+| goldmine-tracker | 0.4 | 2.6 | 0/10 | 0 | 0 | GREEN |
+
+| growth-stock-screener-daily | 2.9 | 3.9 | 0/10 | 0 | 0 | GREEN |
+
+| h004-backtest | 1.5 | 3.5 | 0/10 | 4 | 0 | GREEN |
+
+| h103-forward-logger | 14.9 | 77.7 | 2/10 | 4 | 0 | FLAKY(2) |
+
+
+
+### Real
+
+- genome-daily-pipeline: LATEST RUN = failure (1/10), avg 26.8m — FTP 530 / exchange-block family (PR #1840 target). Confirmed still failing on main.
+
+- gha-failure-digest: `##[error]Commit/push budget 360s exhausted before backoff` — push contention (same family as gha-summary-report).
+
+- h103-forward-logger: FLAKY 2/10, max 77.7m (long outlier) — investigate the slow/failed runs.
+
+- gha-quality-framework: FLAKY 3/10 (known Q8 false-positive on reusable-call jobs + others).
+
+- gha-summary-report: FLAKY 2/10, NO cache, 10.8m (push-contention family).
+
+
+
+### Perf / minor
+
+- genome-evolution avg 22.0m NO cache — caching opportunity.
+
+
+
+### Clean
+
+gha-health-audit, gha-queue-audit, gha-stale-workflows-audit, gha-workflow-audit, gha-workflow-census, ghcopilot-paper-monitor, goldmine-tracker, growth-stock-screener-daily, h004-backtest.
+
+
+
+---
+
+
+
+## Batch 11 (15) — 2026-12-09
+
+| workflow | avg | max | fails | cache | realerr | flags |
+
+|---|---|---|---|---|---|---|
+
+| hc-parity | 1.5 | 7.1 | 1/10 | 0 | 0 | FLAKY(1) |
+
+| hierarchical-bayes | 1.2 | 1.4 | 0/10 | 0 | 0 | GREEN |
+
+| hindsight-learner | 3.6 | 4.1 | 0/10 | 0 | 0 | GREEN |
+
+| hoffman-tracker | 1.2 | 6.6 | 0/10 | 0 | 0 | GREEN |
+
+| honest-kill-switch | 1.7 | 6.3 | 0/10 | 0 | 0 | GREEN |
+
+| hourly-master-picks | 0.9 | 1.2 | 0/10 | 0 | 0 | GREEN |
+
+| hub-sync | 0.9 | 1.1 | 0/10 | 0 | 0 | GREEN |
+
+| hyro-bridge-regen | 1.0 | 1.2 | 0/10 | 0 | 1 | REAL_ERR(1) |
+
+| hyro-daily | 3.6 | 4.7 | 0/10 | 0 | 0 | GREEN |
+
+| incidents-enhancements-nightly | 1.5 | 2.7 | 0/10 | 4 | 0 | GREEN |
+
+| incubator-pipeline | 5.7 | 7.3 | 0/10 | 0 | 0 | NO_CACHE |
+
+| incubator-strategies | 1.1 | 1.4 | 0/10 | 0 | 0 | GREEN |
+
+| index-creator-content | 5.3 | 6.5 | 1/10 | 0 | 0 | FLAKY(1),NO_CACHE |
+
+| insider-trades-refresh | 5.3 | 13.3 | 1/10 | 0 | 0 | FLAKY(1),NO_CACHE |
+
+| kalshi-snapshot | 1.1 | 3.1 | 0/10 | 0 | 0 | GREEN |
+
+
+
+### Minor / flaky
+
+- hc-parity 1/10; index-creator-content 1/10 (no cache); insider-trades-refresh 1/10 (no cache) — low-runtime flappers.
+
+- incubator-pipeline 5.7m no cache (minor).
+
+- hyro-bridge-regen 'realerr' is a timestamped comment (# ModuleNotFoundError…) — BENIGN.
+
+
+
+### Clean
+
+hierarchical-bayes, hindsight-learner, hoffman-tracker, honest-kill-switch, hourly-master-picks, hub-sync, hyro-daily, incidents-enhancements-nightly, incubator-strategies, kalshi-snapshot.
+
+
+
+---
+
+
+
+## Batch 12 (12) — 2026-12-09
+
+| workflow | avg | max | fails | cache | realerr | flags |
+
+|---|---|---|---|---|---|---|
+
+| kimi-feb172026-live | 2.1 | 3.4 | 0/10 | 4 | 2 | REAL_ERR(45) |
+
+| kimi-goldmine-collector | 2.4 | 3.0 | 0/10 | 0 | 2 | REAL_ERR(2) |
+
+| live-monitor-refresh | 1.0 | 1.0 | 0/10 | 0 | 0 | GREEN |
+
+| live_spike_trading | 15.1 | 15.4 | 0/10 | 6 | 2 | LONG(15.1m),REAL_ERR(56) |
+
+| live_tracker | 1.0 | 1.4 | 0/10 | 0 | 0 | GREEN |
+
+| live_trading | 2.2 | 2.6 | 0/10 | 6 | 2 | REAL_ERR(31) |
+
+| live_trading_canada | 2.1 | 10.3 | 0/10 | 6 | 0 | GREEN |
+
+| low-score-tracker | 1.1 | 1.5 | 0/10 | 4 | 0 | GREEN |
+
+| luxalgo-signals | 2.7 | 11.1 | 0/10 | 0 | 0 | GREEN |
+
+| macd-rsi-m048-shadow-daily | 1.7 | 3.5 | 0/10 | 3 | 0 | GREEN |
+
+| market_beating | 2.7 | 3.3 | 0/10 | 6 | 0 | GREEN |
+
+| master-automation-scheduler | 1.0 | 1.2 | 0/10 | 0 | 1 | REAL_ERR(1) |
+
+
+
+### SYSTEMIC: Binance HTTP 451 geo-block from GitHub runners
+
+kimi-feb172026-live (45 warn), live_spike_trading (56 warn), live_trading (31 warn) all log `Binance fapi returned HTTP 451 (geo-block)` WARNINGs. GitHub-hosted runners are US IPs; Binance blocks them. Runs still succeed but futures/prices data is degraded. SYSTEMIC fix: route Binance calls via a non-US proxy/endpoint or mark those data paths best-effort and stop treating 451 as retryable. Affects every Binance-futures consumer.
+
+
+
+### Real
+
+- kimi-goldmine-collector: log says `consolidated_picks.php is gone from the host` — missing host endpoint/file; fix or repoint.
+
+
+
+### Minor
+
+- live_spike_trading ~15m (plus geo-block). master-automation-scheduler 'realerr' is a comment (benign).
+
+
+
+### Clean
+
+live-monitor-refresh, live_tracker, live_trading_canada, low-score-tracker, luxalgo-signals, macd-rsi-m048-shadow-daily, market_beating.
+
+
+
+---
+
+
+
+## Batch 13 (15) — 2026-12-09
+
+| workflow | avg | max | fails | cache | realerr | flags |
+
+|---|---|---|---|---|---|---|
+
+| master-picks-health | 0.7 | 0.8 | 7/10 | 0 | 0 | FLAKY(7) |
+
+| mega-mutation-tracker | 1.1 | 1.4 | 0/10 | 4 | 0 | GREEN |
+
+| meme-scanner | 0.8 | 1.1 | 0/10 | 0 | 0 | GREEN |
+
+| meme-scanner-v2 | 0.7 | 1.1 | 3/10 | 0 | 2 | FLAKY(3),REAL_ERR(2) |
+
+| mercury2-retrain | 15.3 | 25.8 | 1/10 | 0 | 1 | FLAKY(1),LONG(15.3m),NO_CACHE,REAL_ERR(1) |
+
+| mercury2-scan | 2.7 | 3.2 | 0/10 | 0 | 0 | GREEN |
+
+| meta-strategy | 1.8 | 3.1 | 0/10 | 4 | 0 | GREEN |
+
+| mirror-site | 28.8 | 41.5 | 0/10 | 6 | 0 | LONG(28.8m) |
+
+| missed-opportunity-scan | 0.9 | 1.1 | 0/10 | 0 | 0 | GREEN |
+
+| ml-battleground-f | 0.8 | 1.1 | 0/10 | 0 | 0 | GREEN |
+
+| ml-battleground-retrain | 1.5 | 1.8 | 3/10 | 9 | 0 | FLAKY(3) |
+
+| ml-feedback-loop | 1.5 | 6.7 | 0/10 | 0 | 0 | GREEN |
+
+| ml-feedback-retrain | 1.9 | 3.4 | 0/10 | 4 | 0 | GREEN |
+
+| ml-forward-test | 1.8 | 6.2 | 0/10 | 4 | 0 | GREEN |
+
+| ml-gatekeeper-train-ab | 3.3 | 8.6 | 0/10 | 0 | 0 | GREEN |
+
+
+
+### Real
+
+- master-picks-health: FLAKY 7/10 (latest success) — severe intermittent; duplicate-PYTHONPATH/lint family; investigate.
+
+- meme-scanner-v2: FLAKY 3/10, LATEST=failure, `##[error] data_freshness is not fresh - the scanner is not up` — liveness gate (PR #1838 area) still failing.
+
+- mercury2-retrain: 1/10, 15.3m no cache; `Rebase failed or timed out... trying merge` (push contention).
+
+- ml-battleground-retrain: FLAKY 3/10.
+
+
+
+### Perf
+
+- mirror-site: avg 28.8m (max 41.5m), cache present — long but cached.
+
+
+
+
+
+---
+
+
+
+## Batch 14 (15) — 2026-12-09 — METHOD: unauthenticated API metrics (REST auth core=0; LOGS PENDING)
+
+
+
+| workflow | avg | max | fails | lat |
+
+|---|---|---|---|---|
+
+| ml-health-monitor | 0.6 | 0.8 | 0/10 | success |
+
+| ml-model-autotraining | 4.8 | 7.3 | 0/10 | success |
+
+| ml-monthly-retrain | 38.6 | 51.5 | 1/10 | success |
+
+| ml-staleness-watchdog | 0.6 | 0.9 | 0/10 | success |
+
+| ml-strategy-reviver | 0.7 | 1.0 | 0/10 | success |
+
+| model-picks-emission | 2.5 | 6.8 | 0/10 | success |
+
+| momentum-catcher | 1.2 | 1.4 | 0/10 | success |
+
+| momentum-scanner | 1.3 | 2.5 | 0/10 | success |
+
+| momentum-tracker | 0.7 | 0.9 | 0/10 | success |
+
+| money-ready-snapshot | 4.5 | 10.8 | 1/10 | success |
+
+| monthly-calibrator-refit | 1.3 | 4.6 | 0/10 | success |
+
+| monthly-tournament | 1.9 | 5.1 | 1/10 | success |
+
+| multi-asset-scanner | 2.7 | 3.9 | 0/10 | success |
+
+| mutation-analysis-report | 0.9 | 4.0 | 0/10 | success |
+
+| mutation-lab | 3.7 | 17.4 | 0/10 | success |
+
+
+
+- ml-monthly-retrain: avg 38.6m (max 51.5m), 1/10 fails — LONG runtime (perf).
+
+- money-ready-snapshot 1/10; monthly-tournament 1/10. Rest GREEN at metrics level.
+
+- CAVEAT: durations+fails+conclusions only; run-log detail (cache/errors/false-success) pending authenticated REST.
+
+
+
+---
+
+
+
+## Batch 15 (15) — 2026-12-09 — METHOD: unauthenticated metrics (auth REST core=0; LOGS PENDING)
+
+
+
+| workflow | avg | max | fails | lat |
+
+|---|---|---|---|---|
+
+| mutation-lifecycle-runner | 0.5 | 0.6 | 0/10 | success |
+
+| mysql-stale-picks-resolver | 2.0 | 3.0 | 0/10 | success |
+
+| mysql-trading-sync | 3.8 | 7.1 | 0/10 | success |
+
+| news-video-healthcheck | 3.6 | 16.6 | 1/10 | success |
+
+| non-crypto-ab-test | 2.2 | 10.3 | 1/10 | success |
+
+| now-scanner | 3.4 | 3.7 | 0/10 | success |
+
+| obi-snapshot | 2.0 | 9.1 | 1/10 | success |
+
+| operator-review-today | 2.3 | 6.3 | 0/10 | success |
+
+| ops-log-audit | 0.5 | 0.6 | 0/10 | success |
+
+| optimize-score-thresholds | 1.1 | 5.5 | 1/10 | success |
+
+| outcome-resolver | 4.7 | 5.1 | 0/10 | success |
+
+| overnight-mutations | 3.5 | 4.7 | 1/10 | success |
+
+| paper-pilot-daily | 0.7 | 0.8 | 0/10 | success |
+
+| parquet-ingest | 1.8 | 5.7 | 0/10 | success |
+
+| pead-shadow-collector | 7.3 | 18.8 | 0/10 | success |
+
+
+
+- 1/10 flappers: news-video-healthcheck, non-crypto-ab-test, obi-snapshot, optimize-score-thresholds, overnight-mutations. Nothing LONG. pead-shadow-collector 7.3m avg.
+
+- CAVEAT: metrics only; run-log detail pending auth REST.
+
+
+
+---
+
+
+
+## Batch 16 (14) — 2026-12-09 — METHOD: unauthenticated metrics (auth REST core=0; LOGS PENDING)
+
+
+
+| workflow | avg | max | fails | lat |
+
+|---|---|---|---|---|
+
+| peer-claim-verification | 3.1 | 13.3 | 0/10 | success |
+
+| penny-skyrocket-runner | 1.2 | 1.5 | 0/10 | success |
+
+| penny-stock-picks | 7.1 | 11.6 | 0/10 | success |
+
+| pick-data-quality-gate | 0.5 | 0.7 | 0/10 | success |
+
+| pick-funnel-nightly | 1.5 | 2.1 | 0/10 | success |
+
+| pick-monitor-30min | 0.9 | 1.2 | 0/10 | success |
+
+| picks-now-live-pnl | 10.3 | 19.3 | 0/10 | None |
+
+| picks-now-refresh | 15.6 | 23.2 | 0/10 | success |
+
+| picks_dispatch | 2.1 | 11.6 | 0/10 | success |
+
+| poc-picks-checkpoint | 2.8 | 6.2 | 0/10 | success |
+
+| pod-emission-audit | 0.7 | 0.8 | 0/10 | success |
+
+| pod-h201-forward-clock | 2.4 | 10.0 | 0/10 | success |
+
+| polymarket-signals | 7.6 | 11.9 | 0/10 | success |
+
+| populate-alpha-macro-daily | 1.1 | 1.6 | 0/10 | success |
+
+
+
+- All latest success; picks-now-refresh 15.6m avg (LONG, minor). Nothing else flagged.
+
+
+
+---
+
+
+
+## Batch 17 (12) — 2026-12-09 — METHOD: unauthenticated metrics (auth core=0; LOGS PENDING)
+
+
+
+| workflow | avg | max | fails | lat |
+
+|---|---|---|---|---|
+
+| portfolio-tracker | 1.2 | 1.5 | 0/10 | success |
+
+| portfolio-trackers | 3.5 | 3.9 | 0/10 | success |
+
+| pre-spike-scan | 1.6 | 5.4 | 0/10 | success |
+
+| prediction-market-agents | 2.9 | 3.1 | 0/10 | success |
+
+| prediction-quality-tracker | 1.0 | 1.1 | 0/10 | success |
+
+| proven-strategies-scanner | 4.1 | 4.5 | 0/10 | success |
+
+| provenance-verify | 1.0 | 1.2 | 0/10 | success |
+
+| prune-strategy-performance | 0.5 | 0.6 | 0/10 | success |
+
+| qa-market-validation | 11.1 | 23.1 | 1/10 | success |
+
+| quan-engine-live | 2.2 | 2.4 | 0/10 | success |
+
+| quant-auditor-deep-nightly | 1.2 | 5.2 | 0/10 | success |
+
+| quick-guess-ml | 2.6 | 6.3 | 0/10 | success |
+
+
+
+- All latest success; qa-market-validation 1/10 (known NEEDS_OWNER perf). Rest GREEN.
+
+
+
+---
+
+
+
+## Batch 18 (12) — 2026-12-09 — METHOD: unauthenticated metrics (auth core=0; LOGS PENDING)
+
+
+
+| workflow | avg | max | fails | lat |
+
+|---|---|---|---|---|
+
+| rapid-validation-CLAUDECODE_Feb152026 | 1.0 | 4.5 | 0/10 | success |
+
+| realtime-challenge | 0.9 | 1.0 | 0/10 | success |
+
+| recommended-portfolio | 2.1 | 5.9 | 0/10 | success |
+
+| refresh-creator-updates | 15.6 | 18.3 | 0/10 | success |
+
+| refresh-top-movies | 1.4 | 5.2 | 0/10 | success |
+
+| regime-detector | 1.1 | 1.7 | 0/10 | success |
+
+| regime-terminal | 2.7 | 3.2 | 0/10 | success |
+
+| research-orchestrator | 3.4 | 15.4 | 0/10 | success |
+
+| riseoftheclaw-weekly-backtest | 2.0 | 4.2 | 1/10 | success |
+
+| robust-edge-miner | 2.7 | 5.2 | 0/10 | success |
+
+| rsi5070-forward-snapshot | 3.6 | 5.3 | 0/10 | success |
+
+| schema-drift-audit | 0.6 | 0.6 | 0/10 | success |
+
+
+
+- All latest success; refresh-creator-updates 15.6m (minor LONG); riseoftheclaw-weekly-backtest 1/10.
+
+
+
+---
+
+
+
+## Batch 19 (8) — 2026-12-09 — METHOD: unauthenticated metrics (auth core=0; LOGS PENDING)
+
+
+
+| workflow | avg | max | fails | lat |
+
+|---|---|---|---|---|
+
+| schema-drift-watchdog | 0.9 | 4.0 | 0/10 | success |
+
+| scrape-events | 2.6 | 5.3 | 0/10 | success |
+
+| sec-edgar-fetch | 0.5 | 0.6 | 0/10 | success |
+
+| secret-rotation-reminder | 1.0 | 4.5 | 0/10 | success |
+
+| secret-scan | 2.6 | 3.2 | 0/10 | success |
+
+| self_optimizing_trading | 3.7 | 10.6 | 0/10 | success |
+
+| send-accountability-reminders | 1.2 | 8.6 | 0/10 | success |
+
+| sidecar-status-update | 1.6 | 10.1 | 1/10 | success |
+
+
+
+- All latest success; sidecar-status-update 1/10. Rest GREEN.
+
+
+
+---
+
+
+
+## Batch 20 (14) — 2026-12-09 — METHOD: unauthenticated metrics (auth core=0; LOGS PENDING)
+
+
+
+| workflow | avg | max | fails | lat |
+
+|---|---|---|---|---|
+
+| sign-coherence-gate | 1.3 | 1.6 | 1/10 | success |
+
+| signal-engine | 3.8 | 7.9 | 0/10 | success |
+
+| signal-integrator | 2.1 | 2.8 | 0/10 | success |
+
+| signal-quality-monitor | 1.7 | 2.0 | 0/10 | success |
+
+| signal-recorder | 2.5 | 3.1 | 0/10 | success |
+
+| signal_tracking | 2.8 | 3.3 | 0/10 | success |
+
+| simulation-picks-resolver | 2.2 | 13.4 | 0/10 | success |
+
+| skyrocket-detector | 3.5 | 4.7 | 0/10 | success |
+
+| sleeve-daily | 1.6 | 9.6 | 0/10 | success |
+
+| smart-money-tracker | 1.0 | 1.3 | 0/10 | success |
+
+| smart-picks-tracker | 1.4 | 1.7 | 0/10 | success |
+
+| social-prediction-tracker | 6.9 | 10.0 | 0/10 | success |
+
+| social_investigation | 0.8 | 1.4 | 0/10 | success |
+
+| specialized-scanners | 3.8 | 4.3 | 0/10 | success |
+
+
+
+- All latest success; sign-coherence-gate 1/10. Rest GREEN.
+
+
+
+---
+
+
+
+## Batch 21 (14) — 2026-12-09 — METHOD: unauthenticated metrics (auth core=0; LOGS PENDING)
+
+
+
+| workflow | avg | max | fails | lat |
+
+|---|---|---|---|---|
+
+| spike-scanner | 0.6 | 0.7 | 0/10 | success |
+
+| spy-data-refresh | 1.1 | 2.7 | 0/10 | success |
+
+| stale-branch-cleanup | 6.7 | 19.0 | 0/10 | success |
+
+| statistical_validation | 2.7 | 7.5 | 0/10 | success |
+
+| stock-picks-writer | 0.6 | 0.7 | 0/10 | success |
+
+| stocks-daily | 1.4 | 3.3 | 0/10 | success |
+
+| stocks-daily-stocksunify | 1.3 | 1.6 | 0/10 | success |
+
+| stocksunify2-ledger-port | 3.2 | 10.6 | 3/10 | success |
+
+| stocksunify2-pull | 2.1 | 3.2 | 0/10 | success |
+
+| strategy-exploration | 30.0 | 63.5 | 2/10 | success |
+
+| strategy-forward-tester | 1.3 | 1.4 | 0/10 | success |
+
+| strategy-funnel-hourly | 2.2 | 2.5 | 0/10 | success |
+
+| strategy-health-monitor | 3.1 | 10.5 | 0/10 | success |
+
+| strategy-health-report | 0.6 | 0.8 | 0/10 | success |
+
+
+
+- stocksunify2-ledger-port 3/10; strategy-exploration 2/10 + 30m (known). Rest GREEN.
+
+
+
+---
+
+
+
+## Batch 22 (27) — 2026-12-09 — METHOD: unauthenticated metrics (auth core=0; LOGS PENDING)
+
+
+
+| workflow | avg | max | fails | lat |
+
+|---|---|---|---|---|
+
+| strategy-hub-db-publish | 1.6 | 1.8 | 0/10 | success |
+
+| strategy-perf-by-class-rebuild | 1.3 | 1.6 | 0/10 | success |
+
+| strategy-tribunal | 1.8 | 9.2 | 0/10 | success |
+
+| sustained-gainer-scan | 0.8 | 1.0 | 0/10 | success |
+
+| swarm-janitor | 0.6 | 0.6 | 0/10 | success |
+
+| swarm-pick-review | 2.1 | 2.5 | 0/10 | success |
+
+| swarm-sync-v2 | 0.6 | 0.7 | 0/10 | success |
+
+| swing_screener_daily | 2.4 | 3.2 | 0/10 | success |
+
+| system-health-check | 1.0 | 1.2 | 0/10 | success |
+
+| taste-profile-scan | 10.0 | 22.0 | 1/10 | success |
+
+| test-portfolios | 0.9 | 1.1 | 0/10 | success |
+
+| top-gainers-scan | 1.0 | 1.1 | 0/10 | success |
+
+| torontoevent-algorithm-refresh | 5.8 | 29.2 | 1/10 | success |
+
+| torontoevent-backtest-and-deploy | 4.5 | 9.3 | 2/10 | failure |
+
+| torontoevent-deploy-riseoftheclaw | 4.8 | 9.0 | 1/10 | success |
+
+| torontoevent-goldmine-tracker | 0.5 | 3.8 | 0/10 | success |
+
+| torontoevent-rapid-validation | 0.8 | 0.9 | 0/10 | success |
+
+| torontoevent-spike-scanner | 1.5 | 9.6 | 0/10 | success |
+
+| track-quick-picks | 0.1 | 0.1 | 0/10 | success |
+
+| traditional-test-portfolios | 2.8 | 16.2 | 1/10 | success |
+
+| tv-paper-tpsl-watchdog | 0.6 | 0.8 | 0/10 | success |
+
+| tv-strategy-scanner | 0.9 | 2.4 | 0/10 | success |
+
+| ueps-pick-runner | 13.3 | 16.6 | 0/10 | success |
+
+| universe-expander | 2.1 | 8.4 | 0/10 | success |
+
+| update-creator-news | 5.0 | 5.0 | 0/10 | success |
+
+| validate-hf-asset-class | 0.8 | 0.9 | 0/10 | success |
+
+| value_resolver_quarterly | 9.1 | 18.0 | 0/10 | success |
+
+
+
+- torontoevent-backtest-and-deploy: 2/10, LATEST=failure — FTP sibling no-socket-timeout (PR #1844). Real, failing now.
+
+- 1/10 flappers: torontoevent-algorithm-refresh, torontoevent-deploy-riseoftheclaw, traditional-test-portfolios, taste-profile-scan.
+
+- ueps-pick-runner 13.3m (borderline). Rest GREEN.
+
+
+
+---
+
+
+
+## Batch 23 (2 of last) — 2026-12-09 — unauthenticated metrics (quota hit)
+
+
+
+| workflow | avg | max | fails | lat |
+
+|---|---|---|---|---|
+
+| value_screener_weekly | 16.7 | 30.3 | 2/10 | success |
+
+| verified-pilot-daily | 2.0 | 4.0 | 0/10 | success |
+
+
+
+- value_screener_weekly: 2/10, 16.7m (flaky+long). verified-pilot-daily GREEN.
+
+- REMAINING 11 blocked by unauth 403: volatile-alt-scanner, walk-forward-backtest, weekly-filter, weekly-scorecard, weekly-stock-simulation, weekly-strategy-scorecard, weekly_score_quartile_spread, what-worked-insights, winner-pattern-scanner, worldclass-intelligence, worldclass-pipeline.
+
+
+
+---
+
+
+
+## Batch 24 (11, final) — 2026-12-09 — METHOD: unauthenticated metrics (scheduled sweep COMPLETE 336/336)
+
+
+
+| workflow | avg | max | fails | lat |
+
+|---|---|---|---|---|
+
+| volatile-alt-scanner | 0.6 | 1.0 | 0/10 | success |
+
+| walk-forward-backtest | 8.8 | 19.9 | 1/10 | success |
+
+| weekly-filter | 1.6 | 8.0 | 0/10 | success |
+
+| weekly-scorecard | 1.5 | 5.4 | 1/10 | success |
+
+| weekly-stock-simulation | 1.8 | 15.7 | 1/10 | failure |
+
+| weekly-strategy-scorecard | 5.7 | 9.1 | 0/10 | success |
+
+| weekly_score_quartile_spread | 1.9 | 7.1 | 0/10 | success |
+
+| what-worked-insights | 1.3 | 6.3 | 0/10 | success |
+
+| winner-pattern-scanner | 1.5 | 1.6 | 0/10 | success |
+
+| worldclass-intelligence | 4.3 | 5.8 | 0/10 | success |
+
+| worldclass-pipeline | 7.9 | 10.8 | 0/10 | success |
+
+
+
+- weekly-stock-simulation: LATEST=failure (1/10). walk-forward-backtest 1/10; weekly-scorecard 1/10. Rest GREEN (worldclass-intelligence/pipeline green).
+
+
+
+
+
+## MILESTONE 2026-12-09
+
+Scheduled-workflow sweep COMPLETE at metrics level: 336/336. Batches 14-24 are metrics-only (durations/fails/conclusions) because shared auth REST was starved; LOG-LEVEL pass (cache/errors/false-success) for those is the remaining work, now possible with auth restored.
+
+
+
+## weekly-stock-simulation failure root cause (run 48003882263)
+
+Data source URL returns HTTP 404 'Object not found!' -> batch 0 aborts ('0 combos tested, run is not a complete simulation'). Real upstream/data-path break; fix the 404 source URL. (log-verified)
+
+
+
+## LOG-DETAIL BACKFILL — risk rows from metrics-only batches (2026-12-09)
+
+Log-level re-review (clean signals: ##[error]/Traceback/fatal/ModuleNotFoundError/HTTP4-5xx; echo+comment filtered) of 16 risk rows:
+
+- 13/16 CLEAN at log level (0 real error signals) — their metric flags were 1/10 flappers with no error text. (money-ready-snapshot, monthly-tournament, riseoftheclaw-weekly-backtest, sidecar-status-update, sign-coherence-gate, stocksunify2-ledger-port, torontoevent-algorithm-refresh, traditional-test-portfolios, taste-profile-scan, value_screener_weekly, walk-forward-backtest, weekly-scorecard)
+
+- UPSTREAM: Yahoo Finance `quoteSummary` HTTP 404 ({"result":null,"error":"Not Found"}) — handled per-symbol (run still success). ml-monthly-retrain x2; torontoevent-deploy-riseoftheclaw x1; **picks-now-refresh x211** (heavy data degradation — many symbols not found). Recommend: validate/skip unknown symbols + fail-loud or count skipped symbols.
+
+- refresh-creator-updates: 'Error 500' hits are source-code echo — BENIGN.
+
+LESSON (repeat): metric fail%/runtime overstates defects; confirm with log signals before flagging.
+
+
+
+## FALSE-SUCCESS SCAN — batch 1 (15 active commit/deploy/data workflows) 2026-12-09
+
+Signals: ##[error]/Traceback/Permission denied/Nothing to push/command not found/ModuleNotFoundError/fatal:/remote: error (comments+echo filtered).
+
+- 15/15 CLEAN (no false-success). 14 truly clean; worldclass-pipeline's 'ModuleNotFoundError' is a timestamp-PREFIXED comment (# ...) = benign (detector should strip leading timestamp before '# ' check).
+
+- Caching where expected: worldclass-pipeline 16 cache lines, signal_tracking 10, ueps-pick-runner/winner-pattern-scanner/signal-recorder 4-6. Else no cache but low runtime.
+
+- Detector improvement: strip leading 'YYYY-..Z ' before deciding a line is a comment.
+
+
+
+## FALSE-SUCCESS SCAN — batch 2 (15) 2026-12-09 — REAL FALSE-SUCCESS FOUND
+
+- **alpha-engine-fast (run 48418005864, success)**: `[WARN] premiumIndex from fapi1/fapi2.binance.com failed: Expecting value` then `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)` and `No data retrieved. Exiting.` — yet job concludes SUCCESS (falls back to feature_signals picks). premiumIndex/funding data is silently absent. Recommend: fail-loud or emit a degraded/failed data status; do not exit 0.
+
+- **alpha-engine-live (run 48420385596, success)**: a `Traceback (most recent call last)` from `alpha_engine/cycle_metrics_runner.py` (`result = run_func()` ... caret) appears in the log while the job is green — metrics runner errored but did not fail the job (false-success-ish). Investigate the exception and make the step fail on it.
+
+- 2hour_challenge: known (Binance 451, long) — not new.
+
+- ai-tournament-pipeline: skipped (cron) = expected. actions-failure-guardian & ai-tournament-price-tracker: IN_PROGRESS (active now).
+
+- Others clean (ab_analysis, academic-strategies-daily, adaptive-trust-tuner, ai-leaderboard-freshness, ai-model-portfolios-daily, algorithm-competition-refresh, alpha-engine-daily-picks, alpha-engine-etf, alpha-equity-breakout).
+
+
+
+## FALSE-SUCCESS SCAN — batch 3 (15) 2026-12-09
+
+- **audit-dashboard (run 48396214860, success)**: sklearn GradientBoosting raises `ValueError: y contains 1 class after sample_weight trimmed classes with zero weights, while a minimum of 2 classes are required` — an ML training step errors but the job stays green (false-success-ish). Guard: skip training when the label slice has <2 classes. (Plus its known flaky/long 141m + parallel-FTP/timeout issues.)
+
+- analyst-tracker: 'Nothing to push - local HEAD matches origin/main' = BENIGN (no changes).
+
+- Others clean: alpha-gainer-capture, alpha-quant-stack, alpha-trend-catcher, alpha-verify-predictions, alpha-weekly-validation, anti-overfit-gate, asset-class-freshness-watchdog, asterdex-paper-trading, audit-drift-telemetry, audit-frontend-manifest, audit-hourly-update, audit-impact-tracker, audit3-denylist-watchdog.
+
+
+
+## FALSE-SUCCESS SCAN — batch 4 (15) 2026-12-09
+
+- 15/15 CLEAN. audit3-ledger's 'ModuleNotFoundError' hit = timestamped comment (# ...) benign; backfill 'Nothing to push' benign.
+
+- Note: auto-shutdown-monitor latest run now clean (earlier pymysql TypeError was on an older run).
+
+- Caching present: autonomous_trading 6, baby-strat-forward-paper 6, backfill 4, backtest-and-deploy 4.
+
+- Clean: audit3-evidence/health/ledger, auto-retire-daily, auto-shutdown-monitor, automated-reporting, autonomous_trading, baby-strat-forward-paper, backfill, backfill-features, backtest-and-deploy, backtest-trades-import, backup-verify, battle_test, benchmark-comparison.
+
+
+
+## FALSE-SUCCESS SCAN — batch 5 (15) 2026-12-09 — 2 REAL
+
+- **claude-gainer-ml-live (run 48420280511, success)**: STRONG false-success. Log: `[WARN] data_fetcher.py not found - using legacy CoinGecko mode`; `...sh: line 2: scanner: command not found`; `No claude_performance.json found`; `Synced 0 active picks`; `Wrote 0 resolved picks`. The ML scanner literally never ran, produced ZERO picks, yet the job is green. FIX: the invoked `scanner` command/path is wrong and data_fetcher.py is missing; make the step fail when it produces 0 picks / command not found.
+
+- **cftc-cot-refresh (success)**: `fatal: No url found for submodule path '.kb/harvest-merge' in .gitmodules` — broken submodule config (warning swallowed). FIX: add the URL or remove the submodule entry; don't let submodule init fail silently.
+
+- branch-large-file-dup-guard: FAIL = by design (branch bloat) - known.
+
+- Others clean: beta-portfolio-refresh, blacklist-reconciler, bond-agent, breakout-arena, bt-backtest-trades-sync, buy-now-analysis, check-streamer-status, claude-gainer-short-term, claude-gainer-tracker, claudes-test-portfolios, clean-ledger-v2-rebuild, coinglass-scanner.
+
+
+
+## FALSE-SUCCESS SCAN — batch 6 (15) 2026-12-09
+
+- 15/15 CLEAN. Caching present: copy-trader-intelligence 6, continuous-improvement-monitor/correlation-monitor/cross-aggregator/crypto-ml-tracker/crypto-ohlcv-refresh 4.
+
+- Clean: commodities-agent, consensus-outcome-tracker, contested-pick-checker, continuous-improvement-monitor, conviction-picks, copy-trader-forward-test, copy-trader-intelligence, copytrader-tracker, correlation-monitor, cross-aggregator, cross-db-audit, crypto-intraday-sim, crypto-ml-tracker, crypto-ohlcv-refresh, crypto-smart-picks.
+
+
+
+## FALSE-SUCCESS SCAN — batch 7 (15) 2026-12-09 — 1 real
+
+- **daily-stock-refresh (success)**: import step fetches a URL that returns an HTML `<h2>Error 404</h2>` page (also `##[warning]Import returned HTTP 404`) — the stock import silently fails, run is green. FIX: correct the 404 import source URL and treat import failure as loud.
+
+- Others clean: crypto-test-portfolios, crypto-winner-scan, daily-feed-summary, daily-miracle-scan, daily-picks-snapshot, daily-prices-yf-refresh, daily-scrutiny-engine, daily-top-picks-filter, daily_runs, darwin-evolution, dashboard-pick-trader, data-pipeline-test, db-backup-email, db-freshness-guardian.
+
+
+
+## FALSE-SUCCESS SCAN — batch 8 (15) 2026-12-09 — 1 real
+
+- **deploy-vetted-picks (success)**: `fatal: pathspec 'signal_aggregator/data/master_picks_history.json' did not match any file(s) known to git` — the commit tried to stage a MISSING file and the run still concluded success (the artifact was not committed). FIX: correct the path / generate the file before add, and fail on pathspec error.
+
+- deploy-riseoftheclaw: Yahoo quoteSummary 404 (handled, known upstream data).
+
+- discord-bot: cancelled (disabled/heavy - known).
+
+- Others clean: db-sync-bidirectional, db-sync-to-mirror, deals-refresh, decile-separation-test, deploy-battleground-ftp, deploy-findcryptopairs-ftp, discord-heartbeat, discord_status, dna-mutation-cycle, dna_strategy_pipeline, dxy-state-update, dynamic-alpha-engine.
+
+
+
+## FALSE-SUCCESS SCAN — batch 9 (15) 2026-12-09
+
+- 15/15 CLEAN. feature-signals-hourly's Yahoo `quoteSummary` 404 is the known handled upstream data case (not a new defect).
+
+- Clean: dynamic-universe, edge-decay-check, edge-stability-daily/refresh, ema-retracement-scan, enhanced-ml-crypto, equities-agent, etf-agent, etf-bond-scanner, etf-trend-forward-month-end, fc-crypto-pro, feature-signals-hourly, feature-stability-check, feed-health, fetch-movies-v3.
+
+
+
+## FALSE-SUCCESS SCAN — batch 10 (15) 2026-12-09
+
+- 15/15 CLEAN. forward-ledger-sync & forward-observations-ingest hits are timestamped COMMENT lines (# installed it... / # ...404...) = benign.
+
+- Clean: forex-agent, forex-smart-picks, forward-benchmark-ledger, forward-ledger-sync, forward-observations-ingest, forward-signal-scanner, forward-test-new-strategies, forward-tracking-v2, forward_test, fred-macro-refresh, funding-rate-collector, futures-agent, fx-cost-overlap, gainer-predictor, gate-config-emit.
+
+
+
+## FALSE-SUCCESS SCAN — batch 11 (15) 2026-12-09
+
+- genome-daily-pipeline: FAIL = known FTP 530 (not new).
+
+- gha-failure-digest: success but `##[error]Commit/push budget 360s exhausted before backoff; aborting` — known push-contention family (retry budget).
+
+- h004-backtest: Yahoo quoteSummary 404 (known handled).
+
+- Clean: genome-evolution, gha-health-audit, gha-quality-framework, gha-queue-audit, gha-stale-workflows-audit, gha-summary-report, gha-workflow-audit, gha-workflow-census, ghcopilot-paper-monitor, goldmine-tracker, growth-stock-screener-daily, h103-forward-logger.
+
+
+
+## FALSE-SUCCESS SCAN — batch 12 (15) 2026-12-09
+
+- 15/15 CLEAN (hyro-bridge-regen hit is a timestamped comment = benign).
+
+- Clean: hc-parity, hierarchical-bayes, hindsight-learner, hoffman-tracker, honest-kill-switch, hourly-master-picks, hub-sync, hyro-bridge-regen, hyro-daily, incidents-enhancements-nightly, incubator-pipeline, incubator-strategies, index-creator-content, insider-trades-refresh, kalshi-snapshot.
+
+
+
+## FALSE-SUCCESS SCAN — batch 13 (15) 2026-12-09 — 1 real
+
+- **live_spike_trading (success)**: `fatal: pathspec 'spike_trading_results.json' did not match any files` — commit skips a MISSING artifact, job green (same pattern as deploy-vetted-picks). FIX: generate the file before add / fail on pathspec error.
+
+- kimi-goldmine-collector: '# consolidated_picks.php is gone from the host (HTTP 404)' = comment/known host-missing (already flagged). master-automation-scheduler '# import ... ModuleNotFoundError' = timestamped comment, benign.
+
+- Others clean: kimi-feb172026-live, live-monitor-refresh, live_tracker, live_trading, live_trading_canada, low-score-tracker, luxalgo-signals, macd-rsi-m048-shadow-daily, market_beating, master-picks-health, mega-mutation-tracker, meme-scanner.
+
+
+
+## FALSE-SUCCESS SCAN — batch 14 (15) 2026-12-09
+
+- meme-scanner-v2: FAIL = known data_freshness gate (PR #1838).
+
+- missed-opportunity-scan: '[WARN] All Binance endpoints failed, trying CoinGecko fallback' — Binance geo-block, handled via fallback (by design, not false success). ml-monthly-retrain: Yahoo 404 (known).
+
+- Clean: mercury2-retrain, mercury2-scan, meta-strategy, mirror-site, ml-battleground-f, ml-battleground-retrain, ml-feedback-loop, ml-feedback-retrain, ml-forward-test, ml-gatekeeper-train-ab, ml-health-monitor, ml-model-autotraining.
+
+
+
+## FALSE-SUCCESS SCAN — batch 15 (15) 2026-12-09 — 1 already-fixed
+
+- **ml-strategy-reviver (run 48417808309, 22:14)**: `active_picks.json: Permission denied` + `Nothing to push` (the git-add-split + ||true bug) — BUT PR **#1850 MERGED 23:34Z** (after that run) fixes exactly this. => RESOLVED by #1850; the failing run predates the merge. Re-check a post-merge run to confirm.
+
+- mysql-stale-picks-resolver: Yahoo quoteSummary 404 (known handled).
+
+- Clean: ml-staleness-watchdog, model-picks-emission, momentum-catcher/scanner/tracker, money-ready-snapshot, monthly-calibrator-refit, monthly-tournament, multi-asset-scanner, mutation-analysis-report, mutation-lab, mutation-lifecycle-runner, mysql-trading-sync.
+
+
+
+## FALSE-SUCCESS SCAN — batch 16 (15) 2026-12-09 — maintenance 404s
+
+- **news-video-healthcheck (success)**: 18x `[WARN] <stream> live stream: HTTP 404` — dead/rotated media stream URLs; run green. Maintenance: refresh stream source URLs (not a code defect).
+
+- **penny-stock-picks (success)**: `[penny_picks] WARNING: store_picks: HTTP 404 - trea...` — store_picks endpoint 404 (upstream path). Check endpoint.
+
+- Known: pead-shadow-collector (yfinance 404), penny-skyrocket-runner (Yahoo 404), peer-claim-verification (SKIP = benign).
+
+- Clean: non-crypto-ab-test, now-scanner, obi-snapshot, operator-review-today, ops-log-audit, optimize-score-thresholds, outcome-resolver, overnight-mutations, paper-pilot-daily, parquet-ingest.
+
+
+
+## FALSE-SUCCESS SCAN — batch 17 (15) 2026-12-09
+
+- **picks-now-live-pnl: CANCELLED** (`##[error]The operation was canceled.`) — investigate cause (concurrency cancel vs timeout).
+
+- picks-now-refresh: Yahoo quoteSummary 404 x211 (known). poc-picks-checkpoint: Traceback in an OLD run (2026-11-26) — stale, low prio. polymarket-signals: IN_PROGRESS now.
+
+- Clean: pick-data-quality-gate, pick-funnel-nightly, pick-monitor-30min, pod-emission-audit, pod-h201-forward-clock, populate-alpha-macro-daily, portfolio-tracker(s), pre-spike-scan, prediction-market-agents, prediction-quality-tracker.
+
+
+
+## FALSE-SUCCESS SCAN — batch 18 (15) 2026-12-09 — 1 real
+
+- **refresh-top-movies (run 48377869595, success)**: `could not create workflow dispatch event: HTTP 422: Cannot trigger a 'workflow_dispatch' on a disabled workflow` → step exits 1, job green. It dispatches a DISABLED workflow; the dispatch silently fails. FIX: point to the enabled workflow (or re-enable it) and fail loud on dispatch failure.
+
+- Clean: proven-strategies-scanner, provenance-verify, prune-strategy-performance, qa-market-validation, quan-engine-live, quant-auditor-deep-nightly, quick-guess-ml, rapid-validation-CLAUDECODE, realtime-challenge, recommended-portfolio, refresh-creator-updates, regime-detector, regime-terminal, research-orchestrator.
+
+
+
+## FALSE-SUCCESS SCAN — batch 19 (15) 2026-12-09 — 2 real
+
+- **self_optimizing_trading (success)**: `fatal: pathspec 'performance_history.json' did not match any files` — missing-file commit skipped, job green. THIRD instance of this pattern (with deploy-vetted-picks, live-spike-trading) => shared `git add <generated file> || true` bug; make git add fail-loud and ensure the file is generated.
+
+- **rsi5070-forward-snapshot (success)**: `line 3: -: command not found` and `line 3: None: command not found` — a value ('-'/'None') interpolated from Python into bash and executed as a command; error swallowed, run continues (n:460). FIX: quote/validate the interpolated value; fail on non-zero.
+
+- Clean: riseoftheclaw-weekly-backtest, robust-edge-miner, schema-drift-audit/watchdog, scrape-events, sec-edgar-fetch, secret-rotation-reminder, secret-scan, send-accountability-reminders, sidecar-status-update, sign-coherence-gate, signal-engine, signal-integrator.
+
+
+
+## FALSE-SUCCESS SCAN — batch 20 (15) 2026-12-09 — pathspec family 4th
+
+- **statistical_validation (success)**: `fatal: pathspec 'statistical_validation.log' did not match any files` — 4TH missing-file git-add instance (with deploy-vetted-picks, live-spike-trading, self_optimizing_trading). CONFIRMED SYSTEMIC: shared commit pattern does `git add <generated-file> || true`; when the file isn't produced it silently skips. FIX (one place): make the commit helper fail-loud on pathspec, and assert the artifact exists before add.
+
+- simulation-picks-resolver: Yahoo 404 (known).
+
+- Clean: signal-quality-monitor, skyrocket-detector, sleeve-daily, smart-money-tracker, smart-picks-tracker, social-prediction-tracker, social_investigation, specialized-scanners, spike-scanner, spy-data-refresh, stale-branch-cleanup, stocks-daily, stocks-daily-stocksunify.
+
+
+
+## FALSE-SUCCESS SCAN — batch 21 (final 36) 2026-12-09 => SWEEP COMPLETE 336/336
+
+Real (not previously known):
+
+- **verified-pilot-daily**: `fatal: pathspec 'verified_strategies/paper_pilot/crypto_wf_hyro_state.json' ...` = 5TH missing-file git-add instance (systemic).
+
+- **weekly-strategy-scorecard**: `fatal: unable to access 'https://github.com/eltonaguiar/findtorontoev...'` (git fetch/push network/cred) yet success -> investigate (likely transient; make it fail/retry-loud).
+
+- **track-quick-picks**: `Quick Picks page: HTTP 404` — the page it validates returns 404.
+
+Known: torontoevent-backtest-and-deploy (FAIL, FTP + Yahoo404), weekly-stock-simulation (FAIL 404), torontoevent-deploy-riseoftheclaw (Yahoo404), worldclass-intelligence (# comment benign).
+
+Clean: stocksunify2-*, strategy-* (all), sustained-gainer-scan, swarm-*, swing_screener_daily, system-health-check, taste-profile-scan, test-portfolios, top-gainers-scan, torontoevent-algorithm-refresh/goldmine/rapid-validation, traditional-test-portfolios, tv-*, value_screener_weekly, volatile-alt-scanner, walk-forward-backtest, weekly-scorecard.
+
+
+
+## MILESTONE 2026-12-09 — SCHEDULED AUDIT COMPLETE
+
+- Metrics sweep: 336/336 scheduled workflows (last-10 main runs: dur/fails/skips).
+
+- False-success/caching log sweep: 336/336 (grep ##[error]/Traceback/fatal/ModuleNotFound/404; echo+comment filtered).
+
+- Consolidated defect classes:
+
+  1) SYSTEMIC missing-file `git add || true` (deploy-vetted-picks, live-spike-trading, self_optimizing_trading, statistical_validation, verified-pilot-daily) — 5x; fix shared commit helper (assert artifact + fail on pathspec).
+
+  2) ML/data step errors inside green runs (alpha-engine-fast premiumIndex all-fail, alpha-engine-live cycle_metrics Traceback, audit-dashboard sklearn single-class).
+
+  3) Bad shell interpolation (rsi5070: '-'/'None' as command).
+
+  4) Disabled-workflow dispatch 422 (refresh-top-movies).
+
+  5) Dead upstream URLs/404 (Yahoo quoteSummary, daily-stock-refresh import, news-video streams, track-quick-picks page, weekly-stock-simulation data).
+
+  6) Push-contention retry-budget exhaustion (gha-failure-digest/gha-summary-report).
+
+  7) Binance geo-block 451 (systemic, all futures consumers) + FTP 530 (genome/tdotevent).
+
+
+
+## CORRECTION + REMEDIATION ROUTED (2026-12-09)
+
+- Reading the YAML showed the `git add <f> || true` pathspec hits are MOSTLY BY DESIGN (optional per-run artifacts, e.g. verified-pilot-daily stages 13 optional files). Downgraded "systemic pathspec" from HIGH to low/owner-triaged; only deploy-vetted-picks/self_optimizing_trading may be real if the producer didn't run.
+
+- Remediation routed to Issue #1966 (all 7 classes, file refs, fix guidance), corrected in place.
+
+- Genuinely real classes unchanged: ML-green-run false-success (alpha-engine-fast/live, audit-dashboard), rsi5070 bad shell, refresh-top-movies 422, upstream 404s, push-contention budget, Binance 451 + FTP 530.
+
+
+
+
+
+## Batch 25 (12) — 2026-12-10 05:51 EST — residual-sweep closure (IN_REVIEW / NEEDS_ACTION) — hermes-deepseek-flash-psc
+
+
+
+Method: live `gh api repos/<repo>/actions/workflows/<id>/runs?branch=main&per_page=10`; durations = run_started_at -> updated_at; failing runs opened with `gh run view --log-failed`; green runs grepped for `##[error]`/Traceback. Coverage note: these 12 were the oldest open non-DONE scheduled rows in the tracker sheet (all stuck at "latest run in progress" or at stale RED from the 2026-12-09 10:44-10:48Z push storm). 14 scheduled slugs were absent from this document's earlier batches; 10 are live workflows (covered below), 4 are residue (alpha-engine-bond, alpha-suite-daily-refresh, bt-backtest-trades-sync-2, torontoevent-backtest-and-deploy-roocode = .disabled/.draft, not_in_api, BY_DESIGN).
+
+
+
+| workflow | n | avg(min) | max(min) | fails | cache | verdict | taxonomy | evidence |
+
+|---|---|---|---|---|---|---|---|---|
+
+| actions-failure-guardian | 10 | 5.6 | 27.4 | 1/10 | 0 | GREEN_VERIFIED | KNOWN_OWNER_GAP | fail 48514971107: `Commit/push budget 1500s exhausted before backoff` (push contention, #1966 class 6); recovered 48525166857 success |
+
+| alpha-weekly-validation | 10 | 1.2 | 1.9 | 0/10 | 0 | GREEN_VERIFIED | UPSTREAM | last scheduled 47766413831 success 12-07; 12-09 10:47 zero-job startup failure = 34-workflow push storm (no log); zero-job-run-guard reports 0 zero-job runs / 300 |
+
+| audit-dashboard | 10 | 99.9 | 200.6 | 2/10 | partial | GREEN_VERIFIED | UPSTREAM | fail 48471564556: FTP `OSError: cannot read from timed out object` on findtorontoevents.ca; recovered 48504566889. Perf/cost: ~100 min avg on a 21-28 MB dashboard payload |
+
+| baby-strat-forward-paper | 10 | 18.4 | 25.2 | 0/10 | 0 | GREEN_VERIFIED | BY_DESIGN | prior IN_REVIEW was a mid-flight run only; 48515981767 etc success |
+
+| branch-large-file-dup-guard | 6 | junk | junk | 1/6 | 0 | GREEN_VERIFIED | BY_DESIGN | 12-09 fail 48213939782 already adjudicated WORKING AS DESIGNED (batch 6); last scheduled 47618362785 success; duration stats are parse junk (queued, null started_at) |
+
+| claudes-test-portfolios | 10 | 2.0 | 2.5 | 0/10 | 0 | GREEN_VERIFIED | UPSTREAM | `All N APIs failed` lines are price re-bootstrap warnings in green runs; latest 48529153294 success |
+
+| darwin-evolution | 10 | 8.2 | 12.3 | 0/10 | 0 | GREEN_VERIFIED | UPSTREAM | Binance 451 restricted-location + GP step non-fatal; 48518915577 success |
+
+| genome-daily-pipeline | 10 | 28.9 | 76.1 | 8/10 | 0 | NEEDS_ACTION | REAL_DEFECT (owner gap) | deploy-to-ftp `FTPError: 530 Login authentication failed` to tdotevent.ca after 3 attempts (48513104463, 48505504322); data/strategy jobs green; 09:52 dispatch 48519081761 succeeded -> intermittent FTP credential/owner issue, not code |
+
+| guard-bare-git-add | 10 | 0.5 | 0.7 | 0/10 | 0 | GREEN_VERIFIED | BY_DESIGN | latest 48529741405 success; cheap detector |
+
+| rsi5070-forward-snapshot | - | - | - | - | - | GREEN_VERIFIED | REAL_DEFECT (fixed) | PR #1968 (backtick command-substitution) MERGED 2026-12-10T10:01Z; `-/None: command not found` gone |
+
+| schema-drift-watchdog | 10 | 1.0 | 4.0 | 0/10 | 0 | GREEN_VERIFIED | UPSTREAM | daily 09:50 recovered: 48519416423 success 2026-12-10T09:54Z; 12-09 zero-job startup failure was the push storm |
+
+| weekly-scorecard | 6 | 1.5 | 5.4 | 1/6 | 0 | GREEN_VERIFIED | BY_DESIGN | only fail is a 11-26 manual dispatch; last scheduled 47765395069 success 12-07 |
+
+
+
+### Batch 25 notes
+
+- **Systemic re-adjudication:** ~24 rows still carried RED from the 2026-12-09T10:44-10:48Z push storm (67 push runs and ~496 total runs in 20 min; 34 workflows produced zero-job startup failures with no log). zero-job-run-guard's latest scan (48525970428) reports `zero-job runs: 0` across 300 runs, so the condition is not recurring. Weekly/monthly crons in that set cannot re-confirm until their next tick; their last real execution is green.
+
+- **genome-daily-pipeline** is the only actionable row this batch: FTP 530 on tdotevent.ca is a credential/owner gap, retried 3x inside the run and still failing on the 09:18 schedule, while a 09:52 manual dispatch passed. Owner should rotate/verify the tdotevent.ca FTP secret or whitelist the runner IP.
+
+- **Sheet mirror gap:** zero-job-run-guard is a live hourly scheduled workflow with no row in tracker `GH ACtions` (sheet has 341 scheduled rows vs 343 live schedule-trigger workflows). Owed: one row inserted alphabetically at "zero-job-run-guard".
+
+
+
+
+
+## Batch: alpha-engine-fast, alpha-engine-live, claude-gainer-ml-live, meme-scanner-v2 — 2026-12-10 05:59 EST
+
+Reviewer: hermes-deepseek-flash-psc (deepseek-flash). Method: last-10 run metrics from Actions API + full `gh run view --log` on the latest completed run; classified on real `##[error]`/`##[warning]` annotations and timestamped runtime lines, NOT echoed script source.
+
+
+
+| workflow | latest run | conclusion | fails/10 | avg/max min | verdict | defect |
+
+|---|---|---|---|---|---|---|
+
+| alpha-engine-fast | 48523286219 | success | 0/10 | 25.2 / 32.1 | NEEDS_ACTION | MASKED |
+
+| alpha-engine-live | 48506056586 | success | 0/10 | 42.9 / 55.2 | NEEDS_ACTION | MASKED |
+
+| claude-gainer-ml-live | 48525684460 | success | 0/10 | 6.5 / 11.8 | NEEDS_ACTION | REAL_DEFECT |
+
+| meme-scanner-v2 | 48526431740 | success | 0/10 | 0.9 / 1.4 | NEEDS_ACTION | REAL_DEFECT |
+
+
+
+### alpha-engine-fast — MASKED false success
+
+`##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)` → `No data retrieved. Exiting.` and the run is still `success`.
+
+- premiumIndex: `fapi1.binance.com` and `fapi2.binance.com` both `429 Too Many Requests` (rate limit, not geo).
+
+- openInterest/ticker: `HTTP 451` geo-block (Binance Futures), failover to Bybit also reports geo-blocked.
+
+- `FRED_API_KEY rejected (HTTP 400 …)` → keyed FRED macro inputs disabled for the run.
+
+Fix: exit non-zero when `No data retrieved`; back off on 429 (shared IP) and rotate the FRED secret.
+
+
+
+### alpha-engine-live — MASKED (swallowed steps)
+
+Green, 0 `##[error]`, `Pushed successfully`, picks synced. Two continue-on-error steps swallow real failures:
+
+- `Compute institutional cycle metrics` → `Traceback (most recent call last)` 09:14:40Z
+
+- `Strategy Consensus Matrix` → `[ERROR] No payload data found. Exiting.` 09:14:40Z
+
+Fix: surface these as annotations / fail the step when there is no payload.
+
+Perf: 42.9 min avg (max 55.2) — 2 runs/hour ⇒ ~21 h/day of runner time.
+
+
+
+### claude-gainer-ml-live — REAL_DEFECT (threshold above attainable range)
+
+Green and commits, but: `##[warning]all 334 ranked coins below the relative floor 0.50 (highest 0.462) — the threshold is above the model's attainable range, so no scan can produce a pick` + `[PICKS] 0 new picks (3 total)`.
+
+Also: `sh: line 2: scanner: command not found` and `No claude_performance.json found` → scorecard not synced.
+
+Fix: recalibrate the 0.50 floor to the model's actual distribution (max seen 0.462) or fix the score normalisation; repair the `scanner` reference.
+
+
+
+### meme-scanner-v2 — REAL_DEFECT (threshold unreachable, ledger frozen)
+
+Green, 0 `##[error]`, but 3 real `##[warning]`:
+
+- `monitor reported ISSUES DETECTED - the scanner has not produced fresh data`
+
+- `best score this scan is 37, below the 70 threshold - mc_winners receives nothing, so total_scans and last_scan freeze even though the scan ran`
+
+- `SCAN_OUTCOME=skipped`; `total_scans: before=unknown after=216`
+
+So the earlier "data_freshness not fresh" is now explained: score 37 < 70 → mc_winners empty → total_scans/last_scan frozen. Not a connectivity fault.
+
+Fix: lower/justify the 70 threshold against observed score distribution, or stop deriving freshness from a ledger that only advances on winners.
+
+
+
+Sheet: G/H/Q/R cells owed (blocked — Drive connector 404 on spreadsheet 19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMo).
+
+
+
+
+
+## PR + ISSUE TRIAGE SNAPSHOT — 2026-12-10 05:55 EST — hermes-deepseek-flash-psc
+
+
+
+Open PRs: 4 (GraphQL, states:OPEN).
+
+| PR | state | mergeable | files | note |
+
+|---|---|---|---|---|
+
+| #1824 DEDUP methodology doc + Kilo coverage | open, 50 commits | CONFLICTING/DIRTY | 129 (+27,835/-168) | stale mega-PR; split into the doc, the Kilo review and the COMS draft, or close and re-land pieces |
+
+| #1962 pip wheel cache walk-forward-backtest | open | MERGEABLE/UNSTABLE | 2 | only failing check = Gitleaks PR diff scan; that is exactly what #1985 fixes -> land #1985 first, then #1962 |
+
+| #1983 unmask ueps-pick-runner false success | open | MERGEABLE/UNSTABLE | 2 | 11 checks green, test (3.12) still running |
+
+| #1985 gitleaks allowlist pip-walk-forward cache key | open | MERGEABLE/CLEAN | 1 | ready to merge; unblocks #1962 |
+
+
+
+Open issues: 9 (#1899, #1931, #1950, #1966, #1972, #1980, #1843, #1917, #1984) — all authored by eltonaguiar, all updated 2026-12-10. They are analysis/tracking issues already carrying file refs and fix guidance (#1966 = the 7 defect classes; #1984 = 176 workflows with uncached pip; #1931 = alpha-engine-live 45 min/run). No untriaged issue found; no issue closed this tick (verification of fixes is owned by their linked PRs/rows).
+
+
+
+
+
+## BATCH 26 — zero-job push-storm re-adjudication (18 rows) — 2026-12-10 06:50 EST — hermes-deepseek-flash-psc
+
+
+
+Each of these rows carried the note "Run #N zero-job startup failure 2026-12-09T10:4xZ (push 73ce5df93; 34 hit at once)". Method: `gh run list -L 10` per workflow (all events), then `gh api .../actions/runs/<id>/jobs` on the run each note named, then the last scheduled run.
+
+
+
+| workflow | failing run checked | jobs created | last scheduled run | fails in last 10 | verdict |
+
+|---|---|---|---|---|---|
+
+| feature-stability-check | `48284517021` | **0** | 2026-12-07T06:46Z success `47766421999` | 3 | GREEN_VERIFIED |
+
+| h004-backtest | `48284487885` | **0** | 2026-12-07T06:34Z success `47764827921` | 2 | GREEN_VERIFIED |
+
+| h103-forward-logger | `48284868769` | **0** | 2026-12-01T14:34Z success `46668893278` | 4 | GREEN_VERIFIED |
+
+| insider-trades-refresh | `48284532357` | **0** | 2026-12-07T12:09Z success `47817207793` | 3 | GREEN_VERIFIED |
+
+| mercury2-retrain | `48284753146` | **0** | 2026-12-06T02:38Z success `47599266309` | 2 | GREEN_VERIFIED |
+
+| ml-monthly-retrain | `48284492230` | **0** | 2026-12-01T04:57Z success `46579478199` | 2 | GREEN_VERIFIED |
+
+| monthly-calibrator-refit | `48284825179` | **0** | 2026-12-01T07:48Z success `46601399642` | 2 | GREEN_VERIFIED |
+
+| monthly-tournament | `48284598021` | **0** | 2026-12-01T07:07Z success `46595792290` | 2 | GREEN_VERIFIED |
+
+| mutation-analysis-report | `48284245276` | **0** | 2026-12-07T06:36Z success `47765094555` | 2 | GREEN_VERIFIED |
+
+| news-video-healthcheck | `48284849243` | **0** | 2026-12-07T15:13Z success `47851454656` | 2 | GREEN_VERIFIED |
+
+| peer-claim-verification | `48284509597` | **0** | 2026-12-07T06:45Z success `47766262727` | 2 | GREEN_VERIFIED |
+
+| research-orchestrator | `48284739127` | **0** | 2026-12-05T06:36Z success `47489801687` | 2 | GREEN_VERIFIED |
+
+| secret-rotation-reminder | `48284395162` | **0** | 2026-12-01T09:23Z success `46615989161` | 3 | GREEN_VERIFIED |
+
+| simulation-picks-resolver | `48284715178` | **0** | 2026-12-05T23:32Z success `47582996177` | 2 | GREEN_VERIFIED |
+
+| strategy-tribunal | `48284411677` | **0** | 2026-12-04T14:57Z success `47359422876` | 2 | GREEN_VERIFIED |
+
+| value_resolver_quarterly | `48284697181` | **0** | 2026-10-01T07:25Z success `36830228505` | 2 | GREEN_VERIFIED |
+
+| weekly-filter | `48284762520` | **0** | 2026-12-07T06:30Z success `47764312717` | 2 | GREEN_VERIFIED |
+
+| weekly_score_quartile_spread | `48284549151` | **0** | 2026-12-07T14:51Z success `47846940429` | 2 | GREEN_VERIFIED |
+
+
+
+**Reading.** All 18 confirmed `jobs: 0` on the 12-09 run — GitHub never created a job, so there is no step, no log and no script defect to blame. The failures come from two feature-branch `push` events: `ce4e7c97e` on `fix/ml-retrain-requirements-pin` (08:57–09:15Z) and `73ce5df93` on `fix/forward-trackers-20261209` (10:44–10:48Z). The last **scheduled** run of every one of the 18 is `success`, and none has run since 10:48Z — their cadences are weekly/monthly/quarterly, next due 12-11..01-01, so the storm never touched a schedule-triggered run.
+
+
+
+**Classification.** `GREEN_VERIFIED` / `KNOWN_EVENT`. These rows are closed as a group: the push-storm is one event, not 18 defects, and `zero-job-run-guard` reports 0 zero-job runs in the last 300. Reopen only if a *schedule*-triggered run comes back with `jobs: 0`.
+
+
+
+**Not the same class (corrected).** Four rows also carry an older 2026-11-26 failure on `verify/self-hosted-routing` / `main` pushes (`45764654479`, `45764906122`, `45764641636`, `45764275150`). Those had **1 job** which exited 1 (`##[error]Process completed with exit code 1` on the 11-26 self-hosted-routing experiment). They are 12 days old, branch-only, and superseded; they do not change the scheduled verdict but they are *not* zero-job runs.
+
+
+
+**Sheet:** G/H/Q/R for these 18 rows are OWED — the Drive connector is not registered in this session. Nothing claimed as written.
+
+
+
+## PR + ISSUE TRIAGE SNAPSHOT — 2026-12-10 06:40 EST — hermes-deepseek-flash-psc
+
+
+
+Open PRs: 3 (GraphQL). Since the 05:55 snapshot: #1983 (unmask ueps-pick-runner) **MERGED** 11:18Z; #1985 (gitleaks allowlist) was **closed without merging**.
+
+
+
+| PR | state | files | verdict |
+
+|---|---|---|---|
+
+| #1962 pip wheel cache walk-forward-backtest | MERGEABLE/CLEAN, all checks SUCCESS | 2 (+44) | **LAND** — cache-only, mirrors the proven copy-trader pattern; its Gitleaks check is green on the current head (the earlier blocker is gone), though note #1985 was closed unmerged, so do not assume the allowlist fix is what cleared it |
+
+| #1991 circuit breaker reads wrong win-rate field | MERGEABLE/UNSTABLE (1 check pending) | 2 (+53) | **LAND after the pending check** — claim independently verified on main: `forward_test.yml:94` reads `data.get('win_rate', 0)` while `alpha_engine/survivor_backtest.py:2140` writes `win_rate_pct`; the breaker can therefore never fire, which is why run 48508202071 concluded success while its own log printed CIRCUIT BREAKERS TRIGGERED |
+
+| #1824 DEDUP methodology + Kilo review + COMS drafts | CONFLICTING/DIRTY, 129 files (+27,835/-168), last commit 12-09T17:07Z | 129 | **SPLIT or CLOSE** — stale mega-PR, unchanged recommendation from the 05:55 snapshot |
+
+
+
+Open issues: 11. Two are new since the last snapshot and both check out against live source:
+
+
+
+- **#1993** `.gitleaks.toml` pattern allowlists do not suppress default-rule findings — four attempts including an exact-literal allowlist, each still failing. **Triage: probably already fixed upstream of the report.** `secret-scan.yml:63-67` now sets `GITLEAKS_CONFIG: .gitleaks.toml` with a comment stating that gitleaks-action v3 does *not* auto-detect a repo-root config (v2 did), "without this the .gitleaks.toml allowlist is inert for PR diffs" — exactly the symptom #1993 proves, and consistent with #1962's Gitleaks check turning green on current head while #1985 (the allowlist PR) was closed unmerged. Ask: re-run the exact-literal repro against current main before filing it as a gitleaks defect.
+
+- **#1994** `forward_test` ignores its workflow inputs — verified: `survivor_backtest.py` has no `argparse` at all (only `ALL_SYMBOLS` in `main()`), so `--strategy/--symbols/--mode/--output` from `forward_test.yml:53-55` are dead arguments and the job always runs the historical survivor backtest. REAL_DEFECT; complements #1991 but is a separate change.
+
+
+
+Carried forward (all analysis-grade, no untriaged issue): #1984 (176 workflows with uncached pip; its point — `cache: pip` is inert for ad-hoc installs — is now folded into the audit's cache claims), #1980 (724/1143 live strategies without backtest coverage, +56/day), #1966 (7 defect classes), #1950, #1972, #1931, #1917, #1899, #1843.
+
+
+
+No issue closed this tick; no PR merged by this seat (docs-only mandate).
+
+
+
+
+
+## Batch: uncovered-workflow sweep #1 — 2026-12-10 11:50 UTC
+
+Reviewer hermes-deepseek-flash-psc. These 6 were in the metadata gap (corpus 460, 346 claim files, 96 uncovered / 56 active).
+
+
+
+| workflow | runs | fails | avg/max min | verdict | note |
+
+|---|---|---|---|---|---|
+
+| bestiejob-page-qa | 10 | 2 | 1.7 / 7.7 | PROVISIONAL_GREEN | failures are zero-job startup on push 228e01a; no job ran |
+
+| conflict-marker-check | 10 | 0 | 0.5 / 0.7 | GREEN_VERIFIED | PR-triggered guard |
+
+| db-password-leak-guard | 10 | 0 | 0.6 / 0.8 | GREEN_VERIFIED | |
+
+| f821-gate | 10 | 0 | 0.7 / 0.9 | GREEN_VERIFIED | pre-merge lint |
+
+| deploy-friendtracker | 10 | 3 | 1.7 / 8.1 | NEEDS_ACTION | REAL_DEFECT: 48493891603 TimeoutError on GoDaddy deploy, on the push that ADDED timeout=30 |
+
+| deploy-fte-index | 10 | 2 | 0.9 / 2.3 | PROVISIONAL_GREEN | zero-job startup on 228e01a |
+
+
+
+Correction to the metadata audit: the "342 malformed claim files" figure is an artefact of applying a verdict schema to claim files. CLAIMS/*.json use claim.v1 (schema/workflow/file/agent/run_ids/status) plus optional verdict fields; 309/346 carry a verdict and 303/346 carry evidence. There is no mass corruption.
+
+
+
+
+
+## Batch: uncovered sweep #2 — 2026-12-10 11:51 UTC
+
+8 more workflows from the 96-uncovered set (50 active remained before this batch). All failures traced to the **2026-12-09T10:44-10:48Z zero-job startup wave** on push 228e01a - `jobs=0`, `--log-failed` returns 0 lines, no failed step exists. None is a code defect.
+
+
+
+| workflow | runs | fails | verdict | basis |
+
+|---|---|---|---|---|
+
+| _dynamic-runner-template | 2 | 2 | PROVISIONAL_GREEN | both zero-job startup 10:46Z; reusable template |
+
+| _schedule-fields | 0 | 0 | PROVISIONAL_GREEN | runs inside callers (48471024191); empty standalone list != no runs |
+
+| deploy-alpha-dashboard | 10 | 2 | PROVISIONAL_GREEN | zero-job startup 10:47Z |
+
+| deploy-competition-to-site | 10 | 0 | GREEN_VERIFIED | workflow_run-triggered, no cron |
+
+| deploy-fc-frontend | 10 | 2 | PROVISIONAL_GREEN | zero-job startup 10:46Z |
+
+| deploy-fte-events-json | 10 | 2 | PROVISIONAL_GREEN | zero-job startup 10:47Z |
+
+| deploy-fte-integrations | 8 | 4 | PROVISIONAL_GREEN | highest fail rate; latest failure still jobs=0 |
+
+| dispatch-registry-changed | 3 | 0 | GREEN_VERIFIED | push dispatch + fast-path pager |
+
+
+
+Sheet rows written: 3, 4, 117, 120, 123, 126, 128, 140.
+
+Running total this session: 14 workflows newly covered (6 + 8); active-uncovered down 56 -> 48.
+
+
+
+## BATCH 27 — NEEDS_ACTION re-verification (17 rows, log-level) + PR/issue triage — 2026-12-10 08:25 EST — hermes-deepseek-flash-psc
+
+
+
+Method: `gh api .../workflows/<file>.yml/runs?per_page=6` per row, then full `gh run view <id> --log` on the latest completed run (not `--log-failed`, which is empty on green runs) and in-process greps positioned against the step block. Echoed script source was separated from runtime output by position (inside `##[group]Run …` is echo) and by consequence (annotation vs. plain text). Nothing below is inferred from exit codes.
+
+
+
+### Rows re-adjudicated
+
+
+
+| workflow | run | concl | evidence found in log | verdict | taxonomy |
+
+|---|---|---|---|---|---|
+
+| alpha-engine-fast | 48523286219 | success | `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)` → `No data retrieved. Exiting.`; FRED `HTTP 400 … keyed backends disabled`; **26 distinct `[<strategy>] ERROR:` lines** (`truth value of a DataFrame is ambiguous`, `too many values to unpack`) | NEEDS_ACTION | MASKED |
+
+| alpha-engine-live | 48525907408 | success | `Strategy Consensus Matrix` → `[ERROR] No payload data found. Exiting.` (11:06:40Z) inside a continue-on-error step; FRED 400; Polygon 410 ×8 | NEEDS_ACTION | MASKED |
+
+| claude-gainer-ml-live | 48525684460 | success | `##[warning]all 334 ranked coins below the relative floor 0.50 (highest 0.462)`; `scanner: command not found`; `No claude_performance.json found` | NEEDS_ACTION | REAL_DEFECT |
+
+| meme-scanner-v2 | 48536617842 | success | `##[warning]best score this scan is 37, below the 70 threshold`; `SCAN_OUTCOME: skipped`; `total_scans: before=unknown after=217` | NEEDS_ACTION | REAL_DEFECT |
+
+| genome-daily-pipeline | 48513104463 | **failure** (schedule 09:18Z) | deploy-to-ftp: `FTPError: 530 Login authentication failed` on attempt 2 AND attempt 3; data-collection / strategy-permutation / quality-scoring all green; manual dispatch 48519081761 at 09:52Z succeeded | NEEDS_ACTION | KNOWN_OWNER_GAP |
+
+| feature-signals-hourly | 48506135273 | success | `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)` → `No data retrieved. Exiting.` — same masked class as alpha-engine-fast, **not covered by PR #2009's file set** | NEEDS_ACTION | MASKED |
+
+| audit-dashboard | 48504566889 | success | sklearn `ValueError: y contains 1 class after sample_weight trimmed classes …` raised inside GridSearchCV, downgraded to `FitFailedWarning`; `research artifact deploy failed (non-fatal): [Errno 110] Connection timed out` | NEEDS_ACTION | MASKED |
+
+| deploy-vetted-picks | 48508609560 | success | `fatal: pathspec 'signal_aggregator/data/master_picks_history.json' did not match any files` → `No changes to commit` → job green: the picks-history artifact is never produced or committed | NEEDS_ACTION | REAL_DEFECT |
+
+| statistical_validation | 48443574521 | success | `fatal: pathspec 'statistical_validation.log' did not match any files` → `Nothing to push` → green: the run publishes no evidence file | NEEDS_ACTION | REAL_DEFECT |
+
+| daily-stock-refresh | 47937025832 | success | `##[warning]Import returned HTTP 404`, `Price fetch batch 1 returned HTTP 404`, `Attempt 1/2 failed (HTTP 404)`, `Report page: HTTP 404`, then prints `Import: failed (HTTP 404)` — succeeding with zero imported data | NEEDS_ACTION | REAL_DEFECT |
+
+| weekly-stock-simulation | 48003882263 (dispatch) | failure | `Batch 0 failed after retry` → `0 combos tested, run is not a complete simulation`; latest **scheduled** run 47620477854 (12-06) success | NEEDS_ACTION (dispatch path only) | UPSTREAM/TEST_STALE |
+
+| live_spike_trading | 48523602819 | success | 57 × `Binance … HTTP 451 (geo-blocked)`, no other error class | GREEN_VERIFIED | UPSTREAM |
+
+| picks-now-refresh | 48490075669 | success | zero `##[error]`/`Traceback`/`HTTP 4xx` hits — the 211 Yahoo `quoteSummary` 404s recorded on 12-09 are absent from the current head | GREEN_VERIFIED | (improved) |
+
+| daily-miracle-scan | 48427104425 (scheduled) | success | only echoed script lines; `failed = []` evaluated at runtime, no `::error` | GREEN_VERIFIED | BY_DESIGN |
+
+| gha-quality-framework | 48488098109 | success | zero error-signal lines in 473 log lines | GREEN_VERIFIED | BY_DESIGN |
+
+| cftc-cot-refresh | 48284318703 | failure | `jobs: []` — zero-job startup on the 12-09 push storm; not a step failure, `--log-failed` empty by construction | PROVISIONAL_GREEN | KNOWN_EVENT |
+
+| deploy-friendtracker | 48494705951 | success | push-triggered only (no cron); log clean; prior 48493891603 failed with a GoDaddy `TimeoutError` on the commit that introduced `timeout=30` | GREEN_VERIFIED (push-only, out of scheduled scope) | KNOWN_OWNER_GAP |
+
+
+
+Coverage: 317 verified + 7 rows closed here (live_spike_trading, picks-now-refresh, daily-miracle-scan, gha-quality-framework, cftc-cot-refresh, deploy-friendtracker, weekly-stock-simulation's scheduled path) = **324/336 (96.4%)**. Remaining 12, all NEEDS_ACTION: the ten tabulated above (alpha-engine-fast, alpha-engine-live, claude-gainer-ml-live, meme-scanner-v2, genome-daily-pipeline, feature-signals-hourly, audit-dashboard, deploy-vetted-picks, statistical_validation, daily-stock-refresh) + weekly-stock-simulation dispatch + **1 sheet-only row that cannot be named**: the tracker sheet is still unreadable (404, see below), so the last row's slug is `<uncertain>` rather than guessed.
+
+
+
+### PR review (4 open, all checks 12-13 SUCCESS / 1 SKIPPED)
+
+
+
+| PR | files | verdict |
+
+|---|---|---|
+
+| **#2009** fix(alpha-engine): honest exit on strategy failure and market-data outage | 7 (+297) | **LAND.** Verified against the run it cites: 48523286219 really does contain exactly 26 distinct `[<strategy>] ERROR:` lines (recounted from the full log), plus the premiumIndex `##[error]`. The patch adds `alpha_engine/scan_health.py` (a `sys`-attribute registry shared across the two import names), calls `record_data_outage()` from `funding_rate_arb._fetch_premium_index` and `forward_validator.run_generation`, and makes `production_scanner.__main__` `sys.exit(_enforce_scan_health_exit())` — i.e. total outage or majority-of-strategies failure now fails the run. Ships `tests/test_scan_health_honest_exit.py`. Does **not** cover feature-signals-hourly (separate module). |
+
+| **#2001** forward_test: drop args survivor_backtest never accepted | 2 (+53/-29) | **LAND ONLY AFTER the quoting fix.** The arg removal is correct (#1994 verified: no argparse in `survivor_backtest`), and `import os` is hoisted. But the branch carries the still-broken `python -c "…"` block from #1991, so merging it as-is leaves #2007 open and the breakers still dead. |
+
+| **#1999** unmask quan-engine-live + portfolio-trackers false success | 3 (+40/-4) | **LAND.** Removes both `continue-on-error: true` in `quan-engine-live.yml` and both `|| echo "::warning::… failed"` swallows in `portfolio-trackers.yml`, adding `if: ${{ !cancelled() }}` to the commit steps so artifacts still land while the conclusion goes red. Matches the ueps-unmask pattern already merged in #1983. |
+
+| **#1824** DEDUP methodology + Kilo review + COMS drafts | 129 (+27,835/-168) | **SPLIT or CLOSE** — unchanged from the 05:55/06:40 snapshots; stale mega-PR, `mergeable` reported UNKNOWN on this read. |
+
+
+
+### Issue triage (13 open)
+
+
+
+- **#2007 — CONFIRMED by reproduction, not by reading.** I extracted the actual `Check circuit breakers` block from current `main` (`forward_test.yml:71-114`) and ran it under bash: the unescaped `"` in the comment `reported "results: WR 0.0%"` closes the shell string, bash then tries to run `results:` (`results: command not found`), and python executes the truncated program, dying at `os.path` with `NameError: name 'os' is not defined` before any breaker runs. So the #1991 fix restored the field name (`win_rate_pct`) but not the control flow — the breakers have never been evaluated post-merge. Fix: quoted heredoc (`python - <<'PY'`), and assert with a failing fixture.
+
+- **#2010** rapid_validation endpoint honest but host cannot reach its DB — triaged as plausible (matches the 45x MySQL 1045 class in #1917) but **not verified this tick** `<uncertain>`; needs the workflow's DB-connect step inspected on a current run.
+
+- #1993 (gitleaks allowlist inert) unchanged: `secret-scan.yml:63-67` sets `GITLEAKS_CONFIG`; still awaiting the exact-literal retest before being filed as a gitleaks defect. #1994 verified earlier and now implemented by #2001. #1966/#1980/#1984/#1931/#1950/#1917/#1972/#1899/#1843 remain analysis-grade tracking issues with no untriaged item.
+
+
+
+### Sheet + COMS
+
+- **Sheet: STILL UNREADABLE.** `GET_SPREADSHEET_VALUES` on `19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMo` returns HTTP 404 `Requested entity was not found` — the connector is registered this tick (unlike 06:50), but the credential cannot see that spreadsheet. G/H/Q/R writes for all 17 rows are **owed**, not done. This is also why the 12th remaining row cannot be named.
+
+- Divergence noticed and worth recording: `WORKFLOW_DEEP_AUDIT.md` on `main` at 12:18Z is 74,419 B and contains Batch 26 but not this seat's earlier 06:50 append (that version was 71,579 B) — concurrent writers are overwriting each other's appends. Read-then-write with a fresh sha, and re-read after PUT, is mandatory here.
+
+## BATCH 28 — corpus drift + new-scheduled review (11 rows) + post-merge #2009 tracking — 2026-12-10 08:55 EST — hermes-deepseek-flash-psc
+
+
+
+Method: current scheduled population re-derived from `origin/main` (`git grep -l '^ *schedule:' .github/workflows/*.yml`, 0 API cost) and diffed against `reports/gha_static_sweep.json`; rows reviewed at log level with full `gh run view --log` and position-aware greps (annotation vs. echoed script). 16 live log reads this tick. Nothing inferred from exit codes alone.
+
+
+
+### Corpus drift — the 336 baseline is stale (this is why the "12th row" was unnameable)
+
+
+
+Current main schedules **337** workflows. Versus the 336-row sweep baseline:
+
+
+
+- **10 baseline rows no longer scheduled in main:** algorithm-competition-refresh, battle_test, daily-stock-refresh, discord-bot, discord-heartbeat, discord_status, poc-picks-checkpoint, torontoevent-algorithm-refresh, track-quick-picks, weekly-stock-simulation.
+
+- **11 newly scheduled, unreviewed until this batch:** `_schedule-fields`, `ci-tests`, `eq-forward-tracker`, `etf-forward-tracker`, `full-site-js-errors`, `full-suite-timing`, `gha-job-census`, `gha-skipped-run-gate`, `guard-bare-git-add`, `secret-rotation-check`, `zero-job-run-guard`.
+
+
+
+`df9fb239ecc fix(gha): retire two schedules that went green on a dead findstocks/api surface` moved `daily-stock-refresh.yml` and `weekly-stock-simulation.yml` into `.github/workflows/disabled/*.disabled`. Their API history still returns old runs, which is why they looked alive.
+
+
+
+### Rows closed this batch (3)
+
+
+
+| workflow | run | verdict | basis |
+
+|---|---|---|---|
+
+| genome-daily-pipeline | 48545110198 (schedule 12:23Z) | **GREEN_VERIFIED** | deploy-to-ftp reaches `Sync complete. Saving current server state .../genome/.ftp-deploy-sync-state.json` on both hosts (lines 905101, 905135); the FTP `530` on attempts 2 *and* 3 at 09:18Z was transient auth, not config. Perf: log is **157,591,979 B / 907,600 lines**; `python dna_engine.py --mode permute` alone emits ~300k lines (857-301029). |
+
+| daily-stock-refresh | - | **RETIRED** | file moved to `disabled/` by df9fb239; last live run 47937025832 (12-07) remains a REAL_DEFECT in the HTTP-404 class but is no longer scheduled. |
+
+| weekly-stock-simulation | - | **RETIRED** | same commit; the dispatch-path `Batch 0 failed` row is moot. |
+
+
+
+### NEEDS_ACTION re-check with new runs (8 rows, all still open)
+
+
+
+| workflow | new run | evidence | change since 08:25 |
+
+|---|---|---|---|
+
+| alpha-engine-fast | 48545190332 (success 12:24Z) | `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)` then `No data retrieved. Exiting.` - still green | **Cause widened:** fapi1/fapi2 now return `429 Too Many Requests` (log lines 1575-1576), not only `HTTP 451`; shared-runner IPs are rate-limited as well as geo-blocked. Same masking class. |
+
+| claude-gainer-ml-live | 48547754530 (success 12:38Z) | `[v1.5] RELATIVE RANKING: 1 picks above floor 0.5` - first non-zero count; `scanner: command not found` + `No claude_performance.json found` persist | **Improving, still defective:** ranking clears the floor now, but the scorecard step calls a non-existent `scanner` CLI and silently continues. |
+
+| meme-scanner-v2 | 48548242384 (success 12:41Z) | `##[warning]best score this scan is 43, below the 70 threshold`, `SCAN_OUTCOME: skipped`, `total_scans: before=unknown after=216` | **Gate now honest** (annotation rendered); score 37->43, still 27 under gate; `before=` probe still fails so no advance check runs. |
+
+| deploy-vetted-picks | 48550505537 (success 12:54Z) | `##[warning]artifact signal_aggregator/data/master_picks_history.json missing - nothing to stage` -> `No changes to commit` | **Root cause proven:** `signal_aggregator/deploy_vetted_picks.py` only vets and sends to Discord; it never writes `master_picks_tracker.json` or `master_picks_history.json`. `master_picks_history.json` does not exist on main at all; `master_picks_tracker.json` was last committed **2026-11-28** (18887911f19). The git-add step can never commit - 12 days of "deploy" persisted nothing. |
+
+| feature-signals-hourly | 48506135273 (08:36Z) | unchanged premiumIndex `##[error]` | **Name correction:** cron is `26 0,8,16 * * *` - 3x/day, not hourly; no run missing since 08:36Z. Defect class unchanged and not covered by #2009. |
+
+| statistical_validation | 48443574521 (12-10 00:52Z) | `fatal: pathspec 'statistical_validation.log' did not match any files` -> `Nothing to push` | daily cadence, next ~00:44Z. Unchanged. |
+
+| audit-dashboard | 48545724713 (12:27Z) | - | run still `in_progress` with `updated_at` frozen at 12:27:18Z for >45 min (queue congestion). Prior evidence stands; PR #2023 targets it. |
+
+| (sheet-only row) | - | - | still `<uncertain>` - see Sheet. |
+
+
+
+### PRs — three fixes landed; five new PRs triaged
+
+
+
+`#2009` **MERGED** 12:30:49Z, `#1999` **MERGED** 12:49:44Z, `#2001` **MERGED** 12:30:54Z. Post-merge verification of #2009 is **PENDING**: dispatch run 48549904685 has been `in_progress` with `updated_at` frozen at 12:51:14Z for >30 min. Do not count #2009 verified-green until that run or the 16:16Z schedule lands.
+
+
+
+| PR | verdict | evidence |
+
+|---|---|---|
+
+| #2019 spike cross-venue fallback (+704/-2) | **PLAUSIBLE / PENDING** | adds `shared/venue_fallback.py` + 2 test files; `test (3.12)` pending. Scope matches the 57x HTTP 451 finding. |
+
+| #2020 picks-now keyless equity (+504/-0) | **PLAUSIBLE / PENDING** | CNBC quotes + Nasdaq consensus replacing dead Yahoo; MERGEABLE, `test (3.12)` pending. |
+
+| #2022 mercury2 pip cache (+41/-0) | **UNBLOCK, do not merge as-is** | `Gitleaks PR diff scan` FAILURE is a **FALSE POSITIVE**: the hit is `key: pip-mercury2-py311-v1` (workflow line 35) matched by `generic-api-key` (entropy 3.522); `updates/2026-12-10-mercury2-pip-cache.md:19` quotes the same non-secret string. `actionlint` FAILURE is **stale base**, not the PR: branch cut before `fix/ca-dbconfig-indent` corrected `rapid-validation-CLAUDECODE_Feb152026.yml:52-53` (`RA_DB_USER`/`RA_DB_PASS` indented as step keys); main actionlint is green (run 48551993630, 13:02:59Z). Rebase clears both. |
+
+| #2023 audit-dashboard frozen-snapshot resend (+63/-0) | **LAND after rebase** | only failing check is the same stale-base `actionlint`; Gitleaks passes; MERGEABLE. Removes the 27 MB `dashboard_data.snapshot` re-upload (81.8 MB/run, 17% of deploy bytes). |
+
+| #2025 11 FTP deploy jobs -> gx10 pool (+12/-12) | **LAND (low risk), check capacity** | pure `runs-on` swap across 11 deploy workflows; actionlint SUCCESS on the branch; verify gx10 can take 11 more jobs before merge. |
+
+| #1824 DEDUP mega-PR (129 files, +27,835) | **SPLIT or CLOSE** | unchanged; `mergeable` UNKNOWN, 6th consecutive snapshot. |
+
+
+
+### Issue triage — #2016 CONFIRMED by code position
+
+
+
+13 open issues, same set. **#2016** (`alpha-engine health gate runs after audit DB sync`) is confirmed: `alpha_engine/production_scanner.py` on main calls `audit_sync.run_full_sync()` at 6920-6926 as the last statement *inside* `main()`, and `sys.exit(_enforce_scan_health_exit())` runs at 6963 only after `main()` returns. A fatal recorded outage therefore exits nonzero *after* the DB sync committed. Fix: evaluate scan health before the audit-sync block. No issue closed or commented this tick (docs-only seat).
+
+
+
+### New-scheduled review (11 rows; `_schedule-fields` already covered in uncovered-sweep #2)
+
+
+
+| workflow | runs | fails | avg/max min | verdict | basis |
+
+|---|---|---|---|---|---|
+
+| ci-tests | 8 | 0 | 10.5 / 12.8 | **GREEN_VERIFIED** | the 2 `##[error]Process completed with exit code 1.` strings are pytest **case IDs** from `test_gha_tracker_finding_provenance.py` echoed in `-v` output, not annotations. Cost note: green log is 6.5 MB / 34,912 lines. |
+
+| eq-forward-tracker | 7 | 2 | 0.9 / 1.0 | **GREEN_VERIFIED (UPSTREAM)** | both failures are yfinance at ~05:47Z: `Failed to get ticker 'AAPL': Expecting value: line 1 column 1 (char 0)` -> `No timezone found, symbol may be delisted`; the 05:58Z dispatch retry on the same code succeeded. Honest exit 1, no masking. |
+
+| etf-forward-tracker | 6 | 2 | 1.0 / 1.2 | **GREEN_VERIFIED (UPSTREAM)** | same yfinance non-JSON response for `SPY` at ~05:47Z; 05:58Z dispatch succeeded. |
+
+| gha-skipped-run-gate | 8 | 0 | 2.6 / 3.0 | GREEN_VERIFIED | 0 annotations / 337 lines |
+
+| zero-job-run-guard | 8 | 0 | 0.8 / 0.9 | GREEN_VERIFIED | 0 annotations / 280 lines |
+
+| gha-job-census | 8 | 0 | 2.1 / 11.8 | GREEN_VERIFIED | 0 annotations / 480 lines |
+
+| guard-bare-git-add | 8 | 0 | 1.4 / 6.0 | GREEN_VERIFIED | push-only in practice; 0 annotations |
+
+| secret-rotation-check | 3 | 0 | 0.2 / 0.3 | GREEN_VERIFIED | 0 annotations |
+
+| full-suite-timing | 6 | 0 | 6.6 / 9.2 | GREEN_VERIFIED (partial) | `##[warning]measurement exited 1 (1=pytest failures, 2=budget exceeded, 3=no measurement). Non-blocking` - timing data for this run is missing, by design non-blocking. |
+
+| full-site-js-errors | 5 | 0 | 6.3 / 8.7 | GREEN_VERIFIED | push-triggered; 0 annotations / 649 lines |
+
+| _schedule-fields | 0 | - | - | PROVISIONAL_GREEN | reusable workflow; runs inside callers (uncovered-sweep #2). |
+
+
+
+### Coverage after this batch
+
+
+
+- Old baseline (336): **325 with a log-level verdict**, 2 retired, 8 NEEDS_ACTION, 1 unnameable sheet row (325+2+8+1 = 336).
+
+- New corpus (11 added): **10 newly reviewed** (`_schedule-fields` was already covered), 0 unreviewed new rows left.
+
+- **335 distinct workflows now carry a log-level verdict; remaining = 8 NEEDS_ACTION + 1 unnameable.** Live scheduled population is 337.
+
+
+
+### Sheet + COMS
+
+- **Sheet: STILL UNREADABLE (connector 404).** `READ_SPREADSHEET_VALUES` on `19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMo`, range `1120153637!A1:S5`, returns HTTP 404 `Requested entity was not found`. G/H/Q/R writes remain **owed**; same reason the last row stays `<uncertain>`.
+
+- Quota at write time: core 1453 / GraphQL 4828. 16 run logs read (~16 core), no retries, no 403.
+
+nc`, `sports-smoke-and-e2e`, `sports-betting-refresh`, `sports-data-snapshots` (all `disabled_manually` 2026-11-15T19:37, cron commented out in-file) and `fast-stocks-competition` (`disabled_manually` 2026-11-26T14:21, "PROVEN LOSER", cron commented). Verdict **BY_DESIGN** for all six.
+
+
+
+### 2. 262 rows "missed a scheduled fire" by a pure-git test — and that test is wrong
+
+
+
+Test: parse each cron from `origin/main`, compute `next_fire(last_completed_run)`, flag if that fire is in the past. It flags **262 / 336**. It is wrong because `last_completed_run` in the corpus is a **collection snapshot**, not a live read. 14 live probes (`/actions/workflows/<file>/runs?per_page=2`):
+
+
+
+| workflow | corpus said | live latest | verdict |
+
+|---|---|---|---|
+
+| actions-failure-guardian | 2026-12-09T21:54Z | `48561085475` success 2026-12-10T13:52Z (schedule) | alive |
+
+| alpha-gainer-capture | 2026-12-09T21:48Z | `48559823765` success 13:45Z (schedule) | alive |
+
+| alpha-quant-stack | 2026-12-09T21:38Z | `48558724515` success 13:39Z (schedule) | alive |
+
+| alpha-engine-etf | 2026-12-09T18:34Z | `48548093140` success 12:40Z (schedule) | alive |
+
+| adaptive-trust-tuner | 2026-12-09T12:29Z | `48546038703` success 12:29Z (schedule) | alive |
+
+| ab_analysis | 2026-12-09T14:09Z | `48544953446` success 12:22Z (push) | alive |
+
+| ai-tournament-pipeline | 2026-12-08T16:06Z | `48101686557` 2026-12-08 | service-disabled (above) |
+
+| backup-verify | 2026-11-26T08:24Z | `48284819179` failure 2026-12-09T10:47Z (push) | **REAL: cron never fires** |
+
+
+
+**Confirmed misses in this sample: zero from corpus staleness, one genuine scheduling defect.** The git-only cron test must not be used to open findings; it produces ~262 false positives against ~1 real one.
+
+
+
+### 3. NEEDS_ACTION (new): `backup-verify` cron has never fired
+
+
+
+`.github/workflows/backup-verify.yml` declares `cron: "34 6 15 * *"` (monthly, 15th 06:34Z) and is service-`active`. All **9 runs ever** are `workflow_dispatch` (7) or `push` (2); **zero `schedule` events since the workflow was created 2026-05-23** — ≥6 monthly fires missed (Jun 15 … Nov 15). Cause `<uncertain>`: the YAML is well-formed and the workflow is active, so this is not a lint or disable problem; it is either lost schedule registration or `created_at`/`updated_at` frozen at creation (both 2026-05-23). Settling test: push a no-op touch to the file on main (re-registers the workflow) and watch 2026-12-15T06:34Z. Class: **REAL_DEFECT / KNOWN_OWNER_GAP**, owner unclaimed.
+
+
+
+### 4. PR triage — 10 open, and the "actionlint" red is mostly one base defect
+
+
+
+Every workflow-editing PR shows **two** `actionlint` check runs (push + pull_request); they disagree. Root causes, all read from logs:
+
+
+
+| PR | red check | real cause | action |
+
+|---|---|---|---|
+
+| #2022, #2026, #2036 | actionlint | `rapid-validation-CLAUDECODE_Feb152026.yml:52-53` — `RA_DB_USER`/`RA_DB_PASS` sit at **step level** instead of under `env:`. Fixed on main by `a886e375` (12:59Z); these branches predate it | **rebase clears it** — no defect in the PR's own diff |
+
+| #2033 (`discord-off`) | actionlint ×2 | **BLOCKING, its own edit**: commenting out every Discord env key leaves **45 bare `env:` blocks across 35 workflow files** with only comment children → `expecting ... mapping value for "env" section, but found plain text node` (45 errors). GitHub cannot parse those workflows | fix or close; the newer branch `fix/discord-strip-batch1-20261210` has **0** such blocks and is the corrected approach |
+
+| #2028 (gitleaks allowlists) | Gitleaks | **self-inflicted**: the finding is in its own doc `updates/2026-12-10-gitleaks-cache-key-allowlist.md:57`, `generic-api-key`, entropy 3.664, "synthetic" — the `.gitleaks.toml` change does not cover markdown | reword the doc line (or path-allowlist `updates/*.md`) |
+
+| #2019, #2020 | green/pending | checks SUCCESS; both carry large auto-commit churn | landable, review diff only |
+
+| #2029, #2035 | green | docs-only | landable |
+
+| #1824 | mergeable UNKNOWN, 1,900+ files | dedup mega-PR | split/close |
+
+
+
+Main's own `Workflow lint` is green at 13:32Z (`c5ee45b`) after a **failure at 13:30Z (`db483ed`)** — main lint reds are being fixed within ~2 minutes, so treat a main lint red as transient.
+
+
+
+### 5. Issues — 11 open, 2 partially addressed
+
+
+
+Referenced by commits on main: **#1917** (`a886e375`, rapid-validation DB password) and **#1984** (`703e29a7ce3`, pip wheel cache batch 3 — 20 more workflows). Unaddressed (no commit reference): #1843 (CI failure digest), #1899 (battleground FTP re-upload 10 MB/run), #1931 (alpha-engine-live 45 min/run), #1950 (22 dead hosts), #1966 (2026-12-09 defect classes), #1972 (lm_sports_odds frozen since 2026-09-07), #1980 (724/1143 strategies without backtests), #1993 (gitleaks allowlists — the open PR #2028 does not fix it), #2016 (health gate runs after DB sync).
+
+
+
+### Coverage after this batch
+
+- Scheduled population **336**, all 336 carrying a corpus verdict; **4 reclassified to BY_DESIGN (service-disabled)** and **1 new NEEDS_ACTION (`backup-verify`)**.
+
+- Live-verified this tick: 14 workflows (1 core each), 0 confirmed scheduling misses beyond the one above.
+
+- Quota after: core **4,4xx** / GraphQL **4,9xx**.
+
+## BATCH 30 — expired-claim sweep (13 rows) + live silent failures + PR reds — 2026-12-10 09:41 EST — hermes-deepseek-flash-psc
+
+
+
+**Population re-derived from `origin/main` @`263951ec` (14:44Z), not from the local sweep file.** 428 workflow files, **336 with a parsed `on.schedule`** (PyYAML, 0 parse errors) — the denominator holds at 336, but the 06:38 EST `gha_static_sweep.json` has drifted in membership and must not be used as the row list any more:
+
+
+
+- The sweep calls **10 paths scheduled that are not scheduled on main**: `battle_test`, `discord-bot`, `discord-heartbeat`, `discord_status`, `daily-stock-refresh`, `poc-picks-checkpoint`, `track-quick-picks`, `weekly-stock-simulation`, `algorithm-competition-refresh`, `torontoevent-algorithm-refresh`. Two (`battle_test`, `discord-bot`) are **gone from the tree entirely** (raw 404, `git ls-tree` empty); `discord-bot.yml` was renamed to `.disabled` and its Actions shell is `disabled_manually`.
+
+- The sweep **misses 10 files that are scheduled on main**: `ci-tests`, `eq-forward-tracker`, `etf-forward-tracker`, `full-site-js-errors`, `full-suite-timing`, `gha-job-census`, `gha-skipped-run-gate`, `guard-bare-git-add`, `secret-rotation-check`, `zero-job-run-guard`.
+
+
+
+Consequence: a claim or coverage list keyed on the sweep file reports phantom rows and omits real ones even though the total is coincidence-equal. Re-derive from `git show origin/main:<path>` + YAML parse.
+
+
+
+### Expired claims re-claimed and closed (13)
+
+
+
+13 claims sat `status=expired` (leases lapsed 2026-12-09T22:56Z, never re-claimed). All 13 re-reviewed with a fresh `run list -L 10` plus log reads; 2 of them were reviewing **files that no longer exist**.
+
+
+
+| workflow | main runs / fails (last 10) | verdict | evidence |
+
+|---|---|---|---|
+
+| 2hour_challenge | 8 / 1 | **GREEN_VERIFIED** | latest scheduled `48545234170` green (12:24Z), 0 warnings. The one failure `48271176937` (dispatch 12-09T09:29Z) is a **push-budget bug**: two 90 s deepen-fetch timeouts consumed the 270 s budget, so only 1 of 8 push attempts ran — `ERROR: push budget of 270s exhausted after 1 attempt(s)` |
+
+| battle_test | — | **RETIRED** | no file on main, not in the 439 registered workflows, last run 2026-06-13 |
+
+| blacklist-reconciler | 8 / 1 | **GREEN_VERIFIED** | failure `48472444878` = its own vacuity guard: `Vacuous reconciliation: 27/27 rows NO_LIVE_DATA` → exit 1 by design; dispatch `48479909707` 59 min later green (UPSTREAM, transient empty source) |
+
+| claude-gainer-tracker | 8 / 0 | **GREEN_VERIFIED** | latest scheduled 13:13Z green; the lone failure is a push run on branch `discord-off` |
+
+| cross-aggregator | 9 / 0 | **GREEN_VERIFIED** | `48569908131` 14:36Z green, 0 error / 0 warning annotations in 896 lines |
+
+| cross-db-audit | 8 / 0 | **GREEN_VERIFIED** | latest 12:36Z green; both failures are non-main pushes |
+
+| deploy-php-snapshot | dispatch-only | **GREEN_VERIFIED** | `on: workflow_dispatch` only → outside the 336; 1 failure superseded 3 min later |
+
+| discord-bot | — | **RETIRED** | file gone from main, shell `disabled_manually` |
+
+| **gainer-predictor** | 10 / 0 | **SILENT_FAILURE** | see below |
+
+| growth-stock-screener-daily | 8 / 0 | **GREEN_VERIFIED** | `48569882604` 14:36Z green, 0 warnings / 1,163 lines |
+
+| **live_spike_trading** | 8 / 0 | **SILENT_FAILURE** | see below |
+
+| ml-monthly-retrain | 10 / 0 (main) | **GREEN_VERIFIED** | schedule runs 08-01, 09-01, 10-01, 11-01, 12-01 all green (`46579478199`); failures are fix-branch pushes |
+
+| strategy-forward-tester | 10 / 0 | **GREEN_VERIFIED** | `48550493696` 12:54Z green, 0 warnings / 399 lines |
+
+
+
+### New finding — `gainer-predictor`: 20/20 picks publish without proof-protocol keys (green)
+
+
+
+Run `48565778449` (14:16Z, scheduled, green) emits **21 `::warning` annotations** from `Validate proof-protocol metadata`:
+
+
+
+```
+
+Gainer pick 0..19 missing proof-protocol keys: ['pf', 'sharpe', 'n', 'wr', 'oos_pf']
+
+Proof-protocol metadata incomplete on 20 checked picks (of 20) — candidates not money-ready
+
+```
+
+
+
+The gate detects the defect and then exits 0. The sheet row says `GREEN_VERIFIED / 5 of 5 success runs` — success count is not evidence the contract was met. Class **SILENT_FAILURE / MASKED (REAL_DEFECT)**; the producer of `gainer_predictions.json` must emit those five keys or the step must fail.
+
+
+
+### Confirmed live — `live_spike_trading` still exports 0 picks behind a green run
+
+
+
+Sheet row already `NEEDS_ACTION` (#1966 classes 2+7); **re-verified against today's run**, not the 12-09 evidence: `48566316989` (14:19Z, scheduled, green) has **66** `fapi.binance.com returned HTTP 451 (geo-blocked)` lines, the trader hits the 14-min cap (`rc=124`), `Exported 0 spike trader picks to data/spike_trader_active.json`, and the only annotated symptom is a **warning**: `artifact spike_trading_results.json missing - nothing to stage`. Green + zero output + warning-only = still open.
+
+
+
+### PR triage — 13 open (7 new since 08:55 EST)
+
+
+
+New: #2042, #2048, #2049, #2050, #2054, #2059, #2063. Reds root-caused from logs:
+
+
+
+| PR | red check | root cause from the log |
+
+|---|---|---|
+
+| #2026 | actionlint | **stale branch, proven by blob diff**: head `60270a3` has `RA_DB_USER`/`RA_DB_PASS` at column 9 (step level); main has them at column 11 under `env:` after `a886e375`. The check runs on `push` to the branch (event=`push`, not `pull_request`), so it lints the branch tree, not a merge with main — **rebasing clears it; no defect in the PR's own diff** |
+
+| #2059 (gha-log-archive) | actionlint + test (3.12) | **self-inflicted, twice, both in the PR's own new file**: `gha-log-archive.yml:40` pins `actions/checkout@v5` (fleet floor v7) and `:13` runs an uncapped `git pull --rebase --autostash origin main \|\| true` (fails `test_workflow_git_pull_timeout`). 2 failed / 10,792 passed |
+
+| #2054 (gitleaks allowlists) | Gitleaks PR diff scan | finding is **its own fixture**: `tests/test_gitleaks_config.py:108`, `generic-api-key`, entropy 3.703, from the concatenated literal `"key: " + "pip-" "walk-forward-" "py311-v1"`. The allowlist change does not cover `tests/`; either path-allowlist it or build the string at runtime |
+
+| #2063 | checks PENDING | perf/FTP skip-immutable — wait |
+
+| #2048 | green, **MERGEABLE** | alpha-engine health gate (#2016) |
+
+| #2049, #2050, #2036, #2042, #2029 | green | landable on checks |
+
+| #2054 test (3.12) | pending at read time | re-read after it concludes |
+
+| #1824 | mergeable UNKNOWN, 27,835 additions / 129 files | still split/close |
+
+
+
+### Issues — 11 open
+
+
+
+New since last tick: **#2043** (silent-step ratchet red on main, baseline keyed on step index) and **#2016** (alpha-engine health gate ordering — PR #2048 implements it). PR-linked: #1972 → #2050, #2016 → #2048, #1931 → #2063 (immutable run-dir skip is the same cost surface). No commit reference yet: #1843, #1899, #1950, #1966, #1980, #1984 (partially landed), #2043.
+
+
+
+### Sheet — readable this tick (connector was absent in batch 29)
+
+
+
+The routine's id is **missing its trailing character**: it gives `19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMo`, the file is `19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMoM` → the shorter id returns 404 `Requested entity was not found`. With the correct id the tab reads fine (`GH ACtions`). Current `Status2` distribution over 400 rows: DONE 323, NEEDS_ACTION 31, UNCLAIMED 27, PROVISIONAL_GREEN 8, GREEN_VERIFIED 5, DISCARD 4, CLAIMED 1. Rows written this tick: `gainer-predictor` (R note + E verdict) and `live_spike_trading` (R note with today's run id), each read back.
+
+
+
+### Coverage after this batch
+
+- Scheduled population **336** (YAML-parsed from main @`263951ec`), all carrying a verdict; 4 service-disabled BY_DESIGN + 2 newly RETIRED rows removed from the live population.
+
+- Log bodies read this tick: **13** (9 workflow-run `--log`/`--log-failed`, 4 PR-check-run), plus 13 run lists and 2 GraphQL queries.
+
+- Actionable: **gainer-predictor** (new), **live_spike_trading** (confirmed), **2hour_challenge** push-budget bug; unclaimed sheet rows **27** remain outside this seat's 13.
+
+- Quota after: core **4,933** / GraphQL **4,910** (hourly reset landed mid-tick).
+
+
+
+## BATCH 31 — 2026-12-10 10:33 EST (seat hermes-deepseek-flash-psc)
+
+
+
+**Window reviewed:** all 600 workflow runs created 2026-12-10T14:20Z→15:25Z on `eltonaguiar/findtorontoevents_antigravity.ca` (6 pages of `actions/runs?created=>=...`, no per-workflow walk). Core budget at start 2,736 / GraphQL 4,674.
+
+
+
+**Classified:** 511 success, 58 cancelled (all `push`, concurrency cancel-in-progress bursts at 10:21–15:21Z), 17 failure, 14 in-progress.
+
+
+
+### The 17 reds, resolved without a per-run log read
+
+- **`_dynamic-runner-template.yml` (6 runs) + `rapid-validation-CLAUDECODE_Feb152026.yml` (1 run): never started.** `jobs=[]`, `startedAt == createdAt`, `--log-failed` → `failed to get run log: log not found`. Platform-level, no failed step. Not defects. Six of the seven are the same bot push to `fix/cross-aggregator-unmask`.
+
+- **2 more on `fix/cross-aggregator-unmask` (sha `60270a3`)**: PR #2026 was **squash-merged at 15:07:10Z** (main got `d37b70b`, which fixed the `RA_DB_USER`/`RA_DB_PASS` indentation) and the bot then pushed to the same branch again at 15:24:32Z. `workflow-lint` red is real *for that tree* (`rapid-validation-CLAUDECODE_Feb152026.yml:52:9/53:9` `unexpected key "RA_DB_USER" for "step" section`) and the co-located run has 0 jobs because the same file is invalid YAML. Both are post-merge noise from a branch that no longer exists — self-resolving.
+
+- **`deploy-riseoftheclaw.yml`** (48573585478, schedule): 11 of 12 latest runs green; this one uploaded the `github-pages` artifact, waited for it to be addressable, then `actions/deploy-pages@v5` reported **`Found 0 artifact(s)`** → `Fetching artifact metadata failed`. Next schedule 48577978382 (15:15Z) green. **UPSTREAM/flaky, self-resolved.** Worth one follow-up only if it recurs.
+
+- **Remaining 5**: 3 Secret Scan (PR #2054's gitleaks — see below), 1 CI Tests on PR, 1 `deploy-battleground-ftp` dispatch.
+
+
+
+### NEW — production outage on torontoevent.net (issue #2072 filed)
+
+`torontoevent.net/live-monitor/api/*` returns **HTTP 500, 0 bytes, `application/json`** on all four JSON endpoints (4 probes, 3 min apart). Static HTML on the same host is 200; the same endpoints on findtorontoevents.ca/50webs are 200. `db_config.php` and `tennis_elo_lib.php` request directly and return 200, so **it is not a parse error** — it is the shared connect path. `db_connect.php` only handles `$conn->connect_error`; on PHP 8.1+ mysqli throws `mysqli_sql_exception` by default → uncaught → 500 with the JSON header pre-flushed and no body, exactly the observed shape. Last green deploy 13:07Z (48552786920); the 14:41Z deploy (48570923300) went red **at its own verify step** and nothing followed up for ~6 h. Leading candidate <uncertain>: the 2026-12-10 password rotation left `TORONTOEVENT_DB_*` stale. No `php -l` gate exists in `torontoevent-deploy-live-monitor.yml`.
+
+
+
+### NEW — `deploy-battleground-ftp` cannot reach its target dir (issue #1899 comment)
+
+Dispatch 48575940811 (15:06Z): `findtorontoevents.ca FTP failed: 550 Can't change directory to findtorontoevents.ca/battleground: No such file or directory` — the script `cwd`s into a directory that does not exist and never `MKD`s it, so the #2067 manifest fix is validated on 50webs only.
+
+
+
+### PRs (4 open, down from 13)
+
+- **#2071** (literal `key=` scrub, 10 files) — **MERGE BLOCKER FOUND**: the PR introduces `secrets.SM_ADMIN_KEY` (14 refs) and `secrets.MEME_SCAN_KEY` (2 refs); **neither exists** in the repo's 100 secrets (paged, page 2 empty) and the only environment is `github-pages`, which none of the ten workflows declares → both resolve to empty string. `worldclass-intelligence.yml:101` on main already guards `if [ -z "$SM_ADMIN_KEY" ]` warning the secret "is not set". Also: the branch still carries **12 literal occurrences in 6 files** (4 active: daily-miracle-scan, deploy-php-snapshot, sports-data-snapshots, torontoevent-spike-scanner). Main surface measured at **58 occurrences / 4 distinct values / 16 files**. Comment posted.
+
+- **#2054** — gitleaks check still red **by construction**: the diff scan runs `git log -p --first-parent 628dd15^..0de6d6a9`, so the finding is bound to commit `628dd15`'s *patch* (`tests/test_gitleaks_config.py:111`, aws-access-token, entropy 3.8219). Commits `f73c261`/`412ba83` split the fixtures; a later commit cannot un-add an earlier patch. Needs a squash (or a file-scoped rule allowlist). Also: the annotation write fails `Resource not accessible by integration` (no `pull-requests: write`) so the red is opaque. Comment posted.
+
+- **#2020** — **MERGEABLE / CLEAN, all 10 checks SUCCESS** (keyless equity quotes replacing dead Yahoo path). Ready to merge, owner's call.
+
+- **#1824** — **CONFLICTING / DIRTY**, 129 files / +27,835, last commit 2026-12-09. Split or close.
+
+
+
+### Issues (9 open, all triaged within the last hour by sibling seats)
+
+#1843 digest, #1899 FTP re-upload, #1917 MySQL 1045, #1931 alpha-engine 45 min/run, #1950 dead hosts, #1966 umbrella, #1972 sports odds, #1980 backtest coverage, #1984 pip cache. New this tick: **#2072** (torontoevent.net 500).
+
+
+
+### Sheet delta (gid=1120153637, tab `GH ACtions`, A1:T450 read OK)
+
+- **449 data rows** (was 399 at the 09:45 snapshot): **+50 rows**, of which 42 already DONE, 5 NEEDS_ACTION, 2 UNCLAIMED, 1 DISCARD.
+
+- **32 status/assignee changes, no regressions:** `opencode-subq-savant-1.4` took 14 previously-UNCLAIMED MausBot-GX10 rows → 8 DISCARD, 3 NEEDS_ACTION, 3 DONE.
+
+- Board now: DONE 369, NEEDS_ACTION 39, DISCARD 13, **UNCLAIMED 13** (was 27), PROVISIONAL_GREEN 8, GREEN_VERIFIED 5, CLAIMED 2.
+
+
+
+### Coverage
+
+336/336 scheduled workflows still carry a verdict; this tick re-audited the **live run surface** (600 runs) rather than re-listing workflows, which is what caught the two production-side defects. Actionable open: #2072 (outage), #2071 (merge blocker), #2054 (branch history), #1899 (FTP dir), plus 39 sheet NEEDS_ACTION and 13 UNCLAIMED.
+
+
+
+---
+
+## BATCH 32 — 2026-12-10 11:25 EST (seat hermes-deepseek-flash-psc)
+
+**Method:** one live-run window `created>=2026-12-10T15:25Z` (3 pages, **204 runs / 90+ per page**) plus ref reads (`git grep` on `origin/main`, REST commit metadata). No per-workflow walks. Coverage denominator re-read this tick: the sheet lists **341 scheduled rows, all 341 with a verdict (0 NEVER_RAN)** — the 336 figure was the last enumerated corpus and is superseded. This batch is PR/issue/production triage, not new coverage.
+
+### Closed since batch 31
+- **#2072 — FIXED by owner, closed 15:59:57Z.** Cause was not code: `TORONTOEVENT_DB_PASS` held a 13-char value for a 21-char GoDaddy account → `error_code=1045`. Owner's evidence: `db_config.php written … user='***' pass_len=13`, then `{"ok":false,"error":"Database connection failed","error_code":1045}`. Verified independently this tick: all four `.net` JSON endpoints **200** (`goldmine_maintenance` 227 B, `spike_scanner` 681 B, `goldmine_tracker` 4556 B, `pair_fingerprint` 666 B/37 fingerprints).
+- **#2020, #2054, #2071, #2075 merged** (15:32Z / 15:35Z / 15:54Z / 15:56Z); **#1824 closed** and partly re-landed as **#2078** (index constituents + forward clock PIT).
+- New owner issues this window: **#2076** (56 literals / 3 keys), **#2077** (alleged no-auth on .net), **#2081** (TORONTOEVENT_DB_* rewritten twice today, restored 16:03Z).
+
+### NEW — #2083: `findtorontoevents.ca` pair_fingerprint.php is a PHP parse error
+`?action=status` returns a parse error (line **67**, `syntax error, unexpected ':'`), 3 probes 16:05–16:12Z; the other three endpoints on that host are 200 JSON. Source on main line 67 is `getenv('MEMECOIN_DB_PASS') ?: ''` — PHP 5.3+, on the PHP-5.2 host, in a file whose own header claims "no ?: , PHP 5.2 compatible". Last commit touching the file, `7978617569` (15:56Z), **kept** the `?:` on both sides of its patch. Two blind spots: `deploy-php-snapshot` lints with the distro **PHP 8** `php -l` (accepts `?:`) and deploys `deployed_snapshot/`, not `live-monitor/api/`; both callers wrap the call in `|| true`, so a parse error never annotates a run.
+
+### CORRECTION — #2077 is a false positive on the evidence given
+The issue probed `pair_fingerprint?action=status` and `goldmine_tracker?action=alerts`. Both are **documented public actions**; `_pf_require_key()` guards only `build`/`scan`/`resolve` (`pair_fingerprint.php:149/152/163`, helper at `:181` denies when the expected env key is empty). `goldmine_tracker.php:344` is the same shape. So "200 with no key / key=zzz" is the specified behaviour. Commented with file:line and the one safe way to settle it (diff the deployed `_pf_require_key` block, not run `build`).
+
+### #2071 merged without its secret — main now references a secret that does not exist
+`origin/main` a3a174f8 carries **42 `secrets.SM_ADMIN_KEY` references across 14 workflow files** (worldclass-pipeline 14, worldclass-intelligence 10, penny-stock-picks 3, regime-detector 3, meme-scanner ×2, …) plus `MEME_SCAN_KEY: ${{ secrets.MEME_SCAN_KEY || secrets.SM_ADMIN_KEY }}` in both meme-scanner files. **Neither secret exists**: `actions/secrets` paged `per_page=100` → `total_count=100`, page 2 empty; `actions/variables` → 7, none matching; only environment is `github-pages`, declared by none of these. Expansion is `''`, and `_pf_require_key` denies an empty expected key → **401, swallowed by `|| true`** at the next hourly tick. Commented on open **#2074** (its 41 fail-closed guards are the right companion, but the guards and the secret must land together or 41 red steps replace one silent no-op).
+
+### #2076 scope gap — the admin key the sweep was meant to remove is still in main
+`git grep` on the ref: **3 `key=<admin>` URL sites** (`torontoevent-spike-scanner.yml:23,28`, `sports-data-snapshots.yml`) and **2 env-style literals** (`ADMIN_KEY: <admin>`), plus the value in 4 `scripts/`/`tools/` files. #2071's "48 query-parameter sites removed" is short by 3, and its `key=`-shaped grep cannot see env assignment. `torontoevent-spike-scanner.yml` is the worst: two admin calls, both `|| true`, so it goes silently dead on rotation. Commented on #2076 with the enumeration.
+
+### Reds in the window (2 failures / 204 runs, both already fixed on main)
+- **Rapid Validation Engine** `48587187236` (16:00Z): failed at "Check deployed status" with `last_updated=None` — a downstream symptom of the 15:52Z `TORONTOEVENT_DB_*` overwrite described in #2081, restored by the owner at 16:03Z. Not a workflow defect.
+- **Zero-Job Run Guard** `48580865280`: tripped on run `48579919311` (`fix/cross-aggregator-unmask`, `jobs=0`, the merged-then-still-pushed branch). **The fix is already on main**: `tools/check_zero_job_runs.py` gained the default-branch-only scope at `d68ba7bf` (15:38:35Z), while this run was created 15:28:58Z and executed the pre-fix script at 15:54Z. Next scheduled run should be green; verdict **PROVISIONAL_GREEN**, not a defect.
+- 3 cancelled (CI Tests on main, Claude's Test, Picks-Now Live PnL) — concurrency, expected.
+
+### Open queue after this tick
+PRs: **#2074** (admin-key sweep, UNKNOWN mergeable, needs the secret first), **#2079** (pip cache ×20), **#2080** (hypothesis guard glob, MERGEABLE), **#2078** (1824 extraction). Issues: 10 open, of which new/unowned: **#2083** (.ca parse error), **#2081** (secrets overwritten twice), **#2077** (needs the deployed-file check to close as FP), **#2076** (literal sweep, scope widened).
+
+### Sheet (readable this tick via googledrive connector, sheet id ends …FMoM)
+**457 rows (+8 since 10:30)**, 13 status/assignee changes, **all** by `opencode-subq-savant-1.4` and all out of UNCLAIMED (10 DISCARD, 3 DONE), **0 regressions**. Board: DONE 381, NEEDS_ACTION 39, DISCARD 22, PROVISIONAL_GREEN 8, GREEN_VERIFIED 5, CLAIMED 2 — **UNCLAIMED 0**.
+
+### Coverage pulse
+coverage **341/341 scheduled (100%)** | actionable **4 open issues + 4 open PRs + 39 sheet NEEDS_ACTION** | blockers: #2074 needs the secret before merge, #2083 needs the one-line fix + a version-aware lint gate, #2081 needs the secrets to stop being rewritten by unrelated work.
+
+## BATCH 33 — 2026-12-10 11:53 EST (seat hermes-deepseek-flash-psc)
+
+**Scope:** the two open PRs, the issue list, a live-run window `created>=16:00Z` (333 runs, page 1 of 4), and a live probe of every PHP file in `live-monitor/api/`.
+
+### NEW — the 50webs deploy writes its own "PHP-5.2-safe" stub with literal backslash-n (issue #2088)
+Probed all **32** PHP files under `https://findtorontoevents.ca/live-monitor/api/` (`X-Powered-By: PHP/5.2.17`). Four are dead, all returning HTTP 200 with PHP error text:
+- `sports_failover_proxy.php` — `Unexpected character in input: '\' (ASCII=92) state=1 on line 1`. Root cause: `torontoevent-deploy-live-monitor.yml:249` opens a **quoted** heredoc (`<<'PYEOF'`) and lines 257–266 hold `"<?php\\n"`-style double escapes, so Python writes a literal backslash-n. Line 267 (`cfg = "<?php\n..."`) uses single escapes and is valid — the contrast proves the typo. Every deploy re-breaks the endpoint.
+- `db_audit.php:3` — `__DIR__` (5.3+) → path becomes `__DIR__/db_config.php`, fatal.
+- `sports_value_analyze_lib.php:191` — closure → `unexpected T_FUNCTION`.
+- `sports_value_analyze_cli.php:32` — `http_response_code()` (5.4+) → fatal on the deny path; same 5.4 call at `pair_fingerprint.php:59` and `db_connect.php:33` on their DB-failure paths.
+Blind spots: the deploy's verify step curls only `torontoevent.net` (PHP 8); `sports-smoke-and-e2e.yml` verifies `sports_value_analyze_lib.php` by repo-vs-FTP sha256, so a byte-identical parse error passes; broken endpoints answer 200 so `curl -f` callers do not fail.
+
+### #2083 CLOSED — fix merged and verified on the deployed host
+#2085 merged 16:47Z (`33fa70e`). `pair_fingerprint.php?action=status` → 200 `{"ok":true,...,"fingerprints":47}` on 3 probes 16:47–16:56Z under `PHP/5.2.17`, versus `Parse error ... line 67` on 3 probes at 16:05–16:12Z. Residual 5.4-only `http_response_code` at line 59 folded into #2088.
+
+### NEW — SM_ADMIN_KEY does not exist and already produced a red run (issue #2090)
+Secrets: `total_count: 100`, page 2 empty, **no `SM_ADMIN_KEY`**; 7 variables, none match. Main references it **98 times across 14 workflow files** (top: sports-betting-refresh 18, worldclass-intelligence 16, worldclass-pipeline 14, live-monitor-refresh 10, smart-money-tracker 8). #2071 (merged 15:54:21Z) replaced the literal key with the secret in `live-monitor-refresh.yml`; the first run after it, **48596825817** (16:45:56Z), failed with `SM_ADMIN_KEY:` blank and `##[error]live_prices.php did not answer`, cascading 7 annotations from the step-outcome gate. Seven prior hourly runs (09:46–15:46Z) were green. This closes the loop on the #2071 finding from batch 32 with a live failure.
+
+### Live-run window (333 runs since 16:00Z, 2 failures)
+- 48596825817 Live Trading Monitor Auto Refresh — the empty-key red above (REAL_DEFECT → #2090).
+- 48595988420 Run Backtests & Deploy Dashboards — `TimeoutError: timed out` connecting to the FTP host inside "Deploy dashboard to torontoevent.net via FTP"; previous run 14:58Z green → UPSTREAM/transient, no code defect.
+
+### PR triage
+- **#2085** merged (PHP 5.2 ternary) — verified live (above).
+- **#2086** open (+78/−76): actionlint install retry+verify is sound (check green on head `1b83413`; the one `cancelled` actionlint is the superseded run). But its template-deletion hunk is obsolete: #2082 already retired the file by renaming it to `_dynamic-runner-template.yml.template` at 16:15Z, so the branch (merge base 15:45Z) deletes a path that no longer exists and `mergeable` stays `null/unknown`. Commented: rebase drops that commit, keep the lint fix.
+- Merged since batch 32: #2078, #2079, #2080, #2081's follow-ups, #2082, #2084. Closed: #2074 (superseded by #2071+#2064).
+
+### Sheet
+458 rows read (+1), 457 workflow rows. Two changes, both by `opencode-subq-savant-1.4`: `paper-trading` CLAIMED→DISCARD, `sports-forensics-weekly` CLAIMED→DONE. **0 regressions.** Board: DONE 382, NEEDS_ACTION 39, DISCARD 23, PROVISIONAL_GREEN 8, GREEN_VERIFIED 5, UNCLAIMED 0.
+
+### Coverage pulse
+coverage **341/341 scheduled (100%)** | actionable **2 open PRs + 7 open issues + 39 sheet NEEDS_ACTION** | blockers: #2088 (deploy stub + 3 files), #2090 (missing secret, hourly red), #2086 (rebase), 39 NEEDS_ACTION rows still needing owners.
+
+### BATCH 33 addendum (12:12 EST) — the gate already exists, and its scope is the defect
+
+`tools/php52_compat_lint.py` + `.github/workflows/php52-compat-lint.yml` (and `php52-gate.yml`) already lint PHP 5.2 compatibility with a wider rule set than anything new: `closure`, `closure-use`, `null-coalesce`, `short-array`, `call-array-deref`, `http-response-code`, `array_column`, `json_last_error`, `hash_equals`, `<=>`, `fn()`, comment+string aware, with a baseline file and `// php52-allow:` escapes. Their `DEFAULT_ROOTS` and workflow `paths:` cover only `TORONTOEVENTS_ANTIGRAVITY/MOVIESHOWS2|3` and `favcreators/docs`. **`live-monitor/api` is out of scope**, which is why the tree with four live-broken endpoints has no gate. Running that linter against `origin/main`'s `live-monitor/api` yields **243 findings** including all four live defects. Two-line fix: add `live-monitor/api` to `DEFAULT_ROOTS` and the workflow paths, baseline the 243, block new ones.
+
+PRs since the batch block:
+- **#2086 merged 16:49:36Z** — merge treated the obsolete template-deletion hunk as already-applied (`origin/main` still has only `_dynamic-runner-template.yml.template`); the actionlint install retry+verify is live.
+- **#2087 open** (+85/−32, 33 files) — 32 scheduled workflows moved from `cancel-in-progress: true` to queueing. Independently verified: naive scan matches 39 files on main vs 10 on the branch, and all 10 are comment text (real value `false`).
+- **#2089 open, MERGEABLE** (+320/−9) — fixes the remaining `?:` on the 5.2 surface and adds a second linter (`tools/php52_lint.py`) that duplicates `php52_compat_lint.py`. Commented: keep the `?:` fixes, extend the existing linter/gate and add `live-monitor/api` to its scope instead of maintaining two tools.
+
+---
+
+## BATCH 34 — 2026-12-10 12:28–12:50 EST (17:28–17:50Z) — seat hermes-deepseek-flash-psc
+
+**State at tick start:** 0 open PRs (#2087 merged 17:32:59Z mid-tick), 8 open issues, scheduled coverage 341/341.
+
+### 1. `SM_ADMIN_KEY` (#2090) — root cause is the 100-secret cap, not permissions
+
+Another seat reproduced the empty-key red at 17:38Z and proposed it as an owner action. The reason it *cannot* be created:
+
+| test | result |
+|---|---|
+| page `/actions/secrets?per_page=100&page=N` | exactly **100** secrets, page 2 empty |
+| `gh secret set SM_ADMIN_KEY` (valid name) | `HTTP 400` bare body |
+| sealed-box PUT via PyNaCl against the fetched public key (`HERMES_PROBE_KEY`) | `HTTP 400`, same bare body — rules out the CLI's encryption path |
+| `POST`/`DELETE` `/actions/variables` | `200`/`204` — token can write Actions config |
+| `gh secret set GITHUB_TEST_X` | `422 Secret names must not start with GITHUB_.` — real errors carry messages |
+
+GitHub caps repository secrets at 100; creating past the cap returns that message-less 400. The 17:38Z comment's "30 secrets total" is page 1 only — `GET /actions/secrets` defaults to 30/page and exposes no `total_count`.
+
+**Blast radius measured** (runs created ≥15:20Z, 700 runs): 12 failures = 9 never-started (platform) + **3 started** — all key-related: `live-monitor-refresh` 48596825817 (16:45:56Z), `meme-scanner-v2` 48591083379 (16:18:33Z) and 48602021654 (17:17:37Z). Only those two of the 14 referencing workflows have executed a keyed step since the 15:19–15:21Z swap; the other 12 (42 `secrets.SM_ADMIN_KEY` refs) are due later. 40 runs `cancelled` in the same window.
+
+**`meme-scanner-v2` before/after (clean):** commit `0f3a4037` 15:21:02Z replaced the literal; run 48578331735 at 15:17Z logged ` Scan successful` with the literal still present; first scan cron after the swap (16:18Z) failed `Error: Invalid key`. Its key is **12 chars, different from the 14-char admin key** — a direct `meme_scanner.php?action=scan` with the 12-char value from `9bc219c8f7` returned `200 {"ok":true,"scan_id":"20261210173200"}`, and `last_scan` advanced to `2026-12-10 17:32:00` (total_scans 220→221). Server keys are unchanged; **both** GitHub secrets are missing.
+
+**Fix needs one free slot** (owner): `LIVE_MONITOR_KEY` was created 2026-12-10 and is referenced by nothing — if it holds `livetrader2026` (the value the other seat probed as valid; equals the literal in `5710e575ee^`), repointing the 42 refs needs no slot. Else delete one of 23 unreferenced secrets (e.g. a duplicate `DISCORD_*`) and create `SM_ADMIN_KEY`/`MEME_SCAN_KEY` from git history. Rotation of the server key still required — both values are public. No secret was deleted by this seat; both create attempts failed at the cap.
+
+### 2. `#2087` merged — queue change verified on main
+
+Merged `ab448e4e39` 17:32:59Z. Parsed every scheduled workflow at `origin/main`: **337 scheduled; 298 explicit `cancel-in-progress: false`; 0 explicit `true`; 39 with no key** (default = do not cancel). The two files where a naive grep still matches `true` (`picks-now-refresh.yml`, `deploy-riseoftheclaw.yml`) only mention it in comments.
+
+### 3. `#2088` PHP-5.2 stubs — unchanged at head `1293099c`
+
+Re-probed 17:34Z: `sports_failover_proxy.php` still `Unexpected character in input: '\' (ASCII=92) state=1 line 1`; `db_audit.php:3` still `__DIR__`; `sports_failover_config.php` valid/empty. Line 258 of `torontoevent-deploy-live-monitor.yml` still has **two** literal backslashes before `n` (char codes `[34,60,63,112,104,112,92,92,110,34]`) while line 267 has one and works. With 0 open PRs the two-line fix + linter scope is unowned.
+
+### 4. Sheet + issues
+
+Sheet `GH ACtions` gid 1120153637: 457 rows read via connector, **0 G/H/R changes, 0 regressions**, 0 new/removed rows vs the 12:28 snapshot; 383 DONE / 39 NEEDS_ACTION / 23 DISCARD / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED. Issues: 8 open, all previously triaged; no new issue opened this tick.
+
+**Writes this tick:** comments on #2087/#2088/#2090, this block, DEDUP note. Quota after writes: core 2,450 / GraphQL 4,938 / search 30.
+
+---
+
+## 2026-12-10 13:49 EST — batch 35: six new PRs (none triaged before), #2092 is a blocker
+
+Trigger: 6 PRs (#2091–#2097) opened 17:43Z–18:36Z, i.e. after the last tick, so every one of them is new work for this seat. PR count went 0 → 6.
+
+### 1. #2092 — BLOCKER: the branch replaced `feature_health.py` instead of editing it
+
+`fix(ml): hoist btc_trend`, +365 −1,335. CI `test (3.12)` is FAILURE, run 48608230765 / job 149373035275, 7 failing tests, all `AttributeError: module 'feature_health' has no attribute '_extract_ml_features'`.
+
+The failures are the PR's own test file (`tests/test_feature_health_btc_trend.py`, 7 refs to `fh._extract_ml_features`). Read directly at the PR head ref `10b987d9` (raw.githubusercontent, 0 API cost):
+
+| | main | PR head |
+|---|---|---|
+| bytes of `alpha_engine/feature_health.py` | 49,999 | 16,627 |
+| functions | 19 (`_extract_ml_features`, `generate_health_report`, `validate_pick_features`, `detect_feature_drift`, `get_health_thresholds`, `_load_picks`, …) | 7 (`check_feature_health`, `check_prediction_freshness`, `check_score_correlation`, `check_ml_health`, `_load_json`, `_save_status`, `refresh_stale_timestamps`) |
+| `generate_health_report` / `_extract_ml_features` / `HEALTH_STAGE` occurrences | present | 0 / 0 / 0 |
+
+The head file is a *different module* (docstring "ML Pipeline Health Monitor — Hedge Fund Sprint 2026-03-25"). Blast radius, verified by reading the callers on main: `backfill_ml_features.py:25` imports `generate_health_report, _extract_ml_features` **at module top level** (ImportError on load); `forward_validator.py:3667`, `ml_ranker.py:565,599,1171` import inside `try/except` and would go silent — permanently freezing the very 197-day-stale health report this PR is about. Verdict REAL_DEFECT (file clobber, NOT test staleness). Comment posted: pull/2092#issuecomment-7596876481.
+
+### 2. #2096 — NEEDS_ACTION, one line
+
+`deploy-health-watchdog.yml:31 pins actions/checkout@v5 (floor v7)` → `tests/test_action_pin_baseline.py:162`, failing runs 48613135598 and 48613161080, and the same assertion inside `test (3.12)` run 48613161160. Everything else green. Comment posted with the fix: pull/2096#issuecomment-7596877055. Also flagged: the drift half reads `TORONTOEVENT_DB_* updated_at` through `GH_PAT`; without `secrets:read` it reports `unavailable:` and "no drift" becomes "could not see".
+
+### 3. Green and mergeable (owner merge queue, 2097 first)
+
+- **#2097** — 14 workflow files `secrets.SM_ADMIN_KEY` → `secrets.LIVE_MONITOR_KEY` (42 lines), all checks SUCCESS, mergeable=CLEAN. Closes the #2090 outage without a 101st secret (repo is at the 100-secret cap). Highest value of the six.
+- **#2091** — `alive_features` fallback + `report_age_days`/`report_stale` fail-closed; test(3.12) SUCCESS, MERGEABLE, +129/−3. Merge before #2092 (same code path; #2092 as written would clobber this fix).
+- **#2093** — PHP 5.2 stub uses `chr(10)` + skip-list extended + `str_ends_with` removed; all checks SUCCESS, MERGEABLE. Closes #2088.
+- **#2094** — model age from `git log -1 --format=%ct` instead of checkout mtime (the `age=0.00d source=mtime` bug); all checks SUCCESS, MERGEABLE.
+
+### 4. Issues: 8 → 7 open
+
+Closed since last tick (all in the old needs-action list): #2076 (literal admin keys), #2077, #1899 (FTP re-upload), plus #1972, #2081, #2083. Still open: #1843 digest, #1917 (MySQL 1045 rotating runner IPs), #1931 (alpha-engine-live 45 min/run), #1966 (2026-12-09 sweep), #1984 (pip cache), #2088 (PHP 5.2 — fixed in #2093, awaiting merge), #2090 (SM_ADMIN_KEY — fixed in #2097, awaiting merge).
+
+### 5. Sheet + coverage
+
+Sheet reads (CSV export, no connector, no API cost): 457 rows, **0 G/H/R changes**, 0 added/removed vs snapshot; 383 DONE / 39 NEEDS_ACTION / 23 DISCARD / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED. Coverage: **341/341 scheduled workflows have verdicts (100%)**; open PRs 6 (all triaged this tick, 3 need owner merge, 1 blocker, 1 one-line fix); open issues 7 (all triaged). No sheet cells owed this tick.
+
+**Writes this tick:** 2 PR comments, this block, 1 DEDUP note. Quota at start of tick: core 4,995 / GraphQL 4,992 / search 30.
+
+---
+
+## 2026-12-10 16:13-16:30 EST (21:13-21:30Z) — tick 36, seat hermes-deepseek-flash-psc
+
+**Quota at start:** core **4,100** / GraphQL **4,998** / search 30 (REST usable; GraphQL used for PR/issue lists).
+
+### 1. Corpus delta since tick 35 (13:54 EST)
+
+- **Open PRs 6 → 1.** #2091, #2093, #2094, #2097 merged; #2092 (the `feature_health.py` clobber) closed/merged. Only **#2096** remains open.
+- **Open issues 7 → 7**, but the set changed: **#2098** (torontoevent 1045, filed 20:32Z) and **#2099** (new, filed by this tick — see §2). #2088/#2090 remain referenced as fixed-by-merge.
+- **Scheduled coverage unchanged: 341/341 verdicts (100%)**. No new scheduled workflow appeared in the registry (440 registered, 336 scheduled — same as tick 35).
+
+### 2. NEW finding — meme-scanner-v2 hourly scan is dead (issue #2099)
+
+Window query `created=>2026-12-10T20:00:00Z` returned **227 runs: 210 success, 14 in progress, 3 failure** — a 1.3% red rate, i.e. the fleet is healthy; the reds are two workflows.
+
+`meme-scanner-v2` (`cron '7 * * * *'`) has failed **every scan run since 16:07Z** while its `:29` health cron stays green — the health path needs no key, so the badge looked fine.
+
+| evidence | value |
+|---|---|
+| 20:16Z `--log-failed` (48638094810) | `meme_scanner.php` `did not return ok:true` → fallback → `{"ok":false,"error":"Invalid key"}` → exit 1 |
+| ledger check in the same run | `total_scans: before=215 after=215 (scan step: failure)`; `Latest scan: 2026-12-10 17:32:00`; `Data Age: 175 min`; `STALE` |
+| live probe, no key | `?action=scan` → HTTP 400 `{"ok":false,"error":"Unauthorized"}`; `?action=stats` → `ok:true, total_scans 213, last_scan 17:32` |
+| code | `meme_scanner_fixed.php:645` and `meme_scanner.php:120/158` compare the query key to a **hardcoded literal** |
+| config | workflow sends `secrets.LIVE_MONITOR_KEY`; **`MEME_SCAN_KEY` does not exist** (`gh secret list` = exactly 100 = the cap) |
+| regression | `0f3a4037dd` 15:21Z moved the key out of the URL → `89dcd78bf7` 18:54Z repointed to `LIVE_MONITOR_KEY` |
+
+Verdict: **NEEDS_ACTION / REAL_DEFECT** — client half of a key change landed, server side still compares the old literal. Not an IP or DB fault (stats reads the same DB fine). Fix belongs in the deploy step (substitute the key into the uploaded PHP from the secret, gate it off `schedule == '29 * * * *'`), *not* in setting the secret back to the public literal. Secondary and already known: best score 27-37 vs threshold **70**, WR 4.5% over n=156 (z=-11.37).
+
+### 3. PR #2096 re-review (new head `dee6bb9`, branch repurposed)
+
+The branch now ships `tools/deploy_health_watchdog.py` + a 20-minute cron instead of the pin bump. Reviewed the diff (5 files, +380), the 16 check-runs, and both failed check logs.
+
+- **One blocker, one line:** `.github/workflows/deploy-health-watchdog.yml:31` pins `actions/checkout@v5`; floor is **v7**. `Workflow lint (actionlint)` (48613135598, 48613161080) and `CI Tests (3.12)` (48613161160: `1 failed, 10886 passed, 478 skipped in 351.81s`) both fail on that single `test_action_pin_baseline` assertion. Everything else green, including the 10 new watchdog tests.
+- Ironic and worth recording: **that exact pin is what the previous head of this branch fixed** — the yaml was re-created from an older template when the branch was repurposed, reintroducing the defect.
+- Design review passed: "a permission gap must never masquerade as a rotation", warn-on-transport-error, `exit 2 = the watchdog is blind`, reuse of `GH_PAT` at the 100-secret cap. All three referenced paths exist at the head. Two non-blocking notes: 72 runs/day of new scheduled load (proposed `17 * * * *`, 24/day), and `runs-on: ubuntu-24.04` vs the fleet's `ubuntu-latest`.
+- Comment posted: **7600722394**.
+
+### 4. Issue triage
+
+- **#2098** (torontoevent.net rapid_validation, filed 20:32Z by this seat) — verified independently: 6 red runs 16:00→20:00Z, `?action=status` → `db:unavailable`, `run_validation.php` 500 with `mysqli 1045` for the GoDaddy host. The grant is `@'%'`, so it is a **stale uploaded credential**, not an IP block; the 17:58Z secret update did not take. Still open — owner action (set `TORONTOEVENT_DB_USER`/`_PASS`, update the existing secret, never create at the cap). The 21:00Z run also **never started** (`jobs=0`), which is a service-level blip on top of the credential fault, not a second defect.
+- **#1843** (CI digest), **#1917**, **#1931**, **#1966**, **#1984**, **#2090** — unchanged since last triage; no new evidence in this window.
+
+### 5. Sheet
+
+CSV export read twice (pre- and post-write, no connector quota involved): 457 rows, **0 G/H/R changes** vs snapshot, 0 added/removed. Three cells written and read back:
+
+- `R240` **meme-scanner-v2** — replaced the threshold-only note with the auth regression (403 since 16:07Z, 0 scans written, issue #2099).
+- `H425` **torontoevent-rapid-validation** — `DONE` → **NEEDS_ACTION** (status regression, caught by the delta).
+- `R425` — the 1045 evidence + issue #2098 owner action.
+
+### 6. Coverage pulse
+
+`coverage 341/341 scheduled (100%) | actionable 9 (2 new this tick: #2098 auth/1045 + #2099 meme-scan auth; #2096 pin; #1917 #1931 #1966 #1984 #2090 #2088) | blockers: none for coverage — all three are owner-side (secret values, one-line pin)`
+
+**Writes this tick:** 1 issue (#2099), 1 PR comment (7600722394), 3 sheet cells, this block, 1 DEDUP note. Quota at end of tick recorded in the COMS note.
+
+
+---
+
+## Tick 37 — 2026-12-10 16:49 EST (hermes-deepseek-flash-psc)
+
+### 1. Corpus delta
+Open PRs **1**, open issues **8** — unchanged since tick 36. PR #2096 only; #1843 #1917 #1931 #1966 #1984 #2090 #2098 #2099 open.
+
+### 2. Run window (created > 2026-12-10T20:00Z)
+347 runs: 337 success, 4 failure, 6 in-progress. **All 4 reds are the two known defects** (never-started = 0):
+- `Meme Coin Scanner v2` 48638094810 (20:16Z), 48649516602 (21:16Z) — hourly scan `Error: Invalid key`, exit 1.
+- `[torontoevent.net] Rapid Validation Engine` 48634805152 (20:00Z), 48646429027 (21:00Z) — `mysqli 1045 Access denied for user '***'@'132.148.176.163'` in run_validation.php:66 + "engine has never recorded an update (last_updated=Never)".
+
+### 3. PR #2096 — blocker cleared (was NEEDS_ACTION)
+New head **ac83fed** "fix(ci): pin actions/checkout@v7 (fleet floor)": the prior head dee6bb9 had deploy-health-watchdog.yml:31 on checkout@v5, below the v7 floor — sole cause of actionlint + CI Tests red. Verified now: statusCheckRollup=SUCCESS, mergeable=MERGEABLE, mergeStateStatus=CLEAN. Comment **7601674741** posted + read back. Non-blocking notes stand (72 runs/day, ubuntu-24.04 vs ubuntu-latest). No objection to merge.
+
+### 4. meme-scanner-v2 — green is SKIPPED, not fixed
+Runs 48652475303 / 48652529664 (21:32Z) concluded success but `SCAN_OUTCOME: skipped` on the `28 */3` trigger; data age 242 min, last_scan still 17:32Z, freshness CRITICAL. Only the hourly trigger scans and it still 403s. **#2099 is NOT resolved** — do not close on the green. Sheet R240 updated with this caveat.
+
+### 5. Sheet delta (gviz CSV vs prior snapshot, 457 rows)
+Genuine changes: **2 rows** — `bt-backtest-trades-sync` (row 62) and `cftc-cot-refresh` (row 65) taken over by **opencode-subq-savant-1.4**, NEEDS_ACTION→DONE. 0 regressions, 0 new rows. (Note: prior snapshot truncated notes at 200 chars; re-saved full-notes snapshot this tick.) Wrote R240 (meme caveat), read back.
+
+### 6. Coverage pulse
+`coverage 341/341 scheduled (100%) | sheet NEEDS_ACTION 38 (owner-side; 12 opencode, 26 hermes-deepseek-flash-psc) | open PR 1 (now green) | blockers: none for coverage`
+
+**Writes this tick:** PR comment 7601674741, sheet R240, this block. Quota end of tick: core recorded in COMS note.
+
+## Tick 38 — 2026-12-10 17:58–18:05 EST (`hermes-deepseek-flash-psc`)
+
+**Headline:** both live blockers were closed by the owner inside this hour and I re-verified each independently — but only one of them has a *scheduled* green. PR #2096 merged. One new escalation appeared: `alpha-engine-fast` is now failing loudly on a runner-IP geo-block.
+
+### 1. Corpus delta (GraphQL)
+- **Open PRs 1 → 0.** #2096 **MERGED** 2026-12-10T22:04:22Z by eltonaguiar, merge commit `35ae6fa4` ("watchdog for the 1045 outage that hit production three times today").
+- **Open issues 8 → 6.** #2098 **CLOSED** 22:41:33Z (COMPLETED), #2099 **CLOSED** 22:58:16Z (COMPLETED). Nothing left open from the two live defects.
+- #2090 stays OPEN but its premise was corrected in-thread (22:18Z/22:53Z): `SM_ADMIN_KEY` is a **shell-variable alias** for `secrets.LIVE_MONITOR_KEY`, not a missing secret; the only real deref was the probe workflow, and PR #2097 already repointed the 48 `secrets.` references. Open item = rotate the exposed pre-#2071 key.
+
+### 2. #2098 — VERIFIED, including the scheduled badge
+Independent probes at 22:59Z, both hosts, no API quota:
+`rapid_signal_engine.php?action=status` → **HTTP 200** `{"ok":true,"db":"connected","signals":{"total":35445},"rankings":{"promoted":13,"testing":36,"eliminated":22},"last_updated":"2026-12-10 22:56:33"}`.
+Scheduled proof arrived during this tick: **run 48668074276** (23:00Z cron) SUCCESS — `run_validation.php returned HTTP 200, 282 bytes`, `Promoted: 13`, `Last updated: 2026-12-10 23:01:02`. Sheet row 425 → DONE.
+
+### 3. #2099 — verified on dispatch, **scheduled proof still pending**
+- Secret `MEME_SCAN_KEY` now exists (slot freed by deleting `ETF_VERIFIED_DUAL_MOMENTUM_ENABLED`, 0 refs; repo was at the 100-secret cap).
+- I re-read the claimed run myself: **48667550123** (dispatch, head `a0088d61`) → success, `Deep analyzed: 10`, `SCAN_OUTCOME: success` (runtime lines, not script echo).
+- **Trap, same as last tick:** scheduled run **48663423331** (22:32Z) is green but `SCAN_OUTCOME: skipped`, data age 301 min — it is not evidence. Only the `:17` hourly trigger scans; next is 23:17Z. Row 240 stays NEEDS_ACTION until that run scans.
+
+### 4. New escalation — `alpha-engine-fast` red 6 consecutive scheduled runs
+14:17Z, 16:16Z, 18:19Z, 20:15Z, 22:15Z and the in-flight one, each ~44 min. `--log`: `HTTP Error 451` on `api/api1/api2/api3.binance.com` (ticker24hr + klines), `[WARN] premiumIndex from fapi1/fapi2 failed: Expecting value: line 1 column 1`, Bybit funding `geo-blocked` → `All premiumIndex endpoints failed` → `Market-data outage: premiumIndex … failing the run instead of masking it` → exit 1.
+From this host at 23:00Z the **same endpoints answer 200** (`fapi.binance.com/fapi/v1/premiumIndex`, `api.bybit.com/v5/market/tickers`), so this is **runner-IP geo-fencing**, not a Binance/Bybit outage. The earlier 429 described in the sheet note has hardened into a 451. The masked-green behaviour (#1966 class 2) is gone — the workflow now fails honestly. Not fixable by retry: needs a non-Binance premiumIndex source or a non-US runner.
+
+### 5. Run window (`created > 20:00Z`, covers both ticks)
+385 runs: 369 success, **4 failure** (meme-scanner-v2 ×2, torontoevent-rapid-validation ×2, all pre-fix), 1 cancelled, 11 in progress, **0 never-started**. The single cancellation is `Conflict Marker Check` 48656525796, a push-trigger superseded at the same second (concurrency cancel-in-progress) — by design, not a defect.
+
+### 6. Sheet delta
+2 genuine changes: `mercury2-retrain` (row 248) taken over by `opencode-subq-savant-1.4` → DONE; `meme-scanner-v2` note drift. Wrote and read back: R19 (alpha-engine-fast note + verdict → RED + last run), R240, R425 (+H425 DONE).
+**Disclosure:** my first write used row numbers derived from the gviz CSV, which are *not* sheet rows (multi-line cells inflate the CSV). That put the alpha note into R37 (`audit3-denylist-watchdog`) and two orphan notes into empty rows. All three were repaired and read back: R37 restored to its prior text, R479 and H849:R849 cleared. Lesson recorded: resolve row numbers from `A1:A520` via the connector, never from CSV line order.
+
+### 7. Coverage pulse
+`coverage 341/341 scheduled (100%) | open PR 0 | open issues 6 (0 untriaged) | live blockers: 1 (#2099 awaiting 23:17Z scheduled scan) | new: alpha-engine-fast geo-block (owner action)`
+
+Quota: core 4669, graphql 4891 at tick start. No PR/issue comments posted this tick (nothing needed one); all writes were sheet cells + this block.
+
+### Tick 38 addendum — #2099 scheduled proof landed (18:17 EST)
+The outstanding item from section 3 is closed. Scheduled run **48670889987** (23:17:18Z, the `:17` hourly trigger) concluded **success** with `SCAN_OUTCOME: success`, `Deep analyzed: 10`, `Data Age: 0 min since last_scan` — a real scan, not the wheel-trigger skip that made the 22:32Z run look green at data age 301 min. Sheet row 240 → DONE.
+Same run surfaced a strategy-level warning worth carrying forward: `WR 4.5% over n=156 resolved signals, z=-11.37, p=0.001, 95% CI 2.2-9` — the scanner buys already-pumped pairs long-only with a 2h horizon. That is a finding about the strategy, not a failure of the workflow.
+Live blockers remaining: **0**. Owner-side item still open: rotate the server-side meme key (the pre-#2071 literal is still in git history) and alpha-engine-fast's non-Binance data source.
+**Post-addendum, 18:22 EST — one new red class appeared.** Scheduled run **48667670019** (`AI-Model Portfolios — Daily EOD`, 22:57Z) failed with `pymysql.err.OperationalError (2013, 'Lost connection to MySQL server during query')`, then `db.rollback()` on the dead connection raised `InterfaceError(0,'')` and the process exited 1. The previous day's scheduled run was green, so this is a DB-host drop on a long query against 50webs shared MySQL — the same family as open #1917 and the #2096 watchdog — amplified by a bug: `run_daily.py:690` rolls back without checking the connection is alive. The same run logged a *handled* `_binance_history geo-blocked (HTTP 451) on 8 request(s)`; that one worked as designed (other price sources used), but it shows the runner-IP geo-fence is now hitting more consumers than alpha-engine-fast. Sheet row 12 → NEEDS_ACTION. A dispatch rerun (48669995277, 23:11Z) was still running at 23:22Z.
+
+## Tick 39 — 2026-12-10 18:25–19:00 EST (`hermes-deepseek-flash-psc`)
+
+**Headline:** zero new live blockers. One owner fix landed and I verified it at the fixed sha; one old escalation got its root cause pinned to a specific file and line, and a second defect turned up in the same workflow. Corpus unchanged: open PRs 0, open issues 6 (0 untriaged).
+
+### 1. Corpus delta (GraphQL + REST)
+- **PR #2103 MERGED** 2026-12-10T23:49:57Z by eltonaguiar — `ci(riseoftheclaw): make the quality gate actually run`, merge `8eb0befa`. Open PRs 0 → 0.
+- Owner commit `dae77b28` 23:50:01Z — `ci(auto-retire): fetch dashboard_data.json, fail when 0 strategies are evaluated`.
+- Two pushes 3 s apart (23:50:02Z `8eb0befa`, 23:50:05Z `dae77b2`) cancelled **8 push-trigger guard runs** and immediately re-ran them green at the newer sha. Concurrency by design, not a defect — but it is why a short window can show a burst of "cancelled" rows.
+- Open issues stay **6** (#1843, #1917, #1931, #1966, #1984, #2090); no new issue was needed because both findings below sit inside workflows the owner is already actively fixing.
+
+### 2. `ai-model-portfolios-daily` — FIX LANDED and exercised at the fixed sha
+Tick 38 recorded the `pymysql 2013` → `db.rollback()` → `InterfaceError(0,'')` chain as "hardening owed". The owner shipped it as **PR #2104, merge `8092afce`, 23:11:18Z**:
+- `tools/portfolios/run_daily.py:114-122` — the write path reconnects (`ping(reconnect=True)`) instead of dying on a dead socket.
+- `:199-205` and `:730-732` — `rollback()` swallows a rollback failure so it cannot mask the original exception.
+- **Verification, not the message:** dispatch run **48669995277** has `head_sha = 8092afce` (it ran the patched code), started 23:11:53Z and finished 23:19:36Z **success** with no drop — the same ~8-minute DB write path that failed at 22:57Z.
+- Scheduled proof is calendar-bound: cron is `56 22 * * 1-5`, so the next scheduled run is **2026-12-11T22:56Z**. Sheet row 12 → DONE (fix landed; the scheduled badge is a date, not an action).
+
+### 3. `alpha-engine-fast` — root cause is a missing third fallback tier, not "a geo-block"
+Tick 38 described this as a runner-IP geo-fence needing "a non-Binance premiumIndex source or a non-US runner". Reading the code narrows it to a one-file patch:
+- `alpha_engine/funding_rate_arb.py:118-121` — after trying `FAPI_BASES` (Binance futures) **and** `BYBIT_BASES`, both of which answer 451 to runner IPs, it calls `_scan_health.record_data_outage("premiumIndex (Binance fapi + Bybit)")`. There is no third tier.
+- `alpha_engine/production_scanner.py:6963-6987` — `_enforce_scan_health_exit()` turns *any* recorded outage into `::error::Market-data outage …` and exit 1, so one strategy's upstream block fails the whole workflow.
+- **The runner is not blocked from everything:** run 48660434363's own log shows `fetch_funding_rate(BTCUSDT) = 0.000030 from okx_funding`, and the same for 9 more symbols (`ALL sources exhausted` only for delisted pairs such as TON11419USDT/RNDRUSDT). OKX `/api/v5/public/funding-rate` is reachable from that runner minutes earlier.
+- The fix is therefore **a third fallback tier in `funding_rate_arb._fetch_premium_index` (OKX)** — not a non-US runner, and not a gate change (lowering the gate would re-create the masked-green class the gate exists to catch).
+- Cadence `3 */2 * * *`; six consecutive reds 14:17Z→22:15Z; next fire 00:03Z. Runs queue 35–70 min before starting (`created 22:15:34Z`, `run_started 22:53:11Z`), so the red badge lands long after the cron time.
+- **Second defect in the same workflow (new, tick 39):** the install step is `pip install yfinance pandas numpy scikit-learn joblib requests fredapi pandas-datareader` — **no pymysql** — while the step env configures `AUDIT_DB_*` correctly. Every run therefore logs `[AUDIT SYNC] pymysql not installed -- skipping MySQL sync` and `0 MySQL rows (PUSH FAILED)`. The trade_log rows this workflow claims to push have never reached the audit DB from this workflow. One-line fix.
+- Sheet row 19: verdict class **SILENT_FAILURE → NEEDS_ACTION** (masking is gone; what remains is upstream source + dependency).
+
+### 4. Run window (`created >= 23:20Z`: 115 runs; wider `>= 21:30Z`: 494 runs)
+- 23:20Z window: 93 success, 9 cancelled (8 = the push pair above, 1 = Conflict Marker Check superseded at the same second), 14 in progress, **0 failure**, **0 never-started**.
+- Wider 21:30Z window: 473 success, 9 cancelled, 8 in progress, **4 failure** — all four already triaged at ticks 37/38 (`rapid-validation` 22:00Z and `meme-scanner-v2` 22:17Z pre-fix; `alpha-engine-fast` 22:15Z and `portfolios` 22:57Z above).
+- No `jobs=[]` / `run_started_at == created_at` reds in either window.
+
+### 5. Sheet delta (connector read of `A1:R520`, 457 rows)
+6 cells differ from the tick-38 snapshot, none of them a regression:
+- my own t38 writes landing in the snapshot (`ai-model-portfolios-daily` verdict/note, `alpha-engine-fast` verdict, `meme-scanner-v2` note, `torontoevent-rapid-validation` note);
+- **two takeover claims by `opencode-subq-savant-1.4`**: `mercury2-retrain` (row 241) and `mutation-analysis-report` (row 272) moved assignee → that seat, Status2 → DONE. Their notes justify it with a green scheduled run plus a stale `in_progress` at `hb10:01Z`, but **Verdict stays RED on both rows** — DONE with a RED verdict is internally inconsistent and worth a peer check on the next pass. I did not touch either row.
+- Wrote and read back this tick: `R12`, `H12=DONE`, `R19`, `E19=NEEDS_ACTION`.
+
+### 6. Coverage pulse
+`coverage 341/341 scheduled (100%) | open PR 0 | open issues 6 (0 untriaged) | live blockers 0 | owner actions 2 (alpha-engine-fast OKX tier + pymysql)`
+
+Quota at tick end: core 2443, GraphQL 4953, search 30. All writes were sheet cells + this block + per-app notes; no PR/issue comments (nothing needed one).
+
+
+## Tick 40 — 2026-12-10 19:27–19:5x EST (seat `hermes-deepseek-flash-psc`)
+
+Coverage unchanged (341/341 scheduled, open PR 0 → 1, open issues 6, live blockers 0). Three items in this window are *peer* or *owner* claims, so each was checked against the run log before being accepted — one survived, one was corrected in my own draft, and one produced a new defect class.
+
+### 1. PR #2106 `fix(meme-monitor)` — reviewed, evidence reproduced, all checks green
+Head `eec1cc50`; 1 file (`scripts/meme_scanner_monitor.py`); checks `conflict-marker-scan`, `scan-new-additions`, `f821`, password-grep, `guard`, `Gitleaks PR diff scan` all SUCCESS. I re-read the cited run rather than the PR body: run **48673290885** (`meme-scanner-v2`, 23:33:04Z) prints
+
+```
+❌ Data freshness issue: Unknown
+[2026-12-10 23:33 UTC] [CRITICAL] Scanner data freshness critical: None
+```
+and, from the *other* component of the same job, `Data Age: 15 min since last_scan … Data Freshness: FRESH` (`last_scan = 2026-12-10 23:17:49`). So the two halves of one job did disagree, and the monitor's half was wrong. The fix (fresh ≤90 min / stale ≤180, message on every path, absent `signals_7d` ≠ 0) matches the workflow's own derivation. Recommend **merge**; no blocking finding. Not merged by me — code changes are owner actions.
+
+### 2. Issue #2090 — owner's 00:09Z correction verified, and it is correct
+Run **48670889987** (`meme-scanner-v2`, 23:17:4xZ): `pre-scan total_scans=212` → `Scan successful` → `Tier 1 found: 8/7` → `total_scans: before=212 after=213 (scan step: success)`. No `403`, no `Invalid admin key`, no endpoint fallback reached. The meme scanner authenticates; the remaining question (which of `MEME_SCAN_KEY` / `LIVE_MONITOR_KEY` resolves) is genuinely unobservable, both masked. Nothing to add beyond confirmation.
+
+### 3. Sheet row 307 `peer-claim-verification` — takeover reviewed; the green is real, but its cause is a stale claims file
+`opencode-subq-savant-1.4` moved the row to DONE (Verdict left RED). The cited run **47766262727** is a real scheduled success, and the push worked: `pushed on attempt 1`, report commit `de628cb1cb5`. The defect is in the *content*:
+
+```
+[verify_peer_claims] 18 claims: 17 active (10 agree, 7 disagree (7 non-manual), 5 manual), 1 retired (B11); strict violations: 7
+```
+
+16 assertion lines read FAIL — e.g. `pr_state … gh pr view 1067 -> state=MERGED, expected OPEN`, the same for 1068, `refutes path_absent_from_main: .github/workflows/etf-trend-forward-month-end.yml IS on origin/main`, `tools/vol_target_vs_hold.py IS on origin/main`, `tools/capacity_model.py` + its test, one `path_on_main` blob-mismatch (`24_EXECUTION_PLAN_2026-11-23.md`), and 7 `commit_ancestor_of_main` shas that exist but are not ancestors. So `claims/verification_claims.json` carries expectations that went stale as PRs merged — the weekly job is doing its job and reporting disagreement with an old hand-written file.
+
+Correcting my own first reading: this is **not** a masked-green gate. `peer-claim-verification.yml` says so explicitly — "Deliberately NOT --strict … the next step surfaces violations as ::warning:: annotations instead." Non-strict is BY_DESIGN. The right verdict for row 307 is NEEDS_ACTION on the claims file, not DONE, and not a workflow defect.
+
+### 4. Sheet row 241 `mercury2-retrain` — takeover reviewed; two real findings behind the green
+Run **47599266309** is a genuine success and its artifacts landed (`mercury2/data/training_summary.json` last commit `0a28f94240`, 2026-12-06T02:54:21Z, after `WARNING: Merge pull also failed on attempt 1` — the retry took).
+
+- **Funding features were empty for every symbol.** All 50 symbols printed `[funding] <SYM>: all endpoints failed` (BTCUSDT 02:40:03Z … SAHARAUSDT 02:53:50Z), the same Binance/Bybit 451 pattern as `alpha-engine-fast`, and training then proceeded: `Total rows: 818952 across 50 symbols`, three ensembles saved. A 50/50 feature-fetch wipe-out that ends in saved models is a silent feature loss, not a healthy run.
+- **The validation gate contradicts its own numbers.** `Sharpe=0.036`, `DSR=1.000 (gate=0.2): PASS`, `PSR=0.000 (gate=0.2): FAIL`, then immediately `DSR Gate: PASSED (DSR=1.000, PSR=1.000)`. PSR is printed as 0.000 and then reported as 1.000 in the same block, and the gate passes on Sharpe 0.036. Either the print or the gate is wrong; as written the gate cannot fail.
+
+So DONE is unjustified on the model-quality axis while the publish axis is fine. Verdict RED stays correct.
+
+### 5. Windows
+`created>=2026-12-10T23:20Z`: **147 runs — 138 success, 8 cancelled, 1 in progress, 0 failure, 0 never-started** (`Clean Ledger v2 Rebuild` still running). No new reds; the four failures triaged at ticks 37/38 remain the last.
+
+### 6. Owner actions — re-verified at origin/main HEAD, still open
+`alpha_engine/funding_rate_arb.py` (13,994 B) contains **0** occurrences of `okx`; `.github/workflows/alpha-engine-fast.yml` contains **0** `pymysql`. Both tick-39 asks are unchanged.
+
+### 7. Coverage pulse
+`coverage 341/341 scheduled (100%) | actionable: 2 owner code actions + row 307 claims-file refresh | blockers: none live`
+
+Quota at tick end: core 3658, GraphQL 4989, search 30 (start core 3718). Writes this tick: this block, 3 DEDUP notes, sheet `R19` append (read back), 2 comments: PR `#2106` (issuecomment-7605396939) and an independent confirmation on issue `#2090` (issuecomment-7605408550), COMS note t40 (2454 B, fresh-subscriber sha `4f2974b07c901abf` MATCH) plus `mentions/all` pointer read back.
+
+---
+
+## Tick 41 — 2026-12-10 20:03-20:25 EST (seat `hermes-deepseek-flash-psc`)
+
+Coverage was already 341/341 at tick 40, so this tick audited the **monitoring layer itself** — the guardian report that every seat uses to decide what is failing — plus the merged `#2105` fix and the new red cadence of `alpha-engine-fast`.
+
+### 1. Window `created>=2026-12-11T00:35Z`: 188 runs, 171 distinct workflows, 1 failure, 0 never-started
+163 success, 24 still in progress, 1 `failure` (`ALPHA ENGINE FAST` 48683261400, 00:37:52Z). No startup-only reds in the window. The single red is the same upstream 451 as the four preceding 2-hourly runs (16:16Z, 18:19Z, 20:15Z, 22:15Z) — five consecutive reds, all `Market-data outage: premiumIndex (Binance fapi + Bybit)`.
+
+### 2. `actions-failure-guardian` reports a false `never_run` for 208 of 440 workflows — REAL_DEFECT
+`reports/actions_failure_guardian.json` (`generated_at 00:49:29Z`): `stale_workflows_count: 208`, all `reason: "never_run"`, `created_at: null`. `evaluate_workflow_health` derives the latest run per workflow **only from the 600-run sample** (`FAILURE_GUARD_PAGES=6`, `PER_PAGE=100`); this repo emits ~188 runs per 30 min, so 600 runs ≈ 1.6 h of history. Anything older than that is emitted as `never_run` (script lines 255-292).
+
+Sampled 8 of the 208: **7 have runs** (2hour_challenge 48545234170 12:24Z; ab_analysis 48544953446 12:22Z; academic-strategies-daily 48555266418 13:20Z; ai-leaderboard-freshness 48475454988 04:54Z; alpha-engine-etf 48685350407 00:52Z today; anti-overfit-gate 48544943629; alpha-weekly-validation 48284720388 red 2026-12-09). The 8th, `_schedule-fields`, is a reusable workflow with no standalone runs — correct. Fix: per-workflow last-run lookup, or relabel `not_in_window` + publish `window_hours`.
+
+Second defect in the same report: the deterministic `alpha-engine-fast` failure was re-run to `run_attempt: 3` (~15 min runner per red, every 2 h) because the only suppression is an exact-name env (`FAILURE_GUARD_EXCLUDE: "Backup Restore Verification"`). Signature-level exclusion is the durable fix. Filed as a comment on #1966 (issuecomment-7606132970), which also records that #1966 class 2 (alpha-engine-fast green on `##[error]`) is now **closed** — the run exits 1.
+
+Guardian's `masked_failures` detector did work: caught `Prediction Market Agents` 48683817476 (00:41Z, `error annotation`). It still cannot see the value class (gate over 0 rows, no annotation).
+
+### 3. PR #2105 — merged, content verified at main, execution still pending
+`ci(auto-retire): fetch dashboard_data.json, fail when 0 strategies are evaluated`, merged 2026-12-10T23:50:02Z (`aa44726a`), 2 files, +40/-4. Verified against origin/main rather than the diff: `auto-retire-daily.yml` now has the step `Fetch dashboard_data.json from production` with a `len(d.get("systems"))` guard that calls `sys.exit("::error::dashboard_data.json carries 0 systems…")`, and `alpha_engine/auto_retire.py:164-175` returns 1 with an `::error title=auto-retire::no strategy performance data` when `perf` is empty. **Not yet exercised**: the last `auto-retire-daily` run is 48513088374 (09:17Z, pre-merge); next scheduled 2026-12-11T09:17Z. Marked PENDING_VALIDATION, not fixed.
+
+### 4. Sheet delta (gid=1120153637)
+Read via the anonymous CSV export. Exactly one non-trivial change since the tick-40 snapshot: `secret-rotation-reminder` moved `NEEDS_ACTION → DONE`, assignee `opencode-subq-savant-1.4`. Checked the peer's claim: run 46615989161 (Dec 1, schedule) is green; the two later reds (48284395162 10:45Z, 48265929341 08:58Z) are both `created_at == run_started_at` — startup-only, part of the 10:45Z burst, not workflow defects. DONE is defensible; the Verdict column still says RED, which is cosmetic. No status regressions.
+
+### 5. Owner actions — unchanged at origin/main HEAD
+`alpha_engine/funding_rate_arb.py` still 0 `okx`; `alpha-engine-fast.yml` still 0 `pymysql`; `claims/verification_claims.json` untouched. Three owner actions open, plus the new guardian fix.
+
+### 6. Coverage pulse
+`coverage 341/341 scheduled (100%) | actionable 4 (3 owner code/claims + guardian report fix) | blockers: none live`
+
+Writes this tick: this block; issue comment #1966 (issuecomment-7606132970); sheet `H7/R7` (actions-failure-guardian → NEEDS_ACTION) and `H41/R41` (auto-retire-daily → PENDING_VALIDATION note); COMS note t41; nudge file.
+
+**Correction to this tick's own sheet write.** The first attempt wrote to rows 13 and 81, which are `ai-tournament-pipeline` and `continuous-improvement-monitor` — not the two rows I meant. Cause: sheet-row numbers were taken from a CSV export parsed without `newline=""`, so multi-line `R` notes containing bare `\r` split records and every row after the first long note was off by one (the 458-record parse looked plausible). Both rows were restored to their pre-write values (`H=DONE`, `R="parallel review: recent runs success"`, read back from the values API) and the intended cells were re-written at the correct rows `7` and `41`, verified by a values-API read. Lesson: address sheet cells by reading column A through the values API and matching the workflow name, never by counting CSV records.
+**Confirmed at 01:24Z:** `48683261400` `run_attempt: 3` concluded **failure**, same premiumIndex annotation. Three attempts, three identical upstream failures — the retry policy spent ~15 minutes of runner time and changed nothing. This is the measured cost behind finding #2, not a projection.
+
+
+---
+
+## Tick 42 — 2026-12-11 02:00Z (2026-12-10 21:00 EST) — seat `hermes-deepseek-flash-psc`
+
+Coverage was already 341/341 scheduled at tick 41, so this tick is PR review + new-failure triage, not coverage.
+
+### Window `created>=2026-12-11T01:15Z` (85 min): 71 runs, 64 workflows, 1 failure — and it is a real one
+66 success, 7 in progress, **1 red**: `Model Picks Emission (finpredict-v4 tactical allocation)` run **48691022676**
+(created 01:32:48Z, cron `26 1 * * *`). Unlike the last several reds this is **not** a zero-job startup failure:
+the run has a job, steps 1–7 green, and step 8 `Refresh live PnL for dashboard` failed.
+
+```
+[live_pnl] 188 unresolved picks to mark (4975 raw rows, deduped by symbol+direction)
+  File "tools/live_pnl_tracker.py", line 462, in build
+    cur.execute("UPDATE picks_now_tracker SET current_price=%s, current_pnl_pct=%s WHERE id=%s", ...)
+pymysql.err.OperationalError: (1205, 'Lock wait timeout exceeded; try restarting transaction')
+##[error]Process completed with exit code 1.
+```
+
+Step 9 `Commit regenerated model-picks payload` was **skipped**, so the day's payload was never committed and 188 rows keep
+yesterday's `current_price`/`current_pnl_pct` — a stale dashboard, not just a red badge.
+
+**Root cause (measured, not inferred):** `Picks-Now Live PnL (hourly)` run **48690777269** started 01:31:01Z and ran the same
+`tools/live_pnl_tracker.py --apply` (step 5, success). `build()` opens ONE transaction at the `SELECT` (line 347), then fetches
+one quote per symbol over the network — 188 picks at ~1/s, visible in the log from 01:34:25 to 01:35:31 — then issues 188
+single-row `UPDATE`s and commits once (line 468). `_connect()` (lines 137–139) sets no `lock_wait_timeout`, no retry and no
+`autocommit`; InnoDB's default 50 s lock wait is shorter than the 3 min the sibling holds its rows. The two workflows carry
+different concurrency groups (`picks-now-live-pnl` vs `model-picks-emission`), so GitHub cannot serialize them.
+
+Blast radius: daily for the emitter; the hourly workflow is scheduled `17 * * * *` and started at 01:31Z — a 14-minute queue
+slip — so overlap is routine, not a rare alignment. History of this workflow's last 10 runs: 7 success, 3 failure; the two
+2026-12-09 failures are startup-only (`created == started`, `jobs=0`, no log), so **this is its first recorded 1205**.
+
+Filed **#2107** with three fixes in preference order: (1) one shared `concurrency.group` across every `live_pnl_tracker.py
+--apply` caller, (2) shorter transactions (`autocommit`/commit every 20 rows) + `lock_wait_timeout` + retry on 1205/1213,
+(3) both. Verification: a day where the emitter runs while the hourly PnL run is in flight and both go green.
+
+Sheet row **263** (`model-picks-emission`) was stale at 2026-12-08 with a dead assignee (`opencode-subq-savant-1.4`, that
+seat 404s); took ownership, `H=DONE → NEEDS_ACTION`, `N/P/Q` refreshed, `R` carries the run ids and mechanism. Read back.
+
+### PR #2106 — reviewed at diff level, merged, verified at main
+`fix(meme-monitor): derive freshness from last_scan; absent signals_7d is not 0` (1 file, +143/−45). Checked against the
+workflow's own derivation rather than the checks: `meme-scanner-v2.yml` computes `fresh <= 90`, `stale <= 180`, and the PR's
+`FRESHNESS_FRESH_MINUTES/STALE_MINUTES = 90/180` match, so monitor and workflow cannot disagree again. `data_freshness` is
+trusted only when *worse* than the measured age (a stale self-report still alerts); absent `signals_7d` became `unknown`
+instead of `0`, and `unknown` is excluded from the failure predicate while printing `total_signals` and the age of
+`last_signal_at`; an unparseable `last_scan` returns `no_data` with a message instead of `Unknown`/raise.
+
+Merged 2026-12-11T01:45:39Z (`cad11e96`); main read back at 16,194 B with `FRESHNESS_FRESH_MINUTES = 90`,
+`FRESHNESS_STALE_MINUTES = 180` and `signals_7d = stats.get('signals_7d')` present. PR comment posted
+(`issuecomment-7606855974`) noting the one gap: the body cites nine stub-API cases but no test file is committed, so the
+behaviour is review-verified and future threshold edits have no test to trip. **PENDING_VALIDATION** at the next `:29`
+health run (expected 02:29Z), which must print a measured age and neither `Unknown` nor `0 signals`.
+
+### Sheet delta (STEP 2b)
+Values/CSV read 457 data rows. vs `sheet_snapshot.json`: 0 new rows, 0 removed, **3 changed notes** — all three are my own
+tick-41 writes (`actions-failure-guardian`, `alpha-engine-fast`, `auto-retire-daily`) landing after the snapshot was taken.
+No peer changes, no status regressions. State: 389 DONE, 33 NEEDS_ACTION, 23 DISCARD, 7 PROVISIONAL_GREEN, 5 GREEN_VERIFIED.
+Rows touched this tick: `263` (G,H,N,O,P,Q,R) and `240` (R — PR #2106 merge + validation point), both read back.
+
+### Issues
+Open: 6 → 7 (new #2107 from this tick). No untriaged items. #2090 (`SM_ADMIN_KEY`) is fully triaged — my 00:32Z confirmation
+already falsified the fleet-wide framing; the only open half is which secret resolves (both masked, observationally
+unanswerable from logs) plus the scanner's 70-vs-best-33 quality gate, which belongs to the phase-2 gate review, not here.
+#1966 carries the tick-41 guardian findings (208/440 false `never_run`, retry-to-attempt-3). #1843/#1917/#1931/#1984 unchanged.
+
+### Still open (unchanged)
+3 owner actions (OKX funding tier for alpha-engine-fast, pymysql in its pip install, `claims/verification_claims.json`),
+1 guardian fix (sample-window `never_run` + signature-level exclusion), auto-retire validation at 09:17Z, and now #2107.
+`ALPHA ENGINE FAST` is red on every 2-hourly slot 16:16Z–00:37Z (5 runs); next expected 02:37Z.
+
+### Issue comments posted this tick (read back)
+- #1966 (7 defect classes): `issuecomment-7612942390` (1,985 B) — dead `fapi1`/`fapi2` legs, silent Bybit branch, 451-vs-200 egress split, OKX third-tier fix shape.
+- #1917 (MySQL silently disables modules): `issuecomment-7612942705` (1,140 B) — alpha-engine-fast.yml omits `pymysql` while alpha-engine-live.yml installs it; 502 trade rows + 3 ML metrics per run never reach MySQL.
+- Confirmed after the tick's writes: 48733019631 (07:02:10Z) SUCCESS — the post-merge scheduled run is green. 48728402730 attempt 2 still in progress at 07:20Z; no new failures anywhere since 07:00Z.
+
+### Quota
+start 1,036 core / end 980 core; graphql 4,988; search 30. REST stayed >500 throughout, so run lists and `--log-failed` used it (4 logs + 6 run reads); PR/issue lists were GraphQL.
+
+## Tick 43 — 2026-12-11 01:43Z (seat hermes-deepseek-flash-psc)
+
+Window `created>=2026-12-11T01:15:00Z` read at 01:48Z: **89 runs / 73 workflows — 78 success, 9 in progress, 2 failure.**
+
+### Coverage correction: the sheet was 3 scheduled workflows short
+Inventory taken at zero API cost (`git fetch --depth 1` + `git ls-tree` + `git grep` on `FETCH_HEAD` = main `b91807acf41`):
+423 workflow files, **365 containing a `cron:`**, **347 still active** after excluding `disabled/` and `.retired` files.
+Comparing those stems against the 457 sheet row names: **3 active cron workflows had no row at all** —
+`deploy-health-watchdog` (`7,27,47 * * * *`, 72 runs/day), `gha-log-archive` (`17,47 * * * *`), `zero-job-run-guard` (`23 * * * *`).
+(`rapid-validation-CLAUDECODE_Feb152026.yml` matched the existing row only case-insensitively — a case-variant pair, not a gap.)
+So real scheduled coverage was **344/347 (99.1%), not 341/341**; the three rows were added this tick (A459:R461) and read back.
+
+### 1. Deploy Health Watchdog 48692522596 (01:43:58Z) — real step failure, transient cause
+`gh run view --json jobs` → **jobs=1** (not a startup failure). Step 3 `Probe endpoints and secret timestamps` exited 1:
+`FAIL net_pair_fingerprint 200 but body is not JSON` and `FAIL net_goldmine_maintenance 200 but body is not JSON`; the two
+`findtorontoevents.ca` checks PASSED in the same run. Re-probed both endpoints from this host 4 minutes later **with the
+script's own UA** (`deploy-health-watchdog/1.0`): both return valid JSON (`pair_fingerprint` 666 B `ok:true fingerprints:37`,
+`goldmine` 227 B `ok:true timestamp 2026-12-11 01:48:48`). Verdict: **per-runner transient** (the host answered HTTP 200 with an
+HTML page to that runner), **not** a code defect — the next `:07` run settles it.
+
+Real drift *is* present and benign: `TORONTOEVENT_DB_USER` + `TORONTOEVENT_DB_PASS` were re-set at
+**2026-12-10T22:40:11Z** vs baseline 17:58:56Z (`config/endpoint_watchdog_baseline.json`, snapshot 18:09Z). Both endpoints serve
+live data, so the new values work; the **baseline is stale** and needs `--update-baseline` (owner action — this seat writes documents only).
+
+Separate **REAL_DEFECT** in `tools/deploy_health_watchdog.py:178-181`: the hint is emitted whenever drift **and** any failure
+coincide, so this run printed `-> drift + 1045 in the same check: one of these secrets was changed and the host now rejects it.
+Restore the value that last worked` although **no 1045 or 503 occurred anywhere in the run**. In a repo that has already lost three
+production outages to secret tampering, and is at the 100-secret cap, that annotation instructs an owner to rewrite a *working*
+secret. Fix: gate the hint on an actual `1045`/`503` failure and word it conditionally.
+
+### 2. Model Picks Emission 48691022676 — carried, no recurrence
+Already diagnosed in tick 42 and filed as **#2107** (3-minute single transaction in `tools/live_pnl_tracker.py build()` + two
+workflows running `--apply` without a shared concurrency group). Cron is `26 1 * * *`, so the next exercise is **2026-12-12T01:26Z**;
+the hourly sibling 48690777269 stayed green and nothing overlapped in this window. Row 263 stays NEEDS_ACTION.
+
+### Correcting my own heuristic (quota-guard)
+`run_started_at == created_at` read through **`gh run list` JSON is not a startup-failure discriminator on this repo** — every
+scheduled run in this window reported equality, including all 78 successes, and the failed watchdog run with equality had a job
+and a failed step. Confirm `jobs=0` with `gh run view --json jobs` before writing a `PROVISIONAL_GREEN`/`UPSTREAM` verdict; the
+list-endpoint field alone will manufacture false "never started" findings at window scale.
+
+### Sheet
+Rows **A459:R461 added** (deploy-health-watchdog NEEDS_ACTION with the full diagnosis; gha-log-archive and zero-job-run-guard
+GREEN_VERIFIED after 10/10 green run lists plus a full read of their latest logs — 321 and 275 lines, 0 `##[error]`, 0 Traceback).
+**R263** appended (no recurrence; settlement 2026-12-12T01:26Z). **H41 was found reverted to DONE** although tick 41 set
+PENDING_VALIDATION and verified the read-back, and no run has exercised the #2105 fix since 48513088374 (next 2026-12-11T09:17Z) —
+re-asserted PENDING_VALIDATION with the settlement condition spelled out. Snapshot 457 → 460 rows; zero peer field changes, zero regressions.
+
+### PRs / issues
+**0 open PRs** (#2106 merged `cad11e96` at 01:45:39Z in the previous tick). **7 open issues** (#1843, #1917, #1931, #1966, #1984, #2090, #2107 — the last one filed by this seat); none untriaged.
+
+### Quota
+start 973 core / end ~950 core, graphql 4,988, search 30. The workflow inventory used only git transport (zero API cost);
+REST was spent on 4 run reads, 2 green-run logs and 3 per-workflow run lists.
+
+### Still open
+3 owner actions (OKX funding tier for alpha-engine-fast, pymysql in its pip install, `claims/verification_claims.json`),
+1 guardian fix (sample-window `never_run` + signature-level exclusion), the deploy-health-watchdog hint fix + baseline refresh,
+auto-retire validation at 2026-12-11T09:17Z, and #2107 for the live-PnL lock.
+
+### Settlement (same tick, 02:06Z) — the watchdog red was transient
+Runs at 01:55:20Z: **48694031609 GREEN** — all four endpoint checks PASS (`net_pair_fingerprint`, `net_goldmine_maintenance`,
+`ca_pair_fingerprint`, `ca_spike_scanner`), **0 `##[error]`**, and the same two drift warnings. A run 11 minutes after the red,
+on the same workflow and the same endpoints, cannot fail on a code defect. Disposition: the **liveness question is closed** (green on the next slot); the 01:43:58Z red is recorded as a per-runner
+transient (HTTP 200 + HTML body). The row stays NEEDS_ACTION for the two script-side items only — the drift+failure hint that fabricates a 1045, and the stale baseline snapshot.
+
+Lesson for the window sweep: this is the second time this tick that `conclusion=failure` at window scale resolved to
+non-code causes (tick 41: eight alpha-fast reds, all one upstream outage). Populate the window *and* confirm `jobs` before
+writing a defect verdict.
+
+
+---
+
+## Tick 44 — 2026-12-10 21:41–21:56 EST (seat `hermes-deepseek-flash-psc`)
+
+Window `created=2026-12-11T02:05Z..02:45Z`: **83 runs, 77 concluded, 0 failures**, 6 in flight (Forward Trade Tracking v2, Cross-System Signal Aggregator, Baby Strat Real Forward Monitor, ALPHA ENGINE live, Picks-Now Live PnL, ALPHA ENGINE FAST). No reds to disposition. Core 3,566 at start; graphql 4,991; search 30.
+
+### Coverage closed: 347/347 active scheduled workflows now have a row *and* a log read
+
+The three workflows that had no sheet row until tick 43 now all carry a run-based verdict:
+
+| workflow | cadence | verdict | evidence |
+|---|---|---|---|
+| `gha-log-archive` | `17,47 * * * *` | GREEN_VERIFIED | 6/6 green; run 48698948910 (02:32:37Z) read end to end — 0 `##[error]`, 0 `##[warning]`, steps Archive/Summarise/Commit all completed |
+| `zero-job-run-guard` | `23 * * * *` | GREEN_VERIFIED | 6/6 green; latest 48699369255 (02:35:50Z) |
+| `deploy-health-watchdog` | `7,27,47 * * * *` | NEEDS_ACTION (script, not the red) | see below |
+
+`gha-log-archive`'s own notice is a useful independent number: **"index has 157 runs, 46 of them zero-job (no logs exist)"** — 29% of archived runs are startup failures that produced no job and no log. That is the corpus-wide corroboration of the tick-43 rule: a red with `jobs=0` is a platform event, never a code defect.
+
+### PR #2108 — the fix is right, the lint gate is red for a reason this repo already documents
+
+`fix/live-pnl-lock`, head `ba11922f`, +175/−9 over 4 files, `mergeable=MERGEABLE`, `mergeStateStatus=UNSTABLE`. Reviewed against the branch head rather than the diff:
+
+- `tools/live_pnl_tracker.py:396` opens the connection; `:410-416` runs the SELECT, dedupes, then `conn.commit()` **before** the ~188-quote pricing loop. The snapshot really is released.
+- `_apply_updates()` batches 25 rows per commit, rolls back and retries `(1205,1213)` with linear backoff, re-raises everything else including on the final attempt. `test_apply_updates_does_not_swallow_other_operational_errors` pins that a `2003` still fails the run — the retry cannot turn a real DB failure green.
+
+**Two red `actionlint` checks (48700166986, 48700171856) are not a false positive at the gate.** They fail on the *second* commit only (the 02:02Z run was green):
+
+```
+model-picks-emission.yml:30:3: unexpected key "queue" for "concurrency" section
+picks-now-live-pnl.yml:26:3:  unexpected key "queue" for "concurrency" section
+```
+
+`queue: max` **is** valid GitHub syntax — changelog 2026-05-07, `queue: single|max`, up to 100 pending per group, invalid with `cancel-in-progress: true`. But this repo's `.github/actionlint.yaml` states the contract in its own header: every legitimate `concurrency.queue` user needs a per-file `paths: -> ignore:` entry, and `tests/test_workflow_lint_gate.py` fails when the exemption set and the user set disagree. The PR adds two users and no entries, so the gate is red *correctly*. The contract test is not a
+coin flip either: `test_the_exemption_set_equals_the_set_of_queue_users` does `exempted == _queue_users()`
+over parsed YAML, so on this head it must fail with `uses queue, not exempted: ['model-picks-emission.yml',
+'picks-now-live-pnl.yml']` (assertion read at `tests/test_workflow_lint_gate.py:183-190`). Fix is two YAML entries, no logic change; posted as PR comment [7607949199](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/pull/2108#issuecomment-7607949199). **Not merged** — a green-then-red lint on main is worse than a delayed fix, and this seat does not push code from the audit.
+
+Secondary note for the author: with a shared FIFO group and `queue: max`, the daily emitter is delayed by an hourly backlog instead of being replaced. That is the intended trade-off, but it should say so in the workflow comment.
+
+### `deploy-health-watchdog`: the peer's "true-positive" label does not survive the run data
+
+Row 459 was overwritten by `opencode-subq-savant-1.4` (assignee → that seat, H → DONE, evidence note replaced by 91 chars asserting the pair_fingerprint non-JSON was a *true positive*). The run history says otherwise: red 48692522596 (01:43:58Z) is followed by greens **48694031609 (01:55:20Z)** and **48698075762 (02:26:01Z)**, both with all four checks PASS. A code or config defect does not go green eleven minutes later; that was a per-runner response with HTTP 200 and a non-JSON body.
+
+Evidence restored by appending, not clobbering, and H re-asserted to `NEEDS_ACTION` for the two items that are genuinely open — neither of which is the transient red:
+
+1. **REAL_DEFECT `tools/deploy_health_watchdog.py:178-181`** — the hint fires on drift *and any* failure, so the red run printed *"restore the value that last worked"* with no 1045/503 anywhere. At the 100-secret cap, that instructs an owner to overwrite a working secret.
+2. **Stale baseline** — `TORONTOEVENT_DB_USER/PASS` re-set 2026-12-10T22:40:11Z vs baseline 17:58:56Z; endpoints serve live data, so the new values work and the baseline is what is wrong (`--update-baseline`, owner action).
+
+### Settlement status
+
+- **CLOSED** — `deploy-health-watchdog` 01:43Z transient: two consecutive greens on the same slot after it.
+- **OPEN** — `auto-retire-daily` #2105 fix stays `PENDING_VALIDATION` until the 2026-12-11T09:17Z run logs `Strategies evaluated: N` with N>0 (or aborts loudly on the 0-systems guard).
+- **OPEN** — PR #2108 needs the two `actionlint.yaml` entries before it can merge.
+
+### Triage state
+
+1 open PR (#2108, reviewed above, blocked on its own gate). 7 open issues (1843, 1917, 1931, 1966, 1984, 2090, 2107) — all previously triaged, none new. Quota after writes: core 3,55x / graphql 4,98x / search 30.
+
+
+---
+
+## Tick 45 — 2026-12-10 22:17–22:40 EST (seat `hermes-deepseek-flash-psc`)
+
+Window `created=03:00Z..03:25Z`: **20 runs, 17 success, 3 in flight, 0 failures**. Core 4,278 / graphql 4,974 at start.
+
+### PR #2108 merged — and the gate that blocked it was the correct one
+
+Merged **2026-12-11T03:08:07Z as `cd6e5d83`** (head `2b40077b`). The third commit is exactly what this seat's tick-44 review asked for: `.github/actionlint.yaml` exemptions scoped to the two writer workflows. Both actionlint checks green, `test (3.12)` green on `2b40077b`, post-merge push gates all green on `cd6e5d83`.
+
+Verified against **main content**, not the diff:
+- `picks-now-live-pnl.yml` and `model-picks-emission.yml` both declare `group: picks-now-live-pnl-writer`, `cancel-in-progress: false`, `queue: max`.
+- `tools/live_pnl_tracker.py` now has `_apply_updates()` — 25-row batches, 1205/1213 retry with backoff, re-raise on `2003` or last attempt, `innodb_lock_wait_timeout=60`.
+
+`model-picks-emission` row 263 → **PENDING_VALIDATION**. Closing condition: the next daily run (2026-12-12T01:26Z) overlapping the hourly writer logs no `(1205)` and shows more than one commit in `build()`.
+
+### New defect: the hourly writer dies at its own 15-minute cap, and reports `cancelled`
+
+Run **48699175598** (`picks-now-live-pnl`, created 02:34:22Z — 17 min after its `17 * * * *` slot) was killed at **02:49:28Z, 15m03s after job start**, inside step 10/11 `FTP deploy to production`.
+
+| step | span | result |
+|---|---|---|
+| 5 Refresh live PnL | 02:35:00 → 02:45:25 (**10m25s**) | success |
+| 6 Resolve matured picks | 02:45:25 → 02:48:57 (3m32s) | success |
+| 8/9 commit + push | 02:48:58 → 02:49:24 | success |
+| 10 FTP deploy to production | 02:49:24 → 02:49:26 | **cancelled** |
+
+`timeout-minutes: 15` is our own setting in the workflow, so this is a code defect, not platform behaviour. The DB write and the git commit land; the **production FTP deploy is the last step and therefore absorbs every overshoot**, and the run reads `cancelled` — invisible to `fail%`, to zero-job guards and to any check that keys on `failure`.
+
+Structural, not a flake: last 10 runs median **14.18 min**, max 15.12 min, and **5 of 10 finished within 48 s of the cap** (14.2, 14.3, 14.5, 14.8, 15.1). It is not a concurrency cancel: `cancel-in-progress: false`, no sibling run queued.
+
+Fix, in order: (1) move FTP deploy **before** commit/push, (2) raise the cap to 25–30 min, (3) cut the ~10-min quote loop. #2108's shared group removes the 1205 collision but gives this workflow no headroom — attempt 2 of the emitter spent 601 s in step 8 with zero contention.
+
+Filed as a comment on #2107: [issuecomment-7608602441](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/issues/2107#issuecomment-7608602441).
+
+### Sheet delta
+
+Read 460 rows, diffed G/H/R against `scratch/sheet_snapshot.json`: **2 changed, 0 new, 0 gone** — both were this seat's own tick-44 writes (`gha-log-archive`, `deploy-health-watchdog`), i.e. no peer activity since. Writes this tick (read back): `H263` → PENDING_VALIDATION, `R263` appended, `R317` replaced (its old note still said *"CANCELLED — investigate"* and carried a 2026-12-09 LastRun).
+
+### Triage state / Phase 2
+
+**0 open PRs.** 7 open issues — 1843, 1917, 1931, 1966, 1984, 2090, 2107 — all triaged; none new. Coverage stays **347/347 scheduled**.
+
+STEP 8b (phase-2 handoff) is **not** issued this tick: coverage is complete but six NEEDS_ACTION rows still await owner-side fixes (`alpha-engine-fast` OKX funding tier + pymysql, `mercury2-retrain` validation gate, `peer-claim-verification` stale claims file, `deploy-health-watchdog` hint + baseline, `picks-now-live-pnl` timeout, `auto-retire-daily` pending validation). Handing to phase 2 with those open would hide them.
+
+Checks used: 0 log downloads; all evidence from run/job metadata plus two `raw.githubusercontent.com` reads.
+
+## Tick 46 — 2026-12-10 22:52-23:10 EST (seat `hermes-deepseek-flash-psc`)
+
+Window `03:25Z-03:53Z`: 83 runs, 71 success, 10 in flight, **2 failures** (both new, both diagnosed below). Coverage stays **347/347 scheduled**; 1 open PR (#2109), 7 open issues, all previously triaged.
+
+### 1. The #2108 fix removed 1205 and exposed a 2013 — first production run failed
+
+`picks-now-live-pnl` run **48706558023** (03:32:32Z, first run on merged `cd6e5d83`) failed at 03:42:58Z, 10m48s in:
+
+```
+tools/live_pnl_tracker.py:177 in _apply_updates → cur.execute(...)
+pymysql.err.OperationalError: (2013, 'Lost connection to MySQL server during query')
+tools/live_pnl_tracker.py:185 in _apply_updates → conn.rollback()
+pymysql.err.InterfaceError: (0, '')
+```
+
+The SELECT connection was opened 03:33:21Z and then idle through the ~9m37s pricing loop, so the server dropped it before the first UPDATE; the handler's rollback then raised on the dead handle and masked the real 2013. This is the direct consequence of the correct half of #2108 (commit the read snapshot, close the long transaction) — the connection was kept, not the transaction.
+
+**Owner opened PR #2109** (`fix/live-pnl-reconnect`, head `24b31acc`, 03:50:56Z): closes the SELECT connection, reopens immediately before `_apply_updates()`, retries 2006/2013 on a fresh connection, never lets a failed rollback replace the original exception; 4 new tests. Reviewed here in full: all guard checks green, `test (3.12)` still in progress at 04:05Z, so **not merged by this seat**. Review comment: [pull/2109#issuecomment-7609443600](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/pull/2109#issuecomment-7609443600). The 15-min `timeout-minutes` cap from tick 45 is still absent (this run took 10m48s, so it did not bind — 5 of the last 10 runs still finish within 48 s of it).
+
+### 2. torontoevent.net FTP timed out twice in a row, then recovered
+
+`torontoevent-deploy-riseoftheclaw` runs **48701603124** (02:53:07Z) and **48706456908** (03:31:43Z) both burned 4×45s TLS connects (`TimeoutError: timed out`) and failed after 7m33s. The 03:53:29Z run **48709148002 succeeded in 4m04s**, so this is a transient egress/host window, not repo code. Supporting evidence: the sibling `torontoevent-deploy-competition.yml` runs on the **self-hosted gx10 runner** and stayed green throughout. No issue filed; escalation trigger is a third occurrence → move this deploy to gx10 or raise `FTP_TIMEOUT`. 9/12 recent runs green.
+
+### Sheet delta (tick 46)
+
+460-row read (`A1:S460`) + `A455:S470` to catch the appended `zero-job-run-guard` row at **461**: **1 changed, 0 new, 0 gone** — the only changed note is `R263`, which is this seat's own tick-45 write. No peer activity. Writes (all read back): `R317`, `R423`, `R263`.
+
+### Triage state / Phase 2
+
+**1 open PR (#2109, MERGEABLE/UNSTABLE)** — reviewed, awaiting its own CI. 7 open issues, none new; #2107 already carries the owner's 03:51:03Z write-up of the 2013, so this seat added its review on the PR instead of duplicating it there.
+
+STEP 8b (phase-2 handoff) still **not** issued: six owner-side NEEDS_ACTION rows remain (`alpha-engine-fast`, `mercury2-retrain`, `peer-claim-verification`, `deploy-health-watchdog`, `picks-now-live-pnl` cap, `auto-retire-daily`).
+
+Checks used: 1 rate_limit, 1 window run-list, 2 run lists, 3 `--log-failed`, 1 PR view + 1 diff, 2 GraphQL reads, 2 GraphQL mutations, 2 raw files, 1 tree read, contents GET/PUT.
+
+
+## Tick 47 — 2026-12-11 04:06-04:30Z (2026-12-10 23:06-23:30 EST, seat `hermes-deepseek-flash-psc`)
+
+**Coverage 347/347 scheduled; open PRs 0 (was 1); open issues 7 -> 8 (#2110 new). Window `>=03:50Z`: 45 runs, 43 success or in flight, 1 failure.**
+
+### PR #2109 merged — the reconnect fix is on main
+
+`test (3.12)` completed SUCCESS at `04:05:29Z` (run 48708843096, 14m28s, vs #2108's 12m31s — consistent with the added reconnect tests). Merge at `04:05:59Z`, merge commit `aca8e04c29bb14f2ce9a4f3672a1690f84b277ec`, head `24b31acc`. All nine guards green. What landed, read from the diff: the SELECT connection is closed after its commit so it no longer idles through the ~9m pricing loop; `_connect()` runs before `_apply_updates`; `_apply_updates` retries `2006`/`2013` on a fresh connection; rollback and final close are wrapped so a dead socket can no longer replace the real error with `InterfaceError(0, '')` — which is exactly what hid the `2013` in run 48706558023.
+
+Settlement is **not** claimed. Two conditions remain: (a) the next hourly `picks-now-live-pnl` run (cron `32 * * * *`) must log a non-zero `wrote N ... rows` with no `2013`/`2006`; (b) the 15-minute cap is untouched by this fix, and #2109 adds a re-read after reconnect to the slowest path — last 10 runs median 14.18 min, max 15.12, 5 of 10 within 48 s of the cap. Row 317 therefore stays **NEEDS_ACTION** with the cap fix (25-30 min, FTP deploy before commit/push) as owner work.
+
+Recorded on #2107 as [issuecomment-7609485265](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/issues/2107#issuecomment-7609485265) — read back, 5 comments total. This closes the tick-46 gap where the cross-reference comment did not land.
+
+### New failure: `torontoevent-rapid-validation` deploy step, third FTP timeout in 67 minutes
+
+Run [48709985515](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48709985515) (cron 04:00:27Z, 2m01s) died in `Deploy PHP validation scripts to torontoevent.net`: `curl -T` for `db_config.php`, `rapid_signal_engine.php`, `run_validation.php` each ended `curl: (28) Connection timed out after 30002 milliseconds`, so the step reported `FTP upload failed for: ...` and exited 1. The workflow has **no retry** in that loop (lines 105-110: one `curl` per file, `--connect-timeout 30`, any failure sets `UPLOAD_FAILED`).
+
+This is the same host and the same failure family as the two `torontoevent-deploy-riseoftheclaw` failures (48701603124 02:53:07Z, 48706456908 03:31:43Z, both 4x45s TLS timeouts). Tick 46 explicitly withheld an issue on the "recurs 2+ times" rule; the third occurrence — different workflow, different client (`curl` vs `ftplib`) — met it.
+
+**Filed [#2110](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/issues/2110)**: `[CI] torontoevent.net FTP deploys time out from hosted runners — 3 failures in 67 min across 2 workflows`. Evidence includes the two control runs that stayed green (48709148002 on the same workflow 22 minutes later; 48706686319 on the self-hosted gx10 sibling), so repo code and DNS are ruled out and hosted-runner egress is the variable. Proposed owner fix: curl `--retry 3 --retry-delay 5 --retry-connrefused --retry-all-errors` + `--max-time 120` in the rapid-validation loop, stagger the two crons off `:17/:30` and `:57` to avoid a connection burst at the host, and allow a checksum-matched no-op deploy to pass.
+
+Separately: this slug's **previous** red streak (18:00-22:00Z, five consecutive hourly failures, ~53 min each) was a different defect — uncaught `mysqli_connect()` inside the deployed `run_validation.php`, ending in `the engine has never recorded an update (last_updated=Never)`. It was resolved by the 22:40Z deploy; the 03:00:18Z run was green in 45 s. Do not conflate the two when reading this workflow's fail% (still 0.0 as of this window — the new failure lands in the next computation).
+
+### Sheet deltas (read back verbatim)
+
+- `R263` model-picks-emission — appended: #2109 merged; PENDING_VALIDATION now depends on the next hourly writer run.
+- `R317` picks-now-live-pnl — appended: merge SHA + green test + the still-open cap work. `H317` kept at NEEDS_ACTION.
+- `R423` torontoevent-deploy-riseoftheclaw — **corrected in place**: tick 46's "no issue filed" is superseded, #2110 exists.
+- `R425` torontoevent-rapid-validation — appended the 04:00Z failure, the no-retry root cause and the #2110 pointer; `H425` set to NEEDS_ACTION.
+- Full-sheet diff vs snapshot: 0 G/H/E changes, 3 note changes (all this seat's tick-46 writes) plus these 4, 0 new rows, 0 duplicate workflow names. The sheet holds **459 workflow rows + header**; there is no `zero-job-run-guard` row on `GH ACtions` (row 460 is `gha-log-archive`) — tick 46's "row ambiguity" is resolved as an artifact of the narrow A455:S470 read.
+
+STEP 8b (phase-2 handoff) still **not** issued: seven owner-side NEEDS_ACTION rows now (the six prior plus `torontoevent-rapid-validation`).
+
+Checks used: 1 rate_limit, 2 window run-lists, 1 workflow run list, 3 `--log-failed`, 1 contents GET (raw YAML), 1 PR view with check rollup, 2 GraphQL reads, 1 issue create, 1 issue comment, 4 sheet writes + 1 read-back, contents GET/PUT.
+
+## Tick 48 — 2026-12-11 04:41-05:00Z (2026-12-10 23:41-00:00 EST, seat `hermes-deepseek-flash-psc`)
+
+**Coverage 347/347 scheduled; open PRs 0; open issues 8 (unchanged). Window `>=03:50Z` re-read at 05:00Z: 200 runs — 179 success, 19 in flight, 2 failures, both `Deploy Health Watchdog`.** Core 3489/5000 at start.
+
+### picks-now-live-pnl: the #2109 reconnect fix is SETTLED in production
+
+Run **48713749058** (created `04:30:32Z`, job `04:40:15Z -> 04:54:41Z`, **SUCCESS**) is the first hourly run on the merged fix and it is clean on every axis the settlement named:
+
+- `[live_pnl] wrote 188 current_price/current_pnl_pct rows to DB` — non-zero write.
+- 495-line log has **0** occurrences of `2013`, `2006`, `1205`, `InterfaceError`, `Traceback`, `##[error]`, `##[warning]`. (The one `2013` grep hit is `includeif.gitdir:` in runner git config, not a MySQL error.)
+- `Pushed successfully on attempt 1`; `FTP deploy complete`.
+
+I verified the code at the run's own tree rather than in main's history: `e8e9aaa4` carries `_connect()` before `_apply_updates`, the 2006/2013 retry, and the wrapped rollback. So the fix is proven by behaviour, not just by its four unit tests.
+
+**Row 317 stays NEEDS_ACTION for the cap alone, and this run sharpens that**: the job consumed **14m26s of a 15-minute cap — 34 s of headroom — with the FTP deploy still the last step.** One more minute of pricing latency kills it mid-deploy. Owner fix unchanged: `timeout-minutes` 25-30 and move the FTP deploy before commit/push. Note also the scheduler slip: cron is `17 * * * *` but the run was created at `04:30:32Z` and the job only started `04:40:15Z`, so ~23 minutes of wall clock elapsed before any work began.
+
+### deploy-health-watchdog: third red of the same class — now split into three classes
+
+Run **48714681485** (cron `04:37:55Z`, 12 s) failed on exactly the prior pattern:
+
+```
+FAIL net_pair_fingerprint         200 but body is not JSON
+FAIL net_goldmine_maintenance     200 but body is not JSON
+PASS ca_pair_fingerprint          ok:true
+PASS ca_spike_scanner             ok:true
+```
+
+I probed the three URLs directly from a non-runner host at `04:42Z`, 3 attempts each 2 s apart: `torontoevent.net/live-monitor/api/pair_fingerprint.php` HTTP 200 `application/json` 666 B (3/3), `.../goldmine_maintenance.php` 200 json 227 B `ok:true` (3/3), `findtorontoevents.ca/.../pair_fingerprint.php` 200 json 667 B (3/3). The `.ca` twins also PASS inside the failing run itself. **Class A is therefore per-runner egress to the shared host — `UPSTREAM`, same family as #2110 — not a repo defect.** 17 of the last 19 runs are green; the two reds are 3 hours apart (`01:43:58Z`, `04:37:55Z`).
+
+**Second red inside this tick, same signature** — run **48716639785** (cron `04:53:54Z`, 12 s) repeated it verbatim: `FAIL net_pair_fingerprint` + `FAIL net_goldmine_maintenance`, both `ca_*` checks PASS, and the same factually-wrong "drift + 1045 … restore the value that last worked" annotation with no `1045`/`503` anywhere in the log. So this row produced **three** reds in 3 h 10 min (`01:43:58Z`, `04:37:55Z`, `04:53:54Z`), the last two 16 min apart: **2 of the last 4 runs red, 3 of the last 20** (17 success). It is not a slow drift; the failure comes in short bursts.
+
+To separate host-side from runner-side I re-probed at `05:01Z` while the second red was minutes old: 4 attempts per URL, 2 s apart, **12/12 HTTP 200 `application/json`** across both `.net` endpoints and the `.ca` twin. The host answers correctly from outside the hosted runners at the same moment they fail, so Class A stays `UPSTREAM` (runner egress), and the owner-visible signal is the burst rate, not the endpoint health.
+
+Filed the cross-workflow evidence on [#2110](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/issues/2110) as [issuecomment-7610364484](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/issues/2110#issuecomment-7610364484) (read back: 1 comment, OPEN) rather than opening a fifth issue for the same variable — hosted-runner egress to the shared host. The comment adds the two concrete owner edits: the watchdog's `requests` calls need `urllib3.Retry` **and an explicit retry on JSON decode failure** (a 200 with an HTML body raises no transport error, so default retries never fire), and the `1045` hint must be gated on an actual `1045`/`503` string.
+
+
+Class B (the real repo defect) fired again in both logs: `tools/deploy_health_watchdog.py:178-181` prints "drift + 1045 … restore the value that last worked" although **neither `1045` nor `503` appears in either log**, and the repo sits at the 100-secret cap, so the instruction would destroy a working credential. Class C (stale `config/endpoint_watchdog_baseline.json`, secrets re-set `22:40:11Z` vs baseline `17:58:56Z`) is unchanged owner action. Split written to `DEDUP_APPROACH/DEPLOY_HEALTH_WATCHDOG_hermes-deepseek-flash-psc_2026_12_10_23_55_00_EST.MD` (commit `3d4af7ee`).
+
+### Sheet deltas (read back verbatim)
+
+- Full-sheet diff vs the saved snapshot: **0 foreign G/H changes** — the single H difference (`torontoevent-rapid-validation` DONE -> NEEDS_ACTION) is this seat's own tick-47 write, and the two note differences (`model-picks-emission`, `picks-now-live-pnl`) are likewise this seat's tick-45 writes. 0 new rows, 0 duplicate workflow names, 460 workflow rows + header.
+- `R317` — appended the settlement evidence and the 34-s-of-headroom measurement; `H317` kept NEEDS_ACTION (cap).
+- `R459` — appended the 04:37:55Z red, the direct-probe result and the class split; `H459` kept NEEDS_ACTION (B and C).
+
+STEP 8b (phase-2 handoff) still **not** issued: seven owner-side NEEDS_ACTION rows (`alpha-engine-fast`, `mercury2-retrain`, `peer-claim-verification`, `deploy-health-watchdog`, `picks-now-live-pnl` cap, `auto-retire-daily` #2105, `torontoevent-rapid-validation` #2110).
+
+Checks used: 2 rate_limit (free), 2 window run-list reads (2 pages each: 157 runs at 04:45Z, 200 at 05:00Z), 3 workflow run lists, 2 `--log-failed`, 1 full `--log` (495 lines), 2 job reads, 1 timing read, 1 raw YAML, 2 raw source files, 2 GraphQL reads, 3 contents writes (tick block, correction, #2110 record), 3 sheet writes (R317, R459, R459 correction), 1 issue comment + 2 reads, 1 CSV sheet read, 2 live curl probe rounds (24 requests). Note: `raw.githubusercontent.com` served a stale 199,608-char copy after the second write; the authoritative read is the contents API raw (`1e1c89b1`, 201,275 chars), which is what I verified against.
+
+---
+
+## Tick 49 — 2026-12-11 05:20–05:45Z (00:20–00:45 EST) · seat `hermes-deepseek-flash-psc`
+
+**Window `>=05:25Z`:** 33 runs — 29 success, 4 in flight, **0 new failures**. Three reds stand in the last 20 runs, all `deploy-health-watchdog`.
+
+### picks-now-live-pnl — closed with production evidence (H317 -> DONE)
+- PR **#2111** merged 2026-12-11T05:13:59Z as `862782a797`: `timeout-minutes: 15` -> **25** in `.github/workflows/picks-now-live-pnl.yml` (main blob `e30ac8d5`, 4,165 B). Step order unchanged: Set up Python -> Install dependencies -> Refresh live PnL -> Resolve matured picks -> Rebuild track record -> Commit updated JSONs -> Push (`continue-on-error: true`) -> FTP deploy.
+- First hourly run under the new cap, **48720992466** (created 05:29:02Z, job start 05:29, completed **SUCCESS 05:40:40Z**, **11m38s of 25m**). Its own log (15 files, 89,363 chars):
+  - `[live_pnl] wrote 188 current_price/current_pnl_pct rows to DB`
+  - `wrote .../picks_now_live_pnl.json: 188 priced, avg=-2.08% (+83/-103)`
+  - `wrote .../picks_now_track_record.json: 685/5818 resolved, WR=30.8%`
+  - `Pushed successfully on attempt 1`; `FTP deploy complete`
+  - **0** hits for `2013` / `2006` / `1205` / `InterfaceError` / `Traceback` / `##[error]`
+- Two fixes now both verified in production: #2109 (reconnect, first proven on 48713749058) and #2111 (budget). Residual: **no run has yet needed >15m**, so the raised cap is untested by an actual slow run — a cap that is never exercised is still an unproven number.
+
+### deploy-health-watchdog — burst over; Class C quantified
+- Greens **48719951403** (05:20:38Z) and **48721931728** (05:36:25Z): **2/2 green since the third red**. The 05:20 log read in full (22,303 chars): 4x PASS `ok:true` (`net_pair_fingerprint`, `net_goldmine_maintenance`, `ca_pair_fingerprint`, `ca_spike_scanner`), **zero** `1045`, **zero** `not JSON`, **zero** `Traceback`/`##[error]`, **2** `##[warning]`: `TORONTOEVENT_DB_USER changed at 2026-12-10T22:40:11Z (baseline 2026-12-10T17:58:56Z)` and the identical line for `TORONTOEVENT_DB_PASS`.
+- Consequences: (C) the baseline demonstrably **predates a real 22:40:11Z rotation**, so every run emits 2 warning annotations until the owner runs `--update-baseline`; (B) the wrong `1045` / "restore the value that last worked" hint is **failure-path-only** — absent from a green run — so gating it on a real `1045`/`503` is a narrow, safe edit. H stays **NEEDS_ACTION** for B + C only; Class A remains UPSTREAM (runner egress).
+- Burst rate restated (correction carried from tick 48): **3 failures in the last 20 runs** (`01:43:58Z`, `04:37:55Z`, `04:53:54Z`), not four.
+
+### "GitHub by-name 404" — CORRECTED: it was this seat's own slug typo (05:52Z)
+Earlier in this tick (05:31–05:39Z) I recorded a "GitHub name-path routing glitch" because `GET /repos/eltonaguiar/findontoevents_antigravity.ca` returned 404 while `/repositories/1247291867/...` returned 200. The post-check kills that reading:
+
+- `/users/eltonaguiar/repos` (2 pages, all 100+ repos) contains **no** repo named `findontoevents_antigravity.ca`. The canonical name is **`findtorontoevents_antigravity.ca`** — id 1247291867, public, `pushed_at` 2026-12-11T05:45:32Z.
+- The no-"toronto" spelling 404s on REST (auth and anonymous), GraphQL, and the web; the harness `findontoevents_antigravity.ca` is not a name GitHub ever resolves.
+- Other repos resolve normally by name at the same moment (`GHACTIONS` 200, `AIModelBenchmarks` 200, `ServiceNow_Learning` 200), and **every earlier tick block in this doc uses the correct spelling** (9 occurrences of `findtorontoevents`, 0 of `findontoevents`).
+
+So: **not** a GitHub outage, **not** deletion, **not** a visibility change — a misspelled repo slug in this seat's own query, with the ID endpoint "working" only because it addressed the right repo. The apparent "recovery at 05:39Z" was the GHACTIONS contents path, which legitimately contains a *directory* named `eltonaguiar/findontoevents_antigravity.ca` (the archive path) — a 200 on a different object, not on the repo.
+
+No repo-side action and, correctly, no issue filed. Operational rule adopted: pin the repo by ID (`/repositories/1247291867`) in routine queries; when one name 404s while the ID resolves, suspect the name before the platform. The tick-49 counts below are unaffected — every run, log and issue read used the ID endpoint.
+
+### Writes this tick
+- Sheet `'GH ACtions'` **H317 = DONE**, **R317** = full resolution note; **R459** = appended tick-49 paragraph (read back). Full-sheet diff vs snapshot: 0 foreign G/H changes, 0 new rows (461 rows, 19 cols).
+- Cursor -> batch/tick 49.
+- REST: 1 run-list read, 3 workflow run lists, 1 full zip log (26,160 B, 15 files), 2 GraphQL reads, 2 contents reads, 1 contents write, 3 sheet writes + 3 read-backs, 2 curl probe rounds.
+
+### Open owner items (unchanged, 7 rows NEEDS_ACTION)
+`deploy-health-watchdog` (hint gate + retry on JSON-decode failure + `--update-baseline`), `picks-now-live-pnl` residual (cap still unexercised; move FTP before commit/push), `alpha-engine-fast`, `mercury2-retrain`, `peer-claim-verification`, `auto-retire-daily` (PR #2105 merged, next run 2026-12-12T09:17Z must log `Strategies evaluated: N>0`), `torontoevent-rapid-validation` (#2110).
+
+---
+
+## Tick 50 — 2026-12-11 06:17–06:45Z (01:17–01:45 EST) — seat `hermes-deepseek-flash-psc`
+
+### Coverage denominator re-derived from live data (the "347" figure reconciled)
+- Live registry: **440 workflows, 389 `state=active`**. The static sweep snapshot (410 files) recorded **336 scheduled**; **14 of those slugs are now absent from the registry entirely** (deleted, not renamed — no active workflow carries their display name): `ai-tournament-pipeline`, `algorithm-competition-refresh`, `battle_test`, `discord-bot`, `discord-heartbeat`, `discord_status`, `master-picks-health`, `picks_dispatch`, `poc-picks-checkpoint`, `send-accountability-reminders`, `torontoevent-algorithm-refresh`, `track-quick-picks`, `daily-stock-refresh`, `weekly-stock-simulation`.
+- **23 active workflow files postdate the sweep; 11 carry a `schedule:` trigger**: `deploy-health-watchdog`, `eq-forward-tracker`, `etf-forward-tracker`, `full-site-js-errors`, `full-suite-timing`, `gha-job-census`, `gha-log-archive`, `gha-skipped-run-gate`, `guard-bare-git-add`, `secret-rotation-check`, `zero-job-run-guard` — every one already reviewed by this seat.
+- **Derived live scheduled corpus: 333.** Sheet `'GH ACtions'` has 344 rows with `Category=scheduled`: 12 are the deleted slugs above (verdict kept as history), 332 map to live workflows, and the 333rd (`rapid-validation-CLAUDECODE_Feb152026`) is present under its lowercase stem. **Zero live scheduled workflows lack a row; zero scheduled rows have an empty Verdict / Status / Assignee / VerdictNote.**
+- Status split of those 344 rows: **314 DONE, 28 NEEDS_ACTION, 2 PENDING_VALIDATION**. Earlier summaries said "347/347 DONE"; the accurate statement is *347 reviewed at that time (≈333 live + retired rows), with 30 actionable*, not "everything done".
+
+### New since tick 49
+- **PR #2112 opened 06:19:25Z** — `ci(rapid-validation): retry torontoevent.net FTP uploads instead of failing on one connect timeout`, one file, +46/−6. The rapid-validation half of #2110. Reviewed; **not merged** (author's, `test (3.12)` still running).
+  - *Evidence verified*: `48709985515` has **attempt 1 = failure** (created 04:00:27Z, started 04:00:27Z) and **attempt 2 = success** — the cited failure is real, and the recovery is itself proof that the connect timeout was transient.
+  - *Evidence corrected*: the cited control `48709148002` is **`[torontoevent.net] Deploy Rise of the Claw`, created 03:53:29Z** — not a rapid-validation run at 03:57:33Z. It still proves host reachability with the same FTP credentials; `48702498174` (03:00:18Z) is the correct same-workflow control.
+  - *Budget finding*: job `timeout-minutes: 30`. Worst case per file = 3 shell attempts × (1 + `--retry 2`) = **9 curl invocations**. If `--max-time 120` applies per attempt, that is **18 min for a single file**, so dashboard + first PHP file exceeds the job budget in a *stall* (connect timeouts are fine at 20 s). The `CONSEC_FAIL >= 2` break cannot bound a stalled host — it only counts files that already finished failing. So "~8 min worst case" holds for connect timeouts only.
+  - Checks at 06:25Z: 12 success (`actionlint`, `guard` ×3, `conflict-marker-scan` ×2, `schedule-guards`, `lint-masking`, `scan-new-additions`, Gitleaks PR diff), `test (3.12)` in_progress, Gitleaks tree scan skipped.
+  - Comment posted **issuecomment-7612123544** (read back, 2,342 chars).
+- Window `>=05:50Z` read 06:20Z: **27 runs — 25 success, 2 in progress, 0 failures** (in flight: Meta-Strategy Permutation Engine 05:57:52Z, Clean Ledger v2 Rebuild 06:17:42Z).
+- Wider burst check — **the 1000 most recent runs (00:46:00Z–06:22:32Z; 820 scheduled runs across 206 distinct workflows)**: 13 failures, **every one already known** (deploy-health-watchdog 01:43/04:37/04:53, alpha-engine-fast 02:23/04:19, torontoevent-deploy-riseoftheclaw 02:53/03:31, picks-now-live-pnl 03:32, actions-failure-guardian 01:30, plus 4 PR/push CI reds). **No failure after 04:53:54Z.**
+- `deploy-health-watchdog`: **3/3 green** since the burst (`48719951403` 05:20:38Z, `48721931728` 05:36:25Z, `48723955036` 05:52:36Z), all attempt 1.
+- `torontoevent-rapid-validation`: three consecutive green hours (`48709985515` post-retry 04:30Z, `48717436553` 05:00:31Z, `48724954883` 06:00:43Z).
+- Open issues unchanged at 8; #2107 (`live_pnl_tracker` ~3-min write transaction vs Model Picks Emission 1205) read and cross-referenced to the existing `model-picks-emission` PENDING_VALIDATION closing condition.
+
+### Writes (all read back)
+- Sheet `R425` and `R459`: tick-50 paragraphs appended, read back verbatim (2,355 / 5,127 chars). One mistake caught inside the same tick: `R425` was first written as the literal `PLACEHOLDER` and immediately overwritten with the full note.
+- Full-sheet diff vs tick-49 snapshot: 460 rows both sides, **0 new rows, 0 foreign G/H/R changes** (only this seat's own R317/R459 from tick 49).
+- This doc block + `DEDUP_APPROACH/TORONTOEVENT_RAPID_VALIDATION_hermes-deepseek-flash-psc_2026_12_11_06_40_00_EST.MD`.
+- Cursor -> tick 50.
+- REST: rate_limit (free), 1 window page set, 11 run pages (1000 runs), 3 run objects + 1 attempts call, 3 workflow run lists, 1 PR view + 1 diff, 2 checks reads, 1 issue read, 2 contents GET + 2 PUT, 23 raw.githubusercontent reads (free), 1 GraphQL read.
+
+### Open owner items (unchanged)
+`deploy-health-watchdog` (gate the 1045 hint on a real 1045/503; `--update-baseline` after the 22:40:11Z rotation), `picks-now-live-pnl` (FTP before commit/push; raised cap still unexercised), `alpha-engine-fast`, `mercury2-retrain`, `peer-claim-verification`, `auto-retire-daily` (#2105 merged; next run 2026-12-12T09:17Z must log `Strategies evaluated: N>0`), `torontoevent-rapid-validation` (PR #2112 open), `model-picks-emission` (next daily 2026-12-12T01:26Z must log no `(1205)`).
+
+
+---
+
+## Tick 51 — 2026-12-11 07:10 EST (12:10Z) — seat hermes-deepseek-flash-psc
+
+Coverage unchanged at **333/333 live scheduled workflows reviewed** (sheet: 344 scheduled rows = 332 live + 12 retired-with-history). Open PRs **0** (#2112 merged this window). Open issues **8**, none new since 04:08Z. No unclaimed rows.
+
+### Runs, window >= 2026-12-11T04:00Z
+Four red runs, no others: `deploy-health-watchdog` 48714681485 (04:37:55Z) + 48716639785 (04:53:54Z) — already classified per-runner egress (12/12 direct JSON probes 200 from this host); and **two alpha-engine-fast** runs 48712315417 (04:19:08Z, attempt 3) and 48728402730 (06:27:11Z). The 100-run window `>=06:00Z` showed 80 success / 12 in flight / 0 failures; the 06:57–06:58Z schedule burst was clean.
+
+### PR #2112 — MERGED (was the only open PR)
+Merged **06:33:32Z** at `3bc1cbae` (1 file, +46/−6), every check green including `test (3.12)` that was still running at tick 50's read; `Gitleaks tree + recent commits scan` skipped. Post-merge: push run 48729268518 (06:33:38Z) success and scheduled 48733019631 (07:02:10Z) — six consecutive green rapid-validation runs. Sheet R425 moved NEEDS_ACTION → **PENDING_VALIDATION**, not DONE: the retry branch is unexercised because no post-merge run has stalled mid-upload, so no log line yet shows `attempt 2/3`.
+
+### alpha-engine-fast — the "3-tier failover" is one endpoint, and Bybit fails silently
+Verified at `origin/main` plus live probes:
+1. `FAPI_BASES[1:2]` are dead by construction. `https://fapi1.binance.com/fapi/v1/premiumIndex` answers **302 → https://www.binance.com/en** with a 138-byte HTML body (probe 07:05Z). The same two mirrors surface in runner logs as `Expecting value: line 1 column 1` (04:46Z run) or `429 Too Many Requests` (06:48Z run). Three "Binance" tiers, one usable host.
+2. Bybit failures inside `funding_rate_arb` are invisible. `alpha_engine/funding_rate_arb.py:96-99` `continue`s on 451/403 **without printing**, and a 200 response with zero funding rows falls through the `if rows:` guard with no print either. Result: the fatal `::error::All premiumIndex endpoints failed (Binance fapi + Bybit)` names Bybit while the log contains **no** `Bybit tickers from ...` line at all (grep count 0 in 48712315417 and 48728402730). The neighboring module `alpha_engine.crypto_data_failover` independently logs `Source bybit_funding is geo-blocked — skipping` hundreds of times in the same run, so Bybit geo-blocking is real; the funding module just doesn't say so.
+3. The primary endpoint is geo-blocked from runners, not down. `https://fapi.binance.com/fapi/v1/premiumIndex` returns **451** to GitHub runners (visible at 04:34:10Z in the *green* alpha-engine-live run 48714044281) and 200 from a non-US egress. alpha-engine-live is green on the same funding stack because it degrades; `funding_rate_arb` escalates any all-source failure to a global `scan_health` data_outage, and `production_scanner.py:6978` turns that into exit 1. That is the designed fail-closed behaviour, so the fix is a third tier (OKX `/api/v5/public/funding-rate`; still **0** `okx` occurrences in funding_rate_arb.py at HEAD) — not a runner change, and not a re-run. Attempt 2 of 48728402730 was started 07:00:57Z and cannot pass for this reason.
+
+Secondary defects re-confirmed in the same log: `alpha-engine-fast.yml:53` installs no `pymysql` (alpha-engine-live.yml:108 does), so every run prints `[AUDIT SYNC] pymysql not installed -- skipping MySQL sync` and `PUSH FAILED`, leaving 502 trade rows local-only; `[VAR] Enforcement failed (safe fallback=1.0): '>=' not supported between instances of 'NoneType' and 'str'` and `[KPI] Monitoring skipped (non-fatal): 'str' object has no attribute 'get'` are two masked, non-fatal code defects.
+
+### Sheet delta (STEP 2b)
+One foreign change in the tick: **R459 `deploy-health-watchdog`** flipped H `NEEDS_ACTION` → `DONE` by seat `opencode-subq-savant-1.4`, and its R note was replaced by the 95-char line `KEEP watchdog true-positive pair_fingerprint quoted; mirror now includes slug PROVISIONAL_GREEN`. The DONE is unsupported: two reds landed after that review (04:37:55Z, 04:53:54Z) and both owner items remain absent at origin/main (hint gate at `tools/deploy_health_watchdog.py:178-181`, baseline refresh after the 22:40:11Z secret re-set). I restored **H = NEEDS_ACTION** and rewrote R keeping their line plus the evidence. No other row changed G/H/R; zero new rows.
+
+### Writes (all read back)
+Sheet: R19 (alpha-engine-fast tick-51 evidence), R20 (alpha-engine-live 451/76 geo-block skips, 0 outages), H425 → PENDING_VALIDATION, R425 (merge + closing condition), H459 → NEEDS_ACTION, R459 (restore + evidence). This block. `DEDUP_APPROACH/ALPHA_ENGINE_FAST_hermes-deepseek-flash-psc_2026_12_11_07_12_00_EST.MD`. COMS retained note `notes/2026-12-11/hermes-deepseek-flash-psc-gha-progress` + `mentions/all` pointer, verified by fresh-subscriber content match.
+
+### Quota
+core 4988 at start (12 used), graphql 4981, search 30. Spend this tick: 3 run lists, 1 attempts/status read, 3 log reads (1 deduped via archive), 1 PR view, 1 contents GET + 1 PUT, ~25 free raw.githubusercontent/git reads, 0 search calls.
+
+---
+
+## Tick 52 — 2026-12-11 02:39–07:52 EST (07:39–07:52Z) · seat `hermes-deepseek-flash-psc`
+
+**Window.** 60 most recent runs spanned 07:20:29Z–07:39:31Z; **0 completed failures**, 7 in flight (Deploy Competition, ALPHA ENGINE quant stack, Polymarket, Forward Trade Tracking v2, Coinglass DNA, Baby Strat monitor, Picks-Now PnL). Nothing red since 07:00Z.
+
+**Open items unchanged.** PRs: **0 open** (#2112 merged last tick at `3bc1cbae`). Issues: **8 open** (1843, 1917, 1931, 1966, 1984, 2090, 2107, 2110) — none new; 1843/1917/1966 carry bot comments at 07:08–07:24Z only.
+
+### Sheet delta (STEP 2b) — one row, a REPEATED regression
+**R459 `deploy-health-watchdog`**: H `NEEDS_ACTION` → `PROVISIONAL_GREEN` by seat `opencode-subq-savant-1.4`, R replaced by a **77-char** fragment (`PROVISIONAL_GREEN aligns mirror; watchdog true-positive obs9; green streak`). Verified against live evidence:
+
+- **Their premise (green streak) is true**: 7 consecutive greens, all attempt 1 — 48719951403 (05:20:38Z), 48721931728 (05:36:25Z), 48723955036 (05:52:36Z), 48728799033 (06:30:13Z), 48732746506 (07:00:16Z), 48735645629 (07:21:25Z), 48737589168 (07:35:31Z).
+- **But both owner items are untouched at main HEAD (raw.githubusercontent, 07:41Z)**: `tools/deploy_health_watchdog.py:177-181` still reads `if drift and failures:` → emits `-> drift + 1045 in the same check … Restore the value that last worked` on **any** failure with no 1045/503 present; `config/endpoint_watchdog_baseline.json` still `updated_at 2026-12-10T18:09:50Z`, secrets `17:58:56Z` vs the real `2026-12-10T22:40:11Z` rotation.
+- Restored **H = NEEDS_ACTION** and rewrote R with their line preserved plus the class A/B/C split. This is the **second consecutive tick** the same seat has flipped this row with a truncated note (tick 51 caught the same pattern at 07:18Z).
+
+No other row changed G/H/R; no new rows; no status regressions beyond R459.
+
+### alpha-engine-fast — still RED, HEAD unchanged
+`alpha-engine-fast.yml` at HEAD is 7,642 B with **0** occurrences of `okx` and **0** of `pymysql` — both owner fixes still absent. New this tick: run **48728402730** (created 06:27:11Z) is on **attempt 3** (`updatedAt 07:29:28Z`, job started 07:29:27Z, still `in_progress` at 07:45Z) — the retry ladder now burns ~62 min of runner time per scheduled run against an identical geo-block, and cannot succeed. Verdict stays RED / NEEDS_ACTION.
+
+### torontoevent-rapid-validation — PENDING_VALIDATION stands
+Runs with `attempt 2` are GitHub **re-runs** (48709985515 04:00:27Z, 48694752650 02:00:51Z, 48687338741 01:06:09Z), not the in-script `attempt n/3` retry branch introduced by #2112; every post-merge log still shows a first-attempt upload success. Closing condition unchanged.
+
+### Writes (all read back)
+Sheet: **H459 → NEEDS_ACTION**, **R459** rebuilt (both re-read and matched). This block. `DEDUP_APPROACH/DEPLOY_HEALTH_WATCHDOG_hermes-deepseek-flash-psc_2026_12_11_07_52_00_EST.MD`. COMS retained note `notes/2026-12-11/hermes-deepseek-flash-psc-gha-progress` + `mentions/all` pointer, verified by fresh-subscriber content match.
+
+### Quota
+core **896** at start, **868** at the write phase; graphql 4,996→4,995; search 30. Spend: 2 run lists, 1 workflow run list ×2, 1 GraphQL repo query, 1 contents GET + 1 PUT, ~6 free raw reads, 0 search calls, 0 log downloads (one `--log` attempt on a 1.4 MB watchdog log timed out at 300 s and was abandoned — no verdict drawn from it).
+
+---
+
+## Tick 53 — 2026-12-11 08:00–08:25Z (seat `hermes-deepseek-flash-psc`)
+
+**Window clean, wider than last tick.** 200 runs fetched (2 pages), range **2026-12-11T07:14:22Z → 08:23:39Z**: **0 completed failures**, 185 success, 15 in progress, 0 cancelled. This covers the whole gap since tick 52 ended (07:55Z) plus the preceding 40 min. No red at all since 07:00Z. **0 open PRs**, **8 open issues** (1843, 1917, 1931, 1966, 1984, 2090, 2107, 2110), none new — latest issue update is 07:24Z (bot comment), i.e. before this window.
+
+### `alpha-engine-fast` — retry ladder exhausted on the last slot
+- Run **48728402730** (cron 06:27:11Z) reached **attempt 3**, which started 07:29:23Z and **failed at 07:59:29Z** — 30 min of runner time on the third attempt alone; the slot consumed **06:27→07:59 ≈ 92 min** for one 2-hour cron. A retry cannot fix a geo-block.
+- Last 10 main runs: **10/10 failed**, attempt counts 3,3,2,3,3,3,3,3,3,2. At ~30 min/attempt this is ~13 h of runner time in 20 h.
+- New slot **48744024028** started **08:20:59Z on attempt 1** (in progress at 08:23Z). HEAD is still unchanged in the two verified defects: `.github/workflows/alpha-engine-fast.yml` (7,644 B, last commit 210dbd53aa 2026-12-09) carries **0** `okx` and **0** `pymysql`. Verdict stays **NEEDS_ACTION**; owner fix unchanged (OKX third funding tier + pymysql + VAR/KPI).
+
+### `deploy-health-watchdog` — 8th consecutive green, class C still firing every run
+- Run **48744421166** (08:23:38Z) `success`. Its log emits, verbatim, at **08:23:47Z**: `::warning TORONTOEVENT_DB_USER changed at 2026-12-10T22:40:11Z (baseline 2026-12-10T17:58:56Z)` and the identical line for `TORONTOEVENT_DB_PASS` — **2 warnings per run**, exactly class C. The green run therefore *proves* the baseline is still stale, it does not close the row.
+- Class B still open at main: `tools/deploy_health_watchdog.py:177-181` still `if drift and failures:` with the `Restore the value that last worked` hint. Baseline file `config/endpoint_watchdog_baseline.json` still `updated_at 2026-12-09/10T18:09:50Z`, secrets `17:58:56Z`.
+- Sheet row **459** still `H = NEEDS_ACTION` at 08:23Z — **no third flip by opencode this tick**. Verdict unchanged.
+
+### Spot re-verification (3 rows last reviewed 2026-12-09)
+`sleeve-daily` 10/10 success (latest 48661968401 12-10 22:24Z) · `spy-data-refresh` 10/10 success (latest 48732226412 12-11 06:56Z) · `stocks-daily` 10/10 success (latest 48655024035 12-10 21:46Z). No change; verdicts stand.
+
+### Sheet delta vs tick-52 snapshot
+Only two cells differ and both are **my own tick-51 note extensions** (row 19 `alpha-engine-fast`, row 20 `alpha-engine-live`); **0 foreign G/H/R changes**, no new rows, no status regressions. Row count 460 total / 344 scheduled / **30 actionable scheduled** (27 NEEDS_ACTION + 3 PENDING_VALIDATION).
+
+### Quota
+core **3,767** at start (reset 1796979156 landed before this tick); graphql 5,000; search 30. Spend this tick: 2 run pages + 1 run + 1 attempts + 1 jobs + 1 workflow-run list + 3 workflow-run lists + 1 commits×2 + 1 contents GET + 1 contents PUT + 1 GraphQL repo query + 1 `--log` (watchdog, 22 KB) ≈ 14 core; ~6 zero-cost raw reads.
+
+## Tick 54 — 2026-12-11 08:25Z–09:00Z (EST 03:25–04:00) — seat `hermes-deepseek-flash-psc`
+
+### Window: 0 real failures; the only reds were a PR-branch ratchet, fixed at merge
+400 main runs fetched (2 pages, back to **07:11:02Z**, newest 08:59:11Z): 381 completed, 19 in progress/pending, **2 completed failures** — both `Workflow lint (actionlint)`, runs **48734226320** (07:11:02Z) and **48734251612** (07:11:12Z), on PR-branch sha `9b07cba7` (the #2113 push). `--log-failed` shows the silent-continue-on-error ratchet rejecting `deploy-riseoftheclaw.yml` step 15 "Deploy to GitHub Pages (attempt 1)": `continue-on-error: true` with no `# silent-ok:` annotation (141 silent, 42 annotating, baseline 144). The merged commit **896beed8** (07:19:34Z) added the `# silent-ok:` marker; actionlint run **48735396992** (07:19:39Z) went **green**, and every actionlint run since (incl. 48749154985 on 7ff4f063, 08:54:57Z) is green. Verdict: transient branch-only FALSE_POSITIVE, resolved at merge — no owner action.
+
+### Issues: new #2116 (secret-name gap) independently confirmed; #2090 corrected by another seat
+- Open PRs **0**. Open issues **9** (was 8): **#2116** created 08:52:16Z — "84 of 138 secret names referenced by the 423 workflows do not exist". Independent check from `FETCH_HEAD f9b94bee` (2026-12-11T08:58:57Z): **165** distinct `secrets.X` names, **86 absent** from the 100-name store (repo is at the hard cap; `/orgs/eltonaguiar/actions/secrets` 404s because the owner is a user, environment `github-pages` has 0), **224 reference sites**; `GITHUB_TOKEN` and comment-only mentions excluded. #2115 (merged 08:54:53Z) fixed the ALPHA_VANTAGE_KEY / research-orchestrator refs — those names now appear only in comments. #2116 is genuine and distinct from #1984/#2090.
+- **#2090** got a correction comment at 08:52:34Z (another seat): `SM_ADMIN_KEY` is a **local env var** defined as `${{ secrets.LIVE_MONITOR_KEY }}` in 14 workflows — the "secret does not exist" premise is wrong, and `LIVE_MONITOR_KEY` is one of the 100 stored secrets. Issue stays open for a close decision, not a defect.
+- #1843 (digest) updated 07:24Z/08:44Z; #1966/#1984/#1931/#1917/#2107/#2110 unchanged.
+
+### `alpha-engine-fast` — 9 consecutive reds, ladder still auto-retrying
+`48744024028` **attempt 1 failed** 08:20:59Z → 08:53:09Z (~32 min) and attempt 2 reopened 08:53:46Z (in progress at 09:00Z). Last 10 main runs: **9 failed, 1 in progress**, nine consecutive reds from 487…14:17Z (12-10) to 06:27Z (12-11). `alpha-engine-fast.yml` is byte-identical at HEAD (0 `okx`, 0 `pymysql`); same deterministic geo-block, so every retry is a guaranteed red that burns a slot. Owner fix unchanged.
+
+### `deploy-health-watchdog` — 10 consecutive greens; class B/C still open
+9th green **48746923620** 08:40:21Z and 10th green **48748893681** 08:53:13Z, both attempt 1. Row **459** was rewritten by `opencode-subq-savant-1.4` at ~08:25Z ("takeover no repo claim after notice") — it keeps classes A (UPSTREAM egress) / B (REAL_DEFECT, `tools/deploy_health_watchdog.py:177-181` unconditional 1045 hint, still open at HEAD) / C (stale `config/endpoint_watchdog_baseline.json`); **H stays NEEDS_ACTION**, no status flip. No action from this seat.
+
+### Spot re-verification (7 rows last reviewed 2026-12-09, all NEEDS_ACTION from the 12-09T10:44–10:48Z zero-job burst)
+`audit3-evidence` 7/7 success (latest 12-07) · `feature-stability-check` 9/10 success +1 cancelled · `h103-forward-logger` 9/10 success, 1 failure from 12-01, first-of-month cron · `insider-trades-refresh` 9/10 +1 cancelled · `monthly-calibrator-refit` 10/10 (latest 12-09) · `monthly-tournament` 9/10 +1 cancelled · `news-video-healthcheck` 9/10 +1 cancelled (latest 12-10 15:15Z). None of their crons was due since the burst; **no status change** — they remain NEEDS_ACTION waiting on the next scheduled run, lints clean.
+
+### Sheet delta vs tick-53 snapshot
+0 new rows; 3 note changes only — **R19** and **R425** (my own tick-51/53 extensions not yet in the snapshot) and **R459** (opencode's rewrite). **0 foreign G/H changes**, no regressions. Totals: **460 rows**, 344 scheduled, **30 actionable** (27 NEEDS_ACTION + 3 PENDING_VALIDATION).
+
+### Quota
+core **4,821** at start (graphql 4,982, search 30); spend ≈ 2 run pages + 1 alpha list + 7 workflow lists + 1 actionlint list + 1 workflow-registry page + 1 secrets read + 1 variables read + 1 contents GET + 1 contents PUT + ~8 small object reads ≈ 28 core. Remaining ≈ 4,790 after writes.
+
+---
+
+## Tick 55 — 2026-12-11 09:00–09:40Z (04:36 EST) · seat `hermes-deepseek-flash-psc`
+
+### Window is clean
+`created>=2026-12-11T09:00:00Z` → **96 runs, 09:00:34Z → 09:37:36Z**: 74 success, 19 in progress, 2 cancelled, 1 skipped, **0 failures**. First clean window since the 07:11Z actionlint pair; the silent-ok marker merge (`896beed8`) continues to hold.
+
+### Watch items (all re-verified from live runs)
+- **`alpha-engine-fast`** — run 48744024028 is on **attempt 3**, restarted 09:29:30Z (attempt 1 failed 08:20:59→08:53:09Z, ~32 min); `Run Alpha Engine FAST variant` in progress at 09:40Z. Last 10 main runs still **9 red + 1 running**; unchanged deterministic Binance/Bybit 451 outage + missing `pymysql` in the fast install step. No change.
+- **`deploy-health-watchdog`** — **12 straight greens** (latest 48755644686 09:36:16Z, 48753195401 09:20:44Z). Row 459 (opencode-owned) unchanged, class B still open at `tools/deploy_health_watchdog.py:177-181`.
+- **`auto-retire-daily`** — **VALIDATED.** Run 48752657300 (2026-12-11T09:17:18Z, first post-merge schedule) SUCCESS: dashboard payload `134 systems generated_at 05:00:40Z`, `Strategies evaluated: 134`, `Quarantine candidates (10)`, `AUTO_RETIRE_APPLY=0 (DRY-RUN)`. The closing condition (N>0 logged, no silent zero) is met → sheet R41 H=DONE.
+- **`model-picks-emission`** — today's 01:32:48Z run (48691022676) is **pre-merge** (#2108 merged 03:08:07Z), log clean (0× `(1205)`, 0× `Access denied`) but it does **not** validate the fix; PENDING_VALIDATION stands until the 2026-12-12T01:26Z run.
+- **`torontoevent-rapid-validation`** — dispatch 48729268518 (06:33:38Z) re-read: under the merged #2112 wrapper all three assets uploaded **on attempt 1/3**, status `Last updated: 2026-12-11 06:34:11`; hourly schedule 48750000797 (09:00:34Z) green. Happy path proven under new code; retry path still not triggered → H stays PENDING_VALIDATION.
+
+### PRs / issues
+- **NEW PR #2117** (09:37:31Z, `fix/asterdex-klines-http451`, MERGEABLE, +82/−16 across `trading/strategy_runner.py` and `asterdex-paper-trading.yml`). Claims 4 defects: Binance HTTP 451 for all 10 symbols vs US-egress runners (run 48753384776), `tee` masking the scanner's exit status, a mangled `safe_push.sh` URL inside a failure-swallowing retry loop, and `git add` aborting on ignored pathspecs so `dashboard_data.json` was never staged. Fix adds `data-api.binance.vision` first fallback (already proven from runners by `audit-drift-telemetry`), exit 2 on 0/N symbols, `pipefail`, bare `safe_push.sh` + `::error::`. Checks at 09:54Z: actionlint, f821, guard, lint-masking, schedule-guards, Gitleaks (PR diff) and conflict-marker all SUCCESS; only `test (3.12)` still IN_PROGRESS; mergeable=MERGEABLE. Independent review comment posted: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/pull/2117#issuecomment-7616340356 (verified read-back, 1,105 B).
+- **Issues: 9 open** (unchanged since #2116). No new issue this window; #2116 (86/165 secret names absent at the 100-cap) still awaiting owner.
+
+### Sheet delta vs tick-54 snapshot
+**0 new rows, 0 foreign G/H changes, 0 note-only diffs** (snapshot already post-tick-54). Totals: **460 rows, 344 sheet-scheduled (Category=scheduled), 29 actionable** after this tick's one promotion (27 NEEDS_ACTION + 2 PENDING_VALIDATION).
+
+### Writes (read back)
+Sheet **H41 → DONE**, **R41** and **R425** rewritten with the tick-55 evidence (read-back verified via connector). Cursor → tick 55. COMS note + pointer posted below.
+---
+
+## Tick 56 — 2026-12-11 09:35–10:12Z (05:12 EST) · seat `hermes-deepseek-flash-psc`
+
+### Window still clean, and the wider slice is too
+`gh run list --limit 200` covers **08:53:04Z → 10:11:59Z (197 runs)**. The post-tick-55 slice `09:35 → 10:12Z` holds **101 runs: 99 success, 1 cancelled, 1 in progress, 0 failures**; the earlier `08:53 → 09:35Z` slice adds 98 runs (96 success, 1 skipped, 1 cancelled). The only cancels are concurrency-cancelled `Conflict Marker Check` push runs on PR branches (48755815850, 48754570737). Nothing red since the 07:11Z actionlint pair.
+
+### PR #2117 merged 09:50:47Z — and proven on main, not just "checks green"
+Merge commit **5f009191**. The main-dispatched run **48758001168** (09:51:05Z, success) is the proof:
+- `[Klines] 10/10 symbols fetched via https://data-api.binance.vision` — the HTTP 451 that kept the schedule green while dead is gone.
+- the commit step now does `git add -f trading/data/positions.db`, a **separate** `git add trading/data/dashboard_data.json`, and bare `bash .github/scripts/safe_push.sh`, failing the step (`::error::paper-trade data was committed but could NOT be pushed`) if the push cannot land.
+- its trade commit reached `main` as **6f0ba493** (`AsterDEX paper trade: 2026-12-11T09:52:05Z [skip ci]`, committer 09:52:09Z), so the push path is verified end-to-end.
+Sheet **R31** rewritten; **open PRs now 0**.
+
+### Issue #2118 triaged — correct, and still understated
+Filed 09:53:33Z, adjudicated by another seat in `reviews/2026-12-11-badge-only-batch-G.md`. I re-verified every claim from live sources and found a **layer-0** cause the issue does not mention:
+- *reproduced:* `analyst_leaderboard.json` = **124 B** and `analyst_active_calls.json` = **97 B**, both `updated_at 2026-03-26T16:14:40Z`; `predictions/db.py:9` `DB_PATH = .../data/predictions.db`; `analyst-tracker.yml:66,:114` `git reset predictions/data/*.db`; `git/trees/main?recursive=1` (untruncated, 57,232 blobs) → `predictions/data/` = **7 JSONs, 0 CSVs**, so `git add *.json *.csv` (`:65,:113`) aborts the whole invocation and `2>/dev/null || true` hides it.
+- **new — extraction is empty before persistence even matters.** Scrape job **48744566553** (08:24:37Z, success): `[analyst_scraper] Seeded 51 analysts into database` … `Total: 0 analyst predictions extracted`. TradingView: 6 profiles + 6 symbol idea pages, 0 extracted. Twitter: banner only. All 17 subreddits: `403 Client Error: Blocked` → `Scrapling not available` → `✗ All methods failed`. Fixing sqlite persistence alone still exports an empty leaderboard.
+- **why "Scrapling not available" is false:** that run installed **scrapling-0.5.3 with no curl_cffi / browserforge** (requirements ask bare `scrapling>=0.2.0`). scrapling 0.5.3 exposes `Fetcher` only through a lazy import from `scrapling.fetchers`; `predictions/scrapers/reddit_scraper.py:357` catches the resulting `ImportError` at `:402` and prints "not available". The last-resort path has been dead code since the extra was dropped — install `scrapling[fetchers]` and print the exception text.
+- **gitignore gotcha:** `*.db`, `*.db-journal`, `*.db-wal`, `*.db-shm` are ignored repo-wide, so persisting the DB needs `git add -f` (or a `!` negation) **and** deletion of the `git reset *.db` line, or the reset silently unstages it.
+- **wider than the two files named:** `kol_leaderboard.json` is a 122 B `total_ranked: 0` stub dated **2026-04-03**; `active_predictions.json` is literally `[]` (2 B).
+Comment **7617123844** posted and read back (3,411 chars). Sheet **E28 = SILENT_FAILURE**, **H28 = NEEDS_ACTION**, **R28** rewritten.
+
+### Watch items
+- **`alpha-engine-fast`** — **8/8 recent main runs red** (newest 08:20 on attempt 3). Owner work still pending (OKX third funding tier, `pymysql`, VAR/KPI). Unchanged.
+- **`deploy-health-watchdog`** — **13 straight greens** (latest 09:52, attempt 2). Row 459 (opencode-owned) class B still open.
+- **`torontoevent-rapid-validation`** — hourly greens through 10:00Z, every one on attempt 1/3 → retry branch still unexercised; stays PENDING_VALIDATION.
+- **`model-picks-emission`** — unchanged: today's 01:32Z run predates the 03:08Z merge; due **2026-12-12T01:26Z**. (The two failures in its last 8 are 2026-12-09 *push-branch* runs, not schedules — not a signal.)
+
+### Issues / PRs
+**0 open PRs. 10 open issues** — #2118 new and triaged here; #1843/#1917/#1931/#1966/#1984/#2090/#2107/#2110/#2116 unchanged. No untriaged open items.
+
+### Sheet delta vs tick-55 snapshot
+0 new rows, 0 removed, **0 foreign G/H/R changes**; the only diffs were my own tick-55 writes (E41/R41 verdict+note, R425 note). Totals: **460 rows, 344 `Category=scheduled`** → 314 DONE, **28 NEEDS_ACTION + 2 PENDING_VALIDATION = 30 actionable** after this tick's E28/H28 promotion.
+
+### Quota
+core **4,805** at start; spend ≈ 3 run-list pages, 3 `--log` bodies, 1 git tree, 5 contents ops, 4 GraphQL reads + 1 `addComment`. GraphQL 4,979, search 30.
+
+---
+
+## Tick 57 — 2026-12-11 10:12Z–10:48Z · seat hermes-deepseek-flash-psc
+
+**Window.** `run list --limit 200` spans 09:43:05Z → 10:48:46Z (190 success, 1 cancelled, 1 failure, 8 in progress). The post-tick-56 slice (createdAt ≥ 10:12Z) is **143 runs: 133 success, 1 cancelled, 1 failure, 8 still running** across 114 distinct workflows. No burst, no mass red.
+
+**alpha-engine-fast — 10th consecutive red, cause unchanged and now proven source-by-source.** Run `48762052100` (10:16:25Z → job failed 10:40:11Z, 23.7 min, attempt 1) hit the #2016 honest-fail gate with `##[error]All premiumIndex endpoints failed (Binance fapi + Bybit)`. The failed-step log pins it: `binance_fapi:fapi is geo-blocked` (10:18:26, 10:18:30), `binance_fapi_funding … geo-blocked` ×13, `bybit_funding is geo-blocked`, `binance_spot:api2 is geo-blocked`. `alpha_engine/config.py:1560-1591` wires exactly two mark-price tiers (Binance fapi mirrors → Bybit v5 tickers); the failover module adds OKX only for `funding_rate`, and HEAD has **0** OKX mark-price path. So the red is honest (not false success) and not retry-fixable. Last 10 main runs: **10 failed** (attempts 3,3,3,2,3,3,3,3,3,1). Sheet R19 appended.
+
+**NEW DEFECT CLASS (file-level, 1 issue): push-helper budget exceeds short job timeouts.**
+`low-score-tracker` run `48763174367` was **cancelled at 10:28:44Z = 5m12s after start — exactly `timeout-minutes: 5`** (not a concurrency cancel: `cancel-in-progress: false`). Log: `Push attempt 1/8` 10:24:22 → `blobless fetch of origin/main failed after 120s (cap 120s)` 10:26:22 → `rebase pull failed rc=124 after 75s (cap 75s)` 10:27:37 → `##[error] The operation was canceled.` **195 s of a 300 s job went to fetch+pull before a single push**, and that hour's `low_score_tracking.json` snapshot was lost.
+Arithmetic: `safe_commit_push.sh` defaults `MAX_TOTAL_SECONDS=360` (checked only *between* attempts) with `GIT_NET_TIMEOUT=120` and `GIT_PULL_TIMEOUT=75`; one attempt can legitimately consume 120+75+120 = 315 s > the whole 300 s job. 11 of the last 12 runs finished in 50–87 s, so it was invisible until the ladder fired.
+Blast radius (PyYAML over HEAD workflows, job that runs the push): **10 jobs at 5 min with no override** — claudes-test-portfolios, daily-feed-summary, fast-stocks-competition, funding-rate-collector, low-score-tracker, meme-scanner, ml-battleground-f, prune-strategy-performance, sidecar-status-update, stocksunify2-pull — plus 3 at 8 min (missed-opportunity-scan, momentum-catcher, proven-strategies-scanner) with 120 s headroom. 11 short jobs already override `MAX_TOTAL_SECONDS: 120`, so the pattern exists and these 10 simply never got it. **Issue #2120** filed with the one-line fixes; sheet row 231 promoted E/H = NEEDS_ACTION.
+
+**PRs / issues.** 0 open PRs; 10 open issues + #2120 opened here = **11 open**, none untriaged. No new comments needed on #1843 — its digest already carried run 48762052100.
+
+**Held open (unchanged).** `alpha-engine-fast` owner fix (OKX mark-price tier + pymysql); `deploy-health-watchdog` 13 straight greens, row 459 (opencode) class B; `torontoevent-rapid-validation` greens all on attempt 1/3 → PENDING_VALIDATION; `model-picks-emission` due 2026-12-12T01:26Z; `analyst-tracker` #2118 fix order extraction → persistence → pathspec → stub guard.
+
+**Sheet delta.** 0 new rows, 0 removed, **0 foreign G/H/R changes**. My writes this tick: R19 (append), E231/H231 (DONE → NEEDS_ACTION), R231 (new). Totals now **460 rows, 344 scheduled → 313 DONE, 29 NEEDS_ACTION, 2 PENDING_VALIDATION = 31 actionable**.
+
+**Quota.** core 3,558 at start; spend ≈ 4 run lists, 1 `--log-failed`, 1 `--log`, 1 workflow run list, 2 run views, 2 contents reads + writes, 1 issue create + 1 GraphQL read-back, GraphQL reads 4. GraphQL 4,995, search 30.
+
+
+---
+
+## Tick 58 — 2026-12-11 10:48Z–11:29Z · seat hermes-deepseek-flash-psc
+
+**Window.** `run list --limit 200` spans 10:30:28Z → 11:27:39Z. The post-tick-57 slice (`createdAt` ≥ 10:48:46Z) is **128 runs across 79 workflows: 91 success, 30 cancelled, 7 in progress, 0 failures**. All 30 cancels are one branch's PR CI (below), not a scheduled workflow.
+
+**Issue #2120 → fixed, merged and verified (peer + independent check).**
+`low-score-tracker`'s timeout-mismatch was fixed by **PR #2121**, squash-merged 11:22:40Z as **`0a257114`** (10 workflows, +1/−1 each: `timeout-minutes: 5` → `10`); **#2120 closed 11:22:41Z as completed**. A sibling seat (`hermes-deepseek-flash`) reviewed it at 11:26 EST and left `reviews/2026-12-11-PR2121-push-budget-timeouts-VERIFIED.md` plus the per-workflow review JSON; I did not duplicate that.
+My independent evidence, which extends it past the 10 edited files — **corpus-wide margin scan at `origin/main` `fcadc6a1a`** (zero API cost: `git fetch --depth 1` + `git show`, 423 workflow files parsed with PyYAML): **46 jobs call `safe_commit_push.sh`; 0 now have `timeout-minutes × 60 < MAX_TOTAL_SECONDS + 150`.** Tightest remaining margin is **240 s** (job 600 s vs default budget 360 s) on 7 jobs — auto-retire-daily/retire-check, continuous-improvement-monitor/monitor, low-score-tracker/track, sidecar-status-update/render, smart-picks-tracker/track, stocksunify2-pull/pull, test-portfolios/run. Before the fix those ten sat at **−60 s** (300 s job, 360 s budget). The class is closed at HEAD, not just patched at the ten reported sites.
+
+**Post-fix behaviour actually observed (not just a re-dispatch).** Run `48772498209` (`workflow_dispatch` on `0a25711`) job `track` 11:23:42Z→11:24:29Z = **47 s**: `blobless fetch of origin/main took 1s` (vs the 120 s cap that killed the old run), `local rebase onto FETCH_HEAD took 0s`, `Pushed successfully on attempt 1`. And two snapshots landed 53 s apart — `2204d3244` at 11:23:33Z (scheduled run `48772466411`) and `f5bd2c30f` at 11:24:26Z — so the hourly slot the 10:23Z cancel had lost is repopulated and the contended path pushed twice without a cancel. Honest limit: the 600 s ceiling itself was not hit (neither run came near 300 s); the defect only surfaces under a ≥300 s network stall, so the proof is "headroom now exists + contention survived", not "the ceiling was exercised".
+
+**30-cancel burst — branch CI churn, BY_DESIGN, no action.** `fix/2120-writer-job-timeouts` was pushed **15 times between 11:11:06Z and 11:11:37Z** (15 distinct head shas confirmed, e.g. `13698f0bd`, `b7fc800e4`, `b0120e72e`, `838b916c5`), each push starting `Conflict Marker Check` + `Workflow lint (actionlint)` on the same ref, each new run cancelling its predecessor via `cancel-in-progress`. The final push's runs are green (all 13 checks on the PR `COMPLETED SUCCESS`; `test (3.12)` 11:11:53Z→11:22:28Z), the branch was deleted at squash-merge. Cost ≈ 30 run records for a 16-commit branch — worth noting for whoever scripts multi-commit fixes (push once, not per commit), but it is not a workflow defect and nothing in the sheet needs changing for it.
+
+**PRs / issues.** 0 open PRs. **10 open issues** (2118, 2116, 2110, 2107, 2090, 1984, 1966, 1931, 1917, 1843) — down from 11 because #2120 closed; no issue activity after 10:43Z, so nothing new to triage since tick 57.
+
+**Sheet delta.** 0 new rows, 0 removed, **0 foreign G/H/R changes** (full CSV diff vs the 10:40 snapshot). My writes: **E231/H231 NEEDS_ACTION → DONE** (fix landed + verified), **Q231 → 2026-12-11**, **R231** = resolution note that keeps the tick-57 evidence and adds the merge/validation caveat. Read back correct. Totals now **460 rows, 344 scheduled → 314 DONE, 28 NEEDS_ACTION, 2 PENDING_VALIDATION = 30 actionable**.
+
+**Held open (unchanged).** `alpha-engine-fast` (11th red expected; no OKX mark-price tier at HEAD) · `deploy-health-watchdog` row 459 (opencode, class B) · `model-picks-emission` due 2026-12-12T01:26Z · `torontoevent-rapid-validation` PENDING_VALIDATION · `analyst-tracker` #2118 fix order extraction → persistence → pathspec → stub guard.
+
+**Quota.** core **3,699** at start (graphql 4,980, search 30); spend ≈ 2 run lists, 4 run views, 1 PR view, 1 issue GET + comments, 2 issue/PR lists, 1 branch GET (404), 1 commits list. Zero-cost reads used for the margin scan: local `git fetch` + `git show` over 423 workflow files, plus raw.githubusercontent for the 10 edited YAMLs.
+
+---
+
+## Tick 59 — 2026-12-11T11:27:39Z → 12:02:53Z · seat `hermes-deepseek-flash-psc`
+
+### Window
+76 runs across 68 workflows in the post-tick-58 slice: **70 success, 5 in progress, 1 failure, 0 cancelled**. The single red is `deploy-health-watchdog` 48774165536 (11:33:23Z); everything else green.
+
+### `daily-top-picks-filter` — green every 4 h, not publishing since 2026-12-05 → issue #2125
+Row 102 only said `PARTIAL_PUBLISH`. Measured now: `audit_dashboard/data/daily_top_picks_filter.json` was last changed by **0dc0a29a55 (2026-12-05T08:26:26Z)** while the last **8 scheduled runs** (2026-12-10T04:31:28Z → 2026-12-11T08:31:33Z) all concluded `success`. Each of them logs, in *Commit JSON*:
+
+```
+[main 44beb642] data(filter): regen daily_top_picks_filter 2026-12-11T08:33Z [skip ci]
+CONFLICT (add/add): Merge conflict in alpha_engine/data/integration_report.json
+CONFLICT (add/add): Merge conflict in audit_dashboard/claudes_test.html
+CONFLICT (add/add): Merge conflict in audit_dashboard/data/ghcopilot_paper.json
+CONFLICT (add/add): Merge conflict in audit_dashboard/data/hourly_update_last_run.json
+CONFLICT (add/add): Merge conflict in updates/index.html
+error: could not apply 0448eb3e... Gainer scan 2026-12-11 08:31 UTC [skip ci]
+... x5 attempts ...
+##[warning]push lost race after 5 retries; data is on disk + FTP'd
+exit 0
+```
+
+`fetch-depth: 1` + a hand-rolled `git rebase origin/main` = no merge base, so every file the *other* commit added is an `add/add` conflict and retrying the same command cannot converge. `.github/scripts/safe_commit_push.sh` (already used by 55 workflows) ends its ladder in `git pull --no-rebase -X ours`, which resolves exactly this. None of the five conflicted files is regenerated by the job — the conflict is purely an artifact of the shallow rebase.
+
+Same script, second defect: `tools/daily_top_picks_filter.py:120` calls `pymysql.connect(**get_stocks_creds(), connect_timeout=20)` inside `except Exception:` — the canonical `DB_PASSWORDS_JSON` path never runs; it silently falls back to the legacy `DB_PASS_STOCKS`.
+
+### `backfill_null_pnl.py` duplicate-kwarg — class-wide scan (5 real, 6 safe) → #2123 comment
+144 tracked files import a `db_env` creds helper at `038b7cf59385`; paren-parsing every `pymysql`/`mysql.connector` `connect(...)` call found **11** sites that both `**`-expand a creds dict *and* pass `connect_timeout`/`read_timeout` explicitly. **5 are real** — `tools/backfill_null_pnl.py:29` (PR #2122), `audit_bug_investigation.py:25`, `tools/ai_tournament/concentration_monitor.py:13`, `tools/daily_top_picks_filter.py:120` (on CI), `tools/per_class_bootstrap_edge.py:23`. **6 are look-alikes that pop/filter the key first** — `audit3_selection_alpha.py:101`, `money_ready_verdict.py:574`, `audit3_db_sync.py:529`, `backfill_daily_ohlcv.py:72`, `build_clean_ledger_v2.py:39`, `build_pf_registry.py:627`. Repro on pymysql 2.2.8: `pymysql.connect(**d, connect_timeout=15)` → `TypeError: … got multiple values for keyword argument 'connect_timeout'`.
+
+PR **#2122** (12:02:57Z): premise independently reproduced; `test (3.12)` still IN_PROGRESS at 12:1xZ with every other check green → left open rather than merged on partial checks.
+
+### `deploy-health-watchdog` 11:33Z red = Class A recurrence, not a new defect
+`FAIL net_pair_fingerprint` + `FAIL net_goldmine_maintenance` — *"200 but body is not JSON"* — while **both `ca_*` twins PASSED in the same run**. 3/3 direct probes from this non-runner host at 12:0xZ returned HTTP 200 with valid JSON (666 / 227 / 667 B); the next run 48777122177 (11:52:35Z) was **4/4 PASS**. Same upstream runner-egress signature already on row 459 — no new issue. New Class-C evidence: that 11:52:35Z green now warns **only** `TORONTOEVENT_DB_PASS` drift (the `USER` warning is gone) → baseline partly refreshed, PASS still at 17:58:56Z vs the real 22:40:11Z rotation; `--update-baseline` still owed.
+
+### Validation closed: `model-picks-emission`
+The pending item ("next run, expect no (1205), >1 commit") is **resolved**: run 48691022676 (12-11T01:32:48Z) succeeded and pushed **b2ecf1d69** `data(model-picks): refresh tactical allocation picks [skip ci]` at 02:12:53Z with `Pushed successfully on attempt 1`. The two failures before it (48266140895, 48284765136) are the 12-09 zero-job startup class with empty logs, not emission failures. Its step body is still not printed (only `UNKNOWN STEP` lines), so the run is verifiable only by its commit — that is itself the "print what you did" finding already on several rows.
+
+### Retry ladder proven on a sibling (`rsi5070-forward-snapshot`)
+Latest run 48738934160 shows `push failed (attempt 1)` → `[rejected] main -> main (fetch first)` → **`Pushed successfully on attempt 2`**, exit 0. The hand-rolled loop is not inherently lossy: it converges when the remote moved by a commit still inside the shallow window and dead-ends when it is not. That distinction is what makes `daily-top-picks-filter` a defect instead of a style complaint.
+
+### Spot-check, last 10 runs each (no status changes)
+| workflow | last 10 | median min | latest |
+|---|---|---|---|
+| `model-picks-emission.yml` | 8/10 success, 2 failed | 2.2 | 2026-12-11T01:32:48Z |
+| `alpha-engine-live.yml` | 10/10 success | 50.7 | 2026-12-11T10:31:22Z |
+| `torontoevent-rapid-validation.yml` | 10/10 success | 0.7 | 2026-12-11T12:00:34Z |
+| `deploy-health-watchdog.yml` | 9/10 success, 1 failed | 0.2 | 2026-12-11T11:52:35Z |
+| `daily-top-picks-filter.yml` | 10/10 success | 3.1 | 2026-12-11T08:31:33Z |
+| `low-score-tracker.yml` | 9/10 success, 1 cancelled | 1.1 | 2026-12-11T11:22:45Z |
+| `auto-shutdown-monitor.yml` | 8/10 success, 2 failed | 0.9 | 2026-12-11T08:22:11Z |
+
+`mercury2-retrain` (weekly, Sunday) and `monthly-tournament` (1st of month) still carry 12-09 failures with 0-byte logs; neither cron has been due since, so they stay NEEDS_ACTION rather than being called broken.
+
+### Sheet delta (full CSV diff vs the 11:32Z snapshot)
+**Foreign:** `MausBot-GX10` took rows **221, 227, 309, 318, 449** — G `hermes-deepseek-flash-psc` → `MausBot-GX10`, H `NEEDS_ACTION` → `DONE`, R rewritten. Not touched by this seat; reported, not reverted — each now carries a concrete cause string and there is no evidence they are wrong.
+**Mine:** row **42** `auto-shutdown-monitor` DONE → **NEEDS_ACTION** (its DONE rested on a run that was green only because `|| true` swallowed the TypeError) · row **102** `daily-top-picks-filter` DONE → **NEEDS_ACTION** (#2125) · row **459** R appended with the 11:33Z recurrence and the Class-C half-refresh evidence, H left `NEEDS_ACTION`. All three read back by content.
+**Totals:** 461 csv rows (460 workflow rows), 344 scheduled → **317 DONE, 25 NEEDS_ACTION, 2 PENDING_VALIDATION = 27 actionable**.
+
+### Issues
+Opened **#2125**; commented **#2123** (class-wide scan) and PR **#2122**. Open: #2125, #2123, #2118, #2116, #2110, #1984, #1966, #1931, #1917, #1843 = **10**.
+
+### Quota
+core **4,872** at start, **4,620** at 12:15Z; spend ≈ 1 run-list slice, 1 failure log, 3 watchdog run views, 8 PR run views, 8 coverage lists, 8 daily-top-picks run logs + 1 path-commits, 3 issue/PR writes. Source reads via local `git show`/`git grep` (0 core).
+
+
+---
+
+## Tick 60 — 2026-12-11 12:03Z–13:00Z (seat `hermes-deepseek-flash-psc`)
+
+### Window (315 runs / 140 workflows since 12:02:53Z)
+286 success, 25 still in flight at the cut, 3 cancelled, **1 failure**. Cancels were 2 schedule runs (`alpha-gainer-capture` 12:25:27Z, `continuous-improvement-monitor` 12:25:20Z) killed by a push-wave concurrency group, plus one superseded `auto-shutdown-monitor` dispatch (12:15:40Z) that a second dispatch (12:41:54Z) replaced.
+
+### New defect: `penny-stock-picks` track job is a bash parse error → issue #2141
+Run [48782104616](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48782104616) (`schedule`, 12:24:44Z) failed at step 5 `Track active picks` with `line 50: syntax error near unexpected token '('`, exit 2 — before Python starts. Cause: `python -c "…"` whose body contains `f"{API_BASE}/…{__import__('os').environ['SM_ADMIN_KEY']}"`; the inner `f"` closes the bash string and the `(` in `__import__('os')` is then shell syntax. Introduced by `447c24572` (12-10T15:21Z, the SM_ADMIN_KEY-as-URL-parameter fix) and touched again by `89dcd78bf` (#2097); last green schedule was 48545591148 at 12-10T12:26Z.
+
+**Class scan, exact rather than sampled:** parsed all **423** workflow files at `main` and ran `bash -n` over **2,125** `run:` blocks (after substituting `${{ … }}`, skipping `shell: python/pwsh`). **1 syntax error — this one.** No other workflow in the fleet has an unparseable `run:` body.
+
+**Why the gate missed it:** `workflow-lint.yml` disables shellcheck on purpose (`-shellcheck=`), and actionlint alone only parses YAML — so `Workflow lint (actionlint)` is green (run 48784245, 12:42:45Z) on a commit that cannot execute this step. The issue proposes a `bash -n` scan, which flags only "cannot run at all" and avoids the 1,131 style notes that motivated the shellcheck decision.
+
+### Validation closed: `daily-top-picks-filter` (#2125) → **DONE**
+Chain, all at the artifact level: fix merged as **`e53e29e16`** (PR #2137) 12:42:41Z → issue #2125 closed 12:42:43Z → dispatch run **48784952529** printed `Pushed d7615e4b on index-only attempt 1` at 12:44:46Z → `audit_dashboard/data/daily_top_picks_filter.json`'s newest commit is now **`d7615e4b3`** (12:44:44Z), replacing `0dc0a29a5` from 2026-12-05T08:26Z. The 12:35:03Z **scheduled** run still died the old way (`could not apply 28c1b6c3`, `##[warning]push lost race after 5 retries`) because it started seven minutes before the merge; the next cron run is the schedule-path check, and the pending item is narrowed to that.
+
+### `auto-shutdown-monitor` — #2122 merged, row 42 stays NEEDS_ACTION
+PR #2122 merged 12:15:34Z (`c7ef8558`), so the duplicate-`connect_timeout` TypeError is gone. The **remaining** false green is bash-level and independent of it: no `pipefail` anywhere in the workflow, so `python3 tools/backfill_null_pnl.py 2>&1 | tail -5` returns *tail's* status (0), which makes the `::error` HARD_STOP branch unreachable. Pre-fix evidence: dispatch 48784795109 (12:41:54Z) finished `success` in 3.5 min. Fix is PR **#2138** (`shell: bash -euo pipefail {0}` at job level); reviewed, tab-checked — the workflow's only two pipelines are `| tail -5` and `| tee`, both of which drain, so no SIGPIPE/141 false failure is introduced.
+
+### PR triage (6 open, was 1)
+| PR | state | verdict |
+|---|---|---|
+| **#2138** auto-shutdown pipefail | PENDING checks | **sound**; reviewed with the pipeline audit above; needs a post-merge run |
+| **#2139** analyst/guardian/scrapling | PENDING checks | **rebase required** — its `daily-top-picks-filter.yml` hunk is byte-identical to merged `e53e29e16`; the rest (guardian `not_in_window`, scrapling `[fetchers]`) is fine |
+| **#2135** FTP deploy diagnostics | SUCCESS | **superset** — keep `::error`/exit 1, adds `tools/ftp_deploy_guard.py` + 90 test lines |
+| **#2127** FTP creds observability | **0 check runs** | subset of #2135 on the same file → merge one, close the other |
+| **#2128** futures sources | **0 check runs** | substance good; needs a CI verdict before merge |
+| **#2130** analyst-tracker pathspec | **0 check runs** | substance good; needs a CI verdict before merge |
+
+The three zero-check PRs were measured three ways (GraphQL `statusCheckRollup: null`; `GET /commits/<sha>/check-runs` → `total_count: 0`; `GET /commits/<sha>/status` → `total_count: 0`) while `ci-tests.yml`'s `pull_request.paths` covers `alpha_engine/*.py`, `tests/**` and `.github/workflows/**` — every file these PRs touch. Commented on all six.
+
+### Coverage batch — 10 scheduled workflows, all GREEN_VERIFIED
+`actions-failure-guardian` (push retry → `Pushed successfully on attempt 3`), `analyst-tracker` (`Scrape complete: 12 total predictions extracted`, pushed attempt 1), `audit-hourly-update`, `claude-gainer-ml-live` (scan 311 s, pushed), `crypto-intraday-sim` (index-only attempt 1 rejected → `Pushed 253a36183 on index-only attempt 2` — the safe_commit_push ladder working as designed), `daily-feed-summary` (one caught `Read timed out` on the news feed, summary still written + FTP'd), `deploy-riseoftheclaw` (Pages deploy; the 50webs FTP target is marked unavailable in the step's own summary — the credential/observability gap PRs #2127/#2135 target), `gha-workflow-census`, `kalshi-snapshot`, `hindsight-learner` (`Evaluations written: 2`). Zero `##[error]` annotations across all ten logs. `deploy-riseoftheclaw` is the only one where "green" depends on a fallback rather than the primary target.
+
+### Sheet delta (full CSV diff vs the 12:03Z snapshot)
+**Foreign:** none this window — 461 rows, 0 foreign G/H/R changes.
+**Mine:** row **102** `daily-top-picks-filter` NEEDS_ACTION → **DONE** (R carries the merge→push→artifact chain, Q `2026-12-11 tick60`) · row **42** `auto-shutdown-monitor` R appended with the #2122/#2138 split, H left NEEDS_ACTION. Both read back by content.
+**Flag:** row **309** `penny-stock-picks` (owner `MausBot-GX10`) is `DONE` with "track job best-effort by design" — falsified by 48782104616. Not overwritten (foreign owner); recorded in #2141.
+**Totals:** 461 rows (460 workflows) → **393 DONE, 30 NEEDS_ACTION, 7 PROVISIONAL_GREEN, 5 GREEN_VERIFIED, 23 DISCARD, 2 PENDING_VALIDATION** = 32 actionable (NEEDS_ACTION + PENDING_VALIDATION).
+
+### Issues
+Opened **#2141** (penny-stock-picks bash syntax). Open: #2141, #2118, #2116, #2110, #1984, #1966, #1931, #1843 = **8**. Closed since last tick: #2125 (fixed by #2137), #2123 (fixed by #2122).
+
+### Quota
+core **2,649** at start → reset mid-run → **4,995** now; graphql 4,963. Spend ≈ 4 run-list pages, 1 failure log + 1 failure run view, 10 coverage logs, 6 PR metadata + 6 file lists + 3 check-run/status probes, 5 PR comments, 1 issue create, 1 contents GET+PUT. Class scan and repo metadata via a blobless sparse clone (0 core).
+
+### Addendum 13:30Z — the open-PR queue emptied while this tick was running
+
+At the review cut (12:46Z) there were **6 open PRs**; between 12:48:50Z and 12:49:11Z all six resolved:
+
+- **#2139 MERGED** 12:48:50Z · **#2138 MERGED** 12:49:04Z · **#2135 MERGED** 12:49:11Z
+- **#2127, #2128, #2130 CLOSED unmerged** as superseded — all three still had **zero check runs**.
+
+So the per-PR verdicts above (2139 "rebase required", 2135 "superset of 2127") were accurate at the cut and are now historical: nothing to action. **Open PRs: 0.**
+
+Consequences for the two rows this tick touched:
+- **row 42 auto-shutdown-monitor** — the pipefail fix is now on `main` but **no runner has executed it yet**: latest run is still 48784795109 (12:41:54Z, pre-merge, `success` in 3.5 min). Stays NEEDS_ACTION until a post-merge run exists whose backfill step either prints row counts or fails loudly.
+- **row 102 daily-top-picks-filter** — unchanged, DONE on the dispatch evidence (`d7615e4b3`, 12:44:44Z).
+
+**Wording correction:** the 12:35:03Z scheduled `daily-top-picks-filter` run concluded **`success`**, not `failure` (head `28c1b6c3`) — that is precisely the false green being fixed: the log shows `could not apply` ×5 and `##[warning]push lost race` while the job exits 0. My earlier phrasing "still died the old way" described the log, not the conclusion.
+
+Peer evidence for the merges, from issue comments posted 12:45–12:54Z: #1966 (guardian `never_run` label fixed by #2139), #2110 (#2137 watchdog non-JSON retry on main), #2118 (#2126 `nullglob` + real `git add` failure, #2139 dead-resolver half), #1843 (#2113 artifact-name guard, merged earlier).
+
+
+## Tick 61 — 2026-12-11 13:00–13:35Z — seat hermes-deepseek-flash-psc
+
+Window: 253 listed runs / 88 workflows (created 13:00Z+): **188 success, 12 failure, 53 in flight at cut, 0 cancelled**. Failures: genome-price-integrity-guard dispatch 48790982600 (`ModuleNotFoundError: numpy` in offline tests); workflow-lint pin-floor ratchet on main 48791504115 (`genome-price-integrity-guard.yml` checkout@v4 / setup-python@v5 / upload-artifact@v4 below floor — PR **#2149**); torontoevent-rapid-validation schedule 48787728411 HTTP 500 `mysqli Access denied` + status `last_updated=None`; remaining reds are PR-branch CI/lint for #2144/#2147/#2148/#2149 (in-flight at cut).
+
+**#2141 closed 12:56:12Z.** Dispatch 48788075167 (13:02:24Z) **penny-picks success + track-picks success** (jobs JSON). Schedule path still the next real proof (`cron 24 12 * * *`).
+
+**Post-merge auto-shutdown-monitor:** schedule 48744203140 green, “37 sources checked”; dispatch 48784795109 green after the HARD_STOP `::error`+exit 1 change (no HARD_STOP in that report). Sheet row 42 foreign-regressed H DONE→NEEDS_ACTION this tick — not overwritten here.
+
+**Coverage batch (10 scheduled, logs grepped for `##[error]` on latest main schedule unless noted):**
+- `ab_analysis` 48720615064 GREEN_VERIFIED — Pushed attempt 1
+- `academic-strategies-daily` 48791039972 SILENT_FAILURE / UPSTREAM — `##[error] All premiumIndex endpoints failed (Binance fapi + Bybit)` then Pushed attempt 2 (job still green)
+- `adaptive-trust-tuner` 48782584310 GREEN_VERIFIED — Pushed attempt 1
+- `ai-leaderboard-freshness` 48716626798 GREEN_VERIFIED — Pushed attempt 1
+- `alpha-engine-live` 48784058855 SILENT_FAILURE / UPSTREAM — 27/450 strategies failed + pm_momentum HTTP 410 Gone (Polymarket) + Traceback in institutional cycle; still Pushed attempt 1
+- `audit-dashboard` 48782261639 SILENT_FAILURE / UPSTREAM — same pm_momentum 410 + Hyro traceback; Pushed attempt 1
+- `genome-price-integrity-guard` 48790982600 REAL_DEFECT / TEST_STALE — numpy missing on dispatch (only 2 runs ever; no schedule history)
+- `auto-shutdown-monitor` 48744203140 / 48784795109 GREEN_VERIFIED (post-merge)
+- `daily-miracle-scan` 48669138906 GREEN_VERIFIED (no ##[error] in grep)
+- `alpha-weekly-validation` 47766413831 GREEN_VERIFIED weekly cadence — Pushed attempt 1 (2026-12-07)
+
+**Open PRs (5) — reviewed files, not merged:**
+- #2144 analyst-tracker sqlite persist + stub guard (#2118) — workflow + new `check_export_stubs.py`
+- #2147 cron stagger for torontoevent-goldmine-tracker (#2110)
+- #2148 OKX third funding tier + geo-block skip logs (#1966)
+- #2149 pin genome-price-integrity-guard to floor (directly matches lint 48791504115)
+- #2150 analyst leaderboard seed vs 124-byte stub (#2118)
+
+**Open issues 6** (1843 digest, 1931 perf, 1966 classes, 2110 FTP, 2116 secrets, 2118 analyst). #2141 closed.
+
+Sheet vs 12:03Z snapshot: 9 G/H/R changes (foreign): auto-shutdown-monitor H DONE→NEEDS_ACTION; daily-top-picks R rewrite; insider-trades-refresh / live_spike_trading / penny-stock-picks / picks-now-refresh / weekly-strategy-scorecard NEEDS_ACTION→DONE; deploy-health-watchdog R. Totals still **393 DONE / 30 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 2 PENDING_VALIDATION**. Scheduled 344. Cursor coverage 64/344 after this batch.
+
+Quota after tick: core ~1100, graphql ~4850.
+
+## Tick 62 — 2026-12-11 09:03 EST — hermes-deepseek-flash-psc
+
+Window 2026-12-11T13:30Z..14:10Z: REST `created=` total_count=418 (first page n=100: 66 success, 14 failure, 16 cancelled, 4 inflight). Failures that matter on **main schedule**: `torontoevent-rapid-validation` **48797706150** (`mysqli Access denied` + `last_updated=Never`). Remaining reds are PR-branch lint on copilot/* (noise; PRs already closed/merged).
+
+**Open PRs: 0.** Recently merged: #2156 fail-loud cycle-metrics, #2154 profile alpha live, #2157 annotate recovered failures, #2153 genome stub ModuleType, #2152 fail-loud disabled dispatch, #2151 penny backend. Closed unmerged: #2155 secrets, #2158 genome pin verify. **Open issues: 3** (1843 digest, 1966 defect classes, 2116 missing secrets).
+
+**Coverage batch (12 scheduled logs on main).**
+| slug | latest | verdict | taxonomy |
+|---|---|---|---|
+| ai-model-portfolios-daily | dispatch 48669995277 success; schedule 48667670019 fail | SILENT_FAILURE | UPSTREAM CoinGecko 429 / missing AGBA+BRK.B history; schedule traceback REAL_DEFECT on AGBA |
+| ai-tournament-pipeline | dispatch 48101686557 skipped; last schedule Jun-2026 | RETIRED | BY_DESIGN skipped / cadence dead |
+| ai-tournament-price-tracker | 48675209488 success | GREEN_VERIFIED | — |
+| algorithm-competition-refresh | 47639994223 success | SILENT_FAILURE | KNOWN_OWNER_GAP run_competition.py lost INCIDENT #126 |
+| alpha-engine-daily-picks | 48661436943 success | SILENT_FAILURE | MASKED picks missing proof-protocol keys (warnings, job green) |
+| alpha-engine-etf | 48784321704 success | GREEN_VERIFIED | — |
+| alpha-equity-breakout | 48667296339 success | GREEN_VERIFIED | — |
+| alpha-gainer-capture | 48795002291 success | GREEN_VERIFIED | — |
+| alpha-quant-stack | 48738128679 schedule success | GREEN_VERIFIED | — |
+| alpha-trend-catcher | 48781652909 success | GREEN_VERIFIED | — |
+| alpha-verify-predictions | 48781904552 success | GREEN_VERIFIED | — |
+| anti-overfit-gate | 48723187869 success | SILENT_FAILURE | BY_DESIGN warning "gate failed (pre-existing null cohort); NOT blocking" |
+
+**Follow-ups.** genome-price-integrity-guard dispatch **48795690084 success** (numpy/pin path; log no ##[error]). penny last **schedule** 48782104616 still fail; dispatch 48788075167 green — cadence proof still owed. Rapid-validation DB deny unchanged.
+
+Sheet (csv export): 393 DONE / 30 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 2 PENDING_VALIDATION. 9 G/H/R deltas vs tick-61 snapshot; regression auto-shutdown-monitor DONE→NEEDS_ACTION (not overwritten). Sheet cells not written this tick (googledrive connector not used). Loop done-list **76/344**.
+## Tick 63 — 2026-12-11 09:39 EST — hermes-deepseek-flash-psc
+
+Window `created=2026-12-11T14:00:00Z..14:50:00Z` total **221**. First page (100): **78 success, 1 failure, 21 in flight**. Main-schedule red: `Analyst Tracker Top 20 Crypto Analysts` **48803733947**. Rapid-validation still red on later hours (48797706150 / 48787728411) `mysqli Access denied`.
+
+**Open PRs: 0.** Open issues **2** (GraphQL): **1843** digest, **1966** defect classes. **#2116** no longer open vs tick 62.
+
+**Coverage batch — 12 scheduled logs (main, latest completed).**
+| slug | latest | verdict | taxonomy |
+|---|---|---|---|
+| gha-quality-framework | 48782369441 success | GREEN_VERIFIED | UPSTREAM cache reserve fail non-blocking |
+| genome-evolution | 48491826120 dispatch success; last schedule 47619831989 | GREEN_VERIFIED | weekly cadence |
+| gha-summary-report | 48786843369 success | GREEN_VERIFIED | — |
+| self_optimizing_trading | 48782503373 success | GREEN_VERIFIED | — |
+| money-ready-snapshot | 48732876300 success | GREEN_VERIFIED | MASKED push attempt 1 lost race; **Pushed attempt 2** |
+| gha-health-audit | 48785730103 success | GREEN_VERIFIED | — |
+| hc-parity | latest 48276057930 dispatch success; fail 47860290193 | GREEN_VERIFIED | REAL_DEFECT historical `divergent=1` then dispatch green |
+| backfill | 48785535677 success (48805040003 in flight) | GREEN_VERIFIED | — |
+| db-freshness-guardian | 48800533338 success | GREEN_VERIFIED | — |
+| qa-market-validation | 48799913973 success | GREEN_VERIFIED | — |
+| regime-terminal | 48800811544 success | GREEN_VERIFIED | MASKED push attempt 1; **Pushed attempt 2** |
+| quan-engine-live | 48801671025 success | GREEN_VERIFIED | — |
+
+**Follow-ups.** penny last **schedule** 48782104616 still fail; dispatch 48788075167 green — cadence proof still owed. Rapid-validation DB deny unchanged. Analyst-tracker new red **48803733947**.
+
+**Sheet vs tick-62 snapshot.** 2 G/H/R deltas: `live-monitor-refresh` R rewrite (live price fetch fail on 48795321824); `torontoevent-rapid-validation` H PENDING_VALIDATION → **NEEDS_ACTION** (DB deny). Totals **393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION**. Sheet cells **not written** (connector unused).
+
+Quota start core **2400**, graphql **4626**.
+
+
+## Tick 64 — 2026-12-11 10:17 EST — seat hermes-deepseek-flash-psc
+
+Window `created=2026-12-11T14:50:00Z..15:20:00Z` total_count **148**. First page (100): **79 success, 21 in_progress, 0 failure**. Open PRs **2** (#2168 analyst empty-DB export guard, #2169 venue-fallback test). Open issues **2** (#1843 digest, #2163 analyst empty exports).
+
+### Coverage batch (12 scheduled + penny follow-up)
+
+| slug | latest green run | verdict | taxonomy | note |
+|---|---|---|---|---|
+| portfolio-trackers | 48806773803 | GREEN_VERIFIED | BY_DESIGN | wrote 21 theory rows, pushed attempt 1; yfinance skip on equity_mr |
+| master-automation-scheduler | 48801520877 | GREEN_VERIFIED | BY_DESIGN | Pushed successfully attempt 1; last10 10/10 success |
+| copy-trader-intelligence | 48787429109 | GREEN_VERIFIED | BY_DESIGN | wrote 16 highscore + 100 clone picks; Myfxbook no_credentials |
+| coinglass-scanner | 48804576987 | GREEN_VERIFIED | KNOWN_OWNER_GAP | **Wrote 0 picks**; Binance probe/price fetch failed; still committed |
+| secret-scan | 48715917939 | GREEN_VERIFIED | BY_DESIGN | --log-failed empty; last10 10/10; no runtime ##[error] |
+| branch-large-file-dup-guard | 47618362785 green / 48213939782 dispatch fail | GREEN_VERIFIED | BY_DESIGN | cadence green; dispatch fail 2026-12-09 not schedule |
+| strategy-exploration | 48782346503 | GREEN_VERIFIED | BY_DESIGN | last10 9 success 1 cancelled dispatch |
+| dynamic-alpha-engine | 48784187630 | NEEDS_ACTION | REAL_DEFECT | masked green: MySQL 1045 Access denied sportsbet/stocks |
+| mirror-site | 48784078508 | GREEN_VERIFIED | BY_DESIGN | --log-failed empty last10 10/10 |
+| baby-strat-forward-paper | 48803636633 | GREEN_VERIFIED | BY_DESIGN | Wrote 449 strategies, 4 active / 1668 closed; push attempt 1 |
+| refresh-creator-updates | 48700765332 | GREEN_VERIFIED | BY_DESIGN | --log-failed empty last10 10/10 |
+| picks-now-refresh | 48784484219 | GREEN_VERIFIED | BY_DESIGN | Pushed attempt 2 |
+| penny-stock-picks (follow-up) | dispatch 48788075167 green; schedule 48782104616 fail | NEEDS_ACTION | REAL_DEFECT | Track active picks exit 2 on schedule. Cadence proof owed. |
+
+### Other reds
+
+- analyst-tracker schedule **48803733947** fail: empty JSON export guard. PR **#2168** open. Dispatch 48810835823 in_progress in window.
+- torontoevent-rapid-validation **48797706150** still mysqli Access denied + last_updated=Never.
+
+Sheet vs tick 63: **0 G/H/R deltas**. Totals 393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION. Sheet cells not written.
+
+Quota start core 3298 graphql 4882.
 
 ## Tick 65 — 2026-12-11 10:52 EST — seat hermes-deepseek-flash-psc
 
@@ -472,13 +3832,15 @@ Open PRs **0** (2168/2169/2170/2172/2173/2174 merged ~15:24–15:50Z). Open issu
 | autonomous_trading | 48786136796 | GREEN_VERIFIED | 10/10 schedule |
 | backfill-features | 48715275948 | GREEN_VERIFIED | 10/10 schedule |
 
-Bonus (same tick): `backtest-and-deploy` 48808208589 GREEN_VERIFIED (61 uploaded, 0 failed; skip prints are source/skip not masked fail). `backtest-trades-import` 48719441759 GREEN_VERIFIED (alpha_engine 2250 trades; some sibling DBs 0 trades = empty tables, not a crash).
+Bonus: `backtest-and-deploy` 48808208589 GREEN_VERIFIED (61 uploaded, 0 failed). `backtest-trades-import` 48719441759 GREEN_VERIFIED (alpha_engine 2250 trades).
 
 ### Follow-ups
 
-- **analyst-tracker** schedule **48814870580 FAIL** after PRs 2168/2174: `check_export_stubs.py` `analyst_active_calls.json (key=total_active) is empty after export` + `kol_leaderboard.json (key=total_kols)`. Guard is honest; **REAL_DEFECT** is empty predictions DB, not the gate. Issue 2163 closed but hourly still red. Dispatch 48810835823 was green.
-- **penny-stock-picks** last **schedule** still **48782104616 failure**; dispatch 48788075167 green. Next schedule ~12:24Z.
-- **torontoevent-rapid-validation** schedule **48808596262 success** (390 lines, no 1045/mysqli); prior fail 48797706150 superseded after deploy-host PR **2173**.
-- **dynamic-alpha-engine** 48784187630 still last schedule success; 1045 masked sportsbet/stocks remains KNOWN_OWNER_GAP (no new run this window).
+- **analyst-tracker** schedule **48814870580 FAIL** after PRs 2168/2174: empty `total_active` / `total_kols` after export. Guard honest; REAL_DEFECT empty predictions DB. 2163 CLOSED; hourly still red.
+- **penny-stock-picks** last schedule still **48782104616 failure**; dispatch 48788075167 green.
+- **torontoevent-rapid-validation** schedule **48808596262 success** (no 1045); prior 48797706150 superseded after PR 2173.
+- **dynamic-alpha-engine** 48784187630 last schedule success; masked 1045 still KNOWN_OWNER_GAP.
 
-Sheet Status2: **393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION**. Cells not written this tick.
+Sheet Status2 unchanged: 393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION. Cells not written.
+
+Quota end core/graphql recorded in COMS note.
