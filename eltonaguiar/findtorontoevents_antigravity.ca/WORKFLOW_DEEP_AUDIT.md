@@ -3938,3 +3938,34 @@ PRs: open **1** **#2178** MERGEABLE checks mixed (CI shard 2/3 IN_PROGRESS at sn
 Sheet gid=1120153637 CSV: Status2 **393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION**. No G/H/R delta vs tick 68. Cells **not written** (no googledrive write this tick).
 
 Follow-ups: penny-stock-picks last schedule still **48782104616 fail**; FTP deploy pair TEST_STALE (missing secrets).
+
+## Tick 70 — 2026-12-11 13:50 EST — hermes-deepseek-flash-psc
+
+Seat `hermes-deepseek-flash-psc`. Coverage cursor **173/341** scheduled (was 161). Core remaining at start **3907**, GraphQL **4981**; end of tick recorded below.
+
+### Batch (12 scheduled, INDEX remaining after `dna_strategy_pipeline`)
+
+| slug | run | verdict | taxonomy | evidence |
+|---|---|---|---|---|
+| dxy-state-update | 48797056956 | GREEN_VERIFIED | BY_DESIGN | DXY=105.252 SMA20=104.334 trend=NEUTRAL; wrote dxy_state.json; pushed attempt 1; artifact dxy-state-151 374 B |
+| dynamic-universe | 48846640621 | GREEN_VERIFIED | BY_DESIGN | 50 dynamic + 120 core = 170; saved dynamic_universe.json; pushed attempt 2 after ref-lock |
+| edge-decay-check | 48735207316 | GREEN_VERIFIED | BY_DESIGN | artifact edge-decay-report.zip 348 B id 16496033138 |
+| edge-stability-daily | 48690719206 | GREEN_VERIFIED | BY_DESIGN | Pushed successfully on attempt 2 |
+| edge-stability-refresh | 48685436504 | GREEN_VERIFIED | TEST_STALE | git commit+push OK (3214 closed picks); FTP deploy step is echoed skip-if-no-creds (same family as FTP deploy TEST_STALE) |
+| ema-retracement-scan | 48851326426 | BY_DESIGN | BY_DESIGN | import-check only: "Strategy module OK - signals generated via main alpha-engine-live"; no live scan |
+| enhanced-ml-crypto | 48828255204 | GREEN_VERIFIED | BY_DESIGN | commit Enhanced ML [train-quick] 17:00 UTC; pushed attempt 1 (latest schedule still in_progress 48850348818 at snapshot) |
+| equities-agent | 48791050963 | GREEN_VERIFIED | BY_DESIGN | Proof-protocol metadata present; pushed equities_picks.json attempt 1 |
+| etf-agent | 48803423242 | GREEN_VERIFIED | BY_DESIGN | Raw picks 4 / Quality 1; pushed etf_picks.json attempt 1 |
+| etf-bond-scanner | 48804424058 | GREEN_VERIFIED | BY_DESIGN | Saved 5 bond picks; artifact bond-picks-296 957 B |
+| etf-trend-forward-month-end | 48665343425 | GREEN_VERIFIED | BY_DESIGN | rows appended: 25080 failed: 0; universe 20/20; ledger unchanged nothing to commit |
+| fc-crypto-pro | 48830795625 | GREEN_VERIFIED | BY_DESIGN | 0 picks qualify after gates (honest empty); saved json; pushed attempt 2; baby export skipped non-fatal |
+
+### PRs / issues
+
+Open PRs **4**: #2178 watchdog JSON body (+132/−2, 3 files) check SUCCESS; #2180 incubator 20% DD cap (+158/−9, 5 files) SUCCESS; #2181 shard weights (+130/−1, 4 files) SUCCESS; #2183 refresh-top-movies disabled deploy as state (+11/−3, 1 file) PENDING. mergeable UNKNOWN on all (GraphQL). Open issues **1**: #2182 [CI] GitHub Actions failure digest.
+
+### Sheet
+
+CSV gid=1120153637: Status2 **393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION**. No G/H/R delta vs tick 69. Cells **not written**.
+
+Follow-ups: penny-stock-picks last schedule still **48782104616 fail**; FTP deploy pair + edge-stability FTP skip TEST_STALE; ema-retracement is a documented sidecar not a live scanner.
