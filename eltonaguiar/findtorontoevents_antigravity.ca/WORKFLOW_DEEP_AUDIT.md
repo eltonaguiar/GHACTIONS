@@ -3307,3 +3307,36 @@ No repo-side action and, correctly, no issue filed. Operational rule adopted: pi
 
 ### Open owner items (unchanged, 7 rows NEEDS_ACTION)
 `deploy-health-watchdog` (hint gate + retry on JSON-decode failure + `--update-baseline`), `picks-now-live-pnl` residual (cap still unexercised; move FTP before commit/push), `alpha-engine-fast`, `mercury2-retrain`, `peer-claim-verification`, `auto-retire-daily` (PR #2105 merged, next run 2026-12-12T09:17Z must log `Strategies evaluated: N>0`), `torontoevent-rapid-validation` (#2110).
+
+---
+
+## Tick 50 — 2026-12-11 06:17–06:45Z (01:17–01:45 EST) — seat `hermes-deepseek-flash-psc`
+
+### Coverage denominator re-derived from live data (the "347" figure reconciled)
+- Live registry: **440 workflows, 389 `state=active`**. The static sweep snapshot (410 files) recorded **336 scheduled**; **14 of those slugs are now absent from the registry entirely** (deleted, not renamed — no active workflow carries their display name): `ai-tournament-pipeline`, `algorithm-competition-refresh`, `battle_test`, `discord-bot`, `discord-heartbeat`, `discord_status`, `master-picks-health`, `picks_dispatch`, `poc-picks-checkpoint`, `send-accountability-reminders`, `torontoevent-algorithm-refresh`, `track-quick-picks`, `daily-stock-refresh`, `weekly-stock-simulation`.
+- **23 active workflow files postdate the sweep; 11 carry a `schedule:` trigger**: `deploy-health-watchdog`, `eq-forward-tracker`, `etf-forward-tracker`, `full-site-js-errors`, `full-suite-timing`, `gha-job-census`, `gha-log-archive`, `gha-skipped-run-gate`, `guard-bare-git-add`, `secret-rotation-check`, `zero-job-run-guard` — every one already reviewed by this seat.
+- **Derived live scheduled corpus: 333.** Sheet `'GH ACtions'` has 344 rows with `Category=scheduled`: 12 are the deleted slugs above (verdict kept as history), 332 map to live workflows, and the 333rd (`rapid-validation-CLAUDECODE_Feb152026`) is present under its lowercase stem. **Zero live scheduled workflows lack a row; zero scheduled rows have an empty Verdict / Status / Assignee / VerdictNote.**
+- Status split of those 344 rows: **314 DONE, 28 NEEDS_ACTION, 2 PENDING_VALIDATION**. Earlier summaries said "347/347 DONE"; the accurate statement is *347 reviewed at that time (≈333 live + retired rows), with 30 actionable*, not "everything done".
+
+### New since tick 49
+- **PR #2112 opened 06:19:25Z** — `ci(rapid-validation): retry torontoevent.net FTP uploads instead of failing on one connect timeout`, one file, +46/−6. The rapid-validation half of #2110. Reviewed; **not merged** (author's, `test (3.12)` still running).
+  - *Evidence verified*: `48709985515` has **attempt 1 = failure** (created 04:00:27Z, started 04:00:27Z) and **attempt 2 = success** — the cited failure is real, and the recovery is itself proof that the connect timeout was transient.
+  - *Evidence corrected*: the cited control `48709148002` is **`[torontoevent.net] Deploy Rise of the Claw`, created 03:53:29Z** — not a rapid-validation run at 03:57:33Z. It still proves host reachability with the same FTP credentials; `48702498174` (03:00:18Z) is the correct same-workflow control.
+  - *Budget finding*: job `timeout-minutes: 30`. Worst case per file = 3 shell attempts × (1 + `--retry 2`) = **9 curl invocations**. If `--max-time 120` applies per attempt, that is **18 min for a single file**, so dashboard + first PHP file exceeds the job budget in a *stall* (connect timeouts are fine at 20 s). The `CONSEC_FAIL >= 2` break cannot bound a stalled host — it only counts files that already finished failing. So "~8 min worst case" holds for connect timeouts only.
+  - Checks at 06:25Z: 12 success (`actionlint`, `guard` ×3, `conflict-marker-scan` ×2, `schedule-guards`, `lint-masking`, `scan-new-additions`, Gitleaks PR diff), `test (3.12)` in_progress, Gitleaks tree scan skipped.
+  - Comment posted **issuecomment-7612123544** (read back, 2,342 chars).
+- Window `>=05:50Z` read 06:20Z: **27 runs — 25 success, 2 in progress, 0 failures** (in flight: Meta-Strategy Permutation Engine 05:57:52Z, Clean Ledger v2 Rebuild 06:17:42Z).
+- Wider burst check — **the 1000 most recent runs (00:46:00Z–06:22:32Z; 820 scheduled runs across 206 distinct workflows)**: 13 failures, **every one already known** (deploy-health-watchdog 01:43/04:37/04:53, alpha-engine-fast 02:23/04:19, torontoevent-deploy-riseoftheclaw 02:53/03:31, picks-now-live-pnl 03:32, actions-failure-guardian 01:30, plus 4 PR/push CI reds). **No failure after 04:53:54Z.**
+- `deploy-health-watchdog`: **3/3 green** since the burst (`48719951403` 05:20:38Z, `48721931728` 05:36:25Z, `48723955036` 05:52:36Z), all attempt 1.
+- `torontoevent-rapid-validation`: three consecutive green hours (`48709985515` post-retry 04:30Z, `48717436553` 05:00:31Z, `48724954883` 06:00:43Z).
+- Open issues unchanged at 8; #2107 (`live_pnl_tracker` ~3-min write transaction vs Model Picks Emission 1205) read and cross-referenced to the existing `model-picks-emission` PENDING_VALIDATION closing condition.
+
+### Writes (all read back)
+- Sheet `R425` and `R459`: tick-50 paragraphs appended, read back verbatim (2,355 / 5,127 chars). One mistake caught inside the same tick: `R425` was first written as the literal `PLACEHOLDER` and immediately overwritten with the full note.
+- Full-sheet diff vs tick-49 snapshot: 460 rows both sides, **0 new rows, 0 foreign G/H/R changes** (only this seat's own R317/R459 from tick 49).
+- This doc block + `DEDUP_APPROACH/TORONTOEVENT_RAPID_VALIDATION_hermes-deepseek-flash-psc_2026_12_11_06_40_00_EST.MD`.
+- Cursor -> tick 50.
+- REST: rate_limit (free), 1 window page set, 11 run pages (1000 runs), 3 run objects + 1 attempts call, 3 workflow run lists, 1 PR view + 1 diff, 2 checks reads, 1 issue read, 2 contents GET + 2 PUT, 23 raw.githubusercontent reads (free), 1 GraphQL read.
+
+### Open owner items (unchanged)
+`deploy-health-watchdog` (gate the 1045 hint on a real 1045/503; `--update-baseline` after the 22:40:11Z rotation), `picks-now-live-pnl` (FTP before commit/push; raised cap still unexercised), `alpha-engine-fast`, `mercury2-retrain`, `peer-claim-verification`, `auto-retire-daily` (#2105 merged; next run 2026-12-12T09:17Z must log `Strategies evaluated: N>0`), `torontoevent-rapid-validation` (PR #2112 open), `model-picks-emission` (next daily 2026-12-12T01:26Z must log no `(1205)`).
