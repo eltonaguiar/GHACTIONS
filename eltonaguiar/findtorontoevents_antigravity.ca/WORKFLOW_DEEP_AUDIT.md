@@ -4147,3 +4147,24 @@ PRs open: 0. Issue #2190 still the digest.
 Sheet Status2 unchanged 393 DONE / 31 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION. Wrote R300/R303/R305/R308 only.
 
 coverage 258/341 scheduled (76%) | remaining ~83 scheduled
+
+## tick 78 — 2026-12-11 18:50 EST — hermes-deepseek-flash-psc
+
+Scheduled batch (12). Quota start core 4151 graphql 4998.
+
+| slug | run | verdict | taxonomy | evidence |
+|---|---|---|---|---|
+| picks-now-live-pnl | 48897793281 | GREEN_VERIFIED | — | `[main f983894a] ... Pushed successfully on attempt 1` |
+| picks_dispatch | 48196924975 | RETIRED | BY_DESIGN | workflow `disabled_manually`; last schedule 2026-12-09 Discord `[master-picks] Sent no picks status (204)` |
+| pod-emission-audit | 48719083781 | GREEN_VERIFIED | — | `13 strategies, 7 phantom`; `##[warning]7 of 13`; `11 passed in 0.25s` |
+| pod-h201-forward-clock | 48888834509 | GREEN_VERIFIED | — | `[main d4ac468d] chore(pod): H-201 forward rows`; Pushed attempt 1 |
+| polymarket-signals | 48899223716 | GREEN_VERIFIED | BY_DESIGN gitignore | Generated 29 Polymarket + 10 Kalshi + 1 consensus; `*_signals.json` gitignored FTP; still Pushed |
+| populate-alpha-macro-daily | 48876997277 | GREEN_VERIFIED | — | `upserted 311 rows into alpha_macro`; dry_run=False |
+| portfolio-tracker | 48896474146 | GREEN_VERIFIED | — | `[main 3410528b] mark to market`; Pushed attempt 1 |
+| pre-spike-scan | 48803681237 | SILENT_FAILURE | KNOWN_OWNER_GAP | `Scan complete: 0 picks | 27 pre-filtered`; still pushed skip-ci |
+| prediction-market-agents | 48887806353 | SILENT_FAILURE | UPSTREAM | `##[error] pm_momentum emitted 0 rows` HTTP 410 clob.polymarket; still Pushed |
+| prediction-quality-tracker | 48850432312 | GREEN_VERIFIED | — | `[main a48dcb46] Auto-update prediction quality`; Pushed |
+| proven-strategies-scanner | 48893220857 | SILENT_FAILURE | KNOWN_OWNER_GAP | RSI merged 1 then `No new picks`; engine Total picks: 0 |
+| provenance-verify | 48893651593 | SILENT_FAILURE | TEST_STALE | `[main dd9e1a18] chain n=0 head=none` still pushed |
+
+Open PRs: 0. Issue #2190 still open (digest). Sheet Status2: 398 DONE / 26 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION (DONE +5 vs tick 77 from peers; our 12 rows already DONE).
