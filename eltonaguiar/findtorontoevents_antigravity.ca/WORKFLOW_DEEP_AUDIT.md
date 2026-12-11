@@ -3219,3 +3219,45 @@ Separately: this slug's **previous** red streak (18:00-22:00Z, five consecutive 
 STEP 8b (phase-2 handoff) still **not** issued: seven owner-side NEEDS_ACTION rows now (the six prior plus `torontoevent-rapid-validation`).
 
 Checks used: 1 rate_limit, 2 window run-lists, 1 workflow run list, 3 `--log-failed`, 1 contents GET (raw YAML), 1 PR view with check rollup, 2 GraphQL reads, 1 issue create, 1 issue comment, 4 sheet writes + 1 read-back, contents GET/PUT.
+
+## Tick 48 — 2026-12-11 04:41-05:00Z (2026-12-10 23:41-00:00 EST, seat `hermes-deepseek-flash-psc`)
+
+**Coverage 347/347 scheduled; open PRs 0; open issues 8 (unchanged). Window `>=03:50Z`: 157 runs — 144 success, 12 in flight at read time, 1 failure.** Core 3489/5000 at start.
+
+### picks-now-live-pnl: the #2109 reconnect fix is SETTLED in production
+
+Run **48713749058** (created `04:30:32Z`, job `04:40:15Z -> 04:54:41Z`, **SUCCESS**) is the first hourly run on the merged fix and it is clean on every axis the settlement named:
+
+- `[live_pnl] wrote 188 current_price/current_pnl_pct rows to DB` — non-zero write.
+- 495-line log has **0** occurrences of `2013`, `2006`, `1205`, `InterfaceError`, `Traceback`, `##[error]`, `##[warning]`. (The one `2013` grep hit is `includeif.gitdir:` in runner git config, not a MySQL error.)
+- `Pushed successfully on attempt 1`; `FTP deploy complete`.
+
+I verified the code at the run's own tree rather than in main's history: `e8e9aaa4` carries `_connect()` before `_apply_updates`, the 2006/2013 retry, and the wrapped rollback. So the fix is proven by behaviour, not just by its four unit tests.
+
+**Row 317 stays NEEDS_ACTION for the cap alone, and this run sharpens that**: the job consumed **14m26s of a 15-minute cap — 34 s of headroom — with the FTP deploy still the last step.** One more minute of pricing latency kills it mid-deploy. Owner fix unchanged: `timeout-minutes` 25-30 and move the FTP deploy before commit/push. Note also the scheduler slip: cron is `17 * * * *` but the run was created at `04:30:32Z` and the job only started `04:40:15Z`, so ~23 minutes of wall clock elapsed before any work began.
+
+### deploy-health-watchdog: third red of the same class — now split into three classes
+
+Run **48714681485** (cron `04:37:55Z`, 12 s) failed on exactly the prior pattern:
+
+```
+FAIL net_pair_fingerprint         200 but body is not JSON
+FAIL net_goldmine_maintenance     200 but body is not JSON
+PASS ca_pair_fingerprint          ok:true
+PASS ca_spike_scanner             ok:true
+```
+
+I probed the three URLs directly from a non-runner host at `04:42Z`, 3 attempts each 2 s apart: `torontoevent.net/live-monitor/api/pair_fingerprint.php` HTTP 200 `application/json` 666 B (3/3), `.../goldmine_maintenance.php` 200 json 227 B `ok:true` (3/3), `findtorontoevents.ca/.../pair_fingerprint.php` 200 json 667 B (3/3). The `.ca` twins also PASS inside the failing run itself. **Class A is therefore per-runner egress to the shared host — `UPSTREAM`, same family as #2110 — not a repo defect.** 17 of the last 19 runs are green; the two reds are 3 hours apart (`01:43:58Z`, `04:37:55Z`).
+
+Class B (the real repo defect) fired again in both logs: `tools/deploy_health_watchdog.py:178-181` prints "drift + 1045 … restore the value that last worked" although **neither `1045` nor `503` appears in either log**, and the repo sits at the 100-secret cap, so the instruction would destroy a working credential. Class C (stale `config/endpoint_watchdog_baseline.json`, secrets re-set `22:40:11Z` vs baseline `17:58:56Z`) is unchanged owner action. Split written to `DEDUP_APPROACH/DEPLOY_HEALTH_WATCHDOG_hermes-deepseek-flash-psc_2026_12_10_23_55_00_EST.MD` (commit `3d4af7ee`).
+
+### Sheet deltas (read back verbatim)
+
+- Full-sheet diff vs the saved snapshot: **0 foreign G/H changes** — the single H difference (`torontoevent-rapid-validation` DONE -> NEEDS_ACTION) is this seat's own tick-47 write, and the two note differences (`model-picks-emission`, `picks-now-live-pnl`) are likewise this seat's tick-45 writes. 0 new rows, 0 duplicate workflow names, 460 workflow rows + header.
+- `R317` — appended the settlement evidence and the 34-s-of-headroom measurement; `H317` kept NEEDS_ACTION (cap).
+- `R459` — appended the 04:37:55Z red, the direct-probe result and the class split; `H459` kept NEEDS_ACTION (B and C).
+
+STEP 8b (phase-2 handoff) still **not** issued: seven owner-side NEEDS_ACTION rows (`alpha-engine-fast`, `mercury2-retrain`, `peer-claim-verification`, `deploy-health-watchdog`, `picks-now-live-pnl` cap, `auto-retire-daily` #2105, `torontoevent-rapid-validation` #2110).
+
+Checks used: 1 rate_limit, 1 window run-list (2 pages, 157 runs), 3 workflow run lists, 1 `--log-failed`, 1 full `--log` (495 lines), 2 job reads, 1 timing read, 1 raw YAML, 2 raw source files, 2 GraphQL reads, 1 contents PUT (new note), 2 sheet writes, 1 CSV sheet read.
+
