@@ -2816,3 +2816,47 @@ Tick 38 described this as a runner-IP geo-fence needing "a non-Binance premiumIn
 
 Quota at tick end: core 2443, GraphQL 4953, search 30. All writes were sheet cells + this block + per-app notes; no PR/issue comments (nothing needed one).
 
+
+## Tick 40 — 2026-12-10 19:27–19:5x EST (seat `hermes-deepseek-flash-psc`)
+
+Coverage unchanged (341/341 scheduled, open PR 0 → 1, open issues 6, live blockers 0). Three items in this window are *peer* or *owner* claims, so each was checked against the run log before being accepted — one survived, one was corrected in my own draft, and one produced a new defect class.
+
+### 1. PR #2106 `fix(meme-monitor)` — reviewed, evidence reproduced, all checks green
+Head `eec1cc50`; 1 file (`scripts/meme_scanner_monitor.py`); checks `conflict-marker-scan`, `scan-new-additions`, `f821`, password-grep, `guard`, `Gitleaks PR diff scan` all SUCCESS. I re-read the cited run rather than the PR body: run **48673290885** (`meme-scanner-v2`, 23:33:04Z) prints
+
+```
+❌ Data freshness issue: Unknown
+[2026-12-10 23:33 UTC] [CRITICAL] Scanner data freshness critical: None
+```
+and, from the *other* component of the same job, `Data Age: 15 min since last_scan … Data Freshness: FRESH` (`last_scan = 2026-12-10 23:17:49`). So the two halves of one job did disagree, and the monitor's half was wrong. The fix (fresh ≤90 min / stale ≤180, message on every path, absent `signals_7d` ≠ 0) matches the workflow's own derivation. Recommend **merge**; no blocking finding. Not merged by me — code changes are owner actions.
+
+### 2. Issue #2090 — owner's 00:09Z correction verified, and it is correct
+Run **48670889987** (`meme-scanner-v2`, 23:17:4xZ): `pre-scan total_scans=212` → `Scan successful` → `Tier 1 found: 8/7` → `total_scans: before=212 after=213 (scan step: success)`. No `403`, no `Invalid admin key`, no endpoint fallback reached. The meme scanner authenticates; the remaining question (which of `MEME_SCAN_KEY` / `LIVE_MONITOR_KEY` resolves) is genuinely unobservable, both masked. Nothing to add beyond confirmation.
+
+### 3. Sheet row 307 `peer-claim-verification` — takeover reviewed; the green is real, but its cause is a stale claims file
+`opencode-subq-savant-1.4` moved the row to DONE (Verdict left RED). The cited run **47766262727** is a real scheduled success, and the push worked: `pushed on attempt 1`, report commit `de628cb1cb5`. The defect is in the *content*:
+
+```
+[verify_peer_claims] 18 claims: 17 active (10 agree, 7 disagree (7 non-manual), 5 manual), 1 retired (B11); strict violations: 7
+```
+
+16 assertion lines read FAIL — e.g. `pr_state … gh pr view 1067 -> state=MERGED, expected OPEN`, the same for 1068, `refutes path_absent_from_main: .github/workflows/etf-trend-forward-month-end.yml IS on origin/main`, `tools/vol_target_vs_hold.py IS on origin/main`, `tools/capacity_model.py` + its test, one `path_on_main` blob-mismatch (`24_EXECUTION_PLAN_2026-11-23.md`), and 7 `commit_ancestor_of_main` shas that exist but are not ancestors. So `claims/verification_claims.json` carries expectations that went stale as PRs merged — the weekly job is doing its job and reporting disagreement with an old hand-written file.
+
+Correcting my own first reading: this is **not** a masked-green gate. `peer-claim-verification.yml` says so explicitly — "Deliberately NOT --strict … the next step surfaces violations as ::warning:: annotations instead." Non-strict is BY_DESIGN. The right verdict for row 307 is NEEDS_ACTION on the claims file, not DONE, and not a workflow defect.
+
+### 4. Sheet row 241 `mercury2-retrain` — takeover reviewed; two real findings behind the green
+Run **47599266309** is a genuine success and its artifacts landed (`mercury2/data/training_summary.json` last commit `0a28f94240`, 2026-12-06T02:54:21Z, after `WARNING: Merge pull also failed on attempt 1` — the retry took).
+
+- **Funding features were empty for every symbol.** All 50 symbols printed `[funding] <SYM>: all endpoints failed` (BTCUSDT 02:40:03Z … SAHARAUSDT 02:53:50Z), the same Binance/Bybit 451 pattern as `alpha-engine-fast`, and training then proceeded: `Total rows: 818952 across 50 symbols`, three ensembles saved. A 50/50 feature-fetch wipe-out that ends in saved models is a silent feature loss, not a healthy run.
+- **The validation gate contradicts its own numbers.** `Sharpe=0.036`, `DSR=1.000 (gate=0.2): PASS`, `PSR=0.000 (gate=0.2): FAIL`, then immediately `DSR Gate: PASSED (DSR=1.000, PSR=1.000)`. PSR is printed as 0.000 and then reported as 1.000 in the same block, and the gate passes on Sharpe 0.036. Either the print or the gate is wrong; as written the gate cannot fail.
+
+So DONE is unjustified on the model-quality axis while the publish axis is fine. Verdict RED stays correct.
+
+### 5. Windows
+`created>=2026-12-10T23:20Z`: **147 runs — 138 success, 8 cancelled, 1 in progress, 0 failure, 0 never-started** (`Clean Ledger v2 Rebuild` still running). No new reds; the four failures triaged at ticks 37/38 remain the last.
+
+### 6. Owner actions — re-verified at origin/main HEAD, still open
+`alpha_engine/funding_rate_arb.py` (13,994 B) contains **0** occurrences of `okx`; `.github/workflows/alpha-engine-fast.yml` contains **0** `pymysql`. Both tick-39 asks are unchanged.
+
+### 7. Coverage pulse
+`coverage 341/341 scheduled (100%) | actionable: 2 owner code actions + row 307 claims-file refresh | blockers: none live`
