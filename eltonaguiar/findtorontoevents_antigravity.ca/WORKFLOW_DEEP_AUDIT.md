@@ -4375,3 +4375,45 @@ Wrote and read back absolute rows **437, 442, 443, 446, 447** (G/H/R) after reso
 ### PRs / issues
 - Open PR **#2195** `fix(safe_push): skip the rebase when the deepen fetch times out` (created 04:11Z, +16/−3, 1 file, MERGEABLE, UNSTABLE): guards/gitleaks green, 3 test shards in progress. Evidence in body matches two 12-12 failures (48926651800 copy-trader-forward-test, 48927246466 quan-engine-live) where 3×90 s timeouts exhausted the 270 s push budget after a failed deepen. Change is narrow and correct-looking; no action needed beyond letting checks finish.
 - Open issue **#2190** CI failure digest — digest-only, no action.
+
+---
+
+## Tick 86 — 2026-12-11 23:51 EST — seat hermes-deepseek-flash-psc — SCHEDULED COVERAGE 336/336 (100%)
+
+Batch: the last 7 scheduled workflows. Six of them plus 7 unclaimed dispatch-only sheet rows were reviewed.
+
+### GREEN_VERIFIED (4)
+1. `rapid-validation-CLAUDECODE_Feb152026` — 10/10 schedule green, latest 48931057507 (every 4 h). Not a stub: the FTP deploy really ran (api/*.php + a generated db_config.php uploaded, 4 files, non-zero anon transfers), and the live endpoint `rapid_validation/api/rapid_signal_engine.php?action=status` answered `initialized=true`, `last_updated=2026-12-12 04:30:42` (this run), promoted 13 / testing 36 / eliminated 22. Sole annotation: `dashboard_CLAUDECODE_Feb152026.html is not in the repository - nothing to upload` — a deliberate `::warning`, cosmetic. The slug/campaign id is a stale Feb-2026 label; behaviour is live.
+2. `weekly-strategy-scorecard` — latest dispatch 48491832666 green: `strategy_prover.py --all` wrote strategy_prover_results.json + prover_log.txt, `--scorecard` wrote `updates/<date>-strategy-scorecard.md`, committed and pushed on attempt 1. 8/10 green; the two reds (48284322914, 48266312655) are `jobs=0`, `created==started` startup failures inside the 2026-12-09 push burst → PROVISIONAL/UPSTREAM, not defects.
+3. `what-worked-insights` — 10/10 green; 48910291600 analysed 13 active picks, wrote `alpha_engine/data/what_worked.json`, commit eb6aa9c0, pushed attempt 1. Output: SHORT picks 80% WR, etf dominates, overall WR 45.5% (5W/6L).
+4. `winner-pattern-scanner` — 30-min cadence, 10/10 green. 48931071069 scanned 49 symbols → 14 candidates → **all** rejected by the 6/6 quality gate (max observed 5/6), 0 new picks. The gate is evidence-backed in code (84 closed picks at 5/6 = 20% WR, −$708) and is not structurally zero: 1 pick 12-10, 2 picks 12-09. **KNOWN_OWNER_GAP:** precursor_history.json is 550/550 `status=OPEN`, 0 closed, 0 pnl — nothing ever reconciles it, so the threshold cannot be re-tuned from its own results.
+
+### NEEDS_ACTION (3)
+5. **`weekly_score_quartile_spread` — the guardrail never gates (REAL_DEFECT).** 8/10 green, latest schedule 47846940429. `tools/weekly_score_quartile_regression.py` contains no quartile-spread assertion at all: it shells out to `tools/analyze_audit_scores_vs_pnl.py`, prints `weekly_score_quartile_regression: see tools/data/score_pnl_analysis.json`, and returns the child's exit code. The workflow is `contents: read` with no commit step and no artifact upload, so the JSON it just wrote dies with the runner — the advertised "top vs bottom quartile WR spread" check has never been evaluated by anything. The analyzer subprocess also degraded: `cot_lag_corrector: DB fetch returned no rows. err=DB connection failed: pymysql not installed`, and `Binance Futures ping failed — BINANCE_FUTURES_DISABLED=True`. Row 450 DONE→NEEDS_ACTION.
+6. **`worldclass-intelligence` — two core stages dark every run (MASKED).** Green daily (48773817337). `SM_ADMIN_KEY` is **not in the repository's 99 secrets** (paginated list read; only LIVE_MONITOR_KEY matches the monitor family). Consequences in-run: `::warning::Compute Kelly fractions (server-side): SM_ADMIN_KEY secret is not set - skipping the admin call`, the same for `Compute Alpha Decay + Online Weights`, and `Signal Bundle Consolidation` logs `SM_ADMIN_KEY is not set - admin endpoints will reject this run`. On-Chain: `written=0 skipped=1` because the ETH contract address is still the `0x...` placeholder. Row 456 (previously blank) set NEEDS_ACTION.
+7. **`worldclass-pipeline` — four defects wrapped in `|| echo ::warning` (MASKED).** Green (48872184799, 6-job matrix). (a) `congress_tracker` gets **403 Forbidden from both** house-stock-watcher and senate-stock-watcher S3 mirrors → `Total transactions fetched: 0`, "No transaction data available", every day. (b) `options_flow` computes `GEX=0 | P/C=0.00` for all 12 tickers and still labels all twelve `EXTREME_CALLS (contrarian bearish)` — a bearish signal manufactured from an empty chain. (c) `fred_macro` POSTed `macro_update` and got `{'ok': True, 'action': 'help', ...}` back, i.e. the endpoint did not accept the action, yet the script logged "Macro data saved to API successfully" and the echoed JSON block prints `{ }`. (d) portfolio optimizer computed BL/risk-parity weights then logged "Portfolio weights computed locally (not persisted)". The `summary` job prints `success` for all four stages. Row 457 set NEEDS_ACTION.
+
+### Unclaimed dispatch-only rows claimed and closed (7)
+- Rows 11 `ai-leaderboard-refresh-2` and 54 `battleground-mass-backtest-part2-2` → **DISCARD** (duplicate sheet rows; no such YAML on main, the live files are `ai-leaderboard-refresh.yml` and `battleground-mass-backtest-part2.yml`).
+- Row 83 `copilot` → **RETIRED** (no copilot.yml on main; only `ghcopilot-paper-monitor.yml`).
+- Row 243 `mermaid-test-deploy` → **RETIRED** (no mermaid*.yml on main; last run 43626365232, 2026-11-14 push, failure, predates removal).
+- Row 247 `ml-battleground-a` → **RETIRED** (`ml-battleground-a.yml.retired`; b/c/abc-pilots also retired, `ml-battleground-f.yml` is live).
+- Row 74 `clear-channel-command` → **DONE** (dispatch-only command; 3 dispatches 2026-12-08 all green).
+- Row 453 `won-pnl-contradiction-backfill` → **DONE** (latest dispatch 47817781673 green 12-07; the 11-26 dispatch 45767067594 failed exit 2 but a later 11-26 dispatch 45750653678 succeeded — one-off).
+
+### Coverage arithmetic
+- Scheduled corpus: **336/336 reviewed (100%)** — cursor `done` now contains every slug in `reports/gha_static_sweep.json` with `scheduled: true`. Verified programmatically: `scheduled not in done == 0`.
+- Unclaimed sheet rows: **10 → 0**. All ten were non-scheduled (dispatch-only or deleted YAML), which is why they could sit unclaimed without breaking scheduled coverage.
+- Whole-file corpus: 354/410 workflow files have a done entry (86%); the remainder are non-scheduled dispatch-only files without sheet rows.
+- Sheet status counts after this tick: DONE 387→(unchanged for peers), NEEDS_ACTION 35, DISCARD 25, PROVISIONAL_GREEN 7, GREEN_VERIFIED 9, RETIRED 5, PENDING_VALIDATION 1.
+- Delta vs the tick-85 snapshot: 8 changes in the previous tick's own rows (validate-hf, verified-pilot-daily, volatile-alt-scanner, weekly-filter, weekly-scorecard), 1 new row `zero-job-run-guard` added by another seat, 0 regressions, 0 newly DONE by other seats.
+
+### PRs / issues
+- Open PRs: **0**. PR #2195 (`fix(safe_push): skip the rebase when the deepen fetch times out`) was **merged 2026-12-12T04:48:42Z** — the tick-85 review's "no action needed" call held.
+- Open issues: **1** — #2190 CI failure digest, unchanged, digest-only.
+
+### Quota
+core 3979 → (see COMS note) ; graphql 4807 at start. All log reads were `--log` on green runs (7) + `--log-failed` on the 11-26 dispatch, 9 log calls, 12 run-list/view calls.
+
+### Verdict taxonomy this tick
+GREEN_VERIFIED 4 · NEEDS_ACTION 3 (REAL_DEFECT 1, MASKED 2) · KNOWN_OWNER_GAP 1 · DISCARD 2 · RETIRED 3 · DONE 2 · UPSTREAM/PROVISIONAL 6 runs (jobs=0 push burst).
