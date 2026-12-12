@@ -129,7 +129,7 @@
   <p class="small">Measured from the corpus at <code>main</code>, 2026-12-09. These numbers are derived from <code>INDEX.json</code> and the artifact tree, not from run badges. Regenerate, don't hand-edit.</p>
 
   <div class="grid">
-    <div class="card"><div class="k">Workflow files</div><div class="v" id="c-hero-total">464</div><div class="n"><span id="c-hero-sub">391 active · 50 disabled · 23 not in Actions (of 464)</span> &mdash; <span id="c-hero-src">measured by <code>tools/workflow_audit.py</code></span> on 2026-12-09. <strong>The population moves:</strong> the live API reported 385 active / 49 disabled the same day, so quote this with a timestamp.</div></div>
+    <div class="card"><div class="k">Workflow files</div><div class="v" id="c-hero-total">464</div><div class="n"><span id="c-hero-sub">390 active · 51 disabled · 23 not in Actions (of 464)</span> &mdash; <span id="c-hero-src">measured by <code>tools/workflow_audit.py</code></span> on 2026-12-09. <strong>The population moves:</strong> the live API reported 385 active / 49 disabled the same day, so quote this with a timestamp.</div></div>
     <div class="card"><div class="k">Log text captured</div><div class="v" id="c-art-logs">5,840</div><div class="n">gzip files across <span id="c-art-folders">427</span> workflow folders</div></div>
     <div class="card"><div class="k">Review documents</div><div class="v warn" id="c-rev-docs">445</div><div class="n">newest per workflow · <span id="c-rev-quote">121</span> quote a log line · <span id="c-rev-rubric">101</span> meet the rubric (verdict + run id + excerpt)</div></div>
     <div class="card"><div class="k">Workflow YAML stored</div><div class="v ok" id="c-art-yaml">447</div><div class="n">job code extracted · sha256 in meta.json</div></div>
@@ -151,7 +151,7 @@
   <table>
     <tbody>
       <tr><td><strong><span id="c-prose-rows">464</span> files</strong></td><td>Every <code>.yml</code>, <code>.disabled</code>, <code>.draft</code> and retired entry found in <code>.github/workflows/</code> at the capture commit. Includes residue.</td></tr>
-      <tr><td><strong>Active, disabled, not-in-Actions</strong></td><td><span id="c-def-nums">464 corpus rows decompose as 391 active + 50 manually disabled + 23 not in Actions</strong></span> (no longer existing as workflows). There is no single "active" constant: workflows are disabled and deleted during a day, so the actionable denominator is this triple <em>at a stated time</em>, never a bare number.</td></tr>
+      <tr><td><strong>Active, disabled, not-in-Actions</strong></td><td><span id="c-def-nums">464 corpus rows decompose as 390 active + 51 manually disabled + 23 not in Actions</strong></span> (no longer existing as workflows). There is no single "active" constant: workflows are disabled and deleted during a day, so the actionable denominator is this triple <em>at a stated time</em>, never a bare number.</td></tr>
       <tr><td><strong id="c-def-logs">5,839 logs</strong></td><td>Gzip log files retained locally, spread over <span id="c-prose-folders3">427</span> workflow folders. <strong>Presence ≠ completeness</strong>: expired logs (API 410) are missing and count as <em>unverified</em>, never as passing.</td></tr>
       <tr><td><strong id="c-def-rev">Review documents</strong></td><td><strong>Measured 2026-12-09:</strong> <strong id="c-def-rev-docs">445</strong> documents exist, <strong id="c-def-rev-runid">430</strong> cite a run id, <strong id="c-def-rev-verdict">441</strong> state a verdict — but only <strong id="c-def-rev-quote">121</strong> quote a log line and only <strong id="c-def-rev-rubric">101</strong> meet the rubric this corpus sets (<em>a verdict cites a run id and a log line</em>). The earlier claim that each of these cites a redacted log line was wrong for 430 of them. They are <em>not</em> confirmed verdicts.</td></tr>
       <tr><td><strong>Cost</strong></td><td>Minutes from the <strong>2026-12 usage export</strong> (window stated in <code>meta.json.cost</code>). <em>Wasted</em> = failing-run minutes, i.e. <code>failure_pct × minutes</code> attribution. The export counts a run cancelled by a newer push as a failure, so this is an upper bound on defects — on a repo committing every few minutes most of it is supersession. Measured 2026-12-09 (<a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/wasted-minutes-recomputed-2026-12-09.md">report</a>): applying main-branch failure rates to the same minute totals puts the top-10 contributors at 4,517 min instead of 11,257, so the corpus total is nearer <strong>4.9k min (42% of the figure below)</strong>; one row, <code>copy-trader-intelligence</code>, moves the other way (2.13% → 6.0%). Not wall-clock, not billed $.</td></tr>
@@ -164,7 +164,7 @@
   <h3>Verdict distribution <span class="small" id="vcount" style="font-weight:400"></span></h3>
   <table>
     <thead><tr><th>Verdict</th><th>Count</th><th>Meaning</th></tr></thead>
-    <tbody id="vtable"><tr><td>GREEN_VERIFIED</td><td><span id="c-v-green_verified">400</span></td><td>run succeeded, side effect seen, no masked failure — but only <strong id="c-green-rubric">98</strong> of <span id="c-green-rows">400</span> carry a <em>rubric-grade</em> review (one document with verdict + run id + a fenced or blockquoted excerpt). The rest are reviewed without a cited excerpt. Every defect verdict below is rubric-grade.</td></tr><tr><td>PROVISIONAL_GREEN</td><td><span id="c-v-provisional_green">4</span></td><td>last run concluded success; no log review yet</td></tr><tr><td>BY_DESIGN</td><td><span id="c-v-by_design">56</span></td><td>reusable, platform-managed, or intentionally non-running</td></tr><tr><td>NEVER_RAN</td><td><span id="c-v-never_ran">1</span></td><td>no run in the collected window</td></tr><tr><td>SILENT_FAILURE</td><td><span id="c-v-silent_failure">1</span></td><td>green job, failed step masked</td></tr><tr><td>RED</td><td><span id="c-v-red">1</span></td><td>log shows a real failure</td></tr><tr><td>MASKED</td><td><span id="c-v-masked">1</span></td><td>green run whose failed step was hidden (same defect as SILENT_FAILURE; a second token for it)</td></tr><tr><td>COST_DEFECT</td><td><span id="c-v-cost_defect">1</span></td><td>green but expensive per run, or unable to finish inside its own schedule</td></tr><tr><td><strong>Total</strong></td><td><strong><span id="c-v-total">464</span></strong></td><td>every corpus row has exactly one verdict</td></tr></tbody>
+    <tbody id="vtable"><tr><td>GREEN_VERIFIED</td><td><span id="c-v-green_verified">395</span></td><td>run succeeded, side effect seen, no masked failure — but only <strong id="c-green-rubric">121</strong> of <span id="c-green-rows">395</span> carry a <em>rubric-grade</em> review (one document with verdict + run id + a fenced or blockquoted excerpt). The rest are reviewed without a cited excerpt. Every defect verdict below is rubric-grade.</td></tr><tr><td>PROVISIONAL_GREEN</td><td><span id="c-v-provisional_green">4</span></td><td>last run concluded success; no log review yet</td></tr><tr><td>BY_DESIGN</td><td><span id="c-v-by_design">57</span></td><td>reusable, platform-managed, or intentionally non-running</td></tr><tr><td>NEVER_RAN</td><td><span id="c-v-never_ran">1</span></td><td>no run in the collected window</td></tr><tr><td>SILENT_FAILURE</td><td><span id="c-v-silent_failure">2</span></td><td>green job, failed step masked</td></tr><tr><td>RED</td><td><span id="c-v-red">5</span></td><td>log shows a real failure</td></tr><tr><td>MASKED</td><td><span id="c-v-masked">1</span></td><td>green run whose failed step was hidden (same defect as SILENT_FAILURE; a second token for it)</td></tr><tr><td>COST_DEFECT</td><td><span id="c-v-cost_defect">1</span></td><td>green but expensive per run, or unable to finish inside its own schedule</td></tr><tr><td><strong>Total</strong></td><td><strong><span id="c-v-total">464</span></strong></td><td>every corpus row has exactly one verdict</td></tr></tbody>
   </table>
 
   <h3>Cost &amp; coverage</h3>
@@ -201,7 +201,7 @@
   <p>Honest answer: <strong>populated, not reconciled.</strong></p>
   <ul>
     <li><strong><span id="c-prose-rows2">464</span> entries</strong> discovered — <span id="c-prose-nia">23</span> of them are not in GitHub Actions at all (residue: <code>.disabled</code>, <code>.draft</code>, retired or deleted files, and the 10 that never became workflows).</li>
-    <li><span id="c-inv-nums">391 active / 50 disabled / 23 not in Actions</strong> as of 2026-12-09</span> (<code>tools/workflow_audit.py</code>) — the actionable triple, not a single number. The live API read 385 active / 49 disabled the same day; the count moves as workflows are disabled or deleted.</li>
+    <li><span id="c-inv-nums">390 active / 51 disabled / 23 not in Actions</strong> as of 2026-12-09</span> (<code>tools/workflow_audit.py</code>) — the actionable triple, not a single number. The live API read 385 active / 49 disabled the same day; the count moves as workflows are disabled or deleted.</li>
     <li>The <span id="c-prose-gap">23</span> difference is <em>residue</em>, not missing workflows. Verify before quoting either number.</li>
     <li>Derived from <code>WORKFLOWS/*/meta.json</code> → <code>INDEX.json</code>. Rebuild with <code>tools/build_index.py</code>; never hand-edit.</li>
   </ul>
@@ -210,7 +210,7 @@
   <table>
     <thead><tr><th>Step</th><th>Done</th><th>Gap / caveat</th></tr></thead>
     <tbody>
-      <tr><td>Workflows inventoried</td><td><span id="c-prose-inv">464 / 464</span></td><td>includes <span id="c-prose-nia2">23</span> not-in-Actions + <span id="c-prose-dis">50</span> live-disabled; <span id="c-prose-active">391</span> live-active (2026-12-09)</td></tr>
+      <tr><td>Workflows inventoried</td><td><span id="c-prose-inv">464 / 464</span></td><td>includes <span id="c-prose-nia2">23</span> not-in-Actions + <span id="c-prose-dis">51</span> live-disabled; <span id="c-prose-active">390</span> live-active (2026-12-09)</td></tr>
       <tr><td>Runs sampled (latest N)</td><td>latest-2 window</td><td>not full history; a snapshot, not an archive</td></tr>
       <tr><td>Job metadata stored (run/job JSON)</td><td class="ok"><span id="c-prose-runj">414 / 464</span></td><td>3 runs expired (404/410); 25 have no run id</td></tr>
       <tr><td>Workflow YAML stored (job code)</td><td class="ok"><span id="c-prose-yaml">447 / 464</span></td><td>sha256 + bytes in <code>meta.json</code>; secret literals redacted</td></tr>
@@ -231,7 +231,7 @@
   <h3>Inventory audit — 2026-12-09</h3>
   <p class="small">Full report: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/workflow-audit-2026-12-09.md">workflow-audit-2026-12-09.md</a> · Discord fan-out: <a href="eltonaguiar/findtorontoevents_antigravity.ca/reports/discord-fanout-2026-12-09.md">discord-fanout-2026-12-09.md</a></p>
   <div class="grid">
-    <div class="card"><div class="k">Live active</div><div class="v" id="c-active">391</div><div class="n"><span id="c-active-sub">50 disabled · 23 not in Actions</span></div></div>
+    <div class="card"><div class="k">Live active</div><div class="v" id="c-active">390</div><div class="n"><span id="c-active-sub">51 disabled · 23 not in Actions</span></div></div>
     <div class="card"><div class="k">Non-scheduled active</div><div class="v" id="c-nosched-active">56</div><div class="n">guards, deploys, manual probes</div></div>
     <div class="card"><div class="k">≤1 run (one-off-ish)</div><div class="v warn">69</div><div class="n">review only if re-enabling</div></div>
     <div class="card"><div class="k">Financial / audit-adjacent</div><div class="v">141</div><div class="n">31 feed audit data directly</div></div>
@@ -321,8 +321,8 @@
   </div>
   <div class="filters" id="chips">
     <a href="#" data-q="" data-v="" data-quad="Q1" class="badge b-red">Q1 · <span id="c-chip-q1">1</span></a>
-    <a href="#" data-q="" data-v="RED" class="badge b-red">RED · <span id="c-chip-red">1</span></a>
-    <a href="#" data-q="" data-v="SILENT_FAILURE" class="badge b-red">silent failure · <span id="c-chip-sf">1</span></a>
+    <a href="#" data-q="" data-v="RED" class="badge b-red">RED · <span id="c-chip-red">5</span></a>
+    <a href="#" data-q="" data-v="SILENT_FAILURE" class="badge b-red">silent failure · <span id="c-chip-sf">2</span></a>
     <a href="#" data-q="" data-v="COST_DEFECT" class="badge b-amber">cost defect · <span id="c-chip-cd">1</span></a>
     <a href="#" data-q="" data-st="nolog" class="badge b-mut">no log text</a>
     <a href="#" data-q="" data-st="norun" class="badge b-mut">never ran</a>
@@ -557,9 +557,9 @@
 using the GHACTIONS corpus. Read CANONICAL.md first (the layout), then INDEX.md (the work queue).
 
 REALITY CHECK (do not re-derive, do not contradict - every figure here is baked from data/*.json):
-- <span id="c-p-wf">464</span> corpus rows: <span id="c-p-active">391</span> live-active, <span id="c-p-dis">50</span> live-disabled, <span id="c-p-nia">23</span> not in Actions (live API, 2026-12-09).
+- <span id="c-p-wf">464</span> corpus rows: <span id="c-p-active">390</span> live-active, <span id="c-p-dis">51</span> live-disabled, <span id="c-p-nia">23</span> not in Actions (live API, 2026-12-09).
 - <span id="c-p-sched">348</span> scheduled (<span id="c-p-schedpct">75.0%</span>), <span id="c-p-nosched">116</span> non-schedule.
-- The evidence layer is PARTIAL, not empty - do not re-extract what is already here: <span id="c-p-yaml">447</span> stored workflow.yml, <span id="c-p-runj">414</span> run/job JSON pairs, <span id="c-p-logs">5,840</span> gzip logs across <span id="c-p-folders">427</span> folders. Of <span id="c-p-revs">445</span> review documents, <span id="c-p-quote">121</span> quote a log line and <span id="c-p-rubric">101</span> meet the rubric. Verdicts: <span id="c-p-gv">400</span> GREEN_VERIFIED, <span id="c-p-pg">4</span> PROVISIONAL_GREEN. Expired logs are UNVERIFIED, never passing.
+- The evidence layer is PARTIAL, not empty - do not re-extract what is already here: <span id="c-p-yaml">447</span> stored workflow.yml, <span id="c-p-runj">414</span> run/job JSON pairs, <span id="c-p-logs">5,840</span> gzip logs across <span id="c-p-folders">427</span> folders. Of <span id="c-p-revs">445</span> review documents, <span id="c-p-quote">121</span> quote a log line and <span id="c-p-rubric">101</span> meet the rubric. Verdicts: <span id="c-p-gv">395</span> GREEN_VERIFIED, <span id="c-p-pg">4</span> PROVISIONAL_GREEN. Expired logs are UNVERIFIED, never passing.
 
 THE THREE OLD "CRITICAL" CLAIMS ARE STALE — verify against main before propagating:
 - backup-verify.yml issue-spam: FIXED (now idempotent). Do not re-report; document as fixed.
@@ -573,7 +573,7 @@ WORK ORDER
    COST_DEFECT -> STALE -> NEVER_RAN), then skip any workflow with a live CLAIMS/<key>.json
    or an existing reviews/ entry (unless marked for re-verification).
 2. Pick work in this order: Q1 (failure>=10% and runs>=100, <span id="c-wo-q1">1</span> today); COST_DEFECT (<span id="c-wo-cd">1</span> today);
-   RED (<span id="c-wo-red">1</span>) / SILENT_FAILURE (<span id="c-wo-sf">1</span>); Q2 (<span id="c-wo-q2">88</span>); then Q3/Q4 and Q? (<span id="c-wo-qq">136</span>) last.
+   RED (<span id="c-wo-red">5</span>) / SILENT_FAILURE (<span id="c-wo-sf">2</span>); Q2 (<span id="c-wo-q2">88</span>); then Q3/Q4 and Q? (<span id="c-wo-qq">136</span>) last.
 3. Claim before you spend: create CLAIMS/<key>.json from _templates/CLAIM.json. 45-min lease,
    heartbeat every 15. Claim the defect class too (CLAIMS/defect-<name>.json) when shared.
 4. Collect (the ONLY quota-costing step):

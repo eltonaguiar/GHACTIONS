@@ -33,13 +33,12 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 397,
-  "BY_DESIGN": 56,
+  "GREEN_VERIFIED": 395,
+  "BY_DESIGN": 57,
+  "RED": 5,
   "PROVISIONAL_GREEN": 4,
-  "RED": 3,
   "SILENT_FAILURE": 2,
-  "COST_DEFECT": 1,
-  "NEVER_RAN": 1
+  "COST_DEFECT": 1
  },
  "workflows": [
   {
@@ -2811,10 +2810,12 @@
    "event_type": "schedule",
    "file": "ci-tests.yml",
    "last_completed_run": {
-    "id": 48783141835,
+    "id": 48868198827,
     "conclusion": "success",
-    "at": "2026-12-11T12:44:51Z",
-    "branch": "main"
+    "at": "2026-12-11T20:31:35Z",
+    "branch": "main",
+    "head_sha": "a354f599dca1b9b0f610d5b2a9c1b4801e9df8cc",
+    "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48868198827"
    },
    "path": ".github/workflows/ci-tests.yml",
    "priority": {
@@ -2838,7 +2839,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED on main after two fixes. Was failing/flaky: 20 failures in ~98 ci-tests runs over 48h, each a COLLECTION error that aborted all 747 tests. Two stacked sys.path defects: (1) scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert, which cannot work once pytest has imported the repo-root utils package (sys.modules is consulted before sys.path) - fixed relatively in #1958; (2) scripts/utils.py then inserted scripts/ at sys.path[0] unconditionally, so alpha_engine modules doing 'from config import DATA_DIR' got scripts/config.py instead - fixed in #1961 by inserting only when __package__ is unset. VERIFIED: dispatch 48513913741 on main, 'test (3.11): success', 'test (3.12): success'.\n\n2026-12-10T14:43Z Q1 IS STALE - re-measured live from the API. The stored cost block (849 runs / 14,106 min / 60.73% failure) comes from a 2026-12 usage export that predates the 2026-12-09 fixes to this file (PR single-leg matrix 96ec27ca84 'trim ci-tests PR matrix', the path filters, and the latest-wins concurrency group). Measured today across the last 100 runs fetched (95 completed) covering 2026-12-10T09:42Z..14:35Z: 72 success, 23 cancelled, **0 failures**, median duration 11.9 min, 19.5 runs/hour, events 86 pull_request / 8 push / 1 schedule. 995 runner-minutes over 4.9 h = 204 runner-min/hour = ~81.5 runner-hours/day if that rate holds - roughly 10x the export's ~470 min/day, because today is a PR storm, not because of defects. By the corpus's own definition that is Q2 (failure < 10%, runs >= 100 = reliable but busy), not Q1 - but the published quadrant stays derived from the export, because build_index.py computes it from the cost CSV and an override field no code reads would be a lie in the data. The staleness is recorded here and in reports/ instead. The cost lever left is RUNTIME, not matrix: xdist was tried and reverted because 7 tests mutate shared global state (documented at the matrix block, 311 s vs 409 s parallel but 7 failures), so the only safe saving is making those 7 hermetic first. Cancelled runs are 24% of starts and still burn ~3.4 min median each.",
+   "verdict_note": "GREEN_VERIFIED on main after two fixes. Was failing/flaky: 20 failures in ~98 ci-tests runs over 48h, each a COLLECTION error that aborted all 747 tests. Two stacked sys.path defects: (1) scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert, which cannot work once pytest has imported the repo-root utils package (sys.modules is consulted before sys.path) - fixed relatively in #1958; (2) scripts/utils.py then inserted scripts/ at sys.path[0] unconditionally, so alpha_engine modules doing 'from config import DATA_DIR' got scripts/config.py instead - fixed in #1961 by inserting only when __package__ is unset. VERIFIED: dispatch 48513913741 on main, 'test (3.11): success', 'test (3.12): success'.\n\n2026-12-10T14:43Z Q1 IS STALE - re-measured live from the API. The stored cost block (849 runs / 14,106 min / 60.73% failure) comes from a 2026-12 usage export that predates the 2026-12-09 fixes to this file (PR single-leg matrix 96ec27ca84 'trim ci-tests PR matrix', the path filters, and the latest-wins concurrency group). Measured today across the last 100 runs fetched (95 completed) covering 2026-12-10T09:42Z..14:35Z: 72 success, 23 cancelled, **0 failures**, median duration 11.9 min, 19.5 runs/hour, events 86 pull_request / 8 push / 1 schedule. 995 runner-minutes over 4.9 h = 204 runner-min/hour = ~81.5 runner-hours/day if that rate holds - roughly 10x the export's ~470 min/day, because today is a PR storm, not because of defects. By the corpus's own definition that is Q2 (failure < 10%, runs >= 100 = reliable but busy), not Q1 - but the published quadrant stays derived from the export, because build_index.py computes it from the cost CSV and an override field no code reads would be a lie in the data. The staleness is recorded here and in reports/ instead. The cost lever left is RUNTIME, not matrix: xdist was tried and reverted because 7 tests mutate shared global state (documented at the matrix block, 311 s vs 409 s parallel but 7 failures), so the only safe saving is making those 7 hermetic first. Cancelled runs are 24% of starts and still burn ~3.4 min median each.\n\n2026-12-11T20:30Z recheck: prior GREEN_VERIFIED is stale. Main runs 48864154233/48864095635 failed with no coverage-data artifacts after the writer filename changed without the upload path. PR #2188 merged 20:22:55Z and #2187 closed. PR run 48866208035 downloaded 3 coverage-data artifacts and passed the ratchet (16.72%, baseline 8.22%, tolerance 0.10pp). Post-merge main runs 48868373260/48868198827 still in progress at sample; issue #2182 remains OPEN pending green main. No full workflow audit claimed.\n\n20:33Z VERIFIED: main run 48868198827 at exact #2188 merge SHA passed all six shards and ratchet; all six coverage artifacts exist. Ratchet logs 16.73%, baseline 8.22%, tolerance 0.10pp, PASS (+8.51pp). Issue #2182 confirmed CLOSED at 20:32:30Z (our closure attempt found it already closed). Newer main run 48868373260 was still running at last sample.",
    "workflow_state": "active"
   },
   {
@@ -3481,9 +3482,9 @@
    "event_type": "schedule",
    "file": "copy-trader-forward-test.yml",
    "last_completed_run": {
-    "id": 48794263898,
-    "conclusion": "success",
-    "at": "2026-12-11T13:46:29Z",
+    "id": 48926651800,
+    "conclusion": "failure",
+    "at": "2026-12-12T03:42:48Z",
     "branch": "main"
    },
    "path": ".github/workflows/copy-trader-forward-test.yml",
@@ -3498,15 +3499,15 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-11T13:52:00Z",
+   "reviewed_at": "2026-12-12T04:08:19Z",
    "shard": 6,
    "slug": "copy-trader-forward-test",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48794263898 (2026-12-11T13:46Z schedule): 'Pushed successfully on attempt 1' after clone_active_picks 0/100 resolved",
+   "verdict": "RED",
+   "verdict_note": "2026-12-12 fleet review: scheduled run 48926651800 (2026-12-12T03:42:48Z, main) FAILED in 'Commit and push changes'. .github/scripts/safe_push.sh logged 'FATAL: deepen fetch timed out after 90s — shallow repo cannot rebase', then a 90s rebase timeout, a 90s merge timeout, and '! [rejected] HEAD -> main (fetch first)'; the loop then printed 'ERROR: push budget of 270s exhausted after 1 attempt(s)' and exited 1. The three consecutive 90s timeouts consume the entire 270s budget, so MAX_RETRIES=8 is never reached and this run's work was not persisted to main. Defect class is in the shared push helper, not this workflow's own logic. Prior 11 scheduled runs were green (2026-12-11T16:41Z..2026-12-12T02:43Z). Next run must show 'Pushed successfully on attempt 1' in the 'Commit and push changes' step.",
    "workflow_state": "active"
   },
   {
@@ -5769,7 +5770,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-12T04:08:19Z",
    "shard": 7,
    "slug": "discord-heartbeat",
    "triggers": [
@@ -5778,7 +5779,7 @@
    ],
    "verdict": "BY_DESIGN",
    "verdict_note": "gh jobs: heartbeat=success, steps_failed=0 gh jobs fallback (tracker run_jobs empty): heartbeat job success, steps_failed=[]. gh workflow state=active (INDEX disabled_manually stale). || 2026-12-10 RECLASSIFIED GREEN_VERIFIED -> BY_DESIGN: discord-heartbeat.yml is NOT on main (checked against the live contents/.github/workflows listing, 427 files). A green verdict describes a run that happened while the file existed, but a row whose workflow cannot run any more must not present as green - same treatment as battle_test, whose .yml was retired. Last known run unknown at 2026-12-09T00:45:14Z retained as history. Retired file, not a defect.\n\n2026-12-10T13:47Z DEAD SCHEDULE (verified on the per-IP bucket before both budgets ran dry). discord-heartbeat has **1,199 completed `event=schedule` runs** and `event=push` total_count=**1** - the single push run is the 2026-12-09T10:45:18Z burst failure (conclusion=failure). Its **last scheduled run was 2026-12-09T00:35:34Z (success)**; with a 4-hourly cron that is ~9 missed firings and ~37h of silence by 13:47Z. NOT repo-wide, NOT quota, NOT rate limiting: five sampled scheduled workflows fired within 0.0-1.3h of the same moment (meme-scanner-v2 0.1h, now-scanner 0.0h, cross-aggregator 0.1h, tv-paper-tpsl-watchdog 0.4h, audit-dashboard 1.3h). It is specific to this workflow. The corpus currently carries it as BY_DESIGN, which is wrong for a workflow with a live 4-hourly cron. The same class is already documented in-file for backup-verify.yml (2026-12-09 note: '0 schedule-event runs ... despite this cron ... merging a change to this file should re-register the workflow schedule'), so the remedy to try is the same: a touch that forces schedule re-registration, then confirm a schedule run appears every 4h.\n\n2026-12-10T14:05Z CORRECTION to my 13:47Z note: the missing schedule is NOT a defect. `gh api /actions/workflows` reports this workflow's state as **`disabled_manually`** (id 281985615, path .github/workflows/discord-heartbeat.yml). That explains every observation: 1,199 completed `event=schedule` runs ending 2026-12-09T00:35:34Z, then nothing on the 4-hourly cron, plus a single `event=push` run at 2026-12-09T10:45:18Z that failed with ZERO jobs (GitHub records the run and refuses to execute it when the workflow is disabled). So the schedule did not 'stop firing' - it was switched off deliberately, and the corpus's BY_DESIGN verdict was right. My earlier 'DEAD SCHEDULE ... ~9 missed firings' framing was wrong and is retracted here. What remains true and useful: the file is still on main with a live 4-hourly cron, so if someone re-enables it, it will start running again.",
-   "workflow_state": "active"
+   "workflow_state": "disabled_by_rename"
   },
   {
    "category": "dispatch",
@@ -6356,7 +6357,7 @@
     "findings": []
    },
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-08",
+   "reviewed_at": "2026-12-11T15:10:00Z",
    "shard": 5,
    "slug": "eq-forward-tracker",
    "triggers": [
@@ -6364,7 +6365,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "EA7770/ea7770abdb80 fixed gap-down stop fills; state file needs re-stamp",
+   "verdict_note": "badge-only-K run 48723633359: 2026-12-11T05:51:08.2020689Z no material change - nothing to commit",
    "workflow_state": "active"
   },
   {
@@ -6398,7 +6399,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11T15:10:00Z",
    "shard": 0,
    "slug": "equities-agent",
    "triggers": [
@@ -6406,7 +6407,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "badge-only-K run 48791050963: 2026-12-11T13:22:16.9045779Z Pushed successfully on attempt 1",
    "workflow_state": "active"
   },
   {
@@ -6440,7 +6441,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11T15:10:00Z",
    "shard": 4,
    "slug": "etf-agent",
    "triggers": [
@@ -6448,7 +6449,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "badge-only-K run 48803423242: 2026-12-11T14:34:33.0381911Z Pushed successfully on attempt 1",
    "workflow_state": "active"
   },
   {
@@ -6482,7 +6483,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11T15:10:00Z",
    "shard": 4,
    "slug": "etf-bond-scanner",
    "triggers": [
@@ -6490,7 +6491,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "badge-only-K run 48804424058:  2026-12-11 14:40:46,203 [__main__] INFO: Bond Scanner complete: 5 total signals",
    "workflow_state": "active"
   },
   {
@@ -6524,7 +6525,7 @@
     "findings": []
    },
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11T15:10:00Z",
    "shard": 2,
    "slug": "etf-forward-tracker",
    "triggers": [
@@ -6532,7 +6533,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 712 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: track=success Supersedes INDEX failure 47996598990 (2026-12-08, regression gate). Latest main 2026-12-09 schedule success.",
+   "verdict_note": "badge-only-K run 48723211636: 2026-12-11T05:47:53.3006662Z Pushed dbe04b9f8 on index-only attempt 1",
    "workflow_state": "active"
   },
   {
@@ -6566,7 +6567,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11T15:10:00Z",
    "shard": 2,
    "slug": "etf-trend-forward-month-end",
    "triggers": [
@@ -6574,7 +6575,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "badge-only-K run 48665343425: 2026-12-10T22:45:09.3623370Z Ledger unchanged — nothing to commit",
    "workflow_state": "active"
   },
   {
@@ -6608,7 +6609,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11T15:10:00Z",
    "shard": 1,
    "slug": "f821-gate",
    "triggers": [
@@ -6617,7 +6618,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict_note": "badge-only-K run 48807117956: 2026-12-11T14:53:57.4477231Z f821_gate: OK -- no undefined names",
    "workflow_state": "active"
   },
   {
@@ -6882,7 +6883,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11T15:10:00Z",
    "shard": 7,
    "slug": "feed-health",
    "triggers": [
@@ -6890,7 +6891,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md",
+   "verdict_note": "badge-only-K run 48805303787: 2026-12-11T14:43:30.9102553Z OK age_s=5905 sources=139 payload_stale=False",
    "workflow_state": "active"
   },
   {
@@ -7941,9 +7942,9 @@
    "event_type": "schedule",
    "file": "gha-failure-digest.yml",
    "last_completed_run": {
-    "id": 48785766506,
+    "id": 48871289281,
     "conclusion": "success",
-    "at": "2026-12-11T12:50:02Z",
+    "at": "2026-12-11T20:40:32Z",
     "branch": "main"
    },
    "path": ".github/workflows/gha-failure-digest.yml",
@@ -7966,7 +7967,7 @@
     ]
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-11",
    "shard": 5,
    "slug": "gha-failure-digest",
    "triggers": [
@@ -7974,7 +7975,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Latest run 48871289281 succeeded; issue #2190 remains open for two upstream workflow failures.",
    "workflow_state": "active"
   },
   {
@@ -14142,9 +14143,9 @@
    "event_type": "schedule",
    "file": "quan-engine-live.yml",
    "last_completed_run": {
-    "id": 48795541113,
-    "conclusion": "success",
-    "at": "2026-12-11T13:51:45Z",
+    "id": 48927246466,
+    "conclusion": "failure",
+    "at": "2026-12-12T03:49:14Z",
     "branch": "main"
    },
    "path": ".github/workflows/quan-engine-live.yml",
@@ -14159,15 +14160,15 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-12T04:08:19Z",
    "shard": 6,
    "slug": "quan-engine-live",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md",
+   "verdict": "RED",
+   "verdict_note": "2026-12-12 fleet review: scheduled run 48927246466 (2026-12-12T03:49:14Z, main) FAILED in 'Commit results'. .github/scripts/safe_push.sh logged 'FATAL: deepen fetch timed out after 90s — shallow repo cannot rebase', then a 90s rebase timeout, a 90s merge timeout, and '! [rejected] HEAD -> main (fetch first)'; the loop then printed 'ERROR: push budget of 270s exhausted after 1 attempt(s)' and exited 1. The three consecutive 90s timeouts consume the entire 270s budget, so MAX_RETRIES=8 is never reached and this run's work was not persisted to main. Defect class is in the shared push helper, not this workflow's own logic. Prior 11 scheduled runs were green (2026-12-11T21:47Z..2026-12-12T03:23Z). The scan itself completed (picks evaluated); only the results commit failed. Next run must show the 'Commit results' step ending with 'Pushed successfully on attempt 1'.",
    "workflow_state": "active"
   },
   {
@@ -14322,7 +14323,13 @@
    "crons": 0,
    "event_type": "workflow_dispatch",
    "file": "queue-reaper-selftest.yml",
-   "last_completed_run": null,
+   "last_completed_run": {
+    "id": 47993339051,
+    "conclusion": "success",
+    "at": "2026-12-08T05:26:45Z",
+    "branch": "main",
+    "event": "workflow_dispatch"
+   },
    "path": ".github/workflows/queue-reaper-selftest.yml",
    "priority": {
     "quadrant": "Q?",
@@ -14335,14 +14342,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-12T04:08:19Z",
    "shard": 4,
    "slug": "queue-reaper-selftest",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "NEVER_RAN",
-   "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> NEVER_RAN: the workflow has exactly two runs (47993367631 at 05:19:33Z and 47993546618 at 05:20:53Z on 2026-12-08), BOTH cancelled, both workflow_dispatch, and no successful run in the API's history. Nothing has ever executed to completion, so there is no evidence to be green about. A cancelled dispatch is not a failure - it is an absence. || last_completed_run cleared deliberately: no run of this workflow has ever completed. The two dispatch runs it has are listed in cancelled_runs. NEVER_RAN means 'no completed run in the collected window', which is exactly this row's state; keeping a completed-run record alongside that verdict is what check_verdict_consistency flags.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "Diagnostic harness: workflow_dispatch only, no schedule, deliberately holds a concurrency group with cancel-in-progress: false; it does no work beyond holding a slot. The 2026-12-10 NEVER_RAN label was factually wrong: run 47993339051 completed SUCCESS on 2026-12-08 (dispatch 05:19:20Z, updated 05:26:45Z — it held its 300s slot and exited 0). The two later dispatches that morning (47993367631 05:19:33Z, 47993546618 05:20:53Z) were cancelled by design: dispatching twice in quick succession is exactly the starvation shape the harness reproduces. 'No successful run in the API's history' is false. BY_DESIGN replaces NEVER_RAN; no green claim is made for a no-op harness.",
    "workflow_state": "active"
   },
   {
@@ -17804,7 +17811,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-12T04:08:19Z",
    "shard": 7,
    "slug": "torontoevent-rapid-validation",
    "triggers": [
@@ -17812,7 +17819,7 @@
     "workflow_dispatch"
    ],
    "verdict": "RED",
-   "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced. | 2026-12-11 14:10Z recheck: scheduled 13:00Z and 14:00Z failed after a 12:00Z success; job 150027166742 logged mysqli access denied and last_updated=Never. Cause and next scheduled recovery unverified. See reviews/2026-12-11T1410Z-db-denied-recheck.md.",
+   "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced. | 2026-12-11 14:10Z recheck: scheduled 13:00Z and 14:00Z failed after a 12:00Z success; job 150027166742 logged mysqli access denied and last_updated=Never. Cause and next scheduled recovery unverified. See reviews/2026-12-11T1410Z-db-denied-recheck.md. | 2026-12-12 04:08Z recheck: the pipeline is green again — latest main runs success (run 48928257225 at 04:00:15Z attempt 1; run 48922533183 at 03:00:20Z attempt 3; run 48916449263 at 02:00:27Z attempt 1) after the 2026-12-11 13:00Z/14:00Z mysqli access-denied failures. The verdict stays RED because the caveat the freshness gate cannot catch is unaddressed: no open signals, and the .ca endpoint's last_updated was ~20 days old. Fresh-data production has not been re-verified, so this is recovery of plumbing, not evidence of data.",
    "workflow_state": "active"
   },
   {
