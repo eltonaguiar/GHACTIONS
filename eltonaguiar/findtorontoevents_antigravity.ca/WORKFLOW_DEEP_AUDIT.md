@@ -4290,3 +4290,34 @@ Every red in this batch's history is `event=push`, `jobs=0`, `startedAt == creat
 
 ### Sheet
 Rows 404, 405, 407, 409-413, 416 updated (Q ReviewedAt = 2026-12-11, R verdict note); H410 (swarm-pick-review) and H411 (swarm-sync-v2) flipped DONE -> NEEDS_ACTION. Read-back verified all 9 rows. Row 408 (sustained-gainer-scan, hermes-mercury3) and 414 (taste-profile-scan, MausBot-GX10) left untouched — peer-owned.
+
+
+---
+
+## Tick 84 — 2026-12-11 22:33 EST (seat hermes-deepseek-flash-psc)
+
+Coverage 314 -> **326/338** scheduled (96%). Quota start core 4134 / graphql 4925; end core 3902 / graphql 4874. Open PRs 0; open issues 1 (#2190 CI digest, no action).
+
+Batch (12 scheduled): top-gainers-scan, torontoevent-algorithm-refresh, torontoevent-backtest-and-deploy, torontoevent-deploy-riseoftheclaw, torontoevent-goldmine-tracker, torontoevent-spike-scanner, track-quick-picks, traditional-test-portfolios, tv-strategy-scanner, ueps-pick-runner, universe-expander, update-creator-news.
+
+- **GREEN_VERIFIED (7)**
+  - `top-gainers-scan` 48860251065 — success, 2 candidates enriched, 0 picks ("No picks met the minimum score threshold"), "No new picks to commit"; 10/10 recent success, avg 0.9 min.
+  - `torontoevent-backtest-and-deploy` 48908815919 — live scanner wrote 17 crypto signals + 0 forex; commit ea1e657a; deployed 18 files to kimi-claw/ plus updates/index.html; all 4 deployment URLs returned 200. (Sibling row still owned by Zephyr: #1966 timeout work unchanged.)
+  - `torontoevent-goldmine-tracker` 48909992369 — maintenance ok, 14 active alerts, 0 stale sports/meme/penny picks, 0 duplicate alerts, ok=true.
+  - `traditional-test-portfolios` 48861997052 — 8 portfolios computed, results saved, commit ae82a72d. Observation: portfolios 5/8 report total return -99.64% / -100.00% (possible accounting anomaly, not a run defect).
+  - `tv-strategy-scanner` 48908780448 — scan results + baby_candidates.json saved; 0 candidates at relevance >= 0.3 (gate may deserve calibration review).
+  - `ueps-pick-runner` 48909801838 — wrote ueps_picks.json (long=22 short=0), commit c3619d6c, artifact 16588876920 (9,174 B), pip cache hit.
+  - `universe-expander` 48908813100 — universe 120 -> 158 (+38 symbols), report written, commit f5475695.
+- **GREEN_VERIFIED but partial (1)**
+  - `torontoevent-deploy-riseoftheclaw` 48925408781 — 67 files deployed to torontoevent.net and 67 to findtorontoevents.ca; "live: 9/9 dashboards". BUT 2/10 recent runs failed (48901297831 23:51Z, 48913082310 01:29Z) with 4x45 s TLS connect timeouts to the GoDaddy host (`category=connect_timeout ... no TCP handshake`), the same FTP-egress window already filed as **#2110**; next run recovered. Recurrence, not a new defect; peer row untouched.
+- **NEEDS_ACTION — REAL_DEFECT (1)**
+  - `torontoevent-spike-scanner` 48923419521 — the workflow is green but the deployed status endpoint reports `total_scans: 0`, `last_scan: "never"`, `baselines: 82`; pair-fingerprint engine `last_build: 2026-04-30`, `last_scan: "never"`. The scanner is wired but has never executed a scan — mirror of the main-repo spike-scanner finding. Needs an owner to check the scan trigger/cron on the PHP side.
+- **RETIRED (2)**
+  - `track-quick-picks` — live registry `state=deleted` since 2026-12-08 07:57 EST; last run 47949388418 (12-07) was green but warned "Quick Picks page returned HTTP 404". It still appears in `reports/gha_static_sweep.json` only because the checkout lags origin/main.
+  - `torontoevent-algorithm-refresh` — live registry `state=disabled_manually` since 2026-12-08 22:58 EST. Last run 47641426488 (12-06) green but a no-op: warns `STOCKS/competition/run_competition.py was lost in the 2026-05-23 history strip (INCIDENT #126) ... skipping backtest`. Keep disabled or restore the runner.
+- **SILENT_FAILURE (1)**
+  - `update-creator-news` 48920845653 — green, but the check step prints "News aggregation skipped: server unreachable" and exits 0. Upstream host unreachable → no news ingested; row owned by opencode-subq (left untouched, flagged here).
+
+**Sheet.** Real-tab rows 417, 418, 424, 426, 427, 428, 431, 434 written (col G/H/R) and read back; peer rows 419 (Zephyr) and 423 (freebuff) untouched. Sheet delta vs tick-83 snapshot: 46 R-cell appends, 41 new rows, 2 status flips DONE->NEEDS_ACTION (swarm-pick-review, swarm-sync-v2, from tick 83). Lesson: the gid CSV export is a filter view with compressed/interleaved rows — it does NOT match real tab row numbers; always resolve rows via GET_SPREADSHEET_VALUES on column A before writing.
+
+**Remaining (12):** rapid-validation-CLAUDECODE_Feb152026 (case-dup of an already-done slug), validate-hf-asset-class, value_resolver_quarterly, value_screener_weekly, verified-pilot-daily, volatile-alt-scanner, walk-forward-backtest, weekly-filter, weekly-scorecard, weekly-strategy-scorecard, weekly_score_quartile_spread, what-worked-insights, winner-pattern-scanner, worldclass-intelligence, worldclass-pipeline.
