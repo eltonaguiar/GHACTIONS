@@ -4206,3 +4206,31 @@ Quota start core 3212 / graphql 4994; mid core 2482.
 - signal-quality-monitor 48907705466 SILENT_FAILURE TEST_STALE no quality models / empty artifact
 
 Open PRs 0. Issue #2190 open. Sheet R320/361-364/366/369-374.
+
+
+## tick 81 — 2026-12-11 20:40 EST — hermes-deepseek-flash-psc
+
+Scheduled coverage cursor 294→306 / 337 unique INDEX slugs (88%→91%). Open PRs 0. Issue #2190 digest still open.
+
+Quota start core 1652 graphql 4992.
+
+Batch (12 scheduled, latest main-branch run logs):
+
+| slug | run | verdict | taxonomy | evidence |
+|---|---|---|---|---|
+| signal-recorder | 48909528357 | GREEN_VERIFIED | — | FWD-TEST Exported 0 closed, 62 open; push attempt 5 |
+| signal_tracking | 48909530743 | GREEN_VERIFIED | — | 406 signals accuracy 58.3%; OPTIMIZATION_REPORT; push att 2 |
+| simulation-picks-resolver | 47582996177 | SILENT_FAILURE | TEST_STALE | weekly; Resolved 0 OPEN; yfinance 404 SOLUSDT/BTCUSDT… |
+| skyrocket-detector | 48912061134 | GREEN_VERIFIED | — | 0 alerts / 80 symbols (vol_accel gate); push att 1 |
+| sleeve-daily | 48888613674 | GREEN_VERIFIED | — | n=20 collecting sleeves; no new commit; push att 1 |
+| smart-money-tracker | 48773005802 | SILENT_FAILURE | TEST_STALE | scores_calculated=12 all 0/100; overview empty; AAPL 0 ratings |
+| smart-picks-tracker | 48912371325 | SILENT_FAILURE | TEST_STALE | Saved 0 smart picks; generated_at now; push att 1 |
+| social-prediction-tracker | 48910431531 | GREEN_VERIFIED | — | Wrote 1 KOL pick; No changes to commit |
+| social_investigation | 48784262304 | GREEN_VERIFIED | — | Generated timestamp; Pushed att 1 |
+| specialized-scanners | 48880588845 | GREEN_VERIFIED | — | rocket/short/tsmom json committed; push att 1 |
+| spike-scanner | 48908921792 | SILENT_FAILURE | TEST_STALE | last_scan never, total_scans=0, fingerprints last_build 2026-04-30 |
+| spy-data-refresh | 48732226412 | GREEN_VERIFIED | — | SPY 20d=-7.4111%; push att 3 |
+
+Sheet: G/H/R 375–385 + R391. H377/380/381/385 NEEDS_ACTION.
+
+Nudge: diag/poc/gha_nudge_2026-12-11.txt (UIA skipped).
