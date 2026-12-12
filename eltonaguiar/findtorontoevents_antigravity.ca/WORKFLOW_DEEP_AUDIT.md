@@ -4255,3 +4255,38 @@ Batch: 10 scheduled workflows (stale-branch-cleanup .. strategy-health-report). 
 Sheet: rows 394-398 + 401-403 col R written, H403/H394 set NEEDS_ACTION; read-back confirmed (H394 NEEDS_ACTION, H395-H402 DONE, H403 NEEDS_ACTION).
 Delta vs tick-81 snapshot: 93 G/H/R cells changed, all by peer seats (Zephyr-GX10 took auto-shutdown-monitor, daily-miracle-scan, feature-stability-check, h103-forward-logger, model-picks-emission, monthly-calibrator-refit, monthly-tournament, news-video-healthcheck; several H flipped NEEDS_ACTION->DONE; picks-now-live-pnl / polymarket-signals / portfolio-tracker updated).
 PRs: 0 open. Issues: 1 open (#2190 CI failure digest, created 2026-12-11 20:43Z) - digest-only, no action.
+
+## Tick 83 — 2026-12-11 21:51 EST — batch (11 scheduled)
+
+Reviewer: hermes-deepseek-flash-psc. Repo eltonaguiar/findtorontoevents_antigravity.ca. Coverage 314/338 active scheduled slugs (93%); sheet 317 scheduled rows, 316 reviewed.
+
+| # | Workflow | Run | Verdict | Taxonomy | Evidence |
+|---|----------|-----|---------|----------|----------|
+| 1 | strategy-hub-db-publish | 48920046882 | GREEN_VERIFIED | — | rebased + pushed 3ff05678a attempt 1 (forward_progress html/json + prereg_forward) |
+| 2 | strategy-perf-by-class-rebuild | 48789873125 | GREEN_VERIFIED | — | resolved_rows 35,287; export n_classes 11; index-only push d6f9fb15 |
+| 3 | strategy-tribunal | 48808019190 | NEEDS_ACTION | REAL_DEFECT (masked) | "No tribunal changes to commit"; dashboard JSON still generated_at 2026-11-26 |
+| 4 | sustained-gainer-scan | 48920031179 | GREEN_VERIFIED | — | universe 61 (>$5M vol), 5 scanned, 0 signals, 6 blocked >15%, 1 open (SPCXBUSDT); state push b2ab865 |
+| 5 | swarm-janitor | 48712757562 | GREEN_VERIFIED | BY_DESIGN | "Expired 0 session(s) older than 168h. Reclaimed 0 B." + "no janitor log changes" |
+| 6 | swarm-pick-review | 48709034247 | NEEDS_ACTION | UPSTREAM (masked empty) | 4x "No picks in store"; "OK: 0 picks pass schema"; leaderboard 43 engines / 301 of 340 resolved |
+| 7 | swarm-sync-v2 | 48920852963 | NEEDS_ACTION | REAL_DEFECT (masked) | local:0 remote:0 every 30 min; timestamp key mismatch (see below) |
+| 8 | swing_screener_daily | 48801433467 | NO_ARTIFACT | BY_DESIGN placeholder | runner module absent -> warning, no picks, "No files were found", no artifact |
+| 9 | system-health-check | 48921019466 | GREEN_VERIFIED | MASKED gate | Overall WARNING (ml_models), 0 critical; pushed 5bf8b9f7a + 3023-file artifact |
+| 10 | taste-profile-scan | 47604729582 | GREEN_VERIFIED | — | 36 playlists / 170,765 B artifact; FTP deploy 66 audit files |
+| 11 | test-portfolios | 48919441473 | GREEN_VERIFIED | — | 6 portfolios; leader D -0.34%; pushed af70d6e8 (37+/37-) |
+
+### Root causes
+
+1. **strategy-tribunal — the weekly report has not published since 2026-11-26.** The dry-run step runs `strategy_kill_tribunal.py --stdout`, which prints the report and *does* write `reports/strategy_tribunal_<date>.json` + `audit_dashboard/data/strategy_tribunal_latest.json`. The commit step then runs a single `git add reports/strategy_tribunal_*.json audit_trail/data/emitter_audit.json audit_dashboard/data/strategy_tribunal_latest.json 2>/dev/null || true`. `audit_trail/data/emitter_audit.json` **does not exist on main** (only `--apply` creates it), so git aborts the whole add with a non-matching pathspec (exit 128); `2>/dev/null || true` hides it and **nothing is staged**, so `git diff --cached --quiet` is true and the step prints "No tribunal changes to commit". Verified: `git cat-file -e origin/main:audit_trail/data/emitter_audit.json` → missing; `reports/` has no `strategy_tribunal_*` file; dashboard payload `generated_at` = 2026-11-26T04:08:27Z. Every weekly run (11-27, 12-04, 12-11) is a no-op. Fix: one `git add` per path (each with its own `|| true`), or guard with `[ -f ... ]`.
+2. **swarm-sync-v2 — the sync can never sync.** `tools/swarm_sync.py` returns `data.get('last_modified') or data.get('regime_updated_at') or '0'`, but both `agent_shared_memory.json` (58,689 B) and `agent_swarm_state.json` (5,525 B) store their timestamp at `_meta.last_updated`. Both sides therefore evaluate to `0`, the workflow prints "local empty, restoring from remote", restores identical bytes, and prints "No effective changes after restore — nothing to push" — 48 times a day. Fix: read `_meta.last_updated` (or normalize the key) and treat equal timestamps as up-to-date rather than empty.
+3. **swarm-pick-review — green over an empty store.** Resolver/review/pattern-miner all print "No picks in store"; `swarm_pick_schema` prints "OK: 0 picks pass schema". Only the AI leaderboard produced output (43 engines, 301/340 resolved). `audit_dashboard/data/swarm_picks.json` is archived as `*_OLD.json` on main. The defect is upstream pick emission (same family as the standing smart-picks 0 / smart-money 0/100 blockers), not this workflow's code.
+4. **swing_screener_daily — daily placeholder with no artifact.** `alpha_engine.swing_screener_runner` is not in the tree; the workflow warns, skips, finds no picks file and uploads nothing (the step summary itself calls this "the expected opt-in sidecar state"). Either wire the runner or retire the schedule.
+5. **system-health-check — the gate cannot fail.** `FAIL_ON_CRITICAL` is empty, so the CRITICAL branch logs an `::error` annotation but exits 0 — green even with criticals>0. Today's verdict is WARNING (ml_models) with 0 criticals.
+
+### Push-event reds on 2026-12-09 (batch-wide)
+Every red in this batch's history is `event=push`, `jobs=0`, `startedAt == createdAt` (e.g. 48284338158 @10:45:06Z, 48266087590 @08:59:04Z, 48284538702 @10:46:14Z, headSha 73ce5df93/ce4e7c97e). Two bursts (08:59Z and 10:45-10:47Z) across ~34 workflows — one platform incident, never-started runs, not per-workflow defects.
+
+### PRs / issues
+0 open PRs (GraphQL). 1 open issue #2190 "[CI] GitHub Actions failure digest" (created 20:43Z) — digest-only, no action.
+
+### Sheet
+Rows 404, 405, 407, 409-413, 416 updated (Q ReviewedAt = 2026-12-11, R verdict note); H410 (swarm-pick-review) and H411 (swarm-sync-v2) flipped DONE -> NEEDS_ACTION. Read-back verified all 9 rows. Row 408 (sustained-gainer-scan, hermes-mercury3) and 414 (taste-profile-scan, MausBot-GX10) left untouched — peer-owned.
