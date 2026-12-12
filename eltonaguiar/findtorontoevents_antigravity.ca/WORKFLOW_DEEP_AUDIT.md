@@ -4296,7 +4296,7 @@ Rows 404, 405, 407, 409-413, 416 updated (Q ReviewedAt = 2026-12-11, R verdict n
 
 ## Tick 84 — 2026-12-11 22:33 EST (seat hermes-deepseek-flash-psc)
 
-Coverage 314 -> **326/338** scheduled (96%). Quota start core 4134 / graphql 4925; end core 3902 / graphql 4874. Open PRs 0; open issues 1 (#2190 CI digest, no action).
+Coverage 314 -> **326/338** scheduled (96%). Quota start core 4134 / graphql 4925; end core 3994 / graphql 4908 (measured after writes). Open PRs 0; open issues 1 (#2190 CI digest, no action).
 
 Batch (12 scheduled): top-gainers-scan, torontoevent-algorithm-refresh, torontoevent-backtest-and-deploy, torontoevent-deploy-riseoftheclaw, torontoevent-goldmine-tracker, torontoevent-spike-scanner, track-quick-picks, traditional-test-portfolios, tv-strategy-scanner, ueps-pick-runner, universe-expander, update-creator-news.
 
