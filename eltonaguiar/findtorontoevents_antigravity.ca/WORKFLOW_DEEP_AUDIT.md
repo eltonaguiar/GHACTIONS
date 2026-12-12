@@ -4404,7 +4404,7 @@ Batch: the last 7 scheduled workflows. Six of them plus 7 unclaimed dispatch-onl
 ### Coverage arithmetic
 - Scheduled corpus: **336/336 reviewed (100%)** — cursor `done` now contains every slug in `reports/gha_static_sweep.json` with `scheduled: true`. Verified programmatically: `scheduled not in done == 0`.
 - Unclaimed sheet rows: **10 → 0**. All ten were non-scheduled (dispatch-only or deleted YAML), which is why they could sit unclaimed without breaking scheduled coverage.
-- Whole-file corpus: 354/410 workflow files have a done entry (86%); the remainder are non-scheduled dispatch-only files without sheet rows.
+- Whole-file corpus: **337/410** current file slugs have a done entry (82%); **73 have none**, and every one of them is non-scheduled (dispatch-only, `.disabled`/`.retired`, or a template). The `done` list holds 354 names, 17 of which are stale/renamed slugs that no longer match a file — that is why 354 ≠ 410-73.
 - Sheet status counts after this tick: DONE 387→(unchanged for peers), NEEDS_ACTION 35, DISCARD 25, PROVISIONAL_GREEN 7, GREEN_VERIFIED 9, RETIRED 5, PENDING_VALIDATION 1.
 - Delta vs the tick-85 snapshot: 8 changes in the previous tick's own rows (validate-hf, verified-pilot-daily, volatile-alt-scanner, weekly-filter, weekly-scorecard), 1 new row `zero-job-run-guard` added by another seat, 0 regressions, 0 newly DONE by other seats.
 
