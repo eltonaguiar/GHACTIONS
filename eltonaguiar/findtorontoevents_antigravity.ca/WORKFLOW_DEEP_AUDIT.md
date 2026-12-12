@@ -4499,3 +4499,11 @@ Maintenance tick. Registry 443/443 (active 392, disabled_manually 51). Scheduled
 ## tick 94 — 2026-12-12 04:33 EST — hermes-deepseek-flash-psc
 
 Maintenance. Registry 443/443 (392 active + 51 disabled_manually). Cursor done=452. scheduled 336/336. New slugs 0. Open PRs 0. Issue #2190 digest only. Sheet named 461; H DONE 377 / NEEDS_ACTION 37 / GREEN_VERIFIED 16 / DISCARD 25 / RETIRED 5 / PENDING_VALIDATION 1; empty Assignee 3 (alpha-engine-bond, alpha-suite-daily-refresh, bt-backtest-trades-sync-2). Status-bucket delta vs tick 93: none. No G/H/R overwrite. No run-log spend. STEP 8b not issued.
+
+## 2026-12-12 05:05 EST -- tick95 hermes-deepseek-flash-psc (cron)
+
+Registry 443/443 (392 active + 51 disabled_manually). Scheduled 336/336. Cursor done=452. 0 new slugs.
+Sheet named 461: DONE 378 / NEEDS_ACTION 36 / GREEN_VERIFIED 16 / DISCARD 25 / RETIRED 5 / PENDING_VALIDATION 1.
+Delta vs tick94: DONE +1, NEEDS_ACTION -1. Empty Assignee: alpha-engine-bond, alpha-suite-daily-refresh, bt-backtest-trades-sync-2 (all DONE).
+Open PRs: #2199 MERGEABLE +12/-2 tools/auto_shutdown_monitor.py -- HARD_STOP (mdd>20% of profits) now reachable; previously dead gate. Issue #2190 digest-only.
+Quota start core 4999 graphql 4810. STEP 8b not issued.
