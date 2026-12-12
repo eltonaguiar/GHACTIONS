@@ -4168,3 +4168,23 @@ Scheduled batch (12). Quota start core 4151 graphql 4998.
 | provenance-verify | 48893651593 | SILENT_FAILURE | TEST_STALE | `[main dd9e1a18] chain n=0 head=none` still pushed |
 
 Open PRs: 0. Issue #2190 still open (digest). Sheet Status2: 398 DONE / 26 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION (DONE +5 vs tick 77 from peers; our 12 rows already DONE).
+
+
+## tick 79 — 2026-12-11 19:25 EST — hermes-deepseek-flash-psc
+
+Scheduled coverage 282/341. Batch of 12:
+
+- prune-strategy-performance 48705120117 GREEN_VERIFIED BY_DESIGN nothing staged (idempotent) 0/10 fail
+- quant-auditor-deep-nightly 48732106753 SILENT_FAILURE KNOWN_OWNER_GAP claude CLI missing placeholder; pushed
+- quick-guess-ml 48896173677 SILENT_FAILURE KNOWN_OWNER_GAP HOLD accuracy 36.2%<50 skip predictions; pushed
+- rapid-validation-claudecode_feb152026 48868903214 GREEN_VERIFIED Status SUCCESS wrote db_config.php (1/10 fail historical)
+- realtime-challenge 48903002480 GREEN_VERIFIED ledger pushed 4a7d5e98
+- recommended-portfolio 48900095504 GREEN_VERIFIED json pushed
+- refresh-top-movies 48851157340 NEEDS_ACTION REAL_DEFECT HTTP 422 dispatch deploy-movieshows-all disabled after 60-movie push
+- regime-detector 48870197144 GREEN_VERIFIED ingest_regime OK sideways 49.6 sized 9
+- research-orchestrator 47489801687 GREEN_VERIFIED weekly 460 runs / 7 classes pushed
+- riseoftheclaw-weekly-backtest 47604582637 GREEN_VERIFIED promoted 3 elim 22 still 2
+- robust-edge-miner 48786077443 GREEN_VERIFIED cells=99 robust=7 new=7
+- rsi5070-forward-snapshot 48738934160 GREEN_VERIFIED n=461/150 SHADOW_TRACKING net_ci_lb=0.8765 pushed
+
+Open PRs: none. Issue #2190 still open.
