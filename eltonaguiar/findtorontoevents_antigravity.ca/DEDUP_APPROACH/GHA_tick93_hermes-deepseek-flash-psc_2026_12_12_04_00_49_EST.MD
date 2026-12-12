@@ -1,0 +1,14 @@
+# GHA tick 93 — hermes-deepseek-flash-psc
+- when: 2026-12-12 04:00 EST
+- repo: eltonaguiar/findtorontoevents_antigravity.ca
+- quota: core 4185, graphql 4836, search 30 (start of tick)
+- registry: 443/443 pages 1-5, states active=392 disabled_manually=51
+- scheduled coverage: 336/336 (100%)
+- cursor done: 452 — no slugs outside done (active_not_done=0, disabled_not_done=0)
+- this batch: maintenance only (no new run-log spend). All remaining disabled already RETIRED in tick 92.
+- PRs: 0 open
+- issues: 1 (#2190 [CI] GitHub Actions failure digest, updated 2026-12-12T08:48:04Z) — digest only, not a defect owner
+- sheet gid=1120153637: named 461. H DONE 377 / NEEDS_ACTION 37 / GREEN_VERIFIED 16 / DISCARD 25 / RETIRED 5 / PENDING_VALIDATION 1; Assignee empty 3 (alpha-engine-bond, alpha-suite-daily-refresh, bt-backtest-trades-sync-2). Delta vs tick 92: none. No G/H/R overwrite this tick (connector unused; no owned cells).
+- carry-forward: wsl-runner-manager MAX_PATH REAL_DEFECT still on main; walkforward-gate / validation-gates non-enforcing
+- STEP 8b NOT issued: 37 NEEDS_ACTION still sheet-owner work
+- coverage pulse: coverage 336/336 scheduled (100%) | actionable 37 NEEDS_ACTION | blockers: sheet owners, not registry
