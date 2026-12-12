@@ -4234,3 +4234,24 @@ Batch (12 scheduled, latest main-branch run logs):
 Sheet: G/H/R 375–385 + R391. H377/380/381/385 NEEDS_ACTION.
 
 Nudge: diag/poc/gha_nudge_2026-12-11.txt (UIA skipped).
+
+## Tick 82 - 2026-12-11 21:15 EST (seat hermes-deepseek-flash-psc)
+
+Batch: 10 scheduled workflows (stale-branch-cleanup .. strategy-health-report). Evidence = one `gh run list` (10 runs each) + full log read of the latest run per workflow. Coverage after batch: 316/341 scheduled unique.
+
+| workflow | run | verdict | taxonomy | evidence |
+|---|---|---|---|---|
+| stale-branch-cleanup | 47767203345 (2026-12-07 schedule) | GREEN_VERIFIED | - | Mon 06:31 weekly success; the 2 reds in window are push-event zero-job runs (created==started), `log not found` = never started |
+| statistical_validation | 48908798997 | SILENT_FAILURE (claimed by Zephyr-GX10; independently re-confirmed) | TEST_STALE / REAL_DEFECT | synthetic self-test: "Strategy WITH edge" Sharpe 0.516 vs random 0.517, both `Validated: False`, exit 0; report is a static heredoc; `git add statistical_validation.log` -> `fatal: pathspec ... did not match any files`; then "Nothing to push" |
+| stock-picks-writer | 48793914022 | NEEDS_ACTION | KNOWN_OWNER_GAP | dry run always; write step gated on `vars.STOCK_PICKS_WRITER_ENABLED=='true'` and that repo variable is ABSENT (10 vars listed) => legacy `ejaguiar1_stocks.stock_picks` still never fed. 6 candidates scored (COST/PG 100, LLY 94, MA 93, V 86, AMC 75) then "nothing written" |
+| stocks-daily | 48882353270 | GREEN_VERIFIED | - | pushed 815b60b17..6d6130154, 2 files 246+/251- |
+| stocks-daily-stocksunify | 48881005628 | GREEN_VERIFIED | - | pushed 6bf121103..72e691cb6, 718+/220-, picks-archive/2026-12-11.json created |
+| stocksunify2-ledger-port | 48879548490 | GREEN_VERIFIED | - | 4 files 210+/87- incl data/v2/history/2026/12/11.json; pushed 7934b67fa..3ba08ce74; hub-vintage + source-reversion guards OK |
+| stocksunify2-pull | 48791052464 | GREEN_VERIFIED | - | picks json 60+/89-; pushed 2db0acf93..1d7ca518b16 on attempt 2 |
+| strategy-funnel-hourly | 48914007226 | GREEN_VERIFIED | - | strategy_funnel_data.json 109,586 B / 88 strategies regenerated from DB; pushed 8dafeb0ec..039e8fa43. Only `ERROR:` hit is echoed source (`print("ERROR: DB_PASS_STOCKS not set")`) |
+| strategy-health-monitor | 48909502579 | GREEN_VERIFIED | - | banned_strategies.json pushed 98a1b5086 on push attempt 3 (attempt 1 remote-rejected "cannot lock ref"); 2026-12-10 guard fails the job when all 3 pushes fail |
+| strategy-health-report | 48749015435 | NO_ARTIFACT -> NEEDS_ACTION | DISABLED_FEATURE_RESIDUAL | "Post health report" gated on `vars.DISCORD_ENABLED=='true'` and repeats webhook as `""`; var absent => daily run ends after `pip install pymysql requests`, nothing produced |
+
+Sheet: rows 394-398 + 401-403 col R written, H403/H394 set NEEDS_ACTION; read-back confirmed (H394 NEEDS_ACTION, H395-H402 DONE, H403 NEEDS_ACTION).
+Delta vs tick-81 snapshot: 93 G/H/R cells changed, all by peer seats (Zephyr-GX10 took auto-shutdown-monitor, daily-miracle-scan, feature-stability-check, h103-forward-logger, model-picks-emission, monthly-calibrator-refit, monthly-tournament, news-video-healthcheck; several H flipped NEEDS_ACTION->DONE; picks-now-live-pnl / polymarket-signals / portfolio-tracker updated).
+PRs: 0 open. Issues: 1 open (#2190 CI failure digest, created 2026-12-11 20:43Z) - digest-only, no action.
