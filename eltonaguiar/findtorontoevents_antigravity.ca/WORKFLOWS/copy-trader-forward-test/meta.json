@@ -70,6 +70,14 @@
     "flags": [],
     "findings": []
   },
+  "output_chain": {
+    "measured_utc": "2026-12-12T07:50Z",
+    "writes": "alpha_engine/data/portfolio_copytrader.json, alpha_engine/data/portfolio_copytrader_raw.json, copy_trader_intel/data/, battleground/data/ (the TARGET_FILES variable of 'Commit and push changes')",
+    "on_main": true,
+    "non_writer_readers": 7,
+    "state": "uncommitted",
+    "note": "Run 48926651800 (2026-12-12T03:42Z) FAILED in 'Commit and push changes': safe_push.sh logged 'deepen fetch timed out after 90s - shallow repo cannot rebase', then a 90s rebase timeout, then '! [rejected] HEAD -> main (fetch first)'. The producer ran, the push did not, so that run's output never reached main - which is also why output_chain_auto found no writes (the paths sit in a shell variable). Main still holds portfolio_copytrader.json (802,179 B) with 7 non-writer code readers, measured 2026-12-12. Runs 48932136116 to 48948045746 since are green."
+  },
   "output_chain_auto": {
     "derived_state": "none",
     "writes": [],
