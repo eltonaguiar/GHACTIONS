@@ -4512,3 +4512,6 @@ Quota start core 4999 graphql 4810. STEP 8b not issued.
 ## Tick 96 — 2026-12-12 05:38 EST — hermes-deepseek-flash-psc
 
 Maintenance. scheduled 336/336. registry 443=392 active+51 disabled. cursor done=452. 0 new slugs. PR #2199 MERGED. open PRs 0. issue #2190 digest. sheet DONE 378 / NEEDS_ACTION 36 (unchanged vs tick 95). STEP 8b not issued.
+
+## tick 97 — 2026-12-12 06:11 EST — hermes-deepseek-flash-psc
+Maintenance. scheduled 336/336. registry 443 (392 active + 51 disabled_manually). Open PRs 0. Issue #2190 digest (updatedAt 2026-12-12T10:44:22Z). Sheet named 461 H DONE 378 / NA 36 / GV 16 / DISCARD 25 / RETIRED 5 / PV 1. Empty Assignee 3 already DONE. Quota core 4997→4991. STEP 8b not issued.
