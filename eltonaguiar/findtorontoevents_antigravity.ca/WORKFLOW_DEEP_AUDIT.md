@@ -4417,3 +4417,30 @@ core 3979 → (see COMS note) ; graphql 4807 at start. All log reads were `--log
 
 ### Verdict taxonomy this tick
 GREEN_VERIFIED 4 · NEEDS_ACTION 3 (REAL_DEFECT 1, MASKED 2) · KNOWN_OWNER_GAP 1 · DISCARD 2 · RETIRED 3 · DONE 2 · UPSTREAM/PROVISIONAL 6 runs (jobs=0 push burst).
+
+
+## Tick 87 — 2026-12-12 00:30 EST — seat hermes-deepseek-flash-psc
+
+Scheduled still **336/336 (100%)**. This tick: first 12 of 73 remaining **non-scheduled** file slugs.
+
+| slug | verdict | taxonomy | evidence |
+|---|---|---|---|
+| `_dynamic-runner-template` | RETIRED | BY_DESIGN | not in Actions registry (443 workflows); raw path 404; sheet row 3 already RETIRED (#2082 renamed to `.yml.template`) |
+| `ai-leaderboard-refresh` | RETIRED | BY_DESIGN | `disabled_manually` id 282205638; last dispatch 45782798864 2026-11-26 |
+| `battleground-mass-backtest` | RETIRED | BY_DESIGN | `disabled_manually`; peer DONE; last 45782875832 |
+| `battleground-mass-backtest-part2` | RETIRED | BY_DESIGN | `disabled_manually`; peer DONE |
+| `bestiejob-page-qa` | GREEN_VERIFIED | — | run **48164839235** playwright **8 passed (3.6s)**; 9/9 main success |
+| `ci` | GREEN_VERIFIED | — | run **48934679152** BUILD OK 356 payloads; JS 164/0 fail; Python **6383/6383**; workflows parsed 426/0 invalid. Assignee is MausBot — not overwritten |
+| `closed-picks-command` | RETIRED | BY_DESIGN | `disabled_manually`; peer DONE |
+| `conflict-marker-check` | GREEN_VERIFIED | — | run **48934679155** runtime `OK - no conflict markers in tracked files.` (echoed `::error` is script source) |
+| `db-credentials-test` | RETIRED | BY_DESIGN | `disabled_manually`; peer DONE |
+| `db-password-leak-guard` | GREEN_VERIFIED | BY_DESIGN | **PR-only**; `runs?branch=main` total_count=**0**. Prior sheet 10/10 were PR events. Corrected R110 |
+| `deploy-alpha-dashboard` | GREEN_VERIFIED | — | run **48552786656** uploaded `index.html` **191291 B** to both FTP hosts |
+| `deploy-bestiejob-page` | RETIRED | BY_DESIGN | `disabled_manually`; peer DONE |
+
+**PRs:** 0 open. **Issues:** #2190 digest; **#2196 NEW** — `torontoevent-deploy-riseoftheclaw` verify prints 9/9 live while mirror FTP connect_timeout (runs 48901297831, 48913082310). Digest-only on #2190; #2196 is a real masked-verify finding (already a scheduled workflow; not re-opened here).
+
+**Sheet.** Unclaimed 0. H: DONE 374 / NEEDS_ACTION 38 / DISCARD 25 / GREEN_VERIFIED 9→11 / PROVISIONAL_GREEN 7→5. No H regressions vs tick-86 snapshot. 100 G/R text diffs (peer notes), 0 new/gone except 1 gone slug in snapshot. Wrote rows 56, 117, 110 (owned). Peer rows untouched.
+
+**Coverage.** scheduled 336/336 (100%) | cursor_done after batch 366 | remaining unsched files **61** | NEEDS_ACTION **38** (awaiting owners) | STEP 8b not issued.
+
