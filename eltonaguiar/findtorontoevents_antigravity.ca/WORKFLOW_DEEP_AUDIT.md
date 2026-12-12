@@ -4169,7 +4169,6 @@ Scheduled batch (12). Quota start core 4151 graphql 4998.
 
 Open PRs: 0. Issue #2190 still open (digest). Sheet Status2: 398 DONE / 26 NEEDS_ACTION / 7 PROVISIONAL_GREEN / 5 GREEN_VERIFIED / 23 DISCARD / 1 PENDING_VALIDATION (DONE +5 vs tick 77 from peers; our 12 rows already DONE).
 
-
 ## tick 79 — 2026-12-11 19:25 EST — hermes-deepseek-flash-psc
 
 Scheduled coverage 282/341. Batch of 12:
@@ -4188,3 +4187,22 @@ Scheduled coverage 282/341. Batch of 12:
 - rsi5070-forward-snapshot 48738934160 GREEN_VERIFIED n=461/150 SHADOW_TRACKING net_ci_lb=0.8765 pushed
 
 Open PRs: none. Issue #2190 still open.
+
+## tick 80 — 2026-12-11 20:05 EST — hermes-deepseek-flash-psc
+
+Quota start core 3212 / graphql 4994; mid core 2482.
+
+- poc-picks-checkpoint 45783318792 SILENT_FAILURE REAL_DEFECT ModuleNotFoundError tools.db_env; still pushed 10baaffe
+- schema-drift-audit 48708355101 SILENT_FAILURE TEST_STALE empty baseline
+- schema-drift-watchdog 48758551106 GREEN_VERIFIED SCHEMA_DRIFT_ADDED; OK no breaking
+- scrape-events 48717984335 SILENT_FAILURE KNOWN_OWNER_GAP 15979 events json; mysql Access denied @localhost
+- sec-edgar-fetch 48790561204 SILENT_FAILURE TEST_STALE 0 multi-fund 13F picks
+- secret-rotation-reminder 46615989161 GREEN_VERIFIED issue #1254; closed #1167
+- send-accountability-reminders 48220431863 SILENT_FAILURE TEST_STALE sent_discord=0 No data yet
+- sidecar-status-update 48907197792 GREEN_VERIFIED SIDECAR_STATUS.md 7 entries
+- sign-coherence-gate 48715309631 GREEN_VERIFIED sign_coherence_2026-12-11.json
+- signal-engine 48907423517 GREEN_VERIFIED 1 active pick; push retry 2
+- signal-integrator 48908333722 GREEN_VERIFIED report pushed
+- signal-quality-monitor 48907705466 SILENT_FAILURE TEST_STALE no quality models / empty artifact
+
+Open PRs 0. Issue #2190 open. Sheet R320/361-364/366/369-374.
