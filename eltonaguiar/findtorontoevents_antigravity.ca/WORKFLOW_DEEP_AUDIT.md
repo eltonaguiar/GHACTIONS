@@ -4463,3 +4463,22 @@ Scheduled still **336/336 (100%)**. This tick: first 12 of 73 remaining **non-sc
 
 **Coverage.** scheduled 336/336 (100%) | cursor_done after batch 378 | remaining unsched registry-not-done **74** (51 active+35 disabled before batch; 12 closed this tick) | NEEDS_ACTION ~37 (one closed) | STEP 8b not issued.
 
+
+## 2026-12-12 02:48 EST — tick 91 — non-scheduled remainder CLOSED (15/15) — seat hermes-deepseek-flash-psc
+
+**Batch (15).** All 15 active registry workflows previously not in the cursor are now reviewed; **active non-scheduled remaining = 0**.
+Verdicts: GREEN_VERIFIED 7 (torontoevent-deploy-live-monitor, torontoevent-deploy-competition, tribunal-runtime-gate, verification-tests, ueps_smoke_tests, workflow-lint, workflow-pythonpath-guard, update-graph) | NEEDS_ACTION 2 (walkforward-gate non-enforcement; validation-gates non-blocking-by-design + swallowed dashboard_data fetch) | REAL_DEFECT 1 (wsl-runner-manager MAX_PATH) | BY_DESIGN/RETIRED 4 (strategy-performance-no-regression PR-only + never-started pushes, copilot, pages-build-deployment, dependabot-updates upstream).
+
+**Top finding (closed loop).** `torontoevent-deploy-live-monitor` 48813214704 was RED with `{"ok":false,"error":"Database connection failed","error_code":1045}` on all 3 checked endpoints — the 2026-12-10 MySQL credential rotation had not reached the deployed PHP. The very next push run 48818098788 (15:51Z) verified `3/3 endpoints (200)`; re-probed live this tick: `goldmine_tracker.php?action=alerts` -> HTTP 200. Fix landed; verdict GREEN_VERIFIED, not an open defect.
+
+**Open defect (real).** `wsl-runner-manager` 48072872087 died with `error: unable to create file final_2026_11_14/scratch-hippodraco/...: Filename too long` on a Windows runner. `git/trees/main?recursive=1` (not truncated, 57,954 entries) still holds **996** paths under that scratch tree, longest **195** chars — with the runner workspace prefix a fresh Windows checkout still exceeds MAX_PATH. Fix: soft-delete `final_2026_11_14/scratch-hippodraco/` from main + `.gitignore` scratch dirs. Intermittent symptom (latest run 48165216814 green), unfixed root cause.
+
+**Non-enforcing gates (not green).** `walkforward-gate` 45750630635 concludes success but runtime says `no backtest data at ...` -> gate skipped; dispatch/PR-only, last run 2026-11-26. `validation-gates` 48321305102 self-documents "Non-blocking by design on push/cron" and its anti-overfit input fetch is swallowed by `|| echo "::warning::dashboard_data.json fetch failed"` — producer of dashboard_data.json is the owner.
+
+**Quota.** core 4058 at start; spent ~20 core (5-page registry sweep, 15 run lists, 9 log pulls, 1 GraphQL). No starvation, no 403.
+
+**PR/issues.** Open PRs **0** (PR #2197 seen in the previous block has since merged). Open issues **1** (#2190 CI failure digest — digest only).
+
+**Sheet.** CSV export read this tick: 461 named rows, H DONE 377 / NEEDS_ACTION 37 / GREEN_VERIFIED 16 / DISCARD 25 / RETIRED 5 / PENDING_VALIDATION 1; Assignee empty 3. All 15 reviewed slugs already carry owner+status -> no G/H/R overwrite (standing rule). Delta vs tick 89: DONE +1, G-empty 42 -> 3.
+
+**Coverage.** scheduled 336/336 (100%) | cursor 417/443 | active non-scheduled remaining **0** | 26 remaining entries are `disabled_manually` files (retire/disposition, not review) | NEEDS_ACTION 37 | STEP 8b NOT issued (37 NEEDS_ACTION rows still need owners).
