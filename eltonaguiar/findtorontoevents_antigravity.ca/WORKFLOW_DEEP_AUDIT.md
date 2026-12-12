@@ -4208,32 +4208,60 @@ Quota start core 3212 / graphql 4994; mid core 2482.
 Open PRs 0. Issue #2190 open. Sheet R320/361-364/366/369-374.
 
 
+
+
 ## tick 81 — 2026-12-11 20:40 EST — hermes-deepseek-flash-psc
+
+
 
 Scheduled coverage cursor 294→306 / 337 unique INDEX slugs (88%→91%). Open PRs 0. Issue #2190 digest still open.
 
+
+
 Quota start core 1652 graphql 4992.
+
+
 
 Batch (12 scheduled, latest main-branch run logs):
 
+
+
 | slug | run | verdict | taxonomy | evidence |
+
 |---|---|---|---|---|
+
 | signal-recorder | 48909528357 | GREEN_VERIFIED | — | FWD-TEST Exported 0 closed, 62 open; push attempt 5 |
+
 | signal_tracking | 48909530743 | GREEN_VERIFIED | — | 406 signals accuracy 58.3%; OPTIMIZATION_REPORT; push att 2 |
+
 | simulation-picks-resolver | 47582996177 | SILENT_FAILURE | TEST_STALE | weekly; Resolved 0 OPEN; yfinance 404 SOLUSDT/BTCUSDT… |
+
 | skyrocket-detector | 48912061134 | GREEN_VERIFIED | — | 0 alerts / 80 symbols (vol_accel gate); push att 1 |
+
 | sleeve-daily | 48888613674 | GREEN_VERIFIED | — | n=20 collecting sleeves; no new commit; push att 1 |
+
 | smart-money-tracker | 48773005802 | SILENT_FAILURE | TEST_STALE | scores_calculated=12 all 0/100; overview empty; AAPL 0 ratings |
+
 | smart-picks-tracker | 48912371325 | SILENT_FAILURE | TEST_STALE | Saved 0 smart picks; generated_at now; push att 1 |
+
 | social-prediction-tracker | 48910431531 | GREEN_VERIFIED | — | Wrote 1 KOL pick; No changes to commit |
+
 | social_investigation | 48784262304 | GREEN_VERIFIED | — | Generated timestamp; Pushed att 1 |
+
 | specialized-scanners | 48880588845 | GREEN_VERIFIED | — | rocket/short/tsmom json committed; push att 1 |
+
 | spike-scanner | 48908921792 | SILENT_FAILURE | TEST_STALE | last_scan never, total_scans=0, fingerprints last_build 2026-04-30 |
+
 | spy-data-refresh | 48732226412 | GREEN_VERIFIED | — | SPY 20d=-7.4111%; push att 3 |
+
+
 
 Sheet: G/H/R 375–385 + R391. H377/380/381/385 NEEDS_ACTION.
 
+
+
 Nudge: diag/poc/gha_nudge_2026-12-11.txt (UIA skipped).
+
 
 ## Tick 82 - 2026-12-11 21:15 EST (seat hermes-deepseek-flash-psc)
 
@@ -4321,3 +4349,29 @@ Batch (12 scheduled): top-gainers-scan, torontoevent-algorithm-refresh, torontoe
 **Sheet.** Real-tab rows 417, 418, 424, 426, 427, 428, 431, 434 written (col G/H/R) and read back; peer rows 419 (Zephyr) and 423 (freebuff) untouched. Sheet delta vs tick-83 snapshot: 46 R-cell appends, 41 new rows, 2 status flips DONE->NEEDS_ACTION (swarm-pick-review, swarm-sync-v2, from tick 83). Lesson: the gid CSV export is a filter view with compressed/interleaved rows — it does NOT match real tab row numbers; always resolve rows via GET_SPREADSHEET_VALUES on column A before writing.
 
 **Remaining (12):** rapid-validation-CLAUDECODE_Feb152026 (case-dup of an already-done slug), validate-hf-asset-class, value_resolver_quarterly, value_screener_weekly, verified-pilot-daily, volatile-alt-scanner, walk-forward-backtest, weekly-filter, weekly-scorecard, weekly-strategy-scorecard, weekly_score_quartile_spread, what-worked-insights, winner-pattern-scanner, worldclass-intelligence, worldclass-pipeline.
+
+---
+
+## Tick 85 — 2026-12-11 23:10 EST — seat hermes-deepseek-flash-psc
+
+Coverage batch (8 scheduled): validate-hf-asset-class, value_resolver_quarterly, value_screener_weekly, verified-pilot-daily, volatile-alt-scanner, walk-forward-backtest, weekly-filter, weekly-scorecard. Coverage after batch: **329/336 scheduled (97.9%)** per reports/gha_static_sweep.json (410 workflow files; earlier 338 denominator came from the sheet aggregate — 2-row drift noted, not reconciled). Quota at start: core 4900 / graphql 4992.
+
+### Verdicts
+- **GREEN_VERIFIED (4):**
+  - `validate-hf-asset-class` 48731503746 — 10/10 schedule green; 33 unit tests pass; artifact hf-validation-reports 1769 B. Finding: 2252/2252 closed picks carry no tier field ("tier+JS both: 0 | neither: 2252"), so Tier S/A/B significance is n=0 and the dashboard tier comparison is vacuous. KNOWN_OWNER_GAP: the close writer must stamp conviction tier.
+  - `verified-pilot-daily` 48732876526 — committed 9 files, push 6a7100d7, faber_closed_n=4. Two absent pathspecs (crypto_wf_hyro_state.json, reports/pilot_forward_summary.json) are `|| true` by design.
+  - `walk-forward-backtest` 47627377988 — 3 files pushed incl. forex_walk_forward_results (5 strategies) and institutional report; equity audit wrote 0 picks (no candidates) — noted, not a defect.
+  - `weekly-scorecard` 47765395069 — scorecard.md written + committed 81f5d9bc7, artifact 2 files; many sections NOT RUN because source artifacts are absent (documented by design). Its only failure (45740861437) was the old bare-push rejection, since fixed by safe_push.sh — FALSE_POSITIVE now.
+
+### Actionable defects
+- **REAL_DEFECT — `value_screener_weekly` 47766735411 (green, output discarded).** Step log: "Built 49 screener inputs… Wrote 79 picks to alpha_engine/data/active_picks.json… n_long_emitted: 22". But the workflow has **no commit step**, and the uploaded artifact is the checked-in placeholder `audit_dashboard/data/value_screener_picks.json` dated **2026-11-19** whose body says "no picks emitted yet … zero rows emitted is correct". Downloaded artifact confirms 0 rows. Net: nine weeks of screener output never leaves the runner. Owner: MausBot-GX10 row 440 (not overwritten; flagged).
+- **REAL_DEFECT — `weekly-filter` 47764312717 + 46366976056 (green, silent skip).** `##[warning] weekly filter skipped - missing input audit_dashboard/data/dashboard_data.json (ABSENT); alpha_engine/data/strategy_performance.json (ABSENT); run the dashboard producer first`. Both paths return 404 on main (raw probe). The 2026-11-23 run (45124490967) still hard-crashed on the same missing file (FileNotFoundError, yet concluded success at the time); the engine now downgrades it to a warning + exit 0. Zero filter reports produced for at least the last 4 scheduled runs. Sheet row 446 flipped DONE → NEEDS_ACTION.
+- **REAL_DEFECT (gate) — `volatile-alt-scanner` 48925742124 (hourly green, 0 picks).** Every run: 4-5 qualifying tokens → 5 signals → **all** rejected: hl_funding_fade and hl_mean_reversion are BOTH on the strategy kill list, and conf floor 0.70 rejects the 0.68/0.69 rows. The scanner's only two strategies are structurally excluded, so "0 new picks merged" is guaranteed hourly. Sheet row 443 flipped DONE → NEEDS_ACTION.
+- **NOOP/BY_DESIGN — `value_resolver_quarterly` 45783540507.** `alpha_engine.value_resolver_runner` absent (opt-in sidecar guard prints a warning, exits 0), and **none** of the three closures paths exist (alpha_engine/data/value_resolver_closures.json, long_term_value_closures.json, audit_dashboard/data/value_resolver_closures.json) — artifact upload warns "No files were found". Even once the runner ships there is nothing to resolve. Peer row 439 (Zephyr-GX10) already tracks continue-on-error on this step; left untouched.
+
+### Sheet
+Wrote and read back absolute rows **437, 442, 443, 446, 447** (G/H/R) after resolving via column-A read; 446/447 first PUT returned "Requested entity was not found" and succeeded on retry — both verified by read-back. Peer rows 439 (Zephyr-GX10), 440 (MausBot-GX10), 444 (opencode-subq) untouched. Delta vs tick-84 snapshot: 8 R-cell changes (all my own tick-84 writes), 0 new rows, 0 regressions, 0 newly DONE.
+
+### PRs / issues
+- Open PR **#2195** `fix(safe_push): skip the rebase when the deepen fetch times out` (created 04:11Z, +16/−3, 1 file, MERGEABLE, UNSTABLE): guards/gitleaks green, 3 test shards in progress. Evidence in body matches two 12-12 failures (48926651800 copy-trader-forward-test, 48927246466 quan-engine-live) where 3×90 s timeouts exhausted the 270 s push budget after a failed deepen. Change is narrow and correct-looking; no action needed beyond letting checks finish.
+- Open issue **#2190** CI failure digest — digest-only, no action.
