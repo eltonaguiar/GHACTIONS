@@ -82,10 +82,19 @@ def main():
     a = ap.parse_args()
 
     if a.self_test:
-        exp = expected()
-        good = open(README, encoding="utf-8").read()
+        # The fixture is synthetic on purpose. This test used to start from the live readme.txt, so
+        # any INDEX.json change without a re-bake failed it with "the unmodified readme already fails
+        # --check, so the test proves nothing" - and because the readme check runs AFTER this step,
+        # a stale readme was reported as a broken test and the real gate never ran. Testing the
+        # checker here and the file in the next step keeps each failure naming its own cause.
+        exp = {
+            "captured": "Captured          : 2026-01-01T00:00:00Z at head 0000000000",
+            "workflows": "Workflows         : 464 (341 scheduled, 43 main, 50 dispatch, 30 residue)",
+            "coverage": "Current coverage: 395 GREEN_VERIFIED, 5 RED.",
+        }
+        good = "\n".join([exp["captured"], exp["workflows"], exp["coverage"]]) + "\n"
         if check_text(good, exp):
-            print("::error::self-test: the unmodified readme already fails --check, so the test proves nothing")
+            print("::error::self-test: the fixture itself does not pass --check, so the test proves nothing")
             return 1
         stale = re.sub(r"^Workflows\s+:.*$", "Workflows         : 1 (1 scheduled, 0 main, 0 dispatch, 0 residue)",
                        good, count=1, flags=re.M)
@@ -95,7 +104,18 @@ def main():
         if not check_text(stale, exp):
             print("::error::self-test: a stale Workflows line was accepted")
             return 1
-        print("self-test ok: a stale Workflows line is rejected")
+        missing = re.sub(r"^Current coverage:.*$\n?", "", good, count=1, flags=re.M)
+        if missing == good:
+            print("::error::self-test: could not construct a readme with no coverage line")
+            return 1
+        if not check_text(missing, exp):
+            print("::error::self-test: a missing coverage line was accepted")
+            return 1
+        live = check_text(open(README, encoding="utf-8").read(), expected())
+        if live:
+            print("::warning::readme.txt is stale against INDEX.json (%d line(s) drift); the next step --check fails on it"
+                  % len(live))
+        print("self-test ok: a stale Workflows line and a missing coverage line are rejected")
         return 0
 
     exp = expected()

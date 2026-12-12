@@ -70,6 +70,14 @@
     "flags": [],
     "findings": []
   },
+  "output_chain": {
+    "measured_utc": "2026-12-12T07:50Z",
+    "writes": "quan_engine/data/active_signals.json, quan_engine/data/market_analysis.json; quan_engine/data/quan_engine.db is matched by **/*.db in .gitignore and never committed, by design (issue #1564 note in the workflow)",
+    "on_main": true,
+    "non_writer_readers": 16,
+    "state": "uncommitted",
+    "note": "Run 48927246466 (2026-12-12T03:49Z) FAILED in 'Commit results' on the same safe_push.sh deepen-fetch timeout, so that run's scanner output never reached main. Measured 2026-12-12: main holds active_signals.json (3,550 B) with 16 non-writer code readers (writer quan_engine/scanner.py) and market_analysis.json (33,781 B), whose only code reference is its own writer. Runs 7606 to 7611 since are green."
+  },
   "output_chain_auto": {
     "derived_state": "wired",
     "writes": [

@@ -70,6 +70,14 @@
   "flags": [],
   "findings": []
  },
+ "output_chain": {
+  "measured_utc": "2026-12-12T07:50Z",
+  "writes": "audit_dashboard/data/pf_portfolios.json (+ audit_dashboard/data/pf_portfolio_*.json)",
+  "on_main": true,
+  "non_writer_readers": 4,
+  "state": "empty-producer",
+  "note": "Readers measured 2026-12-12 on origin/main: 4 code files (*.py/*.php/*.js, writer tools/portfolios/export_json.py and docs excluded) reference pf_portfolios.json, and main holds a 60,549 B file from an earlier run. Run 48667670019 (2026-12-10T22:57Z) died at 'Run daily portfolio engine' (MySQL 2013 lost connection, then rollback on the dead connection raised pymysql InterfaceError); that step has no continue-on-error, so 'Export PF JSON snapshots' never ran and that day's snapshot was never produced. The verdict predates two green runs (48669995277, 48893745674) and is due a re-verdict."
+ },
  "output_chain_auto": {
   "derived_state": "wired",
   "writes": [

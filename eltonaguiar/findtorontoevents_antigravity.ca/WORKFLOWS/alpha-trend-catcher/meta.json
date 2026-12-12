@@ -70,6 +70,14 @@
   "flags": [],
   "findings": []
  },
+ "output_chain": {
+  "measured_utc": "2026-12-12T07:50Z",
+  "writes": "alpha_engine/data/trend_catcher_backtest.json",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "uncommitted",
+  "note": "Measured 2026-12-12 on origin/main: the file does not exist there and its only code reference is alpha_engine/trend_catcher.py, the writer - 0 non-writer readers. The commit step fires only in backtest mode, which the cron never uses: every scheduled 'scan' run computes a live signal and ends, so nothing is saved, committed or read while the badge stays green (runs 1218-1222 all success)."
+ },
  "output_chain_auto": {
   "derived_state": "uncommitted",
   "writes": [],
