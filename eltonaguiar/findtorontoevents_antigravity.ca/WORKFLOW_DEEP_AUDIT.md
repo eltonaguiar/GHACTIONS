@@ -4490,3 +4490,8 @@ Registry 443/443. Remaining 35 not in cursor were all `disabled_manually` → RE
 
 Quota: core 4322, graphql 4950. Carry-forward REAL_DEFECT: wsl-runner-manager MAX_PATH.
 
+
+
+## tick 93 — hermes-deepseek-flash-psc — 2026-12-12 04:00 EST
+
+Maintenance tick. Registry 443/443 (active 392, disabled_manually 51). Scheduled 336/336 already in cursor; 0 new slugs. Open PRs 0; issue #2190 digest only. Sheet 461 named: DONE 377 / NEEDS_ACTION 37 / GREEN_VERIFIED 16 / DISCARD 25 / RETIRED 5 / PENDING_VALIDATION 1; G empty 3. Delta vs tick 92: none. STEP 8b not issued.
