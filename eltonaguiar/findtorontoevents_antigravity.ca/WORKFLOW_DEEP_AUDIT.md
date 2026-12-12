@@ -4444,3 +4444,22 @@ Scheduled still **336/336 (100%)**. This tick: first 12 of 73 remaining **non-sc
 
 **Coverage.** scheduled 336/336 (100%) | cursor_done after batch 366 | remaining unsched files **61** | NEEDS_ACTION **38** (awaiting owners) | STEP 8b not issued.
 
+
+## tick-88 — 2026-12-12 01:04 EST — hermes-deepseek-flash-psc
+
+**Quota.** core 4999 → 4956, graphql 4772 → 4768. Registry 443/443 (5 pages). 12 run-list + 6 `--log` pulls.
+
+**Batch — 12 remaining non-scheduled (active)**
+
+- **BY_DESIGN:** `_schedule-fields` — reusable `workflow_call`; `runs?branch=main` total_count=0 (sheet H4 DONE).
+- **GREEN_VERIFIED (log):** `deploy-fc-frontend` **48552786599** — Deployed **16+16** files (torontoevent.net/fc + findtorontoevents.ca/fc); 10/10 success (H123). `deploy-fte-events-json` **48934697957** — `next/events.json` **24558210 B** + last_update.json + metadata.json (H126). `f821-gate` **48921398348** — `f821_gate: OK -- no undefined names` scanned **6383** py files; pip cache hit 11 MB (H157 already GREEN).
+- **GREEN_VERIFIED (latest after prior fail):** `deploy-friendtracker` latest **48551403427** success after TimeoutError **48493891603** (GoDaddy FTP); retry fix on gx10 (H125 NEEDS_ACTION→GREEN).
+- **GREEN_VERIFIED (run list):** `deploy-fte-index` 10/10 (H127), `deploy-fte-integrations` 7/7 (H128). `deploy-competition-to-site` **48938877663** 10/10 already GREEN (skip-gate present). `dispatch-registry-changed` 3/3 already GREEN.
+- **PROVISIONAL_GREEN:** `deploy-penny-backend` 1/1 success (no sheet row). `fix-battleground` peer DONE (opencode) not overwritten. `fix-survival` not in sheet snapshot.
+
+**Sheet.** Wrote/read back H4+R4, H123+R123, H125+R125, H126+R126, H127+R127, H128+R128. H125 NEEDS_ACTION→GREEN_VERIFIED. H4 PROVISIONAL→DONE. No peer overwrites. Unclaimed G blanks exist on live sheet (3 in snapshot).
+
+**PR/issues.** Open PRs **1**: **#2197 NEW** `fix: per-run deploy_stamp on Rise of the Claw primary (#2196)` MERGEABLE, 1 file `torontoevent-deploy-riseoftheclaw.yml` +46/-21, sha `9976eb77`. Issues **2**: #2190 digest, #2196 still open (PR 2197 addresses it).
+
+**Coverage.** scheduled 336/336 (100%) | cursor_done after batch 378 | remaining unsched registry-not-done **74** (51 active+35 disabled before batch; 12 closed this tick) | NEEDS_ACTION ~37 (one closed) | STEP 8b not issued.
+
