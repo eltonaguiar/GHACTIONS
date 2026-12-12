@@ -38,3 +38,12 @@ above. This is the exact false-positive the corpus warns about when it says to d
 
 Two `Deployed N files` lines (one per host) and both `main: 200` checks. A run that prints `Deployed 0 files`, or that
 falls through to `::error title=rise of the claw not deployed::0 of the wired dashboards returned 200`, voids this verdict.
+
+## CORRECTION 2026-12-12 — the "both `main: 200`" half of the criterion above is not sufficient
+
+Runs 48913082310 (2026-12-12T01:29:00Z) and 48901297831 (2026-12-11T23:51:35Z) failed the mirror FTP
+(four `category=connect_timeout phase=connect` attempts each) and still printed
+`torontoevent.net main: 200` / `findtorontoevents.ca main: 200` / `live: 9/9 dashboards`, because the
+Verify step counts HTTP 200 on the mirror's PREVIOUS deploy. Only the "two `Deployed N files` lines"
+half caught them. Superseded criterion, evidence and the fix proposal:
+`reviews/2026-12-12-verify-9of9-stale-mirror.md`, issue #2196.
