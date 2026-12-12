@@ -78,21 +78,36 @@ def main():
     a = ap.parse_args()
     data = rows()
     if a.self_test:
-        if problems(data):
-            print("::error::self-test: the untouched corpus already fails --check, so the test proves nothing")
-            for p in problems(data)[:5]:
-                print("   ", p)
+        # Synthetic fixture on purpose. This test used to start from the live corpus and refuse to run
+        # whenever the corpus already had a defect row ("the untouched corpus already fails --check, so
+        # the test proves nothing"). The real gate runs AFTER this step, so four rows that lost their
+        # output_chain were reported as a broken test and never named: on 2026-12-12 validate-corpus.yml
+        # failed here with ai-model-portfolios-daily / alpha-trend-catcher / copy-trader-forward-test /
+        # quan-engine-live listed as "the test proves nothing", not as the defects they are.
+        good = {"slug": "fixture", "verdict": "RED",
+                "output_chain": {"writes": "data/fixture.json", "on_main": True,
+                                 "non_writer_readers": 0, "state": "unknown"}}
+        if problems([("fixture", good)]):
+            print("::error::self-test: the fixture itself does not pass --check, so the test proves nothing")
             return 1
-        victim = next(((s, m) for s, m in data if m.get("verdict") in NEEDS_CHAIN), None)
-        if not victim:
-            print("::error::self-test: no SILENT_FAILURE/RED/COST_DEFECT row exists to strip")
-            return 1
-        slug, m = victim
-        broken = dict(m); broken.pop("output_chain", None)
-        if not problems([(slug, broken)]):
+        broken = dict(good); broken.pop("output_chain", None)
+        if not problems([("fixture", broken)]):
             print("::error::self-test: a row with output_chain removed was accepted")
             return 1
-        print(f"self-test ok: removing output_chain from {slug} is rejected")
+        partial = dict(good, output_chain={k: v for k, v in good["output_chain"].items() if k != "writes"})
+        if not problems([("fixture", partial)]):
+            print("::error::self-test: an output_chain missing a required key was accepted")
+            return 1
+        bad_state = dict(good, output_chain=dict(good["output_chain"], state="guess"))
+        if not problems([("fixture", bad_state)]):
+            print("::error::self-test: an output_chain with an unknown state was accepted")
+            return 1
+        dirty = problems(data)
+        if dirty:
+            print("::warning::%d row(s) have no usable output_chain; the next step --check names them"
+                  % len(dirty))
+        print("self-test ok: a row with output_chain removed, a chain missing a key, and an unknown "
+              "state are rejected")
         return 0
     bad = problems(data)
     for b in bad:
