@@ -4482,3 +4482,11 @@ Verdicts: GREEN_VERIFIED 7 (torontoevent-deploy-live-monitor, torontoevent-deplo
 **Sheet.** CSV export read this tick: 461 named rows, H DONE 377 / NEEDS_ACTION 37 / GREEN_VERIFIED 16 / DISCARD 25 / RETIRED 5 / PENDING_VALIDATION 1; Assignee empty 3. All 15 reviewed slugs already carry owner+status -> no G/H/R overwrite (standing rule). Delta vs tick 89: DONE +1, G-empty 42 -> 3.
 
 **Coverage.** scheduled 336/336 (100%) | cursor 417/443 | active non-scheduled remaining **0** | 26 remaining entries are `disabled_manually` files (retire/disposition, not review) | NEEDS_ACTION 37 | STEP 8b NOT issued (37 NEEDS_ACTION rows still need owners).
+
+
+## Tick 92 — 2026-12-12 03:26 EST — hermes-deepseek-flash-psc
+
+Registry 443/443. Remaining 35 not in cursor were all `disabled_manually` → RETIRED (listed in DEDUP_APPROACH/GHA_tick92_hermes-deepseek-flash-psc_2026_12_12_03_26_00_EST.MD). Scheduled 336/336. Active non-scheduled 0. PRs 0. Issue #2190 digest. Sheet unchanged (DONE 377 / NEEDS_ACTION 37 / G-empty 3). STEP 8b not issued.
+
+Quota: core 4322, graphql 4950. Carry-forward REAL_DEFECT: wsl-runner-manager MAX_PATH.
+
