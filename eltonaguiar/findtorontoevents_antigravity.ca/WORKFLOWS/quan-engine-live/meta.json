@@ -1,106 +1,106 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 3.1,
-  "failure_pct": 8.0,
-  "minutes": 1182.0,
-  "runs": 384,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 94.6,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/quan-engine-live/logs/",
-   "run_id": 48163442698
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 3.1,
+    "failure_pct": 8.0,
+    "minutes": 1182.0,
+    "runs": 384,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 94.6,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/quan-engine-live/jobs_48163442698.json",
-   "run_id": 48163442698
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/quan-engine-live/logs/",
+      "run_id": 48163442698
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/quan-engine-live/jobs_48163442698.json",
+      "run_id": 48163442698
+    },
+    "workflow_yml": {
+      "sha256": "735830fe302c31306c868241b0c841a1f5045707ed3b90e6e4710e4a116760be",
+      "bytes": 9738,
+      "git_blob_sha": "b2e2f513ee549768b982cad5478a9fe4f839155f",
+      "captured_at": "2026-12-10T17:31:47Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "735830fe302c31306c868241b0c841a1f5045707ed3b90e6e4710e4a116760be",
-   "bytes": 9738,
-   "git_blob_sha": "b2e2f513ee549768b982cad5478a9fe4f839155f",
-   "captured_at": "2026-12-10T17:31:47Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "quan-engine-live.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48927246466,
+    "conclusion": "failure",
+    "at": "2026-12-12T03:49:14Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/quan-engine-live.yml",
+  "priority_quadrant": "Q2",
+  "reviewed_at": "2026-12-12T04:08:19Z",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 6,
+  "slug": "quan-engine-live",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "RED",
+  "verdict_note": "2026-12-12 fleet review: scheduled run 48927246466 (2026-12-12T03:49:14Z, main) FAILED in 'Commit results'. .github/scripts/safe_push.sh logged 'FATAL: deepen fetch timed out after 90s — shallow repo cannot rebase', then a 90s rebase timeout, a 90s merge timeout, and '! [rejected] HEAD -> main (fetch first)'; the loop then printed 'ERROR: push budget of 270s exhausted after 1 attempt(s)' and exited 1. The three consecutive 90s timeouts consume the entire 270s budget, so MAX_RETRIES=8 is never reached and this run's work was not persisted to main. Defect class is in the shared push helper, not this workflow's own logic. Prior 11 scheduled runs were green (2026-12-11T21:47Z..2026-12-12T03:23Z). The scan itself completed (picks evaluated); only the results commit failed. Next run must show the 'Commit results' step ending with 'Pushed successfully on attempt 1'.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 28,
+    "failures": 1,
+    "failure_rate": 3.57,
+    "avg_minutes": 3.16,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q2",
+    "reason": "failure 8.0% < 10.0% but runs 384 >= 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 384,
+    "failure_rate": 8.0,
+    "avg_minutes": 3.1,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "quan_engine/data/active_signals.json",
+      "quan_engine/data/market_analysis.json"
+    ],
+    "missing_on_main": [
+      "quan_engine/data/quan_engine.db"
+    ],
+    "non_writer_readers": 18,
+    "per_path": {
+      "quan_engine/data/active_signals.json": {
+        "non_writer_readers": 17,
+        "sample": [
+          "alpha_engine/feed_health_monitor.py",
+          "alpha_engine/isolated_signal_integrator.py",
+          "alpha_engine/outcome_resolver.py",
+          "audit_trail/backfill_missing_sources.py",
+          "audit_trail/dashboard_generator.py",
+          "audit_trail/universal_pick_resolver.py"
+        ]
+      },
+      "quan_engine/data/market_analysis.json": {
+        "non_writer_readers": 1,
+        "sample": [
+          "quan_engine/market_analysis.py"
+        ]
+      }
+    },
+    "runs_per_day": 48,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
   }
- },
- "file": "quan-engine-live.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48795541113,
-  "conclusion": "success",
-  "at": "2026-12-11T13:51:45Z",
-  "branch": "main"
- },
- "path": ".github/workflows/quan-engine-live.yml",
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 6,
- "slug": "quan-engine-live",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 28,
-  "failures": 1,
-  "failure_rate": 3.57,
-  "avg_minutes": 3.16,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 8.0% < 10.0% but runs 384 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 384,
-  "failure_rate": 8.0,
-  "avg_minutes": 3.1,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "quan_engine/data/active_signals.json",
-   "quan_engine/data/market_analysis.json"
-  ],
-  "missing_on_main": [
-   "quan_engine/data/quan_engine.db"
-  ],
-  "non_writer_readers": 18,
-  "per_path": {
-   "quan_engine/data/active_signals.json": {
-    "non_writer_readers": 17,
-    "sample": [
-     "alpha_engine/feed_health_monitor.py",
-     "alpha_engine/isolated_signal_integrator.py",
-     "alpha_engine/outcome_resolver.py",
-     "audit_trail/backfill_missing_sources.py",
-     "audit_trail/dashboard_generator.py",
-     "audit_trail/universal_pick_resolver.py"
-    ]
-   },
-   "quan_engine/data/market_analysis.json": {
-    "non_writer_readers": 1,
-    "sample": [
-     "quan_engine/market_analysis.py"
-    ]
-   }
-  },
-  "runs_per_day": 48,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }

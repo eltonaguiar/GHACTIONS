@@ -1,81 +1,81 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 7.2,
-  "failure_pct": 0.0,
-  "minutes": 1384.0,
-  "runs": 193,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/copy-trader-forward-test/logs/",
-   "run_id": 48167211157
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 7.2,
+    "failure_pct": 0.0,
+    "minutes": 1384.0,
+    "runs": 193,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/copy-trader-forward-test/jobs_48167211157.json",
-   "run_id": 48167211157
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/copy-trader-forward-test/logs/",
+      "run_id": 48167211157
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/copy-trader-forward-test/jobs_48167211157.json",
+      "run_id": 48167211157
+    },
+    "workflow_yml": {
+      "sha256": "c44d4cd223268acbb6fc2e7a4a0afd31579626aaaec468a2a16e51483d8f6587",
+      "bytes": 3898,
+      "git_blob_sha": "4740537e08976c5277dbd57bac769b33e0e27c31",
+      "captured_at": "2026-12-10T12:31:17Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "c44d4cd223268acbb6fc2e7a4a0afd31579626aaaec468a2a16e51483d8f6587",
-   "bytes": 3898,
-   "git_blob_sha": "4740537e08976c5277dbd57bac769b33e0e27c31",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "copy-trader-forward-test.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48926651800,
+    "conclusion": "failure",
+    "at": "2026-12-12T03:42:48Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/copy-trader-forward-test.yml",
+  "priority_quadrant": "Q2",
+  "reviewed_at": "2026-12-12T04:08:19Z",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 6,
+  "slug": "copy-trader-forward-test",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "RED",
+  "verdict_note": "2026-12-12 fleet review: scheduled run 48926651800 (2026-12-12T03:42:48Z, main) FAILED in 'Commit and push changes'. .github/scripts/safe_push.sh logged 'FATAL: deepen fetch timed out after 90s — shallow repo cannot rebase', then a 90s rebase timeout, a 90s merge timeout, and '! [rejected] HEAD -> main (fetch first)'; the loop then printed 'ERROR: push budget of 270s exhausted after 1 attempt(s)' and exited 1. The three consecutive 90s timeouts consume the entire 270s budget, so MAX_RETRIES=8 is never reached and this run's work was not persisted to main. Defect class is in the shared push helper, not this workflow's own logic. Prior 11 scheduled runs were green (2026-12-11T16:41Z..2026-12-12T02:43Z). Next run must show 'Pushed successfully on attempt 1' in the 'Commit and push changes' step.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 21,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 8.61,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q2",
+    "reason": "failure 0.0% < 10.0% but runs 193 >= 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 193,
+    "failure_rate": 0.0,
+    "avg_minutes": 7.2,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 24,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
   }
- },
- "file": "copy-trader-forward-test.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48794263898,
-  "conclusion": "success",
-  "at": "2026-12-11T13:46:29Z",
-  "branch": "main"
- },
- "path": ".github/workflows/copy-trader-forward-test.yml",
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-11T13:52:00Z",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 6,
- "slug": "copy-trader-forward-test",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "re-verified 48794263898 (2026-12-11T13:46Z schedule): 'Pushed successfully on attempt 1' after clone_active_picks 0/100 resolved",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 21,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 8.61,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 193 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 193,
-  "failure_rate": 0.0,
-  "avg_minutes": 7.2,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 24,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }

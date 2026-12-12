@@ -1,95 +1,95 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.0,
-  "failure_pct": 0.0,
-  "minutes": 200.0,
-  "runs": 194,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/torontoevent-rapid-validation/logs/",
-   "run_id": 48160237263
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.0,
+    "failure_pct": 0.0,
+    "minutes": 200.0,
+    "runs": 194,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/torontoevent-rapid-validation/jobs_48160237263.json",
-   "run_id": 48160237263
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/torontoevent-rapid-validation/logs/",
+      "run_id": 48160237263
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/torontoevent-rapid-validation/jobs_48160237263.json",
+      "run_id": 48160237263
+    },
+    "workflow_yml": {
+      "sha256": "ed4aeb94658a911bf2f4fe92093ff35a39de40439e28df1d0e92811bc1226be6",
+      "bytes": 10506,
+      "git_blob_sha": "0b8224f62a0f9c9c67b37489823f43049f556c76",
+      "captured_at": "2026-12-10T17:36:40Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "ed4aeb94658a911bf2f4fe92093ff35a39de40439e28df1d0e92811bc1226be6",
-   "bytes": 10506,
-   "git_blob_sha": "0b8224f62a0f9c9c67b37489823f43049f556c76",
-   "captured_at": "2026-12-10T17:36:40Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "torontoevent-rapid-validation.yml",
- "kind": "active",
- "last_completed_run": {
-  "at": "2026-12-11T14:00:21Z",
-  "note_2026_12_10": "set from the run this row's note cites; the stored value 2026-12-09T21:01:22Z predated the verification",
-  "run_id": "48797706150",
-  "branch": "main",
-  "conclusion": "failure"
- },
- "metrics_measured": {
-  "avg_minutes": 1.03,
-  "failure_rate": 0.0,
-  "failures": 0,
-  "runs": 22,
-  "source": "gha_job_tracker.sqlite3"
- },
- "output_chain": {
-  "detail": "The chain is broken at the HTTP layer, not at the deploy: run 48539825018 shows 'run_validation.php returned HTTP 500, 0 bytes' and the status endpoint failing as well, while the deploy step reports 'Files deployed to torontoevent.net' with no upload error. So the artefacts are in the webroot and the PHP they execute returns 500 - a server-side defect. Nothing in the /audit payload reads rapid_validation; the only in-repo reference is KIMI_RISEOFTHECLAW/live_scanner.py. Probed 2026-12-10 with no credential: run_validation.php 401, rapid_signal_engine.php 500/0 B, findtorontoevents.ca equivalent 200/181 B.",
-  "measured_utc": "2026-12-10T11:55Z",
-  "non_writer_readers": 1,
-  "on_main": true,
-  "on_main_note": "the PHP sources are on main under rapid_validation/api/; the generated db_config.php is written in-run and never committed",
-  "reader_paths": [
-   "KIMI_RISEOFTHECLAW/live_scanner.py"
+  "file": "torontoevent-rapid-validation.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-11T14:00:21Z",
+    "note_2026_12_10": "set from the run this row's note cites; the stored value 2026-12-09T21:01:22Z predated the verification",
+    "run_id": "48797706150",
+    "branch": "main",
+    "conclusion": "failure"
+  },
+  "metrics_measured": {
+    "avg_minutes": 1.03,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 22,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain": {
+    "detail": "The chain is broken at the HTTP layer, not at the deploy: run 48539825018 shows 'run_validation.php returned HTTP 500, 0 bytes' and the status endpoint failing as well, while the deploy step reports 'Files deployed to torontoevent.net' with no upload error. So the artefacts are in the webroot and the PHP they execute returns 500 - a server-side defect. Nothing in the /audit payload reads rapid_validation; the only in-repo reference is KIMI_RISEOFTHECLAW/live_scanner.py. Probed 2026-12-10 with no credential: run_validation.php 401, rapid_signal_engine.php 500/0 B, findtorontoevents.ca equivalent 200/181 B.",
+    "measured_utc": "2026-12-10T11:55Z",
+    "non_writer_readers": 1,
+    "on_main": true,
+    "on_main_note": "the PHP sources are on main under rapid_validation/api/; the generated db_config.php is written in-run and never committed",
+    "reader_paths": [
+      "KIMI_RISEOFTHECLAW/live_scanner.py"
+    ],
+    "state": "partial-api",
+    "writes": "rapid_validation/api/*.php (including the generated db_config.php) uploaded by curl -T over FTP to torontoevent.net; the validation results live in that host's MySQL."
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 24,
+    "writes": []
+  },
+  "path": ".github/workflows/torontoevent-rapid-validation.yml",
+  "priority": {
+    "avg_minutes": 1.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q2",
+    "reason": "failure 0.0% < 10.0% but runs 194 >= 192 (p75 of source)",
+    "runs": 194,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q2",
+  "reviewed_at": "2026-12-12T04:08:19Z",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 7,
+  "slug": "torontoevent-rapid-validation",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "state": "partial-api",
-  "writes": "rapid_validation/api/*.php (including the generated db_config.php) uploaded by curl -T over FTP to torontoevent.net; the validation results live in that host's MySQL."
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 24,
-  "writes": []
- },
- "path": ".github/workflows/torontoevent-rapid-validation.yml",
- "priority": {
-  "avg_minutes": 1.0,
-  "failure_rate": 0.0,
-  "findings": [],
-  "flags": [],
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 194 >= 192 (p75 of source)",
-  "runs": 194,
-  "source": "usage-export"
- },
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-11",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 7,
- "slug": "torontoevent-rapid-validation",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "RED",
- "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced. | 2026-12-11 14:10Z recheck: scheduled 13:00Z and 14:00Z failed after a 12:00Z success; job 150027166742 logged mysqli access denied and last_updated=Never. Cause and next scheduled recovery unverified. See reviews/2026-12-11T1410Z-db-denied-recheck.md.",
- "workflow_state": "active"
+  "verdict": "RED",
+  "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced. | 2026-12-11 14:10Z recheck: scheduled 13:00Z and 14:00Z failed after a 12:00Z success; job 150027166742 logged mysqli access denied and last_updated=Never. Cause and next scheduled recovery unverified. See reviews/2026-12-11T1410Z-db-denied-recheck.md. | 2026-12-12 04:08Z recheck: the pipeline is green again — latest main runs success (run 48928257225 at 04:00:15Z attempt 1; run 48922533183 at 03:00:20Z attempt 3; run 48916449263 at 02:00:27Z attempt 1) after the 2026-12-11 13:00Z/14:00Z mysqli access-denied failures. The verdict stays RED because the caveat the freshness gate cannot catch is unaddressed: no open signals, and the .ca endpoint's last_updated was ~20 days old. Fresh-data production has not been re-verified, so this is recovery of plumbing, not evidence of data.",
+  "workflow_state": "active"
 }

@@ -1,90 +1,96 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "queue-reaper-selftest",
- "file": "queue-reaper-selftest.yml",
- "path": ".github/workflows/queue-reaper-selftest.yml",
- "category": "dispatch",
- "shard": 4,
- "kind": "active",
- "triggers": [
-  "workflow_dispatch"
- ],
- "crons": 0,
- "runtime_verified": true,
- "verdict": "NEVER_RAN",
- "verdict_note": "parallel review: recent runs success || 2026-12-10 GREEN_VERIFIED -> NEVER_RAN: the workflow has exactly two runs (47993367631 at 05:19:33Z and 47993546618 at 05:20:53Z on 2026-12-08), BOTH cancelled, both workflow_dispatch, and no successful run in the API's history. Nothing has ever executed to completion, so there is no evidence to be green about. A cancelled dispatch is not a failure - it is an absence. || last_completed_run cleared deliberately: no run of this workflow has ever completed. The two dispatch runs it has are listed in cancelled_runs. NEVER_RAN means 'no completed run in the collected window', which is exactly this row's state; keeping a completed-run record alongside that verdict is what check_verdict_consistency flags.",
- "evidence": {
-  "log": {
-   "run_id": 47993546618,
-   "files": 0,
-   "path": "runs/queue-reaper-selftest/logs/"
+  "schema": "gha-workflow/v1",
+  "slug": "queue-reaper-selftest",
+  "file": "queue-reaper-selftest.yml",
+  "path": ".github/workflows/queue-reaper-selftest.yml",
+  "category": "dispatch",
+  "shard": 4,
+  "kind": "active",
+  "triggers": [
+    "workflow_dispatch"
+  ],
+  "crons": 0,
+  "runtime_verified": true,
+  "verdict": "BY_DESIGN",
+  "verdict_note": "Diagnostic harness: workflow_dispatch only, no schedule, deliberately holds a concurrency group with cancel-in-progress: false; it does no work beyond holding a slot. The 2026-12-10 NEVER_RAN label was factually wrong: run 47993339051 completed SUCCESS on 2026-12-08 (dispatch 05:19:20Z, updated 05:26:45Z — it held its 300s slot and exited 0). The two later dispatches that morning (47993367631 05:19:33Z, 47993546618 05:20:53Z) were cancelled by design: dispatching twice in quick succession is exactly the starvation shape the harness reproduces. 'No successful run in the API's history' is false. BY_DESIGN replaces NEVER_RAN; no green claim is made for a no-op harness.",
+  "evidence": {
+    "log": {
+      "run_id": 47993546618,
+      "files": 0,
+      "path": "runs/queue-reaper-selftest/logs/"
+    },
+    "run_json": {
+      "run_id": 47993546618,
+      "jobs": 0,
+      "path": "runs/queue-reaper-selftest/jobs_47993546618.json"
+    },
+    "workflow_yml": {
+      "sha256": "46bdfe8cd34be99dafe57470f75aea602cf905de506af4dfa02bb71296fc8917",
+      "bytes": 1208,
+      "git_blob_sha": "c511e64ada6c33a738f948ab21a59c223c0f4715",
+      "captured_at": "2026-12-09T16:06:12Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "run_json": {
-   "run_id": 47993546618,
-   "jobs": 0,
-   "path": "runs/queue-reaper-selftest/jobs_47993546618.json"
+  "claimed_by": null,
+  "reviewed_at": "2026-12-12T04:08:19Z",
+  "cost": {
+    "window": "2026-12 export (windows A+B)",
+    "minutes": 8.0,
+    "runs": 1,
+    "failure_pct": 0.0,
+    "avg_minutes_per_run": 8.0,
+    "wasted_minutes": 0.0,
+    "source": "actions usage export (workflow minutes + failure rate)"
   },
-  "workflow_yml": {
-   "sha256": "46bdfe8cd34be99dafe57470f75aea602cf905de506af4dfa02bb71296fc8917",
-   "bytes": 1208,
-   "git_blob_sha": "c511e64ada6c33a738f948ab21a59c223c0f4715",
-   "captured_at": "2026-12-09T16:06:12Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-10",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 8.0,
-  "runs": 1,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 8.0,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "workflow_dispatch",
- "priority_quadrant": "Q?",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 2,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.72,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q?",
-  "reason": "sample too small (n=2 < 5) - not evidence of low value",
-  "source": "tracker",
-  "runs": 2,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.72,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 0,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "reviewed_by": "hermes-deepseek-flash",
- "last_completed_run": null,
- "cancelled_runs": [
-  {
-   "run_id": "47993367631",
-   "at": "2026-12-08T05:19:33Z",
-   "event": "workflow_dispatch",
-   "conclusion": "cancelled"
+  "event_type": "workflow_dispatch",
+  "priority_quadrant": "Q?",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 2,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 0.72,
+    "source": "gha_job_tracker.sqlite3"
   },
-  {
-   "run_id": "47993546618",
-   "at": "2026-12-08T05:20:53Z",
-   "event": "workflow_dispatch",
-   "conclusion": "cancelled"
-  }
- ]
+  "priority": {
+    "quadrant": "Q?",
+    "reason": "sample too small (n=2 < 5) - not evidence of low value",
+    "source": "tracker",
+    "runs": 2,
+    "failure_rate": 0.0,
+    "avg_minutes": 0.72,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 0,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "reviewed_by": "hermes-deepseek-flash",
+  "last_completed_run": {
+    "id": 47993339051,
+    "conclusion": "success",
+    "at": "2026-12-08T05:26:45Z",
+    "branch": "main",
+    "event": "workflow_dispatch"
+  },
+  "cancelled_runs": [
+    {
+      "run_id": "47993367631",
+      "at": "2026-12-08T05:19:33Z",
+      "event": "workflow_dispatch",
+      "conclusion": "cancelled"
+    },
+    {
+      "run_id": "47993546618",
+      "at": "2026-12-08T05:20:53Z",
+      "event": "workflow_dispatch",
+      "conclusion": "cancelled"
+    }
+  ]
 }
