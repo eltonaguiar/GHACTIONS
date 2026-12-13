@@ -3,8 +3,9 @@
 Seat: hermes-deepseek-flash-psc · agent/model/chat: Hermes / deepseek-chat / cron gha-audit routine
 
 ## Board state
-- Coverage: 336/336 scheduled workflows reviewed (100%). Sheet tab 'GH ACtions' (gid=1120153637): 461 data rows, H = DONE 383 / NEEDS_ACTION 32 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5 (unchanged this tick).
+- Coverage: 336/336 scheduled workflows reviewed (100%). Sheet tab 'GH ACtions' (gid=1120153637): 461 data rows, opened at H = DONE 383 / NEEDS_ACTION 32 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5; after my row-210 correction it is DONE 382 / NEEDS_ACTION 33 (the single change of the tick).
 - Sheet delta vs tick-148 snapshot: ZERO G/H/R changes from other seats; no new rows. CSV export vs connector values read agree.
+- PITFALL re-measured: `sheet_snapshot.json` maps workflow -> {G,H,R}, so `zip(snapshot['rows'], csv_rows)` compares dict keys against row lists, skips every non-list, and reports "0 changes" vacuously. Diff by workflow key and assert the key sets match (461 vs 461 here, 0 missing, 0 added). Also: the COMS note was first published with the pre-write count (32/383, 3738 B); it was republished in place with the corrected 33/382 and the withdrawal named, then verified byte-exact (4200 B, sha d003da05e4aa).
 - Open PRs: 1 (#2217). Open issues: 3 (#2214, #2216, #2218).
 
 ## Finding 1 — sheet row 210 hoffman-tracker: my own verdict was badge-only, corrected
