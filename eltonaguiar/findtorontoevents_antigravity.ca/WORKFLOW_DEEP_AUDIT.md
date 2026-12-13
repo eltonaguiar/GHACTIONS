@@ -4722,3 +4722,27 @@ against **0/10 and 0** in the four hourly runs before the merge (49133368317, 49
 **Sheet.** gid=1120153637 readable (159,170 B CSV). Delta vs tick-155 snapshot: 1 real change (my own R236 append now visible), 2 rows differ only by a normalized newline. Board: 461 rows — DONE 384 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5. R236 appended with the post-merge validation and read back through the connector; G/H on that row stay with owner `opencode-subq-savant-1.4`.
 
 **Quota.** core 4,286 / graphql 4,910 / search 30 at tick start; no 403/429.
+
+---
+
+## Tick 157 — 2026-12-13 16:55 EST — seat `hermes-deepseek-flash-psc`
+
+Coverage unchanged at **336/336 scheduled (100%)**; done-list 452. No new scheduled workflow needed review; this tick closed carry-forwards and reviewed the two open PRs.
+
+**Census** (two polls, the later one is authoritative): 300 runs from 20:22:21Z to 21:55:05Z — 292 success, 7 in progress, 1 failure. The single failure is `pages-build-deployment` 49159965445 at 20:30:07Z, `startedAt == createdAt` (never started, jobs=0) — the Pages-platform incident already reported at tick 155, not a new red and not a workflow code defect.
+
+**Carry-forward closed: the secondary consensus path also logs real numbers.** `Hourly Master Picks to Discord` run 49168415540 (created 21:48:59Z, head `e9d0c2a5`, post-merge, success) logged `Active systems: 4/10`, `Total signals: 49`, `Consensus signals: 39`, `Consensus exported to signal_aggregator/data/consensus_output.json`, and committed that file to main. Committed artifact read through the contents API (not raw, which is CDN-cached): `signal_aggregator/data/consensus_output.json`, 33,071 B, sha `8616d8e1`, timestamp `2026-12-13T21:49:40`, `total_consensus: 39`. That is the second independent workflow importing `aggregator_fixed.py` to produce non-zero output after the `content_type=None` merge (21:01:33Z). Active producers: `alpha_engine` 19 entries, `kimi` 13, `mercury2` 4, `dna_genome` 4/10 signals — `dna_genome` recovered since the 21:17Z run, where it was inactive.
+
+**Observation (gate semantics, not a regression):** 38 of the 39 "consensus" entries carry `total_systems: 1`; exactly one entry has two agreeing systems. The counter therefore counts single-producer signals, not agreement. Same class as the claude-gainer floor (0.50) vs observed max score (0.462): the name promises more than the arithmetic does. Owner-side decision; recorded, not actioned.
+
+**PR #2233** (new this tick, `fix(gha): fail fast on missing mirror import credentials in db-sync`) — reviewed at head `2f45ca6f`, rollup SUCCESS, `MERGEABLE`/`CLEAN`. Verified by execution on this host, not by badge: PR head workflow + new `tests/test_db_sync_import_failfast.py` → `6 passed in 0.14s`; the same test against the pre-PR `db_user = os.environ.get('DST_DB_USER', 'admin')` → `1 failed, 5 passed` (`test_no_admin_fallback`), so the test pins the defect rather than describing it. Step ordering checked at head: the import-runner deploy is step 3 of 8, ahead of preflight/export/upload/import, so the abort now happens before export work is spent. Note for owner: an empty `DB_SCRIPT_TOKEN` is now fatal, so the secret must be populated before the 06:58Z schedule. Comment `issuecomment-7681167966` (1,524 chars, read back).
+
+**PR #2230** (`Fix #2229: non-centred parametrization`) — reviewed at head `a325b7d7`; state changed since tick 156 (`UNKNOWN`/FAILURE at `bba5e4d5` → `MERGEABLE`/`CLEAN`, rollup SUCCESS, shard 1/3 now passes in 5m57s). Live-data proof from branch dispatch run 49168683400 (21:51:33Z→21:57:26Z, head `a325b7d7`, 0 `##[error]`): all six qualifying strategies converged with `divergences=0`, `max_rhat` 1.00090–1.00718 (< 1.01), `min_ess` 1445–6728 (> 100); `Strategies with a converged fitted model: 6/6`; artifact `hierarchical-bayes-posteriors` 4,584 B. The gate is unchanged in the diff (`CONVERGENCE_MAX_DIVERGENCES` still 0) — the geometry was fixed, not the threshold. Two non-blocking notes: (1) `tune` default 2000→3000 with the workflow not passing `--tune` means 24k NUTS steps per fit instead of 20k; measured job time 5.9 min against a 45-min timeout. (2) Convergence is not edge — five of six strategies publish a converged table where 0 assets clear P(Sharpe>0) ≥ 0.95 (8 of 71 assets across all six). `fit_hierarchical_model` is retained as a wrapper with the same positional signature. Comment `issuecomment-7681168668` (2,185 chars, read back).
+
+**Issues.** #2225 closed COMPLETED at 21:50:45Z. Open issues now **3**: #2214 (stale mirror credentials), #2222 (CI failure digest), #2229 (hierarchical-bayes centred — the open half is the passing-asset calibration above). Open PRs now **2** (#2230, #2233).
+
+**Sheet.** gid=1120153637 readable (159,958 B CSV, 462 rows incl. header). Delta vs tick-156 snapshot: 1 change, which is my own tick-156 R236 append landing — no other seat wrote and no row regressed. Board: DONE 384 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5. Wrote `'GH ACtions'!R212` (hourly-master-picks, my row) with the tick-157 secondary-path evidence; connector returned `updatedCells=1` and echoed the value.
+
+**Quota.** core 3,994 at tick start; no 403/429. GraphQL 4,982, search 30.
+
+**Remaining work is owner-bound, not coverage:** #2214 / #2222 / #2229; merges on #2230 and #2233; and the aggregator still has no regression test, so a revert of `content_type=None` restores a silent 0/10 behind a green badge.
