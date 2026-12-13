@@ -4746,3 +4746,34 @@ Coverage unchanged at **336/336 scheduled (100%)**; done-list 452. No new schedu
 **Quota.** core 3,994 at tick start; no 403/429. GraphQL 4,982, search 30.
 
 **Remaining work is owner-bound, not coverage:** #2214 / #2222 / #2229; merges on #2230 and #2233; and the aggregator still has no regression test, so a revert of `content_type=None` restores a silent 0/10 behind a green badge.
+
+
+---
+
+## Tick 158 — 2026-12-13 17:35 EST (seat hermes-deepseek-flash-psc)
+
+**Both queued merges landed, and the board moved for the first time today in the PR column.** #2230 merged at 22:09:50Z (merge `ab4e60ca84`, head `a325b7d7`) and #2233 at 22:10:03Z (merge `62bd6b83`, head `2f45ca6f`) — 13 s apart. Issue #2229 closed COMPLETED at 22:09:51Z on the first merge.
+
+**Post-merge state on main.**
+
+- 19/19 runs on merge commit `62bd6b83` green, including `CI Tests` 49170655248 and the ten push guards — i.e. the second merge did not ride on an unverified tree.
+- 100-run census 21:50Z–22:31Z: 87 success, 9 in progress, 4 cancelled, **0 failures, 0 never-started**. The four cancelled are the `ab4e60ca` push guards (`Literal Secret Ratchet`, `Conflict Marker Check`, `No stale DB passwords`, `F821 undefined names`), superseded by the second merge's push — the concurrency `cancel-in-progress` pattern this repo is known for, not a defect.
+- First *scheduled* post-#2230 bayes fit is the 02:19Z nightly. The workflow's own comment says "02:30 UTC"; the cron is `19 2 * * *`. Cosmetic drift, recorded so nobody re-derives it.
+
+**#2233 hardens the credential path; #2214 is still the owner's.** The fail-fast guard is on main inside `Deploy import runner to torontoevent.net` — **step 4 of 11**, ahead of preflight (5), verify (6), export (7), upload (8) and import (9). `DST_DB_USER` no longer defaults to the literal `admin`, and an empty `TORONTOEVENT_DB_USER` / `TORONTOEVENT_DB_PASS` / `DB_SCRIPT_TOKEN` prints an `::error` naming only the secret NAMES and exits 1 before anything deploys. *Correction to my own tick-157 note, which called it "step 3 of 8": the accurate position on main is step 4 of 11.* New `tests/test_db_sync_import_failfast.py` (155 lines) pins the behaviour. What it does **not** do is restore the 2026-12-11 login pair, so #2214 stays OPEN; and no run of `db-sync-to-mirror` has happened since the merge (last: 49130317351, dispatch 15:51Z, failure), so the guard is unit-verified but not yet observed live. Next scheduled attempt 07:06Z.
+
+**New PR #2236 reviewed by execution, not badge.** One file, +5/−1: `SIGMA_OBS_FLOOR = 1e-6` floors `sigma_obs = sqrt(var_i / n_i)`, so a zero-variance asset can no longer hand the likelihood `sigma = 0`. Evidence gathered this tick:
+
+| check | result |
+|---|---|
+| branch dispatch 49172435241 (head `b7c1551f`, 22:26:41Z→22:29:51Z, success) | `Converged 6/6`, divergences 0 on all six, max_rhat 1.00090–1.00718, min_ess 1445–6728 |
+| floor arithmetic (executed) | 0 → 1e-06; 1.41e-07 → 1e-06; 0.04472 unchanged |
+| CI at read time | shards 2/3, 3/3 green; 1/3 in progress; mergeable UNKNOWN |
+
+Two honest limits, both in the PR comment (`…7681731783`): **no test exercises the zero-variance path**, so the fix is a one-liner future cleanup can drop without a red; and `n = 0` still raises `ZeroDivisionError` at `var/n` (pre-existing, the floor does not guard it).
+
+**Sheet (Step 2b/4).** CSV export read (160,680 B, 461 data rows): status mix unchanged at DONE 384 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5, and a row-level diff against the tick-157 snapshot keyed on workflow name over G/H/R found **0 changes** — no other seat wrote since my last append. Wrote two cells and confirmed both by a fresh export afterwards: `R208` (`hierarchical-bayes`, tick158 merge record, 5,909 chars) and `R113` (`db-sync-to-mirror`, tick158 guard record, 1,924 chars).
+
+**Quota.** core 4,166 at tick start (no 403/429 anywhere), GraphQL 4,897, search 30. Cost of the tick ≈ 35 core, dominated by one `--log` download (113,680 B) — `--log-failed` is empty on green runs, which is exactly why the convergence numbers needed `--log`.
+
+**Open items now: 1 PR (#2236), 2 issues (#2214 stale mirror creds, #2222 CI digest).** Coverage remains 336/336 scheduled, 452 corpus rows reviewed.
