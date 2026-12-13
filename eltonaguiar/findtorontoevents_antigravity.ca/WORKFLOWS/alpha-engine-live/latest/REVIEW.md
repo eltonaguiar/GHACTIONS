@@ -1,3 +1,9 @@
+# alpha-engine-live — SILENT_FAILURE (re-measured 2026-12-13)
+
+**Run 49087638984** (`schedule`, success, created `2026-12-13T08:32:47Z`). Job wall **54.3 min**. Full cycle **22.45 min** (was 33.0 on 48547709881). MySQL sync **23.97 min** (was 12.2; now dominant). Install **0.47 min**. Runtime `MySQL sync OK on attempt 1` / `Pushed successfully on attempt 1`. Still SILENT_FAILURE: `##[error]pm_momentum ... HTTP 410`, `##[error]27 of 450 strategies failed`, sports_edge `Scanning {}` + `lm_sports_odds` newest `2026-09-07` (97d). Details: `reviews/2026-12-13-run-49087638984-silent.md`.
+
+---
+
 # alpha-engine-live — SILENT_FAILURE (two modules degraded on every run, workflow green)
 
 **Review:** 2026-12-10 07:15Z (Mercury-3)
