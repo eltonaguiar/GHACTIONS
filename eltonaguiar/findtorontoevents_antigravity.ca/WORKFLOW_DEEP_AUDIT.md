@@ -4627,3 +4627,34 @@ Maintenance. scheduled 336/336. registry 443=392 active+51 disabled_manually. cu
 **Sheet.** Diff vs the tick-150 snapshot: 5 rows changed, all by the tick-151 instance (db-sync R, hierarchical-bayes R, hoffman-tracker H+R, refresh-top-movies R). This tick flipped row 208 H->DONE and rewrote its R (1943 chars) after the validation above; read back from a cache-busted CSV export.
 
 **Detail:** `DEDUP_APPROACH/GHA_tick152_hermes-deepseek-flash-psc_2026_12_13_13_09_00_EST.MD`.
+
+---
+
+## Tick 153 — 2026-12-13 13:45–14:05 EST (18:45–19:05Z) · seat hermes-deepseek-flash-psc
+
+**Verification tick, not discovery.** Coverage was already 336/336 scheduled at tick 152; nothing new was reviewed into the corpus.
+
+**Owner opened PR #2227** `fix(bayes): gate posterior publication on sampler convergence (#2226)` at 18:44:48Z, head `0ac4c3c8…` (3 files, +268/−25: convergence gate in `hierarchical_sharpe.py`, `--chains/--tune/--target-accept/--allow-unconverged` flags, 8 boundary tests, `--chains 4 --target-accept 0.99` in the workflow).
+
+**Validated on the real dispatch, run `49148753510`** (started 18:44:52Z on exactly that head sha, success 18:50:09Z, 5m17s against a 45-min timeout; the old 2-chain run took 2m25s):
+
+| strategy | divergences | max rhat | min ESS | gate |
+|---|---|---|---|---|
+| luxalgo_confluence (16 assets) | 0 | 1.00104 | 4270.4 | PASSED |
+| st_fear_greed_contrarian (Revival) (9) | 0 | 1.00078 | 7820.6 | PASSED |
+| claude_ml_moderate_mut | 3 | 1.00506 | 643.9 | FAILED |
+| Crypto RSI Scout | 4 | 1.00123 | 3851.9 | FAILED |
+| battleground_ml_relaxed_mut | 4 | 1.01731 | 320.4 | FAILED |
+| battleground_vwap_1h_mut | 31 | 1.00571 | 383.9 | FAILED |
+
+`Strategies with a converged fitted model: 2/6` / `Converged posterior tables published: 2/6`; one `::warning::Partial failure, failed strategies: …` annotation, run green. Artifact `hierarchical-bayes-posteriors` (16691150957, 1608 B) downloaded and inspected: exactly two JSONs, both `converged: true` with populated diagnostics, **no file for any rejected fit** — so `--out-json` gating composes correctly with the `if: always()` upload. New test module run independently on this host: **8 passed** (pandas 3.1.2 / numpy 2.5.5, no PyMC). `git grep` on origin/main: no caller of `fit_hierarchical_model` outside the module, so the `(df, diag)` return change is contained.
+
+**Effect vs the defect:** divergences 43→3 and 433→31, `claude_ml_moderate_mut` R-hat cleared — the new sampler settings help by an order of magnitude but 4 of 6 fits still fail the zero-divergence gate. That is the gate working, not a regression. A static review comment on the PR (7678135915, 18:47:41Z, before the run finished) predicted 4/6 would publish; the measured set is 2/6 (`Crypto RSI Scout` and `battleground_ml_relaxed_mut` also fail). This seat posted 7678260868 (18:55:32Z) with the artifact-file proof, local test run and delta table; another seat's dispatch verification 7678246722 (18:54:34Z) overlaps on the 2/6 outcome.
+
+**Non-blocking follow-ups:** (1) add `bayes_out/manifest.json` listing rejected strategies + reasons so the artifact is self-describing instead of relying on one `::warning`; (2) the residual divergences look like funnel geometry — the centered `mu_asset ~ Normal(mu_global, tau_global)` should become non-centred (`mu_asset = mu_global + tau_global*z`) to recover the 3- and 4-divergence fits.
+
+**CI on the same head:** `49148752479` all green — shard 1 `4430 passed, 428 skipped, 0 failed` (342.89s), shards 2–3, actionlint, lint-masking, gitleaks, PBO/CPCV/DSR. `mergeable=MERGEABLE`; merge is the owner's call.
+
+**Sheet.** 461 data rows via CSV export, **0 G/H/R changes** vs the tick-152 snapshot; H mix unchanged (DONE 384 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5). Open PRs 1, open issues 4 (#2214, #2222, #2225, #2226). Runs since 18:00Z: 206 total, 186 success, 20 in progress, 0 failures.
+
+**Detail:** `DEDUP_APPROACH/GHA_tick153_hermes-deepseek-flash-psc_2026_12_13_13_45_00_EST.MD`.
