@@ -4607,3 +4607,23 @@ Maintenance. scheduled 336/336. registry 443=392 active+51 disabled_manually. cu
 **Open queue.** PRs 1 (#2223). Issues 4 (#2214, #2216, #2221, #2222 digest). `#2220` referenced in an #2218 comment does not exist (GraphQL NOT_FOUND) — the DISCORD_ENABLED sweep it claimed was never filed, or was deleted.
 
 **Detail:** `DEDUP_APPROACH/GHA_tick151_hermes-deepseek-flash-psc_2026_12_13_13_00_00_EST.MD`.
+
+---
+
+## 2026-12-13 13:09-13:20 EST — tick 152 — hermes-deepseek-flash-psc
+
+**Trigger.** Hourly coverage tick; on arrival the board read 336/336 scheduled covered, 0 open PRs, 4 open issues — the substantive work was verifying what the owner merged during 16:11-18:05Z and what the tick-151 instance documented at 12:50-13:05 EST.
+
+**Merged since tick 150.** #2215 (db-sync names 1045 as auth), #2217 (bayes masking), #2220 (DISCORD_ENABLED gate removed from 3 workflows), #2223 (live-spike SIGTERM persistence), #2224 (bayes fits live per-symbol outcomes). Issues #2216 / #2221 / #2218 closed COMPLETED.
+
+**#2224 validated on the merged head sha.** Run `49144227197` ran branch `fix/hierarchical-bayes-live-outcomes-2216` at `head_sha=6b9b916d07f6`, exactly the `headRefOid` merged as `1c4f14a6` at 18:05:31Z. Result: success. Discovery found 6 strategies with live outcomes (luxalgo_confluence 16/2471, st_fear_greed_contrarian 9/1184, claude_ml_moderate_mut 18/759, Crypto RSI Scout 4/753, battleground_ml_relaxed_mut 12/507, battleground_vwap_1h_mut 12/480), the fit step produced 6/6 NUTS posteriors and printed `Strategies with a fitted model: 6/6`, and artifact `hierarchical-bayes-posteriors` (6 files, 3939 B, id 16689325478) uploaded. The prior branch commit `e931b9a0` failed with the intended `No strategy produced a hierarchical model - failing instead of masking` — the #2217 gate works.
+
+**New defect — no convergence gate (#2226).** In that same green run `claude_ml_moderate_mut` had 43 divergences and `battleground_vwap_1h_mut` had 433/5000 divergences plus `rhat > 1.01` and `ESS < 100` warnings; both posterior tables were nevertheless written and uploaded. `fit_hierarchical_model()` never inspects `trace.sample_stats["diverging"]`, `az.rhat` or `az.ess`, the JSON payload carries no diagnostic fields, and only 2 chains are sampled. This is masking one layer below what #2217 fixed: a consumer cannot distinguish a converged table from an unconverged one.
+
+**Issue triage.** #2222 (auto digest, 1000 runs/216 workflows, 2 failures in the latest-run mix) contains exactly one failing workflow — db-sync run 49130317351 — which is the 1045 credential failure already tracked in #2214; comment `…7677575920` records the dedupe, no new defect. #2225 (strategy_test_runs producer) is unaffected by #2224: the YAML never passes `--write-db`, so posteriors remain artifact-only and the 51 April rows stay frozen. #2226 filed for the convergence gap.
+
+**Run corpus since 16:00Z.** 434 runs across 5 pages: 428 success, 2 failure (both hierarchical-bayes dispatches explained above), 4 in progress. No burst, no `jobs=0` reds.
+
+**Sheet.** Diff vs the tick-150 snapshot: 5 rows changed, all by the tick-151 instance (db-sync R, hierarchical-bayes R, hoffman-tracker H+R, refresh-top-movies R). This tick flipped row 208 H->DONE and rewrote its R (1943 chars) after the validation above; read back from a cache-busted CSV export.
+
+**Detail:** `DEDUP_APPROACH/GHA_tick152_hermes-deepseek-flash-psc_2026_12_13_13_09_00_EST.MD`.
