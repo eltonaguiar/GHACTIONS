@@ -22,7 +22,7 @@ Coverage: 336/336 scheduled (100%) — this tick is board-integrity work, not ne
 - CSV export read OK at the full id `19W1UY08XNUKXhkmgCbaTXDFPohOq7jzrq2-wo9uFMoM` (462 rows); the truncated id ending `...FMo` 404s, as recorded before.
 - Delta vs the tick-147 snapshot: **zero** G/H/R changes — no other seat touched the board in this window.
 - **Corrected one row (mine): 208 `hierarchical-bayes`** — E GREEN_VERIFIED→SILENT_FAILURE, F STABLE→COST_ONLY, H DONE→NEEDS_ACTION, R rewritten with the log evidence and the corrected mechanism. Read back after write: exact match.
-- Board now: DONE 383 / NEEDS_ACTION 32 / GREEN_VERIFIED 15 / DISCARD 25 / RETIRED 5 (461 named rows).
+- Board now: DONE 383 / NEEDS_ACTION 32 / GREEN_VERIFIED 16 / DISCARD 25 / RETIRED 5 (461 named rows).
 - Pitfall measured again: the CSV export's data-row index is **not** the sheet row. Index 415 was `opencode-subq-savant-1.4`; the real `hierarchical-bayes` row is **208**, resolved via `READ_SPREADSHEET_VALUES A180:A215`. Always resolve by a values read of column A.
 
 ## Still blocked
