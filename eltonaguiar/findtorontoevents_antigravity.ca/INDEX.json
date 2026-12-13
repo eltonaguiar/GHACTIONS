@@ -12,14 +12,14 @@
  "verdicts": {
   "COST_DEFECT": 1,
   "BY_DESIGN": 57,
-  "GREEN_VERIFIED": 396,
+  "GREEN_VERIFIED": 394,
   "RED": 4,
-  "SILENT_FAILURE": 3,
-  "PROVISIONAL_GREEN": 3
+  "SILENT_FAILURE": 4,
+  "PROVISIONAL_GREEN": 4
  },
  "final_states": {
-  "ACTIVE_WORK": 75,
-  "STABLE": 350,
+  "ACTIVE_WORK": 77,
+  "STABLE": 348,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -1196,7 +1196,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "last_completed_run": {
     "id": 47766413831,
     "conclusion": "success",
@@ -1213,7 +1213,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 47766413831 - a0e3f6b21..2f6bdf3bd  HEAD -> main / Pushed successfully on attempt 1"
   },
   {
    "slug": "analyst-tracker",
@@ -2762,7 +2762,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "last_completed_run": {
     "id": 47608382340,
     "conclusion": "success",
@@ -2779,7 +2779,7 @@
     "avg_minutes_per_run": 7.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 49067188424 - [bt_backtest_trades] DONE - 2471282 rows in 500s (final_id=36336625)"
   },
   {
    "slug": "bt-backtest-trades-sync-2",
@@ -2891,7 +2891,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "last_completed_run": {
     "id": 47520692610,
     "conclusion": "success",
@@ -2908,7 +2908,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "WITHIN_BUDGET on runtime: max 0.9 min, median 0.7 min against cap 30 min over 8 scheduled runs; 0 failures, 0 cancels. UI-level evidence only - run log not pulled, so not marked done."
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 48975616449 - 2026-12-12 12:44:10 [INFO] Done | symbols ok=11 fail=0 | rows upserted=132"
   },
   {
    "slug": "check-streamer-status",
@@ -4377,7 +4377,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "last_completed_run": {
     "id": 48342512073,
     "conclusion": "success",
@@ -4394,7 +4394,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "HTTP probe, not a producer: curls daily_picks.php and exits 1 when the snapshot is empty or the call fails (run 48342512073 returned Total 51 and passed). The '30d: 0 trades / 0 winning trades' figures are the server's numbers, not this workflow's defect - that lives in daily_picks.php and the ledger. Caveat of its own: 3 of 4 steps (crypto, momentum, wins) carry continue-on-error, so only the snapshot step can fail the run."
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 48887039557 - 15 high-conviction signals (strength 70+) / 0 winning trades (7d) / ##[warning]no winning trades in 7d"
   },
   {
    "slug": "daily-prices-yf-refresh",
@@ -4589,7 +4589,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -4604,16 +4604,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "last_completed_run": {
     "id": 48197485753,
     "conclusion": "success",
     "at": "2026-12-09T00:41:47Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48197485753,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 16.0,
     "runs": 8,
@@ -4621,7 +4621,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "silent green no-op (empty SM_API_BASE, secret absent) - fix merged PR #2237 dbbae86e, verified on branch run 49172967481 (POST ingest_regime OK, update_position_sizing inserted=1); awaiting first scheduled run on main"
   },
   {
    "slug": "darwin-evolution",
@@ -5088,7 +5088,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -5103,16 +5103,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "last_completed_run": {
     "id": 47844994805,
     "conclusion": "success",
     "at": "2026-12-07T14:42:07Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 47844994805,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "badge-only T158: SILENT_FAILURE on run 48464153603 - Last updated: 2026-02-10T22:00:00-05:00 / WARNING: 5 deal(s) may have expired! / (job exits 0)",
    "cost": {
     "minutes": 2.0,
     "runs": 2,
@@ -5120,7 +5120,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "badge-only T158: SILENT_FAILURE on run 48464153603 - Last updated: 2026-02-10T22:00:00-05:00 / WARNING: 5 deal(s) may have expired! / (job exits 0)"
   },
   {
    "slug": "decile-separation-test",
@@ -6677,7 +6677,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "last_completed_run": {
     "id": 48198968784,
     "conclusion": "success",
@@ -6694,7 +6694,7 @@
     "avg_minutes_per_run": 2.7,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 49048438903 - deployed 9 edge_stability files"
   },
   {
    "slug": "ema-retracement-scan",
@@ -7332,7 +7332,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "last_completed_run": {
     "at": "2026-12-07T06:47:16Z",
     "branch": "main",
@@ -7349,7 +7349,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "local log 432 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: feature-stability=success Log contains handled push-retry lines ('error: failed to push some refs' then 'Push failed on attempt 1, backing off') then success; actual fatal markers 0."
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 47766421999 - [main 19728f23] feature-stability: weekly analysis 2026-12-07 [skip ci] / 6 files changed, 197 insertions(+), "
   },
   {
    "slug": "feed-health",

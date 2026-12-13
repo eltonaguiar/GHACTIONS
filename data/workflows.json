@@ -33,11 +33,11 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 396,
+  "GREEN_VERIFIED": 394,
   "BY_DESIGN": 57,
+  "PROVISIONAL_GREEN": 4,
   "RED": 4,
-  "PROVISIONAL_GREEN": 3,
-  "SILENT_FAILURE": 3,
+  "SILENT_FAILURE": 4,
   "COST_DEFECT": 1
  },
  "workflows": [
@@ -1120,7 +1120,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "shard": 6,
    "slug": "alpha-weekly-validation",
    "triggers": [
@@ -1128,7 +1128,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 47766413831 - a0e3f6b21..2f6bdf3bd  HEAD -> main / Pushed successfully on attempt 1",
    "workflow_state": "active"
   },
   {
@@ -2581,7 +2581,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "shard": 4,
    "slug": "bt-backtest-trades-sync",
    "triggers": [
@@ -2589,7 +2589,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 49067188424 - [bt_backtest_trades] DONE - 2471282 rows in 500s (final_id=36336625)",
    "workflow_state": "active"
   },
   {
@@ -2701,7 +2701,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "shard": 6,
    "slug": "cftc-cot-refresh",
    "triggers": [
@@ -2709,7 +2709,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "WITHIN_BUDGET on runtime: max 0.9 min, median 0.7 min against cap 30 min over 8 scheduled runs; 0 failures, 0 cancels. UI-level evidence only - run log not pulled, so not marked done.",
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 48975616449 - 2026-12-12 12:44:10 [INFO] Done | symbols ok=11 fail=0 | rows upserted=132",
    "workflow_state": "active"
   },
   {
@@ -4088,7 +4088,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "shard": 0,
    "slug": "daily-picks-snapshot",
    "triggers": [
@@ -4096,7 +4096,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "HTTP probe, not a producer: curls daily_picks.php and exits 1 when the snapshot is empty or the call fails (run 48342512073 returned Total 51 and passed). The '30d: 0 trades / 0 winning trades' figures are the server's numbers, not this workflow's defect - that lives in daily_picks.php and the ledger. Caveat of its own: 3 of 4 steps (crypto, momentum, wins) carry continue-on-error, so only the snapshot step can fail the run.",
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 48887039557 - 15 high-conviction signals (strength 70+) / 0 winning trades (7d) / ##[warning]no winning trades in 7d",
    "workflow_state": "active"
   },
   {
@@ -4300,15 +4300,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "shard": 3,
    "slug": "daily_runs",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "silent green no-op (empty SM_API_BASE, secret absent) - fix merged PR #2237 dbbae86e, verified on branch run 49172967481 (POST ingest_regime OK, update_position_sizing inserted=1); awaiting first scheduled run on main",
    "workflow_state": "active"
   },
   {
@@ -4766,15 +4766,15 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "shard": 5,
    "slug": "deals-refresh",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "badge-only T158: SILENT_FAILURE on run 48464153603 - Last updated: 2026-02-10T22:00:00-05:00 / WARNING: 5 deal(s) may have expired! / (job exits 0)",
    "workflow_state": "active"
   },
   {
@@ -6232,7 +6232,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "shard": 6,
    "slug": "edge-stability-refresh",
    "triggers": [
@@ -6240,7 +6240,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 49048438903 - deployed 9 edge_stability files",
    "workflow_state": "active"
   },
   {
@@ -6842,7 +6842,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "shard": 5,
    "slug": "feature-stability-check",
    "triggers": [
@@ -6850,7 +6850,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 432 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: feature-stability=success Log contains handled push-retry lines ('error: failed to push some refs' then 'Push failed on attempt 1, backing off') then success; actual fatal markers 0.",
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 47766421999 - [main 19728f23] feature-stability: weekly analysis 2026-12-07 [skip ci] / 6 files changed, 197 insertions(+), ",
    "workflow_state": "active"
   },
   {
