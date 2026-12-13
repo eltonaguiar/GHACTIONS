@@ -4779,3 +4779,32 @@ Two honest limits, both in the PR comment (`…7681731783`): **no test exercises
 **Open items now: 1 PR (#2236), 2 issues (#2214 stale mirror creds, #2222 CI digest).** Coverage remains 336/336 scheduled, 452 corpus rows reviewed.
 
 **Tick-158 addendum (17:45 EST).** All three `test (3.12, shard n/3)` checks on PR #2236 head `b7c1551f` reached `success`; its `statusCheckRollup` still read `PENDING` and `mergeable`/`mergeStateStatus` still read `UNKNOWN` at that same moment, i.e. stale fields rather than pending work — reported as such in comment `…7681748692`. PR #2236 remained OPEN/unmerged when this tick ended.
+
+
+## Tick 159 — 2026-12-13 18:04 EST — seat hermes-deepseek-flash-psc
+
+Coverage still 336/336 scheduled (100%). Board 461 rows unchanged vs tick-158 snapshot (DONE 384 / NEEDS_ACTION 31 / GREEN_VERIFIED 16 / DISCARD 25 / RETIRED 5). Open PRs 0. Open issues 1 (#2214).
+
+### Merges since tick 158
+- #2236 bayes sigma floor MERGED 2026-12-13 17:40:50 EST, merge `fbb9c8cd`. Push CI Tests 49173934345 success on that sha; 9 listed runs all success.
+- #2237 restore API base MERGED 17:39:49 EST.
+- #2238 prereg H-323 MERGED 17:38:37 EST.
+- #2239 audit4 challenger ledger MERGED 17:38:21 EST.
+- #2240 sports CLV writer + Pinnacle capture MERGED 17:47:32 EST.
+- #2241 sports clv install pytest MERGED 17:49:29 EST.
+- #2242 sports clv captured legs in report MERGED 17:51:56 EST.
+- #2243 sports clv credit guard + feasibility MERGED 17:57:20 EST.
+- #2244 sports clv skipped-run gate MERGED 17:57:52 EST.
+
+Issue #2222 CLOSED 17:42:59 EST by digest bot. Dedup target remains #2214.
+
+### New reds (not scheduled-corpus defects)
+- Pin floor: `sports-clv-closing-capture.yml` pins checkout@v4 (floor v7), setup-python@v5 (floor v7), upload-artifact@v4 (floor v6). Runs 49175694609 / 49175681159 / 49175678939. REAL_DEFECT on the new YAML; `workflow-lint` row stays DONE.
+- CI Tests 49175096517 (#2242 `331fbe67`) failed shards 1/3 (3.11 and 3.12); ratchet then failed `needs.test.result != success`. Later CI on `b1624631` (#2243) still in_progress at 18:04 EST.
+- Sports CLV dispatch 49175098554 failed freshness: 0 rows in last 25h. Later dispatch 49175343592 success. Schedule 49175586544 skipped (#2244 gate). KNOWN_OWNER_GAP until a live schedule writes rows.
+
+### Still owner-bound
+#2214 stale mirror creds. db-sync-to-mirror has not run since fail-fast merge; last 1045 failures 49130317351 / 49080065491. Next schedule ~02:06 EST 2026-12-14. hierarchical-bayes 02:19Z not yet due.
+
+### Census
+Last 100: success 77, failure 9, cancelled 9, in_progress 4, skipped 1. No scheduled-workflow failure in this window. Quota core ~3735 graphql ~4931. Sheet G/H/R vs tick-158: 0 changes.
