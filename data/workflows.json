@@ -33,11 +33,11 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 399,
+  "GREEN_VERIFIED": 396,
   "BY_DESIGN": 57,
+  "RED": 4,
   "PROVISIONAL_GREEN": 3,
-  "RED": 2,
-  "SILENT_FAILURE": 2,
+  "SILENT_FAILURE": 3,
   "COST_DEFECT": 1
  },
  "workflows": [
@@ -4698,10 +4698,11 @@
    "event_type": "schedule",
    "file": "db-sync-to-mirror.yml",
    "last_completed_run": {
-    "id": 48785075851,
-    "conclusion": "success",
-    "at": "2026-12-11T12:46:43Z",
-    "branch": "main"
+    "id": 49080065491,
+    "conclusion": "failure",
+    "at": "2026-12-13T07:53:48Z",
+    "branch": "main",
+    "head_sha": "516d51373b7af44ac88673c95a19339b2e7bc56d"
    },
    "path": ".github/workflows/db-sync-to-mirror.yml",
    "priority": {
@@ -4723,15 +4724,15 @@
     ]
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "shard": 3,
    "slug": "db-sync-to-mirror",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "RED",
+   "verdict_note": "RED — the preflight now reaches the mirror runner and MySQL rejects the import login on every database (1045 = authentication), so nothing can be synced.",
    "workflow_state": "active"
   },
   {
@@ -8788,15 +8789,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "shard": 5,
    "slug": "hierarchical-bayes",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "RED",
+   "verdict_note": "RED — every strategy aborts at data load with zero assets; #2217 removed the warning-masking so dispatch runs now fail honestly, but the data defect remains.",
    "workflow_state": "active"
   },
   {
@@ -9633,15 +9634,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "shard": 3,
    "slug": "live_spike_trading",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "SILENT_FAILURE — green badge, but its only published artifact has never been produced; the export step rewrites an empty file with a fresh timestamp 12x/day.",
    "workflow_state": "active"
   },
   {
