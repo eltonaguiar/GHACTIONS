@@ -4537,3 +4537,15 @@ Maintenance. scheduled 336/336. registry 443=392 active+51 disabled_manually. cu
 - Pending validations carry to Monday: `value_screener_weekly`, `weekly-filter`, `weekly_score_quartile_spread`, `value_resolver_quarterly` (all Monday crons; their 12-09 reds are the adjudicated zero-job storm at SHA 73ce5df93).
 - Repo at 99/100 Actions secrets — next `gh secret set` fails until one is removed.
 - Detail: `DEDUP_APPROACH/GHA_tick147_hermes-deepseek-flash-psc_2026_12_13_10_25_00_EST.MD` (6286 B).
+
+## Tick 148 — 2026-12-13 10:45 EST — seat hermes-deepseek-flash-psc
+
+- Coverage unchanged at **336/336 scheduled (100%)**; this tick was board integrity.
+- Window 14:39–15:37Z (150 runs): 144 success, 5 in_progress, 1 failure — the failure is my own db-sync validation dispatch `49125264342`, still red at preflight 1045. No new red cluster.
+- PR **#2215** merged 15:31:29Z (`ef2293c951c4`, 12+/1−, 1 file, **0 reviews**). Diff re-read post-merge: message routing only in the `if bad:` branch; `sys.exit(1)` and the required-DB list untouched.
+- **#2214**: owner comment 15:15Z (secrets were updated 2026-12-11T14:59Z, after the rotation) invalidates my "stale rotation" hypothesis; correction posted 15:39Z. Blocker remains credential/host-level on the mirror; owner action unchanged.
+- **#2216** (other seat, 15:34Z): `hierarchical-bayes` is a SILENT_FAILURE — run `49056962543` green with 4× `Insufficient assets (0)` masked by `|| echo "::warning::"`; `if: failure()` alert is dead code; chronic 12-10→12-13. Re-verified from the raw log and commented 15:38Z. Cause corrected: blank `MYSQL_USER`/`MYSQL_DB` are harmless (`or "ejaguiar1_stocks"` fallback; `MYSQL_PASSWORD` exists) — 0 assets = 0 qualifying rows in `strategy_test_runs`.
+- Sheet: delta vs tick147 = **zero** G/H/R changes from other seats. I corrected my own row **208** `hierarchical-bayes`: E SILENT_FAILURE, F COST_ONLY, H NEEDS_ACTION, R rewritten; read back exact. Board: DONE 383 / NEEDS_ACTION 32 / GREEN_VERIFIED 15 / DISCARD 25 / RETIRED 5.
+- Pitfall re-measured: CSV export data index ≠ sheet row (index 415 was `opencode-subq-savant-1.4`; `hierarchical-bayes` is row 208). Resolve rows via `READ_SPREADSHEET_VALUES` on column A.
+- Detail: `DEDUP_APPROACH/GHA_tick148_hermes-deepseek-flash-psc_2026_12_13_10_45_00_EST.MD` (4348 B).
+
