@@ -12,14 +12,14 @@
  "verdicts": {
   "COST_DEFECT": 1,
   "BY_DESIGN": 57,
-  "GREEN_VERIFIED": 398,
-  "RED": 3,
-  "SILENT_FAILURE": 2,
+  "GREEN_VERIFIED": 396,
+  "RED": 4,
+  "SILENT_FAILURE": 3,
   "PROVISIONAL_GREEN": 3
  },
  "final_states": {
-  "ACTIVE_WORK": 74,
-  "STABLE": 351,
+  "ACTIVE_WORK": 75,
+  "STABLE": 350,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -5067,7 +5067,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "preflight red: 49080065491 anti-bot HTML challenge (not JSON); 48945129089/48733744501 grants 8/8 unwritable; last sched success 48493061654",
+   "feature_disabled_note": "RED \u2014 the preflight now reaches the mirror runner and MySQL rejects the import login on every database (1045 = authentication), so nothing can be synced.",
    "cost": {
     "minutes": 50.0,
     "runs": 19,
@@ -5075,7 +5075,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "preflight red: 49080065491 anti-bot HTML challenge (not JSON); 48945129089/48733744501 grants 8/8 unwritable; last sched success 48493061654"
+   "verdict_note": "RED \u2014 the preflight now reaches the mirror runner and MySQL rejects the import login on every database (1045 = authentication), so nothing can be synced."
   },
   {
    "slug": "deals-refresh",
@@ -9405,7 +9405,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -9420,16 +9420,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "last_completed_run": {
     "id": 48699147006,
     "conclusion": "success",
     "at": "2026-12-11T02:35:41Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48699147006,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "RED \u2014 every strategy aborts at data load with zero assets; #2217 removed the warning-masking so dispatch runs now fail honestly, but the data defect remains.",
    "cost": {
     "minutes": 15.0,
     "runs": 8,
@@ -9437,7 +9437,7 @@
     "avg_minutes_per_run": 1.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "RED \u2014 every strategy aborts at data load with zero assets; #2217 removed the warning-masking so dispatch runs now fail honestly, but the data defect remains."
   },
   {
    "slug": "hindsight-learner",
@@ -10310,7 +10310,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -10325,7 +10325,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-13",
    "last_completed_run": {
     "id": 48781898547,
     "conclusion": "success",
@@ -10342,7 +10342,7 @@
     "avg_minutes_per_run": 15.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "SILENT_FAILURE \u2014 green badge, but its only published artifact has never been produced; the export step rewrites an empty file with a fresh timestamp 12x/day."
   },
   {
    "slug": "live_tracker",
