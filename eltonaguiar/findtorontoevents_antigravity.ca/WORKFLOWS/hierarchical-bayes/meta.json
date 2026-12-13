@@ -51,7 +51,7 @@
   "workflow_dispatch"
  ],
  "verdict": "RED",
- "verdict_note": "RED \u2014 every strategy aborts at data load with zero assets; #2217 removed the warning-masking so dispatch runs now fail honestly, but the data defect remains.",
+ "verdict_note": "RED \u2014 main fits the centred model: run 49148753510 diverged on 4 of 6 strategies at chains=4/target_accept=0.99 and published 2/6 (#2229). The non-centred fix exists on PR #2230 (bba5e4d) where run 49153517342 converged 6/6 with divergences=0. Even fixed, the posterior tables only reach a GH artifact \u2014 no repo file, no reader (state=dropped).",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 3,
@@ -79,5 +79,13 @@
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
  "last_reviewed_utc": "2026-12-13T17:12:00Z",
- "reviewed_by": "hermes-fleet-review-2026-12-13"
+ "reviewed_by": "hermes-fleet-review-2026-12-13",
+ "output_chain": {
+  "writes": "bayes_out/<strategy>.json, uploaded as GH artifact hierarchical-bayes-posteriors (retention-limited); no repo file",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "dropped",
+  "note": "Run 49153517342: 6 files uploaded, 4758 B, artifact id 16692472688. Code search on main finds bayes_out only in .github/workflows/hierarchical-bayes.yml and a gha_logs jsonl \u2014 no consumer.",
+  "measured_by": "hermes-cron fleet review 2026-12-13"
+ }
 }

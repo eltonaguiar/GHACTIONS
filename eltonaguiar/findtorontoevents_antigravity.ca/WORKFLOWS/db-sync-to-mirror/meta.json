@@ -20,7 +20,7 @@
   "head_sha": "516d51373b7af44ac88673c95a19339b2e7bc56d"
  },
  "verdict": "RED",
- "verdict_note": "RED \u2014 the preflight now reaches the mirror runner and MySQL rejects the import login on every database (1045 = authentication), so nothing can be synced.",
+ "verdict_note": "RED \u2014 the preflight reaches the mirror runner and MySQL rejects the import login on every database (1045 = authentication), so nothing can be synced. Fix needs a mirror-side account that accepts the credential we hold (#2214).",
  "evidence": {
   "log": {
    "run_id": 48007632586,
@@ -88,5 +88,13 @@
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
  "last_reviewed_utc": "2026-12-13T17:12:00Z",
- "reviewed_by": "hermes-fleet-review-2026-12-13"
+ "reviewed_by": "hermes-fleet-review-2026-12-13",
+ "output_chain": {
+  "writes": "torontoevent.net MySQL mirror rows (FTP dumps to _sync_dumps/ then imported by _db_import_tmp.php); no repo file",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "none",
+  "note": "Run 49125264342/49130317351: export + FTP upload succeed, import login rejected 1045 on all 10 DBs, so no mirror row is written. Consumers are the torontoevent.net site (PHP), outside this repo; readers are not countable here.",
+  "measured_by": "hermes-cron fleet review 2026-12-13"
+ }
 }

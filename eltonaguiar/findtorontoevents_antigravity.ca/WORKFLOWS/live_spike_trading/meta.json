@@ -51,7 +51,7 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "SILENT_FAILURE \u2014 green badge, but its only published artifact has never been produced; the export step rewrites an empty file with a fresh timestamp 12x/day.",
+ "verdict_note": "SILENT_FAILURE \u2014 green badge; both artifacts are committed but always empty (run 49146001504, 2026-12-13: Total Trades 0, 0 spike trader picks exported; files are 178 B and 96 B on main). Three readers consume an empty pick list 12x/day.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 14,
@@ -94,5 +94,13 @@
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
  "last_reviewed_utc": "2026-12-13T17:12:00Z",
- "reviewed_by": "hermes-fleet-review-2026-12-13"
+ "reviewed_by": "hermes-fleet-review-2026-12-13",
+ "output_chain": {
+  "writes": "spike_trading_results.json + data/spike_trader_active.json, committed to main by the workflow",
+  "on_main": true,
+  "non_writer_readers": 3,
+  "state": "empty-producer",
+  "note": "Readers verified on main: cross_aggregation/aggregator.py:147, audit_trail/universal_pick_resolver.py:313, trading_dashboard.py:16.",
+  "measured_by": "hermes-cron fleet review 2026-12-13"
+ }
 }

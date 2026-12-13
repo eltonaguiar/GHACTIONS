@@ -5067,7 +5067,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "RED \u2014 the preflight now reaches the mirror runner and MySQL rejects the import login on every database (1045 = authentication), so nothing can be synced.",
+   "feature_disabled_note": "RED \u2014 the preflight reaches the mirror runner and MySQL rejects the import login on every database (1045 = authentication), so nothing can be synced. Fix needs a mirror-side account that accepts the credential we hold (#2214).",
    "cost": {
     "minutes": 50.0,
     "runs": 19,
@@ -5075,7 +5075,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED \u2014 the preflight now reaches the mirror runner and MySQL rejects the import login on every database (1045 = authentication), so nothing can be synced."
+   "verdict_note": "RED \u2014 the preflight reaches the mirror runner and MySQL rejects the import login on every database (1045 = authentication), so nothing can be synced. Fix needs a mirror-side account that accepts the credential we hold (#2214)."
   },
   {
    "slug": "deals-refresh",
@@ -9429,7 +9429,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "RED \u2014 every strategy aborts at data load with zero assets; #2217 removed the warning-masking so dispatch runs now fail honestly, but the data defect remains.",
+   "feature_disabled_note": "RED \u2014 main fits the centred model: run 49148753510 diverged on 4 of 6 strategies at chains=4/target_accept=0.99 and published 2/6 (#2229). The non-centred fix exists on PR #2230 (bba5e4d) where run 49153517342 converged 6/6 with divergences=0. Even fixed, the posterior tables only reach a GH artifact \u2014 no repo file, no reader (state=dropped).",
    "cost": {
     "minutes": 15.0,
     "runs": 8,
@@ -9437,7 +9437,7 @@
     "avg_minutes_per_run": 1.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED \u2014 every strategy aborts at data load with zero assets; #2217 removed the warning-masking so dispatch runs now fail honestly, but the data defect remains."
+   "verdict_note": "RED \u2014 main fits the centred model: run 49148753510 diverged on 4 of 6 strategies at chains=4/target_accept=0.99 and published 2/6 (#2229). The non-centred fix exists on PR #2230 (bba5e4d) where run 49153517342 converged 6/6 with divergences=0. Even fixed, the posterior tables only reach a GH artifact \u2014 no repo file, no reader (state=dropped)."
   },
   {
    "slug": "hindsight-learner",
@@ -10342,7 +10342,7 @@
     "avg_minutes_per_run": 15.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "SILENT_FAILURE \u2014 green badge, but its only published artifact has never been produced; the export step rewrites an empty file with a fresh timestamp 12x/day."
+   "verdict_note": "SILENT_FAILURE \u2014 green badge; both artifacts are committed but always empty (run 49146001504, 2026-12-13: Total Trades 0, 0 spike trader picks exported; files are 178 B and 96 B on main). Three readers consume an empty pick list 12x/day."
   },
   {
    "slug": "live_tracker",
