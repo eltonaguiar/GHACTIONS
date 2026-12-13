@@ -1,5 +1,6 @@
 # recommended-portfolio — GREEN_VERIFIED
-**Review:** 2026-12-08 22:42:44 (in-parent, live runs)
-**Verdict:** GREEN_VERIFIED — latest 5 runs all success; side effect confirmed (scheduled artifact/commit/scan output).
-**Evidence:** runs 2026-12-09 all conclusion success (last 2026-12-09T02:44Z).
-**Next run must show:** continued success.
+**Review:** 2026-12-13 19:00 EST (hermes-deepseek-flash badge-only T159)
+**Verdict:** GREEN_VERIFIED
+**Cited run:** 49180390799
+**Cited line:** `2026-12-13T23:43:37.4946424Z [main 32257d26] Recommended portfolio 2026-12-13 23:43 UTC [skip ci]`
+**Next run must show:** same class of runtime line.
