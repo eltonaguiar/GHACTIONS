@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 464 workflows | 9 shards
 
-Verdicts: BY_DESIGN=57, COST_DEFECT=1, GREEN_VERIFIED=395, PROVISIONAL_GREEN=4, RED=5, SILENT_FAILURE=2
+Verdicts: BY_DESIGN=57, COST_DEFECT=1, GREEN_VERIFIED=399, PROVISIONAL_GREEN=3, RED=2, SILENT_FAILURE=2
 
-Final states: ACTIVE_WORK=76, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=349 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=73, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=352 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=225, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -19,12 +19,9 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RED | Q2 | schedule | `quan-engine-live` | 6 | 1,182 | 95 | 48927246466 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `ai-model-portfolios-daily` | 4 | 30 | 0 | 48181795771 | ACTIVE_WORK | 48667670019 | - |
-| RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 48781704240 | ACTIVE_WORK | - | - |
-| RED | Q2 | schedule | `copy-trader-forward-test` | 6 | 1,384 | 0 | 48926651800 | ACTIVE_WORK | - | - |
-| RED | Q2 | schedule | `torontoevent-rapid-validation` | 7 | 200 | 0 | - | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 48784058855 | ACTIVE_WORK | - | - |
+| RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 49108841499 | ACTIVE_WORK | 49108841499 | - |
+| SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 49087638984 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 48781652909 | ACTIVE_WORK | 48712238165 | - |
 | COST_DEFECT | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48781823674 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | schedule | `ai-tournament-pipeline` | 5 | - | - | 48101686557 | ACTIVE_WORK | - | - |
@@ -41,6 +38,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `copy-trader-intelligence` | 0 | 6,750 | 144 | 48787429109 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `regime-terminal` | 1 | 1,248 | 117 | 48794499924 | STABLE | 48794499924 | - |
 | GREEN_VERIFIED | Q3 | schedule | `gha-summary-report` | 2 | 301 | 109 | 48786843369 | STABLE | 48786843369 | - |
+| GREEN_VERIFIED | Q2 | schedule | `quan-engine-live` | 6 | 1,182 | 95 | 49117402064 | STABLE | 49117402064 | - |
 | GREEN_VERIFIED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 48785535677 | STABLE | 48785535677 | - |
 | GREEN_VERIFIED | Q3 | schedule | `self_optimizing_trading` | 7 | 176 | 50 | 48782503373 | STABLE | 48782503373 | - |
 | GREEN_VERIFIED | Q3 | schedule | `gha-quality-framework` | 5 | 56 | 38 | 48782369441 | STABLE | 48442089579 | hermes-deepseek-flash |
@@ -48,7 +46,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q3 | schedule | `gha-health-audit` | 5 | 160 | 32 | 48785730103 | STABLE | 48785730103 | - |
 | GREEN_VERIFIED | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | 48794853968 | STABLE | 48441890802 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q2 | schedule | `portfolio-trackers` | 0 | 681 | 28 | 48796078241 | STABLE | 48796078241 | - |
-| GREEN_VERIFIED | Q2 | schedule | `deploy-riseoftheclaw` | 6 | 1,693 | 18 | 48796764526 | STABLE | 48796764526 | - |
+| GREEN_VERIFIED | Q2 | schedule | `deploy-riseoftheclaw` | 6 | 1,693 | 18 | 49097081957 | STABLE | 49097081957 | - |
 | GREEN_VERIFIED | Q3 | schedule | `eq-forward-tracker` | 5 | 37 | 16 | 48723633359 | STABLE | 48723633359 | - |
 | GREEN_VERIFIED | Q2 | schedule | `coinglass-scanner` | 2 | 674 | 14 | 48793938616 | STABLE | 48793938616 | - |
 | GREEN_VERIFIED | Q3 | schedule | `full-site-js-errors` | 5 | 74 | 12 | 48179939846 | STABLE | 48179939846 | - |
@@ -114,6 +112,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `contested-pick-checker` | 5 | 225 | 0 | 48793441538 | STABLE | 48793441538 | - |
 | GREEN_VERIFIED | Q4 | schedule | `continuous-improvement-monitor` | 4 | 222 | 0 | 48782201972 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `conviction-picks` | 2 | 211 | 0 | 48797012070 | STABLE | 48797012070 | - |
+| GREEN_VERIFIED | Q2 | schedule | `copy-trader-forward-test` | 6 | 1,384 | 0 | 49116502005 | STABLE | 49116502005 | - |
 | GREEN_VERIFIED | Q4 | schedule | `copytrader-tracker` | 6 | 131 | 0 | 48785824932 | STABLE | 48785824932 | - |
 | GREEN_VERIFIED | Q4 | schedule | `correlation-monitor` | 1 | 75 | 0 | 48786078742 | STABLE | 48786078742 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q2 | schedule | `cross-aggregator` | 2 | 1,344 | 0 | 48798879093 | STABLE | 48798879093 | - |
@@ -337,6 +336,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-backtest-and-deploy` | 7 | 809 | 0 | 48730434600 | STABLE | 48730434600 | - |
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 48796324944 | ACTIVE_WORK | 48443167252 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `torontoevent-goldmine-tracker` | 5 | 25 | 0 | 48736292807 | STABLE | 48736292807 | - |
+| GREEN_VERIFIED | Q2 | schedule | `torontoevent-rapid-validation` | 7 | 200 | 0 | 49112688215 | ACTIVE_WORK | 49112688215 | - |
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-spike-scanner` | 4 | 425 | 0 | 48799221498 | STABLE | 48799221498 | - |
 | GREEN_VERIFIED | Q4 | schedule | `traditional-test-portfolios` | 7 | 57 | 0 | 48795209655 | STABLE | 48795209655 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `tv-strategy-scanner` | 1 | 53 | 0 | 48784052955 | STABLE | 48784052955 | - |
@@ -442,6 +442,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fast-stocks-competition` | 2 | - | - | 45875933546 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fetch-movies` | 0 | - | - | 45777474930 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fix-ghost-cards` | 2 | - | - | 45783171827 | ACTIVE_WORK | - | - |
+| GREEN_VERIFIED | Q? | push | `literal-secret-ratchet` | 0 | - | - | 48939955933 | STABLE | 48939955933 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `mysql_dedup_fix` | 4 | - | - | 45783239438 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-docroot-probe` | 4 | - | - | 45793728964 | ONE_OFF_ARCHIVE | 45793728964 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-locate` | 0 | - | - | 45795145735 | ONE_OFF_ARCHIVE | 45795145735 | - |
@@ -461,7 +462,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `test-fast` | 6 | - | - | 45783502986 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `torontoevent-algorithm-refresh` | 2 | 2 | 0 | 47641426488 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `won-pnl-contradiction-backfill` | 1 | 2 | 0 | 47817781673 | ACTIVE_WORK | - | - |
-| PROVISIONAL_GREEN | Q? | push | `literal-secret-ratchet` | 0 | - | - | 48719113012 | ACTIVE_WORK | - | - |
 | PROVISIONAL_GREEN | Q? | workflow_dispatch | `ops-db-egress-probe` | 0 | - | - | 48668798620 | ACTIVE_WORK | - | - |
 
 ## residue (30)

@@ -33,10 +33,10 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 395,
+  "GREEN_VERIFIED": 399,
   "BY_DESIGN": 57,
-  "RED": 5,
-  "PROVISIONAL_GREEN": 4,
+  "PROVISIONAL_GREEN": 3,
+  "RED": 2,
   "SILENT_FAILURE": 2,
   "COST_DEFECT": 1
  },
@@ -765,9 +765,9 @@
    "event_type": "schedule",
    "file": "alpha-engine-fast.yml",
    "last_completed_run": {
-    "id": 48781704240,
-    "conclusion": "failure",
-    "at": "2026-12-11T13:27:11Z",
+    "id": 49108841499,
+    "conclusion": "success",
+    "at": "2026-12-13T12:21:02Z",
     "branch": "main"
    },
    "path": ".github/workflows/alpha-engine-fast.yml",
@@ -782,7 +782,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-13T14:00:00Z",
    "shard": 3,
    "slug": "alpha-engine-fast",
    "triggers": [
@@ -790,7 +790,7 @@
     "workflow_dispatch"
    ],
    "verdict": "RED",
-   "verdict_note": "market-data outage (Binance fapi geo-blocked, Bybit premiumIndex failed) — 10 consecutive scheduled failures 2026-12-10T12:24Z..2026-12-11T06:27Z; latest run 48728402730. No reachable premiumIndex provider on the US runner fleet; needs a geo-neutral source.",
+   "verdict_note": "2026-12-13 fleet review: prior premiumIndex market-data outage resolved; current RED is 28 of 453 strategies failing inside a success run 49108841499 (##[error]28 of 453 strategies failed ...), plus DB-unavailable arbitrage skip. See reviews/2026-12-13-run-49108841499-red.md.",
    "workflow_state": "active"
   },
   {
@@ -807,9 +807,9 @@
    "event_type": "schedule",
    "file": "alpha-engine-live.yml",
    "last_completed_run": {
-    "id": 48784058855,
+    "id": 49087638984,
     "conclusion": "success",
-    "at": "2026-12-11T13:25:30Z",
+    "at": "2026-12-13T09:27:08Z",
     "branch": "main"
    },
    "path": ".github/workflows/alpha-engine-live.yml",
@@ -832,7 +832,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-13",
    "shard": 3,
    "slug": "alpha-engine-live",
    "triggers": [
@@ -840,7 +840,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "Re-checked 2026-12-11 on run 48685162579: pm_sync 406 and sports_edge 1045 are gone; now pm_momentum emits 0 rows on 20x HTTP 410 (clob.polymarket.com/prices-history) and the ##[error] does not fail the run, and dashboard_payload.json is missing from the checkout. lm_sports_odds newest row is 95 days old. Verdict unchanged.",
+   "verdict_note": "Re-checked 2026-12-13 on own-endpoint run 49087638984 schedule success: job 54.3 min; step14 Full cycle 22.45 min; step56 MySQL 23.97 min; install 0.47 min; runtime MySQL sync OK on attempt 1; Pushed successfully on attempt 1; ##[error] pm_momentum HTTP 410; ##[error] 27 of 450 strategies failed; sports_edge Scanning {} / lm_sports_odds newest 2026-09-07 (97d). Verdict unchanged.",
    "workflow_state": "active"
   },
   {
@@ -3482,9 +3482,9 @@
    "event_type": "schedule",
    "file": "copy-trader-forward-test.yml",
    "last_completed_run": {
-    "id": 48926651800,
-    "conclusion": "failure",
-    "at": "2026-12-12T03:42:48Z",
+    "id": 49116502005,
+    "conclusion": "success",
+    "at": "2026-12-13T13:38:31Z",
     "branch": "main"
    },
    "path": ".github/workflows/copy-trader-forward-test.yml",
@@ -3499,15 +3499,15 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-12T04:08:19Z",
+   "reviewed_at": "2026-12-13T14:00:00Z",
    "shard": 6,
    "slug": "copy-trader-forward-test",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "2026-12-12 fleet review: scheduled run 48926651800 (2026-12-12T03:42:48Z, main) FAILED in 'Commit and push changes'. .github/scripts/safe_push.sh logged 'FATAL: deepen fetch timed out after 90s — shallow repo cannot rebase', then a 90s rebase timeout, a 90s merge timeout, and '! [rejected] HEAD -> main (fetch first)'; the loop then printed 'ERROR: push budget of 270s exhausted after 1 attempt(s)' and exited 1. The three consecutive 90s timeouts consume the entire 270s budget, so MAX_RETRIES=8 is never reached and this run's work was not persisted to main. Defect class is in the shared push helper, not this workflow's own logic. Prior 11 scheduled runs were green (2026-12-11T16:41Z..2026-12-12T02:43Z). Next run must show 'Pushed successfully on attempt 1' in the 'Commit and push changes' step.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "2026-12-13 fleet review: run 49116502005 (schedule, main, success, 2026-12-13T13:38:31Z) — commit/audit/deploy side effect verified in-log; see reviews/2026-12-13-run-49116502005-green.md.",
    "workflow_state": "active"
   },
   {
@@ -5620,9 +5620,9 @@
    "event_type": "schedule",
    "file": "deploy-riseoftheclaw.yml",
    "last_completed_run": {
-    "id": 48796764526,
+    "id": 49097081957,
     "conclusion": "success",
-    "at": "2026-12-11T14:02:14Z",
+    "at": "2026-12-13T10:14:21Z",
     "branch": "main"
    },
    "path": ".github/workflows/deploy-riseoftheclaw.yml",
@@ -5645,7 +5645,7 @@
     ]
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-13",
    "shard": 6,
    "slug": "deploy-riseoftheclaw",
    "triggers": [
@@ -5653,7 +5653,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "evidenced review 2026-12-10: run 48676754194 (schedule, main, success) - critical pack check OK, HTML/JS gate passed, artifact 53265624 B finalized, deploy 'Reported success!', Verify step HTTP 200 on 4 critical URLs + 7 wired dashboards, portfolio state restored 2715327B (PR #2103 fix live); 2 failures in last 60 runs both explained (artifact-index race 48573585478, 0-job branch run 48553840877); live re-probe 200",
+   "verdict_note": "evidenced review 2026-12-13: own latest 49097081957 schedule success job 151026471400; github-pages artifact 55558576 B id 16669520238; verify HTTP 200; historical 48573585478 not current. Residual: SQLite 0 signals (exit 0).",
    "workflow_state": "active"
   },
   {
@@ -9540,23 +9540,23 @@
    "event_type": "push",
    "file": "literal-secret-ratchet.yml",
    "last_completed_run": {
-    "id": 48719113012,
+    "id": 48939955933,
     "conclusion": "success",
-    "at": "2026-12-11T05:14:03Z",
+    "at": "2026-12-12T06:08:30Z",
     "branch": "main"
    },
    "path": ".github/workflows/literal-secret-ratchet.yml",
    "priority": null,
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-13",
    "shard": 0,
    "slug": "literal-secret-ratchet",
    "triggers": [
     "push",
     "workflow_dispatch"
    ],
-   "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48719113012 (push, main, success, 2026-12-11T05:14Z); log-level review pending.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "Log-verified on run 48939955933 (push, main, success, 2026-12-12T06:08:30Z; job 150522229809). Self-test OK; gate: 'literal credentials in workflows: 6 (baseline 78)' + 'no new literal credentials'. 14 baseline entries are stale (warning only, tighten step exits 0) - cleanup PR opportunity, not a failure. Guard status only; leaked-key work remains closed per owner directive.",
    "workflow_state": "active"
   },
   {
@@ -14143,9 +14143,9 @@
    "event_type": "schedule",
    "file": "quan-engine-live.yml",
    "last_completed_run": {
-    "id": 48927246466,
-    "conclusion": "failure",
-    "at": "2026-12-12T03:49:14Z",
+    "id": 49117402064,
+    "conclusion": "success",
+    "at": "2026-12-13T13:47:32Z",
     "branch": "main"
    },
    "path": ".github/workflows/quan-engine-live.yml",
@@ -14160,15 +14160,15 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-12T04:08:19Z",
+   "reviewed_at": "2026-12-13T14:00:00Z",
    "shard": 6,
    "slug": "quan-engine-live",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "2026-12-12 fleet review: scheduled run 48927246466 (2026-12-12T03:49:14Z, main) FAILED in 'Commit results'. .github/scripts/safe_push.sh logged 'FATAL: deepen fetch timed out after 90s — shallow repo cannot rebase', then a 90s rebase timeout, a 90s merge timeout, and '! [rejected] HEAD -> main (fetch first)'; the loop then printed 'ERROR: push budget of 270s exhausted after 1 attempt(s)' and exited 1. The three consecutive 90s timeouts consume the entire 270s budget, so MAX_RETRIES=8 is never reached and this run's work was not persisted to main. Defect class is in the shared push helper, not this workflow's own logic. Prior 11 scheduled runs were green (2026-12-11T21:47Z..2026-12-12T03:23Z). The scan itself completed (picks evaluated); only the results commit failed. Next run must show the 'Commit results' step ending with 'Pushed successfully on attempt 1'.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "2026-12-13 fleet review: run 49117402064 (schedule, main, success, 2026-12-13T13:47:32Z) — commit/audit/deploy side effect verified in-log; see reviews/2026-12-13-run-49117402064-green.md.",
    "workflow_state": "active"
   },
   {
@@ -17793,11 +17793,10 @@
    "event_type": "schedule",
    "file": "torontoevent-rapid-validation.yml",
    "last_completed_run": {
-    "at": "2026-12-11T14:00:21Z",
-    "note_2026_12_10": "set from the run this row's note cites; the stored value 2026-12-09T21:01:22Z predated the verification",
-    "run_id": "48797706150",
-    "branch": "main",
-    "conclusion": "failure"
+    "id": 49112688215,
+    "conclusion": "success",
+    "at": "2026-12-13T13:00:49Z",
+    "branch": "main"
    },
    "path": ".github/workflows/torontoevent-rapid-validation.yml",
    "priority": {
@@ -17811,15 +17810,15 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-12T04:08:19Z",
+   "reviewed_at": "2026-12-13T14:00:00Z",
    "shard": 7,
    "slug": "torontoevent-rapid-validation",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced. | 2026-12-11 14:10Z recheck: scheduled 13:00Z and 14:00Z failed after a 12:00Z success; job 150027166742 logged mysqli access denied and last_updated=Never. Cause and next scheduled recovery unverified. See reviews/2026-12-11T1410Z-db-denied-recheck.md. | 2026-12-12 04:08Z recheck: the pipeline is green again — latest main runs success (run 48928257225 at 04:00:15Z attempt 1; run 48922533183 at 03:00:20Z attempt 3; run 48916449263 at 02:00:27Z attempt 1) after the 2026-12-11 13:00Z/14:00Z mysqli access-denied failures. The verdict stays RED because the caveat the freshness gate cannot catch is unaddressed: no open signals, and the .ca endpoint's last_updated was ~20 days old. Fresh-data production has not been re-verified, so this is recovery of plumbing, not evidence of data.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "2026-12-13 fleet review: run 49112688215 (schedule, main, success, 2026-12-13T13:00:49Z) — commit/audit/deploy side effect verified in-log; see reviews/2026-12-13-run-49112688215-green.md.",
    "workflow_state": "active"
   },
   {

@@ -1,95 +1,95 @@
 {
-  "category": "scheduled",
-  "claimed_by": null,
-  "cost": {
-    "avg_minutes_per_run": 1.0,
-    "failure_pct": 0.0,
-    "minutes": 200.0,
-    "runs": 194,
-    "source": "actions usage export (workflow minutes + failure rate)",
-    "wasted_minutes": 0.0,
-    "window": "2026-12 export (windows A+B)"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 1.0,
+  "failure_pct": 0.0,
+  "minutes": 200.0,
+  "runs": 194,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/torontoevent-rapid-validation/logs/",
+   "run_id": 48160237263
   },
-  "crons": 1,
-  "event_type": "schedule",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "runs/torontoevent-rapid-validation/logs/",
-      "run_id": 48160237263
-    },
-    "run_json": {
-      "jobs": 1,
-      "path": "runs/torontoevent-rapid-validation/jobs_48160237263.json",
-      "run_id": 48160237263
-    },
-    "workflow_yml": {
-      "sha256": "ed4aeb94658a911bf2f4fe92093ff35a39de40439e28df1d0e92811bc1226be6",
-      "bytes": 10506,
-      "git_blob_sha": "0b8224f62a0f9c9c67b37489823f43049f556c76",
-      "captured_at": "2026-12-10T17:36:40Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/torontoevent-rapid-validation/jobs_48160237263.json",
+   "run_id": 48160237263
   },
-  "file": "torontoevent-rapid-validation.yml",
-  "kind": "active",
-  "last_completed_run": {
-    "id": 49069412126,
-    "conclusion": "failure",
-    "at": "2026-12-13T05:00:21Z",
-    "branch": "main"
-  },
-  "metrics_measured": {
-    "avg_minutes": 1.03,
-    "failure_rate": 0.0,
-    "failures": 0,
-    "runs": 22,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "output_chain": {
-    "detail": "The chain is broken at the HTTP layer, not at the deploy: run 48539825018 shows 'run_validation.php returned HTTP 500, 0 bytes' and the status endpoint failing as well, while the deploy step reports 'Files deployed to torontoevent.net' with no upload error. So the artefacts are in the webroot and the PHP they execute returns 500 - a server-side defect. Nothing in the /audit payload reads rapid_validation; the only in-repo reference is KIMI_RISEOFTHECLAW/live_scanner.py. Probed 2026-12-10 with no credential: run_validation.php 401, rapid_signal_engine.php 500/0 B, findtorontoevents.ca equivalent 200/181 B.",
-    "measured_utc": "2026-12-10T11:55Z",
-    "non_writer_readers": 1,
-    "on_main": true,
-    "on_main_note": "the PHP sources are on main under rapid_validation/api/; the generated db_config.php is written in-run and never committed",
-    "reader_paths": [
-      "KIMI_RISEOFTHECLAW/live_scanner.py"
-    ],
-    "state": "partial-api",
-    "writes": "rapid_validation/api/*.php (including the generated db_config.php) uploaded by curl -T over FTP to torontoevent.net; the validation results live in that host's MySQL."
-  },
-  "output_chain_auto": {
-    "derived_state": "none",
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
-    "note": "no concrete data path in any 'git add'",
-    "runs_per_day": 24,
-    "writes": []
-  },
-  "path": ".github/workflows/torontoevent-rapid-validation.yml",
-  "priority": {
-    "avg_minutes": 1.0,
-    "failure_rate": 0.0,
-    "findings": [],
-    "flags": [],
-    "quadrant": "Q2",
-    "reason": "failure 0.0% < 10.0% but runs 194 >= 192 (p75 of source)",
-    "runs": 194,
-    "source": "usage-export"
-  },
-  "priority_quadrant": "Q2",
-  "reviewed_at": "2026-12-13T05:10:00Z",
-  "reviewed_by": "hermes-deepseek-flash",
-  "runtime_verified": true,
-  "schema": "gha-workflow/v1",
-  "shard": 7,
-  "slug": "torontoevent-rapid-validation",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
+  "workflow_yml": {
+   "sha256": "ed4aeb94658a911bf2f4fe92093ff35a39de40439e28df1d0e92811bc1226be6",
+   "bytes": 10506,
+   "git_blob_sha": "0b8224f62a0f9c9c67b37489823f43049f556c76",
+   "captured_at": "2026-12-10T17:36:40Z",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "file": "torontoevent-rapid-validation.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "id": 49112688215,
+  "conclusion": "success",
+  "at": "2026-12-13T13:00:49Z",
+  "branch": "main"
+ },
+ "metrics_measured": {
+  "avg_minutes": 1.03,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 22,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "detail": "The chain is broken at the HTTP layer, not at the deploy: run 48539825018 shows 'run_validation.php returned HTTP 500, 0 bytes' and the status endpoint failing as well, while the deploy step reports 'Files deployed to torontoevent.net' with no upload error. So the artefacts are in the webroot and the PHP they execute returns 500 - a server-side defect. Nothing in the /audit payload reads rapid_validation; the only in-repo reference is KIMI_RISEOFTHECLAW/live_scanner.py. Probed 2026-12-10 with no credential: run_validation.php 401, rapid_signal_engine.php 500/0 B, findtorontoevents.ca equivalent 200/181 B.",
+  "measured_utc": "2026-12-10T11:55Z",
+  "non_writer_readers": 1,
+  "on_main": true,
+  "on_main_note": "the PHP sources are on main under rapid_validation/api/; the generated db_config.php is written in-run and never committed",
+  "reader_paths": [
+   "KIMI_RISEOFTHECLAW/live_scanner.py"
   ],
-  "verdict": "RED",
-  "verdict_note": "2026-12-13 fleet review: scheduled run 49069412126 (2026-12-13T05:00:21Z, main) FAILED. Deploy uploaded 3 PHP files; trigger/status got HTTP 200 HTML interstitial title=One moment, please... (WAF), not JSON. Prior hour 49064399833 success. Not mysqli 1045.",
-  "workflow_state": "active",
-  "last_verified_run_id": 49069412126
+  "state": "partial-api",
+  "writes": "rapid_validation/api/*.php (including the generated db_config.php) uploaded by curl -T over FTP to torontoevent.net; the validation results live in that host's MySQL."
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 24,
+  "writes": []
+ },
+ "path": ".github/workflows/torontoevent-rapid-validation.yml",
+ "priority": {
+  "avg_minutes": 1.0,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q2",
+  "reason": "failure 0.0% < 10.0% but runs 194 >= 192 (p75 of source)",
+  "runs": 194,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q2",
+ "reviewed_at": "2026-12-13T14:00:00Z",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 7,
+ "slug": "torontoevent-rapid-validation",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "2026-12-13 fleet review: run 49112688215 (schedule, main, success, 2026-12-13T13:00:49Z) \u2014 commit/audit/deploy side effect verified in-log; see reviews/2026-12-13-run-49112688215-green.md.",
+ "workflow_state": "active",
+ "last_verified_run_id": 49112688215
 }

@@ -1,6 +1,15 @@
 # deploy-riseoftheclaw - evidence review 2026-12-09
 
-**Verdict: SILENT_FAILURE**  
+**Verdict:** GREEN_VERIFIED — superseded 2026-12-13 by run 49097081957 (see below); the 2026-12-09 defect was fixed (PR #2103) and re-verified.
+
+> **Superseded in place (hermes-deepseek-flash, 2026-12-13).** The historical verdict below described run
+> `48173601684`, which ran on **branch `016da824928f`, not `main`** — a side-branch run cannot establish this
+> workflow's main-line verdict. The quality-gate no-op it names was fixed (PR #2103) and the workflow's own
+> 2026-12-13 review (`reviews/2026-12-13-run-49097081957-green.md`) certifies GREEN with run
+> `49097081957` (schedule, main, 2026-12-13T10:14:21Z, success), github-pages artifact 55,558,576 B (id
+> 16669520238) and a live verify HTTP 200. History is retained below.
+
+**Historical verdict (2026-12-09, superseded): SILENT_FAILURE**
 **confidence HIGH** - run concluded success but the log contains module_not_found x25, http_404_410 x58, rate_limited x29, timeout x2
 
 ## Run under review

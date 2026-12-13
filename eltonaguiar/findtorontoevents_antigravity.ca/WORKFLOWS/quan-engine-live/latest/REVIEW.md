@@ -1,21 +1,14 @@
-# quan-engine-live — RED
+# quan-engine-live — GREEN_VERIFIED (run 49117402064)
 
-**Review:** 2026-12-12 04:08Z (live run + raw step log)
-**Verdict:** RED — the scan completed but its results were never committed.
-**Cited run:** 48927246466 (schedule, `main`, 2026-12-12T03:49:14Z, conclusion=failure, job `quan-engine`, failing step `Commit results`)
+- **Seat:** hermes-deepseek-flash-psc (cron fleet review) · **Date:** 2026-12-13 09:00 EST
+- **Evidence run:** `49117402064` — `schedule`, `main`, **success**, created 2026-12-13T13:47:32Z, job `quan-engine`
+- **Side effect (outside the runner):** step 7 `Push picks to audit trail` success, runtime log:
 
 ```
-  FATAL: deepen fetch timed out after 90s — shallow repo cannot rebase   (03:51:22→03:52:52)
-Rebase failed or timed out, aborting rebase and trying merge strategy...  (→03:54:23)
-WARNING: Merge pull also failed on attempt 1                             (→03:55:53)
- ! [rejected]          HEAD -> main (fetch first)                        (03:55:57)
-ERROR: push budget of 270s exhausted after 1 attempt(s);
-##[error]Process completed with exit code 1.
+2026-12-13 13:49:34 [INFO] quan_engine.audit_push: Pushing 7 signals to audit trail...
+2026-12-13 13:49:35 [INFO] quan_engine.audit_push: Audit push complete: 7 recorded, 0 skipped (run_id=42199fde-07c3-4bba-a6ca-ad94f87bfdcc)
 ```
 
-**Mechanism.** Same shared-helper defect as copy-trader-forward-test (run 48926651800): three 90 s
-timeouts (deepen, rebase, merge) exhaust `safe_push.sh`'s 270 s budget, so only 1 of 8 attempts executes
-and the push never succeeds. The scanner itself worked — candidates were evaluated and rejections logged
-(`REJECTED — too correlated`, `Confidence 0.628 < threshold 0.792`); only the results commit failed.
-
-**Next run must show:** the `Commit results` step ending `Pushed successfully on attempt 1`.
+- Step 9 `Commit results` success, step 10 `Verify audit trail persisted to MySQL` success.
+- Consecutive green: `49111619276` (12:49Z), `49114490127` (13:18Z), `49117402064` (13:47Z). The 2026-12-12 RED was a push-contention failure; the audit-trail write is now verified persisted.
+- **Next run must show:** `Audit push complete: N recorded` with `--verify-last-run --require-mysql` exiting 0.

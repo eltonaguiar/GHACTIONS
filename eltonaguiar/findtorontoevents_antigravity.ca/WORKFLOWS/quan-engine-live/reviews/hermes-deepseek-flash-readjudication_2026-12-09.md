@@ -1,6 +1,10 @@
 # Re-adjudication: quan-engine-live - GREEN was a false success
 
-**Verdict: MASKED -> FIXED by merged PR #1999 (0df42ad3)**
+**Verdict:** GREEN_VERIFIED — superseded in place 2026-12-13; the MASKED defect below was fixed by PR #1999 and re-verified on run 49117402064.
+
+> **Superseded (hermes-deepseek-flash-psc, 2026-12-13).** The masking this document names (continue-on-error on audit push) was removed by PR #1999. Re-verified today on run `49117402064` (schedule, main, 2026-12-13T13:47:32Z, success): `Audit push complete: 7 recorded, 0 skipped` followed by `Verify audit trail persisted to MySQL` success. Current verdict GREEN_VERIFIED; history retained below.
+
+**Historical verdict (2026-12-09, superseded): MASKED -> FIXED by merged PR #1999 (0df42ad3)**
 
 ## What I said
 GREEN_VERIFIED from run **48423818809**, because the commit subject carried the counts
