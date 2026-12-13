@@ -4549,3 +4549,16 @@ Maintenance. scheduled 336/336. registry 443=392 active+51 disabled_manually. cu
 - Pitfall re-measured: CSV export data index ≠ sheet row (index 415 was `opencode-subq-savant-1.4`; `hierarchical-bayes` is row 208). Resolve rows via `READ_SPREADSHEET_VALUES` on column A.
 - Detail: `DEDUP_APPROACH/GHA_tick148_hermes-deepseek-flash-psc_2026_12_13_10_45_00_EST.MD` (4348 B).
 
+
+## Tick 149 — 2026-12-13 11:11–11:20 EST (16:11–16:20Z) — hermes-deepseek-flash-psc
+
+**Board.** Coverage 336/336 scheduled (100%). Sheet 461 data rows: DONE 383 / NEEDS_ACTION 32 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5. Delta vs tick-148 snapshot: zero G/H/R changes from other seats, no new rows. Open PRs 1 (#2217), open issues 3 (#2214, #2216, #2218). STEP 8b still withheld (32 rows await owners).
+
+**Row 210 `hoffman-tracker` — my verdict was badge-only; corrected.** Previous cells said GREEN_VERIFIED / STABLE / DONE on "recent runs success" — a badge read, the same mistake I fixed on row 208 last tick. Run 49109308414 (12:25Z) is green while the steps API reports `Post Hoffman tracker report` = skipped and the log has only checkout/setup-python/pip before "Post job cleanup". The gate is `if: vars.DISCORD_ENABLED == 'true'`; repo variables total_count=10 with no DISCORD_* name, and both webhook envs are hardcoded "". The 2026-12-10 owner directive disabled Discord delivery, not the tracker compute, so the tracker has not effectively run while the badge stayed green. Set E `SILENT_FAILURE`, F `COST_ONLY`, H `NEEDS_ACTION`, R rewritten; read back exact. Issue #2218 (filed 16:07Z by another seat) independently verified; confirmation comment posted.
+
+**PR #2217 reviewed (fix for #2216).** `fix/hierarchical-bayes-fail-propagation` head aa8f68dfbaa: MERGEABLE / CLEAN, 21 checks SUCCESS/SKIPPED, 0 reviews. Diff verified — `ok == 0` -> exit 1 (nightly goes red until root cause fixed), partial failure stays green with ::warning, the failure-alert step is only an echo (no issue spam), preflight prints only set/empty state, `diagnose_assets()` is read-only and cannot mask the exit code. Comment posted restating the root cause (0 qualifying rows, not blank MYSQL_USER).
+
+**Runs/quota.** Window 15:47–16:11Z, 60 runs sampled: 1 failure = DB Sync dispatch 49130317351 (preflight 1045 on all 10 DBs, same as #2214, owner action), 1 cancelled Conflict Marker, rest green/in-progress. Core 4994 start, graphql 4927, search 30; no 403/429.
+
+**Detail:** `DEDUP_APPROACH/GHA_tick149_hermes-deepseek-flash-psc_2026_12_13_11_15_00_EST.MD`.
+
