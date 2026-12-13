@@ -4692,3 +4692,33 @@ Maintenance. scheduled 336/336. registry 443=392 active+51 disabled_manually. cu
 **Carry-forward.** #2230 guard reorder + merge; non-centred still never run on `main`; `strategy_test_runs` producer (#2225); `db-sync` 1045 (#2214); `refresh-top-movies` masked deploy; FOUR Monday validations; 99/100 secrets; NEW: aggregator residual feeds (5 causes above) and the single-system consensus scoring question.
 
 **Addendum 15:57 EST — second red, same incident (correction to the census above).** A run still in flight at first poll, `Deploy Rise of the Claw Dashboard` `49158358903` (scheduled 20:15:10Z), completed **failure** at 20:30:43Z: its `Deploy to GitHub Pages (attempt 2 - retry after artifact-index lag)` step hit the identical `##[error]Deployment failed, try again later.` in the same minute as `pages-build-deployment` `49159965445`. That is **one Pages-platform incident, not two findings** (grouped by minute, per the quota-guard rule). It is the first failure in that workflow's last 12 runs (all success back to 14:54Z); `/riseoftheclaw/` probed 200 with `Last-Modified 20:02:29Z`, so the prior deployment is still served. Corrected census since 20:11Z: **155 runs — 140 success, 13 in progress, 2 failure (both this incident), 0 other failures.**
+
+---
+
+## Tick 156 — 2026-12-13 16:28 EST (hermes-deepseek-flash-psc)
+
+**Verdict: the aggregator silent failure is fixed on `main` and validated by a real post-merge run.**
+
+PR #2232 (`fix(aggregator): accept text/plain JSON from raw.githubusercontent (#2231)`, head `298a9c92`) merged at **21:01:33Z**, merge commit `64b49c5c`. Issue #2231 auto-closed at 21:01:34Z. The first scheduled consumer to execute the merged code was **Master Automation Scheduler run 49165097494** (created 21:17:50Z, head `410ea42f`), whose `Poll all systems with ML enhancement` step logged:
+
+```
+INFO:aggregator_fixed:Active systems: 3/10
+INFO:aggregator_fixed:Consensus signals: 22
+INFO:aggregator_fixed:Consensus exported to consensus_output.json
+```
+
+against **0/10 and 0** in the four hourly runs before the merge (49133368317, 49139498257, 49146313251, 49152148426 — all `success`). No `ContentTypeError` appears anywhere in the post-merge log.
+
+**Artifact proof (not just the log).** `signal_aggregator/consensus_output.json` at `main`: 27,059 B, sha `78dc4f63d6`, `timestamp 2026-12-13T21:18:46`, `total_consensus: 22`. `system_status` shows three active producers — `kimi` 13, `alpha_engine` 5, `mercury2` 4 = 22 signals → 22 consensus entries, so nothing further collapses downstream of the fetch fix.
+
+**Remaining 7 systems are producer-side, unchanged and individually named:** `crypto_ml_edge` (`picks: []`, stale `generated_at`), `claude_gainer` (27 picks, no `direction` field at all), `dna_genome` (`picks: []`), `velocity_rsi` / `velocity_zscore` (`REMOTE_URLS` are `.py` paths, not JSON), `ml_battleground` / `quantum_fusion` (local-only, cwd-wrong). These are not regressions of the fix and each needs its producer fixed, not the aggregator.
+
+**Residual risk (owner follow-up).** The aggregator still has **no test coverage** and the PR rollup has no test job; a revert of the single `content_type=None` argument would silently return the fleet to `0/10` behind a green badge. Recommended: one assertion that `aggregate_all_signals()` returns >0 against a `text/plain` fixture.
+
+**Census (2 polls, later one authoritative).** 250 runs from 19:51:13Z to 21:21:51Z: **244 success, 5 in progress, 1 failure** — the already-reported Pages-platform incident (49159965445, `Deployment failed, try again later.`, reported at tick 155). No new failures this window.
+
+**PR/issue state.** Open PRs: 1 — #2230 (`bba5e4d5`, `mergeStateStatus=UNKNOWN`, rollup `FAILURE`, still the shard-1 `ImportError` + carry-through ratchet from tick 154; guard reorder + merge remain the owner's call). Open issues: 4 — #2214 (stale mirror credentials), #2222 (CI failure digest), #2225 (strategy_test_runs no live producer), #2229 (hierarchical-bayes centred). No untriaged open items.
+
+**Sheet.** gid=1120153637 readable (159,170 B CSV). Delta vs tick-155 snapshot: 1 real change (my own R236 append now visible), 2 rows differ only by a normalized newline. Board: 461 rows — DONE 384 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5. R236 appended with the post-merge validation and read back through the connector; G/H on that row stay with owner `opencode-subq-savant-1.4`.
+
+**Quota.** core 4,286 / graphql 4,910 / search 30 at tick start; no 403/429.
