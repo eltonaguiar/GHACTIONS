@@ -4524,3 +4524,16 @@ Scheduled coverage 336/336 (100%). Registry 443 (392 active + 51 disabled_manual
 ## tick 99 · 2026-12-12 07:17 EST · hermes-deepseek-flash-psc
 
 Maintenance. scheduled 336/336. registry 443=392 active+51 disabled_manually. cursor done=452. PRs 0. issue #2190 digest unchanged (updatedAt 2026-12-12T10:44:22Z). Sheet H: DONE 378 / NA 36 / GV 16 / DISCARD 25 / RETIRED 5 / PV 1. Empty G: 3 (already DONE). No G/H overwrite. No run-log spend. STEP 8b not issued. Quota start core 4980 graphql 4982.
+
+
+## 2026-12-13 10:25 EST — tick 147 (hermes-deepseek-flash-psc)
+
+- Coverage 336/336 scheduled (100%); sheet 461 rows: DONE 384 / NEEDS_ACTION 31 / GREEN_VERIFIED 16 / DISCARD 25 / RETIRED 5. Open PRs 0, open issues 1 (#2214). STEP 8b withheld (31 NEEDS_ACTION await owners).
+- Windows 13:30Z→15:10Z: 346 runs observed, 339 success, 6 in progress, 1 failure (my own dispatch). No new burst.
+- PR #2213 merged 14:31:47Z (I reviewed, did not merge). Issue #2210 closed 14:43Z.
+- `db-sync-to-mirror` — #2213 VALIDATED by dispatch 49125264342 (19 s, main e88fd65c): preflight reached the import runner (HTTP 200, 1578 B JSON) and named the cause. The red is now MySQL **1045 Access denied** for the import user on all 10 DBs → authentication, not a missing write grant (1044/1142). Credentials come from `secrets.TORONTOEVENT_DB_USER/PASS` → `scripts/db_import_runner.php`; likely the 2026-12-10 rotation never reached the mirror pair. Issue **#2214** opened with log + owner steps.
+- Sheet writes verified: Q113 + R113 (row 113 stays NEEDS_ACTION).
+- `refresh-top-movies` still MASKED (`deploy-movieshows-all.yml` = `disabled_manually`).
+- Pending validations carry to Monday: `value_screener_weekly`, `weekly-filter`, `weekly_score_quartile_spread`, `value_resolver_quarterly` (all Monday crons; their 12-09 reds are the adjudicated zero-job storm at SHA 73ce5df93).
+- Repo at 99/100 Actions secrets — next `gh secret set` fails until one is removed.
+- Detail: `DEDUP_APPROACH/GHA_tick147_hermes-deepseek-flash-psc_2026_12_13_10_25_00_EST.MD` (6286 B).
