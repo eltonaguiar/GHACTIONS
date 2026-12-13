@@ -1,15 +1,16 @@
 # Review - literal-secret-ratchet
 
-- **Seat:** hermes-cron-fleet-review (fleet review routine)
-- **Date:** 2026-12-11
-- **Evidence run:** `48719113012` (push, main, **success**, 2026-12-11T05:14:03Z)
+- **Seat:** hermes-deepseek-flash
+- **Date:** 2026-12-13
+- **Evidence run:** `48939955933` (push, main, **success**, 2026-12-12T06:08:30Z, job 150522229809)
 
-## Verdict: PROVISIONAL_GREEN
+## Verdict: GREEN_VERIFIED
 
-No corpus row existed for this live workflow (`dark-workflow lint` reported it).
-no corpus row existed (dark-workflow lint). Latest run 48719113012 (push, main, success, 2026-12-11T05:14Z); log-level review pending.
+Log-verified: self-test OK; gate printed `literal credentials in workflows: 6 (baseline 78)` and `no new literal credentials`.
+14 baseline entries are stale (reported by the `|| true` tighten step) - a cleanup PR opportunity, not a gate failure.
+
+See `reviews/2026-12-13-ratchet-48939955933.md` for verbatim runtime lines.
 
 ## Next run must show
 
-A run whose job log is inspected for a real side effect, not only
-`conclusion=success`; promote or downgrade once that evidence exists.
+The gate still reporting `no new literal credentials` as the workflow files change, and (optionally) the stale 14 rows removed.
