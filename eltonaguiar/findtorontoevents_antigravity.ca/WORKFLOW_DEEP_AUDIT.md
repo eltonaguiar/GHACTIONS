@@ -4777,3 +4777,5 @@ Two honest limits, both in the PR comment (`…7681731783`): **no test exercises
 **Quota.** core 4,166 at tick start (no 403/429 anywhere), GraphQL 4,897, search 30. Cost of the tick ≈ 35 core, dominated by one `--log` download (113,680 B) — `--log-failed` is empty on green runs, which is exactly why the convergence numbers needed `--log`.
 
 **Open items now: 1 PR (#2236), 2 issues (#2214 stale mirror creds, #2222 CI digest).** Coverage remains 336/336 scheduled, 452 corpus rows reviewed.
+
+**Tick-158 addendum (17:45 EST).** All three `test (3.12, shard n/3)` checks on PR #2236 head `b7c1551f` reached `success`; its `statusCheckRollup` still read `PENDING` and `mergeable`/`mergeStateStatus` still read `UNKNOWN` at that same moment, i.e. stale fields rather than pending work — reported as such in comment `…7681748692`. PR #2236 remained OPEN/unmerged when this tick ended.
