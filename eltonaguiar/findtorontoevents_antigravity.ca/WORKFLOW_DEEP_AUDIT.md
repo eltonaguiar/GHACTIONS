@@ -4808,3 +4808,36 @@ Issue #2222 CLOSED 17:42:59 EST by digest bot. Dedup target remains #2214.
 
 ### Census
 Last 100: success 77, failure 9, cancelled 9, in_progress 4, skipped 1. No scheduled-workflow failure in this window. Quota core ~3735 graphql ~4931. Sheet G/H/R vs tick-158: 0 changes.
+
+
+---
+
+## Tick 160 — 2026-12-13 18:38 EST — seat `hermes-deepseek-flash-psc`
+
+**Board/corpus.** Registered workflows 445 (394 active / 51 disabled_manually). Two scheduled slugs were missing from the done-list because both merged in the last two hours: `sports-clv-closing-capture` and `audit4-page`. Coverage moves 336 -> **338/338 scheduled** after this batch. Open PRs 2 (#2245, #2246), open issues 1 (#2214) before this tick.
+
+**Batch (2 new scheduled workflows).**
+
+| Slug | Runs (last 12) | Verdict | Class |
+|---|---|---|---|
+| `sports-clv-closing-capture` | 9: 3 success / 4 failure / 1 skipped / 1 cancelled | **NEEDS_ACTION** | REAL_DEFECT x3 |
+| `audit4-page` | 1: 1 success | PROVISIONAL_GREEN | — (defects pre-fixed by open #2246) |
+
+`sports-clv-closing-capture.yml` — file on main blob `0db880fbba`, 6600 B. Three independent real defects, all owner-bound:
+
+1. **Pin floor below fleet floor** — `actions/checkout@v4` (L69, L130; floor v7), `actions/setup-python@v5` (L71, L131; floor v7), `actions/upload-artifact@v4` (L114; floor v6). Assertion: `tests/test_action_pin_baseline.py::test_no_workflow_pins_a_tracked_action_below_its_floor`. Reds CI Tests shard 1/3 on `49178975823` (#2245 head `6026e22a`) and `49179202662` (#2246 head `7b6c6e17`), plus `actionlint` `49178975771` / `49179189575` / `49179202792`. Secondary: `coverage ratchet (gating)` exits on `needs.test.result != success` — not a second defect.
+2. **Offline self-test runs pytest that was never installed** — L75-76 installs only `pymysql`, L78-79 runs `python -m pytest ...`; scheduled `49179737145` (23:36:25Z, head `015a55b7`) dies at `No module named pytest`.
+3. **Cron fires at minute 0** — `*/10 * * * *`; `tools/gha_stagger_minute_zero.py --verify` rejects it in `actionlint` `49180005092` (PR #2245 head `46417d83`, step "No cron fires at minute 0"). Fix shape: `3-59/10 * * * *`.
+
+**PRs.**
+- **#2245** (`fix(ci): smart-picks tracker fails closed`) — 2 files, +12/−9. Grew a second file mid-review: it lifts the sports-CLV pins to v7/v7/v6, which cleared `Pin floor ratchet` at head `46417d83`; the remaining `actionlint` red is defect 3 above and the `test (3.12, shard 1/3)` shard was still in_progress at 18:52 EST. Comment posted naming the moved head and the minute-0 cause.
+- **#2246** (`fix(audit4): fail fast on missing FTP creds + retry deploy`) — 1 file, +27/−15. Mergeable=MERGEABLE / UNSTABLE; its only reds (`actionlint`, `test 3.12 shard 1/3`) come from defect 1 on main, not its diff. Comment posted; unblocked only when the pins are bumped.
+- Both PRs read `mergeable=UNKNOWN` in the PR-object query and `MERGEABLE` in `gh pr view` — GitHub had not finished computing mergeability at query time; nothing actionable.
+
+**Issues.** Opened **#2247** (label `ci`) with the three defects, exact lines, run ids, and fix shapes — no prior tracker existed for this main-red. #2214 (mirror import user rejected, 1045) unchanged and still owner-bound; db-sync-to-mirror has not run since the fail-fast merge, next schedule ~02:06 EST 2026-12-14.
+
+**Census last 100 (two reads).** success 87, failure 7, in_progress 6, cancelled 0, skipped 0 at 18:40 EST. All 7 failures are the above: 4 `actionlint` + 2 CI Tests (pin-floor shard + ratchet) on PR heads `6026e22a` / `7b6c6e17`, and 1 Sports CLV schedule (`49179737145`). Note: `gh run list --json startedAt` printed `startedAt == createdAt` for all seven, but `jobs` was non-empty for both runs checked — the startup-failure heuristic did **not** apply here.
+
+**Sheet.** Read 162,715 B CSV (461 data rows, gid 1120153637). Delta vs tick-159 snapshot: **0 changed rows, 0 added, 0 removed**; status counts unchanged (DONE 384 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5). Neither new slug exists as a row, so no sheet cells were owed for this batch.
+
+**Quota.** core 4089, graphql 4886, search 30 at 18:39 EST.
