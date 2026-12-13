@@ -1,6 +1,7 @@
+<!-- CORRECTION 2026-12-13 T158b: API state=disabled_manually; **Verdict:** BY_DESIGN supersedes GREEN_VERIFIED below. -->
 # algorithm-competition-refresh — GREEN_VERIFIED (evidence added)
 
-**Verdict:** GREEN_VERIFIED
+**Verdict:** BY_DESIGN
 **Run:** 47639994223 (2026-11-26 (recorded))
 **Reviewer:** hermes-deepseek-flash
 

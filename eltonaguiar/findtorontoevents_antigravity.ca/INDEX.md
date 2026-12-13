@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 464 workflows | 9 shards
 
-Verdicts: BY_DESIGN=57, COST_DEFECT=1, GREEN_VERIFIED=394, PROVISIONAL_GREEN=4, RED=4, SILENT_FAILURE=4
+Verdicts: BY_DESIGN=59, COST_DEFECT=1, GREEN_VERIFIED=392, PROVISIONAL_GREEN=4, RED=4, SILENT_FAILURE=4
 
 Final states: ACTIVE_WORK=77, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=348 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -52,7 +52,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `portfolio-trackers` | 0 | 681 | 28 | 48796078241 | STABLE | 48796078241 | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-riseoftheclaw` | 6 | 1,693 | 18 | 49097081957 | STABLE | 49097081957 | - |
 | GREEN_VERIFIED | Q3 | schedule | `eq-forward-tracker` | 5 | 37 | 16 | 48723633359 | STABLE | 48723633359 | - |
-| GREEN_VERIFIED | Q2 | schedule | `coinglass-scanner` | 2 | 674 | 14 | 48793938616 | STABLE | 48793938616 | - |
+| GREEN_VERIFIED | Q2 | schedule | `coinglass-scanner` | 2 | 674 | 14 | 48793938616 | STABLE | 49173392716 | - |
 | GREEN_VERIFIED | Q3 | schedule | `full-site-js-errors` | 5 | 74 | 12 | 48179939846 | STABLE | 48179939846 | - |
 | GREEN_VERIFIED | Q3 | schedule | `money-ready-snapshot` | 7 | 55 | 11 | 48732876300 | STABLE | 48732876300 | - |
 | GREEN_VERIFIED | Q3 | schedule | `model-picks-emission` | 5 | 31 | 10 | 48204853860 | STABLE | 48204853860 | - |
@@ -65,7 +65,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | schedule | `gha-job-census` | 7 | 2 | 1 | 48781636967 | STABLE | 48781636967 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ab_analysis` | 6 | 20 | 0 | 48789593069 | STABLE | 48789593069 | - |
 | GREEN_VERIFIED | Q4 | schedule | `academic-strategies-daily` | 4 | 48 | 0 | 48791039972 | STABLE | 48791039972 | - |
-| GREEN_VERIFIED | Q2 | schedule | `actions-failure-guardian` | 1 | 1,161 | 0 | 48796303879 | STABLE | 48796303879 | - |
+| GREEN_VERIFIED | Q2 | schedule | `actions-failure-guardian` | 1 | 1,161 | 0 | 48796303879 | STABLE | 49175078661 | - |
 | GREEN_VERIFIED | Q4 | schedule | `adaptive-trust-tuner` | 1 | 17 | 0 | 48782584310 | STABLE | 48782584310 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ai-leaderboard-freshness` | 4 | 28 | 0 | 48716626798 | STABLE | 48716626798 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ai-tournament-price-tracker` | 0 | 155 | 0 | 48189462274 | STABLE | 48675209488 | - |
@@ -107,14 +107,14 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | schedule | `cftc-cot-refresh` | 6 | 1 | 0 | 47520692610 | STABLE | 47520692610 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `check-streamer-status` | 2 | 320 | 0 | 48787133617 | STABLE | 48787133617 | - |
 | GREEN_VERIFIED | Q2 | schedule | `claude-gainer-ml-live` | 3 | 680 | 0 | 48784010057 | STABLE | 48446162076 | - |
-| GREEN_VERIFIED | Q2 | schedule | `claude-gainer-short-term` | 6 | 749 | 0 | 48786207750 | STABLE | 48786207750 | - |
+| GREEN_VERIFIED | Q2 | schedule | `claude-gainer-short-term` | 6 | 749 | 0 | 48786207750 | STABLE | 49174344919 | - |
 | GREEN_VERIFIED | Q4 | schedule | `claude-gainer-tracker` | 4 | 155 | 0 | 48789768530 | STABLE | 48451036604 | - |
-| GREEN_VERIFIED | Q2 | schedule | `claudes-test-portfolios` | 4 | 875 | 0 | 48796114931 | ACTIVE_WORK | - | - |
+| GREEN_VERIFIED | Q2 | schedule | `claudes-test-portfolios` | 4 | 875 | 0 | 48796114931 | ACTIVE_WORK | 49175004067 | - |
 | GREEN_VERIFIED | Q4 | schedule | `clean-ledger-v2-rebuild` | 0 | 102 | 0 | 48780489239 | STABLE | 48780489239 | - |
 | GREEN_VERIFIED | Q4 | schedule | `commodities-agent` | 0 | 30 | 0 | 48765177827 | STABLE | 48765177827 | - |
 | GREEN_VERIFIED | Q2 | schedule | `consensus-outcome-tracker` | 1 | 432 | 0 | 48794173985 | STABLE | 48794173985 | - |
 | GREEN_VERIFIED | Q2 | schedule | `contested-pick-checker` | 5 | 225 | 0 | 48793441538 | STABLE | 48793441538 | - |
-| GREEN_VERIFIED | Q4 | schedule | `continuous-improvement-monitor` | 4 | 222 | 0 | 48782201972 | ACTIVE_WORK | - | - |
+| GREEN_VERIFIED | Q4 | schedule | `continuous-improvement-monitor` | 4 | 222 | 0 | 48782201972 | ACTIVE_WORK | 49171399970 | - |
 | GREEN_VERIFIED | Q2 | schedule | `conviction-picks` | 2 | 211 | 0 | 48797012070 | STABLE | 48797012070 | - |
 | GREEN_VERIFIED | Q2 | schedule | `copy-trader-forward-test` | 6 | 1,384 | 0 | 49116502005 | STABLE | 49116502005 | - |
 | GREEN_VERIFIED | Q4 | schedule | `copytrader-tracker` | 6 | 131 | 0 | 48785824932 | STABLE | 48785824932 | - |
@@ -416,6 +416,8 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q3 | workflow_dispatch | `wsl-runner-manager` | 2 | 6 | 4 | 48165216814 | STABLE | 48165216814 | - |
 | BY_DESIGN | Q? | workflow_call | `_dynamic-runner-template` | 4 | - | - | 48266133011 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_call | `_schedule-fields` | 5 | - | - | - | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `ai-leaderboard-refresh` | 7 | - | - | 45782798864 | ACTIVE_WORK | 45782798864 | - |
+| BY_DESIGN | Q? | workflow_dispatch | `algorithm-competition-refresh` | 5 | 2 | 0 | 47639994223 | ACTIVE_WORK | 47639994223 | - |
 | BY_DESIGN | Q? | workflow_dispatch | `battleground-mass-backtest` | 4 | - | - | 45782875832 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `battleground-mass-backtest-part2` | 1 | - | - | 45782869582 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `discord-token-selftest` | 4 | 1 | 0 | 48072962653 | ACTIVE_WORK | - | - |
@@ -427,8 +429,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | workflow_dispatch | `queue-reaper-selftest` | 4 | 8 | 0 | 47993339051 | STABLE | 47993339051 | - |
 | BY_DESIGN | Q? | workflow_dispatch | `resolver-step7-apply` | 3 | - | - | - | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q3 | workflow_dispatch | `clear-channel-command` | 1 | 6 | 3 | 48174926668 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `ai-leaderboard-refresh` | 7 | - | - | 45782798864 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `algorithm-competition-refresh` | 5 | 2 | 0 | 47639994223 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `closed-picks-command` | 2 | - | - | 45875901667 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `db-credentials-test` | 3 | - | - | 45758301886 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-bestiejob-page` | 3 | - | - | 45782977682 | ACTIVE_WORK | - | - |

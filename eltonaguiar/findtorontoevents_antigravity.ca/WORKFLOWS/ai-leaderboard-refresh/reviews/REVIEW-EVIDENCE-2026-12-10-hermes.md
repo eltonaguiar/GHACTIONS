@@ -1,6 +1,7 @@
+<!-- CORRECTION 2026-12-13 T158b: API state=disabled_manually; **Verdict:** BY_DESIGN supersedes GREEN_VERIFIED below. -->
 # ai-leaderboard-refresh — GREEN_VERIFIED (evidence added)
 
-**Verdict:** GREEN_VERIFIED
+**Verdict:** BY_DESIGN
 **Run:** 45782798864 (2026-11-26T08:23:49Z)
 **Reviewer:** hermes-deepseek-flash
 
