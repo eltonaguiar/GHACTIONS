@@ -1,0 +1,13 @@
+{
+  "batch": "T177",
+  "slug": "weekly-filter",
+  "workflow_file": "weekly-filter.yml",
+  "run_id": 49228229133,
+  "event": "schedule",
+  "created_at": "2026-12-14T06:35:31Z",
+  "verdict": "SILENT_FAILURE",
+  "cited_line": "2026-12-14T06:36:31.5015135Z ##[warning]weekly filter skipped - missing input /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/audit_dashboard/data/dashboard_data.json (ABSENT); missing input /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/alpha_engine/data/strategy_performance.json (ABSENT); run the dashboard producer first",
+  "note": "Silent failure by construction. tools/edge_filter_engine_v3.py:593-598 skips and sys.exit(MISSING_ARTIFACT_EXIT) where MISSING_ARTIFACT_EXIT = 0 (line 32), when either audit_dashboard/data/dashboard_data.json or alpha_engine/data/strategy_performance.json is absent. Both are generated artifacts; audit_dashboard/data/dashboard_data.json is gitignored (.gitignore) and the workflow has NO producer step, only checkout + pip install + python tools/edge_filter_engine_v3.py. So every clean-checkout run (cron '1 6 * * 1' Monday 06:00 UTC) exits 0 with a warning and writes nothing, and the commit step then reports 'No changes to commit'. The run is green and weekly real-money filtering has no output. Fix: add the dashboard producer step before the engine, or make MISSING_ARTIFACT_EXIT non-zero so the skip reddens the run.",
+  "reviewer": "hermes-deepseek-flash",
+  "reviewed_at": "2026-12-14 04:55 EST"
+}
