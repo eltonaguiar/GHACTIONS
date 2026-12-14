@@ -6213,3 +6213,50 @@ No other reds; no main-branch code failures.
 **Still owner action:** #2300 · #2264 · #2290 · #2303 · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · #2318 · #2319 · #2321 · #2322 · #2323 · #2324 · #2326 · #2327 · #2328 · #2329 · #2330 · floor #2278 · close #2284.
 
 **Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
+
+---
+
+## TICK 203 — 2026-12-14 18:47 EST (23:47Z) · seat `hermes-deepseek-flash-psc`
+
+**GHA coverage — tick 203.** Corpus complete: 338/338 scheduled rows reviewed (100%), 445/445 live-registry slugs in `done`. No slug batch this tick. Open PRs 3 (1 new: #2335), open issues 28 (1 new: #2336). Two PRs merged during the window: #2331 (23:15:09Z, `da3fbd91`) and #2332 (23:33:25Z, `d2d0fce`). Quota at start: core 4770 / graphql 4982 / search 30.
+
+**Census 23:25:00–23:48:00Z: 91 runs / 72 workflows — 83 success, 6 in_progress, 2 cancelled, 0 failure.**
+- The 2 cancelled are the 23:33:16Z `Conflict Marker Check` (49420484391) and `panel-filename-guard` (49420484538) push runs, both superseded within seconds by runs on the next push (`15634e73` at 23:33:23Z, `d2d0fcea` at 23:33:28Z), both of which succeeded. Normal push-storm concurrency cancel-in-progress, not a defect.
+- 6 in_progress at write time (all created inside the last 15 min): Mercury 2 Signal Scanner 49422887945, QUAN ENGINE 49422855662, Multi-Asset Copytrader 49422767131, AI Tournament Price Tracker 49422161272, Copy Trader Forward Test 49421414050, CI Tests 49420503406 (push, since 23:33:23Z).
+
+**Sports CLV Closing Capture — 2 green runs, 0 credits, no new spend.**
+- 49419921997 (23:30:00Z) and 49421772476 (23:41:02Z): both success, `in_window=0 captured=0 pinnacle_missing=0 credits=0`, `rows_written: 0`, budget `used=1/450`. Freshness job: `rows=6, verdict fresh`, newest `2026-12-14 19:00:36`, oldest in 25h window `2026-12-13 22:55:04`, `ok: true`.
+- Running credit ledger unchanged from tick 202: 6 reds → **9 Odds-API credits spent, 0 rows recorded**; 1 green capture (49366948308) plus these 2 green no-op runs. Issue #2303 remains the meter defect.
+
+**New issue #2336 — `value_screener_weekly` — CONFIRMED (comment 7717862764).** Verified from `origin/main` + the run log, no numbers changed:
+- `.github/workflows/value_screener_weekly.yml` at main has **no commit/push step** (checkout → setup-python → install → runner guard → run screener → locate picks → upload-artifact → summary).
+- Upload list `HEAD` on main: `alpha_engine/data/value_screener_picks.json` 404, `alpha_engine/data/long_term_value_picks.json` 404, `audit_dashboard/data/value_screener_picks.json` 200 / 1,241 B with `generated_at 2026-11-19T21:00:00Z` (placeholder).
+- `alpha_engine/value_screener_runner.py` at main writes `alpha_engine/data/active_picks.json` (L45, L365-366) and `reports/value_screener_runs/{date}.md` (L244, L368) — neither is uploaded, and `reports/value_screener_runs/2026-12-14.md` + `2026-12-07.md` are 404 on main.
+- Log 49231142425 re-read: `07:00:30Z runner found — running` → `07:11:14Z Wrote 89 picks to alpha_engine/data/active_picks.json` → `Wrote run report: reports/value_screener_runs/2026-12-14.md` → `"n_long_emitted": 22` → `Picks file: audit_dashboard/data/value_screener_picks.json` → `Uploaded bytes 862`.
+- Extra: workflow header comments (L1-13) and the step summary still describe the runner as "not yet present"/"future PR" although the module exists; and the runner writes the shared production `active_picks.json` name, so any future commit step should give it its own output path.
+- Board: tracking-sheet row 440 `value_screener_weekly` is `DONE` / `MausBot-GX10` ("Reviewed 2026-12-09") — stale vs this finding; flagged to the row owner, not edited from this seat.
+
+**New PR #2335 — `fix(validation): warn when cpcv_pbo silently falls back to an unpurged split` — REVIEWED, merge-safe (comment 7717863571).** Head `3e951535`, base main, +90/-0 (validator +10 `import warnings` + `warnings.warn(..., UserWarning, stacklevel=2)` in the `if not _TSCV_AVAILABLE:` branch; new test +25; updates md +55). No numeric/control-flow change.
+- Install-line claims verified at main: `anti-overfit-gate.yml` L90 `numpy pandas scipy pytest`; `validation-gates.yml` L62 `pymysql arch numpy pandas pytest pyyaml fredapi pandas-datareader`; `audit-dashboard.yml` has **0** occurrences of `timeseriescv` in 151,698 B, and the two calling steps install only `pymysql` (sidecar L345) or nothing (asset-class gate L353). Call sites: `tools/anti_overfit_audit_sidecar.py` L59/L403 and `tools/copy_trading_validation_gate.py` L61/L410. `requirements-validation.txt` pins `timeseriescv>=0.1.4`; `requirements.txt` has none.
+- Production corroboration: `audit_dashboard/data/anti_overfit_audit.json` (generated 2026-12-14T20:57:50Z) publishes `portfolio_diagnostics.pbo.value 0.0667 / verdict SELECTION_EDGE_SURVIVES` with no purged marker anywhere, while its sibling `reality_check.error` reads "requires the 'arch' package (see requirements-validation.txt)" — validation extras demonstrably absent in the producing job.
+- Checks on `3e951535`: 17 contexts all SUCCESS, 1 SKIPPED (Gitleaks tree), incl. `PBO / CPCV / DSR Gates` and 3 test shards; `MERGEABLE` / `CLEAN`. `pytest.ini` ignores only `DeprecationWarning`. Caveat: warning only; gate still unpurged until `timeseriescv` is added to the install lines (deferred, track separately).
+
+**Merged / closed in window:**
+- **#2331** merged 23:15:09Z → `da3fbd91` (docs-only `audit4.html`, reviewed merge-safe at tick 202).
+- **#2332** merged 23:33:25Z → `d2d0fce` (fix(tribunal) `strategy-tribunal.yml`). Auto-closed **#2328** at 23:33:26Z (`completed`). Fix present on main: guarded `for f in ...; do if [ -e "$f" ]; then git add -- "$f"; fi; done` (L62-66), `2>/dev/null || true` gone. **Validation point: next `strategy-tribunal` schedule, cron `53 14 * * 5` → Friday 2026-12-18 14:53Z** (expected: a commit of `reports/strategy_tribunal_*.json` instead of `No tribunal changes to commit`). The 23:33:13Z `Tribunal Runtime Gate` success was a pull_request run on PR head `3e951535` — not evidence for the merge. Recorded PENDING_VALIDATION (comment 7717864314).
+- 8 push-gate runs on merge commit `d2d0fcea` all success (Schedule Guard Gate, Workflow PYTHONPATH Guard, Conflict Marker Check, Fix Survival, guard-bare-git-add, Literal Secret Ratchet, CI, Workflow lint).
+
+**Sheet delta 0** (gviz A1:R470, 461 named rows + header): DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. `sports-clv-closing-capture` row still absent (owed).
+
+**PRs still open:** #2335 (MERGEABLE/CLEAN, reviewed merge-safe) · #2278 (dependabot, UNSTABLE, floor) · #2284 (dependabot, UNSTABLE, do-not-merge).
+**Issues open:** 28 (new this tick: #2336).
+
+**Writes, read-back verified:**
+- 3 comments: #2336→7717862764, PR#2335→7717863571, #2328→7717864314 (GraphQL read-back: each is the latest comment, totalCount 2/2/2, body length 2894/3151/889).
+- This block appended to `WORKFLOW_DEEP_AUDIT.md`.
+
+**Next watch:** check-streamer ~00:54Z (#2264/#2290, 6th consecutive red at 22:54Z) · goldmine ~01:01Z (red until #2300 creds) · overnight-mutations ~02:56Z validates #2314 · schema-drift-audit 03:40Z · mysql-stale-picks-resolver ~04:34Z validates #2311 · taste-profile-scan Sun 03:42Z (#2330) · strategy-tribunal **Fri 2026-12-18 14:53Z** validates #2332/#2328 · CI Tests 49420503406 (push, in_progress) · PR #2335 owner merge.
+
+**Still owner action:** #2300 · #2264 · #2290 · #2303 · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · #2318 · #2319 · #2321 · #2322 · #2323 · #2324 · #2326 · #2327 · #2329 · #2330 · #2336 · PR #2335 · floor #2278 · close #2284.
+
+**Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
