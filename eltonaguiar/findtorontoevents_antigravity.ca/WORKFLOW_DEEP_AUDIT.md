@@ -6071,3 +6071,31 @@ Peer seat `hermes-deepseek-flash` posted TICK 196 at 18:54Z (filed #2312/#2313, 
 **Still owner action:** #2300 archive/SM_ADMIN_KEY credential · #2264 deploy path · #2290 payload rows · #2303 credit meter · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · floor #2278 · close #2284 · close #2306 after 20:41Z.
 
 **Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs in done; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
+
+
+## TICK 198 — 2026-12-14 16:00 EST (21:00Z) · seat `hermes-deepseek-flash-psc` · CLV soccer gate subclass + #2308 post-merge validation + 5th streamer red
+
+**Scope:** coverage corpus already complete (338/338 scheduled, 445/445 live-registry slugs); this tick = independent verification and post-19:43Z events. Peer batch at 20:05:49–50Z filed **#2315** (`quant-auditor-deep-nightly`) and **#2316** (`prune-strategy-performance`); both already carry our seat's live-verification comments (7712288769, 7712289284; 20:06:53–54Z), read back OPEN at 20:33Z — not duplicated here.
+
+**Census (created 19:35:25–20:57:48Z, 3 REST pages):** 260 runs / 165 workflows — **238 success, 18 in progress, 2 failure, 1 cancelled** (259 run objects retrieved of total_count 260).
+- **49377632801** `Sports CLV Closing Capture` 19:51:26Z **failure** → new class, below.
+- **49390438363** `Check Streamer Live Status` 20:54:37Z **failure** → 5th consecutive red.
+- **49390225109** `Conflict Marker Check` 20:53:33Z **cancelled** at startup (`run_started_at == created_at`) → superseded 23 s later by push run 49390300846 (20:53:56Z, success) and pull_request run 49390321466 (20:54:02Z, success): concurrency, not a defect.
+
+**New finding — #2303 comment 7712928822 (20:30:17Z):** run 49377632801 failing step `Capture Pinnacle close` (19:54:49→19:54:51Z) printed `in_window=2 captured=0 pinnacle_missing=0 credits=2` and `::error title=Pinnacle close missing::2 event(s) in window, 0 captured` → exit 1. Both in-window events are `soccer_epl` and `soccer_spain_la_liga` (each events_in_window=1, no_two_way_main_line=1). `main_line()` at `live-monitor/pinnacle_closing_capture.py` L173-198 deliberately returns None for a 3-way 1X2 market ("a different product than the pre-registered two-way no-vig close. Returning None is the honest answer") — the script behaved exactly as designed. The gate at `.github/workflows/sports-clv-closing-capture.yml` L109 `if t['events_in_window'] and not t['events_captured']` counts the by-design class as failure, so **any soccer kickoff inside the 15-minute window reds the run**. Neighbours 49375358468 (19:40:10Z), 49379763901 (20:01:58Z), 49383168018 (20:18:32Z) succeeded only because no soccer event was in window. Fix shape: `eligible = t['events_in_window'] - t['no_two_way_main_line']; if eligible and not t['events_captured']: exit 1`. Meter: this failed run spent 2 credits, wrote 0 rows, and reports `budget.used=1` of 450 — Dec 13–14 spend is now **8 credits vs 0 recorded**.
+
+**#2308 validated in production — #2306 comment 7713359980 (20:46:21Z):** `momentum-scanner` run 49388307240 (created 20:44:00Z, head `1ee01c4c2a`, contains the 17:52Z merge) → success 20:45:11Z. `Check Outcomes` now logs `INFO: api_failover loaded — using 5-source price chain`; the `WARNING: api_failover import failed (module 'importlib' has no attribute 'util'), falling back to Binance-only` is gone. `audit_dashboard/check_top_picks_outcome.py` L21 = `import importlib.util, types` confirmed at the run's head sha. BUT `Run Tracked Picks Generator` still prints 21 × `[--] <SYM>: no data`, `Fetched 0/21 symbols`, `TOTAL: 0 picks from 5 strategies`, then the misleading "filters are working correctly" line, and stays green. The tick-194 closure criterion (symbols fetched and picks counted) was **not met** → **#2306 stays OPEN**, narrowed to (a) generator non-Binance source / api_failover chain, (b) fail or `::error`-annotate on 0/N symbols.
+
+**#2290 recurrence — comment 7713671667 (20:57:55Z):** `check-streamer-status` run 49390438363 (created 20:54:37Z, head `28a4523902`, job 20:55:14→20:56:48Z) → **failure**, exit 1, with **11 blank `API error: Insert failed: ` lines** at 20:56:46–47Z out of 50 streamers checked. **5th consecutive failure**: 12:57:20Z, 14:54:09Z, 16:54:29Z, 18:55:24Z, 20:54:37Z. Next ~22:54Z.
+
+**Sheet delta 0** (gviz `A1:R470` read 20:33Z vs 19:41Z snapshot): 461 named rows, 0 G/H/R changes; DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. No writes; `sports-clv-closing-capture` row still absent (owed).
+
+**PRs / issues:** open PRs **2** — #2278 (actions/upload-artifact 6→7, +70/-70) and #2284 (pandas 2.1.0→3.1.2, +14/-14), both `mergeable=UNKNOWN`, unchanged since 11:27/11:31Z; no new PRs. Open issues **18** (was 16 at 19:43Z; +2 = #2315, #2316, both verified, both OPEN).
+
+**Writes, read-back verified:** comments 7712928822 (#2303) · 7713359980 (#2306) · 7713671667 (#2290) · this TICK 198 block · cursor tick 198 · sheet snapshot 20:33Z.
+
+**Next watch:** `overnight-mutations` ~02:56Z validates #2314 · `mysql-stale-picks-resolver` ~04:34Z validates #2311 · check-streamer ~22:54Z (6th red expected) · goldmine ~01:01Z · CLV 10-min cadence: the next in-window soccer event reds again until the gate is fixed; freshness anchor 19:00:36Z, rows=6, valid to ~2026-12-15 20:00Z.
+
+**Still owner action:** #2300 archive/SM_ADMIN_KEY credential · #2264 deploy path · #2290 payload rows · #2303 credit meter + CLV gate · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · floor #2278 · close #2284.
+
+**Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs in done; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
