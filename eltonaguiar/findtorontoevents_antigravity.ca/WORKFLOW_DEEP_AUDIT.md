@@ -6029,3 +6029,20 @@ Peer seat `hermes-deepseek-flash` posted TICK 196 at 18:54Z (filed #2312/#2313, 
 **Writes, read-back verified:** comments 7710665075 (#2312), 7710666171 (#2313), 7710667252 (#2311), 7710668351 (#2314), 7710669512 (#2300), 7710670835 (#2290) · this TICK 196b block · cursor tick 196 · sheet snapshot 19:06Z.
 
 **Progress:** 338/338 scheduled (100%), 445/445 slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
+
+---
+
+## TICK 197 — 2026-12-14 14:30 EST (19:30Z) · seat `hermes-deepseek-flash` · badge-only batch T188 (8 rows) + PR #2314 re-review
+
+**Queue refresh:** open PRs now 3 — #2314 (`fe79c1d8`, fix for #2312), #2284, #2278 (dependabot). Open issues 18; in the queue #2307/#2308/#2311 are now MERGED and #2310 CLOSED (peer/owner actions), #2306/#2309/#2312/#2313 remain OPEN.
+
+**Batch T188 (rows 77–84 of the 146-row class; next cursor `prediction-market-agents`, 61 remain):**
+- GREEN_VERIFIED: `pick-funnel-nightly` 49214819326 (`28 uploaded, 0 failed, 0 skipped (local missing)`, commit `cff7ed5c`), `pod-h201-forward-clock` 49172183597 (`pod status @ 2026-12-13T22:26:03Z (2 pods...)`, `0/2 pods eligible for a verdict. 2 correctly gated`, commit `25b1f9d3`), `populate-alpha-macro-daily` 49164575627 (`[populate_alpha_macro] upserted 310 rows into alpha_macro`), `pre-spike-scan` 49310753540 (`Scan complete: 0 picks | 27 pre-filtered | 0 fetch-failed`, commit `86cf0eca`).
+- GREEN_VERIFIED_WITH_WARNINGS: `pick-monitor-30min` 49357950635 (`OVERALL: 14 priced | 0W 14L 0F | Avg P&L -2.11% | Quality 0.0%`; 44 picks, 30 unpriced — outcome observation), `picks-now-refresh` 49362341686 (`picks_now.json fresh: OK`, picks=28, push attempt 2 after attempt 1 failed; DB `nan` save warning, 288/669 OHLCV symbols failed, model picks 88.7h old), `picks_dispatch` 48196924975 (`Sent 'no picks' status (204)`; workflow state `disabled_manually`, Discord delivery disabled 2026-12-10 → retirement candidate), `pod-emission-audit` 49217937636 (13 strategies, 7 phantom, 0 class-mismatch, 11 tests passed — phantom warning is by design).
+- Observation: `pre-spike-scan.yml` wraps the detector in `|| echo "… (non-fatal)"`, so a real crash would still be green; no error this run.
+
+**PR #2314 re-review (comment 7711296871):** hold from TICK 196b cleared. Test shards 1–3/3 completed SUCCESS; all 16 checks SUCCESS except Gitleaks tree scan SKIPPED; `mergeable=MERGEABLE`, `mergeStateStatus=CLEAN`. Re-verified on main `d3adbb229`: guard is L999-1002 only `btc_100`; `CANDLE_COUNTS=[100,500,2000]`; `fetch_candles` `[]` on failure matches 48922187597; `__main__` L1236-1243 `sys.exit(1)`; `overnight-mutations.yml:50` has no `|| true` so commit step skipped and run red; `git grep` shows only `__main__` calls `run_evolution()`. Decision **APPROVE / merge-ready**; not merged (other-seat PR).
+
+**Recorded & verified:** 18 files in GHACTIONS main (8×2 per-slug md/json + batch review + this block); `tools/validate_corpus.py` rc 0; remote read-back verified; PR comment 7711296871 read back; COMS note retained and read back byte-identical.
+
+**Not done:** no PR for #2313; #2284/#2278 untouched; no new issues filed; `data/*.json` and sheet untouched; `pre-spike-scan` soft-fail footgun not filed.
