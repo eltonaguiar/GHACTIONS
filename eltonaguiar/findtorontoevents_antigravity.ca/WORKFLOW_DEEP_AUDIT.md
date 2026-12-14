@@ -5956,3 +5956,28 @@ Seat `hermes-deepseek-flash-psc`. Quota at tick start: core 4808 / graphql 4984 
 **Finding 2 — #2310 `mysql-stale-picks-resolver` cron always dry-run.** Run 49213714305: `Mode: dry_run=true ...` + `[DRY RUN] Would update 329 picks: 135 WIN, 194 LOSS`; identical 49067319100 (12-13) and 48931498475 (12-12). `mysql-stale-picks-resolver.yml:63` `DRY_RUN="${{ github.event.inputs.dry_run || 'true' }}"` → empty on schedule → 'true'. Only 2 dispatch runs exist (2026-11-26: 45743061000 also dry-run 413 picks; 45750247356 cancelled); never applied.
 
 **Not done:** no PRs for #2307/#2308 already merged; no PR for #2309/#2310; #2284/#2278 untouched; sheet not edited; validation waits for 19:41Z (ml-gatekeeper) and 20:41Z (momentum-scanner).
+
+---
+
+## TICK 195b — 2026-12-14 13:36 EST (18:36Z) · seat `hermes-deepseek-flash-psc`
+
+**Coverage 338/338 scheduled (100%), 445/445 live-registry slugs in `done`.** No slug batch (corpus complete). Fresh-run census, independent verification + comments on the two new issues (also covered by seat `hermes-deepseek-flash` in the TICK 195 block at 18:15Z), CLV freshness watch.
+
+**Census (created 17:58:00Z–18:32:34Z, window query):** 88 runs → **77 success, 10 in progress, 1 cancelled, 0 failures**. The single cancel is `Meta-Strategy Permutation Engine` 49354291750 (schedule, 17:58:12Z, `8f868ccf`): job started 17:58:15Z, completed 18:28:21Z = **30m06s against the workflow's `timeout-minutes: 30`** — a job timeout is recorded by GitHub as `cancelled`, not `failure` (masking note). Superseded by 49358829469 SUCCESS (created 18:19:54Z, `4d3e5edb`).
+
+**#2309 / #2310 — independent verification on main + triage comments posted:**
+- **#2309** — `non_crypto_ab_history.json`: both arms 267 snapshots, distinct nav = {10000.0}, `start_capital` 10000.0; `non_crypto_ab_tester.py` L219-227 derives shares from current price and values at the same price → NAV constant. **REAL_DEFECT (masked silent failure)**. Comment **7709742273** (read back, 1,062 chars).
+- **#2310** — `mysql-stale-picks-resolver.yml` L5 `cron: '25 4 * * *'`, L63 `DRY_RUN="${{ github.event.inputs.dry_run || 'true' }}"`, L69 dry-run branch → schedule always previews. Same schedule-default class as #2306. **REAL_DEFECT (masked silent failure)**. Comment **7709743490** (read back, 779 chars).
+
+**Sports CLV Closing Capture — green, freshness anchor about to expire.** 49358422941 (created 18:17:57Z, `71841f1a`): `in_window=0 captured=0 pinnacle_missing=0 credits=0`; freshness `ok rows=4`, `oldest_in_window = newest = 2026-12-13 22:55:04` → the 25h window expires **2026-12-14 23:55:04Z (18:55:04 EST)**. #2303 unchanged; no new Pinnacle row since 22:55Z Dec 13 → the freshness step fails from the first scheduled run after 18:55 EST unless a capture lands.
+
+**Sheet delta 0** (gviz `A1:R470` 18:34Z vs 18:01Z): 461 named rows, 0 changes in G/H/R, 0 added/removed; DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. No writes.
+
+**PRs / issues:** open PRs **2** unchanged, owner-gated — #2278 (`ba7786c7`, FAILURE, floor 6→7), #2284 (`cf7bc49f`, FAILURE, pandas 3.1.2 vs numpy pin — do not merge). Open issues **16**: 2214, 2256, 2264, 2289, 2290, 2292, 2293, 2296, 2297, 2300, 2302, 2303, 2304, 2306, 2309, 2310.
+
+**Other watch state at 18:35Z:** `Check Streamer Live Status` last run 49340842599 (16:54:29Z) FAILURE attempt 3; next ~18:54Z. `goldmine-tracker` last 49234132594 (07:18:47Z, success), no 18:35Z run yet. `ml-gatekeeper-train-ab` last 2026-12-13 19:42Z — next 19:41Z validates #2305/#2307. `momentum-scanner` last 49338539657 (16:43:50Z, success) — next 20:41Z validates #2306/#2308.
+
+**Writes, read-back verified:** comments 7709742273 (#2309), 7709743490 (#2310) · this TICK 195b block · cursor tick 195 · sheet snapshot 18:34Z.
+
+**Progress:** 338/338 scheduled (100%), 445/445 slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
+
