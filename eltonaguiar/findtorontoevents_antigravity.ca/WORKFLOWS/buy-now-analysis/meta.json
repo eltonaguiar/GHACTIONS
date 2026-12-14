@@ -1,97 +1,98 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.0,
-  "failure_pct": 0.0,
-  "minutes": 32.0,
-  "runs": 32,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/buy-now-analysis/logs/",
-   "run_id": 48132162357
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.0,
+    "failure_pct": 0.0,
+    "minutes": 32.0,
+    "runs": 32,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/buy-now-analysis/jobs_48132162357.json",
-   "run_id": 48132162357
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/buy-now-analysis/logs/",
+      "run_id": 48132162357
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/buy-now-analysis/jobs_48132162357.json",
+      "run_id": 48132162357
+    },
+    "workflow_yml": {
+      "sha256": "78ede50d40fe340c581dea854b1f0a99435744a1070c094a208b081d6f9c92f5",
+      "bytes": 5521,
+      "git_blob_sha": "a26044889e3f0cecd506fca17fbdfcbeb4391985",
+      "captured_at": "2026-12-10T14:11:49Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "78ede50d40fe340c581dea854b1f0a99435744a1070c094a208b081d6f9c92f5",
-   "bytes": 5521,
-   "git_blob_sha": "a26044889e3f0cecd506fca17fbdfcbeb4391985",
-   "captured_at": "2026-12-10T14:11:49Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "buy-now-analysis.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48785164561,
-  "conclusion": "success",
-  "at": "2026-12-11T12:45:52Z",
-  "branch": "main"
- },
- "path": ".github/workflows/buy-now-analysis.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 1,
- "slug": "buy-now-analysis",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 6,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.83,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 32,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "signal_aggregator/data/buy_now_report.txt",
-   "signal_aggregator/data/pick_tracking.json"
+  "file": "buy-now-analysis.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 49188815378,
+    "conclusion": "success",
+    "at": "2026-12-14T01:01:00Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/buy-now-analysis.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-14",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 1,
+  "slug": "buy-now-analysis",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 1,
-  "per_path": {
-   "signal_aggregator/data/buy_now_report.txt": {
-    "non_writer_readers": 0,
-    "sample": []
-   },
-   "signal_aggregator/data/pick_tracking.json": {
-    "non_writer_readers": 1,
-    "sample": [
-     "audit_trail/dashboard_generator.py"
-    ]
-   }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "verified 2026-12-14T03:45Z from run 49188815378 (schedule, attempt 1): committed '2 files changed, 16 insertions(+), 24 deletions(-)' and 'Pushed successfully on attempt 1'; the committed report (signal_aggregator/data/buy_now_report.txt) shows 1251 historical picks and 6 live BUY recommendations. CAVEAT: the report's own metrics contradict each other — total_return_pct 4285.85 / max_drawdown_pct 651.69 while the verdict reads 'BREAK EVEN ... (3.4% ROI)'.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 6,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 0.83,
+    "source": "gha_job_tracker.sqlite3"
   },
-  "runs_per_day": 4,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 32,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.0,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "signal_aggregator/data/buy_now_report.txt",
+      "signal_aggregator/data/pick_tracking.json"
+    ],
+    "missing_on_main": [],
+    "non_writer_readers": 1,
+    "per_path": {
+      "signal_aggregator/data/buy_now_report.txt": {
+        "non_writer_readers": 0,
+        "sample": []
+      },
+      "signal_aggregator/data/pick_tracking.json": {
+        "non_writer_readers": 1,
+        "sample": [
+          "audit_trail/dashboard_generator.py"
+        ]
+      }
+    },
+    "runs_per_day": 4,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 49188815378
 }

@@ -1,109 +1,110 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "bond-agent",
- "file": "bond-agent.yml",
- "path": ".github/workflows/bond-agent.yml",
- "category": "scheduled",
- "shard": 1,
- "kind": "active",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 48798846163,
-  "conclusion": "success",
-  "at": "2026-12-11T14:09:02Z",
-  "branch": "main"
- },
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "evidence": {
-  "log": {
-   "run_id": 48077264176,
-   "files": 1,
-   "path": "runs/bond-agent/logs/"
-  },
-  "run_json": {
-   "run_id": 48077264176,
-   "jobs": 1,
-   "path": "runs/bond-agent/jobs_48077264176.json"
-  },
-  "workflow_yml": {
-   "sha256": "95f5075a060dc98cb63c7ef1f0c4d3ffa3c9c5a7996c413efc6eb71b63681389",
-   "bytes": 17177,
-   "git_blob_sha": "c01fd1043ab17d6276d3282856415a2464817457",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-09",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 8.0,
-  "runs": 6,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 1.3,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q4",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.98,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 6 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 6,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.3,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "alpha_engine/data/active_picks.json",
-   "non_crypto_agent/data/bond_picks.json"
+  "schema": "gha-workflow/v1",
+  "slug": "bond-agent",
+  "file": "bond-agent.yml",
+  "path": ".github/workflows/bond-agent.yml",
+  "category": "scheduled",
+  "shard": 1,
+  "kind": "active",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 403,
-  "per_path": {
-   "alpha_engine/data/active_picks.json": {
-    "non_writer_readers": 397,
-    "sample": [
-     "2026-11-14/finpredict-v2_20261114-1602/raw/js_dashboard_enhancements.js",
-     "2026-11-14/finpredict-v3/2026-11-14T155500Z/tools/pi_data_hygiene.py",
-     "KIMI_RISEOFTHECLAW/deploy_dashboard_new.py",
-     "KIMI_RISEOFTHECLAW/js/audit-trail.js",
-     "KIMI_RISEOFTHECLAW/js/dashboard.js",
-     "KIMI_RISEOFTHECLAW/live_scanner.py"
-    ]
-   },
-   "non_crypto_agent/data/bond_picks.json": {
-    "non_writer_readers": 6,
-    "sample": [
-     "audit_trail/asset_classification.py",
-     "audit_trail/dashboard_generator.py",
-     "tests/test_asset_class_crypto_guard.py",
-     "tests/test_bond_agent_workflow.py",
-     "tests/test_orphan_emitter_wire.py",
-     "trading_scan/bond_scan.py"
-    ]
-   }
+  "crons": 1,
+  "runtime_verified": true,
+  "last_completed_run": {
+    "id": 48798846163,
+    "conclusion": "success",
+    "at": "2026-12-11T14:06:43Z",
+    "branch": "main"
   },
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "verified 2026-12-14T03:45Z from run 48798846163 (schedule, attempt 1, 2026-12-11T14:06Z — cron is weekdays 14:01Z so no weekend runs): 'FRED T10Y2Y: 273 obs, latest=0.15pp', 'Merged 10 bond picks into active_picks.json (total now 79)', 'Pushed successfully on attempt 1'.",
+  "evidence": {
+    "log": {
+      "run_id": 48077264176,
+      "files": 1,
+      "path": "runs/bond-agent/logs/"
+    },
+    "run_json": {
+      "run_id": 48077264176,
+      "jobs": 1,
+      "path": "runs/bond-agent/jobs_48077264176.json"
+    },
+    "workflow_yml": {
+      "sha256": "95f5075a060dc98cb63c7ef1f0c4d3ffa3c9c5a7996c413efc6eb71b63681389",
+      "bytes": 17177,
+      "git_blob_sha": "c01fd1043ab17d6276d3282856415a2464817457",
+      "captured_at": "2026-12-10T12:31:17Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
+  },
+  "claimed_by": null,
+  "reviewed_at": "2026-12-14",
+  "cost": {
+    "window": "2026-12 export (windows A+B)",
+    "minutes": 8.0,
+    "runs": 6,
+    "failure_pct": 0.0,
+    "avg_minutes_per_run": 1.3,
+    "wasted_minutes": 0.0,
+    "source": "actions usage export (workflow minutes + failure rate)"
+  },
+  "event_type": "schedule",
+  "priority_quadrant": "Q4",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 3,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 0.98,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 6 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 6,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.3,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "alpha_engine/data/active_picks.json",
+      "non_crypto_agent/data/bond_picks.json"
+    ],
+    "missing_on_main": [],
+    "non_writer_readers": 403,
+    "per_path": {
+      "alpha_engine/data/active_picks.json": {
+        "non_writer_readers": 397,
+        "sample": [
+          "2026-11-14/finpredict-v2_20261114-1602/raw/js_dashboard_enhancements.js",
+          "2026-11-14/finpredict-v3/2026-11-14T155500Z/tools/pi_data_hygiene.py",
+          "KIMI_RISEOFTHECLAW/deploy_dashboard_new.py",
+          "KIMI_RISEOFTHECLAW/js/audit-trail.js",
+          "KIMI_RISEOFTHECLAW/js/dashboard.js",
+          "KIMI_RISEOFTHECLAW/live_scanner.py"
+        ]
+      },
+      "non_crypto_agent/data/bond_picks.json": {
+        "non_writer_readers": 6,
+        "sample": [
+          "audit_trail/asset_classification.py",
+          "audit_trail/dashboard_generator.py",
+          "tests/test_asset_class_crypto_guard.py",
+          "tests/test_bond_agent_workflow.py",
+          "tests/test_orphan_emitter_wire.py",
+          "trading_scan/bond_scan.py"
+        ]
+      }
+    },
+    "runs_per_day": 1,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 48798846163
 }

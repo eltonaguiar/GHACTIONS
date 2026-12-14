@@ -1,81 +1,82 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 3.3,
-  "failure_pct": 0.0,
-  "minutes": 320.0,
-  "runs": 96,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/check-streamer-status/logs/",
-   "run_id": 48159111353
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 3.3,
+    "failure_pct": 0.0,
+    "minutes": 320.0,
+    "runs": 96,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/check-streamer-status/jobs_48159111353.json",
-   "run_id": 48159111353
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/check-streamer-status/logs/",
+      "run_id": 48159111353
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/check-streamer-status/jobs_48159111353.json",
+      "run_id": 48159111353
+    },
+    "workflow_yml": {
+      "sha256": "cc6a18fdb5345026f0dcf4019ff7905df25730c73de396a6e078c9a7befae1fa",
+      "bytes": 1422,
+      "git_blob_sha": "12d1ef5a9b7589062b8bf3bf6082d47121bd0dbb",
+      "captured_at": "2026-12-10T12:31:17Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "cc6a18fdb5345026f0dcf4019ff7905df25730c73de396a6e078c9a7befae1fa",
-   "bytes": 1422,
-   "git_blob_sha": "12d1ef5a9b7589062b8bf3bf6082d47121bd0dbb",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "check-streamer-status.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48787133617,
-  "conclusion": "success",
-  "at": "2026-12-11T12:58:32Z",
-  "branch": "main"
- },
- "path": ".github/workflows/check-streamer-status.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 2,
- "slug": "check-streamer-status",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 14,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.45,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 96 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 96,
-  "failure_rate": 0.0,
-  "avg_minutes": 3.3,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 12,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "file": "check-streamer-status.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 49201740953,
+    "conclusion": "success",
+    "at": "2026-12-14T02:55:38Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/check-streamer-status.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-14",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 2,
+  "slug": "check-streamer-status",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "SILENT_FAILURE",
+  "verdict_note": "SILENT_FAILURE: run 49201740953 (schedule, attempt 1) exits 0 and prints 'Success: Checked 50 streamers' while the database write path failed for 12 of 50. Batch update 500'd three times, the individual fallback logged 11 'API error: Insert failed:' plus 'Missing required field: is_live', and the summary still printed 'Errors: 0 / Updated: 38'. check_streamer_status.py increments summary.errors only when the status CHECK throws (line 316), never when update_last_seen() returns False (line 359), and exits non-zero only when errors == total (line 380).",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 14,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 2.45,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 96 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 96,
+    "failure_rate": 0.0,
+    "avg_minutes": 3.3,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 12,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": null
 }
