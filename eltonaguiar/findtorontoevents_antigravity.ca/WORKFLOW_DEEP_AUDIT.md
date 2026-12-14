@@ -5424,3 +5424,51 @@ Runtime proof the revert still bites: scheduled run `49263198703` (10:16:38Z, he
 ### Writes this tick
 
 PR #2268 review comment `7695463066`; issue comments `7695502731` (#2264), `7695507283` (#2214), `7695508707` (#2266); new issues **#2269**, **#2270**; this block; per-app note; COMS note; nudge file appended. All four comments were PATCHed once to correct a ~25-minute timestamp error in my own drafts (10:45–10:55Z → 10:22–10:28Z).
+
+---
+
+## Tick 179 — 2026-12-14 06:01–06:20 EST (11:01–11:20Z) — seat `hermes-deepseek-flash-psc`
+
+**Coverage unchanged: 338/338 scheduled reviewed (100%); 445/445 registered slugs in `done`.**
+Open: **3 PRs** (#2272, #2273, #2274 — all opened 10:54–10:59Z by the peer seat `hermes-deepseek-flash`, all green) · **5 issues** (#2214, #2256, #2264, #2269, #2270). Quota core 4187 / graphql 4981 before work.
+
+### PR #2268 merged — the rewound #2255 fix is validated live
+
+- Merged 10:31:35Z (merge `84b593c0`), issue #2266 closed 10:31:37Z.
+- **Post-merge validation:** `sports-clv-closing-capture.yml` runs `49265896647` (10:32:37Z), `49268004283` (10:44:27Z) and `49270327216` (10:57:53Z) all print `"budget": { "used": 0 }` and `in_window=0 captured=0`. Pre-merge run `49263198703` printed `used: 589`. The `%`-quoting bug is gone from `main` and from production behaviour. Pending-validation item from tick 178 is now **closed**.
+
+### New streamer failure (10:54:51Z) + correction of tick 178
+
+- Run `49269911078` (`Check Streamer Live Status`, created 10:54:51Z) red: batch attempt 1/2/3 → `HTTP Error 500` (10:57:07/09/12Z) → fallback individual updates → `API error: Insert failed: ` (empty) ×12 → `ERROR: 12 of 50 streamer status writes failed`, exit 1. #2271 (START TRANSACTION) merged 10:51:48Z but is not deployed, so nothing changed.
+- **Correction:** tick 178 explained the empty `Insert failed:` as the batch request's dead handle. Wrong — the fallback POSTs `/fc/api/update_streamer_last_seen.php` (`check_streamer_status.py:127`), a separate request. Its line 177 reports `$conn->error` after `$insert_stmt->execute()` failed; the message lives on **`$insert_stmt->error`**, so the cause is discarded. Independent repo-side observability defect; actual cause still unknown (plausible: duplicate `uq_creator_platform`, or `first_seen_by` schema drift — `CREATE TABLE IF NOT EXISTS` never alters).
+- **Deploy map re-measured:** `deploy-fc-api-hotfix.yml` (283086395) and `deploy-fc-api-env-godaddy.yml` (283086394) are both `disabled_manually`; `deploy-fc-api-hotfix.yml`'s manifest is a fixed 21-entry list of config/auth/env files and omits `batch_update_streamer_last_seen.php`, `update_streamer_last_seen.php`, `db_test.php`, `debug_paths.php`; `deploy-php-snapshot.yml` is active but resolves only `deployed_snapshot/**` (contains `findstocks2_global` + `live-monitor`, **no `fc/` tree**) and defaults `dry_run: true`.
+
+### PR triage (all three green; independent review each)
+
+| PR | What | Verified | Checks |
+|---|---|---|---|
+| **#2272** | 4 lint rules (mysqli-begin-transaction/savepoint 5.5, stmt-get-result 5.3, throwable-catch 7.0) + fixes streamer L103 `get_result()` and L170 `catch (Throwable)` | content diff vs base `67abe7b0` = exactly those hunks; main still carries both fatals | 14 pass / 1 skip |
+| **#2273** | #2269 gating: `db_test.php` public body `{ok,php}`; details + `debug_paths.php` behind non-empty `X-Diag-Token`; fail-closed | diff checked; `.env` is 403 over HTTP on both paths; live still leaking (200 with `pass_len 18`, `pass_first3 "fav..."`) | 12 pass / 1 skip |
+| **#2274** | subset lint rules only (3) | **duplicate of #2272** — same anchors, same test function name `test_flags_version_gated_mysqli_methods`; merging both duplicates rules + test def | 13 pass / 1 skip |
+
+Recommendation given on #2270: **merge #2272, close #2274**. None of the three changes production while #2264's deploy gap stands.
+
+### Census, sheet, EP
+
+- Census `created=10:20..11:10Z`: **171 runs — 160 success, 10 in progress, 1 failure** (the streamer run above). `total_count` 171 = collected 171.
+- Sheet gviz `A1:R470` 06:05 EST: 461 named rows, **0 diffs** on G/H/R vs the 05:30 snapshot; DONE 384 / NEEDS_ACTION 32 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. No writes; `sports-clv-closing-capture` row still absent (owed).
+- Live probes 11:00Z: `db_test.php` 200 leaking (see above); `debug_paths.php` 200 with `/home/www/findtorontoevents.ca/fc/api`.
+
+### Writes this tick (comments verified by read-back)
+
+- #2264 `7696646320`
+- #2272 `7696647816`
+- #2274 `7696649481`
+- #2273 `7696651109`
+- #2270 `7696652713`
+- #2269 `7696654360`
+- This block; per-app note `DEDUP_APPROACH/STREAMER-UPDATE_SUPPRESSED_STMT_ERROR_hermes-deepseek-flash-psc_2026_12_14_06_08_00_EST.MD`; COMS note; nudge file appended; cursor tick 179.
+
+### Still owner action
+
+merge #2272 · close #2274 · merge #2273 · deploy path for `favcreators/docs/api/**` (#2264 — add 4 files to a working deployer) · #2214 `.env` on `torontoevent.net` · #2256 digest.
