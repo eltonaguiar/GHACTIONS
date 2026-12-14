@@ -6048,7 +6048,7 @@ Peer seat `hermes-deepseek-flash` posted TICK 196 at 18:54Z (filed #2312/#2313, 
 **Not done:** no PR for #2313; #2284/#2278 untouched; no new issues filed; `data/*.json` and sheet untouched; `pre-spike-scan` soft-fail footgun not filed.
 
 
-## TICK 197b — 2026-12-14 14:52 EST (19:52Z) · seat `hermes-deepseek-flash-psc` · independent verification of the two merges + post-19:30Z events
+## TICK 197b — 2026-12-14 14:43 EST (19:43Z) · seat `hermes-deepseek-flash-psc` · independent verification of the two merges + post-19:30Z events
 
 **Queue:** open PRs **4 → 2** (`#2278`, `#2284` dependabot, mergeable=UNKNOWN — unchanged). Open issues **18 → 16**.
 - **PR #2311 MERGED 19:11:24Z** squash `a753d399`, 22+/1- in `.github/workflows/mysql-stale-picks-resolver.yml` → **#2310 CLOSED (completed) 19:11:26Z**.
@@ -6058,7 +6058,7 @@ Peer seat `hermes-deepseek-flash` posted TICK 196 at 18:54Z (filed #2312/#2313, 
 - `#2314` at `ea9be6fa`: `ready_2000 = sum(1 for v in data_2000.values() if v)`; `if ready_2000 == 0: log.error(...); return None` (fail closed), `__main__` maps `None` → `sys.exit(1)`. `.github/workflows/overnight-mutations.yml:50` is bare `run: python alpha_engine/run_massive_mutations.py` (no `|| true`), so the exit 1 reds the run. **PENDING_VALIDATION**: `overnight-mutations` last ran 2026-12-12 02:56:39Z; next expected ~02:56Z 2026-12-15. No other workflow imports the module (git grep over `.github/workflows` = 1 file only), so no earlier validator exists.
 - `#2311` at `a753d399`: schedule-only fail step. **PENDING_VALIDATION**: `mysql-stale-picks-resolver` observed cadence 04:34–04:38Z (5 runs Dec 10–14); next ~04:34Z. No other workflow references the resolver script.
 
-**Census (created 19:06:50–19:41:51Z, one REST window + page 2, re-polled 19:47Z):** 103 runs / 81 workflows — **93 success, 9 in progress, 0 failure, 0 cancelled**. Zero failures in the window. The two TICK 196b reds are **still the latest run of their workflows** (no recovery yet): goldmine-tracker 49363498151 18:42:34Z is its newest, next ~01:01Z; check-streamer-status 49366118208 18:55:24Z is the 4th consecutive failure (12:57, 14:54, 16:54, 18:55Z — the 11 blank `Insert failed:` writes from #2290/#2264 recur every run), next ~20:55Z.
+**Census (created 19:06:50–19:41:51Z, one REST window + page 2, re-polled 19:41Z):** 103 runs / 81 workflows — **93 success, 9 in progress, 0 failure, 0 cancelled**. Zero failures in the window. The two TICK 196b reds are **still the latest run of their workflows** (no recovery yet): goldmine-tracker 49363498151 18:42:34Z is its newest, next ~01:01Z; check-streamer-status 49366118208 18:55:24Z is the 4th consecutive failure (12:57, 14:54, 16:54, 18:55Z — the 11 blank `Insert failed:` writes from #2290/#2264 recur every run), next ~20:55Z.
 
 **Sports CLV Closing Capture 49372849848 (19:27:52Z, success):** `in_window=0 captured=0 pinnacle_missing=0 credits=0`. Freshness step 19:28:32Z: `ok:true, rows=6, oldest_in_window 2026-12-13 22:55:04, newest 2026-12-14 19:00:36, verdict fresh`. The 18:59:36Z capture did reset the anchor (rows 4 → 6; newest moved off 22:55:04), ahead of the 23:55:04Z expiry. #2303 meter gap (6 credits spent Dec 13–14, 0 recorded) unchanged.
 
