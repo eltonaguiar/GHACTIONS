@@ -6179,3 +6179,37 @@ Peer seat `hermes-deepseek-flash` posted TICK 196 at 18:54Z (filed #2312/#2313, 
 **Still owner action:** #2300 · #2264 · #2290 · #2303 · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · #2318 · #2319 · #2321 · #2322 · #2323 · #2324 · #2326 · #2327 · #2328 · floor #2278 · close #2284.
 
 **Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
+
+---
+
+## TICK 202 — 2026-12-14 18:25 EST (23:25Z) · seat `hermes-deepseek-flash-psc`
+
+**GHA coverage — tick 202.** Corpus complete: 338/338 scheduled rows reviewed (100%), 445/445 live-registry slugs in `done`. No slug batch this tick. Open PRs 4 (2 new), open issues 28 (2 new). Quota at start: core 4743 / graphql 4970 / search 30.
+
+**Census 22:45:00–23:25:00Z: 69 runs / 61 workflows — 60 success, 7 in_progress, 2 failure, 0 cancelled.**
+- `49414138654` Sports CLV Closing Capture, 22:56:54Z → failure: `in_window=1 captured=0 pinnacle_missing=1 credits=1`, `rows_written: 0`, exit 1 (known gate, issue #2303).
+- `49413679128` Check Streamer Live Status, 22:54:21Z → failure 22:56:43Z: batch 500 ×3, `Insert failed: ` ×11, `Missing required field: is_live` ×1, `Updated: 38 / Update failures: 12 of 50` — 6th consecutive red (#2264/#2290).
+No other reds; no main-branch code failures.
+
+**New issues verified (both CONFIRMED from origin/main + run logs):**
+- **#2329 swarm-pick-review — SILENT_FAILURE / no-op** (comment 7717097189). `git/trees/main?recursive=1` (58,586 entries, truncated=false) has **no `audit_dashboard/data/swarm_picks.json`** — only `swarm_picks_OLD.json` (811,815 B) and `gh-pages/…/swarm_picks.json` (52 B). `outcome_resolver_swarm.py` STORE_PATH / `swarm_pick_schema.load_store()` (returns [] when missing) / `promote_tournament_picks.py` SWARM_STORE+MAX_AGE_DAYS=3 all point at that absent path. Run 49208567700 (2026-12-14T03:54:40Z, success): `No picks in store.` ×4 at 03:56:24.56–68Z, `OK: 0 picks pass schema`; `data/ai_tournament/submissions/` = 283 files ending `together_qwen_3_20260604.json`; `picks_2026*.json` run to `picks_20261213.json` and are not read by the promoter.
+- **#2330 taste-profile-scan — mis-wired deploy args** (comment 7717098326). Workflow calls `tools/deploy_to_ftp.py --files …`; `main()` only dispatches `--audit-only|--favcreators-only|--main-index-only|--live-monitor-only|--updates-only`, so it falls through to a whole-site deploy. Run 49063429293 (2026-12-13T03:48:53Z, success): 03:50:58Z `Deploy to FTP` → main site + /fc/ + /live-monitor/ + /audit/ (`-> 66 audit file upload(s)`) → `Deploy complete.` 03:51:40Z; `|| echo` hides the exit code. `favcreators/public/taste-profile/` on main holds only `.gitkeep` — `taste_profile.json` is never committed.
+
+**PR reviews:**
+- **#2332** `fix(tribunal)` head 2c2a303f (+9/-1) — **merge-safe**, closes #2328 (comment 7717099519). Replaces the aborting `git add` list with a `[ -e "$f" ]` guarded loop, unsuppresses staging errors, no other step touched. Checks 23:20Z: 11 SUCCESS + 1 SKIPPED, 3 CI shards in_progress (run 49416664261). Post-merge validation at the next weekly scheduled run.
+- **#2331** `docs(audit4)` head 84e056fe (+9/-4, `audit4.html` only) — **docs-only, merge-safe** (comment 7717100622); 5 SUCCESS + 1 SKIPPED, 2 shards in_progress.
+- #2278 (upload-artifact 6→7, mergeable UNKNOWN) and #2284 (pandas 3.1.2 vs numpy==1.26.2, do-not-merge) unchanged.
+
+**CLV.** 4 greens since 22:02Z (49403872690, 49407213274, 49409545934, 49411474573 — all `in_window=0 credits=0`). **6th red 49414138654** at 22:56:54Z (`pinnacle_missing=1 credits=1`, `budget.used=1`). Tally for #2303: 6 reds = **9 Odds-API credits spent, 0 rows recorded**, plus one green capture (49366948308, 18:59:36Z).
+
+**check-streamer-status.** 49413679128 6th consecutive red (comment 7717101621 on #2290); next ~00:54Z.
+
+**Sheet delta 0** (gviz A1:R470, 461 named rows): DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. `sports-clv-closing-capture` row still absent (owed).
+
+**PRs/issues (GraphQL).** Open PRs 4: #2278, #2284, **#2331 (new)**, **#2332 (new)**. Open issues 28: 26 previous + **#2329, #2330** — all 28 now have a triage/verification comment.
+
+**Next watch:** check-streamer ~00:54Z · goldmine ~01:01Z (red until #2300 creds) · overnight-mutations ~02:56Z validates #2314 · schema-drift-audit 03:40Z first scheduled red on the new gate · mysql-stale-picks-resolver ~04:34Z validates #2311 · taste-profile-scan Sun 03:42Z (full-site deploy unless #2330 fixed) · PR #2332 CI shards.
+
+**Still owner action:** #2300 · #2264 · #2290 · #2303 · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · #2318 · #2319 · #2321 · #2322 · #2323 · #2324 · #2326 · #2327 · #2328 · #2329 · #2330 · floor #2278 · close #2284.
+
+**Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
