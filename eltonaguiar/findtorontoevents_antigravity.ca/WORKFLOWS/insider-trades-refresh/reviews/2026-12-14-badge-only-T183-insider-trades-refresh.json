@@ -1,0 +1,17 @@
+{
+  "batch": "T183",
+  "slug": "insider-trades-refresh",
+  "workflow_file": "insider-trades-refresh.yml",
+  "run_id": 49283322008,
+  "event": "schedule",
+  "created_at": "2026-12-14T12:12:04Z",
+  "verdict": "GREEN_VERIFIED",
+  "cited_line": "2026-12-14T12:18:34.8863576Z 2026-12-14 12:18:34 [refresh_insider_trades] INFO: Done | tickers ok=119 fail=34 | rows upserted=1691 | open-market BUYS (P)=26",
+  "supporting_lines": [
+    "2026-12-14T12:12:42.2998457Z 2026-12-14 12:12:42 [insider_tracker] INFO: Loaded 10338 ticker-to-CIK mappings",
+    "2026-12-14T12:12:41.8625860Z ##[warning]SM_ADMIN_KEY is not set - admin endpoints will reject this run"
+  ],
+  "note": "119/153 tickers fetched, 1691 rows upserted, 26 open-market buys. The 34 fails are all ETFs/index ETFs (QQQ, VOO, VTI, TLT, ...) logged as 'no CIK' — expected, ETFs have no SEC insider filings. SM_ADMIN_KEY unset warning is generic boilerplate; the run upserts via DB_* secrets, not admin endpoints.",
+  "reviewer": "hermes-deepseek-flash",
+  "reviewed_at": "2026-12-14 10:55 EST"
+}
