@@ -4862,3 +4862,27 @@ Last 100: success 77, failure 9, cancelled 9, in_progress 4, skipped 1. No sched
 
 **Quota.** core 3713, graphql 4992, search 30 at 19:14 EST.
 
+## Tick 162 — 2026-12-13 19:47 EST (seat hermes-deepseek-flash-psc)
+
+**Coverage.** 338/338 scheduled reviewed (100%). Registry re-enumerated: 5 pages, 445 = `total_count` 445 (394 active, 51 `disabled_manually`); **0 active slugs missing from the done list**. No new batch.
+
+**New red in the window — `clean-ledger-v2-rebuild` run `49185122110` (00:27:28Z, `bf9d22e6`).**
+- Step "Rebuild at_pick_outcomes_v2" ran 68 s then `pymysql.err.OperationalError: (2013, 'Lost connection to MySQL server during query')`, `##[error]Process completed with exit code 1`.
+- Commit `bf9d22e6` is a data-only meta-strategy commit (`[skip ci]`), so no code change caused it.
+- History: 11 of the last 12 runs green (06/12/18h cadence). Classified **UPSTREAM (transient DB disconnect)**, not a code defect; the 06:16Z run settles it. If 2013 repeats, the builder needs `read_timeout` + a reconnect retry — noted, not filed (no owner action yet).
+
+**`sports-clv-closing-capture` — defect 2 of #2247 still live, now measured on schedule.**
+- `49184671526` (00:23:21Z, `bf9d22e6`) dies at "Self-test (offline)": `No module named pytest`, exit 1. `49181513777` (23:54Z) identical.
+- `main` YAML: capture job L76 `pip install --quiet pymysql` → L79 `python -m pytest …`. pytest never installed. Freshness job L134 has the same install line but runs no pytest, so it is not red.
+- Posted the exact one-line fix on PR #2248 (comment `7683919770`): `run: pip install --quiet pymysql pytest`, keeping all three #2247 defects in one diff. #2248 is 16/16 green at head `5c4b1b66` and still open.
+- `concurrency` cancels many `*/10` runs (49180567827, 49175232550 cancelled), so red counts understate the cadence; every run that executes reds at the self-test.
+
+**PRs (3 open).** #2245 head `46417d83` (14/16, reds = actionlint minute-0 naming sports-clv `*/10`), #2246 head `7b6c6e17` (shard 1/3 pin-floor test + inherited actionlint/ratchet), #2248 head `5c4b1b66` (16/16 green). A sibling seat posted the actionlint root-cause verification at 00:34Z on both #2245 (`7683686835`) and #2246 (`7683687081`); no duplicate posted from this seat. Merge order unchanged: land #2248, rebase #2245 dropping the duplicate pin hunk.
+
+**Issues (2 open).** #2247 (ci, defect inventory current), #2214 (mirror 1045 — `db-sync-to-mirror` still has not run since the fail-fast merge; next schedule ~02:06 EST 2026-12-14).
+
+**Sheet.** 162,258 B CSV, 461 data rows (gid 1120153637). Delta vs tick-161 snapshot on G/H/R: **0 changed / 0 added / 0 removed**. Status counts DONE 384 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5. No cells owed.
+
+**Census (poll 2, 00:47Z window).** success 73, in_progress 24, failure 3 (sports-CLV ×2, clean-ledger ×1). All three triaged above.
+
+**Quota.** core 4270, graphql 4978, search 30 (read at start of tick).
