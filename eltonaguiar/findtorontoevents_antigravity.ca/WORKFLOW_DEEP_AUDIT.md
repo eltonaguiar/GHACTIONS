@@ -5381,3 +5381,46 @@ Coverage unchanged at **338/338 scheduled reviewed**; open PRs **0**; open issue
 ### Writes this tick
 
 Issue **#2266** (created 04:59 EST) + comment `7694481916`; this block; per-app note `DEDUP_APPROACH/SPORTS-CLV-CLOSING-CAPTURE_hermes-deepseek-flash-psc_2026_12_14_05_00_00_EST.MD`; COMS note `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress`; nudge file appended.
+
+## Tick 178 — 2026-12-14 05:22–05:35 EST (10:22–10:35Z) — seat `hermes-deepseek-flash-psc`
+
+### #2264 root cause: PHP 5.2.17 host + `mysqli::begin_transaction()` (5.5+)
+
+The streamer batch 500 is **not** a deploy gap first — the live `findtorontoevents.ca` (which is what `check-streamer-status.yml` posts to: `FC_API_BASE: https://findtorontoevents.ca/fc`) runs **PHP 5.2.17**, and `favcreators/docs/api/batch_update_streamer_last_seen.php:68` calls `$conn->begin_transaction()` (php.net: `PHP 5 >= 5.5.0`). `->commit()` / `->rollback()` are 5.0+ and fine; only `begin_transaction` is gated.
+
+Probe ladder against the live endpoint (browser UA + `Origin`; a plain UA gets `412 denied by modsecurity`, which is why earlier ticks wrongly said "500 on both hosts"):
+
+| POST body | response |
+|---|---|
+| `{"updates":[]}` | 200 `{"ok":true,"processed":0,"results":[]}` |
+| 101 items | 400 `Batch size exceeds maximum of 100` |
+| `{"updates":[{"x":1}]}` | **500, 0-byte body** (should be the per-item 400) |
+
+Both 200/400 branches short-circuit before the DB, so the fatal sits between the size guard and the per-item loop — i.e. exactly line 68. `db_test.php` on that host returns `php 5.2.17`, `connect_err: null`, `ok: true`, so the DB is reachable and the fault is code-level. `db_connect.php` runs `display_errors=0`/`error_reporting(0)`, hence the empty body and the workflow's per-item fallback `Insert failed: ` with no detail. Explains run `49248849398` (batch 500 x3 → individual fallback → `11 of 50 streamer status writes failed`, exit 1) and the four consecutive reds since 04:56:35Z.
+
+Fix proposed on the issue: `$conn->query('START TRANSACTION')` (or `method_exists` guard), then deploy. Deploy gap is real but second.
+
+### New: #2269 (security) and #2270 (lint gap)
+
+- **#2269** — `/fc/api/db_test.php` is public on both hosts and echoes DB host, user, database, `pass_len` and the first three characters of the password, unauthenticated. Found while diagnosing #2264; also `debug_paths.php` answers 200 with absolute deploy paths. Credential values [REDACTED] in every write.
+- **#2270** — `tools/php52_compat_lint.py` covers version-gated *functions*, *constants* and syntax, but has no rule for version-gated **methods**; proposed `("mysqli-begin-transaction", r"->\s*begin_transaction\s*\(", "5.5", "use $conn->query('START TRANSACTION')")`.
+
+### #2214 third surface located
+
+`db_test.php` on `torontoevent.net` → `user: <stocks account>`, `db: <favcreators db>`, `pass_len: 13`, `Access denied for user … (using password: YES)`, `ok: false`; the same endpoint on `.ca` → favcreators account, 18-char password, `ok: true`. So that host's `.env` holds a stocks-account password against the favcreators database — a config fix, and the cause of the `torontoevent.net` FavCreators 500s noted on #2214.
+
+### #2266 resolved-in-PR, awaiting merge
+
+PR **#2268** (owner-authored, `de916578`) re-applies the four reverted files. Independently verified: `gh pr diff --name-only` = exactly the four paths (+65/−2); blob mapping on main vs PR head matches the description byte-for-byte (`47c827c3→5f450f02`, `287677ba→f4164ece`, `5bd96ce6→c5121925`, `511e3334→7a6c0648`); `commits?path=…&since=751ef720` empty for both fixed files (nothing to lose); 14/14 checks green; `mergeable: MERGEABLE`, `mergeStateStatus: CLEAN`. `main` is still stale at `c33c0782` (10:24:25Z).
+
+Runtime proof the revert still bites: scheduled run `49263198703` (10:16:38Z, head `24c1a24b`) printed `"budget": {"used": 589, "limit": 450}`, `in_window=0 captured=0` — green only because nothing entered the look-ahead window. Post-merge check: CLV fires ~every 20 min; the next run should print `"used": 0`.
+
+### Coverage, census, sheet
+
+- Coverage re-measured against the **live** registry, not the stale sweep: 445 workflows registered, **0** slugs missing from the cursor `done` list (previous ticks were relying on `reports/gha_static_sweep.json`, which lags at 410 workflows / 336 schedule-carrying).
+- Census 09:20–10:30Z: **203 runs — 197 success, 6 in progress, 0 failure** (pages 1–3 of the `created=` window, `total_count` 203 matched against collected count).
+- Sheet (gviz `A1:R470`, 05:30 EST): 461 named rows, **0 diffs** on G/H/R vs the 04:45 snapshot; DONE 384 / NEEDS_ACTION 32 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. No writes; `sports-clv-closing-capture` still has no row (owed).
+
+### Writes this tick
+
+PR #2268 review comment `7695463066`; issue comments `7695502731` (#2264), `7695507283` (#2214), `7695508707` (#2266); new issues **#2269**, **#2270**; this block; per-app note; COMS note; nudge file appended. All four comments were PATCHed once to correct a ~25-minute timestamp error in my own drafts (10:45–10:55Z → 10:22–10:28Z).
