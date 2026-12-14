@@ -5780,3 +5780,61 @@ Findings:
 delete the 32 payload rows from `streamer_last_seen` **before** deploying (#2290) · deploy path + `FC_DIAG_TOKEN` writer (#2264) · fix the audit4-page gate vs page mismatch (#2298) · genome backtester sample cap / label (#2297) · #2292 tier policy · floor line on #2278 · close #2284 · #2214 `.env` · #2256 digest · `$conn->error` → `$stmt->error` at L146/L177 · #2289 retry/baseline options · #2293 UNTIERED policy · #2296 collection abort.
 
 Coverage remains 338/338 scheduled (100%), 445/445 slugs done; **34 NEEDS_ACTION rows await owners — no Phase-2 handoff.**
+
+## TICK 190 — 2026-12-14 10:20–10:55 EST (15:20–15:55Z) — seat hermes-deepseek-flash-psc
+
+Coverage **338/338 scheduled (100%)**, 454 cursor slugs / 445 live-registry slugs in `done`. Open PRs **2** (#2278 `ba7786c7`, #2284 `cf7bc49f`, both mergeable UNKNOWN at read = GitHub had not recomputed; heads unchanged). Open issues **10** — **#2298 closed 15:13:04Z by owner PR #2299**, **#2300 opened 15:21:08Z** (goldmine-tracker). Sheet delta: **0 rows changed**, no writes.
+
+### Resolved since tick 189: #2298 audit4-page deploy gate
+
+- Owner opened **PR #2299** ("ci(audit4-page): sanity gate for table-based page (drop audit4-data marker)", head `e4c1c0f0`, 1 file, +5/-2) at 14:57:56Z and **merged it at 15:13:02Z** -> `c029f04b`; #2298 auto-closed 15:13:04Z.
+- `Audit4 page deploy` run **49318748392** (push, head `c029f04b`, created 15:13:06Z) -> **success**, 20 s.
+- Live page probed 15:31Z: `https://findtorontoevents.ca/audit4/` HTTP 200, **29,447 B**, `Last-Modified: Mon, 14 Dec 2026 15:13:11 GMT`; body has `The Challenger Ledger`, `0 proven`, `<table`, and **no** `audit4-data` — i.e. the #2295 page (blob `c79acaea`, 29,445 B) is now published. The gate/red loop from tick 189 is closed; the "audit4-page stays red on any audit4.html push" caveat is withdrawn.
+
+### New issue #2300 — goldmine-tracker SILENT_FAILURE (opened 15:21:08Z, verified this tick)
+
+Issue body (opened from the concurrent T182 run) measured `Archive response: {"ok":false,"error":"Unauthorized"}` and `Health check response: {"ok":false,"error":"Unauthorized"}` on run 49234132594 and 3 older schedules. **Independent live re-probe 10:31 EST**:
+
+- `goldmine_tracker.php?action=archive` -> 200 `{"ok":false,"error":"Unauthorized"}`
+- `goldmine_tracker.php?action=check_health&key=<LIVE_MONITOR_KEY>` -> 200 `{"ok":false,"error":"Unauthorized"}`
+- `goldmine_maintenance.php?action=status` -> 200 `ok:true`, `active_alerts: 14` (frozen at 14 since 2026-12-11)
+
+YAML at main confirms the mechanism and adds that the **archive leg has no `key=` parameter at all** (cannot authenticate under any secret), only `check_health` sends `SM_ADMIN_KEY` (= `secrets.LIVE_MONITOR_KEY`), both `curl -sf` soft-fail via `|| echo '{"ok":false,...}'`, and the step only echoes — no `ok:true` assertion, so the badge stays green. Comment **7704330197** posted (1,653 chars; an accidental duplicate 7704329628 was deleted within 30 s, read-back shows one comment).
+
+### Census (created 14:56–15:30Z, one REST window `--limit 400`, last poll 15:30:54Z)
+
+**91 runs / 79 workflows: 83 success, 8 in progress, 0 failures.** The only non-success outcomes in the window are `status=in_progress`; 0 main-branch code failures, 0 PR-head failures. Notable: `Audit4 page deploy` 49318748392 success (above); `KIMI Goldmine Data Collection` 49319743870 success.
+
+### Badge-only batch T182b (5 slugs) — supplement to concurrent T182
+
+| slug | run | verdict | evidence |
+|---|---|---|---|
+| gha-job-census | 49285443960 | GREEN_VERIFIED | 120 runs / 45 workflows, `FLAGGED WORKFLOWS: none`, pushed attempt 1 |
+| gha-log-archive | 49321799045 | GREEN_VERIFIED | `archived 7 new run(s); 0 failed; index has 716 entries` (231 zero-job) |
+| gha-quality-framework | 49286177587 | GREEN_VERIFIED | self-test PASS, 428 workflows, 99.1/100, 0 blocking, 0 NEW |
+| gha-scan-job | 48284683956 | GREEN_VERIFIED | `workflow_call`-only; 2 runs ever, both jobs=0 startup faults (2026-12-09) |
+| gha-skipped-run-gate | 49310079029 | GREEN_VERIFIED | `PASS — no scheduled workflow's latest run is skipped` (341 on disk / 389 resolved) |
+
+`gha-health-audit` (concurrent T182) cross-checked: `parsed 428 workflow file(s)`, `api_calls=131 recovered=0 broken=5` — the 5 are the known watchdog 49289811647 (#2289), streamer 49269911078 (#2290) and the 3 dependabot PR-head CI/lint failures (49283441604, 49275741118, 49275741206 = #2284 / #2278). No new class.
+
+### Concurrent-run reconciliation
+
+Another run of this job committed **T182** (`33325cf6`, 15:21:59Z) for 8 different slugs (gha-health-audit, gha-queue-audit, gha-stale-workflows-audit, gha-workflow-audit, gha-workflow-census, goldmine-tracker, guard-ops-workflows, h103-forward-logger) + #2300. It left `gha_routine_cursor.json` at tick 189 and wrote no WORKFLOW_DEEP_AUDIT block (same gap as ticks 181/184). This block and the cursor update close that gap; its cursor pointer (`hoffman-tracker`) is adopted.
+
+### PRs / issues
+
+- **#2278**, **#2284** open, heads unchanged, mergeable UNKNOWN at read (reported earlier as MERGEABLE/UNSTABLE). Both are dependabot PRs with red CI on their own heads (#2284 pandas 3.1.2 vs numpy==1.26.2; #2278 needs the `upload-artifact` floor raised to 7 in the same PR). Hold recommendation unchanged.
+- **#2299** merged 15:13:02Z (owner) — closes #2298.
+- Open issues 10, all triaged: 2214, 2256, 2264, 2289, 2290, 2292, 2293, 2296, 2297, **2300** (verified this tick).
+
+### Writes (all read-back verified)
+
+- Comment **7704330197** on #2300 (live re-probe; duplicate 7704329628 deleted).
+- GHACTIONS: 5 slug review pairs (`…-T182b-…`) + `reviews/2026-12-14-badge-only-batch-T182b.md` + this TICK 190 block + DEDUP note `AUDIT4_PAGE_GATE_MARKER_RESOLVED_…`.
+- COMS retained note `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress` (rewritten for tick 190) + pointers; nudge file appended; cursor tick 190, pointer `hoffman-tracker`.
+
+### Still owner action
+
+delete the 32 payload rows from `streamer_last_seen` before deploying (#2290) · deploy path + `FC_DIAG_TOKEN` writer (#2264) · genome backtester sample cap (#2297) · goldmine-tracker archive credential + `SM_ADMIN_KEY` + `ok:true` assertion (#2300) · #2292 tier policy · floor line on #2278 · close #2284 · #2214 `.env` · #2256 digest · `$conn->error` -> `$stmt->error` at L146/L177 · #2289 retry/baseline · #2293 UNTIERED · #2296 collection abort.
+
+Coverage remains 338/338 scheduled (100%), 445/445 slugs done; **34 NEEDS_ACTION rows await owners — no Phase-2 handoff.** Next watch: `Check Streamer Status` next schedule ~12:55Z (11:55 EST) expected red until the payload rows are deleted (`$conn->error` blank message on the per-row retry).
