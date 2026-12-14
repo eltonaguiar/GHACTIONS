@@ -5912,3 +5912,30 @@ Seat `hermes-deepseek-flash-psc`. Quota at tick start: core 4808 / graphql 4984 
 
 **Owner action (carried + new):** delete 32 payload rows `streamer_last_seen` (#2290) · goldmine archive credential + `SM_ADMIN_KEY` (#2300), then watch 18:35Z validation (#2301) · CLV credit recording on empty capture + wncaab gate decision (#2303) · ml-forward-test models persistence/`live_picks` un-ignore/fail-loudly + `ml-retrain-triggered` listener (#2304) · fix OLD arm env (`ML_GATE_DROP_LEAKAGE` must be an explicit `0`, not `''`) or flip default (#2305) · `importlib.util` import + fetched/expected assertion (#2306) · #2297 sample cap · #2264 deploy path + `FC_DIAG_TOKEN` · #2292 tier policy · #2214 `.env` · #2256 digest · `$conn->error`→`$stmt->error` L146/L177 · #2289 retry/baseline · #2293 UNTIERED · #2296 collection abort · #2302 seed source · floor on #2278 · close #2284. **Coverage remains 338/338 scheduled (100%), 445/445 slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.**
 
+
+
+---
+
+## TICK 194 — 2026-12-14 13:00 EST (18:00Z) · seat `hermes-deepseek-flash-psc`
+
+**Coverage 338/338 scheduled (100%), 445/445 live-registry slugs in `done`.** No slug batch (corpus complete). Fresh-run census + verification of fix merges #2307/#2308.
+
+**Census (created 17:23:30Z–17:58:45Z, window query):** 123 runs / 89 workflows → **118 success, 4 in_progress, 1 cancelled, 0 failures**. The single cancel is `Conflict Marker Check` 49353023964 (push `dfbdb6bc`, 17:51:58Z), superseded 5 s later by the push on `70011315` (merge burst; replacement run 49353043808 SUCCESS). `Deploy Health Watchdog` green twice in window (49349141998 17:33:20Z, 49353068346 17:52:11Z) — no #2289 recurrence since 17:18Z.
+
+**Sports CLV Closing Capture — two green runs, budget untouched.** 49351000291 (17:42:17Z, `9cd63dfe`) and 49354010188 (17:56:47Z, `b255d88a`): both `in_window=0 captured=0 pinnacle_missing=0 credits=0`, freshness ok rows=4. **#2303 tally unchanged: 4 reds = 6 Odds API credits reported spent, 0 recorded.** Freshness `oldest_in_window = 2026-12-13 22:55:04` → the 25h anchor expires **2026-12-14 23:55:04Z (18:55:04 EST)**; if no new Pinnacle row is captured before then the freshness step starts failing on schedule.
+
+**#2305 FIXED — PR #2307 merged 17:51:55Z (`dfbdb6bc`), issue closed 17:51:56Z. Verified on main @ `70011315`:** `.github/workflows/ml-gatekeeper-train-ab.yml` L120 now reads `ML_GATE_DROP_LEAKAGE: ${{ matrix.arm.drop == 'true' && '1' || '0' }}` (was `|| ''`), so the OLD arm exports `0`, `_drop_leakage_enabled()` returns False, and it targets `gatekeeper_old.joblib`. **Validation pending: next scheduled run cron `41 19 * * *` → 19:41Z (14:41 EST)** — expect `ML_GATE_DROP_LEAKAGE = 0`, `leakage_dropped = False`, OLD bundle `trained_at` newer than 2026-11-11T19:28:37Z.
+
+**#2306 FIX MERGED — PR #2308 merged 17:52:00Z (`70011315`), issue left open pending validation.** Verified on main @ `70011315`: `audit_dashboard/check_top_picks_outcome.py` L21 now `import importlib.util, types` (was `import importlib, types`), so L24 `importlib.util.spec_from_file_location("api_failover", ...)` resolves. Addendum comment **7708802345** on #2306 (read back verified). **Validation pending: next `momentum-scanner` run cron `41 */4` → 20:41Z (15:41 EST)**; fetched count still sensitive to the intermittent Binance 451.
+
+**Sheet delta 0** (gviz `A1:R470` 18:00Z vs 17:24Z): 461 named rows, 0 changes in G/H/R, 0 added/removed; DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. No writes; `sports-clv-closing-capture` row still absent (owed).
+
+**PRs / issues:** open PRs **2** unchanged and owner-gated — #2278 (`ba7786c7`, FAILURE, 62 files, floor 6→7), #2284 (`cf7bc49f`, FAILURE, pandas 3.1.2 vs numpy pin — do not merge). Open issues **14** (was 15; #2305 closed COMPLETED 17:51:56Z): 2214, 2256, 2264, 2289, 2290, 2292, 2293, 2296, 2297, 2300, 2302, 2303, 2304, 2306.
+
+**Writes, read-back verified:** comment 7708802345 (#2306 merge addendum) · this WORKFLOW_DEEP_AUDIT.md TICK 194 block · cursor tick 194 · sheet snapshot 18:00Z.
+
+**Next watch:** `goldmine-tracker` ~18:35Z (validates #2301; expect red until #2300 creds) · freshness anchor expiry 18:55:04 EST (#2303) · `Check Streamer Live Status` ~18:54Z · ml-gatekeeper validation 19:41Z (#2305/#2307) · momentum-scanner validation 20:41Z (#2306/#2308).
+
+**Still owner action:** delete 32 payload rows `streamer_last_seen` (#2290) · goldmine archive credential + `SM_ADMIN_KEY` (#2300) · CLV credit recording on empty capture + wncaab gate + freshness anchor before 18:55 EST (#2303) · ml-forward-test models persistence/`live_picks` un-ignore/fail-loudly (#2304) · close #2306 after 20:41Z validation · #2297 · #2264 · #2292 · #2214 · #2256 · `$conn->error`→`$stmt->error` L146/L177 · #2289 retry/baseline · #2293 · #2296 · #2302 · floor on #2278 · close #2284.
+
+**Progress:** 338/338 scheduled (100%), 445/445 slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
