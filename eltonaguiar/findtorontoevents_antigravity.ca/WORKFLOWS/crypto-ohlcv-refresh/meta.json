@@ -1,81 +1,84 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 7.5,
-  "failure_pct": 0.0,
-  "minutes": 360.0,
-  "runs": 48,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/crypto-ohlcv-refresh/logs/",
-   "run_id": 48159283904
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 7.5,
+    "failure_pct": 0.0,
+    "minutes": 360.0,
+    "runs": 48,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/crypto-ohlcv-refresh/jobs_48159283904.json",
-   "run_id": 48159283904
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/crypto-ohlcv-refresh/logs/",
+      "run_id": 48159283904
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/crypto-ohlcv-refresh/jobs_48159283904.json",
+      "run_id": 48159283904
+    },
+    "workflow_yml": {
+      "bytes": 3611,
+      "captured_at": "2026-12-09T16:06:11Z",
+      "git_blob_sha": "592a110f54842cfaa2de50d0eae2983c922ad9fa",
+      "sha256": "3b3cfd65315332b39d38b014da827cea036b3fc527fc5f10e0759db5bb666e10",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "3b3cfd65315332b39d38b014da827cea036b3fc527fc5f10e0759db5bb666e10",
-   "bytes": 3611,
-   "git_blob_sha": "592a110f54842cfaa2de50d0eae2983c922ad9fa",
-   "captured_at": "2026-12-09T16:06:11Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "crypto-ohlcv-refresh.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48787219519,
-  "conclusion": "success",
-  "at": "2026-12-11T13:06:31Z",
-  "branch": "main"
- },
- "path": ".github/workflows/crypto-ohlcv-refresh.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 7,
- "slug": "crypto-ohlcv-refresh",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 9,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 8.47,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 48 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 48,
-  "failure_rate": 0.0,
-  "avg_minutes": 7.5,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 6,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "file": "crypto-ohlcv-refresh.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-14T01:19:30Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 49189658239
+  },
+  "last_reviewed_utc": "2026-12-14T04:01:00Z",
+  "last_verified_run_id": 49189658239,
+  "metrics_measured": {
+    "avg_minutes": 8.47,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 9,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 6,
+    "writes": []
+  },
+  "path": ".github/workflows/crypto-ohlcv-refresh.yml",
+  "priority": {
+    "avg_minutes": 7.5,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 48 < 192 (p75 of source)",
+    "runs": 48,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-14",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 7,
+  "slug": "crypto-ohlcv-refresh",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "Run 49189658239 (schedule, attempt 1, created 2026-12-14T01:08:21Z): refreshed 150 top symbols; Binance returned HTTP 451 on all four mirrors so the KuCoin failover did the work. 183 symbol fetches succeeded, 38 failed, and 720 rows were upserted. The workflow's own 8h staleness gate then passed, so the bars actually advanced - the 38 failures are mirror geo-blocks, not data loss.",
+  "workflow_state": "active"
 }

@@ -1,99 +1,102 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 8.0,
-  "failure_pct": 0.0,
-  "minutes": 398.0,
-  "runs": 50,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/crypto-test-portfolios/logs/",
-   "run_id": 48154520522
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 8.0,
+    "failure_pct": 0.0,
+    "minutes": 398.0,
+    "runs": 50,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/crypto-test-portfolios/jobs_48154520522.json",
-   "run_id": 48154520522
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/crypto-test-portfolios/logs/",
+      "run_id": 48154520522
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/crypto-test-portfolios/jobs_48154520522.json",
+      "run_id": 48154520522
+    },
+    "workflow_yml": {
+      "bytes": 2352,
+      "captured_at": "2026-12-09T16:06:11Z",
+      "git_blob_sha": "fe651b5f01fbbe5dea99f88c2f67eb7dd939ab76",
+      "sha256": "154e12b03379251916b66ef50ac493a916e8b6057b1b7e9e1f5387d8c229ba45",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "154e12b03379251916b66ef50ac493a916e8b6057b1b7e9e1f5387d8c229ba45",
-   "bytes": 2352,
-   "git_blob_sha": "fe651b5f01fbbe5dea99f88c2f67eb7dd939ab76",
-   "captured_at": "2026-12-09T16:06:11Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "crypto-test-portfolios.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48784401047,
-  "conclusion": "success",
-  "at": "2026-12-11T12:46:42Z",
-  "branch": "main"
- },
- "path": ".github/workflows/crypto-test-portfolios.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 2,
- "slug": "crypto-test-portfolios",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 9,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 8.24,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 50 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 50,
-  "failure_rate": 0.0,
-  "avg_minutes": 8.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "alpha_engine/data/crypto_portfolio_results.json",
-   "alpha_engine/data/crypto_portfolio_state.json"
+  "file": "crypto-test-portfolios.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-14T01:05:09Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 49188407309
+  },
+  "last_reviewed_utc": "2026-12-14T04:01:00Z",
+  "last_verified_run_id": 49188407309,
+  "metrics_measured": {
+    "avg_minutes": 8.24,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 9,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "missing_on_main": [],
+    "non_writer_readers": 2,
+    "per_path": {
+      "alpha_engine/data/crypto_portfolio_results.json": {
+        "non_writer_readers": 1,
+        "sample": [
+          "alpha_engine/crypto_test_portfolios.py"
+        ]
+      },
+      "alpha_engine/data/crypto_portfolio_state.json": {
+        "non_writer_readers": 1,
+        "sample": [
+          "alpha_engine/crypto_test_portfolios.py"
+        ]
+      }
+    },
+    "runs_per_day": 6,
+    "writes": [
+      "alpha_engine/data/crypto_portfolio_results.json",
+      "alpha_engine/data/crypto_portfolio_state.json"
+    ]
+  },
+  "path": ".github/workflows/crypto-test-portfolios.yml",
+  "priority": {
+    "avg_minutes": 8.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 50 < 192 (p75 of source)",
+    "runs": 50,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-14",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 2,
+  "slug": "crypto-test-portfolios",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 2,
-  "per_path": {
-   "alpha_engine/data/crypto_portfolio_results.json": {
-    "non_writer_readers": 1,
-    "sample": [
-     "alpha_engine/crypto_test_portfolios.py"
-    ]
-   },
-   "alpha_engine/data/crypto_portfolio_state.json": {
-    "non_writer_readers": 1,
-    "sample": [
-     "alpha_engine/crypto_test_portfolios.py"
-    ]
-   }
-  },
-  "runs_per_day": 6,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "verdict": "SILENT_FAILURE",
+  "verdict_note": "Run 49188407309 (schedule, attempt 1, created 2026-12-14T00:57:21Z) exits 0 and pushes an 'Auto-update crypto test portfolios' commit after all three market-data fetches returned nothing: prices 0, klines 0, 7d returns 0. alpha_engine/crypto_test_portfolios.py's _http_get() (lines 96-107) swallows every exception and returns None; fetch_crypto_prices/fetch_klines turn that into {} / [] and main() prints the counts and carries on to update + commit with no minimum-count check. The Binance 451 geo-block visible in the sibling cross-aggregator run on the same runner image is the likely cause, so this is a blocked feed, not an empty market.",
+  "workflow_state": "active"
 }

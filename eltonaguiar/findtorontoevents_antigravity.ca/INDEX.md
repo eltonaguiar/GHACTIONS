@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 464 workflows | 9 shards
 
-Verdicts: BY_DESIGN=60, COST_DEFECT=1, GREEN_VERIFIED=387, RED=5, SILENT_FAILURE=11
+Verdicts: BY_DESIGN=60, COST_DEFECT=1, GREEN_VERIFIED=386, RED=5, SILENT_FAILURE=12
 
-Final states: ACTIVE_WORK=73, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=352 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=74, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=351 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=225, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -28,6 +28,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 48781652909 | ACTIVE_WORK | 48712238165 | - |
 | SILENT_FAILURE | Q4 | schedule | `autonomous_trading` | 6 | 165 | 0 | 49189174737 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `check-streamer-status` | 2 | 320 | 0 | 49201740953 | ACTIVE_WORK | - | - |
+| SILENT_FAILURE | Q4 | schedule | `crypto-test-portfolios` | 2 | 398 | 0 | 49188407309 | ACTIVE_WORK | 49188407309 | - |
 | SILENT_FAILURE | Q? | schedule | `deals-refresh` | 5 | 2 | 0 | 47844994805 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `live_spike_trading` | 3 | 1,459 | 0 | 48781898547 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `penny-stock-picks` | 7 | 43 | 0 | 48788075167 | ACTIVE_WORK | - | - |
@@ -115,22 +116,21 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `claude-gainer-tracker` | 4 | 155 | 0 | 48789768530 | STABLE | 48451036604 | - |
 | GREEN_VERIFIED | Q2 | schedule | `claudes-test-portfolios` | 4 | 875 | 0 | 48796114931 | ACTIVE_WORK | 49175004067 | - |
 | GREEN_VERIFIED | Q4 | schedule | `clean-ledger-v2-rebuild` | 0 | 102 | 0 | 49185122110 | STABLE | 49185122110 | - |
-| GREEN_VERIFIED | Q4 | schedule | `commodities-agent` | 0 | 30 | 0 | 48765177827 | STABLE | 48765177827 | - |
+| GREEN_VERIFIED | Q4 | schedule | `commodities-agent` | 0 | 30 | 0 | 48870026419 | STABLE | 48870026419 | - |
 | GREEN_VERIFIED | Q2 | schedule | `consensus-outcome-tracker` | 1 | 432 | 0 | 48794173985 | STABLE | 48794173985 | - |
 | GREEN_VERIFIED | Q2 | schedule | `contested-pick-checker` | 5 | 225 | 0 | 48793441538 | STABLE | 48793441538 | - |
 | GREEN_VERIFIED | Q4 | schedule | `continuous-improvement-monitor` | 4 | 222 | 0 | 48782201972 | ACTIVE_WORK | 49171399970 | - |
 | GREEN_VERIFIED | Q2 | schedule | `conviction-picks` | 2 | 211 | 0 | 48797012070 | STABLE | 48797012070 | - |
 | GREEN_VERIFIED | Q2 | schedule | `copy-trader-forward-test` | 6 | 1,384 | 0 | 49116502005 | STABLE | 49116502005 | - |
 | GREEN_VERIFIED | Q4 | schedule | `copytrader-tracker` | 6 | 131 | 0 | 49200854737 | STABLE | 49200854737 | - |
-| GREEN_VERIFIED | Q4 | schedule | `correlation-monitor` | 1 | 75 | 0 | 48786078742 | STABLE | 48786078742 | hermes-deepseek-flash |
-| GREEN_VERIFIED | Q2 | schedule | `cross-aggregator` | 2 | 1,344 | 0 | 48798879093 | STABLE | 48798879093 | - |
+| GREEN_VERIFIED | Q4 | schedule | `correlation-monitor` | 1 | 75 | 0 | 49189151564 | STABLE | 49189151564 | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q2 | schedule | `cross-aggregator` | 2 | 1,344 | 0 | 49207206934 | STABLE | 49207206934 | - |
 | GREEN_VERIFIED | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48728419020 | STABLE | 48728419020 | - |
 | GREEN_VERIFIED | Q2 | schedule | `crypto-ml-tracker` | 0 | 311 | 0 | 48796625039 | STABLE | 48609900426 | - |
-| GREEN_VERIFIED | Q4 | schedule | `crypto-ohlcv-refresh` | 7 | 360 | 0 | 48787219519 | STABLE | 48787219519 | - |
-| GREEN_VERIFIED | Q4 | schedule | `crypto-smart-picks` | 1 | 134 | 0 | 48786063098 | STABLE | 48786063098 | - |
-| GREEN_VERIFIED | Q4 | schedule | `crypto-test-portfolios` | 2 | 398 | 0 | 48784401047 | STABLE | 48784401047 | - |
-| GREEN_VERIFIED | Q4 | schedule | `crypto-winner-scan` | 3 | 33 | 0 | 48781618470 | STABLE | 48781618470 | hermes-deepseek-flash |
-| GREEN_VERIFIED | Q4 | schedule | `daily-feed-summary` | 3 | 96 | 0 | 48781331535 | STABLE | 48781331535 | - |
+| GREEN_VERIFIED | Q4 | schedule | `crypto-ohlcv-refresh` | 7 | 360 | 0 | 49189658239 | STABLE | 49189658239 | - |
+| GREEN_VERIFIED | Q4 | schedule | `crypto-smart-picks` | 1 | 134 | 0 | 49200975399 | STABLE | 49200975399 | - |
+| GREEN_VERIFIED | Q4 | schedule | `crypto-winner-scan` | 3 | 33 | 0 | 49186699231 | STABLE | 49186699231 | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q4 | schedule | `daily-feed-summary` | 3 | 96 | 0 | 49197840469 | STABLE | 49197840469 | - |
 | GREEN_VERIFIED | Q4 | schedule | `daily-miracle-scan` | 4 | 6 | 0 | 48336173301 | STABLE | 48336173301 | - |
 | GREEN_VERIFIED | Q4 | schedule | `daily-picks-snapshot` | 0 | 7 | 0 | 48342512073 | STABLE | 48342512073 | - |
 | GREEN_VERIFIED | Q4 | schedule | `daily-prices-yf-refresh` | 3 | 13 | 0 | 48746955642 | STABLE | 48746955642 | - |

@@ -1,83 +1,84 @@
 {
- "category": "scheduled",
- "claimed_by": "hermes-deepseek-flash",
- "cost": {
-  "avg_minutes_per_run": 1.0,
-  "failure_pct": 0.0,
-  "minutes": 33.0,
-  "runs": 33,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 2,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/crypto-winner-scan/logs/",
-   "run_id": 48128251178
+  "category": "scheduled",
+  "claimed_by": "hermes-deepseek-flash",
+  "cost": {
+    "avg_minutes_per_run": 1.0,
+    "failure_pct": 0.0,
+    "minutes": 33.0,
+    "runs": 33,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/crypto-winner-scan/jobs_48128251178.json",
-   "run_id": 48128251178
+  "crons": 2,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/crypto-winner-scan/logs/",
+      "run_id": 48128251178
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/crypto-winner-scan/jobs_48128251178.json",
+      "run_id": 48128251178
+    },
+    "workflow_yml": {
+      "bytes": 4706,
+      "captured_at": "2026-12-10T12:31:17Z",
+      "git_blob_sha": "213ee55aa8188ba0b1acd6da1c333a3002c758d1",
+      "sha256": "18d528bf0d325c164d91f0399cdf0569d4e705e1260cf5a79587516b30af1327",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "18d528bf0d325c164d91f0399cdf0569d4e705e1260cf5a79587516b30af1327",
-   "bytes": 4706,
-   "git_blob_sha": "213ee55aa8188ba0b1acd6da1c333a3002c758d1",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "crypto-winner-scan.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48781618470,
-  "conclusion": "success",
-  "at": "2026-12-11T12:21:50Z",
-  "branch": "main"
- },
- "last_reviewed_utc": "2026-12-09T12:50:00Z",
- "path": ".github/workflows/crypto-winner-scan.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 3,
- "slug": "crypto-winner-scan",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "correction only: the */15 cron is commented out in workflow.yml; live crons are 2 */6 * * * and 2 3 * * 0. Runs at 06:26/12:22/18:17 match. My earlier '16x overdue' was a metric error, not a workflow defect.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 6,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.29,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 33 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 33,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 5,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "file": "crypto-winner-scan.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-14T00:41:49Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 49186699231
+  },
+  "last_reviewed_utc": "2026-12-14T04:01:00Z",
+  "last_verified_run_id": 49186699231,
+  "metrics_measured": {
+    "avg_minutes": 0.29,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 6,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 5,
+    "writes": []
+  },
+  "path": ".github/workflows/crypto-winner-scan.yml",
+  "priority": {
+    "avg_minutes": 1.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 33 < 192 (p75 of source)",
+    "runs": 33,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-14",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 3,
+  "slug": "crypto-winner-scan",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "Run 49186699231 (schedule, attempt 1, created 2026-12-14T00:41:38Z): scanned 109 Crypto.com pairs, deep-analysed 11 candidates, found 0 winners, and the stats endpoint returned 611 tracked signals (win rate 40.1%). The endpoint was reachable and returned real aggregates; a zero-winner scan is an honest market outcome.",
+  "workflow_state": "active"
 }

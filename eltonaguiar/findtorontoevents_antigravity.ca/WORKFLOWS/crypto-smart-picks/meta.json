@@ -1,100 +1,103 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.4,
-  "failure_pct": 0.0,
-  "minutes": 134.0,
-  "runs": 97,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/crypto-smart-picks/logs/",
-   "run_id": 48156965071
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.4,
+    "failure_pct": 0.0,
+    "minutes": 134.0,
+    "runs": 97,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/crypto-smart-picks/jobs_48156965071.json",
-   "run_id": 48156965071
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/crypto-smart-picks/logs/",
+      "run_id": 48156965071
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/crypto-smart-picks/jobs_48156965071.json",
+      "run_id": 48156965071
+    },
+    "workflow_yml": {
+      "bytes": 7440,
+      "captured_at": "2026-12-10T12:31:17Z",
+      "git_blob_sha": "b4ab31fe6a4f46cafcbe9bf9892b5055b5f15f70",
+      "sha256": "020c001e84f39103060a091d239da0f6740c9b231cb4d3585a069af58342e1ea",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "020c001e84f39103060a091d239da0f6740c9b231cb4d3585a069af58342e1ea",
-   "bytes": 7440,
-   "git_blob_sha": "b4ab31fe6a4f46cafcbe9bf9892b5055b5f15f70",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "crypto-smart-picks.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48786063098,
-  "conclusion": "success",
-  "at": "2026-12-11T12:53:19Z",
-  "branch": "main"
- },
- "path": ".github/workflows/crypto-smart-picks.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 1,
- "slug": "crypto-smart-picks",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "re-read 48377389706 (2026-12-09T18:44Z, main, success): fetches top 500 coins, scans 12, emits 1 signal (LONG RENDERUSDT copy_hl_NMTD_25M conf 0.81), saves picks, commits 0c6ac5ab and pushes 7380dffee..1fd350480. hub-vintage-guard OK. No ::error, no masked step. Caveat: 500 fetched vs 12 scanned is unexplained in the log.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 14,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.75,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 97,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.4,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "alpha_engine/data/crypto_portfolio_backtest.json",
-   "alpha_engine/data/crypto_smart_picks.json"
+  "file": "crypto-smart-picks.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-14T02:50:45Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 49200975399
+  },
+  "last_reviewed_utc": "2026-12-14T04:01:00Z",
+  "last_verified_run_id": 49200975399,
+  "metrics_measured": {
+    "avg_minutes": 1.75,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 14,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "missing_on_main": [],
+    "non_writer_readers": 3,
+    "per_path": {
+      "alpha_engine/data/crypto_portfolio_backtest.json": {
+        "non_writer_readers": 2,
+        "sample": [
+          "alpha_engine/crypto_portfolio_backtest.py",
+          "alpha_engine/crypto_smart_picks.py"
+        ]
+      },
+      "alpha_engine/data/crypto_smart_picks.json": {
+        "non_writer_readers": 1,
+        "sample": [
+          "alpha_engine/crypto_smart_picks.py"
+        ]
+      }
+    },
+    "runs_per_day": 12,
+    "writes": [
+      "alpha_engine/data/crypto_portfolio_backtest.json",
+      "alpha_engine/data/crypto_smart_picks.json"
+    ]
+  },
+  "path": ".github/workflows/crypto-smart-picks.yml",
+  "priority": {
+    "avg_minutes": 1.4,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
+    "runs": 97,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-14",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 1,
+  "slug": "crypto-smart-picks",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 3,
-  "per_path": {
-   "alpha_engine/data/crypto_portfolio_backtest.json": {
-    "non_writer_readers": 2,
-    "sample": [
-     "alpha_engine/crypto_portfolio_backtest.py",
-     "alpha_engine/crypto_smart_picks.py"
-    ]
-   },
-   "alpha_engine/data/crypto_smart_picks.json": {
-    "non_writer_readers": 1,
-    "sample": [
-     "alpha_engine/crypto_smart_picks.py"
-    ]
-   }
-  },
-  "runs_per_day": 12,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "Run 49200975399 (schedule, attempt 1, created 2026-12-14T02:48:54Z): the liquidity gate received a fresh 988-symbol ADV snapshot, the scanner walked 12 symbols and wrote crypto_smart_picks.json, then committed and pushed on attempt 1. Zero signals is an honest no-setup outcome for this scan, not a swallowed error - the scanner reports counts it actually computed (portfolio_A..D_signals all 0 in the same block).",
+  "workflow_state": "active"
 }

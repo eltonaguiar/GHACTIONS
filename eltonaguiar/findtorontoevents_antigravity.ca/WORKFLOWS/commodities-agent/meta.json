@@ -1,94 +1,95 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 2.3,
-  "failure_pct": 0.0,
-  "minutes": 30.0,
-  "runs": 13,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 2,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/commodities-agent/logs/",
-   "run_id": 48155046669
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 2.3,
+    "failure_pct": 0.0,
+    "minutes": 30.0,
+    "runs": 13,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/commodities-agent/jobs_48155046669.json",
-   "run_id": 48155046669
+  "crons": 2,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/commodities-agent/logs/",
+      "run_id": 48155046669
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/commodities-agent/jobs_48155046669.json",
+      "run_id": 48155046669
+    },
+    "workflow_yml": {
+      "bytes": 9288,
+      "captured_at": "2026-12-10T12:31:17Z",
+      "git_blob_sha": "924d0cf103c57b6f43d3fab2cecd6fdd47618560",
+      "sha256": "2f20fa02e35932da424739c6e7410d471ae32059f451c63639d6e993d6e36f9f",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "2f20fa02e35932da424739c6e7410d471ae32059f451c63639d6e993d6e36f9f",
-   "bytes": 9288,
-   "git_blob_sha": "924d0cf103c57b6f43d3fab2cecd6fdd47618560",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "commodities-agent.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48765177827,
-  "conclusion": "success",
-  "at": "2026-12-11T10:37:49Z",
-  "branch": "main"
- },
- "last_reviewed_utc": "2026-12-09T12:50:00Z",
- "path": ".github/workflows/commodities-agent.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "reviewed_by": "opencode-gemini-4-neon",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 0,
- "slug": "commodities-agent",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "local log 1132 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: Commodities Scanner=success INDEX semantic note carried, not re-adjudicated: 'Quality picks: 0 every run'. Latest log fatal markers 0.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 6,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.05,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 13 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 13,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.3,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "writer_only",
-  "writes": [
-   "non_crypto_agent/data/commodities_picks.json"
-  ],
-  "missing_on_main": [
-   "alpha_engine/data/commodity_cot_contrarian_signals.json"
-  ],
-  "non_writer_readers": 0,
-  "per_path": {
-   "non_crypto_agent/data/commodities_picks.json": {
+  "file": "commodities-agent.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-11T20:35:50Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48870026419
+  },
+  "last_reviewed_utc": "2026-12-14T04:01:00Z",
+  "last_verified_run_id": 48870026419,
+  "metrics_measured": {
+    "avg_minutes": 2.05,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 6,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "writer_only",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "missing_on_main": [
+      "alpha_engine/data/commodity_cot_contrarian_signals.json"
+    ],
     "non_writer_readers": 0,
-    "sample": []
-   }
+    "per_path": {
+      "non_crypto_agent/data/commodities_picks.json": {
+        "non_writer_readers": 0,
+        "sample": []
+      }
+    },
+    "runs_per_day": 2,
+    "writes": [
+      "non_crypto_agent/data/commodities_picks.json"
+    ]
   },
-  "runs_per_day": 2,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "path": ".github/workflows/commodities-agent.yml",
+  "priority": {
+    "avg_minutes": 2.3,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 13 < 192 (p75 of source)",
+    "runs": 13,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-14",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 0,
+  "slug": "commodities-agent",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "Run 48870026419 (schedule, attempt 1, created 2026-12-11T20:33:20Z): the scanner loaded data, produced 5 raw picks, applied its confidence filter (0 quality picks), printed the DATA_FAIL/EMPTY-aware summary, and pushed commodities_picks.json (commit 48eff462, 1 file changed). No DATA_FAIL guard fired.",
+  "workflow_state": "active"
 }

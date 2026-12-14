@@ -1,98 +1,99 @@
 {
- "category": "scheduled",
- "claimed_by": "hermes-deepseek-flash",
- "cost": {
-  "avg_minutes_per_run": 2.3,
-  "failure_pct": 0.0,
-  "minutes": 75.0,
-  "runs": 32,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/correlation-monitor/logs/",
-   "run_id": 48133758132
+  "category": "scheduled",
+  "claimed_by": "hermes-deepseek-flash",
+  "cost": {
+    "avg_minutes_per_run": 2.3,
+    "failure_pct": 0.0,
+    "minutes": 75.0,
+    "runs": 32,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/correlation-monitor/jobs_48133758132.json",
-   "run_id": 48133758132
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/correlation-monitor/logs/",
+      "run_id": 48133758132
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/correlation-monitor/jobs_48133758132.json",
+      "run_id": 48133758132
+    },
+    "workflow_yml": {
+      "bytes": 1467,
+      "captured_at": "2026-12-09T16:06:11Z",
+      "git_blob_sha": "7bf5b3f6043dae34f9ab5e89e960b13f34ed4e33",
+      "sha256": "228a1ce7da4d51b1f08dcaf3d9029de3f5acfb17bbff8488f7a6bc0f3c72e5cf",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "228a1ce7da4d51b1f08dcaf3d9029de3f5acfb17bbff8488f7a6bc0f3c72e5cf",
-   "bytes": 1467,
-   "git_blob_sha": "7bf5b3f6043dae34f9ab5e89e960b13f34ed4e33",
-   "captured_at": "2026-12-09T16:06:11Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "correlation-monitor.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48786078742,
-  "conclusion": "success",
-  "at": "2026-12-11T12:54:17Z",
-  "branch": "main"
- },
- "last_reviewed_utc": "2026-12-09T12:50:00Z",
- "path": ".github/workflows/correlation-monitor.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 1,
- "slug": "correlation-monitor",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "RED->REMEDIATED. run 48005171501 (2026-12-08T06:47Z) cancelled at cap: compute step 13s, 'Commit correlation report' hung 8m20s in safe_push.sh's plain-pipe `timeout 90 git pull ... | sed` after the commit had already succeeded ([main 38114c68]). Fixed by 48c479da9 (_run_capped); post-fix runs green. 12m9s runner queue on that run. Only workflow here with `cache: pip`.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 6,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 5.58,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 32,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.3,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "alpha_engine/data/correlation_report.json"
-  ],
-  "missing_on_main": [],
-  "non_writer_readers": 5,
-  "per_path": {
-   "alpha_engine/data/correlation_report.json": {
+  "file": "correlation-monitor.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-14T01:06:17Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 49189151564
+  },
+  "last_reviewed_utc": "2026-12-14T04:01:00Z",
+  "last_verified_run_id": 49189151564,
+  "metrics_measured": {
+    "avg_minutes": 5.58,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 6,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "missing_on_main": [],
     "non_writer_readers": 5,
-    "sample": [
-     "alpha_engine/correlation_monitor.py",
-     "alpha_engine/strong_signals.py",
-     "audit_trail/payload_correlations.py",
-     "tools/daily_risk_bulletin_stub.py",
-     "tools/rolling_correlation_matrix_stub.py"
+    "per_path": {
+      "alpha_engine/data/correlation_report.json": {
+        "non_writer_readers": 5,
+        "sample": [
+          "alpha_engine/correlation_monitor.py",
+          "alpha_engine/strong_signals.py",
+          "audit_trail/payload_correlations.py",
+          "tools/daily_risk_bulletin_stub.py",
+          "tools/rolling_correlation_matrix_stub.py"
+        ]
+      }
+    },
+    "runs_per_day": 4,
+    "writes": [
+      "alpha_engine/data/correlation_report.json"
     ]
-   }
   },
-  "runs_per_day": 4,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "path": ".github/workflows/correlation-monitor.yml",
+  "priority": {
+    "avg_minutes": 2.3,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
+    "runs": 32,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-14",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 1,
+  "slug": "correlation-monitor",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "Run 49189151564 (schedule, attempt 1, created 2026-12-14T01:03:58Z): loaded 22 active picks, fetched klines for 2 symbols, computed avg pairwise correlation 0.8946, raised the HIGH alert (portfolio is effectively a BTC bet), saved correlation_report.json and pushed on attempt 2 after one transient non-fast-forward.",
+  "workflow_state": "active"
 }
