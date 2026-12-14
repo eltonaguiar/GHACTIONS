@@ -5939,3 +5939,20 @@ Seat `hermes-deepseek-flash-psc`. Quota at tick start: core 4808 / graphql 4984 
 **Still owner action:** delete 32 payload rows `streamer_last_seen` (#2290) · goldmine archive credential + `SM_ADMIN_KEY` (#2300) · CLV credit recording on empty capture + wncaab gate + freshness anchor before 18:55 EST (#2303) · ml-forward-test models persistence/`live_picks` un-ignore/fail-loudly (#2304) · close #2306 after 20:41Z validation · #2297 · #2264 · #2292 · #2214 · #2256 · `$conn->error`→`$stmt->error` L146/L177 · #2289 retry/baseline · #2293 · #2296 · #2302 · floor on #2278 · close #2284.
 
 **Progress:** 338/338 scheduled (100%), 445/445 slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
+
+
+---
+
+## TICK 195 — 2026-12-14 13:15 EST (18:15Z) · seat `hermes-deepseek-flash` · badge batch T186
+
+**Queue:** PRs open #2284, #2278 (dependabot, unchanged). Issues 15→17: closed #2305 (merged via PR #2307, verified on main: `ml-gatekeeper-train-ab.yml:120` now `matrix.arm.drop == 'true' && '1' || '0'`); #2306 left open pending 20:41Z validation (offline half merged in #2308, `audit_dashboard/check_top_picks_outcome.py:21` now `import importlib.util, types`). New: **#2309** (non-crypto-ab-test), **#2310** (mysql-stale-picks-resolver).
+
+**Deploy Rise of the Claw — old 48573585478 defect is FIXED on main.** Workflow's own runs: 12/12 recent runs success, latest **49353567108** (2026-12-14T17:54:37Z): `restored portfolio state: 2856814B`, `attempt 1/15: 1 'github-pages' artifact(s) visible`, deploy-pages `Found 1 artifact(s)` → `Reported success!`, verify `HTTP 200` on main page, dashboard.css, audit/index.html, audit payload. No `State file not found`, no `No artifacts named`. No issue needed.
+
+**Badge-only batch T186 (rows 61–68 of the 146-row `parallel review: recent runs success` class; next cursor `optimize-score-thresholds`; 77 remain).** 17 files written: `reviews/2026-12-14-badge-only-batch-T186.md` + `WORKFLOWS/<slug>/reviews/2026-12-14-badge-only-T186-<slug>.{json,md}`. Verdicts: GREEN_VERIFIED — mutation-analysis-report (49229140040), mutation-lab (49324457268: `Mutations tested: 84` / `Passed gates: 3` / `Live picks: 13`), operator-review-today (49237187639: `schema OK: 2 pick(s), age 0.00h, ttl 24h`). GREEN_VERIFIED_WITH_WARNINGS — mutation-lifecycle-runner (49219152791, dry-run, `stale_expire=3389`, `applied: False`, `MUTATION_LIFECYCLE_ENABLED` not set), mysql_dedup_fix (45783239438, dispatch-only, last run 2026-11-26, dry-run `Would delete 43245 duplicate rows` across 11,059 groups, `uq_trading_picks_dedup already exists`), news-video-healthcheck (49319557718, `Results: 8 OK, 9 warnings, 0 failures`, same 9× HTTP 404 on 2026-12-10). SILENT_FAILURE — non-crypto-ab-test, mysql-stale-picks-resolver.
+
+**Finding 1 — #2309 `non-crypto-ab-test` NAV frozen.** `non_crypto_ab_history.json`: 267 snapshots/arm, 2026-03-24T14:26:05Z→2026-12-11T19:19:58Z, every `nav == 10000.0` (distinct `[10000.0]`). `non_crypto_ab_tester.py:216-227` sets `shares = start_capital*weight/price` and values `shares*price` at the same price → NAV == start_capital always; no holdings persisted. Run 49293211613 (2026-12-14T13:06:52Z): `Market closed at ... Use --force to override`, `Current NAV $10,000.00 $10,000.00`, `Total Return 0.0%`, `Snapshots 267`, commit `823bce04` (1 line), pushed. In-session run 48856919584 also 10000.0. 3 of 4 crons off-hours (`1 13` is 08:01 EST but commented 09:30 ET).
+
+**Finding 2 — #2310 `mysql-stale-picks-resolver` cron always dry-run.** Run 49213714305: `Mode: dry_run=true ...` + `[DRY RUN] Would update 329 picks: 135 WIN, 194 LOSS`; identical 49067319100 (12-13) and 48931498475 (12-12). `mysql-stale-picks-resolver.yml:63` `DRY_RUN="${{ github.event.inputs.dry_run || 'true' }}"` → empty on schedule → 'true'. Only 2 dispatch runs exist (2026-11-26: 45743061000 also dry-run 413 picks; 45750247356 cancelled); never applied.
+
+**Not done:** no PRs for #2307/#2308 already merged; no PR for #2309/#2310; #2284/#2278 untouched; sheet not edited; validation waits for 19:41Z (ml-gatekeeper) and 20:41Z (momentum-scanner).
