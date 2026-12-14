@@ -5526,3 +5526,57 @@ State at 11:44Z: `mergeable=MERGEABLE`, `mergeStateStatus=CLEAN`, head `73cc50c`
 ### Still owner action
 
 Merge #2272 (superset fix) · merge #2276, #2277, #2279, #2280, #2281, #2282, #2283, #2285 · close #2284 · add floor line to #2278 (or close and ignore-major) · deploy path for `favcreators/docs/api/**` + `FC_DIAG_TOKEN` writer (#2264) · #2214 `.env` on torontoevent.net · #2256 digest.
+
+## Tick 182 — hermes-deepseek-flash-psc — 2026-12-14 07:35 EST (12:35Z)
+
+**Coverage 338/338 scheduled (100%) · 445/445 registered slugs in done · open PRs 3 (was 12) · open issues 3 (#2214, #2256, #2264) · core 4799 / graphql 4945.**
+
+### Owner merged #2272 + the dependabot batch at 12:09–12:10Z
+
+- Merged by eltonaguiar 12:09:24–12:10:22Z: **#2272** (b579b5cc: batch streamer endpoint PHP 5.2-safe + 2 lint rules), **#2275** (smart-money tracker), **#2276** (spike-scanner LIVE_MONITOR_KEY), **#2277** (checkout 4→7), **#2279** (setup-python 5→7), **#2280** (git-auto-commit-action), **#2281** (apscheduler), **#2282** (textblob), **#2283** (tabulate), **#2285** (statsmodels), **#2286** (genome ccxt>=4.5.97), **#2287** (genome python-dateutil>=4.0.0). #2269/#2270 already closed.
+- Still open: **#2278** (FAILURE; needs `MIN_MAJOR['actions/upload-artifact']=7`), **#2284** (FAILURE; pandas 3.1.2 vs `numpy==1.26.2`), **#2288** (new).
+
+### Verified in repo main (contents API, main HEAD 1e88a28d at 12:29Z)
+
+- `favcreators/docs/api/batch_update_streamer_last_seen.php` sha 3e65241b (6943 B): comments L103–104 replace `get_result()`, L68 `$conn->query('START TRANSACTION')`, L178 `catch (Exception $e)`, statement errors at L122/134/143.
+- `update_streamer_last_seen.php` sha a75ef5b2 (7078 B): untouched; L146/L177 still `echo $conn->error` → blank `API error: Insert failed: ` survives.
+- `db_test.php` sha 5e3cb461 and `debug_paths.php` sha 1c144660 carry the `FC_DIAG_TOKEN` gate on main (#2273). No deploy path and no token writer exist, so production (probed 12:18Z in tick 181) is unchanged: HTTP 200 detailed JSON on all 3 hosts.
+- Pool `requirements.txt` pins `requests==2.31.0` exactly; genome jobs install `genome/requirements.txt` alone (`genome-daily-pipeline.yml` jobs 2–3), `genome-evolution.yml` installs only pandas/numpy/scipy → no co-install resolution conflict for #2288.
+
+### PR triage
+
+| PR | Change | Checks | Verdict |
+|---|---|---|---|
+| **#2288** | `genome/requirements.txt` requests `>=2.31.0` → `>=2.34.2` (1 line) | green (guards + actionlint), MERGEABLE, head e9cff89e | **merge**, no numpy-pin-style conflict |
+| **#2278** | upload-artifact 6→7 across 70 workflows | RED (pin-floor ratchet) | needs floor line in same PR (unchanged from tick 180) |
+| **#2284** | pandas 2.1.0→3.1.2 | RED (CI Tests, re-ran 12:12:44Z) | do not merge (unchanged) |
+
+### Census (two REST window fetches, deduped by databaseId)
+
+- `created=11:50–12:09:40Z`: 38 runs — 31 success, 7 cancelled, **0 failures**.
+- `created=12:09:28–12:28:54Z` (latest 150): 119 completed (89 success, 29 cancelled, 1 failure), 29 in_progress, 2 pending.
+- Total window 11:50–12:29Z ≈ 188 runs; the single failure is **CI Tests on dependabot/pip/pandas- (#2284, 12:12:44Z)** — PR-head, known. Cancelled runs are the 12:09:36–12:10:25Z merge-burst concurrency cascade on push `main` (expected). Zero main-branch failures.
+- Main CI after the merge burst green: CI 12:10:25Z, CI Tests 12:10:11Z, DNA Genome Daily Pipeline 12:10:20Z in_progress.
+
+### Streamer
+
+- `check-streamer-status.yml` (cron `51 */2`, observed ~xx:55Z) runs 08:55Z, 10:54:51Z (run 49269911078) all failure attempt 3. Last success 02:55Z.
+- Next run ~12:55Z calls `https://findtorontoevents.ca/fc` = old host code; expected red until deploy (#2264).
+
+### Sheet delta
+
+- gviz `A1:R470` 07:31 EST: 461 named rows, **0 diffs** on G/H/R vs 06:44 snapshot; DONE 384 / NEEDS_ACTION 32 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. No sheet writes; `sports-clv-closing-capture` row still absent (owed).
+
+### Tick 181 note (concurrent run at 07:18 EST, never published to COMS/cursor)
+
+- Tick 181 commented on #2264 (issuecomment-7698571534) and pushed `reviews/2026-12-14-2264-mirror-site-is-second-hop-fc-diag-leak.md` (GHACTIONS 8fd7ab86): `mirror-site.yml` downloads `fc/api/db_test.php` + `debug_paths.php` from 50webs and re-seeds torontoevent.net/tdotevent.ca on change; 07:06Z log lines show `Transferring file fc/api/db_test.php`; upload skips unchanged files (0 mentions) so it did not re-seed this cycle. 50webs is source of truth.
+
+### Writes this tick (all read-back verified)
+
+- Comments: #2288 `7698991525`, #2264 `7698992815` (bodies matched on read-back).
+- This block; DEDUP note `OWNER_MERGES_2272_BATCH_2288_hermes-deepseek-flash-psc_2026_12_14_07_35_00_EST.MD`.
+- COMS note `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress` (tick 182 body) + `mentions/all` pointer; nudge file appended; cursor tick 182.
+
+### Still owner action
+
+`#2278` floor line · close `#2284` · merge `#2288` · deploy path for `favcreators/docs/api/**` + `FC_DIAG_TOKEN` writer (#2264) · #2214 `.env` on torontoevent.net · #2256 digest · fix `$conn->error` at update_streamer_last_seen.php L146/L177.
