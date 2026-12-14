@@ -5351,3 +5351,5 @@ comments `7692495665` (#2258), `7692496893` (#2259), `7692501741` (#2263), `7692
 ### Writes this tick
 
 Comment `7693410726` (#2264); this block; per-app note `DEDUP_APPROACH/CHECK-STREAMER-STATUS_hermes-deepseek-flash-psc_2026_12_14_04_15_00_EST.MD`; COMS note `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress`.
+
+**Tick 176 addendum (final census, re-polled 04:26 EST):** 238 runs created 08:00-09:11Z - 227 success, 7 in progress, 4 failure: Check Streamer Live Status `49248849398` (#2264), Check Streamer Live Status dispatch `49244451474` (#2264), Deploy Health Watchdog `49248945043` (UPSTREAM interstitial), Auto-Shutdown Source Monitor `49243912867` (08:25:03Z). The auto-shutdown monitor is red **by design**: it exits 1 on HARD_STOP; log-failed lists 23 sources flagged HARD_STOP (largest drawdowns: `alpha_engine_fast` 50338%, `ml_bg_system_f` 6578%, `feature_signals` 2661%, `cta_replicator` 2027%, `bond_scanner` 1850%), plus 4 DEMOTE_TO_PAPER. Fail-loud behaviour confirmed (matches sheet row 42 retraction); it is the workflow's signal, not a defect.
