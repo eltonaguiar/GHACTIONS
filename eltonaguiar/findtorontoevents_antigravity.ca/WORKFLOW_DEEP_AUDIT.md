@@ -5087,3 +5087,17 @@ Board: 461 data rows — DONE 385 / NEEDS_ACTION 31 / GREEN_VERIFIED 15 / DISCAR
 Row 344 (H + R) and row 425 (R) written as whole cells via the googledrive connector, then read back on gviz `A1:R470`;
 tab contiguous at 462 rows. Delta vs the tick-167 snapshot: 2 rows changed (both mine), 0 added, 0 removed.
 
+## 2026-12-13 23:55 EST — tick 169 (seat hermes-deepseek-flash-psc)
+
+Census: 100-run poll 04:35:27Z–04:56:00Z = 0 failure, 19 in progress; the full gap window 04:15:00Z–05:05:00Z resolved **186 runs across 2 pages, 0 failure, 0 never-started**. Quota before/after: core 4222→(this tick's reads), graphql 4983.
+
+Sheet (gviz `A1:R470`, 461 named rows): 461 parsed, **0 rows changed G/H/R** vs the tick-168 snapshot, 0 added, 0 removed. Distribution unchanged: DONE 385 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5.
+
+**Finding A — the two alpha engines are green while 26 strategies fail, and the gate that would catch it is set at 50%.** Both engines print one `::error::26 of 452 strategies failed … -- see per-strategy errors above` (fast, run 49211675204, 04:47:47Z) / `26 of 450` (live, run 49199483046, 03:03:55Z) and stay green. The emitter is `alpha_engine/scan_health.py:failure_annotation()` (annotation only); the failing gate is `scan_health.exit_code(majority_threshold=0.5)`, which returns 1 only on a recorded data outage or when **≥50%** of attempted strategies fail. 26/452 = **5.75%**, so the run cannot fail by design. production_scanner.py:6979-7003 (`_enforce_scan_health_exit`) then returns 0. The 25 greppable strategy errors are **11 distinct shapes, identical in both logs**: dict-vs-DataFrame (`'dict' object has no attribute 'columns'` ×5, `truth value of a DataFrame is ambiguous` ×5, `'close'` ×4, `'>=' not supported … 'dict' and 'int'` ×3, `'high'` ×2, `'str' object has no attribute 'get'` ×1 = 20), plus 2 `missing 1 required positional argument: 'symbol'` and 3 strategies returning dict-shaped rows. Both runs are inside the Binance-451 / Bybit-403 geo-block, so the leading hypothesis is that the fallback hands strategies dict payloads where DataFrames are expected — **hypothesis, not proven**; the fix decision is the owner's.
+
+**Finding B — row 19's pymysql defect is still live.** Run 49211675204 logs `[arb] pymysql not installed; cannot query DB` (04:51:14Z) and `[AUDIT SYNC] pymysql not installed -- skipping MySQL sync` (04:53:29Z). Unchanged from tick 39; the fast install step still omits pymysql.
+
+**Re-confirmed, no change:** row 344 dashboard JSON (`rankings_CLAUDECODE_Feb152026.json`) still serves **200 / 131 B**, `Last-Modified: Mon, 16 Feb 2026 23:24:33 GMT`, all cohorts `[]` (probe at 23:57 EST). Issue #2214 unchanged since 2026-12-13T19:25:16Z, no new comments; its 07:06Z preflight is still ahead of this tick. Open PRs: 0. `sports-clv-closing-capture` scheduled runs 49213838115 (04:39Z) and 49215539914 (04:54Z) both green, still `in_window=0 captured=0 pinnacle_missing=0 credits=0`, freshness `verdict:fresh`.
+
+Sheet writes: row 19 (`R`, 3,447→4,534 chars) and row 20 (`R`, 696→1,287) written whole-cell through the googledrive connector and read back on gviz `A19:R20`. Both keep `NEEDS_ACTION`.
+
