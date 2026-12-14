@@ -6,7 +6,7 @@
 - **Author:** eltonaguiar (owner). Reviewed 2026-12-14T08:28Z.
 
 ## Verdict
-~~APPROVE~~ **SUPERSEDED 2026-12-14 03:45 EST — REJECT.** This APPROVE read green CI
+~~APPROVE~~ **SUPERSEDED 2026-12-14 03:28 EST — REJECT.** This APPROVE read green CI
 (`guard`, `lint`, php52 lint, conflict-marker, Gitleaks) and stopped there; green CI cannot see this
 class. `?:` is PHP **5.3+**, and `favcreators/docs` deploys as `findtorontoevents.ca/fc` on 50webs
 **PHP 5.2.17** — a parse error, so the endpoint stops emitting JSON entirely. Corrective review with
