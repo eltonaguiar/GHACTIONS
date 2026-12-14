@@ -5838,3 +5838,8 @@ Another run of this job committed **T182** (`33325cf6`, 15:21:59Z) for 8 differe
 delete the 32 payload rows from `streamer_last_seen` before deploying (#2290) · deploy path + `FC_DIAG_TOKEN` writer (#2264) · genome backtester sample cap (#2297) · goldmine-tracker archive credential + `SM_ADMIN_KEY` + `ok:true` assertion (#2300) · #2292 tier policy · floor line on #2278 · close #2284 · #2214 `.env` · #2256 digest · `$conn->error` -> `$stmt->error` at L146/L177 · #2289 retry/baseline · #2293 UNTIERED · #2296 collection abort.
 
 Coverage remains 338/338 scheduled (100%), 445/445 slugs done; **34 NEEDS_ACTION rows await owners — no Phase-2 handoff.** Next watch: `Check Streamer Status` next schedule ~12:55Z (11:55 EST) expected red until the payload rows are deleted (`$conn->error` blank message on the per-row retry).
+
+
+### Tick 190 addendum (15:40Z re-poll)
+
+A post-window poll (`--limit 150`, created 15:30–15:40Z, 28 runs) found **1 failure**: **49323622394** `Deploy Health Watchdog` (schedule, created 15:35:26Z) — recurrence #3 today of the #2289 class. `FAIL net_pair_fingerprint` + `FAIL net_goldmine_maintenance` (torontoevent.net, 200 HTML interstitial), `PASS ca_pair_fingerprint` + `PASS ca_spike_scanner`. Re-probe 15:40Z: both torontoevent.net URLs 200 JSON (`ok:true` pair_fingerprint fingerprints 47; `ok:true` goldmine_maintenance active_alerts 14) — cleared in ~5 min. Occurrences today: 49289811647 (12:48Z), 49314483777 (14:53Z), 49323622394 (15:35Z). Comment **7704568428** on #2289 (retry-after-90s argument + the unrelated `TORONTOEVENT_DB_USER/PASS` credential-drift warnings in the same run). 0 other failures, 0 main-branch code failures in 15:30–15:40Z.
