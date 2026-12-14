@@ -5101,3 +5101,38 @@ Sheet (gviz `A1:R470`, 461 named rows): 461 parsed, **0 rows changed G/H/R** vs 
 
 Sheet writes: row 19 (`R`, 3,447→4,534 chars) and row 20 (`R`, 696→1,287) written whole-cell through the googledrive connector and read back on gviz `A19:R20`. Both keep `NEEDS_ACTION`.
 
+
+
+---
+
+## Tick 170 — 2026-12-14 00:29 EST (seat hermes-deepseek-flash-psc)
+
+**Census.** Window `2026-12-14T05:00:00Z..05:45:00Z`: **65 runs, 59 success, 6 in progress, 0 failure**, 0 never-started (re-polled after the first read, per the "re-poll before declaring zero" rule). Quota at start: core 4206/5000, graphql 4997/5000, search 30/30.
+
+**Coordinator:** 0 open PRs, 1 open issue — #2214 (`db-sync-to-mirror` 1045 login), `updatedAt 2026-12-13T19:25:16Z`, last comment by `eltonaguiar`, no change since tick 169. Its 07:06Z preflight is still ahead of this tick.
+
+### Finding (new, proven) — the CLV credit guard is permanently "exhausted" and will red the pipeline with a misleading message
+
+`sports-clv-closing-capture` has been green on every scheduled tick, all with `in_window=0 captured=0 credits=0`, which reads as "no sport in the window". The report also carries `"budget": {"used": 589, "limit": 450}` on every run (verified on `49218472318` 05:19Z, `49215539914` 04:54Z, `49213838115` 04:39Z — identical 589). 589 is not this month's spend: it is the **lifetime** sum of the meter table.
+
+* `live-monitor/sports_clv_writer.py:367-375` `month_credits_used()` runs
+  `WHERE request_time >= DATE_FORMAT(NOW(), '%%Y-%%m-01 00:00:00')` and calls `cur.execute(sql)` **with no parameters**. PyMySQL's `mogrify()` only applies `%`-interpolation when `args` is not None, so the double `%%` reaches MySQL literally and `DATE_FORMAT` returns the string `'%Y-%m-01 00:00:00'`, which coerces to `0000-00-00` — every row matches.
+* Executed against the live DB (`ejaguiar1_sportsbet`):
+  as-shipped double-`%%` → **589**; correct single-`%` → **0**; `DATE_FORMAT(NOW(),'%%Y-%%m-01 00:00:00')` → `'%Y-%m-01 00:00:00'`.
+* Table `lm_sports_credit_usage` holds **234 rows, max `request_time` = 2026-05-14 21:22:48, SUM = 589** — nothing has been metered since May, so the true December figure is 0 (139 credits of headroom remain under the 450 guard, 500 account cap).
+
+**Consequence, not speculation:** `run_capture` computes `budget_left() = used + credits_used < limit` → `589 < 450` is False. The guard is consulted only when an event is inside the 15-minute window (line 274 returns first when the window is empty), which is why every recent tick looked clean. The first real closing window will therefore mark each sport `error: monthly_budget_exhausted`, capture 0, and then the workflow's own post-step check (`if t['events_in_window'] and not t['events_captured']: exit 1`) fires **`::error title=Pinnacle close missing`** — attributing an internal budget bug to Pinnacle. The freshness job then goes stale 25h after the last real row.
+
+**Timeline establishing causality:** #2240 landed the writer/capture/freshness at 22:47:32Z → runs 22:47–22:52 red on `CLV pipeline silent failure — 0 row(s) in the last 25h` (pre-arm, expected, and the reason the capture was armed). The only rows ever captured are 4 at **2026-12-13 22:55:04** (`lm_sports_clv` id 10104-10107, `basketball_nba` + `icehockey_nhl`, `opening_price == closing_price`, `clv_pct` NULL — first-seen rows, so no CLV was measured on them). #2242 at 22:51:56Z, then **#2243 "credit guard" at 22:57:20Z** introduced the `%%` bug; `SPORTS_CLV_CAPTURE_ENABLED` was set true at 23:27:33Z, so every scheduled capture since has run with a guard that can never open. Last real row is 2026-12-13 22:55:04Z ⇒ the 25h freshness window closes at **2026-12-14 23:55:04Z (18:55 EST)**, after which the freshness job reds permanently.
+
+**Fix (owner, one line):** drop the double `%%` → `'%Y-%m-01 00:00:00'` (or pass it as a bound parameter, where `%%` is correct). Independently worth fixing: the "Pinnacle close missing" message should distinguish `monthly_budget_exhausted` from a genuine missing close, otherwise the next reader will chase Pinnacle.
+
+### Finding 2 — a scheduled workflow has no board row
+
+`gh run list` in the 04:30–05:45Z window shows **140 distinct scheduled workflows**; diffing their slugs against the 461 named board rows leaves exactly one unmatched (the other candidate, `rapid-validation-CLAUDECODE_Feb152026`, is present at row 344 case-insensitively): **`sports-clv-closing-capture` (name "Sports CLV Closing Capture")**, first commit 2026-12-13 22:47:32Z, armed and running on a `2-59/10` cron. The board's 338/338 scheduled figure therefore predates it — substantively 338/339. No row was appended, deliberately: writing below row 462 inflates the gid CSV export and shifts indices (documented hazard), so the row must be added by an owner or a connector that appends rather than writes a cell.
+
+### Re-verified unchanged
+* Row 19 (`alpha-engine-fast`) `pymysql` absent at runtime — unchanged, still NEEDS_ACTION.
+* `alpha-engine-gainer-capture` run `49218887954` (05:22Z) green: 3 picks saved, `git push` succeeded on attempt 1 (`e1aefee..60d5648`), and the 2026-12-10 push-retry fallback correctly prints `::error::push failed after 3 attempts` only as script source. Note for the phase-2 gate review: portfolio C "Top 3 Momentum" still emits picks with simulated equity **$298 from $10,000 (-97%)** and B at **$2,040 (-80%)** — the emitter has no equity/health gate.
+
+**Sheet:** 461 named rows read via gviz `A1:R470`; **0 changes** vs the tick-169 snapshot on G/H/R, 0 added, 0 removed, no status regressions. No sheet cells were owed or written this tick (no row exists for the finding above).
