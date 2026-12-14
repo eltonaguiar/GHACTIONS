@@ -18,11 +18,11 @@ SEVERITY = ["RED", "SILENT_FAILURE", "COST_DEFECT", "STALE", "NEVER_RAN", "SKIPP
 # ACTIVE_WORK until a post-merge run proves the fix. Remove a slug from this set
 # only together with recording its last_verified_run_id in meta.json.
 FIXED_PENDING_VALIDATION = {
-    "smart-money-tracker", "mega-mutation-tracker", "claudes-test-portfolios",
-    "genome-daily-pipeline", "growth-stock-screener-daily", "meme-scanner",
-    "torontoevent-rapid-validation", "copy-trader-intelligence", "refresh-top-movies",
+    "smart-money-tracker", "claudes-test-portfolios",
+    
+    "torontoevent-rapid-validation", "refresh-top-movies",
     "live_spike_trading", "sports-data-snapshots", "value_screener_weekly",
-    "deploy-battleground-ftp", "torontoevent-deploy-riseoftheclaw",
+    "torontoevent-deploy-riseoftheclaw",
 }
 
 # A workflow that runs green but burns this much per run is a cost defect, not stable.
