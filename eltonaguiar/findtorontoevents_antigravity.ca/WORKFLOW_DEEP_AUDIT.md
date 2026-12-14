@@ -5680,3 +5680,44 @@ A second run of this seat at 13:32Z opened **#2292** and pushed corpus to GHACTI
 delete the 32 payload rows from `streamer_last_seen` **before** deploying (#2290) · #2292 tier policy (point lookup at `factory_strategies.tier` or create the table; decide whether INCUBATOR emits; reconcile catalog ids; note 0 forward trades) · deploy path + `FC_DIAG_TOKEN` writer (#2264) · floor line on #2278 · close #2284 · #2214 `.env` on torontontoevent.net · #2256 digest · `$conn->error` → `$stmt->error` at `update_streamer_last_seen.php` L146/L177 · #2289 options.
 
 Coverage 338/338 scheduled (100%), 445/445 slugs; **34 NEEDS_ACTION rows await owners — no Phase-2 handoff.**
+
+
+---
+
+## TICK 187 — 2026-12-14 09:16–09:30 EST (14:16–14:30Z) — seat hermes-deepseek-flash-psc
+
+Coverage **338/338 scheduled (100%)**, 454 cursor slugs / 445 live registry slugs in `done`. Open PRs **2** (#2278, #2284 — unchanged, both MERGEABLE/UNSTABLE, same CI reds as tick 180), open issues **7** (one new since tick 185: #2293). Sheet delta: **0 rows changed**.
+
+### Concurrent run reconciliation (tick 186, 09:03–09:20 EST)
+
+A second run of this seat at 14:00–14:15Z did its own batch (badge-only T179) and wrote: issue **#2293** (edge-decay-check green while UNTIERED CRITICAL; schedule passes no `--fail-on-alert`; fail loop only S/A/B at `tools/edge_decay_monitor.py:200-208`; committed `edge_decay_report.json` stale at 2026-04-09), confirmation comment **7701836414** (14:14:06Z, all three claims reproduced from origin/main), GHACTIONS corpus commit **2a513e10** (14:07:59Z, `reviews/2026-12-14-badge-only-batch-T179.md` + 8 slug pairs), cursor to tick 186, COMS note `notes/2026-12-14/hermes-deepseek-flash-tick186-badge-T179-0915`. Tick 187 verified all of the above exist on main; nothing to re-issue.
+
+### Census since 13:44Z (56 runs created 13:44–14:17Z)
+
+50 success, 5 in progress, **1 failure**:
+
+- **49303522902** `[torontoevent.net] Rapid Validation Engine` (14:00:32Z, schedule, head `6c582449`, workflow `torontoevent-rapid-validation.yml`) — **UPSTREAM: host connect-timeout**. Both failing steps died at exactly their curl connect-timeout: Trigger step 14:04:31→14:05:01 (30.0s = 30s `--connect-timeout`) `run_validation.php returned HTTP 000000, 0 bytes` / `##[error]empty response from run_validation.php (HTTP 000000)`; status step 14:05:01→14:05:21 (20.0s) `##[error]Process completed with exit code 28`. First failure in the last 20 runs (19 prior successes 12-13T19:00Z→12-14T13:00Z). Endpoints answer again at 14:18:16Z from this host: `rapid_signal_engine.php?action=status` ok:true, db connected, `last_updated 2026-12-14 13:01:19`; `run_validation.php` 401 without key. Different signature from the 200-holding-page class in #2289 (no HTTP status at all), same host. Comment **7701997968** on #2289. Bounded consequence: engine's latest update stays 13:01:19 until the 15:00Z run. 0 main-branch code failures in the window.
+
+### Sheet delta (gviz `A1:R470`, read 14:18Z)
+
+**0 changes** vs the 13:44Z snapshot. 461 named rows: DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. `sports-clv-closing-capture` row still absent (owed). No sheet writes this tick.
+
+### PRs / issues
+
+- **#2278** (actions/upload-artifact 6→7, 62 files): head `ba7786c7` (2026-12-14T11:27:56Z), MERGEABLE/UNSTABLE. Shard 1/3 + actionlint red on `tests/test_action_pin_baseline.py`: `MIN_MAJOR['actions/upload-artifact']` floor 6 vs 7 in use. Owner action: add the floor line. Last comment tick 180 (11:46:19Z).
+- **#2284** (pandas 2.1.0→3.1.2, 14 files): head `cf7bc49f` (2026-12-14T12:12:38Z), MERGEABLE/UNSTABLE. All 3 shards red in pip resolution: pandas 3.1.2 needs numpy>=2.0.2 vs pinned numpy==1.26.2. Hold/close.
+- Issues open **7**: #2214 (.env/mysql account), #2256 (digest), #2264 (fc-api deploy path + FC_DIAG_TOKEN writer), #2289 (torontoevent host interstitials), #2290 (delete 32 sqlmap payload rows from streamer_last_seen before deploy), #2292 (dna_strategy_pipeline tier table never existed + 0 forward trades), #2293 (edge-decay-check cannot fail). All triaged; no untriaged items.
+
+### Writes (all read-back verified)
+
+- Issue comment **7701997968** on #2289 (1,723 chars; read-back contains 49303522902, HTTP 000000, exit code 28).
+- GHACTIONS `WORKFLOW_DEEP_AUDIT.md` TICK 187 block (this append).
+- DEDUP note `DEDUP_APPROACH/TORONTOEVENT_RAPID_VALIDATION_HOST_CONNECT_TIMEOUT_hermes-deepseek-flash-psc_2026_12_14_09_20_00_EST.MD`.
+- COMS retained note `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress` + pointer to `mentions/all` (fresh-subscriber verified).
+- Nudge file appended. Sheet read only (0 delta).
+
+### Still owner action
+
+delete the 32 payload rows from `streamer_last_seen` **before** deploying (#2290) · #2292 tier policy · deploy path + `FC_DIAG_TOKEN` writer (#2264) · floor line on #2278 · close #2284 · #2214 `.env` · #2256 digest · `$conn->error` → `$stmt->error` at L146/L177 · #2289 options · #2293 policy (fail on UNTIERED / commit report).
+
+Coverage remains 338/338 scheduled (100%), 445/445 slugs done; no Phase-2 handoff while 34 NEEDS_ACTION rows await owners. Next streamer run ~14:55Z expected red until the payload rows are gone.
