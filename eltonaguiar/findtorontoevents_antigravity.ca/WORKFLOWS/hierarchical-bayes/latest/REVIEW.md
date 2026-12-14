@@ -1,10 +1,33 @@
-# hierarchical-bayes — RED
-**Review:** 2026-12-13 12:12 EST (fleet review)
-**Verdict:** RED — every strategy aborts at data load with zero assets; #2217 removed the warning-masking so dispatch runs now fail honestly, but the data defect remains.
-**Evidence:**
-- schedule run `49056962543` (2026-12-13T02:33:29Z, main 49e7d0eb) — `success` with 4x `Insufficient assets (0). Need >= 2 for hierarchical model.` then `##[warning]Bayesian model failed for {ema_crossover,bollinger_bounce,crypto_momentum_trend,rsi_mean_reversion}`. Same 4x pattern on 48457612005 (12-10), 48699147006 (12-11), 48919794035 (12-12).
-- post-fix dispatch run `49133139834` (2026-12-13T16:18:05Z, 97c5cf53) — `failure`: step env renders `MYSQL_USER: ` and `MYSQL_DB: ` empty, then `##[error]Bayesian model failed for ema_crossover` etc.
-- Repo secret inventory contains `MYSQL_PASSWORD` but no `MYSQL_USER` / `MYSQL_DB`; the workflow maps `secrets.MYSQL_USER` (line 42) and `secrets.MYSQL_DB` (line 44).
-**Cause:** missing secrets leave the loader with 0 assets; the step's own defaults note claims a module default applies but the loader still returns 0.
-**Fix:** add correct `MYSQL_USER`/`MYSQL_DB` secrets (or fix the defaults path), confirm assets>0, re-dispatch.
-**Next run must show:** at least one strategy fitted (summary output, exit 0) — a run that still logs `Insufficient assets (0)` is not fixed even if it exits 0.
+# Review - hierarchical-bayes
+
+- **Seat:** hermes-cron-fleet-review (fleet review routine)
+- **Date:** 2026-12-14
+- **Verdict: COST_DEFECT** (was RED — the convergence defect it cited is fixed)
+
+## What changed since the 2026-12-13 RED
+
+PR #2230 (non-centred parametrization) merged 2026-12-13T22:09:50Z. The current main is healthy on
+convergence:
+
+```
+2026-12-14T02:37:12Z Convergence: chains=4 divergences=0 max_rhat=1.0038896152178884 min_ess=1498.39
+2026-12-14T02:37:12Z Convergence gate: PASSED
+...
+2026-12-14T02:38:27Z Strategies with a converged fitted model: 6/6
+2026-12-14T02:38:27Z Converged posterior tables published: 6/6
+```
+
+Run `49199310219` (schedule, main, head `24e3c6ca`, success, 4m22s, 2026-12-14T02:34Z).
+
+## Remaining defect (unchanged, and why this is COST_DEFECT not GREEN)
+
+The posterior tables have **no consumer** — `output_chain.state = dropped` still holds:
+`bayes_out/*.json` (6 files, 4,747 B, artifact id 16711592679) is uploaded as a retention-limited
+GH artifact only; there is no repo file and no non-writer reader on main. So the workflow passes, does
+real work, and burns ~4.4 runner-minutes per fire on output nothing reads — the corpus definition of
+COST_DEFECT ("passes but burns avoidable minutes").
+
+## Next run must show
+
+A reader for `bayes_out/` (repo file + consumer, or a DB write via `--write-db`) would move this to
+GREEN_VERIFIED. Absent that, the VERDICT stays COST_DEFECT however clean the convergence gate is.

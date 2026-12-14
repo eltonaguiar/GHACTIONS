@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 464 workflows | 9 shards
 
-Verdicts: BY_DESIGN=60, COST_DEFECT=1, GREEN_VERIFIED=381, PROVISIONAL_GREEN=1, RED=5, SILENT_FAILURE=16
+Verdicts: BY_DESIGN=60, COST_DEFECT=2, GREEN_VERIFIED=381, PROVISIONAL_GREEN=1, RED=4, SILENT_FAILURE=16
 
 Final states: ACTIVE_WORK=77, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=348 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -19,11 +19,10 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RED | Q4 | schedule | `ai-model-portfolios-daily` | 4 | 30 | 0 | 48181795771 | ACTIVE_WORK | 48667670019 | - |
+| RED | Q4 | schedule | `ai-model-portfolios-daily` | 4 | 30 | 0 | 48893745674 | ACTIVE_WORK | 48667670019 | - |
 | RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 49108841499 | ACTIVE_WORK | 49108841499 | - |
 | RED | Q4 | schedule | `auto-shutdown-monitor` | 1 | 8 | 0 | 49243912867 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `db-sync-to-mirror` | 3 | 50 | 0 | 49080065491 | ACTIVE_WORK | - | - |
-| RED | Q4 | schedule | `hierarchical-bayes` | 5 | 15 | 0 | 48699147006 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 49087638984 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 48781652909 | ACTIVE_WORK | 48712238165 | - |
 | SILENT_FAILURE | Q4 | schedule | `autonomous_trading` | 6 | 165 | 0 | 49189174737 | ACTIVE_WORK | - | - |
@@ -39,6 +38,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q2 | schedule | `swarm-sync-v2` | 5 | 379 | 0 | 49179954165 | ACTIVE_WORK | 49179954165 | - |
 | SILENT_FAILURE | Q4 | schedule | `update-creator-news` | 7 | 452 | 0 | 49173628612 | ACTIVE_WORK | 49173628612 | - |
 | COST_DEFECT | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48781823674 | ACTIVE_WORK | - | - |
+| COST_DEFECT | Q4 | schedule | `hierarchical-bayes` | 5 | 15 | 0 | 49199310219 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | schedule | `ai-tournament-pipeline` | 5 | - | - | 48101686557 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q4 | schedule | `anti-overfit-gate` | 6 | 60 | 0 | 49073153326 | STABLE | 49073153326 | - |
 | BY_DESIGN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |

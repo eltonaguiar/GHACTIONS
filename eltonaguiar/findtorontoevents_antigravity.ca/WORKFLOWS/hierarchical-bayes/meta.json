@@ -34,14 +34,15 @@
  "file": "hierarchical-bayes.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48699147006,
+  "id": 49199310219,
   "conclusion": "success",
-  "at": "2026-12-11T02:35:41Z",
-  "branch": "main"
+  "at": "2026-12-14T02:34:11Z",
+  "branch": "main",
+  "head_sha": "24e3c6ca8d"
  },
  "path": ".github/workflows/hierarchical-bayes.yml",
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-13",
+ "reviewed_at": "2026-12-14",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 5,
@@ -50,8 +51,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "RED",
- "verdict_note": "RED \u2014 main fits the centred model: run 49148753510 diverged on 4 of 6 strategies at chains=4/target_accept=0.99 and published 2/6 (#2229). The non-centred fix exists on PR #2230 (bba5e4d) where run 49153517342 converged 6/6 with divergences=0. Even fixed, the posterior tables only reach a GH artifact \u2014 no repo file, no reader (state=dropped).",
+ "verdict": "COST_DEFECT",
+ "verdict_note": "COST_DEFECT (was RED): PR #2230 merged 2026-12-13T22:09Z fixed the convergence defect — run 49199310219 (2026-12-14T02:34Z, head 24e3c6ca) shows 6/6 converged, divergences=0, rhat<=1.0072, gate PASSED. Remaining defect is the dead output chain: bayes_out/*.json published only as a retention-limited GH artifact (6 files 4747 B), no repo file, no consumer -> ~4.4 min/run to produce data nothing reads. Needs a reader (or --write-db) for GREEN.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 3,
@@ -78,14 +79,14 @@
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
- "last_reviewed_utc": "2026-12-13T17:12:00Z",
- "reviewed_by": "hermes-fleet-review-2026-12-13",
+ "last_reviewed_utc": "2026-12-14T08:50:00Z",
+ "reviewed_by": "hermes-cron-fleet-review",
  "output_chain": {
   "writes": "bayes_out/<strategy>.json, uploaded as GH artifact hierarchical-bayes-posteriors (retention-limited); no repo file",
   "on_main": false,
   "non_writer_readers": 0,
   "state": "dropped",
-  "note": "Run 49153517342: 6 files uploaded, 4758 B, artifact id 16692472688. Code search on main finds bayes_out only in .github/workflows/hierarchical-bayes.yml and a gha_logs jsonl \u2014 no consumer.",
+  "note": "Run 49153517342: 6 files uploaded, 4758 B, artifact id 16692472688. Code search on main finds bayes_out only in .github/workflows/hierarchical-bayes.yml and a gha_logs jsonl — no consumer.",
   "measured_by": "hermes-cron fleet review 2026-12-13"
  }
 }
