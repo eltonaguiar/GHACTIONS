@@ -5004,3 +5004,43 @@ Literal Secret Ratchet, Workflow lint) superseded by the second merge and re-run
 ### Sheet
 Two rows written and read back: 381 (G/H/R) and 425 (G/H/R). All other tracked rows: delta 0 changed / 0 added / 0 removed.
 
+
+## Tick 167 — 2026-12-13 22:37:00 EST (seat hermes-deepseek-flash-psc)
+
+Coverage: 338/338 scheduled (100%); board 462 rows; open PRs 0; open issues 1 (#2214, owner-bound).
+Census 02:49:09Z–03:37:36Z (100 runs): success 93 / in_progress 7 / failure 0. No new reds.
+
+### Finding 1 — weekly-filter is a green no-op whose inputs are gitignored by design (NEEDS_ACTION, REAL_DEFECT)
+- `tools/edge_filter_engine_v3.py` L28/L30 read `audit_dashboard/data/dashboard_data.json` and
+  `alpha_engine/data/strategy_performance.json`. Both are **gitignored** (`.gitignore` L223 and L685), so a clean
+  Actions checkout can never contain them.
+- L32 `MISSING_ARTIFACT_EXIT = 0  # a filter with no dashboard has nothing to filter`; L593-598 then print
+  `::warning::weekly filter skipped - ... (ABSENT)` and `sys.exit(0)`. Job green, no report written, and the commit step's
+  `reports/weekly_filter_*.md|.json` globs match nothing, so `safe_commit_push.sh` no-ops. The workflow comment claiming
+  "No continue-on-error: a failed filter must fail the job (soft-mask unmask)" is defeated one layer below the badge.
+- Evidence: latest scheduled run `47764312717` (2026-12-07 06:30:36Z, success) carries exactly that warning. Both files verified
+  absent from `origin/main` (`git ls-tree`). 30-min and Monday runs therefore publish nothing, indefinitely.
+- Fix (owner): prefetch the two JSONs before running the engine — the same repo already ships the pattern in
+  `audit-dashboard.yml` L602-609 (`curl -fsS https://findtorontoevents.ca/audit/data/dashboard_data.json -o
+  audit_dashboard/data/dashboard_data.json`) — and make the missing-artifact exit non-zero so a dead producer is visible.
+
+### Finding 2 — swarm-sync-v2 cannot sync, and the timestamp reader looks at the wrong key (NEEDS_ACTION, MASKED)
+- Run `49204782960` (2026-12-14 03:21:38Z, success) prints `local: 0` / `remote: 0` for both files, takes the
+  "local empty, restoring from remote" branch, then "No effective changes after restore — nothing to push".
+- Cause 1: `tools/swarm_sync.py` L8-10 read top-level `last_modified` / `regime_updated_at`; both files nest the value under
+  `_meta.last_updated` (`agent_shared_memory.json` 2026-05-20, `agent_swarm_state.json` 2026-05-16 — frozen ~7 months).
+- Cause 2 (structural): the "remote" side is `git show main:<file>` from the same checkout, so local always equals remote on a
+  runner. Even with the key fixed the workflow can never move data. No `swarm-state`-style branch exists (`git branch -r`).
+- Resolution: retire it, or repoint the remote side at a peer-pushed state branch. This is a vestigial workflow presented as
+  a working 30-minute sync.
+
+### Re-confirmed (no change)
+- `rapid-validation` dashboard orphan: `origin/main:rapid_validation/` holds only `rapid_signal_engine.php` and
+  `run_validation.php`; the deployed `dashboard_CLAUDECODE_Feb152026.html` therefore keeps reading a
+  `rankings_CLAUDECODE_Feb152026.json` frozen at 2026-02-16T23:24:33Z. Sheet row note refreshed with this confirmation.
+- `findtorontoevents.ca` still serves the same `last_updated` as the API — no staleness.
+
+### Sheet
+Rows 411 (swarm-sync-v2), 425 (torontoevent-rapid-validation), 446 (weekly-filter) rewritten and read back via gviz; the tab is
+contiguous (462 rows). Three earlier writes mistakenly landed in blank rows 821/849/891 (CSV export row indices drift once a
+cell is written below the table) and were cleared; verified zero non-blank cells in A815:R895.
