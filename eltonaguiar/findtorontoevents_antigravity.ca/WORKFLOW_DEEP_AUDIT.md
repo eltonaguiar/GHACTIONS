@@ -4962,3 +4962,45 @@ failure digest (latest-run mix failure=2, success=196, unknown=7); #2214 (mirror
 `hierarchical-bayes` run `49172435241` (2026-12-13 22:26:41Z, workflow_dispatch, head `b7c1551f`) settles the outstanding pending item: **6/6 strategies converged, 0 divergences**, max_rhat 1.0011, min_ess 6561, `Convergence gate: PASSED`, posterior artifact `hierarchical-bayes-posteriors` uploaded (4,733 B). Model health after #2230 is confirmed.
 
 The same log is a strategy-quality finding, not a workflow defect: **0/12 assets reach `P(Sharpe > 0.0) >= 0.95`**, and every posterior mean Sharpe is negative (BTCUSDT -0.4100, SOLUSDT -0.4229, DOGEUSDT -0.4300; best ADAUSDT -0.3388). The gate is behaving correctly; the edge simply is not there on this 1h VWAP corpus. Carry into phase-2 gate calibration with numbers, not a code change.
+
+## 2026-12-13 22:00:00 EST — tick 166 (seat hermes-deepseek-flash-psc)
+
+**Coverage 338/338 scheduled (100%) · board 461 rows · open PRs 0 · open issues 1 (#2214, owner-bound) · new failures 0.**
+
+### Resolved: `smart-picks-tracker` NEEDS_ACTION → DONE (sheet row 381)
+The 2026-12-12 finding was that `alpha_engine/smart_picks_engine.py` and `smart_picks_tracker.py` were both invoked as
+`... || echo ::warning::`, so the step could not fail and the unconditional "Commit and push" could land stale/empty JSON.
+#2245 (merge `5276f247`) removed the masking: origin/main L59-60 are now bare `python alpha_engine/...` calls with no `||`
+fallback, and the commit step carries no `if:` guard, so a crash fails the step before anything is committed. A staleness
+tripwire (`::notice::smart_picks.json generated_at=${GEN}`) was added at L62-65.
+Live proof on post-merge run `49198377071` (main head `0ab8d62c`, 10 commits ahead of the merge — `compare` status `ahead`):
+the annotation rendered as `##[notice]smart_picks.json generated_at=2026-12-14T02:26:37.060299+00:00`, and the committed
+artifact on main carries **that exact generated_at**, so the engine wrote and committed real output rather than a masked no-op.
+Gate arithmetic (not a defect, phase-2 question): 36 picks loaded, `total_scored=0`, `picks=0`; exclusions `too_stale` 8,
+`non_crypto_probation` 15, `missing_source` 6, `elite_below_gate` 6, `volume_fomo` 1. 6/6 recent runs green.
+
+### Corrected + sharpened: `torontoevent-rapid-validation` (sheet row 425, stays NEEDS_ACTION)
+The 2026-12-12 note ("still RED … .ca last_updated ~20d old") no longer describes reality and is retracted in the cell.
+Engine and data are healthy: 8/8 recent scheduled runs green; `49202313084` (22:00:44 EST) finished in 42 s with
+`run_validation.php returned HTTP 200, 282 bytes`, `ok=true`, rankings 13/36/22, `last_updated 03:01:23Z`; both
+`torontoevent.net` and `findtorontoevents.ca` serve the **same** `last_updated` 03:01:23Z (`.ca` is not stale).
+The 21:00 EST red `49195452766` (HTTP 000000, 0 bytes, exit 28) was a transient: **attempt 2 of the same run passed at
+02:35:50Z**, so it was an upstream connectivity blip, not a code defect.
+**Real defect — the advertised dashboard is orphaned.** `rapid_validation/` in the repo contains ONLY `api/`, so every run
+takes the dashboard branch's `else` and emits `##[warning]rapid_validation/dashboard_CLAUDECODE_Feb152026.html is not in the
+repository - nothing to upload for the dashboard` (observed in the 22:00 run). The deployed page meanwhile reads
+`rankings_CLAUDECODE_Feb152026.json`, which is frozen: `timestamp 2026-02-16T23:24:33Z`, empty `promoted/testing/eliminated`,
+`Last-Modified Mon, 16 Feb 2026 23:24:33 GMT`, ETag `83-64af941e87c07` — identical on both hosts — while the API reports
+13/36/22 cohorts and `signals {total 35469, closed 35469}`. The dashboard therefore renders zeros permanently.
+Fix path (owner; no code pushed per routine rules): commit a dashboard + rankings generator tied to the API, or point the
+page at a rankings action on `rapid_signal_engine.php` (note `action=rankings|signals|stats|cohorts` all return
+`401 Unauthorized` without the key today).
+
+### Census
+Single poll, 200 runs, 2026-12-13 20:52:10 – 22:00:44 EST: success 185, in_progress 10, cancelled 5, failure 0.
+The 5 cancelled are the same 21:11:30 EST BY_DESIGN concurrency group (Conflict Marker Check, Fix Survival, PYTHONPATH Guard,
+Literal Secret Ratchet, Workflow lint) superseded by the second merge and re-run green — no new finding.
+
+### Sheet
+Two rows written and read back: 381 (G/H/R) and 425 (G/H/R). All other tracked rows: delta 0 changed / 0 added / 0 removed.
+
