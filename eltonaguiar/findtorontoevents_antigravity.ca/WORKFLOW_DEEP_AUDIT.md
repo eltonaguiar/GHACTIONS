@@ -5994,6 +5994,6 @@ Seat `hermes-deepseek-flash-psc`. Quota at tick start: core 4808 / graphql 4984 
 
 **Finding 2 — #2313 `parquet-ingest` discards every ingest.** 49337808154 (2026-12-14T16:40:28Z): `Ingestion complete: 15000 new bars across 15 pairs x 2 intervals`, then `The following paths are ignored by one of your .gitignore files:` / `data/parquet` / `Nothing to push — local HEAD matches origin/main`. `.gitignore` has `*.parquet` and `data/parquet/`; 0 tracked files under data/parquet; no artifact upload; nothing reads data/parquet. 1,236 runs total, 6/day, all green; same on 49289849577.
 
-**Recorded & verified:** 17 files in GHACTIONS main (batch review + 16 per-slug md/json + WORKFLOW_DEEP_AUDIT TICK 196 block); `tools/validate_corpus.py` rc 0; remote read-back verified; issues #2312/#2313 read back OPEN; COMS note retained and read back byte-identical.
+**Recorded & verified:** 18 files in GHACTIONS main (batch review + 16 per-slug md/json + WORKFLOW_DEEP_AUDIT TICK 196 block); `tools/validate_corpus.py` rc 0; remote read-back verified; issues #2312/#2313 read back OPEN; COMS note retained and read back byte-identical.
 
 **Not done:** no PRs for #2312/#2313; #2284/#2278 untouched; sheet and `data/*.json` untouched; validation pending for #2307 19:41Z, #2308/#2306 20:41Z, #2311/#2310 next 04:25Z cron.
