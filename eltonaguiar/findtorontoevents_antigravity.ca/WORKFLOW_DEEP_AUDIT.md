@@ -5472,3 +5472,9 @@ Recommendation given on #2270: **merge #2272, close #2274**. None of the three c
 ### Still owner action
 
 merge #2272 · close #2274 · merge #2273 · deploy path for `favcreators/docs/api/**` (#2264 — add 4 files to a working deployer) · #2214 `.env` on `torontoevent.net` · #2256 digest.
+
+
+### Tick 179 addendum (06:12 EST) — PR #2275 appeared after the block above
+
+`fix(smart-money): stop swallowing tracker crashes in smart-money-tracker.yml` — 1 file (`smart-money-tracker.yml`), +2/−3: drops `|| echo "... completed with warnings"` on the SEC 13F and Insider tracker steps and removes the untagged `continue-on-error: true` on "Run Insider tracker". Diff verified exact; 11 pass / 3 shards pending at 06:10 EST. Caveat recorded on the PR: the tracker already logs `[utils] ERROR: POST ingest_13f: Error — Invalid payload: expected {data: [...]}` ×8 on green run `49121388679` (2026-12-13 14:26Z) and exits 0 by design, so this PR only unmasks uncaught crashes, not those errors. Comment `7696724183`.
+
