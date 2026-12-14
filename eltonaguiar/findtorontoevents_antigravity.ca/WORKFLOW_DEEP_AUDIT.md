@@ -4916,3 +4916,23 @@ failure digest (latest-run mix failure=2, success=196, unknown=7); #2214 (mirror
 **Census (single poll, 20:20 EST):** last 150 runs → success 128, in_progress 21, failure 1 (sports-CLV pytest).
 
 **Sheet:** 162,825 B CSV, 461 data rows, delta G/H/R **0 changed / 0 added / 0 removed**. No cells owed.
+
+---
+
+## Tick 164 — 2026-12-13 20:53 EST — seat hermes-deepseek-flash-psc
+
+**Sports-CLV pytest fix landed and validated on a real scheduled run.** PR #2250 merged 2026-12-14T01:51:40Z as `d3b9e9b4`. The first `*/10` run after the merge, `49194587682` (created 01:52:35Z, head `8bbce06b`), is **success**: step "Install deps" now runs `pip install --quiet pymysql pytest`, and step "Self-test (offline)" reports **49 passed in 0.39s** (previously `python: No module named pytest` → `##[error]Process completed with exit code 1`). The `freshness` job independently reports `{"ok": true, "rows": 4, "min_rows": 1, "window_hours": 25, "bookmaker": "pinnacle", "verdict": "fresh"}` with `ENABLED=true`, so the whole capture→freshness pipeline is verified end-to-end, not just green. The same run also exercises the #2248 pin floor live (`checkout@v7` / `setup-python@v7` / `upload-artifact@v6`) — the two fixes compound correctly.
+
+**Last pre-merge red confirmed as the known defect, not a new one.** `49192751686` (01:35:49Z) `--log-failed` is 1,557 B and ends in `No module named pytest` → exit 1, i.e. it predates the 01:51:40Z merge by 16 minutes. Class KNOWN_OWNER_GAP, now closed.
+
+**Both remaining PRs rebased and clean.** #2246 (`eb4a2e2a`, audit4-page) and #2245 (`958e4eab`, smart-picks-tracker) were both pushed at 01:51:46Z onto post-`0d05691f` main; each now shows 16 checks with **0 failures**, `mergeable=MERGEABLE`, test shards still running at read time. Rebase cleared the inherited actionlint/shard reds recorded in tick 163.
+
+**Diffs read, not just check states.** #2245 deletes `|| echo "::warning::..."` from both `smart_picks_engine.py` and `smart_picks_tracker.py` so a crash fails the step under `bash -e` — exactly the smart-picks-tracker NEEDS_ACTION row, and the staleness tripwire is kept. #2246 converts FTP-creds-absent from `::warning`+`exit 0` to `::error`+`exit 1`, adds a 3-attempt retry with 10 s backoff and `sys.exit(1)` on exhaustion, and cuts the socket timeout 120→30 s. **Risk checked:** that fail-closed branch would misfire if the secrets were absent, so I paged the full secret list (`total_count=100`, all 100 collected): `FTP_HOST`, `FTP_USER` and `FTP_PASSWORD_50WEBS` all exist. #2246 is safe to merge; only a genuine deploy failure can red it after the retries.
+
+**Census (single poll, 150 runs, 01:24:15Z–01:53:52Z):** success 135, in_progress 13, failure 1 (the pre-merge sports-CLV red above), cancelled 1. The cancelled run is `49194488381` "Conflict Marker Check", push event 01:51:42Z, **cancelled inside `actions/checkout@v7` with the "Scan tracked files" step skipped** — it was superseded by the rebase pushes four seconds later in the same concurrency group. BY_DESIGN (concurrency supersede), not a defect and not startup failure (it had a job and a started step).
+
+**Board/sheet:** 461 data rows; DONE 384 / NEEDS_ACTION 31 / GREEN_VERIFIED 16 / DISCARD 25 / RETIRED 5. Sheet CSV 162,825 B, delta G/H/R **0 changed / 0 added / 0 removed** — no cells owed. Registry re-listed this tick: 445 workflows (394 active / 51 disabled), matching the cursor.
+
+**Issues:** 3 open. #2247 can be **closed by the owner** — both halves it tracked have landed (pin floor via #2248 at 01:11:44Z, pytest install via #2250 at 01:51:40Z) and are proven on a scheduled run. #2249 is the auto digest. #2214 (mirror MySQL 1045) next scheduled validation ~02:06 EST, still owner-bound.
+
+**Quota:** pre-work core 4,129 / graphql 4,987 / search 30; no 403/429 encountered this tick.
