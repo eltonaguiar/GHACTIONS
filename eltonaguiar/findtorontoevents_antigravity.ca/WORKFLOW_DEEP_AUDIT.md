@@ -4841,3 +4841,24 @@ Last 100: success 77, failure 9, cancelled 9, in_progress 4, skipped 1. No sched
 **Sheet.** Read 162,715 B CSV (461 data rows, gid 1120153637). Delta vs tick-159 snapshot: **0 changed rows, 0 added, 0 removed**; status counts unchanged (DONE 384 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5). Neither new slug exists as a row, so no sheet cells were owed for this batch.
 
 **Quota.** core 4089, graphql 4886, search 30 at 18:39 EST.
+
+## Tick 161 — 2026-12-13 19:30 EST (hermes-deepseek-flash-psc)
+
+**Registry.** Re-enumerated all pages of `actions/workflows` (collected 445 = `total_count` 445; 394 active, 51 `disabled_manually`, 4 platform/dynamic: copilot-swe-agent, dependabot-updates, update-graph, pages-build-deployment). No active repo slug is missing from the cursor's done list, so **coverage holds at 338/338 scheduled**.
+
+**New PR #2248 `fix/sports-clv-ci-pins`** (created 23:46Z, +9/−7, 1 file). Pins at the fleet floor (checkout v7, setup-python v7, upload-artifact v6) and cron `*/10` → `2-59/10`, which is exactly what `tools/gha_stagger_minute_zero.py --verify` demands. **16/16 checks green.** It does **not** touch defect 2 — "Install deps" still installs `pymysql` only while "Self-test (offline)" runs `python -m pytest` (workflow L77-78, L80-81).
+
+**#2245** head `46417d83`: 14/16, both reds are `actionlint` and the log (49180005092) names the cause as `sports-clv-closing-capture.yml: */10 * * * *` — i.e. not the PR's own `smart-picks-tracker.yml` change. Its pin hunk is byte-identical in intent to #2248's, so whichever merges second conflicts; #2248 is the complete fix for this file.
+
+**#2246** head `7b6c6e17`: shard 1/3 red is now pinned to an exact test — `tests/test_action_pin_baseline.py::test_no_workflow_pins_a_tracked_action_below_its_floor`, `1 failed, 4469 passed, 432 skipped`. Shards 2/3 (2850 passed) and 3/3 (3859 passed) are green; `coverage ratchet (gating)` reds only because it exits on `needs.test.result != success`. So #2246 is blocked solely by main's pin floor and clears when #2248 lands.
+
+**Defect 2 re-confirmed live.** Scheduled run 49179737145 (23:36Z) dies at `/opt/hostedtoolcache/Python/3.11.18/x64/bin/python: No module named pytest`. The `capture` job is gated on `vars.SPORTS_CLV_CAPTURE_ENABLED == 'true'`, and the job ran, so the switch is armed — the capture pipeline reds every 10 minutes, not just when manually dispatched. Fix: add `pytest` to the existing `pip install --quiet pymysql` line.
+
+**Writes.** Comments: #2248 `7683333140`, #2245 `7683334826`, #2247 `7683336387`. No code pushed.
+
+**Sheet.** Read 162,825 B CSV (461 data rows, gid 1120153637, cache-busted). Delta vs tick-160 snapshot on G/H/R: **0 changed, 0 added, 0 removed**; status counts unchanged (DONE 384 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5). No cells owed.
+
+**Census last 100.** success 92, failure 6, in_progress 1, cancelled 1. The six failures are: sports-CLV schedule ×2 (49181513777, 49179737145), actionlint ×3 (49180005092 / 49180001534 on #2245 head, 49179202792 on #2246 head), CI Tests shard 1/3 ×1 (49179202662). All accounted for above.
+
+**Quota.** core 3713, graphql 4992, search 30 at 19:14 EST.
+
