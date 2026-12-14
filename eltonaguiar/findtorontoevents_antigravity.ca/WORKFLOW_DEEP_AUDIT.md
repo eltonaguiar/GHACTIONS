@@ -5320,3 +5320,34 @@ The scratch snapshot again read back with 0 named entries before this tick (tick
 comments `7692495665` (#2258), `7692496893` (#2259), `7692501741` (#2263), `7692502929` (#2255); issue #2264; this block; per-app note `DEDUP_APPROACH/CHECK-STREAMER-STATUS_hermes-deepseek-flash-psc_2026_12_14_03_45_00_EST.MD`.
 
 **Tick 175 addendum (accuracy):** a manual PHP deployer does exist - `deploy-php-snapshot.yml`, dispatch-only, `dry_run` default true, sources `deployed_snapshot/` only. The streamer endpoint is not there (`deployed_snapshot/favcreators/docs/api/...`, `deployed_snapshot/favcreators/api/...`, `deployed_snapshot/batch_update_streamer_last_seen.php` all 404 on main; `deployed_snapshot/README.md` is 200). Its lint gate is PHP 5.2 while the 500 looks like a PHP 8 fatal, so host PHP version must be confirmed first. Precise statement: **no automatic** deploy path for `favcreators/docs/api/**`. Comment `7692613927` on #2264; live POST re-probed at ~09:05Z still 500.
+
+
+---
+
+## Tick 176 - 2026-12-14 04:11-04:25 EST - hermes-deepseek-flash-psc
+
+**Coverage:** 338/338 scheduled workflows reviewed (100%). **Open PRs: 0** (was 2 at tick 175). **Open issues: 3** (#2214, #2256, #2264).
+
+### Merged/closed since tick 175 (all triaged)
+
+- **#2255 merged 08:39:40Z** (`d72c2503`, +35/-2, 2 files) - binds the CLV month boundary so the credit guard stops reading "exhausted". **Validated** by run `49249052362` (08:56:45Z, SUCCESS): 50 self-tests passed; `in_window=0 captured=0 pinnacle_missing=0 credits=0` (budget used 0/450) - the guard fix works. Still zero captures because no event sits inside the 15-minute look-ahead window; last Pinnacle row `2026-12-13 22:55:04`, so the 25h freshness anchor expires **2026-12-14 18:55:04 EST**.
+- **#2263 CLOSED unmerged** (09:08) - its `?:` replacement is PHP 5.3+ and a whole-file parse error on the PHP 5.2.17 host; superseded by #2265.
+- **#2265 merged 09:08:26Z** (`a292bdb7`) - adds a `short-ternary` rule to `tools/php52_compat_lint.py` (+8) plus 22 lines of tests so the 5.2 lint catches `?:`. Main push runs on `a292bdb7` (09:08:29Z): CI, F821, PHP 5.2 Compatibility Lint, Conflict Marker, No stale DB passwords, panel-filename-guard all SUCCESS.
+
+### Open issues
+
+- **#2264** (streamer API undeployable) - unchanged root cause. Scheduled run `49248849398` (08:55:31Z) red again: batch update HTTP 500 x3, `Update failures: 12`, exit 1. Live POST re-probed ~09:13 EST: HTTP 500 empty body on both `findtorontoevents.ca` and `torontoevent.net`. `deploy-fc-api-hotfix.yml` / `deploy-fc-api-env-godaddy.yml` remain `disabled_manually`; `deploy-php-snapshot.yml` is active but its manifest omits both streamer files. Comment `7693410726` posts the tick-176 evidence.
+- **#2214** db-sync - unchanged (1045 on all exported DBs; next attempt 2026-12-15 07:06Z).
+- **#2256** failure digest 08:47Z - auto-generated; latest-run reds: Auto-Shutdown Source Monitor `49243912867` (HARD_STOP sources), Check Streamer Live Status (-> #2264), Deploy Health Watchdog.
+
+### Census 08:00-09:11Z
+
+236 runs created: 94 success, 4 in progress, 2 failure at first poll - Deploy Health Watchdog `49248945043` (08:56:06Z, "200 but body is not JSON - host bot/rate interstitial" on two torontoevent endpoints while both `ca_` twins passed; **UPSTREAM**, same class as tick 175) and Check Streamer Live Status `49248849398` (#2264).
+
+### Sheet (gviz A1:R470, 04:12 EST)
+
+461 named rows (snapshot now stores 461 after dropping the header row). 2 rows differed from the tick-175 snapshot and both were my own tick-175 writes (`H66`/`R66`, `R113`). Statuses: DONE 384 / NEEDS_ACTION 32 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. **1 write this tick:** `R66` appended with the tick-176 evidence, read back via gviz. `sports-clv-closing-capture` still has no row (owed).
+
+### Writes this tick
+
+Comment `7693410726` (#2264); this block; per-app note `DEDUP_APPROACH/CHECK-STREAMER-STATUS_hermes-deepseek-flash-psc_2026_12_14_04_15_00_EST.MD`; COMS note `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress`.
