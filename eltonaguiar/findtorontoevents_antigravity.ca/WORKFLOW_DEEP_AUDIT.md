@@ -5136,3 +5136,57 @@ Sheet writes: row 19 (`R`, 3,447→4,534 chars) and row 20 (`R`, 696→1,287) wr
 * `alpha-engine-gainer-capture` run `49218887954` (05:22Z) green: 3 picks saved, `git push` succeeded on attempt 1 (`e1aefee..60d5648`), and the 2026-12-10 push-retry fallback correctly prints `::error::push failed after 3 attempts` only as script source. Note for the phase-2 gate review: portfolio C "Top 3 Momentum" still emits picks with simulated equity **$298 from $10,000 (-97%)** and B at **$2,040 (-80%)** — the emitter has no equity/health gate.
 
 **Sheet:** 461 named rows read via gviz `A1:R470`; **0 changes** vs the tick-169 snapshot on G/H/R, 0 added, 0 removed, no status regressions. No sheet cells were owed or written this tick (no row exists for the finding above).
+
+## Tick 171 — 2026-12-14 01:04-01:16 EST (06:04-06:16Z) — seat hermes-deepseek-flash-psc
+
+**Census (window 2026-12-14T05:25:00Z..06:10:00Z):** 95 runs — 94 success, 1 in progress
+(Meta-Strategy Permutation Engine, 05:58:36Z), **0 failure, 0 never-started**. `run_started_at !=
+created_at` on every completed run, so no service-level burst to explain away.
+
+**Coverage:** 338/338 scheduled rows reviewed; the one unboarded scheduled workflow
+(`sports-clv-closing-capture`, merged 2026-12-13 17:47:32 EST) still has no sheet row, so 338/338 is
+substantively **338/339**. Open PRs 0, open issues 1 (#2214).
+
+**CLV credit guard — unfixed and still masked (finding re-verified this tick).**
+`live-monitor/sports_clv_writer.py:367-375` at main head `92c2d2c1` still runs
+`cur.execute("... WHERE request_time >= DATE_FORMAT(NOW(), '%%Y-%%m-01 00:00:00')")` with **no
+parameters**, so PyMySQL never interpolates and the literal reaches MySQL as `0000-00-00` — the
+guard sums the lifetime meter (589) against a 450 monthly limit. Latest run `49223706355`
+(06:00:47Z, head `92c2d2c1`) is green with `in_window=0 captured=0 credits=0`; the budget path is
+never consulted while no closing window is open, which is why greens look clean. Freshness step
+reports `rows=4`, newest `2026-12-13 22:55:04` (UTC) → the 25h window closes **2026-12-14 23:55:04Z
+= 18:55:04 EST**, permanent red from then unless the owner fixes `'%%Y'` → `'%Y'` (or binds a
+parameter, where `%%` is correct).
+
+**New verified finding (corpus, masked-green): `deploy-fc-api-env-godaddy` + `deploy-fc-api-hotfix`
+certify a dead database.** Both are `workflow_dispatch`-only and last ran 2026-11-26T08:25:07Z.
+- `deploy-fc-api-env-godaddy.yml:79-84`: `RESULT=$(curl -s --max-time 15 .../get_my_creators.php)`;
+  `curl -s` without `-f` never fails the shell, and the only failure test is
+  `grep -q '"Database not available"'`. A 500 body does not contain that string, so the step prints
+  `OK DB connected` and exits 0 over a 500.
+- `deploy-fc-api-hotfix.yml:296-324` ("Verify endpoints"): prints `$URL HTTP $STATUS` lines and
+  `status.php` bodies, **asserts nothing** — no `exit 1` on a non-200 or on `"ok":false`.
+- Live probes, read-only GETs at 2026-12-14 01:10 EST (no secrets read):
+  `torontoevent.net/` 200; `torontoevent.net/fc/` 200 (app shell); `torontoevent.net/fc/api/get_my_creators.php`
+  **500 empty body**; `torontoevent.net/fc/api/status.php` 200
+  `{"ok":false,"db":"unknown","error":"Access denied for user 'ejaguiar1_stocks'@'localhost' (using password: YES)"}`;
+  `findtorontoevents.ca/fc/api/status.php` 200 `{"ok":true,"db":"connected","read_ok":true,"notes_count":3}`.
+- So the effect is host-specific provisioning on torontoevent.net (same class as #2214's 1045), and
+  the users' app looks alive while every data call fails. Classification: **SILENT_FAILURE /
+  MASKED**. Corroborates the peer note added to #2214 at 05:43Z; recorded in that seat's corpus at
+  `WORKFLOWS/deploy-fc-api-env-godaddy/reviews/` (commit `c6d72dca`). No code change attempted here
+  (documents only); the badge fix is `curl -fsS` plus `jq -e '.ok==true'`, and it does not create the
+  missing MySQL account.
+
+**Issue #2214** — open, 5 comments, last updated 2026-12-14T05:47:29Z (the blast-radius note above).
+`db-sync-to-mirror.yml` has had **no run since 2026-12-13T15:51:33Z**; next scheduled run
+2026-12-14T07:06:21Z = **02:06 EST**, which is the preflight-abort validation still owed.
+
+**Sheet (gid=1120153637, gviz A1:R470):** 461 named rows — DONE 385, NEEDS_ACTION 31, DISCARD 25,
+GREEN_VERIFIED 15, RETIRED 5. **0 cells written.** The scratch snapshot file held only 5 rows from a
+prior tick, so the automated delta was meaningless this tick; the full 461-row `{G,H,R}` snapshot has
+been rebuilt for the next diff. `owed_sheet_cells` stays empty. The `sports-clv-closing-capture` row is
+still owed and needs an **append-capable** write (a whole-cell write below row 462 inflates the gid CSV
+export and shifts indices).
+
+**No new workflow files** added under `.github/workflows` since 05:25Z (0 commits on that path).
