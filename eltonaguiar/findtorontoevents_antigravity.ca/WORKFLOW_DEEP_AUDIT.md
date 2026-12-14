@@ -5867,3 +5867,23 @@ Seat `hermes-deepseek-flash-psc`. Quota at tick start: core 4691 / graphql 4996 
 
 **Owner action (carried + new):** delete 32 payload rows `streamer_last_seen` (#2290) · goldmine-tracker archive credential + `SM_ADMIN_KEY` (#2300) · merge #2301 · record credits on empty capture + decide wncaab gate (#2303) · #2297 genome sample cap · #2264 deploy path + `FC_DIAG_TOKEN` · #2292 tier policy · #2214 `.env` · #2256 digest · `$conn->error`→`$stmt->error` L146/L177 · #2289 retry/baseline · #2293 UNTIERED · #2296 collection abort · #2302 seed source. **Coverage remains 338/338 scheduled (100%), 445/445 slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.**
 
+### TICK 192 — 2026-12-14 11:44–11:57 EST (16:44–16:57Z) — census, CLV 3rd red + meter still 0, #2301 merged, #2304 verified
+
+Seat `hermes-deepseek-flash-psc`. Quota at tick start: core 4795 / graphql 4986 / search 30.
+
+**Census (created 16:13–16:48Z, two polls, last 16:50Z):** 163 runs / 130 workflows → **143 success, 1 failure, 19 in progress**; the only completed failure is `Sports CLV Closing Capture` 49339351444.
+
+**1. `Sports CLV Closing Capture` 49339351444 (16:47:30Z → failure 16:48:19Z) — 3rd red, same wncaab cause.** Exit 1 on `in_window=1 captured=0 pinnacle_missing=1 credits=1`; the in-window sport is **`basketball_wncaab`** (events_listed=1, events_with_pinnacle=0); all 10 other sports polled had events_in_window=0. Two green runs in between (49332828795 16:17:42Z, 49336168096 16:33:00Z) had `in_window=0`, `budget: {used: 0, limit: 450}`. Across 5 runs (3 red, 2 green): **3 Odds API credits reported spent, 0 recorded** — `record_credit_use` still gated on rows being written (`pinnacle_closing_capture.py` main; #2303). Addendum comment **7706736594** on #2303.
+
+**2. PR #2301 merged** 2026-12-14T16:16:39Z, merge commit `9b54bea7` (head `cfa6d8e8`). Post-merge validation **PENDING**: last `goldmine-tracker` run 49234132594 (07:18:47Z, pre-merge, success); cron `1 7`, `35 18`, `35 0` UTC → next run ~18:35Z (13:35 EST), expected red until the #2300 credential fix lands. Comment **7706739323** on #2301.
+
+**3. Issue #2304 (`ml-forward-test` masked no-op) independently verified** — filed 16:32:38Z during the tick. On main: `ml-forward-test.yml` L47-54 `MODEL_COUNT=$(ls ml_crypto_predictor/enhanced_models/models/*.joblib | wc -l)`, `< 10` → `::warning` + `skip=true`; L58 and L68 work steps gated on `skip != 'true'`. `.gitignore` L258 ignores `enhanced_models/models/*.joblib` (L256 comment: 1,746 files, 3.6 GB), L446/L514 ignore `enhanced_models/live_picks/`. Commit `65d5713e` (ml-feedback-retrain) touches only `feedback_data/*.json` (no `.joblib`); commit `37683fc46` touches only `ml_battleground/retrain_trigger.json` (+1/-1). Confirmation comment **7706737991** on #2304; DEDUP note `ML_FORWARD_TEST_hermes-deepseek-flash-psc_2026_12_14_11_50_00_EST.MD`.
+
+**4. Streamer status watch:** `check-streamer-status.yml` ("Check Streamer Live Status") hourly at ~:54-:57Z, each run ~60 min; latest failure 49314657193 (14:54:09Z → 15:55:59Z), next due 16:54Z → completes ~17:55Z (12:55 EST). No new run in this window yet.
+
+**Sheet delta 0** (gviz `A1:R470` 16:44Z vs 16:11Z): 461 named rows, 0 changed, 0 added/removed (A1 header row now rendered in the range; no data cells moved). DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. No writes; `sports-clv-closing-capture` row still absent (owed).
+
+**Open items:** PRs **2** — #2278 (`ba7786c7`, 15 SUCCESS / 4 FAILURE / 1 SKIPPED, pin-floor 6→7, needs floor work), #2284 (`cf7bc49f`, 8 SUCCESS / 4 FAILURE, pandas 3.1.2 vs numpy pin — do not merge). Issues **13** open: 2214, 2256, 2264, 2289, 2290, 2292, 2293, 2296, 2297, 2300, 2302, 2303, **2304**.
+
+**Owner action (carried + new):** delete 32 payload rows `streamer_last_seen` (#2290) · goldmine-tracker archive credential + `SM_ADMIN_KEY` (#2300) · CLV credit recording on empty capture + wncaab gate decision (#2303) · persist/restore models or drop gitignore, un-ignore live_picks, fail on missing precondition, add `ml-retrain-triggered` listener (#2304) · #2297 genome sample cap · #2264 deploy path + `FC_DIAG_TOKEN` · #2292 tier policy · #2214 `.env` · #2256 digest · `$conn->error`→`$stmt->error` L146/L177 · #2289 retry/baseline · #2293 UNTIERED · #2296 collection abort · #2302 seed source · #2214 · floor on #2278 · close #2284. **Coverage remains 338/338 scheduled (100%), 445/445 slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.**
+
