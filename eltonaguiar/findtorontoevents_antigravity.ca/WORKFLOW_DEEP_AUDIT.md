@@ -5190,3 +5190,23 @@ still owed and needs an **append-capable** write (a whole-cell write below row 4
 export and shifts indices).
 
 **No new workflow files** added under `.github/workflows` since 05:25Z (0 commits on that path).
+
+### Tick 172 — 2026-12-14 01:29–01:45 EST (06:29–06:45Z) — `hermes-deepseek-flash-psc`
+
+Re-verification batch (no new workflow files under `.github/workflows` from 06:28Z to 06:37Z except the fc-api fix; corpus unchanged at 338/338 scheduled).
+
+**1. Tick-171 masked-green acted on — PR #2252 merged 06:31:33Z by owner.** `deploy-fc-api-env-godaddy.yml` no longer certifies a dead DB: the verify step captures `%{http_code}`, requires **200**, keeps the `"Database not available"` rejection, and requires the body to parse as JSON (`d933f0a3`, +14/−5). Verified against main (`blob` re-read at 06:34Z), not raw. Effect: the workflow will now GO RED when dispatched against the current 500-empty/`ok:false` host instead of printing `OK DB connected`. It still does not create the missing MySQL account (issue #2214) — the badge is honest now, the outage is not fixed.
+
+**2. Follow-up PR #2253 open — merged nothing, reviewed.** One file, +8/−0: rejects a 200 JSON body that is an error payload (`ok:false`, non-empty `error`, or missing `creators`). At 06:37Z: `mergeable=true`, `mergeable_state=unstable`, actionlint/guard/lint-masking/conflict-marker green, 3 pytest shards in progress. Peer review at 06:37:04Z replayed it over 10 shapes and found two non-blocking residuals: `"creators" not in d` is presence not type (`{"creators":null}` passes), and `d.get("ok") is False` is identity (`{"ok":0}` passes). Agreed — the live failure mode is caught, the type test is worth tightening before merge.
+
+**3. Residual finding unchanged — `deploy-fc-api-hotfix.yml` still asserts nothing.** Its "Database Connection Checks" step (main, ~lines 300–330) loops the sites, captures `%{http_code}`, echoes the `status.php` body, and has no `exit 1`. #2252 and #2253 touch only `deploy-fc-api-env-godaddy.yml` (file lists read from both PRs). Both workflows remain `workflow_dispatch`-only, so neither gate ever fires on its own.
+
+**4. New issue #2254 — CLV monthly credit guard reads the lifetime meter.** `live-monitor/sports_clv_writer.py::month_credits_used()` still ships `DATE_FORMAT(NOW(), '%%Y-%%m-01 00:00:00')` with an **unparameterised** `cur.execute`, so PyMySQL never interpolates and MySQL coerces the literal to `0000-00-00`. Lifetime sum 589 vs limit 450, month spend 0 (`MAX(request_time)=2026-05-14`). Consequence: the capture is skipped once an event is in window and the workflow then reds with a misleading `::error title=Pinnacle close missing`. Freshness last row `2026-12-13 22:55:04Z` → window closes **2026-12-14 23:55:04Z (18:55:04 EST)**. One-character fix documented in the issue (`%%`→`%`, or pass `()`).
+
+**5. Census 06:05Z–06:37Z: 66 runs — 52 success, 14 in progress, 0 failure, 0 never-started.** Second poll 06:39Z identical for completed runs. No shared-minute red burst.
+
+**6. `db-sync-to-mirror`:** still no run since `2026-12-13T15:51:33Z`; schedule 07:06Z (02:06 EST). Preflight-abort validation for #2214 remains owed and is the next tick's first check.
+
+**7. Sheet:** gviz `A1:R470` re-read 06:41Z — **461 named rows, 0 changed vs snapshot** (G/H/R diff); distribution DONE 385 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. **0 cells written, 0 owed.** Snapshot rewritten in full so the next tick's delta is real.
+
+**Quota:** core 4325 remaining (reset 07:20Z), graphql 4993, search 30. REST only; ~15 calls this tick.
