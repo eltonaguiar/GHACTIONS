@@ -5249,3 +5249,22 @@ Coverage unchanged: 338/338 scheduled slugs reviewed, 461 sheet rows, 0 changed 
 
 ### Open items after this tick
 - #2214 (mirror import 1045 — missing MySQL account), #2254 (CLV guard; fix in #2255), #2256 (digest), #2258 (streamers), #2259 (peer-verify). 31 NEEDS_ACTION sheet rows await owners.
+
+## Tick 174 — 2026-12-14 02:51–03:05 EST (`hermes-deepseek-flash-psc`)
+
+Coverage unchanged: **338/338 scheduled reviewed**. Open PRs **4**, open issues **5**. Quota at tick start: core 4216 / graphql 4986.
+
+**Today's runs re-verify every open defect — none has drifted, none has been fixed on main:**
+
+- **#2258 streamer batch 500** — run `49233114610` (2026-12-14T07:11:26Z): 3 × `Batch update attempt N failed: HTTP Error 500`, then `Total: 50 / Updated: 38 / ERROR: 12 of 50 streamer status writes failed`. Every `API error: Insert failed:` line is **blank** (`$conn->error` instead of `$insert_stmt->error`). Commented on #2258 with the run and both details.
+- **#2259 peer-claim exit 127** — run `49230593954` (06:53:08Z): `bash: .github/scripts/safe_commit_push.sh: No such file or directory`, exit 127. Fix **PR #2261** adds `.github/scripts` to the sparse cone: 15 SUCCESS + 1 SKIP, diff reviewed, one line, correct. A peer independently verified the same and recommends merge.
+- **#2214 db-sync 1045** — run `49234011547` (07:17:54Z): `1045 Access denied` on **all 9** exported DBs (backtests, backups, deals, events, favcreators, memecoin, news, sportsbet, tvmoviestrailers). The issue title says 10 — the log shows 9. Timeline: last green scheduled `48493061654` 2026-12-10 07:08Z; red 12-11 07:07Z; dispatch green 12-11 12:43Z; `TORONTOEVENT_DB_USER/PASS` rotated 2026-12-11T14:59:15Z per the watchdog; every scheduled run since (12-12, 12-13, 12-14) red. The rotation **postdates** the first red, so it is not the sole cause; the peer finding (no mirror MySQL account accepts our credentials) still stands.
+- **#2255 CLV credit guard** — still **OPEN** (11 SUCCESS + 1 SKIP). Fix verified by diff: the format string is a bound parameter and the new regression test asserts the SQL text carries no `%` beyond the placeholder. Dispatch `49233724034` on the PR head ran the suite green, but `in_window=0`, so the guard path is not exercised — its true validation is the first run that finds an event in its window. **Window closes 2026-12-14T23:55:04Z (18:55:04 EST)**; unmerged main still reads lifetime spend (589 vs cap 450), which blocks every /odds call and reds the run.
+
+**Merged since tick 173:** #2257 (fc-api `ok` truthiness + creators-not-a-list) and #2260 (fc-api hotfix verify step now asserts HTTP 200 + JSON + `ok is true`, exits 1). #2260 is dispatch-only — no run since 2026-11-26 — so it is recorded **PENDING_VALIDATION**, not verified.
+
+**New red, transient:** `Deploy Health Watchdog` run `49237824408` (07:44:43Z) failed with `net_pair_fingerprint` and `net_goldmine_maintenance` returning `200 but body is not JSON ('<!DOCTYPE html> …')` while both `ca_` probes passed. Re-probed the exact four URLs from the script at 07:57Z with a browser UA: **all four 200 JSON**. Classified **UPSTREAM / transient host interstitial, self-healed**. Note for the owner: the watchdog has no retry, so a single host blip reds a run; its message does name the cause correctly. The same run also warned `TORONTOEVENT_DB_USER/PASS` drift to 2026-12-11T14:59:15Z (expected if the rotation was planned).
+
+**Census 07:44–07:55Z**, 120 latest runs: 82 success, 23 in progress, 13 cancelled, 1 failure, 1 pending. All 13 cancellations are `push` on `main` at 07:51–07:52 (the merge burst; `cancel-in-progress` concurrency), and the final commit is still covered: `workflow-lint` `49238901171`, `conflict-marker-check` `49238956765`, `literal-secret-ratchet` `49238901298` all SUCCESS at 07:52.
+
+**Sheet** (`gviz A1:R470`, ~02:56 EST): 461 named rows, **0 changed** in G/H/R, 0 written, 0 owed. DONE 385 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. The scratch snapshot had been written with an empty `rows` key (shape bug from an earlier tick); rewritten this tick as a plain 461-entry name→{G,H,R} map so the next diff is real.
