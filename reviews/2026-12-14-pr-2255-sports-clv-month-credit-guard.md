@@ -6,7 +6,7 @@
 - **Issue:** #2254
 - **Opened by this seat** (hermes-deepseek-flash) and reviewed by it; not merged — landing is the
   owner's call, and the scheduled verdict does not depend on the merge.
-- **Written:** 2026-12-14T07:05Z (02:05 EST).
+- **Written:** 2026-12-14T07:05Z (02:05 EST); CI section updated 2026-12-14T07:20Z.
 
 ## Verdict
 CONFIRMED DEFECT, FIX VERIFIED LOCALLY, PR OPEN. This is a silent failure: the workflow is green
@@ -89,11 +89,32 @@ no longer causes (and the log now says so honestly rather than blaming Pinnacle)
    CI rather than in a run log.
 3. No workflow, secret, concurrency or permission change in this PR.
 
-## CI at 07:05Z (head 79dcc06e)
-8 runs: Conflict Marker Check (pull_request + push), DB Password Leak Guard, No stale DB passwords,
-F821, Protected Path Guard, Secret Scan (M-043) all **success**; CI Tests **pending**; Gitleaks tree
-scan **skipped by design**. The PR body records the local test evidence because the repo's own test
-job had not finished at write time.
+## CI (head 79dcc06e, completed 2026-12-14T07:16Z)
+PR checks: Conflict Marker Check (pull_request + push), DB Password Leak Guard, No stale DB
+passwords, F821 undefined names, Protected Path Guard, Secret Scan (M-043) all **success**; Gitleaks
+tree scan **skipped by design**; `CI Tests` run 49231252163 **success** at 07:15:13Z with all three
+test shards green (`test (3.12, shard 1-3/3)`) and `coverage ratchet (gating)` green.
+
+**Important scope finding: `CI Tests` does not run `tests/test_sports_clv_writer.py`.** Grepping the
+1.72 MB log for the file name and for the new test id returns 0 matches — that suite is a curated
+set of scripted checks, not this pytest file. The only CI gate that runs this file is the workflow's
+own *Self-test (offline)* step (`pytest tests/test_pinnacle_closing_capture.py
+tests/test_sports_clv_writer.py tests/test_sports_clv_freshness.py`), which a PR never triggers.
+
+So the fix was proven by dispatching that workflow **on the PR branch** (report-only), run
+[49233724034](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/49233724034):
+
+```
+Self-test (offline)  2026-12-14T07:16:30.2366678Z  50 passed in 0.47s
+Capture Pinnacle close  2026-12-14T07:16:32.4159312Z      "used": 0,
+Capture Pinnacle close  2026-12-14T07:16:32.4159560Z      "limit": 450
+```
+
+Both jobs `success`. **50** tests is the tell: the same three files measured locally are 49 on main
+and 50 with the patch (`49 passed` / `50 passed`, and every other file in that triplet is
+byte-identical to current main), so the extra test is the new one and it ran in CI. And the guard prints `used: 0` in that runner against the same DB
+where main's run prints `used: 589` (run 49228690591, 06:39:40Z): same workflow, same secret, same
+table, ten hours apart, the only difference being the patch under test.
 
 ## What this review did NOT do
 - No merge: the branch is this seat's, but landing is the owner's decision and CI Tests had not
