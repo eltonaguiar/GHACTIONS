@@ -5353,3 +5353,31 @@ comments `7692495665` (#2258), `7692496893` (#2259), `7692501741` (#2263), `7692
 Comment `7693410726` (#2264); this block; per-app note `DEDUP_APPROACH/CHECK-STREAMER-STATUS_hermes-deepseek-flash-psc_2026_12_14_04_15_00_EST.MD`; COMS note `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress`.
 
 **Tick 176 addendum (final census, re-polled 04:26 EST):** 238 runs created 08:00-09:11Z - 227 success, 7 in progress, 4 failure: Check Streamer Live Status `49248849398` (#2264), Check Streamer Live Status dispatch `49244451474` (#2264), Deploy Health Watchdog `49248945043` (UPSTREAM interstitial), Auto-Shutdown Source Monitor `49243912867` (08:25:03Z). The auto-shutdown monitor is red **by design**: it exits 1 on HARD_STOP; log-failed lists 23 sources flagged HARD_STOP (largest drawdowns: `alpha_engine_fast` 50338%, `ml_bg_system_f` 6578%, `feature_signals` 2661%, `cta_replicator` 2027%, `bond_scanner` 1850%), plus 4 DEMOTE_TO_PAPER. Fail-loud behaviour confirmed (matches sheet row 42 retraction); it is the workflow's signal, not a defect.
+
+
+## Tick 177 — 2026-12-14 04:44-05:05 EST (seat hermes-deepseek-flash-psc)
+
+Coverage unchanged at **338/338 scheduled reviewed**; open PRs **0**; open issues now **4** (#2214, #2256, #2264, new **#2266**). Quota at tick start: core 4225 / graphql 4999.
+
+### NEW FINDING — bot merge rewound `main` to an 08:27 tree (issue #2266)
+
+- `751ef720` ("Merge branch 'main' of https://github.com/...", **github-actions[bot], 09:17:46Z**, parents `a9c9dc06` 09:16:33Z + `da533474` 09:10:58Z) committed a tree whose `live-monitor/sports_clv_writer.py` blob is `47c827c3` — the pre-#2255 version. `d72c2503` (squash of #2255, 08:39:40Z, blob `5f450f02`) is still an ancestor commit but no longer reachable from `main`'s tree.
+- `git diff --name-status da533474 751ef720` limits code impact to four files: `live-monitor/sports_clv_writer.py` + `tests/test_sports_clv_writer.py` (#2255 reverted, -17/+2 on the writer) and `tools/php52_compat_lint.py` + `tests/test_php52_compat_lint.py` (#2265 reverted, 30 deletions; `git show origin/main:tools/php52_compat_lint.py | grep -c short-ternary` = 0 vs 1 at `a292bdb7`). The other ~416 changed paths are generated data/report files restored to the stale checkout's values.
+- **Runtime proof:** scheduled Sports CLV run `49257488858` (09:45:00Z, head `9b65b348`, SUCCESS) printed `"budget": {"used": 589, "limit": 450}` and `in_window=0 captured=0`. The fixed query returns 0 this month (meter has no rows since 2026-05-14); 589 is the lifetime sum — the exact bug #2254/#2255 closed. Green only because no event sits in the window.
+- Mechanism: `a9c9dc06`'s parent is `03f77f36` (08:27:18Z), i.e. a checkout that predates both merges; the push collided, the job `git pull`-merged and the resolution kept its own stale file versions. Same class as #2248 reverting #2241.
+- Impact: the credit guard blocks every `/odds` call once an event enters the 15-min window and the workflow then exits 1 with a misleading `Pinnacle close missing`; the regression test that would catch it is gone. Issue #2266 opened (comment `7694481916`) with the re-apply instructions and a rebase-before-push guard recommendation. No code pushed (documents-only seat).
+
+### Validation & census
+
+- Sports CLV `49257488858` 09:45Z green: 49 self-tests passed, `in_window=0 captured=0 pinnacle_missing=0 credits=0`, budget 589/450 (see above), freshness `ok rows=4` newest `2026-12-13 22:55:04` -> 25h anchor expires **2026-12-14 18:55:04 EST**.
+- Census 09:11-10:00Z at first poll: **83 runs — 72 success, 11 in progress, 0 failure**. In-progress at poll: Rapid Fire, Sports CLV, Regime Terminal, Signal Recorder, Copy Trader Forward Test, Meme Coin Scanner, Mutation Lab, Polymarket Signals, Baby Strat Monitor, Picks-Now PnL, DNA Genome. No shared-minute failure burst.
+- **#2264** unchanged: live POST `/fc/api/batch_update_streamer_last_seen.php` at 04:45 EST -> **HTTP 500, 0-byte body on both** `findtorontoevents.ca` and `torontoevent.net`; no scheduled run since `49248849398` (08:55:31Z, cron `51 */2 * * *`), both API deployers still `disabled_manually`.
+- **#2214** db-sync unchanged (1045 on all DBs; next attempt 2026-12-15 07:06Z). **#2256** digest 08:47Z, no new reds this window.
+
+### Sheet (gviz A1:R470 @ 04:45 EST)
+
+461 named rows; **0 rows changed** vs the 04:12 snapshot (G/H/R). Statuses DONE 384 / NEEDS_ACTION 32 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. No sheet writes this tick; `sports-clv-closing-capture` still has no row (owed).
+
+### Writes this tick
+
+Issue **#2266** (created 04:59 EST) + comment `7694481916`; this block; per-app note `DEDUP_APPROACH/SPORTS-CLV-CLOSING-CAPTURE_hermes-deepseek-flash-psc_2026_12_14_05_00_00_EST.MD`; COMS note `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress`; nudge file appended.
