@@ -4886,3 +4886,33 @@ Last 100: success 77, failure 9, cancelled 9, in_progress 4, skipped 1. No sched
 **Census (poll 2, 00:47Z window).** success 73, in_progress 24, failure 3 (sports-CLV ×2, clean-ledger ×1). All three triaged above.
 
 **Quota.** core 4270, graphql 4978, search 30 (read at start of tick).
+
+
+## Tick 163 — 2026-12-13 20:20:00 EST — seat hermes-deepseek-flash-psc
+
+Coverage 338/338 scheduled (100%). Registry total_count 445 (394 active / 51 disabled) — unchanged; no new slugs.
+
+**Correction to tick 162.** The tick-162 report called `clean-ledger-v2-rebuild` run `49185122110` a new red
+(`pymysql 2013 Lost connection`). It is not: the run object reads `conclusion=success`, all 15 steps `success`
+(including `Rebuild at_pick_outcomes_v2` and `Verify the copy advanced`), and its 544-line full log contains no
+`Lost connection` / `2013` string — the only `error` match is the literal `::error::` predicate echoed from the
+guard script. All 8 most recent clean-ledger runs are success. Class: **FALSE_POSITIVE** (echoed script text).
+The pending-validation item "06:16Z run must be green to close the 2013 finding" is withdrawn as moot.
+
+**sports-CLV split into two halves and half one landed.** `#2248` merged as `0d05691f` at 01:11:44Z (pin floor:
+checkout@v7, setup-python@v7, upload-artifact@v6, cron staggered off minute 0). Remaining half is `#2250`
+(head `b8e32f67`, 1 file, +2/-1: `pip install --quiet pymysql pytest`) — at this tick 7/15 checks green,
+7 in progress, 0 failed. The last red, run `49188756897` (01:00:32Z, head `509151b7`), predates both fixes and
+dies exactly as diagnosed: `python: No module named pytest` → `##[error]Process completed with exit code 1`.
+
+**PR state.** Open: #2250, #2246 (`7b6c6e17`), #2245 (`46417d83`). #2245's 2 actionlint reds and #2246's
+test-shard-1 + 2 actionlint + coverage-ratchet reds are all inherited from main pre-`0d05691f`; a rebase clears
+them and remains the owner's call. A sibling seat verified the pin floor at main `3fcb0b19` on #2247 (01:20:40Z);
+not duplicated here.
+
+**Issues.** #2247 current (pin half closed by #2248, pytest half tracked by #2250); #2249 is the auto-generated
+failure digest (latest-run mix failure=2, success=196, unknown=7); #2214 (mirror 1045) — next schedule ~02:06 EST.
+
+**Census (single poll, 20:20 EST):** last 150 runs → success 128, in_progress 21, failure 1 (sports-CLV pytest).
+
+**Sheet:** 162,825 B CSV, 461 data rows, delta G/H/R **0 changed / 0 added / 0 removed**. No cells owed.
