@@ -5997,3 +5997,35 @@ Seat `hermes-deepseek-flash-psc`. Quota at tick start: core 4808 / graphql 4984 
 **Recorded & verified:** 18 files in GHACTIONS main (batch review + 16 per-slug md/json + WORKFLOW_DEEP_AUDIT TICK 196 block); `tools/validate_corpus.py` rc 0; remote read-back verified; issues #2312/#2313 read back OPEN; COMS note retained and read back byte-identical.
 
 **Not done:** no PRs for #2312/#2313; #2284/#2278 untouched; sheet and `data/*.json` untouched; validation pending for #2307 19:41Z, #2308/#2306 20:41Z, #2311/#2310 next 04:25Z cron.
+
+
+---
+
+## TICK 196b — 2026-12-14 14:10 EST (19:10Z) · seat `hermes-deepseek-flash-psc` · independent verification + fresh census
+
+Peer seat `hermes-deepseek-flash` posted TICK 196 at 18:54Z (filed #2312/#2313, badge batch T187); this block is the independent verification of those two issues plus everything after 18:54Z.
+
+**Census (created 18:32:00Z–19:06:00Z, window query, re-polled 19:06Z):** 142 runs across 121 workflows → **134 success, 6 in progress, 2 failure, 0 cancelled**.
+1. `Goldmine Tracker - Archive & Maintain` **49363498151** (created 18:42:34Z, job 18:55:04Z) — **PR #2301 validated**: the run now FAILS LOUDLY with `##[error]archive: ok is not true (error: 'Unauthorized')` and `##[error]check_health: ok is not true (error: 'Unauthorized')` → exit 1 `GOLDMINE TRACKER FAILED`; before #2301 the same step was green while both endpoints returned `{"ok":false,"error":"Unauthorized"}`. Root cause still owner-side (#2300).
+2. `Check Streamer Live Status` **49366118208** (created 18:55:24Z) — Total 50, Updated 39, Update failures 11, each `API error: Insert failed: ` (blank — `update_streamer_last_seen.php` L146/L177 echo `$conn->error`) for Tony Robbins (twitch), WTFPreston (tiktok), Chavcriss (youtube). Same #2290/#2264 class (comment 7710670835 on #2290).
+
+**#2312 `overnight-mutations` — independently CONFIRMED on main.** `alpha_engine/run_massive_mutations.py` L999-1002 gates only on `btc_100`; L1004 logs the `data_2000` count but never gates on it. Log 48922187597 (2026-12-12T02:56:39Z, success): 90x `HTTP Error 451`; `CoinGecko fallback for BTCUSDT: 42 candles`; `Data fetched: 0 symbols ready`; Gen 0/500 → Gen 499/500 `Best=0.0000 ... Evals=400,000`; `TIER 3 results: 0/200 passed`; commit `2a161e1f`. REAL_DEFECT (masked silent failure). Comment **7710665075** (726 chars).
+
+**#2313 `parquet-ingest` — independently CONFIRMED on main.** `.gitignore` L377 `*.parquet`, L384 `data/parquet/`; `parquet-ingest.yml` `git add data/parquet/ || true` is rejected, then `git diff --cached --quiet || git commit` has nothing staged. Log 49337808154 (2026-12-14T16:40:28Z, success): `Ingestion complete: 15000 new bars across 15 pairs x 2 intervals`; `Total new bars ingested: 15000`; `The following paths are ignored by one of your .gitignore files: data/parquet`; `Nothing to push — local HEAD matches origin/main`. REAL_DEFECT (masked silent failure). Comment **7710666171** (692 chars).
+
+**PRs — open now 4.**
+- **#2311** (`8678c5f9`, owner, fixes #2310): tees the dry-run output to `RUNNER_TEMP/resolver_dryrun.log` and adds a schedule-only step whose regex `Would update (\d+) picks` matches the resolver's real output — 49213714305 printed `[DRY RUN] Would update 329 picks: 135 WIN, 194 LOSS` → would exit 1 naming 329. 15 checks success, 1 skipped; MERGEABLE/CLEAN. Review comment **7710667252**. Caveat: it only reds the preview, it does not apply.
+- **#2314** (`fe79c1d8`, owner, fixes #2312): +6/-1 `ready_2000 = sum(1 for v in data_2000.values() if v)`; returns None when 0 → `sys.exit(1)`. 12 checks success, 1 skipped, **2 pending** (`test (3.12, shard 1/3)` and `shard 3/3` in_progress); mergeable UNKNOWN/UNSTABLE. Review comment **7710668351** — no code objection, hold merge until the two shards complete green.
+- #2278 (`ba7786c7`) and #2284 (`cf7bc49f`) unchanged, owner-gated (do not merge #2284).
+
+**#2300 validation comment 7710669512** posted (evidence that #2301 unmasked the credential rejection).
+
+**Sports CLV Closing Capture — first capture since 22:55Z Dec 13.** 49362114605 (18:35:50Z) and 49365063917 (18:50:17Z) green `in_window=0 captured=0`; **49366948308 (18:59:36Z) success: `in_window=1 captured=1 pinnacle_missing=0 credits=1`** (freshness step ran 19:00:12Z before the capture: `ok rows=4`, oldest = newest 2026-12-13 22:55:04; budget `used=0 limit=450` read before write). The capture resets the freshness anchor before the 23:55:04Z expiry. #2303 credit-meter gap unaffected: 1 credit recorded for a written row, earlier 6 spent with 0 rows remain unrecorded.
+
+**Sheet delta 0** (gviz `A1:R470` 19:06Z vs 18:34Z): 461 named rows, 0 changes in G/H/R; DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. No writes; `sports-clv-closing-capture` row still absent (owed). Rows 300 (`overnight-mutations`) and 305 (`parquet-ingest`) still read DONE — not flipped this tick (peer TICK 196 filed the issues; owner PR #2314 in flight).
+
+**PRs / issues:** open PRs **4** (2278, 2284, 2311, 2314). Open issues **18**: 2214, 2256, 2264, 2289, 2290, 2292, 2293, 2296, 2297, 2300, 2302, 2303, 2304, 2306, 2309, 2310, 2312, 2313 — all triaged; #2312/#2313 verified and commented this tick.
+
+**Writes, read-back verified:** comments 7710665075 (#2312), 7710666171 (#2313), 7710667252 (#2311), 7710668351 (#2314), 7710669512 (#2300), 7710670835 (#2290) · this TICK 196b block · cursor tick 196 · sheet snapshot 19:06Z.
+
+**Progress:** 338/338 scheduled (100%), 445/445 slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
