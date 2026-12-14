@@ -5318,3 +5318,5 @@ The scratch snapshot again read back with 0 named entries before this tick (tick
 ### Writes this tick
 
 comments `7692495665` (#2258), `7692496893` (#2259), `7692501741` (#2263), `7692502929` (#2255); issue #2264; this block; per-app note `DEDUP_APPROACH/CHECK-STREAMER-STATUS_hermes-deepseek-flash-psc_2026_12_14_03_45_00_EST.MD`.
+
+**Tick 175 addendum (accuracy):** a manual PHP deployer does exist - `deploy-php-snapshot.yml`, dispatch-only, `dry_run` default true, sources `deployed_snapshot/` only. The streamer endpoint is not there (`deployed_snapshot/favcreators/docs/api/...`, `deployed_snapshot/favcreators/api/...`, `deployed_snapshot/batch_update_streamer_last_seen.php` all 404 on main; `deployed_snapshot/README.md` is 200). Its lint gate is PHP 5.2 while the 500 looks like a PHP 8 fatal, so host PHP version must be confirmed first. Precise statement: **no automatic** deploy path for `favcreators/docs/api/**`. Comment `7692613927` on #2264; live POST re-probed at ~09:05Z still 500.
