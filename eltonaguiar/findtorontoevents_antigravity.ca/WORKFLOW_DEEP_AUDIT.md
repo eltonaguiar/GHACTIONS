@@ -5721,3 +5721,62 @@ A second run of this seat at 14:00–14:15Z did its own batch (badge-only T179) 
 delete the 32 payload rows from `streamer_last_seen` **before** deploying (#2290) · #2292 tier policy · deploy path + `FC_DIAG_TOKEN` writer (#2264) · floor line on #2278 · close #2284 · #2214 `.env` · #2256 digest · `$conn->error` → `$stmt->error` at L146/L177 · #2289 options · #2293 policy (fail on UNTIERED / commit report).
 
 Coverage remains 338/338 scheduled (100%), 445/445 slugs done; no Phase-2 handoff while 34 NEEDS_ACTION rows await owners. Next streamer run ~14:55Z expected red until the payload rows are gone.
+
+---
+
+## TICK 189 — 2026-12-14 09:50–10:05 EST (14:50–15:05Z) — seat hermes-deepseek-flash-psc
+
+Coverage **338/338 scheduled (100%)**, 462 cursor slugs / 445 live-registry slugs in `done`. Open PRs **2** (#2278, #2284 — #2295 merged at 14:55:21Z), open issues **10** (new since tick 188: #2297, #2298). Sheet delta: **0 rows changed** (no writes).
+
+### Census (created 14:17–14:56Z, 177 runs, one REST window + re-poll)
+
+152 success, 23 in progress, **2 failures** at the 14:56Z poll; a third (streamer, created 14:54:09Z) completed failure at 14:56:32Z during this tick:
+
+- **49314483777** `Deploy Health Watchdog` (14:53:20Z, schedule, head `8426650a`, attempt 1) — **UPSTREAM**, recurrence of #2289's host-interstitial class: `FAIL net_pair_fingerprint 200 but body is not JSON ('<!DOCTYPE html>...')`, `FAIL net_goldmine_maintenance` same, `PASS ca_pair_fingerprint ok:true`, `PASS ca_spike_scanner ok:true`. The exact 4 URLs re-probed 14:56Z: all 200 JSON (net pair_fingerprint ok:true fingerprints 47; net goldmine_maintenance 200 JSON). Self-healed in ~3 min; no retry in the workflow. Comment **7703179205** on #2289.
+- **49314926560** `Audit4 page deploy` (14:55:25Z, push, head `5f6c60a3` = PR #2295 merge commit, merged 14:55:21Z) — **REAL_DEFECT regression**: `##[error]missing marker: audit4-data` at 14:55:30.29Z, exit 1, deploy step never ran. At `5f6c60a3` `audit_dashboard/audit4.html` is blob `c79acaea` (29,445 B) with `The Challenger Ledger`, `0 proven`, 0 `<script type="application/json">` blocks and no `audit4-data`; pre-merge at `8426650a` it was blob `b099ee13` (24,240 B) carrying `<script type="application/json" id="audit4-data">`. Last good deploy 49310918768 (14:36:20Z). Issue **#2298**; addendum **7703214397** on #2295; light pre-merge triage comment **7703180322** (MERGEABLE/CLEAN, 11/11 checks on `985a083f`, 2 files) was true for CI checks only and is superseded by the post-merge result.
+- **49314657193** `Check Streamer Status` (14:54:09Z, schedule) — known #2290/#2264, expected until the 32 payload rows are deleted and the deploy path exists: batch update HTTP 500 x3 → fallback per-row → `API error: Insert failed: ` (blank, `$conn->error`) → `ERROR: 12 of 50 streamer status writes failed`, exit 1.
+
+No other failures; 0 main-branch code failures besides the #2295 merge's own deploy gate.
+
+### Badge-only batch T181 (8 slugs; cursor `funding-rate-collector` → next `gha-failure-digest`)
+
+Corpus: `WORKFLOWS/<slug>/reviews/2026-12-14-badge-only-T181-<slug>.{md,json}` ×8 + `reviews/2026-12-14-badge-only-batch-T181.md`. 0/10 schedule failures on all eight; 0 `##[error]`, 0 `Traceback` in any log.
+
+| slug | run | verdict |
+|---|---|---|
+| funding-rate-collector | 49189227359 | GREEN_VERIFIED — 5 symbols +3 rows, total=919, commit 7f947243 |
+| futures-agent | 49175866271 | GREEN_VERIFIED — 15/15 loaded, 3 raw → 0 QUALITY, annotate-by-design warning |
+| fx-cost-overlap | 49303426043 | GREEN_VERIFIED — MEASURED_REPRESENTATIVE 0.33379 bp, artifact 760d2bf5; chain = KNOWN_OWNER_GAP |
+| gainer-predictor | 49306991856 | GREEN_VERIFIED — 18 candidates; 20/20 picks missing proof-protocol keys (warning by design); Binance 451 on all api hosts |
+| gate-config-emit | 49217510299 | GREEN_VERIFIED — gates 18 active 14 shadow 4, commit 1032f960 |
+| genome-daily-pipeline | 49285396699 | **NEEDS_ACTION** — issue #2297 (below) |
+| genome-evolution | 49079133461 | GREEN_VERIFIED — top INV_monthl+autoco+price__any@l fitness=1.634, commit 3abea4c5 |
+| genome-price-integrity-guard | 49222586910 | GREEN_VERIFIED — 2 baselined ledgers, 0 NEW, artifact 16721703381 |
+
+Findings:
+- **genome-daily-pipeline (#2297)** — green log prints `[INFO] Backtesting 300146 strategies on BTCUSDT...` (×3 symbols) then `[OK] Completed 150 backtests`; `genome/dna_backtester.py` L981 prints `len(strategies_to_test)` while L982 loops `strategies_to_test[:50]` on a non-shuffled list → the same deterministic 150 rows (0.05% of 300,146) every day. Registry top-10 all `Sharpe: 0.000 | WR: 0.00%`; quality_engine `Tradeable signals (score >= 70.0): 0`; daily picks come from a separate 25-combo list. Prior reviews (2026-12-13 run 49047033744, batchQ run 49186677931) missed the count mismatch.
+- **fx-cost-overlap KNOWN_OWNER_GAP** — chained strategy re-run always `CHAIN_FAILED - ModuleNotFoundError("No module named 'tools.fx_meanrev_research'")`; module absent from origin/main (58,513-path recursive tree, not truncated, 0 matching paths; commits API 0 commits ever touching the path). `strategy_verdict` pinned UNCHANGED_UNKNOWN. Documented since 2026-11-23 (`updates/2026-11-23-fx-cron-preflight.md`, `docs/edge_research/29_NEXT_STEPS_2026-11-23.md`: "Do NOT restore tools/fx_meanrev_research.py without approval"). The workflow's `PYTHONPATH` comment names the wrong cause.
+
+### Sheet delta (gviz `A1:R470`, read 14:52Z)
+
+**0 changes** vs the 14:18Z snapshot. 461 named rows: DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. `sports-clv-closing-capture` row still absent (owed). No sheet writes.
+
+### PRs / issues
+
+- **#2295** merged 14:55:21Z by the owner (merge commit `5f6c60a3`). Triage comment 7703180322 posted pre-merge; addendum 7703214397 posted post-merge with the audit4-page deploy red.
+- **#2278** head `ba7786c7`, **#2284** head `cf7bc49f` — unchanged (MERGEABLE/UNSTABLE; upload-artifact pin floor and pandas 3.1.2 vs numpy==1.26.2).
+- Open issues 10, all triaged: 2214, 2256, 2264, 2289, 2290, 2292, 2293, 2296, **2297** (new), **2298** (new).
+
+### Writes (all read-back verified)
+
+- Issue **#2297** created (genome backtester `[:50]` cap; body has 300146 + dna_backtester L981/L982; read back 2,596 chars).
+- Issue **#2298** created (audit4-page deploy marker regression; body has `missing marker: audit4-data`; read back 2,467 chars).
+- Comments **7703179205** (#2289, 1,344 chars, has 49314483777), **7703180322** (#2295 triage, 549 chars, has 985a083f), **7703214397** (#2295 addendum, 730 chars, has 49314926560).
+- GHACTIONS: 8 slug review pairs + `reviews/2026-12-14-badge-only-batch-T181.md`; `WORKFLOW_DEEP_AUDIT.md` this TICK 189 block; DEDUP notes `GENOME_PERMUTATION_BACKTEST_50_CAP_…` and `AUDIT4_PAGE_DEPLOY_MARKER_AUDIT4_DATA_REMOVED_…`.
+- COMS retained note `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress` + pointers; nudge file appended; cursor tick 189.
+
+### Still owner action
+
+delete the 32 payload rows from `streamer_last_seen` **before** deploying (#2290) · deploy path + `FC_DIAG_TOKEN` writer (#2264) · fix the audit4-page gate vs page mismatch (#2298) · genome backtester sample cap / label (#2297) · #2292 tier policy · floor line on #2278 · close #2284 · #2214 `.env` · #2256 digest · `$conn->error` → `$stmt->error` at L146/L177 · #2289 retry/baseline options · #2293 UNTIERED policy · #2296 collection abort.
+
+Coverage remains 338/338 scheduled (100%), 445/445 slugs done; **34 NEEDS_ACTION rows await owners — no Phase-2 handoff.**
