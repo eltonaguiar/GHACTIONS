@@ -1,38 +1,38 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "ops-db-egress-probe",
- "file": "ops-db-egress-probe.yml",
- "path": ".github/workflows/ops-db-egress-probe.yml",
- "kind": "active",
- "workflow_state": "active",
  "category": "dispatch",
- "event_type": "workflow_dispatch",
- "triggers": [
-  "workflow_dispatch"
- ],
- "crons": 0,
- "priority_quadrant": "Q?",
- "shard": 0,
  "claimed_by": null,
- "reviewed_at": "2026-12-11",
- "runtime_verified": false,
- "last_completed_run": {
-  "id": 48668798620,
-  "conclusion": "success",
-  "at": "2026-12-10T23:04:33Z",
-  "branch": "main"
- },
+ "crons": 0,
+ "event_type": "workflow_dispatch",
  "evidence": {
   "workflow_yml": {
-   "sha256": "ef5d9fb5b6f3bb61815895033fd6d8cd1804e7beab8fcffdc28294437db98af7",
    "bytes": 9677,
-   "git_blob_sha": "34d6ff2c2e1a31a4c44de5d48f525516f2674b3a",
    "captured_at": "2026-12-11T06:22:16Z",
+   "git_blob_sha": "34d6ff2c2e1a31a4c44de5d48f525516f2674b3a",
+   "sha256": "ef5d9fb5b6f3bb61815895033fd6d8cd1804e7beab8fcffdc28294437db98af7",
    "source": "GitHub contents API ref=main"
   }
  },
- "verdict": "PROVISIONAL_GREEN",
- "verdict_note": "no corpus row existed (dark-workflow lint). Latest run 48668798620 (workflow_dispatch, main, success, 2026-12-10T23:04Z); dispatch-only probe, log-level review pending.",
- "last_reviewed_utc": "2026-12-11T06:22:16Z",
- "reviewed_by": "hermes-cron-fleet-review"
+ "file": "ops-db-egress-probe.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-10T23:04:33Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48668798620
+ },
+ "last_reviewed_utc": "2026-12-13T20:15:00Z",
+ "path": ".github/workflows/ops-db-egress-probe.yml",
+ "priority_quadrant": "Q?",
+ "reviewed_at": "2026-12-13",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": false,
+ "schema": "gha-workflow/v1",
+ "shard": 0,
+ "slug": "ops-db-egress-probe",
+ "triggers": [
+  "workflow_dispatch"
+ ],
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "T163 badge-only: SILENT_FAILURE on run 48668798620 (workflow_dispatch, main, 2026-12-10T23:04Z). Run was dispatched with EXPECT_LOGIN: yes and concluded success while the 'Compare the two DB passwords' step reported BOTH production secrets rejected: 'DB_PASS_STOCKS SET=yes -> LOGIN FAIL 1045 1045 (28000): Access denied for user \\'ejaguiar1_sportsbet\\'@\\'142.181.219.3\\' (using password: YES)' and the identical line for MYSQL_PASSWORD. Control: the prior step logged 'LOGIN: OK' from the same gx10 host using the rotated LAN password, so the host/route is healthy and the two repo secrets are the rejecting pair. The compare step has no exit logic, so expect_login=yes cannot fail the job - a declared gate that cannot gate.",
+ "workflow_state": "active"
 }

@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 464 workflows | 9 shards
 
-Verdicts: BY_DESIGN=60, COST_DEFECT=1, GREEN_VERIFIED=388, PROVISIONAL_GREEN=4, RED=4, SILENT_FAILURE=7
+Verdicts: BY_DESIGN=60, COST_DEFECT=1, GREEN_VERIFIED=391, RED=4, SILENT_FAILURE=8
 
-Final states: ACTIVE_WORK=80, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=345 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=77, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=348 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=225, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -135,6 +135,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `daily-prices-yf-refresh` | 3 | 13 | 0 | 48746955642 | STABLE | 48746955642 | - |
 | GREEN_VERIFIED | Q4 | schedule | `daily-scrutiny-engine` | 0 | 25 | 0 | 48738714074 | STABLE | 48738714074 | - |
 | GREEN_VERIFIED | Q4 | schedule | `daily-top-picks-filter` | 0 | 208 | 0 | 48783718512 | STABLE | 48783718512 | - |
+| GREEN_VERIFIED | Q4 | schedule | `daily_runs` | 3 | 16 | 0 | 49187139309 | STABLE | 49187139309 | - |
 | GREEN_VERIFIED | Q2 | schedule | `darwin-evolution` | 3 | 1,800 | 0 | 48796101648 | STABLE | 48796101648 | - |
 | GREEN_VERIFIED | Q2 | schedule | `dashboard-pick-trader` | 3 | 224 | 0 | 48794842517 | STABLE | 48794842517 | - |
 | GREEN_VERIFIED | Q4 | schedule | `data-pipeline-test` | 7 | 163 | 0 | 48781814765 | STABLE | 48781814765 | - |
@@ -143,6 +144,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `decile-separation-test` | 7 | 8 | 0 | 48732668099 | STABLE | 48732668099 | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-battleground-ftp` | 2 | 265 | 0 | 48799414730 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-findcryptopairs-ftp` | 0 | 433 | 0 | 48783849536 | STABLE | 48783849536 | - |
+| GREEN_VERIFIED | Q? | schedule | `deploy-health-watchdog` | 0 | - | - | 49187146416 | STABLE | 49187146416 | - |
 | GREEN_VERIFIED | Q4 | schedule | `deploy-vetted-picks` | 7 | 175 | 0 | 48786515877 | STABLE | 48786515877 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dna-mutation-cycle` | 1 | 8 | 0 | 48720005393 | STABLE | 48720005393 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dna_strategy_pipeline` | 6 | 583 | 0 | 48784422579 | STABLE | 48784422579 | - |
@@ -181,6 +183,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `gate-config-emit` | 7 | 12 | 0 | 48718763057 | STABLE | 48718763057 | - |
 | GREEN_VERIFIED | Q? | schedule | `genome-evolution` | 4 | 19 | 0 | 47619831989 | STABLE | 47619831989 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `gha-failure-digest` | 5 | 124 | 0 | 48871289281 | STABLE | 48871289281 | - |
+| GREEN_VERIFIED | Q? | schedule | `gha-log-archive` | 0 | - | - | 49187855982 | STABLE | 49187855982 | - |
 | GREEN_VERIFIED | Q4 | schedule | `gha-queue-audit` | 3 | 647 | 0 | 48782774864 | STABLE | 48782774864 | - |
 | GREEN_VERIFIED | Q4 | schedule | `gha-stale-workflows-audit` | 5 | 28 | 0 | 48719929201 | STABLE | 48719929201 | - |
 | GREEN_VERIFIED | Q4 | schedule | `gha-workflow-audit` | 3 | 59 | 0 | 48729321583 | STABLE | 48729321583 | - |
@@ -357,9 +360,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48773817337 | STABLE | 48773817337 | - |
 | GREEN_VERIFIED | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48643622286 | STABLE | 48643622286 | - |
 | GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 48792910398 | STABLE | 48792910398 | hermes-deepseek-flash |
-| PROVISIONAL_GREEN | Q4 | schedule | `daily_runs` | 3 | 16 | 0 | 48197485753 | ACTIVE_WORK | - | - |
-| PROVISIONAL_GREEN | Q? | schedule | `deploy-health-watchdog` | 0 | - | - | 48796332558 | ACTIVE_WORK | - | - |
-| PROVISIONAL_GREEN | Q? | schedule | `gha-log-archive` | 0 | - | - | 48796086636 | ACTIVE_WORK | - | - |
 
 ## main (43)
 
@@ -413,6 +413,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
+| SILENT_FAILURE | Q? | workflow_dispatch | `ops-db-egress-probe` | 0 | - | - | 48668798620 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q3 | workflow_dispatch | `wsl-runner-manager` | 2 | 6 | 4 | 48165216814 | STABLE | 48165216814 | - |
 | BY_DESIGN | Q? | workflow_call | `_dynamic-runner-template` | 4 | - | - | 48266133011 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_call | `_schedule-fields` | 5 | - | - | - | ACTIVE_WORK | - | - |
@@ -462,7 +463,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `test-fast` | 6 | - | - | 45783502986 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `torontoevent-algorithm-refresh` | 2 | 2 | 0 | 47641426488 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `won-pnl-contradiction-backfill` | 1 | 2 | 0 | 47817781673 | ACTIVE_WORK | - | - |
-| PROVISIONAL_GREEN | Q? | workflow_dispatch | `ops-db-egress-probe` | 0 | - | - | 48668798620 | ACTIVE_WORK | - | - |
 
 ## residue (30)
 

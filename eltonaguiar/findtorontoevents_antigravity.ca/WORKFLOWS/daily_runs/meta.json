@@ -24,22 +24,47 @@
    "run_id": 47955089604
   },
   "workflow_yml": {
-   "sha256": "c4819234aba838db870b3e99999ca5767a8b03a0371dbf1866b32ff81bdad9d3",
    "bytes": 1580,
-   "git_blob_sha": "60a14ec40f528e6f1df24626a6e036e86b81722a",
    "captured_at": "2026-12-10T20:28:54Z",
+   "git_blob_sha": "60a14ec40f528e6f1df24626a6e036e86b81722a",
+   "sha256": "c4819234aba838db870b3e99999ca5767a8b03a0371dbf1866b32ff81bdad9d3",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "daily_runs.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48197485753,
+  "at": "2026-12-14T00:45:32Z",
+  "branch": "main",
   "conclusion": "success",
-  "at": "2026-12-09T00:41:47Z",
-  "branch": "main"
+  "id": 49187139309
+ },
+ "metrics_measured": {
+  "avg_minutes": 1.33,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 3,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "writes": []
  },
  "path": ".github/workflows/daily_runs.yml",
+ "priority": {
+  "avg_minutes": 2.0,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+  "runs": 8,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
  "reviewed_at": "2026-12-13",
  "runtime_verified": true,
@@ -50,32 +75,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "PROVISIONAL_GREEN",
- "verdict_note": "silent green no-op (empty SM_API_BASE, secret absent) - fix merged PR #2237 dbbae86e, verified on branch run 49172967481 (POST ingest_regime OK, update_position_sizing inserted=1); awaiting first scheduled run on main",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.33,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 8,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "T163 badge-only: GREEN_VERIFIED on scheduled main run 49187139309 (2026-12-14T00:45Z, sha 9b1321c5) - the fix merged as PR #2237 now works on the schedule path: '2026-12-14 00:47:30 [utils] INFO: POST ingest_regime: OK - {ok: True, regime: bull, composite: 49.6}' and 'POST update_position_sizing: OK - {ok: True, inserted: 1}'. Replaces the 2026-12-09 SILENT_FAILURE (empty SM_API_BASE).",
+ "workflow_state": "active"
 }
