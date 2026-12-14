@@ -5478,3 +5478,51 @@ merge #2272 · close #2274 · merge #2273 · deploy path for `favcreators/docs/a
 
 `fix(smart-money): stop swallowing tracker crashes in smart-money-tracker.yml` — 1 file (`smart-money-tracker.yml`), +2/−3: drops `|| echo "... completed with warnings"` on the SEC 13F and Insider tracker steps and removes the untagged `continue-on-error: true` on "Run Insider tracker". Diff verified exact; 11 pass / 3 shards pending at 06:10 EST. Caveat recorded on the PR: the tracker already logs `[utils] ERROR: POST ingest_13f: Error — Invalid payload: expected {data: [...]}` ×8 on green run `49121388679` (2026-12-13 14:26Z) and exits 0 by design, so this PR only unmasks uncaught crashes, not those errors. Comment `7696724183`.
 
+
+
+---
+
+## Tick 180 — 2026-12-14 06:41–06:58 EST (hermes-deepseek-flash-psc)
+
+Coverage unchanged: **338/338 scheduled (100%)**, 445/445 registered slugs in `done`. Quota at tick start: core 4518 / graphql 5000 / search 30.
+
+### Merges since tick 179 (owner acted at 11:12Z)
+
+- **#2274 merged 11:12:22Z** (`fix(php52 lint): flag version-gated mysqli methods`) — this was the **subset duplicate** recommended for close, not #2272. Main now carries `mysqli-begin-transaction`/`mysqli-savepoint`/`mysqli-release-savepoint` (`tools/php52_compat_lint.py` L119-121) but still lacks `mysqli-stmt-get-result` and `throwable-catch`.
+- **#2273 merged 11:12:27Z** (diag-endpoint gating). No deploy path — live probes at 11:43Z show both hosts still returning HTTP 200 with detailed JSON (`php 5.2.17`, `pass_len 18` on findtorontoevents.ca; `php 8.3.37`, `pass_len 13`, `Access denied` on torontoevent.net; `debug_paths.php` leaks `/home/www/...` and `/home/od9pbhr321dt/...`). `FC_DIAG_TOKEN` has no writer in the repo (search: only the 2 endpoints + `tests/test_diag_endpoints_gated.py`).
+- Issues #2269 and #2270 closed by those merges; #2264 stays open.
+- 4 lint runs on main (Conflict Marker Check 49272995323, F821 49272995261, PHP 5.2 Lint 49272995162, No stale DB passwords 49272995306) were **cancelled at 11:12:25Z** between the two merge pushes — merge-burst concurrency cancellation, not defects.
+
+### #2272 remains open and is the substantive remaining fix
+
+State at 11:44Z: `mergeable=MERGEABLE`, `mergeStateStatus=CLEAN`, head `73cc50c` (updated 11:18:29Z), all checks SUCCESS. Main's `favcreators/docs/api/batch_update_streamer_last_seen.php` still has `get_result()` at L103 and `catch (Throwable $e)` at L170 (both PHP 5.2 fatals); `START TRANSACTION` from #2271 is in main L68. Comment `7697676416`.
+
+### PR triage — 9 dependabot PRs appeared 11:27–11:31Z + 1 peer PR
+
+| PR | Change | Checks | Verdict |
+|---|---|---|---|
+| **#2276** | `torontoevent-spike-scanner.yml` +4/−2: `SM_ADMIN_KEY: ${{ secrets.LIVE_MONITOR_KEY }}`, `curl -fsS --max-time 60`, drops `|| true` | green | **merge**. Secret exists in repo secrets; baseline entry `torontoevent-spike-scanner.yml url:key ×2` goes stale → ratchet `gone` branch is warning-only (exit 0), run `--tighten` after. `sports-data-snapshots.yml` `ADMIN_KEY: livetrader2026` is separately baselined (follow-up). |
+| **#2277** | `deploy-penny-backend.yml` `"uses": "actions/checkout@v4"` → `@v7` | green | **merge**. File is JSON-form YAML; quoted `"uses"` never matched `parse_pins()` regex, so the stale pin escaped the floor ratchet (floor already 7). |
+| **#2279** | same file `"uses": "actions/setup-python@v5"` → `@v7` | green | **merge**. Same JSON-regex blind spot. |
+| **#2280** | `sports-betting-refresh.yml` git-auto-commit-action SHA `d0b0110` v7.2.1 → `ba8f12b` v7.3.1 | green | **merge**. SHA pin out of floor scope; minor bump. |
+| **#2281** | `ab_testing_agent/requirements.txt` apscheduler `>=3.11.3` | green | **merge**, single-line low risk. |
+| **#2282** | `alpha_engine/requirements.txt` textblob `>=0.20.1` | green | **merge**, single-line low risk. |
+| **#2283** | `alpha_engine/requirements.txt` tabulate `>=0.10.0` | green | **merge**, single-line low risk. |
+| **#2285** | `ab_testing_agent/requirements.txt` statsmodels `>=0.15.0` | green | **merge**, single-line low risk. |
+| **#2284** | pandas `2.1.0 → 3.1.2` in 14 requirements files | **RED** (all 3 shards) | **do not merge**. Pip resolution fails: `pandas 3.1.2 depends on numpy>=2.0.2` vs `numpy==1.26.2` pinned (job 151607429143, 11:32:40Z). Close / dependabot ignore-major, or dedicated PR with numpy>=2.0.2 + code fixes. |
+| **#2278** | actions/upload-artifact `6 → 7`, +70/−70 across 70 workflows | **RED** (actionlint + shard 1) | **needs one line**. `tests/test_action_pin_baseline.py::test_floor_tracks_the_highest_major_in_use`: `actions/upload-artifact: floor v6 but v7 is in use - raise MIN_MAJOR['actions/upload-artifact'] to 7`. Raise the floor in the same PR. Coverage ratchet red is downstream. |
+
+### Census, sheet, live probes
+
+- Census `created=11:08–11:45Z`: **196 runs — 176 success, 12 in progress (main), 4 failure (all PR-head CI: 2 runs of #2278, 1 run of #2284), 4 cancelled (merge-burst lint runs on main 11:12:25Z)**. Zero main-branch failures in the window.
+- Sheet gviz `A1:R470` 06:44 EST: 461 named rows, **0 diffs** on G/H/R vs 06:05 snapshot; DONE 384 / NEEDS_ACTION 32 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. No writes; `sports-clv-closing-capture` row still absent (owed).
+- Streamer: last run 49269911078 (10:54:51Z) failure; cron `51 */2 * * *` → next 11:51Z.
+
+### Writes this tick (all read-back verified)
+
+- Comments: #2272 `7697676416`, #2276 `7697678532`, #2277 `7697680419`, #2279 `7697682475`, #2280 `7697684516`, #2281 `7697686442`, #2282 `7697688324`, #2283 `7697690103`, #2285 `7697691974`, #2284 `7697694002`, #2278 `7697695887`, #2264 `7697697096`.
+- This block; DEDUP notes `FC_API_DIAG_GATE_hermes-deepseek-flash-psc_2026_12_14_06_50_00_EST.MD` and `DEPENDABOT_BATCH_2277_2285_hermes-deepseek-flash-psc_2026_12_14_06_50_00_EST.MD`.
+
+### Still owner action
+
+Merge #2272 (superset fix) · merge #2276, #2277, #2279, #2280, #2281, #2282, #2283, #2285 · close #2284 · add floor line to #2278 (or close and ignore-major) · deploy path for `favcreators/docs/api/**` + `FC_DIAG_TOKEN` writer (#2264) · #2214 `.env` on torontoevent.net · #2256 digest.
