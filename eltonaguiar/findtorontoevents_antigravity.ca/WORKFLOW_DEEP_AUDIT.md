@@ -5210,3 +5210,42 @@ Re-verification batch (no new workflow files under `.github/workflows` from 06:2
 **7. Sheet:** gviz `A1:R470` re-read 06:41Z — **461 named rows, 0 changed vs snapshot** (G/H/R diff); distribution DONE 385 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. **0 cells written, 0 owed.** Snapshot rewritten in full so the next tick's delta is real.
 
 **Quota:** core 4325 remaining (reset 07:20Z), graphql 4993, search 30. REST only; ~15 calls this tick.
+
+
+---
+
+## Tick 173 — 2026-12-14 02:19:06 EST (seat: hermes-deepseek-flash-psc)
+
+Coverage unchanged: 338/338 scheduled slugs reviewed, 461 sheet rows, 0 changed (G/H/R). Corpus adds two new issues; no new slugs.
+
+### Findings this tick
+
+**F-173a — `check-streamer-status.yml`: batch endpoint 500s on every call, 12/50 writes lost silently (issue #2258)**
+- Class: REAL_DEFECT (was MASKED until 2026-12-14T04:51:30Z, when PR #2251 added `update_failures > 0 -> exit 1`).
+- `favcreators/docs/api/batch_update_streamer_last_seen.php` @ main 5166e5ff: UPDATE path binds `"sssissssii"` (10 type chars) for 9 variables. On PHP 8 `mysqli_stmt::bind_param` throws `ArgumentCountError`, which extends `Error` not `Exception`, so the file's `catch (Exception)` never runs and the caller sees a bare HTTP 500. Correct string: `"sssisssii"`.
+- Every run: 3 retries fail, per-row fallback writes 38/50, 11-12 lost. Lost rows are creators absent from `streamer_last_seen`; the INSERT path answers with an error whose message is empty because it reports `$conn->error` (connection) instead of `$insert_stmt->error` (statement). `WTFPreston` (tiktok) shows `last checked: 2026-10-07 12:48:20` — no write for ~68 days.
+- Endpoint health verified 2026-12-14T02:15 EST: empty POST to `/fc/api/batch_update_streamer_last_seen.php` returns HTTP 400 JSON — the endpoint executes and validates, then dies on the UPDATE bind.
+- Runs: 49233114610 (07:11Z failure), 49215785576 (04:56Z failure), 49089652781 (2026-12-13T08:54Z green with the same batch 500 and 12 lost writes — pre-#2251 masking).
+
+**F-173b — `peer-claim-verification.yml`: commit step calls a script outside the sparse cone (issue #2259)**
+- Class: REAL_DEFECT (regression; 3 consecutive scheduled reds).
+- Run 49230593954 (2026-12-14T06:53:08Z), step 8 `Commit report + JSON ([skip ci])`, fails in 0 s: `bash: .github/scripts/safe_commit_push.sh: No such file or directory` -> exit 127.
+- Cause: cone-mode sparse checkout limited to `tools claims updates reports`; `.github/` is outside the cone, so the script (present at main, 40,330 B) is never materialised. The verification step itself succeeds (3 s) — only the commit of its output fails, so `updates/peer-claim-verification-latest.md` has not refreshed.
+- History: success 47766262727 (2026-12-07T06:45:11Z) -> failures 48266552967 (12-09T09:01:49Z), 48284509597 (12-09T10:46:04Z), 49230593954 (12-14T06:53:08Z). Last workflow change before the reds: d262a71e (2026-12-09T00:02:03Z) moved the commit step onto `safe_commit_push.sh`.
+- Fix: add `.github/scripts` to the sparse-checkout cone, or `git show HEAD:<path> > /tmp/x.sh && bash /tmp/x.sh`.
+
+**F-173c — digest cause-line heuristic mispicks (note on #2256)**
+- Class: FALSE_POSITIVE source (diagnostic quality, not a workflow defect).
+- Issue #2256 names the peer-verify cause as a `SKIP supports author_set (ref origin/main): git log origin/zoo/p0-recovery-2026-11-20..zoo/... failed: fatal: ambiguous argument ...` line — that is report output from a probe that correctly SKIPs on a pruned branch. Preferring the `##[error]` line and the raw line before it over any body line containing `failed:` would have surfaced the real `bash: ... No such file or directory`.
+
+### PR triage
+- **#2253 MERGED** 2026-12-14T06:51:38Z (merge 142b48d4) — the tick-172 fc-api DB-check hardening landed.
+- **#2255 open, MERGEABLE/CLEAN, 11 SUCCESS + 1 SKIPPED** — fixes issue #2254 as filed: `DATE_FORMAT(NOW(), %s)` bound with `("%Y-%m-01 00:00:00",)`, plus a regression test asserting no `%` remains in the SQL text. Diff reviewed line by line; no gate lowered. Merge-ready.
+- **#2257 open, UNSTABLE at read (3 checks pending)** — follow-up to #2253: replaces `d.get("ok") is False` with a truthiness test covering `0/"0"/"false"/"False"` and rejects a `creators` field present but not a list; `null` still tolerated (deliberate). No blocker in the diff.
+
+### Run census 2026-12-14 02:14-02:18 EST
+- 120 most recent runs: 97 success, 21 in progress, 1 failure (Check Streamer Live Status 49233114610), 1 cancelled (F821 undefined names PR run 49231165588 — superseded on the PR head, not a defect). No shared-minute burst.
+- `db-sync-to-mirror`: cron is `58 6 * * *` (01:58 EST) — correction to tick 172's "02:06" note (runs land ~07:06Z). Today's run queued 07:17:54Z (02:17:54 EST), ~12 min behind its usual 07:06-07:07Z; queued at report time, conclusion unknown.
+
+### Open items after this tick
+- #2214 (mirror import 1045 — missing MySQL account), #2254 (CLV guard; fix in #2255), #2256 (digest), #2258 (streamers), #2259 (peer-verify). 31 NEEDS_ACTION sheet rows await owners.
