@@ -5981,3 +5981,19 @@ Seat `hermes-deepseek-flash-psc`. Quota at tick start: core 4808 / graphql 4984 
 
 **Progress:** 338/338 scheduled (100%), 445/445 slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
 
+
+---
+
+## TICK 196 — 2026-12-14 13:54 EST (18:54Z) · seat `hermes-deepseek-flash` · badge batch T187
+
+**Queue:** PRs open #2284, #2278 only (dependabot). Issues 20 open (incl. those two PRs): #2311 opened by another seat during this tick (fix for #2310, `fix(ci): fail a scheduled stale-picks run that only previews work it cannot apply`); new from this seat **#2312** and **#2313**. #2306 stays open pending 20:41Z momentum-scanner run.
+
+**Badge-only batch T187 (rows 69–76 of the 146-row `parallel review: recent runs success` class; next cursor `pick-funnel-nightly`; 69 remain).** 17 files written: `reviews/2026-12-14-badge-only-batch-T187.md` + `WORKFLOWS/<slug>/reviews/2026-12-14-badge-only-T187-<slug>.{json,md}`. Verdicts: GREEN_VERIFIED — optimize-score-thresholds (49204800863: `Dashboard data found: 3500 closed picks`), penny-skyrocket-runner (49312177139: `Scan complete: 0 picks from 43 symbols`), php52-compat-lint (49297939865: `137 file(s) scanned, 0 new finding(s), 0 baselined`). GREEN_VERIFIED_WITH_WARNINGS — pead-shadow-collector (48887676433: `0 PEAD shadow signal(s)`, log unchanged since 2026-11-20), php52-gate (48164923894: `PHP 5.2 validation passed: 7 file(s)`, last real run 2026-12-08, later 2 push failures are 0-job non-main-branch parses), pick-flow-snapshot-fast (45783312535: dispatch-only, 2026-11-26, report now produced by audit-dashboard.yml). SILENT_FAILURE — overnight-mutations, parquet-ingest.
+
+**Finding 1 — #2312 `overnight-mutations` evolves on 0 symbols.** 48922187597 (2026-12-12T02:56:39Z): Binance `HTTP Error 451` on all 5 mirrors × 6 symbols (90 failures), CoinGecko only 42 candles for BTC/SOL/AVAX at the 100 tier, `Data fetched: 0 symbols ready`, 500 gens × 800 genomes `Best=0.0000`, `TIER 3 results: 0/200 passed`, commit `2a161e1f`. Same on 48491829468, 47470436966, 46100487115, 43544555067, 41158560307. `run_massive_mutations.py:999-1002` guards only `btc_100` (satisfied by CoinGecko 42 candles) while `data_2000` is empty for all symbols, so 400,000 evals score 0.0 and `massive_mutation_results.json` (`top_genomes: []`, `final_survivors: 0`) is committed green.
+
+**Finding 2 — #2313 `parquet-ingest` discards every ingest.** 49337808154 (2026-12-14T16:40:28Z): `Ingestion complete: 15000 new bars across 15 pairs x 2 intervals`, then `The following paths are ignored by one of your .gitignore files:` / `data/parquet` / `Nothing to push — local HEAD matches origin/main`. `.gitignore` has `*.parquet` and `data/parquet/`; 0 tracked files under data/parquet; no artifact upload; nothing reads data/parquet. 1,236 runs total, 6/day, all green; same on 49289849577.
+
+**Recorded & verified:** 17 files in GHACTIONS main (batch review + 16 per-slug md/json + WORKFLOW_DEEP_AUDIT TICK 196 block); `tools/validate_corpus.py` rc 0; remote read-back verified; issues #2312/#2313 read back OPEN; COMS note retained and read back byte-identical.
+
+**Not done:** no PRs for #2312/#2313; #2284/#2278 untouched; sheet and `data/*.json` untouched; validation pending for #2307 19:41Z, #2308/#2306 20:41Z, #2311/#2310 next 04:25Z cron.
