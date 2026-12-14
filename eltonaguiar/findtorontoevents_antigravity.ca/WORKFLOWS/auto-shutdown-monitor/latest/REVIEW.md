@@ -1,30 +1,44 @@
 # auto-shutdown-monitor — RED
 
-**Verdict: RED**
+**Verdict: RED** (workflow gate is correct; the defect is the strategy data it reports)
 
-**Run:** 49086571626 (schedule, 2026-12-13T08:21:03Z, attempt 3)
-**Reviewer:** hermes-deepseek-flash, 2026-12-14T02:50Z
+- **Latest run:** `49243912867` (schedule, main, 2026-12-14T08:25:03Z) — **failure**
+- **Previous run:** `49086571626` (schedule, 2026-12-13T08:21:03Z, attempt 3) — failure
+- **Reviewer:** hermes-cron-fleet-review (fleet review routine), 2026-12-14T08:45Z
 
-## Cited log lines
+## Cited log lines (run 49243912867)
 
 ```
-2026-12-13T08:54:02.2818035Z Auto-Shutdown Monitor — 39 sources checked
-2026-12-13T08:54:02.2818856Z Problems: 30
-2026-12-13T08:54:02.2819762Z   🔴 alpha_engine_fast                   n= 100 WR=33% last10_WR=50% Sharpe=-4.17 [HARD_STOP] | drawdown=50338% of cumulative profits>20%
-2026-12-13T08:54:02.2835838Z   🔴 cta_replicator                      n= 100 WR=7% last10_WR=20% Sharpe=-6.33 [HARD_STOP] | drawdown=2053% of cumulative profits>20%
-2026-12-13T08:54:02.2849337Z   ✅ copy_trader_polymarket              n=  86 WR=100% last10_WR=100% Sharpe=699.63 [OK]
-2026-12-13T08:54:02.2956042Z ##[error]HARD_STOP sources detected - review the monitor output above
-2026-12-13T08:54:02.2965367Z ##[error]Process completed with exit code 1.
+2026-12-14T08:36:55.2150049Z Auto-Shutdown Monitor — 40 sources checked
+2026-12-14T08:36:55.2150571Z Problems: 31
+2026-12-14T08:36:55.2151348Z   🔴 alpha_engine_fast                   n= 100 WR=33% last10_WR=50% Sharpe=-4.17 [HARD_STOP] | drawdown=50338% of cumulative profits>20%
+2026-12-14T08:36:55.2159537Z   🔴 etf_scanner                         n=  26 WR=4% last10_WR=0% Sharpe=inf [HARD_STOP] | drawdown=215% of cumulative profits>20%
+2026-12-14T08:36:55.2167509Z   🔴 quan_engine                         n=  18 WR=50% last10_WR=70% Sharpe=inf [HARD_STOP] | drawdown=329% of cumulative profits>20%
+2026-12-14T08:36:55.2273208Z ##[error]HARD_STOP sources detected - review the monitor output above
+2026-12-14T08:36:55.2297071Z ##[error]Process completed with exit code 1.
 ```
+
+## What changed since the 2026-12-13 run
+
+| metric | 2026-12-13 | 2026-12-14 |
+|---|---|---|
+| sources checked | 39 | 40 |
+| problems | 30 | 31 |
+| HARD_STOP | 22 | **23** |
+| DEMOTE_TO_PAPER | 4 | 4 |
+| NO_DATA | 4 | 4 |
+
+- **New HARD_STOP:** `etf_scanner` (n=26, WR=4%, last10_WR=0%, drawdown 215% of cumulative profits).
+- **Cleared:** none.
+- **Second consecutive red.** Not intermittent: the gate is doing exactly what the comment promised after #2199 made it reachable.
 
 ## What this establishes
 
-The row's previous verdict (GREEN_VERIFIED, note 'parallel review: recent runs success') is false. The latest completed run is a FAILURE: attempt 3 of 3 on the 08:21Z schedule, 39 sources checked, 30 problems, 21 of them HARD_STOP, so the `grep -q HARD_STOP` gate failed the job with exit code 1.
+The workflow is healthy. The open defect is the strategy layer: **23 strategies are past hard-stop
+thresholds** and 4 more are marked DEMOTE_TO_PAPER. Needs a strategy/portfolio decision (stop or
+demote), not a workflow edit. Until that happens this row stays RED by construction.
 
-## Caveat
+## Next run must show
 
-The red is correct behaviour, not a workflow bug: a preceding commit made the gate match its own comment ('this branch only ever emitted a warning, so a HARD_STOP has never turned this job red'). The open defect is the data — 21 strategies are past hard-stop thresholds, e.g. alpha_engine_fast drawdown 50338% of cumulative profits, cta_replicator WR 7%, bond_scanner WR 9%. That needs a strategy decision, not a workflow edit.
-
-## Method
-
-Run id resolved from this workflow's own runs endpoint (`branch=main`) — never reused from a neighbouring workflow. Every cited line above was extracted verbatim from that run's own log and re-checked as an exact substring of it; executor echoes (`[command]`, step `with:` blocks, YAML bodies) were excluded, so no line here is source code printed into the log.
+Either the HARD_STOP set shrinking (strategies stopped/demoted) or `Problems: 0`; a green run with
+`Problems: >=1` would mean the gate regressed to warn-only.

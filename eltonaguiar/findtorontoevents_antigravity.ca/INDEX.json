@@ -1891,14 +1891,14 @@
    },
    "reviewed_at": "2026-12-14",
    "last_completed_run": {
-    "id": 49086571626,
+    "id": 49243912867,
     "conclusion": "failure",
-    "at": "2026-12-13T08:21:03Z",
+    "at": "2026-12-14T08:25:03Z",
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "RED: run 49086571626 (schedule, attempt 3 of 3) failed with '##[error]HARD_STOP sources detected' \u2014 39 sources checked, 30 problems, 21 HARD_STOP. The gate fired correctly after being tightened to match its comment; the open defect is the 21 HARD_STOP strategies, not the workflow. The previous 'parallel review: recent runs success' note was false.",
+   "feature_disabled_note": "RED: run 49243912867 (schedule main 2026-12-14T08:25Z) failed with '##[error]HARD_STOP sources detected' \u2014 40 sources, 31 problems, 23 HARD_STOP, 4 DEMOTE_TO_PAPER. Delta vs 12-13: +1 source, +1 problem, +1 HARD_STOP (etf_scanner: n=26 WR=4% last10=0%), none cleared. Gate is correct after #2199 made it reachable; the open defect is the 23 strategies past hard-stop thresholds (strategy decision, not a workflow edit). Second consecutive red.",
    "cost": {
     "minutes": 8.0,
     "runs": 8,
@@ -1906,7 +1906,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED: run 49086571626 (schedule, attempt 3 of 3) failed with '##[error]HARD_STOP sources detected' \u2014 39 sources checked, 30 problems, 21 HARD_STOP. The gate fired correctly after being tightened to match its comment; the open defect is the 21 HARD_STOP strategies, not the workflow. The previous 'parallel review: recent runs success' note was false."
+   "verdict_note": "RED: run 49243912867 (schedule main 2026-12-14T08:25Z) failed with '##[error]HARD_STOP sources detected' \u2014 40 sources, 31 problems, 23 HARD_STOP, 4 DEMOTE_TO_PAPER. Delta vs 12-13: +1 source, +1 problem, +1 HARD_STOP (etf_scanner: n=26 WR=4% last10=0%), none cleared. Gate is correct after #2199 made it reachable; the open defect is the 23 strategies past hard-stop thresholds (strategy decision, not a workflow edit). Second consecutive red."
   },
   {
    "slug": "automated-reporting",
@@ -5770,18 +5770,18 @@
    "event_type": "schedule",
    "priority_quadrant": "Q?",
    "priority": null,
-   "reviewed_at": "2026-12-13",
+   "reviewed_at": "2026-12-14",
    "last_completed_run": {
-    "at": "2026-12-14T00:45:36Z",
-    "branch": "main",
+    "id": 49244121916,
     "conclusion": "success",
-    "id": 49187146416
+    "at": "2026-12-14T08:26:22Z",
+    "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 49187146416,
+   "last_verified_run_id": 49244121916,
    "feature_disabled_note": "",
    "cost": null,
-   "verdict_note": "T163 badge-only: GREEN_VERIFIED on scheduled main run 49187146416 (2026-12-14T00:45Z, sha 9b1321c5). Probe step printed 4x 'PASS <name> ok:true' (net_pair_fingerprint, net_goldmine_maintenance, ca_pair_fingerprint, ca_spike_scanner). Only output besides PASS is the by-design credential-drift warning: TORONTOEVENT_DB_USER/PASS changed 2026-12-10T17:58:56Z -> 2026-12-11T14:59:15Z vs stale local baseline; warning-only, 'run --update-baseline' suggested."
+   "verdict_note": "GREEN_VERIFIED on scheduled main run 49244121916 (2026-12-14T08:26Z): all probes PASS. 07:58Z run 49239750684 failed UPSTREAM-only \u2014 net_pair_fingerprint/net_goldmine_maintenance returned an HTML bot/rate interstitial instead of JSON; cleared 28 min later with no code change. Last 8 runs 7 success / 1 flake. Open owner item: endpoint_watchdog_baseline.json still has pre-rotation TORONTOEVENT_DB_USER/PASS timestamps (baseline 12-10 vs rotated 12-11) so every run warns."
   },
   {
    "slug": "deploy-movies-status-oracle",

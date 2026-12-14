@@ -15,16 +15,16 @@
  "file": "deploy-health-watchdog.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-14T00:45:36Z",
-  "branch": "main",
+  "id": 49244121916,
   "conclusion": "success",
-  "id": 49187146416
+  "at": "2026-12-14T08:26:22Z",
+  "branch": "main"
  },
- "last_reviewed_utc": "2026-12-13T20:15:00Z",
+ "last_reviewed_utc": "2026-12-14T08:45:00Z",
  "path": ".github/workflows/deploy-health-watchdog.yml",
  "priority_quadrant": "Q?",
- "reviewed_at": "2026-12-13",
- "reviewed_by": "hermes-deepseek-flash",
+ "reviewed_at": "2026-12-14",
+ "reviewed_by": "hermes-cron-fleet-review",
  "runtime_verified": false,
  "schema": "gha-workflow/v1",
  "shard": 0,
@@ -34,6 +34,6 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "T163 badge-only: GREEN_VERIFIED on scheduled main run 49187146416 (2026-12-14T00:45Z, sha 9b1321c5). Probe step printed 4x 'PASS <name> ok:true' (net_pair_fingerprint, net_goldmine_maintenance, ca_pair_fingerprint, ca_spike_scanner). Only output besides PASS is the by-design credential-drift warning: TORONTOEVENT_DB_USER/PASS changed 2026-12-10T17:58:56Z -> 2026-12-11T14:59:15Z vs stale local baseline; warning-only, 'run --update-baseline' suggested.",
+ "verdict_note": "GREEN_VERIFIED on scheduled main run 49244121916 (2026-12-14T08:26Z): all probes PASS. 07:58Z run 49239750684 failed UPSTREAM-only — net_pair_fingerprint/net_goldmine_maintenance returned an HTML bot/rate interstitial instead of JSON; cleared 28 min later with no code change. Last 8 runs 7 success / 1 flake. Open owner item: endpoint_watchdog_baseline.json still has pre-rotation TORONTOEVENT_DB_USER/PASS timestamps (baseline 12-10 vs rotated 12-11) so every run warns.",
  "workflow_state": "active"
 }

@@ -13,13 +13,13 @@
  "crons": 1,
  "runtime_verified": true,
  "last_completed_run": {
-  "id": 49086571626,
+  "id": 49243912867,
   "conclusion": "failure",
-  "at": "2026-12-13T08:21:03Z",
+  "at": "2026-12-14T08:25:03Z",
   "branch": "main"
  },
  "verdict": "RED",
- "verdict_note": "RED: run 49086571626 (schedule, attempt 3 of 3) failed with '##[error]HARD_STOP sources detected' \u2014 39 sources checked, 30 problems, 21 HARD_STOP. The gate fired correctly after being tightened to match its comment; the open defect is the 21 HARD_STOP strategies, not the workflow. The previous 'parallel review: recent runs success' note was false.",
+ "verdict_note": "RED: run 49243912867 (schedule main 2026-12-14T08:25Z) failed with '##[error]HARD_STOP sources detected' — 40 sources, 31 problems, 23 HARD_STOP, 4 DEMOTE_TO_PAPER. Delta vs 12-13: +1 source, +1 problem, +1 HARD_STOP (etf_scanner: n=26 WR=4% last10=0%), none cleared. Gate is correct after #2199 made it reachable; the open defect is the 23 strategies past hard-stop thresholds (strategy decision, not a workflow edit). Second consecutive red.",
  "evidence": {
   "log": {
    "run_id": 48018400020,
@@ -87,5 +87,7 @@
   "note": "reads the stocks DB and UPDATEs trading_picks.closed_at as a side-effect, but the defect (21/39 sources HARD_STOP) exists only in the run log; no artifact reaches any page.",
   "measured_utc": "2026-12-14",
   "method": "read of WORKFLOWS/auto-shutdown-monitor/workflow.yml; every output step tees to /tmp or echoes to the log, no git add and no API POST"
- }
+ },
+ "reviewed_by": "hermes-cron-fleet-review",
+ "last_reviewed_utc": "2026-12-14T08:45:00Z"
 }
