@@ -80,5 +80,14 @@
  },
  "reviewed_by": "hermes-deepseek-flash",
  "last_reviewed_utc": "2026-12-13T23:55:00Z",
- "last_verified_run_id": 49177826210
+ "last_verified_run_id": 49177826210,
+ "output_chain": {
+  "writes": "reports/quality/latest.json",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "empty-producer",
+  "note": "the analyst step exits early when forward_tracking.db is absent, so latest.json is never written; `git add reports/quality/ 2>/dev/null || true` plus an unconditional commit step therefore commits nothing, reports/quality/latest.json is 404 on main, and the upload-artifact step has no file. No code file references quality/latest.json (code search 2026-12-14: 3 refs, all docs/workflow/meta).",
+  "measured_utc": "2026-12-14",
+  "method": "read of WORKFLOWS/signal-quality-monitor/latest/workflow.yml (producer lines 40-70) + contents API check of reports/quality/latest.json on main (404) + code search for readers"
+ }
 }

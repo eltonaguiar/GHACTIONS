@@ -93,5 +93,14 @@
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
- "feature_disabled_note": "green badge, deliverable failed: store_picks API 404 -> API: FAILED; track-picks got HTTP 404 (run 48788075167). Not STABLE."
+ "feature_disabled_note": "green badge, deliverable failed: store_picks API 404 -> API: FAILED; track-picks got HTTP 404 (run 48788075167). Not STABLE.",
+ "output_chain": {
+  "writes": "findstocks/portfolio2/data/penny_picks_latest.json",
+  "on_main": true,
+  "non_writer_readers": 3,
+  "state": "partial-api",
+  "note": "the local link is intact (git add of the report, file present on main at 15257 B) but the remote link is dead: store_picks reports 'API returned no usable JSON' against /penny_stock_picks.php, so the local report is retained rather than refreshed.",
+  "measured_utc": "2026-12-14",
+  "method": "git add path from the stored workflow.yml; readers by GitHub code search 2026-12-14 (4 py refs - scripts/penny_stock_picks.py is the writer, 2 reference snapshots + tests/test_penny_picks_wireup.py are readers = 3). output_chain_auto's 5 is the 2026-12-10 git-grep snapshot and is not contradicted by this count, only re-measured."
+ }
 }

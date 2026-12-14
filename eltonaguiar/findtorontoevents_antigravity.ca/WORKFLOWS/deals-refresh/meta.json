@@ -77,5 +77,14 @@
   "runs_per_day": 2,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "output_chain": {
+  "writes": "(none) read-only probe of https://findtorontoevents.ca/fc/api/deals.php?action=* - no data path is committed or posted",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "none",
+  "note": "validator only: the 5 'deal(s) may have expired' warnings exist solely in the run log, and the job exits 0. Nothing is written, so the defect cannot be seen downstream.",
+  "measured_utc": "2026-12-14",
+  "method": "read of WORKFLOWS/deals-refresh/latest/workflow.yml; every step is curl + grep, no git add and no API POST"
  }
 }

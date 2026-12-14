@@ -80,5 +80,14 @@
  },
  "reviewed_by": "hermes-deepseek-flash",
  "last_reviewed_utc": "2026-12-13T23:55:00Z",
- "last_verified_run_id": 49179954165
+ "last_verified_run_id": 49179954165,
+ "output_chain": {
+  "writes": "agent_shared_memory.json; agent_swarm_state.json",
+  "on_main": true,
+  "non_writer_readers": 2,
+  "state": "empty-producer",
+  "note": "both files exist on main (58,689 B and 5,525 B). tools/swarm_sync.py compares last_modified / regime_updated_at, which are absent from both files, so local and remote hashes are 0 and CHANGED_FILES stays empty on every run: the commit path (git add \"${CHANGED_FILES[@]}\") never executes. The sync is inert by construction, not failing.",
+  "measured_utc": "2026-12-14",
+  "method": "read of WORKFLOWS/swarm-sync-v2/latest/workflow.yml + contents API size check on main + GitHub code search 2026-12-14 for readers (tools/swarm_bridge.py, tools/holographic_memory.py; the writer tools/swarm_sync.py takes the path as an argv argument so it does not appear in a literal search)"
+ }
 }

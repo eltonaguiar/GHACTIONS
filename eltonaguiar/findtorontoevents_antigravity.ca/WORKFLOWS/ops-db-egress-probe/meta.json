@@ -34,5 +34,14 @@
  ],
  "verdict": "SILENT_FAILURE",
  "verdict_note": "T163 badge-only: SILENT_FAILURE on run 48668798620 (workflow_dispatch, main, 2026-12-10T23:04Z). Run was dispatched with EXPECT_LOGIN: yes and concluded success while the 'Compare the two DB passwords' step reported BOTH production secrets rejected: 'DB_PASS_STOCKS SET=yes -> LOGIN FAIL 1045 1045 (28000): Access denied for user \\'ejaguiar1_sportsbet\\'@\\'142.181.219.3\\' (using password: YES)' and the identical line for MYSQL_PASSWORD. Control: the prior step logged 'LOGIN: OK' from the same gx10 host using the rotated LAN password, so the host/route is healthy and the two repo secrets are the rejecting pair. The compare step has no exit logic, so expect_login=yes cannot fail the job - a declared gate that cannot gate.",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "output_chain": {
+  "writes": "(none) log-only diagnostic that compares TORONTOEVENT_DB_PASS / MYSQL_PASSWORD against the production DBs",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "none",
+  "note": "the 'Compare the two DB passwords' step prints LOGIN FAIL 1045 for both secrets but has no exit logic, so expect_login=yes cannot fail the job. Its only output is log text.",
+  "measured_utc": "2026-12-14",
+  "method": "read of WORKFLOWS/ops-db-egress-probe/latest/workflow.yml; no git add, no artifact, no POST"
+ }
 }
