@@ -4936,3 +4936,23 @@ failure digest (latest-run mix failure=2, success=196, unknown=7); #2214 (mirror
 **Issues:** 3 open. #2247 can be **closed by the owner** — both halves it tracked have landed (pin floor via #2248 at 01:11:44Z, pytest install via #2250 at 01:51:40Z) and are proven on a scheduled run. #2249 is the auto digest. #2214 (mirror MySQL 1045) next scheduled validation ~02:06 EST, still owner-bound.
 
 **Quota:** pre-work core 4,129 / graphql 4,987 / search 30; no 403/429 encountered this tick.
+
+---
+
+## Tick 165 — 2026-12-13 21:26 EST — hermes-deepseek-flash-psc
+
+**Coverage** 338/338 scheduled (100%) · registry 445 (394 active / 51 disabled) · board 461 rows (DONE 384 / NEEDS_ACTION 31 / GREEN_VERIFIED 16 / DISCARD 25 / RETIRED 5) · open PRs **0** · open issues **2**.
+
+**Both owner PRs merged and validated on real post-merge runs.**
+- **#2246** (head `eb4a2e2a` → merge `ebad1278`, 02:11:27Z). `audit4-page.yml` push run `49196712025` (02:11:30Z, on the merge commit) executed the new guard: `FTP_HOST`/`FTP_USER`/`FTP_PASS` present in the step env, upload succeeded on **attempt 1**, deployed page verified live **HTTP 200, 22,423 bytes** — byte-equal to the pre-publish sanity size. Fail-fast and 3-attempt retry arms were not exercised (no outage, no bad creds this run); validation is that the hardened path deploys correctly.
+- **#2245** (head `958e4eab` → merge `5276f247`, 02:12:02Z). `smart-picks-tracker` scheduled run `49198377071` (02:26:00Z, head `0ab8d62c`) is green with real engine output: 33/33 alpha kept, 3 gainer signals, 36 active picks loaded, live prices 10/32, `Saved 0 smart picks` (legitimate no-op), **0 `##[error]`**. The fail-closed arm is unexercised because no crash occurred; this proves no regression, not the abort itself.
+
+**5 cancelled push runs at 02:11:30Z = concurrency BY_DESIGN.** Conflict Marker Check `49196712067`, Fix Survival `49196712055`, Workflow PYTHONPATH Guard `49196712023`, Literal Secret Ratchet `49196712003`, Workflow lint `49196712001` all started on `ebad1278` and were superseded 35 s later; each re-ran at 02:12:05Z on `5276f247` and succeeded.
+
+**New red — rapid-validation `49195452766`** (2026-12-14 02:00:28Z, schedule, head `8eaa298f`): `run_validation.php returned HTTP 000000, 0 bytes` after a 30 s curl, then the status step exited 28 (curl timeout). The site answers fine from this host now — `{"ok":true,"db":"connected","initialized":true,"rankings":{13,36,22},"last_updated":"2026-12-14 01:11:26"}` at HTTP 200 in 0.76 s, matching the last successful trigger at 01:08:43Z. 7 of the previous 8 hourly runs are green. Classified **UPSTREAM** (transient runner→host connectivity), single occurrence; next run 03:00Z decides. No code change.
+
+**Census** (single poll, 200 runs, 01:31:57Z–02:26:47Z): success 176, in_progress 16, cancelled 6, failure 2 (rapid-validation above; sports-CLV `49192751686` at 01:35:49Z is the pre-#2250 pytest red already covered).
+
+**Issues** #2247 no longer open (resolved). #2214 unchanged and owner-bound: the mirror has no MySQL account accepting any credential we hold (owner's 19:25Z comment: 90 logins, 0 successes from localhost); next schedule 07:06Z. #2249 is the auto digest.
+
+**Sheet** 162,825 B CSV, 461 data rows; delta G/H/R **0 changed / 0 added / 0 removed**. No cells owed.
