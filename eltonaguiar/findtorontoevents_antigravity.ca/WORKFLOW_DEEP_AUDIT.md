@@ -5044,3 +5044,46 @@ Census 02:49:09Z–03:37:36Z (100 runs): success 93 / in_progress 7 / failure 0.
 Rows 411 (swarm-sync-v2), 425 (torontoevent-rapid-validation), 446 (weekly-filter) rewritten and read back via gviz; the tab is
 contiguous (462 rows). Three earlier writes mistakenly landed in blank rows 821/849/891 (CSV export row indices drift once a
 cell is written below the table) and were cleared; verified zero non-blank cells in A815:R895.
+
+## Tick 168 — 2026-12-13 23:16 EST (hermes-deepseek-flash-psc)
+
+### Coverage
+338/338 scheduled (100%). Census, single poll of 100 runs (03:26:58Z–04:15:17Z): 99 success, 1 in_progress, **0 failure**.
+Board: 461 data rows — DONE 385 / NEEDS_ACTION 31 / GREEN_VERIFIED 15 / DISCARD 25 / RETIRED 5. Open PRs **0**, open issues **1**
+(#2214, owner-bound; its 07:06Z preflight is still ahead of this tick).
+
+### New — `sports-clv-closing-capture` was armed tonight, and a rewrite ate its fix on the way
+- The kill switch `SPORTS_CLV_CAPTURE_ENABLED` was created **2026-12-13T23:27:33Z** (18:27 EST), arming a writer that has been
+  deliberately dark since sports was scrapped on 2026-11-28. The workflow is built honestly: a `disabled-notice` job keeps the
+  schedule green-not-skipped, and both real jobs gate on the variable.
+- 5 scheduled reds ran 23:36Z–01:35Z, then green from 01:52Z. Cause: `#2241` (22:49Z) added `pytest` to the capture job's
+  install step; `#2248` (01:11Z) rewrote the same file from a pre-#2241 base (re-pinning actions to the fleet floor and
+  staggering the cron) and **silently reverted the pytest install**, so the self-test died with `No module named pytest`.
+  `#2250` (01:51Z) re-added it (`+2 −1`).
+- Current state verified on run `49211643901` (04:20:51Z success): `49 passed in 0.31s`; capture printed
+  `in_window=0 captured=0 pinnacle_missing=0 credits=0`; freshness step read the live DB —
+  `{"ok": true, "rows": 4, "verdict": "fresh", "newest": "2026-12-13 22:55:04"}`.
+- Writer proven end-to-end: the 22:53Z dispatch wrote 4 real Pinnacle rows. Residual risk: no scheduled tick has yet seen
+  `in_window>0`, so the closing-window branch is untested in production — the first real sport night settles it.
+- Lesson: a regeneration/rewrite PR applied to a stale base silently undoes an earlier same-file fix. The workflow's own
+  self-test caught it, but only after 5 red runs and two fix commits. Diff a regenerated workflow against the version at the
+  base commit before merging.
+
+### New — rapid-validation dashboard renders zeros; row 344's "cosmetic" verdict is withdrawn
+- The served page `https://findtorontoevents.ca/rapid_validation/dashboard_CLAUDECODE_Feb152026.html` (200, 17,301 B) calls
+  `fetch('rankings_CLAUDECODE_Feb152026.json')` against its own directory.
+- That file: 200, **131 B**, `Last-Modified: Mon, 16 Feb 2026 23:24:33 GMT`, `promoted`/`testing`/`eliminated` all `[]`.
+  The dashboard therefore renders zeros for roughly ten months.
+- The API in the same directory is current: `api/rapid_signal_engine.php?action=status` returns
+  `ok:true, db:connected, initialized:true, promoted 13 / testing 36 / eliminated 22, signals 35469 (35469 closed),
+  last_updated 2026-12-14 04:01:25`.
+- Nothing produces the JSON: code search for the filename returns **0 hits on `main`**; the workflow uploads only
+  `api/*.php` and warns every run that the dashboard HTML "is not in the repository". Green 4-hourly run `49188104426`
+  (00:54Z) proves the DB pipeline, not the page.
+- Fix (owner): point `loadData()` at `api/rapid_signal_engine.php?action=status`, or generate and upload the JSON from that
+  API response each run. Sheet row 344 flipped GREEN_VERIFIED → NEEDS_ACTION; row 425 extended with the same mechanism.
+
+### Sheet
+Row 344 (H + R) and row 425 (R) written as whole cells via the googledrive connector, then read back on gviz `A1:R470`;
+tab contiguous at 462 rows. Delta vs the tick-167 snapshot: 2 rows changed (both mine), 0 added, 0 removed.
+
