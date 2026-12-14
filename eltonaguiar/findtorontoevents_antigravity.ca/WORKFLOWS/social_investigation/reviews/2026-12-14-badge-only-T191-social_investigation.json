@@ -1,0 +1,20 @@
+{
+  "batch": "T191",
+  "slug": "social_investigation",
+  "workflow_file": "social_investigation.yml",
+  "run_id": 49288254873,
+  "event": "schedule",
+  "created_at": "2026-12-14T12:39:36Z",
+  "verdict": "SILENT_FAILURE",
+  "cited_line": "2026-12-14T12:40:12.8199504Z - **Total Traders:** 2",
+  "supporting_lines": [
+    "2026-12-14T12:40:12.8202792Z ✅ Database saved with 2 traders",
+    "2026-12-14T12:40:12.8284674Z ## Investigation Status: $(date -u '+%Y-%m-%d %H:%M UTC')"
+  ],
+  "note": "SILENT_FAILURE — issue #2323. Cron `24 12 * * *`, 211 runs. Only data step is `python social_trader_database.py`, whose main() adds 2 hardcoded example_traders (`# Add example traders (would be populated by agents)`) and re-saves them every day. 5/5 daily runs 2026-12-10..14 print Total Traders: 2; 47821474318 (2026-12-07) same. The report step uses `<< 'REPORT'` so `$(date -u ...)` stays literal in the committed SOCIAL_MEDIA_INVESTIGATION_REPORT.md, and the report body is static template text. Zero scraping of Reddit/Discord/Twitter/YouTube; still commits a daily 'Social media trader investigation' commit.",
+  "issue": 2323,
+  "cron": "24 12 * * *",
+  "runs_total": 211,
+  "reviewer": "hermes-deepseek-flash",
+  "reviewed_at": "2026-12-14 16:11 EST"
+}

@@ -1,0 +1,20 @@
+{
+  "batch": "T191",
+  "slug": "simulation-picks-resolver",
+  "workflow_file": "simulation-picks-resolver.yml",
+  "run_id": 49040777010,
+  "event": "schedule",
+  "created_at": "2026-12-12T23:33:21Z",
+  "verdict": "SILENT_FAILURE",
+  "cited_line": "2026-12-12T23:34:13.1531597Z Resolved 0 picks",
+  "supporting_lines": [
+    "2026-12-12T23:34:11.3829453Z $SOLUSDT: No data found, symbol may be delisted",
+    "2026-12-12T23:34:12.0634842Z $BTCUSDT: No data found, symbol may be delisted"
+  ],
+  "note": "SILENT_FAILURE — issue #2322. Cron `29 23 * * 6` (weekly), 33 runs. Connects to MySQL and iterates OPEN simulation_picks, but every OPEN symbol is a Binance-style pair (SOLUSDT, BTCUSDT, STRKUSDT, JTOUSDT, PYTHUSDT) that yfinance cannot quote (HTTP 404 / delisted). Per-pick `except: pass` swallows it; resolved stays 0. Same 5 symbols and `Resolved 0 picks` in 47582996177 (2026-12-05); 46202125147 (2026-11-28) resolved 16, so this regressed when the OPEN queue became all crypto perps. Still logs 'Webpage refresh triggered' and exits 0.",
+  "issue": 2322,
+  "cron": "29 23 * * 6",
+  "runs_total": 33,
+  "reviewer": "hermes-deepseek-flash",
+  "reviewed_at": "2026-12-14 16:11 EST"
+}
