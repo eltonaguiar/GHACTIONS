@@ -78,5 +78,14 @@
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
- "last_verified_run_id": null
+ "last_verified_run_id": null,
+ "output_chain": {
+  "writes": "(none) monitor output captured to /tmp/monitor_report.txt on the runner only - HARD_STOP sources are echoed to the run log; nothing is committed or posted",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "none",
+  "note": "reads the stocks DB and UPDATEs trading_picks.closed_at as a side-effect, but the defect (21/39 sources HARD_STOP) exists only in the run log; no artifact reaches any page.",
+  "measured_utc": "2026-12-14",
+  "method": "read of WORKFLOWS/auto-shutdown-monitor/workflow.yml; every output step tees to /tmp or echoes to the log, no git add and no API POST"
+ }
 }

@@ -1,92 +1,101 @@
 {
-  "category": "scheduled",
-  "claimed_by": null,
-  "cost": {
-    "avg_minutes_per_run": 2.4,
-    "failure_pct": 0.0,
-    "minutes": 19.0,
-    "runs": 8,
-    "source": "actions usage export (workflow minutes + failure rate)",
-    "wasted_minutes": 0.0,
-    "window": "2026-12 export (windows A+B)"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 2.4,
+  "failure_pct": 0.0,
+  "minutes": 19.0,
+  "runs": 8,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/db-backup-email/logs/",
+   "run_id": 47987921289
   },
-  "crons": 1,
-  "event_type": "schedule",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "runs/db-backup-email/logs/",
-      "run_id": 47987921289
-    },
-    "run_json": {
-      "jobs": 1,
-      "path": "runs/db-backup-email/jobs_47987921289.json",
-      "run_id": 47987921289
-    },
-    "workflow_yml": {
-      "bytes": 10243,
-      "captured_at": "2026-12-10T12:31:17Z",
-      "git_blob_sha": "b431b9a207778cd4cb188dd0363e19beeec5f3fd",
-      "sha256": "757d5f30f50cfa464dbea63f1a62e8bb32d21a925fd0719efbc1fe9c67c935f0",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/db-backup-email/jobs_47987921289.json",
+   "run_id": 47987921289
   },
-  "file": "db-backup-email.yml",
-  "kind": "active",
-  "last_completed_run": {
-    "at": "2026-12-11T04:44:22Z",
-    "branch": "main",
-    "conclusion": "success",
-    "id": 48715217283
-  },
-  "last_reviewed_utc": "2026-12-14T05:10:00Z",
-  "last_verified_run_id": 49214630064,
-  "metrics_measured": {
-    "avg_minutes": 2.01,
-    "failure_rate": 0.0,
-    "failures": 0,
-    "runs": 3,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "output_chain_auto": {
-    "derived_state": "none",
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
-    "note": "no concrete data path in any 'git add'",
-    "runs_per_day": 1,
-    "writes": []
-  },
-  "path": ".github/workflows/db-backup-email.yml",
-  "priority": {
-    "avg_minutes": 2.4,
-    "failure_rate": 0.0,
-    "findings": [
-      {
-        "evidence": "WORKFLOWS/db-backup-email/workflow.yml:80",
-        "flag": "P0",
-        "why": "TLS certificate verification disabled on a secret-bearing transfer"
-      }
-    ],
-    "flags": [
-      "P0"
-    ],
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "runs": 8,
-    "source": "usage-export"
-  },
-  "priority_quadrant": "Q4",
-  "reviewed_at": "2026-12-09",
-  "reviewed_by": "hermes-deepseek-flash",
-  "runtime_verified": true,
-  "schema": "gha-workflow/v1",
-  "shard": 3,
-  "slug": "db-backup-email",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
+  "workflow_yml": {
+   "bytes": 10243,
+   "captured_at": "2026-12-10T12:31:17Z",
+   "git_blob_sha": "b431b9a207778cd4cb188dd0363e19beeec5f3fd",
+   "sha256": "757d5f30f50cfa464dbea63f1a62e8bb32d21a925fd0719efbc1fe9c67c935f0",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "file": "db-backup-email.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-11T04:44:22Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48715217283
+ },
+ "last_reviewed_utc": "2026-12-14T05:10:00Z",
+ "last_verified_run_id": 49214630064,
+ "metrics_measured": {
+  "avg_minutes": 2.01,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 3,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "writes": []
+ },
+ "path": ".github/workflows/db-backup-email.yml",
+ "priority": {
+  "avg_minutes": 2.4,
+  "failure_rate": 0.0,
+  "findings": [
+   {
+    "evidence": "WORKFLOWS/db-backup-email/workflow.yml:80",
+    "flag": "P0",
+    "why": "TLS certificate verification disabled on a secret-bearing transfer"
+   }
   ],
-  "verdict": "SILENT_FAILURE",
-  "verdict_note": "Run 49214630064 (2026-12-14T04:46:26Z). Two defects, both silent:  1. **Partial backup is indistinguishable from a complete one.** The only guard is `if total == 0: raise RuntimeError(\"No databases exported successfully\")`, so losing any number of databases short of all of them exits 0, and the Summary step prints `Database Backup Complete` plus a `Recipients` row for a backup that is missing 2 of 8 databases \u2014 including `stocks`, the 464-table primary. 2. **`***_deals.sql.gz` is 297 bytes** and is counted in the same `6 databases exported` total as the 3.1 MB `events` dump: an empty schema-only dump passes as a backup.  This is not a one-off. The two prior scheduled runs show the identical pattern, same two databases, same 6-database total:   - run 49067878016 (2026-12-13): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`   - run 48932091728 (2026-12-12): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`  So at least three consecutive daily backups are green with `favcreators` and `stocks` unbacked. Fix: fail when `total < len(databases)` (or assert a per-DB expected set), and fail on dumps below a minimum size.",
-  "workflow_state": "active"
+  "flags": [
+   "P0"
+  ],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+  "runs": 8,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-09",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 3,
+ "slug": "db-backup-email",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "Run 49214630064 (2026-12-14T04:46:26Z). Two defects, both silent:  1. **Partial backup is indistinguishable from a complete one.** The only guard is `if total == 0: raise RuntimeError(\"No databases exported successfully\")`, so losing any number of databases short of all of them exits 0, and the Summary step prints `Database Backup Complete` plus a `Recipients` row for a backup that is missing 2 of 8 databases — including `stocks`, the 464-table primary. 2. **`***_deals.sql.gz` is 297 bytes** and is counted in the same `6 databases exported` total as the 3.1 MB `events` dump: an empty schema-only dump passes as a backup.  This is not a one-off. The two prior scheduled runs show the identical pattern, same two databases, same 6-database total:   - run 49067878016 (2026-12-13): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`   - run 48932091728 (2026-12-12): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`  So at least three consecutive daily backups are green with `favcreators` and `stocks` unbacked. Fix: fail when `total < len(databases)` (or assert a per-DB expected set), and fail on dumps below a minimum size.",
+ "workflow_state": "active",
+ "output_chain": {
+  "writes": "/tmp/db_backups/*.sql.gz combined archive - uploaded as an Actions artifact (90-day) and emailed; not committed to main",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "partial-api",
+  "note": "6 of 8 declared DBs exported; favcreators and stocks failed 3 attempts each (non-JSON body = PHP error page) yet the step reports Complete and exits 0.",
+  "measured_utc": "2026-12-14",
+  "method": "read of WORKFLOWS/db-backup-email/workflow.yml (upload-artifact path /tmp/db_backups/*.sql.gz, DATABASES list) + cited run 49214630064"
+ }
 }

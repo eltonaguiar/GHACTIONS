@@ -1,95 +1,104 @@
 {
-  "category": "scheduled",
-  "claimed_by": null,
-  "cost": {
-    "avg_minutes_per_run": 5.1,
-    "failure_pct": 0.0,
-    "minutes": 163.0,
-    "runs": 32,
-    "source": "actions usage export (workflow minutes + failure rate)",
-    "wasted_minutes": 0.0,
-    "window": "2026-12 export (windows A+B)"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 5.1,
+  "failure_pct": 0.0,
+  "minutes": 163.0,
+  "runs": 32,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/data-pipeline-test/logs/",
+   "run_id": 48128431309
   },
-  "crons": 1,
-  "event_type": "schedule",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "runs/data-pipeline-test/logs/",
-      "run_id": 48128431309
-    },
-    "run_json": {
-      "jobs": 1,
-      "path": "runs/data-pipeline-test/jobs_48128431309.json",
-      "run_id": 48128431309
-    },
-    "workflow_yml": {
-      "bytes": 3589,
-      "captured_at": "2026-12-10T12:32:21Z",
-      "git_blob_sha": "5d29bbe72d8bd3f5813ff747b0da62f8cf133fb0",
-      "sha256": "a5fac44005ec56a1fe6b0317dd33f09b3124eded9537bd4cbb100317f184cb45",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/data-pipeline-test/jobs_48128431309.json",
+   "run_id": 48128431309
   },
-  "file": "data-pipeline-test.yml",
-  "kind": "active",
-  "last_completed_run": {
-    "at": "2026-12-11T12:28:53Z",
-    "branch": "main",
-    "conclusion": "success",
-    "id": 48781814765
-  },
-  "last_reviewed_utc": "2026-12-14T05:10:00Z",
-  "last_verified_run_id": 49186843286,
-  "metrics_measured": {
-    "avg_minutes": 4.31,
-    "failure_rate": 0.0,
-    "failures": 0,
-    "runs": 6,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "output_chain_auto": {
-    "derived_state": "wired",
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
-    "missing_on_main": [],
+  "workflow_yml": {
+   "bytes": 3589,
+   "captured_at": "2026-12-10T12:32:21Z",
+   "git_blob_sha": "5d29bbe72d8bd3f5813ff747b0da62f8cf133fb0",
+   "sha256": "a5fac44005ec56a1fe6b0317dd33f09b3124eded9537bd4cbb100317f184cb45",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "file": "data-pipeline-test.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-11T12:28:53Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48781814765
+ },
+ "last_reviewed_utc": "2026-12-14T05:10:00Z",
+ "last_verified_run_id": 49186843286,
+ "metrics_measured": {
+  "avg_minutes": 4.31,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 6,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "missing_on_main": [],
+  "non_writer_readers": 1,
+  "per_path": {
+   "data_source_health.json": {
     "non_writer_readers": 1,
-    "per_path": {
-      "data_source_health.json": {
-        "non_writer_readers": 1,
-        "sample": [
-          "tools/data_pipeline_healthcheck.py"
-        ]
-      }
-    },
-    "runs_per_day": 4,
-    "writes": [
-      "data_source_health.json"
+    "sample": [
+     "tools/data_pipeline_healthcheck.py"
     ]
+   }
   },
-  "path": ".github/workflows/data-pipeline-test.yml",
-  "priority": {
-    "avg_minutes": 5.1,
-    "failure_rate": 0.0,
-    "findings": [],
-    "flags": [],
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
-    "runs": 32,
-    "source": "usage-export"
-  },
-  "priority_quadrant": "Q4",
-  "reviewed_at": "2026-12-09",
-  "reviewed_by": "hermes-deepseek-flash",
-  "runtime_verified": true,
-  "schema": "gha-workflow/v1",
-  "shard": 7,
-  "slug": "data-pipeline-test",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
-  ],
-  "verdict": "SILENT_FAILURE",
-  "verdict_note": "Run 49186843286 (2026-12-14T00:42:56Z). `tools/data_pipeline_healthcheck.py` ends with:      ok_any = any(r.get(\"success\") for r in results[\"sources\"].values())     sys.exit(0 if ok_any else 1)  EUR/USD succeeding is enough to satisfy `any()`, so the job exits 0 while BTC/USDT and ETH/USDT are empty \u2014 every six hours. The workflow's only alert path is `- name: Alert on failures` with `if: failure()`, which therefore never runs; the `Data Pipeline Failure Detected` issue alert is dead code for any partial outage, and has been for as long as one asset class has data. The cause of the crypto zeros is environmental, not a code bug: `binance ... exchangeInfo 451` (restricted location) on all 5 attempts and `bybit ... 403 Forbidden (CloudFront: block access from your country)` on all 5, with okx/kucoin returning frames that then scored 0 rows. Fix: require success per expected symbol (`all()`, or an explicit required-source set) so partial loss fails the step and the existing alert fires.",
-  "workflow_state": "active"
+  "runs_per_day": 4,
+  "writes": [
+   "data_source_health.json"
+  ]
+ },
+ "path": ".github/workflows/data-pipeline-test.yml",
+ "priority": {
+  "avg_minutes": 5.1,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
+  "runs": 32,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-09",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 7,
+ "slug": "data-pipeline-test",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "Run 49186843286 (2026-12-14T00:42:56Z). `tools/data_pipeline_healthcheck.py` ends with:      ok_any = any(r.get(\"success\") for r in results[\"sources\"].values())     sys.exit(0 if ok_any else 1)  EUR/USD succeeding is enough to satisfy `any()`, so the job exits 0 while BTC/USDT and ETH/USDT are empty — every six hours. The workflow's only alert path is `- name: Alert on failures` with `if: failure()`, which therefore never runs; the `Data Pipeline Failure Detected` issue alert is dead code for any partial outage, and has been for as long as one asset class has data. The cause of the crypto zeros is environmental, not a code bug: `binance ... exchangeInfo 451` (restricted location) on all 5 attempts and `bybit ... 403 Forbidden (CloudFront: block access from your country)` on all 5, with okx/kucoin returning frames that then scored 0 rows. Fix: require success per expected symbol (`all()`, or an explicit required-source set) so partial loss fails the step and the existing alert fires.",
+ "workflow_state": "active",
+ "output_chain": {
+  "writes": "data_source_health.json",
+  "on_main": true,
+  "non_writer_readers": 0,
+  "state": "partial-api",
+  "note": "report committed (395 B on main) with FAIL rows for both crypto pairs (0 rows); ok_any=True because EUR/USD succeeded, so the workflow exits 0 despite 2 of 3 sources dead.",
+  "measured_utc": "2026-12-14",
+  "method": "git add data_source_health.json in workflow.yml; contents API size on main; git grep origin/main 2026-12-14 (writer tools/data_pipeline_healthcheck.py only)"
+ }
 }
