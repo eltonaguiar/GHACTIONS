@@ -12,9 +12,9 @@
  "verdicts": {
   "COST_DEFECT": 1,
   "BY_DESIGN": 60,
-  "GREEN_VERIFIED": 382,
+  "GREEN_VERIFIED": 381,
   "RED": 5,
-  "SILENT_FAILURE": 15,
+  "SILENT_FAILURE": 16,
   "PROVISIONAL_GREEN": 1
  },
  "final_states": {
@@ -5232,7 +5232,7 @@
     "id": 48309416591
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48309416591,
+   "last_verified_run_id": 48552786656,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 1.0,
@@ -5241,7 +5241,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "Run 48552786656 (2026-12-10T13:07:22Z) uploaded the dashboard to both FTP targets: `Uploaded index.html (191291 bytes)` on findtorontoevents.ca and again on torontoevent.net, then `findtorontoevents.ca/alpha/:  200` and `torontoevent.net/alpha/:      200`. Gate weakness recorded, not a pass: the live check is `[ \"$s1\" = \"200\" ] || [ \"$s2\" = \"200\" ] || { echo \" BOTH DEAD\"; exit 1; }`, so either host can be down with the badge green. Only one run exists since 2026-12-10 (push-triggered, path-filtered); no scheduled run to re-check."
   },
   {
    "slug": "deploy-battleground-ftp",
@@ -5331,10 +5331,10 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
+   "last_verified_run_id": 45782977682,
    "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "Run 45782977682 (2026-11-26T08:25:05Z, workflow_dispatch only - this workflow has no schedule and no push trigger) printed `No changes to deploy.` and exited 0. Checked rather than assumed: gh-pages:bestiejob and main:docs/bestiejob hold identical blobs (index.html 0564c9254432, data/verified_leads.json f544681cbf73, tree cd6218d6cbd6), and https://eltonaguiar.github.io/findtorontoevents_antigravity.ca/bestiejob/ answers 200 with the 'BestieJob - ServiceNow / Salesforce Developer Leads' title. The no-op is therefore correct at review time, not a masked miss."
   },
   {
    "slug": "deploy-competition-to-site",
@@ -5406,7 +5406,7 @@
     "workflow_dispatch"
    ],
    "crons": 0,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "disabled_manually",
    "event_type": "workflow_dispatch",
@@ -5437,10 +5437,10 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
+   "last_verified_run_id": 45782984062,
+   "feature_disabled_note": "Run 45782984062 (2026-11-26T08:25:07Z) reports OK: `get_my_creators response (first 200 chars): {\"creators\":[{\"id\":\"39c7c909...\",\"name\":\"Tony Robbins\"...`. The gate is `if echo \"$RESULT\" | grep -q '\"Database not available\"'; then exit 1`, i.e. a string match on a body that only appears on one failure shape, with no HTTP-status check. Live at review time torontoevent.net is broken and the guard cannot see it: `GET /fc/api/status.php` -> 200 `{\"ok\":false,\"db\":\"unknown\",\"error\":\"Access denied for user 'ejaguiar1_stocks'@'localhost' (using password: YES)\"...}` and `GET /fc/api/get_my_creators.php` -> HTTP 500. A 500 body does not contain 'Database not available', so a re-dispatch today would also print `OK DB connected` and stay green. Same root cause as open issue #2214 (mirror has no MySQL account accepting any credential we hold); this workflow adds the missing fact that the public app on that host is affected, not only the sync job.",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "Run 45782984062 (2026-11-26T08:25:07Z) reports OK: `get_my_creators response (first 200 chars): {\"creators\":[{\"id\":\"39c7c909...\",\"name\":\"Tony Robbins\"...`. The gate is `if echo \"$RESULT\" | grep -q '\"Database not available\"'; then exit 1`, i.e. a string match on a body that only appears on one failure shape, with no HTTP-status check. Live at review time torontoevent.net is broken and the guard cannot see it: `GET /fc/api/status.php` -> 200 `{\"ok\":false,\"db\":\"unknown\",\"error\":\"Access denied for user 'ejaguiar1_stocks'@'localhost' (using password: YES)\"...}` and `GET /fc/api/get_my_creators.php` -> HTTP 500. A 500 body does not contain 'Database not available', so a re-dispatch today would also print `OK DB connected` and stay green. Same root cause as open issue #2214 (mirror has no MySQL account accepting any credential we hold); this workflow adds the missing fact that the public app on that host is affected, not only the sync job."
   },
   {
    "slug": "deploy-fc-api-hotfix",
@@ -5475,10 +5475,10 @@
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
+   "last_verified_run_id": 45782990674,
    "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "Run 45782990674 (2026-11-26T08:25:10Z) uploaded 21 files to each of findtorontoevents.ca, torontoevent.net and tdotevent.ca (every target printed `Uploaded <site>/fc/api/...` / `Uploaded <site>/favcreators/api/...`, e.g. `Uploaded findtorontoevents.ca/fc/api/config.php`, ending `Deployed to findtorontoevents.ca + tdotevent.ca` and `Deployed to torontoevent.net`), then `HTTP 200` on all seven google_auth/google_signin URLs and `{\"ok\":true,\"db\":\"connected\",\"read_ok\":true,\"notes_count\":3}` from status.php on all three hosts. Deployment verified; the DB step prints the body without asserting `ok:true`, so it is a gate hole (see deploy-fc-api-env-godaddy): re-probed live now, findtorontoevents.ca and tdotevent.ca still `ok:true`, torontoevent.net `ok:false` 1045 while this workflow's only assertion is the HTTP 200."
   },
   {
    "slug": "deploy-fc-frontend",
@@ -5514,7 +5514,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48164839189,
+   "last_verified_run_id": 48552786599,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 1.0,
@@ -5523,7 +5523,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "Run 48552786599 (2026-12-10T13:07:22Z) listed the full file set on both targets - `fc/index.html, fc/.htaccess, fc/assets/main-Dj7zX0ln.js, fc/assets/main-C7753Yxi.css ...` - ending `Deployed 16 files to torontoevent.net/fc/` and `Deployed 16 files to findtorontoevents.ca/fc/`, then `https://torontoevent.net/fc/ -> HTTP 200` and `https://findtorontoevents.ca/fc/ -> HTTP 200`. Caveat: the verification is status-code only (no hash/content compare), so a stale index would still pass; the upload log is what carries this verdict. The static shell is 200 on torontoevent.net at review time even though its DB API is down - see #2214 blast radius."
   },
   {
    "slug": "deploy-findcryptopairs-ftp",
@@ -5606,7 +5606,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48164839518,
+   "last_verified_run_id": 48551403427,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 2.0,
@@ -5615,7 +5615,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "Run 48551403427 (2026-12-10T12:59:44Z): `Deployed 3 files to torontoevent.net/friendtracker/`, `Deployed 3 files to findtorontoevents.ca/friendtracker/`, `Deployed 11 API files` + `Deployed 11 API files to torontoevent.net`, then 200 on /friendtracker/, /friendtracker/styles.css, /friendtracker/script.js and torontoevent.net/friendtracker/. The immediately preceding run 48493891603 (07:14:04Z) is `failure`; the retry loop added 2026-12-10 is what turned it, so the badge on this run reflects a real re-deploy, not a masked error."
   },
   {
    "slug": "deploy-fte-events-json",
@@ -5651,7 +5651,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48233853192,
+   "last_verified_run_id": 49217442547,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 16.0,
@@ -5660,7 +5660,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "Run 49217442547 (2026-12-14T05:10:46Z, workflow_run): `Live totalEvents: 16153 lastUpdated: 2026-12-14T05:10:13Z` vs `Repo totalEvents: 16153 lastUpdated: 2026-12-14T05:10:13Z`, plus `OK data/metadata.json lastUpdated 2026-12-14T05:10:13Z` and `OK TORONTOEVENTS_ANTIGRAVITY/metadata.json lastUpdated 2026-12-14T05:10:13Z`. Three independent live paths agree with the repo payload; newest of 267 runs."
   },
   {
    "slug": "deploy-fte-index",
@@ -5697,7 +5697,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48233853222,
+   "last_verified_run_id": 49217442453,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 18.0,
@@ -5706,7 +5706,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "Run 49217442453 (2026-12-14T05:10:46Z, workflow_run): `index.html sha256 local=c664818309ba79ac602214788ad904186fbaabae826da1b483f2b4ccd3edebc2 remote=c664818309ba79ac602214788ad904186fbaabae826da1b483f2b4ccd3edebc2`, `events.json sha256 local=a6e3c368e89ace81c859ab817a373ed30c3165f3f72532e7e2688dadc1f7f8cd remote=<same>`, `events.json local_count=16153 remote_count=16153`, `findtorontoevents.ca core site matches repo payload`. Strongest evidence shape in the corpus so far: byte-identical hash comparison, not a status code."
   },
   {
    "slug": "deploy-fte-integrations",

@@ -18,7 +18,7 @@
   "branch": "main"
  },
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
+ "verdict_note": "Run 45782990674 (2026-11-26T08:25:10Z) uploaded 21 files to each of findtorontoevents.ca, torontoevent.net and tdotevent.ca (every target printed `Uploaded <site>/fc/api/...` / `Uploaded <site>/favcreators/api/...`, e.g. `Uploaded findtorontoevents.ca/fc/api/config.php`, ending `Deployed to findtorontoevents.ca + tdotevent.ca` and `Deployed to torontoevent.net`), then `HTTP 200` on all seven google_auth/google_signin URLs and `{\"ok\":true,\"db\":\"connected\",\"read_ok\":true,\"notes_count\":3}` from status.php on all three hosts. Deployment verified; the DB step prints the body without asserting `ok:true`, so it is a gate hole (see deploy-fc-api-env-godaddy): re-probed live now, findtorontoevents.ca and tdotevent.ca still `ok:true`, torontoevent.net `ok:false` 1045 while this workflow's only assertion is the HTTP 200.",
  "evidence": {
   "log": {
    "run_id": 45782990674,
@@ -67,5 +67,7 @@
   "runs_per_day": 0,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ },
+ "last_verified_run_id": 45782990674,
+ "last_reviewed_utc": "2026-12-14T05:43:00Z"
 }

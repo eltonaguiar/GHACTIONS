@@ -17,8 +17,8 @@
   "at": "2026-11-26T08:25:07Z",
   "branch": "main"
  },
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "Run 45782984062 (2026-11-26T08:25:07Z) reports OK: `get_my_creators response (first 200 chars): {\"creators\":[{\"id\":\"39c7c909...\",\"name\":\"Tony Robbins\"...`. The gate is `if echo \"$RESULT\" | grep -q '\"Database not available\"'; then exit 1`, i.e. a string match on a body that only appears on one failure shape, with no HTTP-status check. Live at review time torontoevent.net is broken and the guard cannot see it: `GET /fc/api/status.php` -> 200 `{\"ok\":false,\"db\":\"unknown\",\"error\":\"Access denied for user 'ejaguiar1_stocks'@'localhost' (using password: YES)\"...}` and `GET /fc/api/get_my_creators.php` -> HTTP 500. A 500 body does not contain 'Database not available', so a re-dispatch today would also print `OK DB connected` and stay green. Same root cause as open issue #2214 (mirror has no MySQL account accepting any credential we hold); this workflow adds the missing fact that the public app on that host is affected, not only the sync job.",
  "evidence": {
   "log": {
    "run_id": 45782984062,
@@ -75,5 +75,7 @@
   "runs_per_day": 0,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ },
+ "last_verified_run_id": 45782984062,
+ "last_reviewed_utc": "2026-12-14T05:43:00Z"
 }

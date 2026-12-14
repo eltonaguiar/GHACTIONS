@@ -19,7 +19,7 @@
   "branch": "main"
  },
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
+ "verdict_note": "Run 48552786599 (2026-12-10T13:07:22Z) listed the full file set on both targets - `fc/index.html, fc/.htaccess, fc/assets/main-Dj7zX0ln.js, fc/assets/main-C7753Yxi.css ...` - ending `Deployed 16 files to torontoevent.net/fc/` and `Deployed 16 files to findtorontoevents.ca/fc/`, then `https://torontoevent.net/fc/ -> HTTP 200` and `https://findtorontoevents.ca/fc/ -> HTTP 200`. Caveat: the verification is status-code only (no hash/content compare), so a stale index would still pass; the upload log is what carries this verdict. The static shell is 200 on torontoevent.net at review time even though its DB API is down - see #2214 blast radius.",
  "evidence": {
   "log": {
    "run_id": 48164839189,
@@ -77,5 +77,7 @@
   "runs_per_day": 0,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ },
+ "last_verified_run_id": 48552786599,
+ "last_reviewed_utc": "2026-12-14T05:43:00Z"
 }

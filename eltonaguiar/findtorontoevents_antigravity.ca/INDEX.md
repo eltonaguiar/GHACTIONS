@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 464 workflows | 9 shards
 
-Verdicts: BY_DESIGN=60, COST_DEFECT=1, GREEN_VERIFIED=382, PROVISIONAL_GREEN=1, RED=5, SILENT_FAILURE=15
+Verdicts: BY_DESIGN=60, COST_DEFECT=1, GREEN_VERIFIED=381, PROVISIONAL_GREEN=1, RED=5, SILENT_FAILURE=16
 
 Final states: ACTIVE_WORK=77, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=348 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -380,12 +380,12 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | pull_request | `bestiejob-page-qa` | 3 | 13 | 0 | 48164839235 | STABLE | 48164839235 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `conflict-marker-check` | 1 | 753 | 0 | 48789593113 | STABLE | 48789593113 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `db-password-leak-guard` | 5 | 598 | 0 | 48276454119 | STABLE | 48276454119 | - |
-| GREEN_VERIFIED | Q? | push | `deploy-alpha-dashboard` | 4 | 1 | 0 | 48309416591 | STABLE | 48309416591 | - |
+| GREEN_VERIFIED | Q? | push | `deploy-alpha-dashboard` | 4 | 1 | 0 | 48309416591 | STABLE | 48552786656 | - |
 | GREEN_VERIFIED | Q2 | workflow_run | `deploy-competition-to-site` | 0 | 1,454 | 0 | 48794192455 | STABLE | 48794192455 | - |
-| GREEN_VERIFIED | Q? | push | `deploy-fc-frontend` | 6 | 1 | 0 | 48164839189 | STABLE | 48164839189 | - |
-| GREEN_VERIFIED | Q? | push | `deploy-friendtracker` | 3 | 2 | 0 | 48164839518 | STABLE | 48164839518 | - |
-| GREEN_VERIFIED | Q4 | workflow_run | `deploy-fte-events-json` | 2 | 16 | 0 | 48233853192 | STABLE | 48233853192 | - |
-| GREEN_VERIFIED | Q4 | workflow_run | `deploy-fte-index` | 6 | 18 | 0 | 48233853222 | STABLE | 48233853222 | - |
+| GREEN_VERIFIED | Q? | push | `deploy-fc-frontend` | 6 | 1 | 0 | 48164839189 | STABLE | 48552786599 | - |
+| GREEN_VERIFIED | Q? | push | `deploy-friendtracker` | 3 | 2 | 0 | 48164839518 | STABLE | 48551403427 | - |
+| GREEN_VERIFIED | Q4 | workflow_run | `deploy-fte-events-json` | 2 | 16 | 0 | 48233853192 | STABLE | 49217442547 | - |
+| GREEN_VERIFIED | Q4 | workflow_run | `deploy-fte-index` | 6 | 18 | 0 | 48233853222 | STABLE | 49217442453 | - |
 | GREEN_VERIFIED | Q? | push | `deploy-fte-integrations` | 2 | 2 | 0 | 48164839486 | STABLE | 48164839486 | - |
 | GREEN_VERIFIED | Q? | push | `dispatch-registry-changed` | 5 | 3 | 0 | 48157061140 | STABLE | 48157061140 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `f821-gate` | 1 | 173 | 0 | 48325246447 | STABLE | 48325246447 | - |
@@ -413,6 +413,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
+| SILENT_FAILURE | Q? | workflow_dispatch | `deploy-fc-api-env-godaddy` | 6 | - | - | 45782984062 | ACTIVE_WORK | 45782984062 | - |
 | SILENT_FAILURE | Q? | workflow_dispatch | `ops-db-egress-probe` | 0 | - | - | 48668798620 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q3 | workflow_dispatch | `wsl-runner-manager` | 2 | 6 | 4 | 48165216814 | STABLE | 48165216814 | - |
 | BY_DESIGN | Q? | workflow_call | `_dynamic-runner-template` | 4 | - | - | 48266133011 | ACTIVE_WORK | - | - |
@@ -431,9 +432,8 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | workflow_dispatch | `resolver-step7-apply` | 3 | - | - | - | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q3 | workflow_dispatch | `clear-channel-command` | 1 | 6 | 3 | 48174926668 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `closed-picks-command` | 2 | - | - | 45875901667 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-bestiejob-page` | 3 | - | - | 45782977682 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-fc-api-env-godaddy` | 6 | - | - | 45782984062 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-fc-api-hotfix` | 7 | - | - | 45782990674 | ACTIVE_WORK | - | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-bestiejob-page` | 3 | - | - | 45782977682 | ACTIVE_WORK | 45782977682 | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-fc-api-hotfix` | 7 | - | - | 45782990674 | ACTIVE_WORK | 45782990674 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movies-status-oracle` | 0 | 5 | 0 | 46849456649 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q4 | workflow_dispatch | `deploy-movieshows-all` | 7 | 67 | 0 | 48200469198 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movieshows2` | 4 | - | - | 45780040964 | ACTIVE_WORK | - | - |
