@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 464 workflows | 9 shards
 
-Verdicts: BY_DESIGN=59, COST_DEFECT=1, GREEN_VERIFIED=389, PROVISIONAL_GREEN=4, RED=4, SILENT_FAILURE=7
+Verdicts: BY_DESIGN=60, COST_DEFECT=1, GREEN_VERIFIED=388, PROVISIONAL_GREEN=4, RED=4, SILENT_FAILURE=7
 
 Final states: ACTIVE_WORK=80, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=345 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -32,6 +32,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `update-creator-news` | 7 | 452 | 0 | 49173628612 | ACTIVE_WORK | 49173628612 | - |
 | COST_DEFECT | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48781823674 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | schedule | `ai-tournament-pipeline` | 5 | - | - | 48101686557 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q4 | schedule | `anti-overfit-gate` | 6 | 60 | 0 | 49073153326 | STABLE | 49073153326 | - |
 | BY_DESIGN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | schedule | `branch-large-file-dup-guard` | 2 | 741 | 0 | 48213939782 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q4 | workflow_dispatch | `discord-bot` | 7 | 11,338 | 0 | 48197059481 | ONE_OFF_ARCHIVE | - | - |
@@ -66,27 +67,26 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q3 | schedule | `etf-forward-tracker` | 2 | 8 | 3 | 48723211636 | STABLE | 48723211636 | - |
 | GREEN_VERIFIED | Q2 | schedule | `guard-bare-git-add` | 3 | 255 | 2 | 48736209613 | STABLE | 48618143716 | - |
 | GREEN_VERIFIED | Q? | schedule | `gha-job-census` | 7 | 2 | 1 | 48781636967 | STABLE | 48781636967 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ab_analysis` | 6 | 20 | 0 | 48789593069 | STABLE | 48789593069 | - |
+| GREEN_VERIFIED | Q4 | schedule | `ab_analysis` | 6 | 20 | 0 | 49071401202 | STABLE | 49071401202 | - |
 | GREEN_VERIFIED | Q4 | schedule | `academic-strategies-daily` | 4 | 48 | 0 | 48791039972 | STABLE | 48791039972 | - |
 | GREEN_VERIFIED | Q2 | schedule | `actions-failure-guardian` | 1 | 1,161 | 0 | 48796303879 | STABLE | 49175078661 | - |
-| GREEN_VERIFIED | Q4 | schedule | `adaptive-trust-tuner` | 1 | 17 | 0 | 48782584310 | STABLE | 48782584310 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ai-leaderboard-freshness` | 4 | 28 | 0 | 48716626798 | STABLE | 48716626798 | - |
+| GREEN_VERIFIED | Q4 | schedule | `adaptive-trust-tuner` | 1 | 17 | 0 | 49109351008 | STABLE | 49109351008 | - |
+| GREEN_VERIFIED | Q4 | schedule | `ai-leaderboard-freshness` | 4 | 28 | 0 | 49068797257 | STABLE | 49068797257 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ai-tournament-price-tracker` | 0 | 155 | 0 | 48189462274 | STABLE | 48675209488 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-engine-daily-picks` | 7 | 22 | 0 | 48174734009 | STABLE | 48661436943 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-engine-etf` | 4 | 125 | 0 | 48784321704 | STABLE | 48730759029 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-equity-breakout` | 6 | 11 | 0 | 48181497298 | STABLE | 48667296339 | - |
 | GREEN_VERIFIED | Q2 | schedule | `alpha-gainer-capture` | 3 | 789 | 0 | 48795002291 | STABLE | 48738857420 | - |
 | GREEN_VERIFIED | Q2 | schedule | `alpha-quant-stack` | 4 | 402 | 0 | 48738128679 | STABLE | 48741205261 | - |
-| GREEN_VERIFIED | Q4 | schedule | `alpha-verify-predictions` | 5 | 100 | 0 | 48781904552 | STABLE | 48781904552 | - |
+| GREEN_VERIFIED | Q4 | schedule | `alpha-verify-predictions` | 5 | 100 | 0 | 49171210742 | STABLE | 49171210742 | - |
 | GREEN_VERIFIED | Q? | schedule | `alpha-weekly-validation` | 6 | 2 | 0 | 47766413831 | STABLE | 47766413831 | - |
 | GREEN_VERIFIED | Q2 | schedule | `analyst-tracker` | 5 | 541 | 0 | 48793269563 | STABLE | 48793269563 | - |
-| GREEN_VERIFIED | Q4 | schedule | `anti-overfit-gate` | 6 | 60 | 0 | 48723187869 | STABLE | 48723187869 | - |
-| GREEN_VERIFIED | Q4 | schedule | `asset-class-freshness-watchdog` | 7 | 19 | 0 | 48791628775 | STABLE | 48791628775 | - |
+| GREEN_VERIFIED | Q4 | schedule | `asset-class-freshness-watchdog` | 7 | 19 | 0 | 49114748893 | STABLE | 49114748893 | - |
 | GREEN_VERIFIED | Q4 | schedule | `asterdex-paper-trading` | 7 | 226 | 0 | 48791105551 | STABLE | 48791105551 | - |
 | GREEN_VERIFIED | Q2 | schedule | `audit-drift-telemetry` | 6 | 222 | 0 | 48786197771 | STABLE | 48786197771 | - |
-| GREEN_VERIFIED | Q4 | schedule | `audit-frontend-manifest` | 3 | 74 | 0 | 48738350764 | STABLE | 48738350764 | - |
+| GREEN_VERIFIED | Q4 | schedule | `audit-frontend-manifest` | 3 | 74 | 0 | 49082933693 | STABLE | 49082933693 | - |
 | GREEN_VERIFIED | Q2 | schedule | `audit-hourly-update` | 6 | 198 | 0 | 48792350270 | STABLE | 48792350270 | - |
-| GREEN_VERIFIED | Q4 | schedule | `audit-impact-tracker` | 4 | 55 | 0 | 48781935028 | STABLE | 48781935028 | - |
+| GREEN_VERIFIED | Q4 | schedule | `audit-impact-tracker` | 4 | 55 | 0 | 49146028128 | STABLE | 49146028128 | - |
 | GREEN_VERIFIED | Q2 | schedule | `audit3-denylist-watchdog` | 4 | 202 | 0 | 48796009990 | STABLE | 48609148967 | - |
 | GREEN_VERIFIED | Q? | schedule | `audit3-evidence` | 7 | 1 | 0 | 47758436650 | STABLE | 47758436650 | - |
 | GREEN_VERIFIED | Q4 | schedule | `audit3-health` | 7 | 16 | 0 | 48721088272 | STABLE | 48721088272 | - |
