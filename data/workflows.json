@@ -33,11 +33,12 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 386,
+  "GREEN_VERIFIED": 382,
   "BY_DESIGN": 60,
-  "SILENT_FAILURE": 12,
+  "SILENT_FAILURE": 15,
   "RED": 5,
-  "COST_DEFECT": 1
+  "COST_DEFECT": 1,
+  "PROVISIONAL_GREEN": 1
  },
  "workflows": [
   {
@@ -4112,21 +4113,21 @@
    "event_type": "schedule",
    "file": "daily-prices-yf-refresh.yml",
    "last_completed_run": {
-    "id": 48746955642,
-    "conclusion": "success",
     "at": "2026-12-11T08:43:00Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48746955642
    },
    "path": ".github/workflows/daily-prices-yf-refresh.yml",
    "priority": {
+    "avg_minutes": 2.2,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 6 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 6,
-    "failure_rate": 0.0,
-    "avg_minutes": 2.2,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
    "reviewed_at": "2026-12-09",
@@ -4137,7 +4138,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 48746955642 (2026-12-11T08:40:33Z). The reference date written (2026-12-10) trails the run date (2026-12-11 08:40Z) by one session. That is consistent with a settled-data window and is not, by itself, evidence of a stale table — but the workflow's own guard (`all 3 attempts failed — daily_prices STALE`) only fires on a hard failure, not on a silently empty fetch, so the 153/153 count is what carries this verdict. The newest scheduled run available at review time is 2026-12-11; the badge is green as of that date only.",
    "workflow_state": "active"
   },
   {
@@ -4154,21 +4155,21 @@
    "event_type": "schedule",
    "file": "daily-scrutiny-engine.yml",
    "last_completed_run": {
-    "id": 48738714074,
-    "conclusion": "success",
     "at": "2026-12-11T07:46:57Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48738714074
    },
    "path": ".github/workflows/daily-scrutiny-engine.yml",
    "priority": {
+    "avg_minutes": 3.1,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 8,
-    "failure_rate": 0.0,
-    "avg_minutes": 3.1,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
    "reviewed_at": "2026-12-09",
@@ -4179,7 +4180,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 49083170840 (2026-12-13T07:42:12Z). Two findings print as failures but are wired warning-only by design: `FAIL: 31 strategies with >= 20 resolved rows are 100% one-sided (FINDING#12)` runs under `if ! python3 tools/check_one_sided_resolution.py ...; then echo \"::warning::...\"; fi`, and the sibling auto-shutdown monitor reported `Problems: 30` (30 HARD_STOP sources). So this green certifies the report is produced and published — it does not certify the strategies are healthy. 31 one-sided resolution sets remain an open data-quality finding.",
    "workflow_state": "active"
   },
   {
@@ -4232,29 +4233,29 @@
    "event_type": "schedule",
    "file": "daily-top-picks-filter.yml",
    "last_completed_run": {
-    "id": 48783718512,
-    "conclusion": "success",
     "at": "2026-12-11T12:38:12Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48783718512
    },
    "path": ".github/workflows/daily-top-picks-filter.yml",
    "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 48 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 48,
-    "failure_rate": 0.0,
     "avg_minutes": 4.3,
+    "failure_rate": 0.0,
+    "findings": [
+     {
+      "evidence": "WORKFLOWS/daily-top-picks-filter/workflow.yml:58",
+      "flag": "P1",
+      "why": "warning then exit 0 hides a failed step"
+     }
+    ],
     "flags": [
      "P1"
     ],
-    "findings": [
-     {
-      "flag": "P1",
-      "why": "warning then exit 0 hides a failed step",
-      "evidence": "WORKFLOWS/daily-top-picks-filter/workflow.yml:58"
-     }
-    ]
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 48 < 192 (p75 of source)",
+    "runs": 48,
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
    "reviewed_at": "2026-12-09",
@@ -4265,7 +4266,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 49213167776 (2026-12-14T04:33:47Z). The published pick list is empty (`n_returned: 0`) on a run where `panel_empty` is false, so the log alone cannot distinguish 'no qualifying picks' from 'the panel feed returned nothing'; nothing alerts on either. The FTP deploy step is also unverifiable from this run: its output is piped through `grep -E \"daily_top_picks|OK.*daily\" || true` and printed no matching line, so whether the site copy was updated is unproven.",
    "workflow_state": "active"
   },
   {
@@ -4408,21 +4409,21 @@
    "event_type": "schedule",
    "file": "data-pipeline-test.yml",
    "last_completed_run": {
-    "id": 48781814765,
-    "conclusion": "success",
     "at": "2026-12-11T12:28:53Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48781814765
    },
    "path": ".github/workflows/data-pipeline-test.yml",
    "priority": {
+    "avg_minutes": 5.1,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 32,
-    "failure_rate": 0.0,
-    "avg_minutes": 5.1,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
    "reviewed_at": "2026-12-09",
@@ -4432,8 +4433,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "Run 49186843286 (2026-12-14T00:42:56Z). `tools/data_pipeline_healthcheck.py` ends with:      ok_any = any(r.get(\"success\") for r in results[\"sources\"].values())     sys.exit(0 if ok_any else 1)  EUR/USD succeeding is enough to satisfy `any()`, so the job exits 0 while BTC/USDT and ETH/USDT are empty — every six hours. The workflow's only alert path is `- name: Alert on failures` with `if: failure()`, which therefore never runs; the `Data Pipeline Failure Detected` issue alert is dead code for any partial outage, and has been for as long as one asset class has data. The cause of the crypto zeros is environmental, not a code bug: `binance ... exchangeInfo 451` (restricted location) on all 5 attempts and `bybit ... 403 Forbidden (CloudFront: block access from your country)` on all 5, with okx/kucoin returning frames that then scored 0 rows. Fix: require success per expected symbol (`all()`, or an explicit required-source set) so partial loss fails the step and the existing alert fires.",
    "workflow_state": "active"
   },
   {
@@ -4450,29 +4451,29 @@
    "event_type": "schedule",
    "file": "db-backup-email.yml",
    "last_completed_run": {
-    "id": 48715217283,
-    "conclusion": "success",
     "at": "2026-12-11T04:44:22Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48715217283
    },
    "path": ".github/workflows/db-backup-email.yml",
    "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 8,
-    "failure_rate": 0.0,
     "avg_minutes": 2.4,
+    "failure_rate": 0.0,
+    "findings": [
+     {
+      "evidence": "WORKFLOWS/db-backup-email/workflow.yml:80",
+      "flag": "P0",
+      "why": "TLS certificate verification disabled on a secret-bearing transfer"
+     }
+    ],
     "flags": [
      "P0"
     ],
-    "findings": [
-     {
-      "flag": "P0",
-      "why": "TLS certificate verification disabled on a secret-bearing transfer",
-      "evidence": "WORKFLOWS/db-backup-email/workflow.yml:80"
-     }
-    ]
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+    "runs": 8,
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
    "reviewed_at": "2026-12-09",
@@ -4482,8 +4483,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "Run 49214630064 (2026-12-14T04:46:26Z). Two defects, both silent:  1. **Partial backup is indistinguishable from a complete one.** The only guard is `if total == 0: raise RuntimeError(\"No databases exported successfully\")`, so losing any number of databases short of all of them exits 0, and the Summary step prints `Database Backup Complete` plus a `Recipients` row for a backup that is missing 2 of 8 databases — including `stocks`, the 464-table primary. 2. **`***_deals.sql.gz` is 297 bytes** and is counted in the same `6 databases exported` total as the 3.1 MB `events` dump: an empty schema-only dump passes as a backup.  This is not a one-off. The two prior scheduled runs show the identical pattern, same two databases, same 6-database total:   - run 49067878016 (2026-12-13): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`   - run 48932091728 (2026-12-12): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`  So at least three consecutive daily backups are green with `favcreators` and `stocks` unbacked. Fix: fail when `total < len(databases)` (or assert a per-DB expected set), and fail on dumps below a minimum size.",
    "workflow_state": "active"
   },
   {
@@ -4494,21 +4495,21 @@
    "event_type": "workflow_dispatch",
    "file": "db-credentials-test.yml",
    "last_completed_run": {
-    "id": 45758301886,
-    "conclusion": "success",
     "at": "2026-11-26T04:56:56Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 45758301886
    },
    "path": ".github/workflows/db-credentials-test.yml",
    "priority": {
+    "avg_minutes": 1.76,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "sample too small (n=2 < 5) - not evidence of low value",
-    "source": "tracker",
     "runs": 2,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.76,
-    "flags": [],
-    "findings": []
+    "source": "tracker"
    },
    "priority_quadrant": "Q?",
    "reviewed_at": "2026-12-09",
@@ -4517,8 +4518,8 @@
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "Run 45758301886 (2026-11-26T04:56:00Z). This cannot be promoted to GREEN_VERIFIED: the workflow is `workflow_dispatch`-only (0 scheduled runs, 4 total) and its newest run is 2026-11-26T04:56Z — 18 days before this review. A green badge on a manual-only test asserts the state of the world on the day someone last pressed the button. Nothing here covers the credential class that issue #2214 tracks (the mirror import user failing 1045 as runner IPs rotate); this test's own note `this IP must be in the 50webs Remote-MySQL allowlist` is precisely the failure mode that cannot be detected by a test nobody schedules.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -4647,29 +4648,29 @@
    "event_type": "schedule",
    "file": "db-sync-bidirectional.yml",
    "last_completed_run": {
-    "id": 48747861868,
-    "conclusion": "success",
     "at": "2026-12-11T08:48:58Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48747861868
    },
    "path": ".github/workflows/db-sync-bidirectional.yml",
    "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 8,
-    "failure_rate": 0.0,
     "avg_minutes": 2.0,
+    "failure_rate": 0.0,
+    "findings": [
+     {
+      "evidence": "WORKFLOWS/db-sync-bidirectional/workflow.yml:112",
+      "flag": "P0",
+      "why": "TLS certificate verification disabled on a secret-bearing transfer"
+     }
+    ],
     "flags": [
      "P0"
     ],
-    "findings": [
-     {
-      "flag": "P0",
-      "why": "TLS certificate verification disabled on a secret-bearing transfer",
-      "evidence": "WORKFLOWS/db-sync-bidirectional/workflow.yml:112"
-     }
-    ]
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+    "runs": 8,
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
    "reviewed_at": "2026-12-09",
@@ -4679,8 +4680,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "Run 49088766979 (2026-12-13T08:45:05Z). The export handler turns a transport/HTTP failure into the same shape as a legitimate empty queue: after `Export attempt 3 failed: ...` it prints `No entries to sync for <db>` and `continue`s, so the summary line `B  A sync complete` is printed for a run in which zero entries were exported, zero applied and zero marked. Both `***_favcreators` and `***_tvmoviestrailers` took this path. The prune step shows the same silent shape on the mirror side (`Prune torontoevent.net failed: HTTP Error 500`), and the destination side reports `total=0` for tvmoviestrailers against 1211 rows for favcreators.  The 500s are consistent with the class of breakage already tracked in issue #2214 (mirror PHP `db_sync_*` endpoints returning non-2xx after the mirror-side credential/import change), but this workflow draws no distinction between 'mirror is broken' and 'nothing to do'. Fix: treat 3 consecutive export failures as a hard failure (raise instead of `continue`), and only print `sync complete` when every configured database produced a successful export.",
    "workflow_state": "active"
   },
   {
@@ -4790,21 +4791,21 @@
    "event_type": "schedule",
    "file": "decile-separation-test.yml",
    "last_completed_run": {
-    "id": 48732668099,
-    "conclusion": "success",
     "at": "2026-12-11T07:00:31Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48732668099
    },
    "path": ".github/workflows/decile-separation-test.yml",
    "priority": {
+    "avg_minutes": 1.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 8,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
    "reviewed_at": "2026-12-09",
@@ -4815,7 +4816,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 49079161932 (2026-12-13T06:56:04Z). The computed result is bad and the workflow does not care: `Verdict: INVERTED`, top-minus-bottom win-rate gap `-40.9%`, monotonicity `-0.0061`, information ratio `-2.64`, top decile PF `0.05` against bottom decile PF `1.25` and 117 picks. The top of the ranking is worse than the bottom, i.e. the scoring inverts. This is a report generator with `exit 0` and no gate, so an inverted ranking publishes as a green badge every day. The deflation finding belongs to the model owners (`alpha_engine/data/closed_picks.json` scoring), not to this workflow's plumbing.",
    "workflow_state": "active"
   },
   {
