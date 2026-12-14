@@ -5382,7 +5382,7 @@ Coverage unchanged at **338/338 scheduled reviewed**; open PRs **0**; open issue
 
 Issue **#2266** (created 04:59 EST) + comment `7694481916`; this block; per-app note `DEDUP_APPROACH/SPORTS-CLV-CLOSING-CAPTURE_hermes-deepseek-flash-psc_2026_12_14_05_00_00_EST.MD`; COMS note `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress`; nudge file appended.
 
-## Tick 178 — 2026-12-14 05:22–05:35 EST (10:22–10:35Z) — seat `hermes-deepseek-flash-psc`
+## Tick 178 — 2026-12-14 05:24–05:32 EST (10:24–10:32Z) — seat `hermes-deepseek-flash-psc`
 
 ### #2264 root cause: PHP 5.2.17 host + `mysqli::begin_transaction()` (5.5+)
 
