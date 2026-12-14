@@ -1,0 +1,21 @@
+{
+  "batch": "T192",
+  "slug": "stock-picks-writer",
+  "workflow_file": "stock-picks-writer.yml",
+  "run_id": 49299326138,
+  "event": "schedule",
+  "created_at": "2026-12-14T13:38:53Z",
+  "verdict": "SILENT_FAILURE",
+  "cited_line": "2026-12-14T13:39:32.9667438Z [stock_picks_writer] DRY RUN -- would insert 6 row(s), skipped 0",
+  "supporting_lines": [
+    "2026-12-14T13:39:32.9667219Z [stock_picks_writer] candidate picks: 6",
+    "2026-12-14T13:39:32.9669532Z [stock_picks_writer] nothing written (pass --commit to write)",
+    "2026-12-14T13:39:32.9151550Z 20 passed in 0.22s"
+  ],
+  "note": "SILENT_FAILURE \u2014 issue #2327. Cron `30 13 * * *`, 23 runs. Every scheduled run is a dry run: candidate picks 6, `would insert 6 row(s), skipped 0`, `nothing written (pass --commit to write)`. The `Write to stock_picks` step is gated on `vars.STOCK_PICKS_WRITER_ENABLED == 'true'` (or a dispatch input), and GET /repos/.../actions/variables (11 vars) has no STOCK_PICKS_WRITER_ENABLED \u2014 so the legacy table this workflow was created to backfill has never been written by it. Same output in 49116195524 and 48980539848. Resolution: set the variable true, one-off dispatch with commit=true, or retire the workflow.",
+  "issue": 2327,
+  "cron": "30 13 * * *",
+  "runs_total": 23,
+  "reviewer": "hermes-deepseek-flash",
+  "reviewed_at": "2026-12-14 16:46 EST"
+}

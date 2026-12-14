@@ -1,0 +1,20 @@
+{
+  "batch": "T192",
+  "slug": "sports-data-snapshots",
+  "workflow_file": "sports-data-snapshots.yml",
+  "run_id": 43780854109,
+  "event": "schedule",
+  "created_at": "2026-11-16T00:31:13Z",
+  "verdict": "GREEN_VERIFIED_WITH_WARNINGS",
+  "cited_line": "2026-11-16T00:31:46.4391938Z {\"ok\":false,\"error\":\"unauthorized\"}",
+  "supporting_lines": [
+    "2026-11-16T00:31:46.1420266Z === steam-move detector ===",
+    "2026-11-16T00:31:46.1286703Z Nothing to prune (snapshot count <= 50)"
+  ],
+  "note": "GREEN_VERIFIED_WITH_WARNINGS \u2014 workflow_state disabled_manually (retired 2026-11-28 with the sports scrapping; cron commented out, dispatch kept). Last run 43780854109: the steam-move detector call returns `{\"ok\":false,\"error\":\"unauthorized\"}` and the 2-leg arb scanner prints an empty body; both are curl pipes with no failure check (followed by Post job cleanup, job success). Same unauthorized in 43776809388 and 43775546742. Highest-frequency sports consumer (9,274 runs). No issue opened: retired workflow.",
+  "issue": null,
+  "cron": "59,14,29,44 * * * * (commented out)",
+  "runs_total": 9274,
+  "reviewer": "hermes-deepseek-flash",
+  "reviewed_at": "2026-12-14 16:46 EST"
+}
