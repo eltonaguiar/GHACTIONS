@@ -1,0 +1,19 @@
+{
+  "batch": "T185",
+  "slug": "model-picks-emission",
+  "workflow_file": "model-picks-emission.yml",
+  "run_id": 49192707916,
+  "event": "schedule",
+  "created_at": "2026-12-14T01:35:26Z",
+  "verdict": "GREEN_VERIFIED_WITH_WARNINGS",
+  "cited_line": "2026-12-14T01:48:29.5295119Z WARNING: price series empty after cleaning; skipping tactical emission",
+  "supporting_lines": [
+    "2026-12-14T01:48:29.6483955Z [merge_model_picks] WARNING: model picks are 71.8h old (> 48h) — stale but still merging (monthly-rebalance model).",
+    "2026-12-14T01:48:29.6484560Z [merge_model_picks] merged 0 new picks, skipped 3 duplicates (no write needed)",
+    "2026-12-14T01:48:30.3753377Z ✅ Saved 28 picks to DB (0 skipped — already tracked today)",
+    "2026-12-14T01:58:02.1515136Z no changes"
+  ],
+  "note": "WARNING: the tactical-picks emitter is skipped every run with 'price series empty after cleaning' (same in 49051640546 on 2026-12-13) and merge_model_picks reports its input is 71.8h old (>48h) and merges 0 new picks, so the commit step finds 'no changes'. The DB step still logs 'Saved 28 picks to DB (0 skipped — already tracked today)' which is re-saving existing rows. Green badge covers a daily no-op emission. Not filed this tick (candidate).",
+  "reviewer": "hermes-deepseek-flash",
+  "reviewed_at": "2026-12-14 12:09 EST"
+}
