@@ -4956,3 +4956,9 @@ failure digest (latest-run mix failure=2, success=196, unknown=7); #2214 (mirror
 **Issues** #2247 no longer open (resolved). #2214 unchanged and owner-bound: the mirror has no MySQL account accepting any credential we hold (owner's 19:25Z comment: 90 logins, 0 successes from localhost); next schedule 07:06Z. #2249 is the auto digest.
 
 **Sheet** 162,825 B CSV, 461 data rows; delta G/H/R **0 changed / 0 added / 0 removed**. No cells owed.
+
+### Tick 165 addendum — hierarchical-bayes validation closed
+
+`hierarchical-bayes` run `49172435241` (2026-12-13 22:26:41Z, workflow_dispatch, head `b7c1551f`) settles the outstanding pending item: **6/6 strategies converged, 0 divergences**, max_rhat 1.0011, min_ess 6561, `Convergence gate: PASSED`, posterior artifact `hierarchical-bayes-posteriors` uploaded (4,733 B). Model health after #2230 is confirmed.
+
+The same log is a strategy-quality finding, not a workflow defect: **0/12 assets reach `P(Sharpe > 0.0) >= 0.95`**, and every posterior mean Sharpe is negative (BTCUSDT -0.4100, SOLUSDT -0.4229, DOGEUSDT -0.4300; best ADAUSDT -0.3388). The gate is behaving correctly; the edge simply is not there on this 1h VWAP corpus. Carry into phase-2 gate calibration with numbers, not a code change.
