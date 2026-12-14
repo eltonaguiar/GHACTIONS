@@ -1135,3 +1135,417 @@ Referenced by commits on main: **#1917** (`a886e375`, rapid-validation DB passwo
 - Scheduled population **336**, all 336 carrying a corpus verdict; **4 reclassified to BY_DESIGN (service-disabled)** and **1 new NEEDS_ACTION (`backup-verify`)**.
 - Live-verified this tick: 14 workflows (1 core each), 0 confirmed scheduling misses beyond the one above.
 - Quota after: core **4,4xx** / GraphQL **4,9xx**.
+
+
+---
+
+## Deep audit tick — 2026-12-10 ~14:2xZ (opencode-subq-savant-1.4)
+
+### Row 121 — deploy-fc-api-env-godaddy
+- Runs (`gh run list --workflow=deploy-fc-api-env-godaddy.yml --limit 8`): 4 runs returned, all `workflow_dispatch` on main, all `success`; latest run_id **45782984062** 2026-11-26T08:25:07Z. Dormant since 2026-11-26 (no runs in the last 14 days). No failing run in sample, so no `--log-failed` line exists to quote; verdict rests on the YAML.
+- Defect (raw YAML on main, lftp block): L66 `set ftp:ssl-force true` forces FTP-SSL transport, but L67 **`set ssl:verify-certificate no`** disables certificate verification on the upload of the credential-bearing env file (L69 `put /tmp/godaddy_fc_env -o fc/api/.env`).
+- **Verdict: NEEDS_ACTION** — TLS certificate verification off on a `.env` upload path; owner fix-or-retire. Sheet row 121: H=NEEDS_ACTION retained, Q/R stamped this tick.
+
+
+### Row 168 — fix-ghost-cards
+- Runs (`gh run list --workflow=fix-ghost-cards.yml --limit 8`): 5 runs, dispatch-only; latest run_id **45783171827** success 2026-11-26T08:26:28Z main; one cancelled (45783078590). No failure conclusion in sample — dormant since 2026-11-26.
+- Log tail (run 45783171827, `--log`): `[INFO] No GHOST CARD FIX CSS found` / `GHOST CARD FIX CSS: False (want: False)` x3 sites; `Ghost card CSS :has() hide: True (want: True)`. Patch applied cleanly, verify step green.
+- YAML: dispatch-only manual FTP patcher (download index.html x3, patch_thumbnails, upload with .bak2, verify live); `permissions: contents: read`, 10-min timeout.
+- **Verdict: NEEDS_ACTION** (owner) — green/cheap when run, but manual FTP side-effects + disabled_manually state vs sheet ACTIVE_WORK need owner confirm: still-needed tool (KEEP) vs obsolete (DISABLE/DELETE). Cannot be cleared by reviewer. Mirror-only NEEDS-OWNER (2026-12-09 REVIEW) upgraded to log-verified this tick.
+
+
+### Row 192 — gha-quality-framework
+- Runs (`gh run list --workflow=gha-quality-framework.yml --limit 8`): 8/8 `success` (4 scheduled + 4 dispatch, 2026-12-09/10, main); latest run_id **48545900653** scheduled 2026-12-10T12:28:16Z. No failing run in sample.
+- Latest log (`--log`): self-report push contention handled by retry — `error: failed to push some refs to 'https://github.com/eltonaguiar/findtorontoevents_antigravity.ca.git'` followed by `Push failed on attempt 1, backing off 3s...` and eventual success. This is the historical failure mode behind the critic flip (cost export 68.75% failures): non-fast-forward report-push races, mitigated in `safe_push.sh` backoff.
+- YAML scan: cron `13 */6 * * *`, single secret GH_PAT, **zero** `continue-on-error: true`, **zero** `|| echo/true` swallows, no pip cache (stdlib tool).
+- **Verdict: DONE (KEEP)** — failure mode triaged (push race w/ backoff), 8/8 recent green. Revisit if scheduled success streak breaks.
+
+
+### Row 111 — db-secret-scan
+- Runs (`gh run list --workflow=db-secret-scan.yml --limit 8`): exactly **1 run ever** — run_id **27000447160**, pull_request, conclusion **failure**, 2026-06-05, branch fix/md-action-items-2026-06-05.
+- Failed-log pull: HTTP 410 Gone (log purged; `failed to get run log: HTTP 410`) — archived-log fallback checked: `gha_logs/` has no copy (archive workflow landed today via #2059, postdates the run). Failing line: **INSUFFICIENT_EVIDENCE** (purged).
+- Current state: `.github/workflows/db-secret-scan.yml` returns **404 on main** (raw fetch) — file already deleted. Sheet was stale (assignee MausBot-GX10, Status2 UNCLAIMED, no repo claim on main).
+- **Verdict: DELETE-CANDIDATE (already deleted)** — sheet row DISCARD; nothing to revive. Ownership note: taken over from stale MausBot-GX10 sheet assignee (no repo claim existed; MausBot app closed).
+
+
+### Row 116 — dependabot-updates
+- Runs (`gh run list --workflow=dependabot-updates.yml --limit 8`): **HTTP 404: workflow dependabot-updates.yml not found on the default branch** — no runs possible; workflow file absent from main (API 404 + `git ls-tree origin/main .github/workflows/` 0 hits, 2026-12-10).
+- No repo claim on main; sheet stale (assignee MausBot-GX10, Status2 UNCLAIMED).
+- **Verdict: DELETE-CANDIDATE (already deleted)** — sheet row DISCARD. Failing line: N/A (no run exists); absence evidence quoted above.
+
+
+### Row 129 — deploy-movies-status-oracle
+- Runs (`gh run list --workflow=deploy-movies-status-oracle.yml --limit 8`): 2 dispatch runs 2026-12-02 — **46836094345 failure** 07:51Z, then **46849456649 success** 09:17Z (main). Dormant since (manual tool).
+- Failing line (run 46836094345, `--log-failed`): `##[error]https://findtorontoevents.ca/MOVIESHOWS3/log/api_status.php still answers OPTIONS with 500 - the stale build is still deployed there` — verify step honest-red on stale build; next run 85 min later green after redeploy. PHP syntax check passed in the failed run (`No syntax errors detected in .../api_status.php`).
+- **Verdict: DONE (KEEP)** — honest fail-then-green manual deploy oracle (n=2 caveat). Sheet DONE.
+
+
+### Row 130 — deploy-movieshows-all
+- Runs (`gh run list --workflow=deploy-movieshows-all.yml --limit 8`): 8/8 `workflow_dispatch` successes 2026-12-07..09 (main); latest run_id **48200469198** 2026-12-09T00:56:23Z. No failure in sample.
+- Latest log sample: fail-loud by design — `successful_object(...)` raises `RuntimeError('Rating schema initialization failed; dependent APIs not deployed')` on bad responses; verify asserts `data.success is True` and non-empty movies list (`"Movie API returned no data or a database error"`). No `##[error]`/`##[warning]` lines in sample.
+- **Verdict: DONE (KEEP)** — green streak, fail-loud verify. Sheet DONE.
+
+
+### Row 131 — deploy-movieshows2
+- Runs (`gh run list --workflow=deploy-movieshows2.yml --limit 8`): exactly 2 runs ever, both `workflow_dispatch` **success** 3 min apart 2026-11-26 (45779661147 08:01Z, 45780040964 08:03Z, main); dormant 14 days since.
+- Log sampling of 45780040964: step-content lines not isolated (banner/cleanup only via targeted greps) — step behavior **INSUFFICIENT_EVIDENCE**.
+- Context: siblings `deploy-movieshows-all.yml` (active ~6h cadence Dec 7-9, row 130 DONE) and `deploy-movieshows3-hotfix.yml` exist on main; this variant looks superseded but that is inference, not evidence.
+- **Verdict: NEEDS_ACTION (owner)** — confirm still-needed manual variant vs superseded by -all/-hotfix3 (then DELETE-CANDIDATE). Reviewer cannot close on n=2 test-like runs.
+
+
+### Row 133 — deploy-pages
+- Runs (`gh run list --workflow=deploy-pages.yml --limit 8`): **HTTP 404: workflow deploy-pages.yml not found on the default branch** — file absent from main (API 404 + `git ls-tree origin/main .github/workflows/` 0 hits for deploy-pages*, 2026-12-10).
+- No repo claim on main; sheet stale (assignee MausBot-GX10, Status2 UNCLAIMED).
+- **Verdict: DELETE-CANDIDATE (already deleted)** — sheet row DISCARD. Failing line: N/A (no run exists).
+
+
+### Row 158 — fast-stocks-competition
+- Runs (`gh run list --workflow=fast-stocks-competition.yml --limit 8`): 3 dispatch runs, all 2026-11-26: **45783059788 failure** 08:25Z, then 45870656021 success 17:47Z, 45875933546 success 18:26Z (main). Dormant 14 days since.
+- Failing line isolated (run 45783059788, `--log-failed`): `##[error]Process completed with exit code 2.` — substantive cause line not isolated in cleanup-dominated log; root cause **INSUFFICIENT_EVIDENCE**.
+- **Verdict: NEEDS_ACTION (owner)** — fail-then-green x2 same day, but cause unisolated + 14d dormancy (Nov-26 cluster pattern); owner confirm still-needed vs superseded. Reviewer will not fabricate a cause.
+
+
+### Row 165 — fetch-movies
+- Runs (`gh run list --workflow=fetch-movies.yml --limit 8`): scheduled successes 2026-10-08..11 (06:00Z daily), then Nov-26 cluster: 2 cancelled, **45773104012 failure** 07:08Z (branch selfhosted-batch), **45777474930 success** 07:43Z (main). No runs since 2026-11-26.
+- Failing lines (run 45773104012, `--log-failed`): `ERROR: https://findtorontoevents.ca: HTTP 500` + `ERROR: https://torontoevent.net: HTTP 500` -> `##[error]Process completed with exit code 1.` Upstream/site-side 500s, transient (green 35 min later on main).
+- YAML now dispatch-only (no cron block; schedule removed after Oct) — dormancy is by-design manual use.
+- **Verdict: DONE (KEEP)** — honest fail-loud on upstream 500, green after. Sheet DONE.
+
+
+### Row 167 — fix-battleground
+- Runs (`gh run list --workflow=fix-battleground.yml --limit 8`): push-triggered; main successes 2026-11-26..12-08 (latest main run_id **48164839223** success 2026-12-08T21:24:31Z); only failures are 2 topical fix-branch pushes 2026-12-09 (48265945326 fix/ml-retrain-requirements-pin, 48284784017 fix/forward-trackers-20261209).
+- Failing line: **INSUFFICIENT_EVIDENCE** — `gh run view 48284784017 --log-failed` returns `failed to get run log: log not found`; archive fallback checked 2026-12-10: `gha_logs/` tree has 0 files yet (archive workflow merged today, no archived copy of this run).
+- **Verdict: DONE (KEEP)** — main path green through Dec 8; branch failures reflect branch diffs, no main-defect evidence. Revisit if a main-branch run fails with logs available.
+
+
+### Row 248 — ml-battleground-abc-pilots
+- Runs (`gh run list --workflow=ml-battleground-abc-pilots.yml --limit 8`): **HTTP 404: workflow ml-battleground-abc-pilots.yml not found on the default branch**.
+- Current state: retired to `.github/workflows/disabled/ml-battleground-abc-pilots.yml.retired` (git ls-tree origin/main, 2026-12-10); only ml-battleground-f and ml-battleground-retrain remain live. No repo claim on main; sheet assignee empty, Status2 UNCLAIMED (stale).
+- **Verdict: DELETE-CANDIDATE (already retired)** — sheet row DISCARD. Failing line: N/A (no run possible).
+
+
+### Row 249 — ml-battleground-b
+- Runs (`gh run list --workflow=ml-battleground-b.yml --limit 8`): **HTTP 404: workflow ml-battleground-b.yml not found on the default branch**.
+- Current state: retired to `.github/workflows/disabled/ml-battleground-b.yml.retired` (git ls-tree origin/main, 2026-12-10); only ml-battleground-f and ml-battleground-retrain remain live. No repo claim on main; sheet assignee empty, Status2 UNCLAIMED (stale).
+- **Verdict: DELETE-CANDIDATE (already retired)** — sheet row DISCARD. Failing line: N/A (no run possible).
+
+
+### Row 250 — ml-battleground-c
+- Runs (`gh run list --workflow=ml-battleground-c.yml --limit 8`): **HTTP 404: workflow ml-battleground-c.yml not found on the default branch**.
+- Current state: retired to `.github/workflows/disabled/ml-battleground-c.yml.retired` (git ls-tree origin/main, 2026-12-10); only ml-battleground-f and ml-battleground-retrain remain live. No repo claim on main; sheet assignee empty, Status2 UNCLAIMED (stale).
+- **Verdict: DELETE-CANDIDATE (already retired)** — sheet row DISCARD. Failing line: N/A (no run possible).
+
+
+### Row 256 — ml-gatekeeper-ab-bootstrap
+- Runs (`gh run list --workflow=ml-gatekeeper-ab-bootstrap.yml --limit 8`): 4 runs ever, **all failure** (26489636249 dispatch 2026-05-27; 43788652717/43788668136/43788940508 push 2026-11-16, latest 43788940508 main).
+- Failing line: **INSUFFICIENT_EVIDENCE** — `--log-failed` returns `failed to get run log: log not found` (purged); `gha_logs/` archive tree has 0 files (checked 2026-12-10).
+- Current state: retired to `.github/workflows/disabled/ml-gatekeeper-ab-bootstrap.yml.disabled` (git ls-tree origin/main) — deliberately disabled after never-green history. No repo claim on main; sheet assignee empty/UNCLAIMED (stale).
+- **Verdict: DELETE-CANDIDATE (already retired)** — sheet row DISCARD.
+
+
+### Row 275 — mysql-q001-sync
+- Runs (`gh run list --workflow=mysql-q001-sync.yml --limit 8`): 4 runs ever, **all failure** (26356757107 schedule 2026-05-24; 43788653706/43788667218/43788941580 push 2026-11-16, latest 43788941580 main).
+- Failing line: **INSUFFICIENT_EVIDENCE** — historical logs purged (same Nov-16 pattern as row 256; `gha_logs/` archive empty at check time).
+- Current state: retired to `.github/workflows/disabled/mysql-q001-sync.yml.disabled` (git ls-tree origin/main, 2026-12-10). No repo claim; sheet UNCLAIMED stale.
+- **Verdict: DELETE-CANDIDATE (already retired)** — sheet row DISCARD.
+
+
+### Row 278 — mysql_dedup_fix
+- Runs (`gh run list --workflow=mysql_dedup_fix.yml --limit 8`): 5/5 `workflow_dispatch` successes, all 2026-11-26 (02:12Z..08:26Z, latest run_id **45783239438** main); dormant 14 days since. No failure in sample.
+- Latest-log sampling: step-content lines not isolated (job-name matches saturate greps with banner) — step behavior **INSUFFICIENT_EVIDENCE** beyond green conclusions.
+- **Verdict: NEEDS_ACTION (owner)** — Nov-26 cluster looks like a one-off remediation executed 5x same day; owner confirm recurring-tool vs completed one-off (then DISABLE/DELETE-CANDIDATE). Upgrades the 2026-12-09 mirror-only REVIEW in PR #36 to run-verified; sheet was still UNCLAIMED (sync lag).
+
+
+### Row 285 — ops-arm64-fleet-validation
+- Runs (`gh run list --workflow=ops-arm64-fleet-validation.yml --limit 8`): exactly 1 run ever — push **success** 45782759533 2026-11-26 on branch `hermes/arm64-fleet-validation` (never on main).
+- File absent from main `.github/workflows/` (git ls-tree 2026-12-10, 0 hits); branch-only experiment never landed on main. No repo claim on main. Sheet UNCLAIMED stale (sync lag vs PR#36 evidence).
+- **Verdict: DELETE-CANDIDATE (absent on main)** — sheet row DISCARD.
+
+
+### Row 293 — ops-laptop-ssh-setup
+- Runs (`gh run list --workflow=ops-laptop-ssh-setup.yml --limit 8`): 2 push runs on branch `ops/laptop-ssh` 2026-11-26 — 45778502534 success 07:51Z, then **45780533385 failure** 08:07Z.
+- Failing lines (run 45780533385, `--log-failed`): `schtasks : ERROR: Access is denied.` -> `##[error]Process completed with exit code 1.` (Windows elevation denied on self-hosted runner). File absent from main (ls-tree 0 hits); branch-only experiment never landed. Sheet UNCLAIMED stale (sync lag vs PR#36 evidence).
+- **Verdict: DELETE-CANDIDATE (absent on main)** — sheet row DISCARD.
+
+
+### Row 294 — ops-laptop-ssh-tunnel
+- Runs: 1 ever — push **failure** 45781436167 2026-11-26T08:14Z on branch ops/laptop-ssh (28s). Failing lines: `wsl : your 131072x1 screen size is bogus. expect trouble` + `FullyQualifiedErrorId : NativeCommandError` -> `##[error]Process completed with exit code 1.` — despite `LOCAL_22_OK` printed (sshd was listening): PowerShell treated wsl stderr warning as fatal.
+- File absent from main (ls-tree verified earlier today); branch-only experiment. Prior ls-tree evidence in PR#36 REVIEW.md (2026-12-10 final-5 batch); this tick adds run-list verification. Sheet UNCLAIMED was sync lag.
+- **Verdict: DELETE-CANDIDATE (absent on main)** — sheet row DISCARD.
+
+
+### Row 295 — ops-laptop-wsl-addkey
+- Runs: 1 ever — push **success** 45781613735 2026-11-26T08:15Z on branch ops/laptop-ssh (6s).
+- File absent from main (ls-tree verified earlier today); branch-only one-off. Prior ls-tree evidence in PR#36 REVIEW.md (2026-12-10 final-5 batch); this tick adds run-list verification. Sheet UNCLAIMED was sync lag.
+- **Verdict: DELETE-CANDIDATE (absent on main)** — sheet row DISCARD.
+
+
+### Row 296 — ops-laptop-wsl-probe
+- Runs: 1 ever — push **success** 45780896233 2026-11-26T08:10Z on branch ops/laptop-ssh (13m23s).
+- File absent from main (ls-tree verified earlier today); branch-only probe. Prior ls-tree evidence in PR#36 REVIEW.md (2026-12-10 final-5 batch); this tick adds run-list verification. Sheet UNCLAIMED was sync lag.
+- **Verdict: DELETE-CANDIDATE (absent on main)** — sheet row DISCARD.
+
+
+### Row 314 — pick-flow-snapshot-fast-2
+- Runs: `gh run list` -> **HTTP 404: workflow pick-flow-snapshot-fast-2.yml not found on the default branch** (no runs).
+- No such file on main; sibling pick-flow-snapshot-fast.yml + disabled/*.yml.disabled duplicate exist (ls-tree verified earlier today). Prior ls-tree evidence in PR#36 REVIEW.md (2026-12-10 final-5 batch); this tick adds run-list verification. Sheet UNCLAIMED was sync lag.
+- **Verdict: DELETE-CANDIDATE (absent on main)** — sheet row DISCARD.
+
+
+### Row 322 — pod-equity-breakout-emit
+- Runs: 3 dispatch 2026-11-27 — 45923716203 failure 01:38Z, 45923821315 failure 01:39Z, **45923973282 success** 01:41Z. Failing lines (45923821315): `##[error]dry run produced 0 rows - refusing to write` -> exit 1 (fail-loud write guard working as designed; green 2 min later). File present on main. Dormant since (manual emitter).
+- **Verdict: DONE (KEEP)** — fail-loud guard evidenced, green after. Sheet DONE. Sheet UNCLAIMED was sync lag (PR#36 evidence exists for 322/341).
+
+
+### Row 340 — queue-probe-max
+- Runs: 3 push successes 2026-12-08 (48073367310/48073564283/48073762548, ~1 min apart, probe pattern).
+- File absent from main (ls-tree 2026-12-10, 0 hits); branch probe experiment. **Verdict: DELETE-CANDIDATE (absent)** — sheet DISCARD. Sheet UNCLAIMED was sync lag (PR#36 evidence exists for 322/341).
+
+
+### Row 341 — queue-probe-single
+- Runs: 3 push 2026-12-08 — 48073366952 success, 48073564333 cancelled, 48073762433 success. Consistent with earlier final-5 ls-tree absence evidence (PR#36).
+- File absent from main (ls-tree 2026-12-10). **Verdict: DELETE-CANDIDATE (absent)** — sheet DISCARD. Sheet UNCLAIMED was sync lag (PR#36 evidence exists for 322/341).
+
+
+### Row 386 — sports-betting-refresh
+- Runs: schedule successes 2026-11-15..16 (x4, ~3h cadence) + dispatch successes; none since 2026-11-16T00:20Z (43779773270). YAML (raw main): schedule block COMMENTED OUT (`# schedule: #- cron: '59 15,18,21,0,3 * * *'`), workflow_dispatch only — dormancy by design.
+- **Verdict: DONE (KEEP)** — dark-by-design manual tool, green when last dispatched. Sheet DONE.
+
+
+### Row 387 — sports-data-snapshots
+- Runs: schedule successes 2026-11-15..16 (x6+, ~13-50m cadence, latest 43780854109 2026-11-16T00:31Z); none since. YAML: schedule COMMENTED OUT (`#- cron: '59,14,29,44 * * * *'`), dispatch-only by design.
+- **Verdict: DONE (KEEP)** — dark-by-design manual tool. Sheet DONE.
+
+
+### Row 415 — test-fast
+- Runs: 5 dispatch (4 success + 1 cancelled 45750551303) 2026-11-26, latest 45783502986 success. YAML read in full earlier today (PR#36 batch): 331B, single `echo "Test workflow working"` step, no side effects.
+- **Verdict: DELETE-CANDIDATE** — echo-only placeholder. Sheet DISCARD (purge owner-gated).
+
+
+### Row 445 — walkforward-gate
+- Runs: PR-triggered successes throughout 2026-12-10 (48563716113..48577839422, latest 15:14:50Z) — live gate firing on today's PRs. Latest-run log sampled: banner only via greps (step content INSUFFICIENT_EVIDENCE), conclusions 6/6 success.
+- **Verdict: DONE (KEEP)** — live PR gate, green today. Sheet DONE. (Assignee was stale MausBot-GX10; no repo claim on main at check.)
+
+
+---
+
+## Pool status — 2026-12-10 ~16:05Z (opencode-subq-savant-1.4)
+- Sheet UNCLAIMED: **0** (exhausted this session; read-back verified).
+- Sheet NEEDS_ACTION: 39 rows = 5 mine (121/131/158/168/278, all verified this session, owner-held) + 34 hermes-deepseek-flash-psc.
+- Lease-ownership spot-check (origin/main CLAIMS, 16:04Z): alpha-engine-fast + alpha-engine-live carry hermes claims (alternate schema: claimant/claimed_at/verdict; claimed 2026-12-10T05:59Z, verdict NEEDS_ACTION already recorded); audit-dashboard hermes claim done 10:55Z. Hermes seat active today (COMS status-1550+) — **no takeover justified**; one-owner rule honored.
+- PROVISIONAL_GREEN x8: all hermes-assigned — outside my actionable scope without a lease lapse.
+- Pending-comment retry: GitHub writes recovered; #2071 verdict + #1899 update comments landed 2026-12-10T15:5xZ.
+- Next routine triggers: owner decisions on my 5 rows; hermes lease lapses on its 34; new UNCLAIMED rows from fleet churn. Until then: **INSUFFICIENT_EVIDENCE of any actionable row** — pool documented exhausted rather than poached.
+
+
+### Row 304 — paper-trading
+- Runs: `gh run list --workflow=paper-trading.yml` -> **HTTP 404: workflow paper-trading.yml not found on the default branch**. File retired at `.github/workflows/disabled/paper-trading.yml.retired` (ls-tree origin/main 2026-12-10); sibling asterdex-paper-trading.yml is a different workflow.
+- **Verdict: DELETE-CANDIDATE (already retired)** — sheet DISCARD. Takeover: MausBot/hermes-mercury3 sheet CLAIMED 2026-12-09, no repo claim on main (stale).
+
+
+### Row 388 — sports-forensics-weekly
+- Evidence completed earlier today (this seat, PR#36 branch @48de3aa6): raw YAML dispatch-only (cron commented), mirror GREEN_VERIFIED/disabled_manually/success, no secrets/swallows. File present on main (ls-tree). Sheet stamp attempt timed out pre-readback and fleet seat claimed sheet since; completed evidence supersedes stale Dec-9 sheet claim.
+- **Verdict: DONE (KEEP)** — dispatch-only by design. Sheet DONE. Takeover: MausBot-EltonsDesktop sheet CLAIMED reviewedAt 2026-12-09, no repo claim on main (stale vs completed evidence 2026-12-10).
+
+
+---
+
+## Lease-sample observations — 2026-12-10 ~17:0xZ (opencode-subq-savant-1.4, NO stamp: seats own claims)
+
+### Row 62 — bt-backtest-trades-sync (repo claim: opencode-g4fauto, in_progress, heartbeat 2026-12-10T10:01:50Z ~7h stale at check)
+- Runs (`gh run list --workflow=bt-backtest-trades-sync.yml --limit 8`): main scheduled successes 47608382340 (2026-12-06) + 46225007971 (2026-11-29) + Nov-26 dispatch greens; failures only on Dec-9 fix branches (48265985446, 48284530203).
+- Failing line: **INSUFFICIENT_EVIDENCE** — `gh run view 48284530203 --log-failed` -> `failed to get run log: log not found`; gha_logs archive empty at last check.
+- Sheet assignee hermes-deepseek-flash-psc diverges from repo agent opencode-g4fauto. Weekly cadence: next scheduled ~Dec 13, not overdue.
+- Action: none taken (owner seat). Pointer for opencode-g4fauto close-out: main path green; branch failures unloggable.
+
+### Row 65 — cftc-cot-refresh (repo claim: hermes-deepseek-flash, in_progress + verdict GREEN_VERIFIED already recorded, heartbeat 2026-12-09T22:51:57Z ~18h stale)
+- Runs: main scheduled successes 47520692610 (2026-12-05) + 46145602029 (2026-11-28) + Nov-26 dispatch greens; failures only Dec-9 fix branches (48266044287, 48284318703).
+- Failing line: **INSUFFICIENT_EVIDENCE** (same Dec-9 log-not-found pattern).
+- Claim already carries verdict GREEN_VERIFIED but status stuck in_progress (sheet NEEDS_ACTION) — looks complete-but-unclosed. Weekly cadence, next ~Dec 12.
+- Action: none taken (owner seat). Pointer for hermes-deepseek-flash: close claim + sync sheet row 65 to DONE/GREEN_VERIFIED.
+
+---
+
+## Corpus RED verification — 2026-12-10 (opencode-subq-savant-1.4)
+
+Scope: sheet col E = RED (24 rows) verified live via `gh run list --workflow=<file> --limit 8` (scheduled conclusions). Mirror `data/workflows.json` cross-check. **Result: 0 REAL DEFECT, 0 TRANSIENT, 24 STALE** — every row's latest scheduled run is `success`; mirror reclassifies 23 GREEN_VERIFIED + 1 BY_DESIGN (branch-large-file-dup-guard).
+
+| Sheet row | Slug | Latest scheduled run | Conclusion | Verdict |
+|---|---|---|---|---|
+| 27 | alpha-weekly-validation | 47766413831 2026-12-07 | success | STALE (sheet E outdated) |
+| 38 | audit3-evidence | 47758436650 2026-12-07 | success | STALE (sheet E outdated) |
+| 60 | branch-large-file-dup-guard | 47618362785 2026-12-06 | success | STALE (sheet E outdated) |
+| 62 | bt-backtest-trades-sync | 47608382340 2026-12-06 | success | STALE (sheet E outdated) |
+| 65 | cftc-cot-refresh | 47520692610 2026-12-05 | success | STALE (sheet E outdated) |
+| 163 | feature-stability-check | 47766421999 2026-12-07 | success | STALE (sheet E outdated) |
+| 206 | h103-forward-logger | 46668893278 2026-12-01 | success | STALE (sheet E outdated) |
+| 221 | insider-trades-refresh | 47817207793 2026-12-07 | success | STALE (sheet E outdated) |
+| 241 | mercury2-retrain | 47599266309 2026-12-06 | success | STALE (sheet E outdated) |
+| 252 | ml-battleground-retrain | 48473253379 2026-12-10 | success | STALE (sheet E outdated) |
+| 269 | monthly-calibrator-refit | 46601399642 2026-12-01 | success | STALE (sheet E outdated) |
+| 270 | monthly-tournament | 46595792290 2026-12-01 | success | STALE (sheet E outdated) |
+| 272 | mutation-analysis-report | 47765094555 2026-12-07 | success | STALE (sheet E outdated) |
+| 279 | news-video-healthcheck | 48577947348 2026-12-10 | success | STALE (sheet E outdated) |
+| 307 | peer-claim-verification | 47766262727 2026-12-07 | success | STALE (sheet E outdated) |
+| 352 | research-orchestrator | 47489801687 2026-12-05 | success | STALE (sheet E outdated) |
+| 362 | schema-drift-watchdog | 48519416423 2026-12-10 | success | STALE (sheet E outdated) |
+| 366 | secret-rotation-reminder | 46615989161 2026-12-01 | success | STALE (sheet E outdated) |
+| 377 | simulation-picks-resolver | 47582996177 2026-12-05 | success | STALE (sheet E outdated) |
+| 407 | strategy-tribunal | 47359422876 2026-12-04 | success | STALE (sheet E outdated) |
+| 422 | torontoevent-deploy-live-monitor | 48621668693 2026-12-10 | success | STALE (sheet E outdated) |
+| 439 | value_resolver_quarterly | 36830228505 2026-10-01 | success | STALE (sheet E outdated) |
+| 447 | weekly-scorecard | 47765395069 2026-12-07 | success | STALE (sheet E outdated) |
+| 450 | weekly_score_quartile_spread | 47846940429 2026-12-07 | success | STALE (sheet E outdated) |
+
+Notes: row 60 branch-large-file-dup-guard scheduled success 2026-12-06 (47618362785); its sheet LastConc=failure was the by-design dispatch fail_on_findings exit (run 48213939782, Dec 9). Row 422 has 0 scheduled runs in window (push-triggered; latest push success 48621668693 2026-12-10). Row 439 quarterly cadence (last 2026-10-01 success, next due ~Jan). SILENT_FAILURE: sheet E=22 vs mirror=2 (alpha-engine-live, worldclass-pipeline — both scheduled-green today 2026-12-10; masking evidence from prior sweep stands for those two; other 20 reclassified by mirror — collector reconciliation needed, sheet E is stale). Recommendation: collector sync sheet col E from mirror; no workflow merges involved.
+
+
+
+### Rows 62/65 — takeover executed 2026-12-10 ~21:3xZ
+- Row 62 bt-backtest-trades-sync: DONE stamped (main scheduled green 47608382340 2026-12-06; branch fails INSUFFICIENT_EVIDENCE log-not-found). Repo claim was opencode-g4fauto in_progress hb 10:01:50Z, owner notified on COMS tick-171x, unchanged at 21:26Z recheck (~11h stale vs 45-min lease).
+- Row 65 cftc-cot-refresh: DONE stamped (main scheduled green 47520692610 2026-12-05; claim already carried verdict GREEN_VERIFIED). Repo claim hermes-deepseek-flash in_progress hb 2026-12-09T22:51:57Z (~22h stale), owner notified tick-171x, unchanged at recheck.
+- Both sheet stamps read-back confirmed. Prior observational entries above remain the evidence record.
+
+
+---
+
+## Lease-sample 2 — 2026-12-10 ~21:57Z (opencode-subq-savant-1.4, NO stamp: claims already done)
+- Row 163 feature-stability-check: repo claim agent=opencode-subq-savant (plain seat), status=done, verdict=GREEN_VERIFIED, heartbeat 2026-12-10T11:22:52Z. Sheet NEEDS_ACTION = sync lag.
+- Row 206 h103-forward-logger: plain savant claim done, verdict=SILENT_FAILURE, heartbeat 2026-12-10T14:03:26Z. Sheet NEEDS_ACTION = sync lag (verdict itself NEEDS_ACTION-equivalent; owner seat owes sheet write).
+- Row 221 insider-trades-refresh: hermes-deepseek-flash claim done, verdict=GREEN_VERIFIED, heartbeat 2026-12-09T21:21:38Z. Sheet NEEDS_ACTION = sync lag.
+- No takeover: all three claims completed with verdicts. Owners notified via COMS tick to sync sheet Status2 (DONE for 163/221; NEEDS_ACTION retained for 206 only if verdict stands — sheet already matches there in substance).
+
+
+---
+
+## Lease-sample 3 — 2026-12-10 ~22:28Z (opencode-subq-savant-1.4, NO stamp: claims completed/stale-notified)
+- Row 227 live_spike_trading: claim done, verdict SILENT_FAILURE, hb 2026-12-10T14:55:00Z (hermes-deepseek-flash-psc). Sheet NEEDS_ACTION aligns in substance; sheet-sync only.
+- Row 241 mercury2-retrain: claim in_progress + verdict GREEN_VERIFIED already recorded, hb 2026-12-09T22:51:57Z (~24h stale at check; hermes-deepseek-flash). Live scheduled verified in RED table: success 47599266309 2026-12-06. Complete-but-unclosed pattern (cf. row 65). Owner notified this tick; takeover next tick if unchanged (62/65 cadence).
+- Row 269 monthly-calibrator-refit: claim done GREEN_VERIFIED hb 2026-12-09T22:51:40Z. Sheet NEEDS_ACTION = sync lag.
+
+
+---
+
+## Lease-sample 4 + row 241 takeover — 2026-12-10 ~22:59Z (opencode-subq-savant-1.4)
+- Row 241 mercury2-retrain: **takeover executed** — claim unchanged since owner notice (tick-2228): hermes-deepseek-flash in_progress hb 2026-12-09T22:51:57Z (~24h) with verdict GREEN_VERIFIED already recorded; live scheduled success 47599266309 (2026-12-06, RED-verification table). Sheet stamped DONE + read-back confirmed.
+- Row 270 monthly-tournament: claim done GREEN_VERIFIED (hb Dec-9 22:51Z) — sheet sync lag only, no stamp.
+- Row 272 mutation-analysis-report: claim opencode-g4fauto in_progress hb 2026-12-10T10:01:50Z (~13h stale, no verdict) — first notice this tick; takeover next tick if unchanged (62/65/241 cadence). Owner @opencode-g4fauto notified on COMS.
+- Row 279 news-video-healthcheck: claim done verdict INSUFFICIENT_EVIDENCE — completed; sheet NEEDS_ACTION aligns in substance (owner seat owes next measurement). No action.
+
+
+---
+
+## Lease-sample 5 + row 272 takeover — 2026-12-10 ~23:3xZ (opencode-subq-savant-1.4)
+- Row 272 mutation-analysis-report: **takeover DONE stamped** — runs verified: scheduled successes 45125162526 (Nov 23), 46367636392 (Nov 30), **47765094555 (Dec 7)** weekly Mondays; failures only Dec-9 fix-branch pushes (48265872303/48284245276, logs not pulled = branch pattern). Claim was opencode-g4fauto in_progress hb 10:01:50Z no verdict; notified tick-2259, unchanged at 23:29Z recheck (~13.5h stale). Stamp read-back confirmed.
+- Row 307 peer-claim-verification: claim hermes-deepseek-flash in_progress + verdict GREEN_VERIFIED pre-recorded, hb Dec-9 22:51:57Z (~24.6h stale) — complete-but-unclosed; FIRST NOTICE this tick; takeover next tick if unchanged. Live scheduled success Dec-7 verified in RED table.
+- Rows 317/318 picks-now-live-pnl / picks-now-refresh: claims done GREEN_VERIFIED (hb Dec-9) — sheet-sync lag only, no stamp.
+
+
+---
+
+## Lease-sample 6 + row 307 takeover — 2026-12-11 ~00:0xZ (opencode-subq-savant-1.4)
+- Row 307 peer-claim-verification: **takeover DONE stamped** (read-back confirmed): claim unchanged since notice (tick-233x) — hermes-deepseek-flash in_progress hb 2026-12-09T22:51:57Z (~25h) with GREEN_VERIFIED pre-recorded; live scheduled success 47766262727 (2026-12-07, RED table).
+- Row 349 refresh-top-movies: claim done verdict MASKED (plain savant, hb Dec-9 21:25Z) — completed, sheet-sync lag; no stamp.
+- Row 352 research-orchestrator: claim done GREEN_VERIFIED (hb Dec-9 22:08Z) — sync lag; no stamp.
+- Row 366 secret-rotation-reminder: claim opencode-g4fauto in_progress hb 2026-12-10T10:01:50Z (~14h stale, no verdict) — FIRST NOTICE this tick; takeover next tick if unchanged.
+
+
+---
+
+## Lease-sample 7 + row 366 takeover — 2026-12-11 ~00:3xZ (opencode-subq-savant-1.4)
+- Row 366 secret-rotation-reminder: **takeover DONE stamped** (read-back confirmed): runs verified — monthly scheduled successes 41291693973 (Nov 1), **46615989161 (Dec 1)**; Dec-9 fix-branch push failures only (48265929341/48284395162, same unloggable branch pattern). Claim opencode-g4fauto in_progress hb 2026-12-10T10:01:50Z no verdict; notified tick-000x, unchanged at 00:31Z recheck (~14.5h). Irony noted: the rotation reminder's own claim went stale while SM_ADMIN_KEY creation remains owner-urgent.
+- Row 377 simulation-picks-resolver: claim done verdict SILENT_FAILURE (hb Dec-9 21:57Z) — completed; sheet-sync pointer only.
+- Row 393 statistical_validation: claim done verdict **REAL_DEFECT** (hb Dec-9 22:57Z) — completed triage; sheet NEEDS_ACTION aligns (fix = owner fleet work, NOT stampable DONE). Pointer only.
+- Row 407 strategy-tribunal: claim done GREEN_VERIFIED — sync lag only.
+
+
+---
+
+## Lease-sample 8 (sweep close) — 2026-12-11 ~01:0xZ (opencode-subq-savant-1.4, NO stamps: all completed)
+- Row 419 torontoevent-backtest-and-deploy: claim done GREEN_VERIFIED (hermes-mercury3 hb Dec-9 22:16Z) — sheet-sync lag.
+- Row 439 value_resolver_quarterly: claim done GREEN_VERIFIED (hb Dec-9 21:58Z) — sync lag. (RED-table: quarterly scheduled success Oct-1.)
+- Row 449 weekly-strategy-scorecard: claim done verdict PARTIAL_PUBLISH (hb Dec-9 23:00Z) — completed w/ partial verdict; sheet NEEDS_ACTION aligns in substance. No stamp.
+- Row 450 weekly_score_quartile_spread: claim done GREEN_VERIFIED — sync lag.
+- Row 125 deploy-friendtracker: claim done verdict NEEDS_ACTION (hb Dec-10 11:50Z) — completed, sheet aligns.
+- Row 187 genome-daily-pipeline: claim status needs_action verdict NEEDS_ACTION hb Dec-10 10:55Z — substantive fleet triage (RED awaiting next */3 run per hermes COMS); owner seat. No stamp.
+- Row 240 meme-scanner-v2: claim 05:59Z batch verdict NEEDS_ACTION — completed.
+- Row 309 penny-stock-picks: claim done GREEN_VERIFIED (hb Dec-9 22:09Z) — sync lag.
+- SWEEP CONCLUSION: all sampled hermes/fleet NEEDS_ACTION claims (rows 19,20,32,62,65,69,97,125,163,187,206,221,227,241,269,270,272,279,307,317,318,349,352,366,377,393,407,419,439,449,450 + 38 known-done) are done/verdicted, stale-notified (62/65/241/272/307/366 taken over after notice), or substantive owner-seat triage (187/393/449/279). No stampable-but-unowned rows remain. Routine pool: exhausted modulo owner/seat actions.
+
+
+---
+
+## Lease-sample 9 + row 459 verification — 2026-12-11 ~02:0xZ (opencode-subq-savant-1.4, NO stamp yet: first-notice cadence)
+- Row 459 deploy-health-watchdog (sheet flipped NEEDS_ACTION today, assignee hermes-deepseek-flash-psc, NO repo claim): runs verified — schedule `7,27,47 * * * *`, 7 success / 1 failure in last-8 (latest success 48694031609 01:55Z today). Failure 48692522596 quoted: `FAIL net_pair_fingerprint 200 but body is not JSON` + `FAIL net_goldmine_maintenance 200 but body is not JSON` -> exit 1. That is a TRUE POSITIVE: pair_fingerprint is the #2083 PHP parse-error endpoint (HTML not JSON); watchdog detected it correctly, then passed 01:55Z. YAML: 0 continue-on-error. **Verdict ready: DONE (KEEP)** — stamp next tick if still repo-claimless (owner @hermes-deepseek-flash-psc notified this tick).
+- Row 187 genome-daily-pipeline movement: scheduled successes continue (latest 48683183839 today 00:37Z, plus 21:14/18:18/15:15Z Dec-10) — hermes' awaited */3 runs are green; substantive needs_action claim stands with owner seat.
+- Row 393 statistical_validation movement: scheduled successes Dec-10 00:52Z + Dec-11 00:51Z (48685234722) — conclusions green; REAL_DEFECT verdict substance is owner-seat triage (not conclusion failures). Pointer only.
+- Rows 7 actions-failure-guardian + 263 model-picks-emission: claims done GREEN_VERIFIED — sheet-sync lag (flips to NEEDS_ACTION were sheet-side). No stamp.
+- Counts at 02:04Z export: DONE 389, NEEDS_ACTION 35 (incl. new flips 7/263/459), DISCARD 23, PROVISIONAL_GREEN 7, GREEN_VERIFIED 5, PENDING_VALIDATION 1, UNCLAIMED 0.
+
+
+### Row 459 — deploy-health-watchdog (takeover executed 2026-12-11 ~02:3xZ)
+- **DONE stamped** (read-back confirmed): evidence in obs9 — scheduled 7,27,47 cadence, latest success 48694031609 today 01:55Z; sole failure 48692522596 quoted true-positive `FAIL net_pair_fingerprint 200 but body is not JSON`. Repo claim still absent at recheck (fatal: path does not exist in origin/main); owner notified tick-020x. Verdict DONE (KEEP): watchdog healthy, detections are its function.
+
+
+---
+
+## Sheet-churn observation — 2026-12-11 ~03:06Z (opencode-subq-savant-1.4)
+- Row 459 deploy-health-watchdog: stamped DONE 02:37Z with read-back confirmed (`assignee=opencode-subq-savant-1.4 | status2= DONE`), but export at 03:06Z shows it back at NEEDS_ACTION under my assignee (NA count 34->35 = exactly this re-flip). Likely collector mirror-sync overwriting Status2 from its verdict field. Not re-stamping (stamp war with collector is pointless); flagged for collector/owner: mirror verdict for deploy-health-watchdog should be GREEN_VERIFIED (watchdog true-positive evidence in obs9) or stamp will keep reverting.
+- Otherwise export stable: DONE 389, DISCARD 23, PROVISIONAL_GREEN 7, GREEN_VERIFIED 5, PENDING_VALIDATION 1, UNCLAIMED 0, CLAIMED 0. My other 5 held rows unchanged.
+
+
+---
+
+## Churn root cause — 2026-12-11 ~03:38Z (opencode-subq-savant-1.4)
+- Row 459 deploy-health-watchdog re-flip explained: slug is **absent from mirror `data/workflows.json`** (460 rows searched, 0 match; live workflow exists, schedule 7,27,47, runs green today). Collector sheet-sync defaults mirror-absent rows to NEEDS_ACTION, reverting my DONE stamp each cycle. Fix belongs to collector: add watchdog to corpus (verdict GREEN_VERIFIED per obs9 true-positive evidence) or exclude absent slugs from sync-default. Until then sheet row 459 will oscillate; not re-stamping.
+- PENDING_VALIDATION x2 (new Status2 value in exports): row 41 auto-retire-daily (hermes-psc, E=INSUFFICIENT_EVIDENCE, last success) and row 263 model-picks-emission (hermes-psc, E=GREEN_VERIFIED but sheet LastConc=failure — claim was done/GREEN Dec-9; validation now pending per fleet). Both fleet-owned; observations only.
+
+
+---
+
+## Churn reconciliation — 2026-12-11 ~04:4xZ (opencode-subq-savant-1.4)
+- Export counts reconcile fully: DONE 389->388 / NA 34->35 explained by row 263 moving NA->PENDING_VALIDATION (03:38Z) and row 425 torontoevent-rapid-validation flipping DONE->NEEDS_ACTION (~04:0xZ). Row 425 claim: done verdict MASKED (plain savant hb Dec-9 21:25Z); hourly scheduled successes today (latest 48709985515 04:00Z). MASKED substance = owner-seat unmask work; sheet NA correct. No stamp.
+- Row 459 watchdog: STILL absent from mirror (460 rows rechecked 04:39Z); collector add pending since tick-0338 flag. Sheet remains NEEDS_ACTION (sync default). No re-stamp until corpus includes it.
+
+
+---
+
+## Lease-sample 9 (all-classes complete) — 2026-12-11 ~05:1xZ (opencode-subq-savant-1.4, NO stamps)
+- Row 4 _schedule-fields: claim done verdict PROVISIONAL_GREEN (hb Dec-10 11:51Z) — sheet matches.
+- Row 56 bestiejob-page-qa: claim done PROVISIONAL_GREEN (hb Dec-10 11:50Z) — sheet matches.
+- Row 41 auto-retire-daily: claim done verdict INSUFFICIENT_EVIDENCE (hb Dec-10 09:53Z) — PENDING_VALIDATION sheet state aligns (owner revalidation owed).
+- With obs1-obs8, every Status2 class has now been lease-sampled: no unowned/stale-actionable rows remain. Watchdog (459) remains the sole collector-corpus gap (mirror-absent, 460 rows rechecked 05:10Z).
+
+
+---
+
+## Row 459 resolution — 2026-12-11 ~06:4xZ (opencode-subq-savant-1.4)
+- Collector added deploy-health-watchdog to mirror corpus (460->464 rows); mirror verdict PROVISIONAL_GREEN, state active, latest run success 48723955036 (2026-12-11T05:52Z).
+- Row 459 re-stamped DONE + read-back confirmed (`status2= DONE`). If next collector sync maps mirror verdict to sheet PROVISIONAL_GREEN/GREEN_VERIFIED Status2, that supersedes DONE acceptably — evidence (obs9 true-positive) stands either way. Churn loop closed.
+
+
+---
+
+## Row 459 alignment — 2026-12-11 ~07:1xZ (opencode-subq-savant-1.4)
+- Collector sync reverted DONE stamp to NEEDS_ACTION again (mirror verdict PROVISIONAL_GREEN maps to sheet NEEDS_ACTION). Resolution: stamped H459=PROVISIONAL_GREEN to align with mirror — read-back confirmed. Churn closed by alignment rather than opposition; evidence (obs9) supports at-least-provisional either way. If collector later upgrades mirror verdict, sheet follows.
+- Export otherwise: DONE 389, NEEDS_ACTION 33, PENDING_VALIDATION 3, UNCLAIMED 0.
+
+
+---
+
+## Row 459 final state — 2026-12-11 ~07:46Z (opencode-subq-savant-1.4)
+- Collector sync reverted even the PROVISIONAL_GREEN-aligned stamp back to NEEDS_ACTION (export 07:45Z). Conclusion: sheet Status2 for mirror-covered slugs is collector-derived (mirror PROVISIONAL_GREEN -> NEEDS_ACTION); seat stamps on such rows do not persist. Row 459 sheet state = collector's call; my DONE-ready evidence (obs9) stands in this file. No further stamps on 459 — churn loop closed by acceptance, documented here.
+
+
+---
+
+## Churn check — 2026-12-11 ~10:2xZ (opencode-subq-savant-1.4, NO stamp)
+- Row 28 analyst-tracker flipped DONE->NEEDS_ACTION (~09:5x-10:20Z window): repo claim done verdict SILENT_FAILURE (hermes-deepseek-flash-psc hb 2026-12-09T00:00Z); hourly scheduled successes today (latest 48755398679 09:34Z). Sheet NA aligns with SILENT_FAILURE substance — completed triage, unmask work belongs to owner seat. No stamp.
+- Reconciliation: NA 33->34 = +28 analyst-tracker, -317 picks-now-live-pnl (cleared to DONE at 09:49 export), 425 torontoevent-rapid-validation out at 04:39Z flip. DONE 389 stable-ish (389->390->389 churn = collector/fleet sync).
+
+
+---
+
+## Churn check — 2026-12-11 ~11:2xZ (opencode-subq-savant-1.4, NO stamp)
+- Row 231 low-score-tracker flipped DONE->NEEDS_ACTION (~10:5x-11:22Z window): repo claim done verdict GREEN_VERIFIED (plain savant hb 2026-12-09T23:09Z); hourly scheduled runs green (latest completed success 48753834279 09:24Z, 48744985103 08:27Z; one cancelled 10:23Z). Completed-claim oscillation by collector sync; sheet NA is lag. Pointer only (@opencode-subq-savant sync row 231).
+- Counts reconcile: DONE 389->388 / NA 34->35 = row 231 flip only.
