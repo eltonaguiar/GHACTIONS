@@ -33,11 +33,11 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 382,
+  "GREEN_VERIFIED": 381,
   "BY_DESIGN": 60,
-  "SILENT_FAILURE": 15,
-  "RED": 5,
-  "COST_DEFECT": 1,
+  "SILENT_FAILURE": 16,
+  "RED": 4,
+  "COST_DEFECT": 2,
   "PROVISIONAL_GREEN": 1
  },
  "workflows": [
@@ -448,9 +448,9 @@
    "event_type": "schedule",
    "file": "ai-model-portfolios-daily.yml",
    "last_completed_run": {
-    "id": 48181795771,
+    "id": 48893745674,
     "conclusion": "success",
-    "at": "2026-12-08T23:05:17Z",
+    "at": "2026-12-11T22:58:07Z",
     "branch": "main"
    },
    "path": ".github/workflows/ai-model-portfolios-daily.yml",
@@ -473,7 +473,7 @@
     "workflow_dispatch"
    ],
    "verdict": "RED",
-   "verdict_note": "schedule run 48667670019 FAILED (2026-12-10T22:57Z). MySQL 2013 'Lost connection during query' raised in run_daily.py log_event (line 584 -> 504 db.execute -> 155), then main()'s handler called db.rollback() on the dead connection (line 690 -> 171) and raised pymysql InterfaceError (0,''), which replaces the real cause; ##[error]Process completed with exit code 1. The newest run for this workflow ",
+   "verdict_note": "schedule run 48667670019 FAILED (2026-12-10T22:57Z). MySQL 2013 'Lost connection during query' raised in run_daily.py log_event (line 584 -> 504 db.execute -> 155), then main()'s handler called db.rollback() on the dead connection (line 690 -> 171) and raised pymysql InterfaceError (0,''), which replaces the real cause; ##[error]Process completed with exit code 1. The newest run for this workflow  | tick 176: last_completed_run refreshed to 48893745674 (2026-12-11T22:58Z success); cron is 1-5 weekdays so the 12-12/13 gap is expected. RED stands for the connection-loss bug (rollback on dead connection masks the MySQL 2013 cause).",
    "workflow_state": "active"
   },
   {
@@ -1751,9 +1751,9 @@
    "event_type": "schedule",
    "file": "auto-shutdown-monitor.yml",
    "last_completed_run": {
-    "id": 49086571626,
+    "id": 49243912867,
     "conclusion": "failure",
-    "at": "2026-12-13T08:21:03Z",
+    "at": "2026-12-14T08:25:03Z",
     "branch": "main"
    },
    "path": ".github/workflows/auto-shutdown-monitor.yml",
@@ -1776,7 +1776,7 @@
     "workflow_dispatch"
    ],
    "verdict": "RED",
-   "verdict_note": "RED: run 49086571626 (schedule, attempt 3 of 3) failed with '##[error]HARD_STOP sources detected' — 39 sources checked, 30 problems, 21 HARD_STOP. The gate fired correctly after being tightened to match its comment; the open defect is the 21 HARD_STOP strategies, not the workflow. The previous 'parallel review: recent runs success' note was false.",
+   "verdict_note": "RED: run 49243912867 (schedule main 2026-12-14T08:25Z) failed with '##[error]HARD_STOP sources detected' — 40 sources, 31 problems, 23 HARD_STOP, 4 DEMOTE_TO_PAPER. Delta vs 12-13: +1 source, +1 problem, +1 HARD_STOP (etf_scanner: n=26 WR=4% last10=0%), none cleared. Gate is correct after #2199 made it reachable; the open defect is the 23 strategies past hard-stop thresholds (strategy decision, not a workflow edit). Second consecutive red.",
    "workflow_state": "active"
   },
   {
@@ -4886,7 +4886,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 48552786656 (2026-12-10T13:07:22Z) uploaded the dashboard to both FTP targets: `Uploaded index.html (191291 bytes)` on findtorontoevents.ca and again on torontoevent.net, then `findtorontoevents.ca/alpha/:  200` and `torontoevent.net/alpha/:      200`. Gate weakness recorded, not a pass: the live check is `[ \"$s1\" = \"200\" ] || [ \"$s2\" = \"200\" ] || { echo \" BOTH DEAD\"; exit 1; }`, so either host can be down with the badge green. Only one run exists since 2026-12-10 (push-triggered, path-filtered); no scheduled run to re-check.",
    "workflow_state": "active"
   },
   {
@@ -4973,7 +4973,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 45782977682 (2026-11-26T08:25:05Z, workflow_dispatch only - this workflow has no schedule and no push trigger) printed `No changes to deploy.` and exited 0. Checked rather than assumed: gh-pages:bestiejob and main:docs/bestiejob hold identical blobs (index.html 0564c9254432, data/verified_leads.json f544681cbf73, tree cd6218d6cbd6), and https://eltonaguiar.github.io/findtorontoevents_antigravity.ca/bestiejob/ answers 200 with the 'BestieJob - ServiceNow / Salesforce Developer Leads' title. The no-op is therefore correct at review time, not a masked miss.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -5072,8 +5072,8 @@
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "Run 45782984062 (2026-11-26T08:25:07Z) reports OK: `get_my_creators response (first 200 chars): {\"creators\":[{\"id\":\"39c7c909...\",\"name\":\"Tony Robbins\"...`. The gate is `if echo \"$RESULT\" | grep -q '\"Database not available\"'; then exit 1`, i.e. a string match on a body that only appears on one failure shape, with no HTTP-status check. Live at review time torontoevent.net is broken and the guard cannot see it: `GET /fc/api/status.php` -> 200 `{\"ok\":false,\"db\":\"unknown\",\"error\":\"Access denied for user 'ejaguiar1_stocks'@'localhost' (using password: YES)\"...}` and `GET /fc/api/get_my_creators.php` -> HTTP 500. A 500 body does not contain 'Database not available', so a re-dispatch today would also print `OK DB connected` and stay green. Same root cause as open issue #2214 (mirror has no MySQL account accepting any credential we hold); this workflow adds the missing fact that the public app on that host is affected, not only the sync job.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -5108,7 +5108,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 45782990674 (2026-11-26T08:25:10Z) uploaded 21 files to each of findtorontoevents.ca, torontoevent.net and tdotevent.ca (every target printed `Uploaded <site>/fc/api/...` / `Uploaded <site>/favcreators/api/...`, e.g. `Uploaded findtorontoevents.ca/fc/api/config.php`, ending `Deployed to findtorontoevents.ca + tdotevent.ca` and `Deployed to torontoevent.net`), then `HTTP 200` on all seven google_auth/google_signin URLs and `{\"ok\":true,\"db\":\"connected\",\"read_ok\":true,\"notes_count\":3}` from status.php on all three hosts. Deployment verified; the DB step prints the body without asserting `ok:true`, so it is a gate hole (see deploy-fc-api-env-godaddy): re-probed live now, findtorontoevents.ca and tdotevent.ca still `ok:true`, torontoevent.net `ok:false` 1045 while this workflow's only assertion is the HTTP 200.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -5150,7 +5150,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 48552786599 (2026-12-10T13:07:22Z) listed the full file set on both targets - `fc/index.html, fc/.htaccess, fc/assets/main-Dj7zX0ln.js, fc/assets/main-C7753Yxi.css ...` - ending `Deployed 16 files to torontoevent.net/fc/` and `Deployed 16 files to findtorontoevents.ca/fc/`, then `https://torontoevent.net/fc/ -> HTTP 200` and `https://findtorontoevents.ca/fc/ -> HTTP 200`. Caveat: the verification is status-code only (no hash/content compare), so a stale index would still pass; the upload log is what carries this verdict. The static shell is 200 on torontoevent.net at review time even though its DB API is down - see #2214 blast radius.",
    "workflow_state": "active"
   },
   {
@@ -5236,7 +5236,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 48551403427 (2026-12-10T12:59:44Z): `Deployed 3 files to torontoevent.net/friendtracker/`, `Deployed 3 files to findtorontoevents.ca/friendtracker/`, `Deployed 11 API files` + `Deployed 11 API files to torontoevent.net`, then 200 on /friendtracker/, /friendtracker/styles.css, /friendtracker/script.js and torontoevent.net/friendtracker/. The immediately preceding run 48493891603 (07:14:04Z) is `failure`; the retry loop added 2026-12-10 is what turned it, so the badge on this run reflects a real re-deploy, not a masked error.",
    "workflow_state": "active"
   },
   {
@@ -5278,7 +5278,7 @@
     "workflow_run"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 49217442547 (2026-12-14T05:10:46Z, workflow_run): `Live totalEvents: 16153 lastUpdated: 2026-12-14T05:10:13Z` vs `Repo totalEvents: 16153 lastUpdated: 2026-12-14T05:10:13Z`, plus `OK data/metadata.json lastUpdated 2026-12-14T05:10:13Z` and `OK TORONTOEVENTS_ANTIGRAVITY/metadata.json lastUpdated 2026-12-14T05:10:13Z`. Three independent live paths agree with the repo payload; newest of 267 runs.",
    "workflow_state": "active"
   },
   {
@@ -5321,7 +5321,7 @@
     "workflow_run"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 49217442453 (2026-12-14T05:10:46Z, workflow_run): `index.html sha256 local=c664818309ba79ac602214788ad904186fbaabae826da1b483f2b4ccd3edebc2 remote=c664818309ba79ac602214788ad904186fbaabae826da1b483f2b4ccd3edebc2`, `events.json sha256 local=a6e3c368e89ace81c859ab817a373ed30c3165f3f72532e7e2688dadc1f7f8cd remote=<same>`, `events.json local_count=16153 remote_count=16153`, `findtorontoevents.ca core site matches repo payload`. Strongest evidence shape in the corpus so far: byte-identical hash comparison, not a status code.",
    "workflow_state": "active"
   },
   {
@@ -5374,15 +5374,15 @@
    "event_type": "schedule",
    "file": "deploy-health-watchdog.yml",
    "last_completed_run": {
-    "at": "2026-12-14T00:45:36Z",
-    "branch": "main",
+    "id": 49244121916,
     "conclusion": "success",
-    "id": 49187146416
+    "at": "2026-12-14T08:26:22Z",
+    "branch": "main"
    },
    "path": ".github/workflows/deploy-health-watchdog.yml",
    "priority": null,
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-13",
+   "reviewed_at": "2026-12-14",
    "shard": 0,
    "slug": "deploy-health-watchdog",
    "triggers": [
@@ -5390,7 +5390,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "T163 badge-only: GREEN_VERIFIED on scheduled main run 49187146416 (2026-12-14T00:45Z, sha 9b1321c5). Probe step printed 4x 'PASS <name> ok:true' (net_pair_fingerprint, net_goldmine_maintenance, ca_pair_fingerprint, ca_spike_scanner). Only output besides PASS is the by-design credential-drift warning: TORONTOEVENT_DB_USER/PASS changed 2026-12-10T17:58:56Z -> 2026-12-11T14:59:15Z vs stale local baseline; warning-only, 'run --update-baseline' suggested.",
+   "verdict_note": "GREEN_VERIFIED on scheduled main run 49244121916 (2026-12-14T08:26Z): all probes PASS. 07:58Z run 49239750684 failed UPSTREAM-only — net_pair_fingerprint/net_goldmine_maintenance returned an HTML bot/rate interstitial instead of JSON; cleared 28 min later with no code change. Last 8 runs 7 success / 1 flake. Open owner item: endpoint_watchdog_baseline.json still has pre-rotation TORONTOEVENT_DB_USER/PASS timestamps (baseline 12-10 vs rotated 12-11) so every run warns.",
    "workflow_state": "active"
   },
   {
@@ -8772,10 +8772,11 @@
    "event_type": "schedule",
    "file": "hierarchical-bayes.yml",
    "last_completed_run": {
-    "id": 48699147006,
+    "id": 49199310219,
     "conclusion": "success",
-    "at": "2026-12-11T02:35:41Z",
-    "branch": "main"
+    "at": "2026-12-14T02:34:11Z",
+    "branch": "main",
+    "head_sha": "24e3c6ca8d"
    },
    "path": ".github/workflows/hierarchical-bayes.yml",
    "priority": {
@@ -8789,15 +8790,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-13",
+   "reviewed_at": "2026-12-14",
    "shard": 5,
    "slug": "hierarchical-bayes",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "RED — main fits the centred model: run 49148753510 diverged on 4 of 6 strategies at chains=4/target_accept=0.99 and published 2/6 (#2229). The non-centred fix exists on PR #2230 (bba5e4d) where run 49153517342 converged 6/6 with divergences=0. Even fixed, the posterior tables only reach a GH artifact — no repo file, no reader (state=dropped).",
+   "verdict": "COST_DEFECT",
+   "verdict_note": "COST_DEFECT (was RED): PR #2230 merged 2026-12-13T22:09Z fixed the convergence defect — run 49199310219 (2026-12-14T02:34Z, head 24e3c6ca) shows 6/6 converged, divergences=0, rhat<=1.0072, gate PASSED. Remaining defect is the dead output chain: bayes_out/*.json published only as a retention-limited GH artifact (6 files 4747 B), no repo file, no consumer -> ~4.4 min/run to produce data nothing reads. Needs a reader (or --write-db) for GREEN.",
    "workflow_state": "active"
   },
   {

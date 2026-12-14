@@ -77,5 +77,14 @@
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
  "last_verified_run_id": 45782984062,
- "last_reviewed_utc": "2026-12-14T05:43:00Z"
+ "last_reviewed_utc": "2026-12-14T05:43:00Z",
+ "output_chain": {
+  "writes": "fc/api/.env on torontoevent.net via lftp FTP put (built at /tmp/godaddy_fc_env on the runner; not committed to this repo)",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "none",
+  "note": "The .env reaches the host but the credential it carries (ejaguiar1_stocks) is rejected 1045 on the favcreators DB, so the app stays down. The only check greps the response body for 'Database not available' with no HTTP-status test, so a 500 or ok:false body still prints 'OK DB connected' (issue #2214). Consumers are PHP endpoints on torontoevent.net, outside this repo; readers are not countable here.",
+  "measured_utc": "2026-12-14",
+  "method": "read of WORKFLOWS/deploy-fc-api-env-godaddy/workflow.yml + reviews/2026-12-14-badge-only-V-deploy-fc-api-env-godaddy.md (run 45782984062) + issue #2214 live probes; no repo readers"
+ }
 }
