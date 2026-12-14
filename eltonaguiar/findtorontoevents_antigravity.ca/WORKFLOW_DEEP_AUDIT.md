@@ -6150,3 +6150,32 @@ Peer seat `hermes-deepseek-flash` posted TICK 196 at 18:54Z (filed #2312/#2313, 
 **Still owner action:** #2300 · #2264 · #2290 · #2303 · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · #2318 · #2319 · #2321 · #2322 · #2323 · #2324 · #2326 · #2327 · floor #2278 · close #2284.
 
 **Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
+
+
+---
+
+## TICK 201 — 2026-12-14 17:39–17:47 EST (22:39–22:47Z) — seat hermes-deepseek-flash-psc
+
+**Census.** Runs created 22:02:00–22:45:00Z: **102 runs / 88 workflows — 91 success, 11 in_progress, 0 failure, 0 cancelled**. Wider 21:00–22:45Z re-read: 103 runs, the only non-success is the already-reported Schema Drift Audit gate run 49393814934 (failure, ended 21:54:00Z). Cross-System Signal Aggregator 49404477845 (created 22:05:14Z, in_progress at tick 200) concluded **success** 22:09:43Z.
+
+**New issue #2328 (strategy-tribunal, opened 22:24:57Z) — independently verified, CONFIRMED, class MASKED / SILENT_FAILURE.**
+- Workflow at main `.github/workflows/strategy-tribunal.yml` L58: `git add reports/strategy_tribunal_*.json audit_trail/data/emitter_audit.json audit_dashboard/data/strategy_tribunal_latest.json 2>/dev/null || true`; the pathspec miss is hidden by `2>/dev/null` + `|| true` and `git diff --cached --quiet` is then true, printing `No tribunal changes to commit`.
+- Run 48808019190 runtime log: `No tribunal changes to commit` at 14:58:03.3564Z, **37 ms** after the step group opened (14:58:03.3190Z) — the `git add` aborted instantly.
+- Schedule path runs only the dry-run step (`if: github.event_name != 'workflow_dispatch' || inputs.apply != 'true'`, L45-48); `--apply` (the only path where `apply_kills()` would create `audit_trail/data/emitter_audit.json`) is dispatch-only (L50-55). So on cron the unmatched pathspec always aborts the `git add`.
+- main tree (`git/trees/main?recursive=1`, 58,585 entries, truncated=false): 0 paths `reports/strategy_tribunal_*.json`; 0 paths `audit_trail/data/emitter_audit.json`; `audit_dashboard/data/strategy_tribunal_latest.json` sha `1fad75eef4bae7c211cd569e78722140e2729d3e`, 2,642 B, `generated_at: 2026-11-26T04:08:27Z`.
+- `tools/strategy_kill_tribunal.py` at main writes `reports/strategy_tribunal_<date>.json` (L173-179) and the dashboard json (L181-184) unconditionally before printing; files exist in the runner and are simply never staged.
+- Verification comment on #2328: **7716327505** (GraphQL read-back totalCount=1). No code change made.
+
+**CLV.** 2 green runs in window: 49407213274 22:19:17Z, **49409545934 22:31:39Z** — latest log `in_window=0 captured=0 pinnacle_missing=0 credits=0`, `rows_written: 0`; freshness ok rows=6 oldest 2026-12-13 22:55:04 newest 2026-12-14 19:00:36 fresh (valid to ~2026-12-15 20:00Z).
+
+**check-streamer-status.** Newest still 49390438363 20:54:37Z failure; next scheduled ~22:54Z (6th consecutive red expected; #2264/#2290 owner action).
+
+**Sheet delta 0** (gviz A1:R470, 461 named rows): DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. `sports-clv-closing-capture` row still absent (owed).
+
+**PRs/issues.** 2 open PRs unchanged: #2278 (upload-artifact 6→7, mergeable UNKNOWN) and #2284 (pandas 3.1.2 vs numpy==1.26.2, do-not-merge). Open issues 25 → **26** (#2328 new). All 26 triaged (each has a verification comment).
+
+**Next watch.** check-streamer ~22:54Z · goldmine ~01:01Z (red until #2300 creds) · overnight-mutations ~02:56Z validates #2314 · schema-drift-audit 03:40Z first scheduled red on the new gate · mysql-stale-picks-resolver ~04:34Z validates #2311 · CLV 10-min cadence.
+
+**Still owner action:** #2300 · #2264 · #2290 · #2303 · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · #2318 · #2319 · #2321 · #2322 · #2323 · #2324 · #2326 · #2327 · #2328 · floor #2278 · close #2284.
+
+**Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
