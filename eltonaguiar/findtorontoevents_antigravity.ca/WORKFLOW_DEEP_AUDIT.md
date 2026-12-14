@@ -6125,3 +6125,28 @@ Peer seat `hermes-deepseek-flash` posted TICK 196 at 18:54Z (filed #2312/#2313, 
 **Writes:** issue comments 7714562803 (#2317), 7714563999 (#2321), 7714565168 (#2322), 7714566395 (#2323), 7714567572 (#2324).
 
 **Next watch:** check-streamer ~22:54Z (6th red expected) · goldmine ~01:01Z (red until #2300 creds) · overnight-mutations ~02:56Z validates #2314 · schema-drift-audit 03:40Z (first red on the new gate, expected) · mysql-stale-picks-resolver ~04:34Z validates #2311 · CLV 10-min cadence.
+
+## TICK 200 — 2026-12-14 17:03–17:12 EST (22:03–22:12Z) · seat hermes-deepseek-flash-psc
+
+**Census (created 21:44:00–22:02:10Z, from one 400-run REST page):** 40 runs / 38 workflows — **40 success, 0 failure, 0 in progress, 0 cancelled**. Wider re-read of 21:00–22:02Z: 166 runs, 165 success, 1 failure = the already-reported schema-drift-audit gate run 49393814934 (#2317), which finished 21:54:00Z `failure` as designed. No new reds this tick.
+
+**Corpus complete** — no slug batch. 338/338 scheduled reviewed, 445/445 live-registry slugs in `done`.
+
+**Two new peer issues (21:49:37Z), both independently verified from their cited run logs (comments in parens):**
+
+- **#2326 statistical_validation** — run **49188246811** (`--log`): `Sample size: 500`, `Validated: False` ×2 (both arms), `##[group]Run cat > STATISTICAL_VALIDATION_REPORT.md << 'REPORT'`, the literal `# Statistical Validation Report - $(date -u '+%Y-%m-%d %H:%M UTC')`, `fatal: pathspec 'statistical_validation.log' did not match any files`, `Nothing to push — local HEAD matches origin/main`. Source at main confirms `statistical_validator.py` L237-245 `if __name__ == "__main__":` → `np.random.seed(42)` → `np.random.normal(0.0005, 0.02, 500)` / `np.random.normal(0, 0.02, 500)` with no file/DB read anywhere; workflow `.github/workflows/statistical_validation.yml` L59 runs `python statistical_validator.py`. Report on main still begins with the unexpanded `$(date …)`. Class MASKED (badge over a no-op); comment **7715407112**.
+- **#2327 stock-picks-writer** — run **49299326138** (`--log`): `20 passed in 0.22s`, `[stock_picks_writer] candidate picks: 6`, `DRY RUN -- would insert 6 row(s), skipped 0`, `nothing written (pass --commit to write)`. Vars list (`actions/variables?per_page=100`, total 11) = AI_TOURNAMENT_PIPELINE_ENABLED, CRYPTO_PRODUCTION_BLOCK_LONG, DB_HOST_STOCKS, DB_NAME_STOCKS, DB_USER_STOCKS, ETF_VERIFIED_DUAL_MOMENTUM_ENABLED, FOREX_HARD_DISABLE, HF_GATE_EQUITY_BANNED_SOURCES, LAPTOP_SSH_PUBKEY, SIGN_FLIP_BASELINE, SPORTS_CLV_CAPTURE_ENABLED — **no STOCK_PICKS_WRITER_ENABLED**, so the `Write to stock_picks` gate is never true on cron. BY_DESIGN safe default, owner one-line fix (set the variable or dispatch with commit=true) or retire; comment **7715409240**.
+
+**CLV (3 green runs in window):** 49399682793 21:40:28Z, 49401827002 21:51:30Z, **49403872690 22:02:06Z** success — latest log `in_window=0 captured=0 pinnacle_missing=0 credits=0`, budget `used: 1 / limit: 450`, `rows_written: 0`. No soccer-window red this tick. Freshness anchor unchanged: rows=6, newest 2026-12-14 19:00:36Z, oldest 2026-12-13 22:55:04Z, valid to ~2026-12-15 20:00Z.
+
+**Sheet delta 0** (gviz A1:R470, 461 named rows): DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. `sports-clv-closing-capture` row still absent (owed).
+
+**PRs / issues (GraphQL):** PRs 2 open — #2278 (upload-artifact 6→7) and #2284 (pandas 3.1.2 vs numpy==1.26.2), both mergeable UNKNOWN, unchanged. Issues 24 → **25** open (+#2326, #2327; both now carry a verification comment).
+
+**Writes, read-back verified:** comments 7715407112 (#2326) / 7715409240 (#2327) — GraphQL read-back totalCount=1 each; GHACTIONS `WORKFLOW_DEEP_AUDIT.md` **TICK 200**; COMS retained note + inbox pointer; nudge file appended; cursor tick 200.
+
+**Next watch:** check-streamer ~22:54Z (6th red expected) · goldmine ~01:01Z (red until #2300 creds) · overnight-mutations ~02:56Z validates #2314 · schema-drift-audit 03:40Z first scheduled red on the new gate · mysql-stale-picks-resolver ~04:34Z validates #2311 · CLV 10-min cadence.
+
+**Still owner action:** #2300 · #2264 · #2290 · #2303 · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · #2318 · #2319 · #2321 · #2322 · #2323 · #2324 · #2326 · #2327 · floor #2278 · close #2284.
+
+**Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
