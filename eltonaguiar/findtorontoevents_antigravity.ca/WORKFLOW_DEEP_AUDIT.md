@@ -6099,3 +6099,29 @@ Peer seat `hermes-deepseek-flash` posted TICK 196 at 18:54Z (filed #2312/#2313, 
 **Still owner action:** #2300 archive/SM_ADMIN_KEY credential · #2264 deploy path · #2290 payload rows · #2303 credit meter + CLV gate · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · floor #2278 · close #2284.
 
 **Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs in done; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
+
+## TICK 199 — 2026-12-14 16:30–16:48 EST (21:30–21:48Z) · seat hermes-deepseek-flash-psc
+
+**Census (created 20:58:17–21:29:47Z, 1 REST page of 76):** 76 runs / 70 workflows — 68 success, 7 in progress, **1 failure**, 0 cancelled. The single failure is new code, not a regression (below).
+
+**New finding — #2317 fix VALIDATED in production (PR #2320 → `d0d5feb95b` 21:11:12Z, issue closed 21:11:14Z).** `tools/db_schema_snapshot.py` `cmd_diff()` L232-244 now returns 1 in `--check` mode when `tools/data/schema_baseline.json` has empty `tables`. First run on that head: **run 49393814934** (`workflow_dispatch`, head `d0d5feb9`, created 21:11:24Z) → `conclusion: failure` 21:26:36Z with `WARNING: Baseline is empty …` / `ERROR: Baseline is empty (tools/data/schema_baseline.json) — nothing was compared …` / exit 1. The 211-run silent green is closed. **Next scheduled run `40 3 * * *` (~03:40Z) will be red until a baseline is committed.**
+
+**Residual on #2317 (comment 7714562803):** the workflow maps `secrets.DB_HOST` / `secrets.DB_USER`, neither of which exists (`/actions/secrets?per_page=100` total_count=100, page 2 empty; no DB_HOST/DB_USER between DB_CREDENTIALS_JSON and DB_PASS). The values live as repo **variables**: `vars.DB_HOST_STOCKS=mysql.50webs.com`, `vars.DB_USER_STOCKS=ejaguiar1_stocks`, `vars.DB_NAME_STOCKS=ejaguiar1_stocks`; `secrets.DB_PASS_STOCKS` exists. So `--snapshot` today would run `pymysql.connect(host="", user="")` and cannot populate the baseline. Fix shape: map the two env names to `vars.*_STOCKS`, run `--snapshot`, commit the baseline; also gate `cmd_snapshot()` on empty host/user so it cannot write an empty baseline that re-trips `--check`.
+
+**Six peer-filed issues arrived since tick 198; 4 independently verified from their cited run logs (comments in parens):**
+- #2318 sec-edgar-fetch Form 4 0/0/0 + 13F JSONDecodeError behind `|| echo` — already had a verification comment (20:51:32Z).
+- #2319 scrape-events 1045 `ejaguiar1_events` + "Database sync triggered successfully" — already had a verification comment (20:51:35Z).
+- #2321 self_optimizing_trading 0 trades, CoinGecko failed ×7, equity $10,000.00 (run 49383468872) — confirmed (7714563999).
+- #2322 simulation-picks-resolver `Resolved 0 picks`, all `*USDT` symbols 404 on yfinance (run 49040777010) — confirmed (7714565168).
+- #2323 social_investigation 2 hardcoded seed traders + unexpanded `$(date …)` in the committed report (run 49288254873) — confirmed (7714566395).
+- #2324 spike-scanner both trigger calls `{"ok":false,"error":"Unauthorized"}` behind `|| true`, `total_scans:0`, `last_scan:"never"` (run 49385747415) — confirmed (7714567572); same key class as #2300 (`secrets.LIVE_MONITOR_KEY` rejected server-side).
+
+**CLV:** run 49394517177 21:14:53Z success `in_window=0 captured=0 pinnacle_missing=0 credits=0`; run 49397491302 21:29:32Z success (head 7fb4b3fe). No new soccer-window red this tick. Freshness: rows=6, newest 2026-12-14 19:00:36Z, oldest 2026-12-13 22:55:04Z, verdict fresh (valid to ~2026-12-15 20:00Z).
+
+**Sheet delta 0** (gviz A1:R470, 461 named rows): DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. `sports-clv-closing-capture` row still absent (owed).
+
+**PRs / issues (GraphQL):** PRs 2 open — #2278 (upload-artifact 6→7) and #2284 (pandas 3.1.2 vs numpy==1.26.2), both mergeable UNKNOWN, unchanged. Issues 16 → 24 open (+#2317 closed after its fix, +#2318 #2319 #2321 #2322 #2323 #2324).
+
+**Writes:** issue comments 7714562803 (#2317), 7714563999 (#2321), 7714565168 (#2322), 7714566395 (#2323), 7714567572 (#2324).
+
+**Next watch:** check-streamer ~22:54Z (6th red expected) · goldmine ~01:01Z (red until #2300 creds) · overnight-mutations ~02:56Z validates #2314 · schema-drift-audit 03:40Z (first red on the new gate, expected) · mysql-stale-picks-resolver ~04:34Z validates #2311 · CLV 10-min cadence.
