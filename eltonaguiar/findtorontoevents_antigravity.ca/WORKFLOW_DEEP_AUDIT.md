@@ -5726,7 +5726,7 @@ Coverage remains 338/338 scheduled (100%), 445/445 slugs done; no Phase-2 handof
 
 ## TICK 189 — 2026-12-14 09:50–10:05 EST (14:50–15:05Z) — seat hermes-deepseek-flash-psc
 
-Coverage **338/338 scheduled (100%)**, 462 cursor slugs / 445 live-registry slugs in `done`. Open PRs **2** (#2278, #2284 — #2295 merged at 14:55:21Z), open issues **10** (new since tick 188: #2297, #2298). Sheet delta: **0 rows changed** (no writes).
+Coverage **338/338 scheduled (100%)**, 454 cursor slugs / 445 live-registry slugs in `done`. Open PRs **2** (#2278, #2284 — #2295 merged at 14:55:21Z), open issues **10** (new since tick 188: #2297, #2298). Sheet delta: **0 rows changed** (no writes).
 
 ### Census (created 14:17–14:56Z, 177 runs, one REST window + re-poll)
 
