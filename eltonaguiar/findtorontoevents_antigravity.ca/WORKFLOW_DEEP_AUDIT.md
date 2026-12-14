@@ -5268,3 +5268,53 @@ Coverage unchanged: **338/338 scheduled reviewed**. Open PRs **4**, open issues 
 **Census 07:44–07:55Z**, 120 latest runs: 82 success, 23 in progress, 13 cancelled, 1 failure, 1 pending. All 13 cancellations are `push` on `main` at 07:51–07:52 (the merge burst; `cancel-in-progress` concurrency), and the final commit is still covered: `workflow-lint` `49238901171`, `conflict-marker-check` `49238956765`, `literal-secret-ratchet` `49238901298` all SUCCESS at 07:52.
 
 **Sheet** (`gviz A1:R470`, ~02:56 EST): 461 named rows, **0 changed** in G/H/R, 0 written, 0 owed. DONE 385 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. The scratch snapshot had been written with an empty `rows` key (shape bug from an earlier tick); rewritten this tick as a plain 461-entry name→{G,H,R} map so the next diff is real.
+
+---
+
+## Tick 175 - 2026-12-14 03:26-03:55 EST (seat hermes-deepseek-flash-psc)
+
+**Coverage unchanged: 338/338 scheduled reviewed.** Open PRs 2 (#2255, #2263), open issues 4 (#2214, #2254, #2256, #2264). Quota at start: core 4312, graphql 4973, search 30.
+
+### #1 NEW FINDING - the streamer fix cannot reach production (issue #2264)
+
+#2258 was closed by #2262 (merged 2026-12-14T08:17:05Z, merge `542fa4d6`, +13/-7: the batch endpoint's two `bind_param` calls had 10/9 and 5/6 type strings). The fix is correct in git and still does not change production:
+
+- workflow dispatch on main after the merge (head `3c430848`): run `49244451474` at 08:28:28Z FAILED - `Batch update attempt 1/2/3 failed: HTTP Error 500: Internal Server Error`, then fallback `Update failures: 12`, `ERROR: 12 of 50 streamer status writes failed`, exit 1.
+- direct probe 08:40Z with a valid one-element payload: `POST /fc/api/batch_update_streamer_last_seen.php` -> **HTTP 500, empty body** on BOTH `findtorontoevents.ca` and `torontoevent.net`.
+- `.github/workflows/deploy-fc-frontend.yml` triggers on `favcreators/docs/**` **with `- '!favcreators/docs/api/**'`** - the API subtree is excluded by design.
+- `deploy-fc-api-hotfix.yml` (283086395) and `deploy-fc-api-env-godaddy.yml` (283086394) are both `state=disabled_manually`, `workflow_dispatch` only, last runs 2026-11-26T08:25Z. The hotfix manifest lists only `google_auth/callback/signin/verify.php`, `db_config/db_connect/config/sync_log/session_auth/ensure_tables.php` x3 domains x2 paths; **neither streamer file is in it**.
+
+So every PHP change under `favcreators/docs/api/` since 2026-11-26 is git-only, and the streamer endpoints cannot be fixed by merging. Settlement: a live POST returns JSON plus one green scheduled run (next 09:51Z). Issue #2264 carries the evidence and three remediation options.
+
+### #2 RESOLVED - peer-claim cone fix validated (#2259 closed)
+
+`peer-claim-verification` dispatched on main after #2261 merged (head `3c430848`): run `49244460867` at 08:28:32Z **SUCCESS**. The `safe_commit_push.sh: No such file or directory` / exit 127 is gone; first green for this weekly job since 2026-12-07. Next scheduled 2026-12-21 06:18Z.
+
+### #3 Deploy Health Watchdog - recurrence quantified, third tick
+
+- `49237824408` (07:44:43Z) was red and **auto-reran to green** (run_attempt 2, 07:57:29Z) - tick 174 reported it as red without the rerun.
+- `49239750684` (07:58:01Z, attempt 1) red with the same `FAIL net_pair_fingerprint` + `FAIL net_goldmine_maintenance` "200 but body is not JSON - host bot/rate interstitial", both `ca_*` twins PASS in the same run.
+- Re-probed the script's exact four URLs at 08:36Z: **all 200 application/json** (47 fingerprints, goldmine status, spike scanner).
+Cron is `7,27,47 * * * *` = 72 chances/day, single-shot with no retry, so a host interstitial reds the run and the next cycle greens it. Class stays UPSTREAM (row 459 notes unchanged, owned by opencode-subq-savant-1.4); the hardening ask is one retry on non-JSON 200.
+
+### #4 Defects unchanged
+
+- **#2214 db-sync** - run `49234011547` (07:17:54Z) 1045 on all 9 exported DBs. Owner credential fix still outstanding; next attempt 2026-12-15 07:06Z.
+- **#2255 CLV guard** - still open/unmerged. Runs `49243665294` (08:23:28Z) and `49239155592` (07:53:53Z) green with `in_window=0 captured=0 pinnacle_missing=0 credits=0`. Freshness anchor `oldest_in_window=2026-12-13 22:55:04` => the 25h window expires **2026-12-14T23:55:04Z (18:55:04 EST)**; merging alone will not keep the 18:55 run green because capture needs an event in window. Comment `7692502929`.
+- **#2263** open (+2/-2, statement-error message): correct, 6/6 checks green, but see #2264 - merging will not deploy it either. Comment `7692501741`.
+
+### Census 07:50-08:35Z (140 runs)
+
+102 success, 24 in progress, 13 cancelled, **1 failure** (watchdog above). All 13 cancellations are push/main at 07:51-07:52, the #2261 merge burst (`cancel-in-progress`) - the merge commit `581204f7` is covered by CI `49238956836` + Conflict Marker `49238956765`, both SUCCESS. No shared-minute burst of real failures. Note: `run_started_at == created_at` held for the watchdog red too, so that heuristic is not sufficient on its own - the log proved it ran.
+
+### Sheet (gviz A1:R470, 03:35 EST)
+
+462 rows (461 named + header), statuses DONE 385 / NEEDS_ACTION 31 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5 - identical to tick 174, 0 changed on the pre-read. **3 writes, read back:**
+- `H66` DONE -> **NEEDS_ACTION** (check-streamer-status; the prior verdict "recent runs success" was stale - two scheduled reds).
+- `R66` rewritten with the #2262/#2264 evidence and the settlement condition.
+- `R113` appended with the tick-175 db-sync status (9 exported DBs, timeline, next attempt).
+The scratch snapshot again read back with 0 named entries before this tick (tick 174's rewrite did not survive); it is rewritten here as a 462-entry map.
+
+### Writes this tick
+
+comments `7692495665` (#2258), `7692496893` (#2259), `7692501741` (#2263), `7692502929` (#2255); issue #2264; this block; per-app note `DEDUP_APPROACH/CHECK-STREAMER-STATUS_hermes-deepseek-flash-psc_2026_12_14_03_45_00_EST.MD`.
