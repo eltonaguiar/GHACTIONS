@@ -1,0 +1,21 @@
+{
+  "batch": "T193",
+  "slug": "stocks-daily",
+  "workflow_file": "stocks-daily.yml",
+  "run_id": 49400683391,
+  "event": "schedule",
+  "created_at": "2026-12-14T21:45:35Z",
+  "verdict": "GREEN_VERIFIED",
+  "cited_line": "2026-12-14T21:46:50.2562480Z ✅ Generated 30 stock picks",
+  "supporting_lines": [
+    "2026-12-14T21:46:50.2243256Z ✅ Fetched data for 123 stocks",
+    "2026-12-14T21:46:57.0830447Z Pushed successfully on attempt 1",
+    "2026-12-14T21:46:50.5430659Z [main 87f2e487] auto: daily stock picks 2026-12-14 [skip ci]",
+    "2026-12-14T21:46:50.2572939Z 🏆 Top Overall Pick: NET (82/100, STRONG BUY)"
+  ],
+  "note": "GREEN_VERIFIED — cron `41 21 * * 1-5`, 151 runs. Fetched 123 symbols (all via YAHOO_FINANCE; NAKD/SQ/SPLK returned `All APIs failed`), generated 30 picks (CAN SLIM Growth 13, Composite Rating 17; top pick NET 82/100 STRONG BUY), wrote STOCKSUNIFY/scripts/data/daily-stocks.json plus STOCKSUNIFY/data and STOCKSUNIFY/public/data copies, committed 87f2e487 (2 files, 231 insertions / 235 deletions) and pushed on attempt 1; hub-vintage-guard and source-reversion-guard OK. Observation: this workflow is a near-duplicate of `stocks-daily-stocksunify.yml` (cron `32 21 * * 1-5`): both ran within 8 minutes on 2026-12-14, generated the identical 30 picks from the same script, and committed the same STOCKSUNIFY/data/daily-stocks.json — the later run overwrites the earlier commit with a new pickedAt, doubling the weekday cost. The three Technical Momentum screeners (24h/3d/7d) printed headers with zero picks.",
+  "cron": "41 21 * * 1-5",
+  "runs_total": 151,
+  "reviewer": "hermes-deepseek-flash",
+  "reviewed_at": "2026-12-14 17:22 EST"
+}
