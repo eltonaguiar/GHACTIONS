@@ -1,102 +1,105 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 4.3,
-  "failure_pct": 0.0,
-  "minutes": 208.0,
-  "runs": 48,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/daily-top-picks-filter/logs/",
-   "run_id": 48153385208
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 4.3,
+    "failure_pct": 0.0,
+    "minutes": 208.0,
+    "runs": 48,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/daily-top-picks-filter/jobs_48153385208.json",
-   "run_id": 48153385208
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/daily-top-picks-filter/logs/",
+      "run_id": 48153385208
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/daily-top-picks-filter/jobs_48153385208.json",
+      "run_id": 48153385208
+    },
+    "workflow_yml": {
+      "bytes": 2900,
+      "captured_at": "2026-12-09T16:06:11Z",
+      "git_blob_sha": "280697b9c501fcff5c08fdb2b97d177c046eeb0a",
+      "sha256": "e66797e86d6a3300fa2d02afb5c5395a4cde3730dae4cbd849fa1ced46458798",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "e66797e86d6a3300fa2d02afb5c5395a4cde3730dae4cbd849fa1ced46458798",
-   "bytes": 2900,
-   "git_blob_sha": "280697b9c501fcff5c08fdb2b97d177c046eeb0a",
-   "captured_at": "2026-12-09T16:06:11Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "daily-top-picks-filter.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48783718512,
-  "conclusion": "success",
-  "at": "2026-12-11T12:38:12Z",
-  "branch": "main"
- },
- "path": ".github/workflows/daily-top-picks-filter.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 0,
- "slug": "daily-top-picks-filter",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 9,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 4.61,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 48 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 48,
-  "failure_rate": 0.0,
-  "avg_minutes": 4.3,
-  "flags": [
-   "P1"
-  ],
-  "findings": [
-   {
-    "flag": "P1",
-    "why": "warning then exit 0 hides a failed step",
-    "evidence": "WORKFLOWS/daily-top-picks-filter/workflow.yml:58"
-   }
-  ]
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "audit_dashboard/data/daily_top_picks_filter.json"
-  ],
-  "missing_on_main": [],
-  "non_writer_readers": 3,
-  "per_path": {
-   "audit_dashboard/data/daily_top_picks_filter.json": {
+  "file": "daily-top-picks-filter.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-11T12:38:12Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48783718512
+  },
+  "last_reviewed_utc": "2026-12-14T05:10:00Z",
+  "last_verified_run_id": 49213167776,
+  "metrics_measured": {
+    "avg_minutes": 4.61,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 9,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "missing_on_main": [],
     "non_writer_readers": 3,
-    "sample": [
-     "tools/deploy_audit_files.py",
-     "tools/gha_browser/gha_health_audit_main.py",
-     "tools/gha_health_audit.py"
+    "per_path": {
+      "audit_dashboard/data/daily_top_picks_filter.json": {
+        "non_writer_readers": 3,
+        "sample": [
+          "tools/deploy_audit_files.py",
+          "tools/gha_browser/gha_health_audit_main.py",
+          "tools/gha_health_audit.py"
+        ]
+      }
+    },
+    "runs_per_day": 6,
+    "writes": [
+      "audit_dashboard/data/daily_top_picks_filter.json"
     ]
-   }
   },
-  "runs_per_day": 6,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "path": ".github/workflows/daily-top-picks-filter.yml",
+  "priority": {
+    "avg_minutes": 4.3,
+    "failure_rate": 0.0,
+    "findings": [
+      {
+        "evidence": "WORKFLOWS/daily-top-picks-filter/workflow.yml:58",
+        "flag": "P1",
+        "why": "warning then exit 0 hides a failed step"
+      }
+    ],
+    "flags": [
+      "P1"
+    ],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 48 < 192 (p75 of source)",
+    "runs": 48,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-09",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 0,
+  "slug": "daily-top-picks-filter",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "Run 49213167776 (2026-12-14T04:33:47Z). The published pick list is empty (`n_returned: 0`) on a run where `panel_empty` is false, so the log alone cannot distinguish 'no qualifying picks' from 'the panel feed returned nothing'; nothing alerts on either. The FTP deploy step is also unverifiable from this run: its output is piped through `grep -E \"daily_top_picks|OK.*daily\" || true` and printed no matching line, so whether the site copy was updated is unproven.",
+  "workflow_state": "active"
 }

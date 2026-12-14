@@ -1,81 +1,84 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "daily-prices-yf-refresh",
- "file": "daily-prices-yf-refresh.yml",
- "path": ".github/workflows/daily-prices-yf-refresh.yml",
- "category": "scheduled",
- "shard": 3,
- "kind": "active",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 48746955642,
-  "conclusion": "success",
-  "at": "2026-12-11T08:43:00Z",
-  "branch": "main"
- },
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "evidence": {
-  "log": {
-   "run_id": 48021165170,
-   "files": 1,
-   "path": "runs/daily-prices-yf-refresh/logs/"
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 2.2,
+    "failure_pct": 0.0,
+    "minutes": 13.0,
+    "runs": 6,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "run_id": 48021165170,
-   "jobs": 1,
-   "path": "runs/daily-prices-yf-refresh/jobs_48021165170.json"
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/daily-prices-yf-refresh/logs/",
+      "run_id": 48021165170
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/daily-prices-yf-refresh/jobs_48021165170.json",
+      "run_id": 48021165170
+    },
+    "workflow_yml": {
+      "bytes": 1996,
+      "captured_at": "2026-12-10T12:32:21Z",
+      "git_blob_sha": "c15b6339ec6fddd1fa990cd20a61f7038c1f0d90",
+      "sha256": "121cae2e0304f0dbd6fb4c9b8ecd84907d9cf2355dc924087b52fac8abc4bf5d",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "121cae2e0304f0dbd6fb4c9b8ecd84907d9cf2355dc924087b52fac8abc4bf5d",
-   "bytes": 1996,
-   "git_blob_sha": "c15b6339ec6fddd1fa990cd20a61f7038c1f0d90",
-   "captured_at": "2026-12-10T12:32:21Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-09",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 13.0,
-  "runs": 6,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 2.2,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q4",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.05,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 6 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 6,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.2,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "file": "daily-prices-yf-refresh.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-11T08:43:00Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48746955642
+  },
+  "last_reviewed_utc": "2026-12-14T05:10:00Z",
+  "last_verified_run_id": 48746955642,
+  "metrics_measured": {
+    "avg_minutes": 2.05,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 3,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 1,
+    "writes": []
+  },
+  "path": ".github/workflows/daily-prices-yf-refresh.yml",
+  "priority": {
+    "avg_minutes": 2.2,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 6 < 192 (p75 of source)",
+    "runs": 6,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-09",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 3,
+  "slug": "daily-prices-yf-refresh",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "Run 48746955642 (2026-12-11T08:40:33Z). The reference date written (2026-12-10) trails the run date (2026-12-11 08:40Z) by one session. That is consistent with a settled-data window and is not, by itself, evidence of a stale table \u2014 but the workflow's own guard (`all 3 attempts failed \u2014 daily_prices STALE`) only fires on a hard failure, not on a silently empty fetch, so the 153/153 count is what carries this verdict. The newest scheduled run available at review time is 2026-12-11; the badge is green as of that date only.",
+  "workflow_state": "active"
 }

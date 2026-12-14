@@ -1,71 +1,73 @@
 {
- "category": "dispatch",
- "claimed_by": null,
- "crons": 0,
- "event_type": "workflow_dispatch",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/db-credentials-test/logs/",
-   "run_id": 45763680381
+  "category": "dispatch",
+  "claimed_by": null,
+  "crons": 0,
+  "event_type": "workflow_dispatch",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/db-credentials-test/logs/",
+      "run_id": 45763680381
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/db-credentials-test/jobs_45763680381.json",
+      "run_id": 45763680381
+    },
+    "workflow_yml": {
+      "bytes": 1589,
+      "captured_at": "2026-12-10T12:32:21Z",
+      "git_blob_sha": "26ca41d9e0b93104883c5366720341b94387b95c",
+      "sha256": "00797750ea32ad8c853520d668f7108e73b07c9d32a713bdbd146c5baf0ac912",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/db-credentials-test/jobs_45763680381.json",
-   "run_id": 45763680381
+  "file": "db-credentials-test.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-11-26T04:56:56Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 45758301886
   },
-  "workflow_yml": {
-   "sha256": "00797750ea32ad8c853520d668f7108e73b07c9d32a713bdbd146c5baf0ac912",
-   "bytes": 1589,
-   "git_blob_sha": "26ca41d9e0b93104883c5366720341b94387b95c",
-   "captured_at": "2026-12-10T12:32:21Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "db-credentials-test.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 45758301886,
-  "conclusion": "success",
-  "at": "2026-11-26T04:56:56Z",
-  "branch": "main"
- },
- "path": ".github/workflows/db-credentials-test.yml",
- "priority_quadrant": "Q?",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 3,
- "slug": "db-credentials-test",
- "triggers": [
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "disabled_manually",
- "metrics_measured": {
-  "runs": 2,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.76,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q?",
-  "reason": "sample too small (n=2 < 5) - not evidence of low value",
-  "source": "tracker",
-  "runs": 2,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.76,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 0,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "last_reviewed_utc": "2026-12-14T05:10:00Z",
+  "metrics_measured": {
+    "avg_minutes": 1.76,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 2,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 0,
+    "writes": []
+  },
+  "path": ".github/workflows/db-credentials-test.yml",
+  "priority": {
+    "avg_minutes": 1.76,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q?",
+    "reason": "sample too small (n=2 < 5) - not evidence of low value",
+    "runs": 2,
+    "source": "tracker"
+  },
+  "priority_quadrant": "Q?",
+  "reviewed_at": "2026-12-09",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 3,
+  "slug": "db-credentials-test",
+  "triggers": [
+    "workflow_dispatch"
+  ],
+  "verdict": "PROVISIONAL_GREEN",
+  "verdict_note": "Run 45758301886 (2026-11-26T04:56:00Z). This cannot be promoted to GREEN_VERIFIED: the workflow is `workflow_dispatch`-only (0 scheduled runs, 4 total) and its newest run is 2026-11-26T04:56Z \u2014 18 days before this review. A green badge on a manual-only test asserts the state of the world on the day someone last pressed the button. Nothing here covers the credential class that issue #2214 tracks (the mirror import user failing 1045 as runner IPs rotate); this test's own note `this IP must be in the 50webs Remote-MySQL allowlist` is precisely the failure mode that cannot be detected by a test nobody schedules.",
+  "workflow_state": "disabled_manually"
 }
