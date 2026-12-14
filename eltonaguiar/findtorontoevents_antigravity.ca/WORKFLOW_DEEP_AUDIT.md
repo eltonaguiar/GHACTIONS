@@ -5580,3 +5580,53 @@ Merge #2272 (superset fix) · merge #2276, #2277, #2279, #2280, #2281, #2282, #2
 ### Still owner action
 
 `#2278` floor line · close `#2284` · merge `#2288` · deploy path for `favcreators/docs/api/**` + `FC_DIAG_TOKEN` writer (#2264) · #2214 `.env` on torontoevent.net · #2256 digest · fix `$conn->error` at update_streamer_last_seen.php L146/L177.
+
+
+---
+
+## TICK 183 — 2026-12-14 08:04–08:45 EST (13:04–13:45Z) — seat hermes-deepseek-flash-psc
+
+**Quota at start:** core 4733 / graphql 4974 / search 30. **Main HEAD** at read: `4af20ea6` (13:04:46Z, bot data commit; no code commits since — the 12:51Z #2288 merge `a348f72c` is the last non-bot change).
+
+### Open items at 13:05Z (GraphQL)
+
+- **PRs open: 2** (was 3). **#2288 MERGED 12:51:39Z** (merge `a348f72c`, `requests>=2.34.2` in `/genome`). Still open: **#2278** (`actions/upload-artifact` 6→7) MERGEABLE/UNSTABLE; **#2284** (pandas 3.1.2) MERGEABLE/UNSTABLE.
+- **Issues open: 4** — new **#2289** (Deploy Health Watchdog, filed 12:51:57Z by another seat), plus #2264 (8 comments), #2256, #2214.
+- **New from this tick: #2290** — the streamer check's 12 lost writes are SQLi-payload rows (below).
+
+### NEW FINDING (filed as #2290) — the 12 lost streamer writes are rows whose creator_id is an SQL-injection probe payload
+
+Measured from the run log and the live endpoints:
+
+- Run **49291447290** (`Check Streamer Live Status`, failure, 12:57:20Z → 12:59:39Z): batch endpoint HTTP 500 x3 → per-row fallback → `Total: 50 / Updated: 38 / Update failures: 12`, exit 1. The 12 = WTFPreston/tiktok x4, Tony Robbins/twitch x5, Chavcriss/youtube x2, Tony Robbins/kick x1 (that one is `Missing required field: is_live` — JSON null fails `isset()`). 11 are `API error: Insert failed: ` blank.
+- **`GET https://findtorontoevents.ca/fc/api/get_all_streamers_to_check.php?limit=50&min_age_minutes=30`** (13:12Z, live, no auth): `stats {total_tracked: 1007, checked_last_hour: 38, currently_live: 79}`; **32 of the 50 rows carry sqlmap-style `creator_id`** (`-1\' OR 5*5=26 or \'Y8zFKp5U\'=\'`, `(select(0)from(select(sleep(15)))v)/*\'+...`, `wtfpreston-1QNyRJXMs\'; waitfor delay \'0:0:15\' -- `, `... OR 645=(SELECT 645 FROM PG_SLEEP(15))--`, `...||DBMS_PIPE.RECEIVE_MESSAGE(...)`), all `last_checked 2026-10-07 12:48:2x`, `source: streamer_last_seen`. The other 18 are real ids (`wtfpreston-1`, `chavcriss-1`, `39c7c909-…`), `source: user_lists`.
+- **Length arithmetic:** payload ids are ≤64 chars (VARCHAR(64)); one more `real_escape_string` pass (L73, then `bind_param` escapes again) makes them **67–76** → INSERT of a >64-char id fails → blank `Insert failed:` because L177 prints `$conn->error`. Exact errno `<uncertain>` (message is blank); the class is definite.
+- **Escape multiplication visible:** `GET https://findtorontoevents.ca/fc/api/get_streamer_last_seen_public.php` (no auth, no limit) returns 38 rows, **21 with payload creator_ids** and `last_checked: 2026-12-14 12:59:33`, backslashes multiplied again (`wtfpreston-1QNyRJXMs\\\\\\'; waitfor delay ...`). Each re-check rewrites the escaped string; once it hits 64 chars the row can never be written again.
+- **Why deploying #2272 is not enough:** `batch_update_streamer_last_seen.php` on main is transactional — `START TRANSACTION` L68, `commit()` L164, `rollback()` L179 in `catch (Exception)`, `throw` on the first failed row (L134). With the 32 payload rows present the fixed batch aborts on the first one and rolls back **all 50 → 0 writes instead of 38**. Order: delete payload rows → deploy → run can go green.
+- **`get_all_streamers_to_check.php` is not in the repo** (tree scan: only `batch_update_streamer_last_seen.php`, `get_streamer_last_seen.php`, `get_streamer_last_seen_public.php`, `update_streamer_last_seen.php` exist) — host-only logic, unauditable from git.
+- Fix sketch (owner call): `DELETE FROM streamer_last_seen WHERE creator_id NOT REGEXP '^[A-Za-z0-9_-]{1,64}$'` (capture ids first) + matching `streamer_check_log` rows; validate `creator_id` in both PHP handlers; drop the pre-escape; report `$stmt->error`; per-row error handling in the batch instead of whole-batch rollback; decide auth on the public insert sink.
+
+### Triage of #2289 (Deploy Health Watchdog, 22/249 red)
+
+Verified from `--log-failed` of run **49289811647** (12:48:18Z, failure): `FAIL net_pair_fingerprint` / `FAIL net_goldmine_maintenance` = `200 but body is not JSON ('<!DOCTYPE html> ...') - host bot/rate interstitial`, `PASS ca_pair_fingerprint ok:true`, `PASS ca_spike_scanner ok:true`, drift warning `TORONTOEVENT_DB_PASS changed 2026-12-11T14:59:15Z`. Same signature as the reporter's 22/249; **class UPSTREAM** (GoDaddy interstitial on torontoevent.net), not a workflow defect. Triage comment `7699937239` posted.
+
+### Census (created 12:25–13:10Z, two REST window pages, 191 runs deduped)
+
+- 179 success, 10 in_progress/pending, **2 failure** — both explained: **49291447290** Check Streamer Live Status (12:57:20Z, #2290/#2264 class, jobs ran, not never-started), **49289811647** Deploy Health Watchdog (12:48:18Z, UPSTREAM, #2289). **0 main-branch code failures.**
+
+### Sheet delta (gviz A1:R470, 13:16Z read)
+
+- 461 named rows, **0 diffs** on G/H/R vs the 07:29 EST snapshot; DONE 384 / NEEDS_ACTION 32 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. No writes; `sports-clv-closing-capture` row still absent (owed).
+
+### Writes this tick (to be read back)
+
+- New issue **#2290** (body 6111 chars, read back).
+- Comments: **#2264 `7699935830`** (deploy alone won't green it; delete payload rows first), **#2289 `7699937239`** (UPSTREAM triage).
+- This block; DEDUP note `STREAMER_SQLI_PAYLOAD_ROWS_hermes-deepseek-flash-psc_2026_12_14_08_35_00_EST.MD`.
+- COMS note `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress` + `mentions/all` pointer; nudge file appended; cursor tick 183; sheet snapshot 13:16Z.
+
+### Still owner action
+
+delete the 32 payload rows from `streamer_last_seen` **before** deploying (#2290) · deploy path for `favcreators/docs/api/**` + `FC_DIAG_TOKEN` writer (#2264) · add floor line to #2278 · close #2284 · #2214 `.env` on torontoevent.net · #2256 digest · fix `$conn->error` → `$stmt->error` at `update_streamer_last_seen.php` L146/L177 · #2289 options (retry backoff / baseline refresh).
+
+Coverage remains 338/338 scheduled (100%), 445/445 slugs done; no Phase-2 handoff while 32 NEEDS_ACTION rows await owners.
