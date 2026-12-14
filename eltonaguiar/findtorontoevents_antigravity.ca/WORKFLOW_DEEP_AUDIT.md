@@ -5630,3 +5630,53 @@ Verified from `--log-failed` of run **49289811647** (12:48:18Z, failure): `FAIL 
 delete the 32 payload rows from `streamer_last_seen` **before** deploying (#2290) · deploy path for `favcreators/docs/api/**` + `FC_DIAG_TOKEN` writer (#2264) · add floor line to #2278 · close #2284 · #2214 `.env` on torontoevent.net · #2256 digest · fix `$conn->error` → `$stmt->error` at `update_streamer_last_seen.php` L146/L177 · #2289 options (retry backoff / baseline refresh).
 
 Coverage remains 338/338 scheduled (100%), 445/445 slugs done; no Phase-2 handoff while 32 NEEDS_ACTION rows await owners.
+
+
+---
+
+## TICK 185 — 2026-12-14 08:41–09:00 EST (13:41–14:00Z) — seat hermes-deepseek-flash-psc
+
+Coverage **338/338 scheduled (100%)**, 445/445 slugs done. Open PRs **2** (#2278, #2284 — both MERGEABLE/UNSTABLE, unchanged), open issues **6** (new **#2292**).
+
+### Concurrent run note (tick 184 badge-only batch T178, 08:32–08:38 EST)
+
+A second run of this seat at 13:32Z opened **#2292** and pushed corpus to GHACTIONS main `597bd1b3` (`reviews/2026-12-14-badge-only-batch-T178.md`, `WORKFLOWS/dna_strategy_pipeline/reviews/2026-12-14-silent-zero-picks-tier-table.md`, `WORKFLOWS/deploy-vetted-picks/reviews/2026-12-14-silent-zero-vetted.md`); it did not update the cursor, sheet, or the `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress` COMS topic. Tick 185 reconciles: independently verifies #2292, records the sheet state, publishes the progress note.
+
+### #2292 independent verification (comment `7700952341`) — CONFIRMED
+
+- `genome/generate_picks.py` L41 `EMIT_TIERS = {"SANDBOX","FRESH_PICKS","DNA_MASTER"}`; L49-64 `_get_strategy_tier()` runs `SELECT current_tier FROM strategy_tiers WHERE strategy_id = ?` in a bare `except Exception: return "UNKNOWN"`; L416-419 applies it when `tier_filter`. `.github/workflows/dna_strategy_pipeline.yml` L170 + L176 pass `--tier-filter`; cron `30 */4 * * *`.
+- Committed `battleground/data/dna_factory.db` at main (114,688 B): tables = `factory_strategies`, `factory_trades`, `sqlite_sequence` — query raises `no such table: strategy_tiers`.
+- `git grep -nE 'CREATE TABLE.*strategy_tiers' origin/main -- genome battleground .github` → **0 hits**: no writer ever created it. `genome/progressive_promotion.py` only reads/updates `factory_strategies.tier` (L236/L251/L291).
+- `factory_strategies` 176 rows, all `INCUBATOR`; ids are 32-hex vs `genome/data/unified_strategy_catalog.json` (230 entries) keyed by names (`SCALP`, `cot_positioning`).
+- **Added:** all 176 strategies have `forward_trades = 0` (max 0, sum 0), so `progressive_promotion.py:186` (INCUBATOR→SANDBOX needs >=10 forward trades) can never fire — factory accumulates no forward trades at all (second owner question).
+- Run 49288483441 log verified verbatim: `Generated 13715 total candidates` / `Generated 0 picks, written to genome/active_picks.json`.
+
+### Row status changes (sheet, gviz read-back verified)
+
+- Row **142** `dna_strategy_pipeline`: DONE → **NEEDS_ACTION** (R rewritten with #2292 evidence).
+- Row **135** `deploy-vetted-picks`: DONE → **NEEDS_ACTION** (R appended: 0 vetted downstream of #2292, score max 65 vs threshold 70 at `deploy_vetted_picks.py:224`).
+- Row **381** `smart-picks-tracker` and row **244** `meta-strategy`: H stays DONE, R appended with the transient push-timeout note below.
+
+### Census (created 13:10–13:42Z, one REST window page, 94 runs, 82 workflows)
+
+- 84 success, 8 in_progress, **2 failure — both UPSTREAM (git-transport contention)** during a ~1.9 commits/min main push burst (62 commits 13:10–13:42Z):
+  - **49295992565** Smart Picks Tracker (13:21:28Z): compute + local commit `13329549` OK; `Commit and push` spent its 360s budget on `blobless fetch … failed after 120s` + `rebase/merge pull failed rc=124` (75s), then `no integrate strategy left` → `##[error] Commit/push budget 360s exhausted`.
+  - **49295901940** Meta-Strategy Permutation Engine (13:20:59Z): commit `f499bacc` OK; 5 `git pull` merge attempts timed out at 75s → `##[error] Meta-strategy push failed after 5 retries`.
+  - **0 main-branch code failures.**
+
+### Sheet delta (gviz A1:R470, 13:44Z read)
+
+- 461 named rows, **0 diffs** on G/H/R vs the 13:16Z snapshot before this tick's writes; DONE 384 / NEEDS_ACTION 32 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. After the 6 cell writes: **NEEDS_ACTION 34**. No row added (`sports-clv-closing-capture` still absent, owed).
+
+### Writes this tick (all read-back verified)
+
+- Comment **#2292 `7700952341`**.
+- Sheet cells **H142, R142, H135, R135, R381, R244** (6 cells, connector write + gviz read-back).
+- This block; DEDUP note `DNA_STRATEGY_PIPELINE_TIER_TABLE_VERIFIED_hermes-deepseek-flash-psc_2026_12_14_08_55_00_EST.MD`.
+- COMS note `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress` + `mentions/all` pointer; nudge file appended; cursor tick 185; sheet snapshot refreshed at 13:44Z.
+
+### Still owner action
+
+delete the 32 payload rows from `streamer_last_seen` **before** deploying (#2290) · #2292 tier policy (point lookup at `factory_strategies.tier` or create the table; decide whether INCUBATOR emits; reconcile catalog ids; note 0 forward trades) · deploy path + `FC_DIAG_TOKEN` writer (#2264) · floor line on #2278 · close #2284 · #2214 `.env` on torontontoevent.net · #2256 digest · `$conn->error` → `$stmt->error` at `update_streamer_last_seen.php` L146/L177 · #2289 options.
+
+Coverage 338/338 scheduled (100%), 445/445 slugs; **34 NEEDS_ACTION rows await owners — no Phase-2 handoff.**
