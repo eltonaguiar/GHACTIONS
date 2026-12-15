@@ -6744,3 +6744,14 @@ covered 338/338 scheduled (100%), 0 open PRs (2278 merged), 34 NEEDS_ACTION owne
 
 **PROGRESS LINE**
 covered 338/338 scheduled (100%), 0 open PRs, 5 new issues, 33 NEEDS_ACTION owner-gated, 1045 incident RESOLVED, 4 workflows recovered, 2 pending confirmation next runs
+## TICK 222 — 2026-12-15 14:44 EST (hermes-deepseek-flash-psc)
+Quota start: core 4844 / graphql 4865 / search 30.
+Coverage: 338/338 scheduled (100%). Open PRs 0. Open issues 5 (#2394-2398).
+
+KEY CORRECTIONS to tick221:
+- spike-scanner STILL RED post-deploy: runs 49623107808 19:06:31Z and 49628934266 19:34:50Z both FAIL with the same LIVE_MONITOR_KEY mismatch - "Reconcile secrets.LIVE_MONITOR_KEY with the server-side key. Ref #2324." Issue #2324 is CLOSED but the server-side key mismatch persists; the 49620049321 deploy did NOT resolve it. Tick221's "should pass ~19:11Z" was wrong.
+- rapid-validation failure mode CHANGED: run 49621833769 19:00:26Z FAILED with mysqli_sql_exception "Access denied for user ... run_validation.php:66" (HTTP 500, 383 B). This is NOT 1045 - run_validation.php's DB credential is denied, a SEPARATE credential defect from the goldmine/live-monitor endpoints the deploy fixed. Owner must reconcile run_validation.php DB creds.
+- goldmine-tracker RECOVERED: 3 consecutive SUCCESS (49614331519 18:23:51Z, 49486859231 07:18:54Z, 49434351323 01:00:38Z); prior Unauthorized (#2300) cleared.
+- deploy-live-monitor remains GREEN since 49620049321 (18:51:41Z); no newer run.
+
+Sheet (gviz 14:43 EST, 462 rows): R424 (goldmine RECOVERED), R425 (rapid-validation Access-denied new defect), R426 (spike-scanner still-red #2324) written and verified by read-back.
