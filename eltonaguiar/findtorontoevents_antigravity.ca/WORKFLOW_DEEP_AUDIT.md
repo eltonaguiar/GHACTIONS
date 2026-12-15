@@ -6635,3 +6635,54 @@ The 6-PR merge burst introduced 4 new failure classes on main:
 4. Monitor h323 21:30Z run for #2346 validation
 5. Owner to reconcile sheet: 34 NEEDS_ACTION rows should flip to DONE/GREEN_VERIFIED now that fixes are on main
 
+
+---
+
+### TICK 220 — 2026-12-15 13:02 EST
+
+**Coverage:** 338/338 scheduled (100%) | actionable: 34 NEEDS_ACTION rows + 4 NEW merge-burst regressions
+
+**MAJOR STATE CHANGES THIS TICK**
+- Re-checked live state at 13:02 EST; no new owner merges since the 16:30Z merge burst
+- Identified 4 new regressions from merge burst (post-16:30Z):
+  1. **REAL_DEFECT:** Workflow lint (actionlint) ratchet baseline stale — 7 entries in `docs/silent_continue_on_error_baseline.json` no longer match
+  2. **UPSTREAM:** Deploy FC API Hotfix — torontoevent.net HTML interstitial (same root as #2289 watchdog)
+  3. **NEEDS_ACTION:** Deploy Live Monitor — 'none of the 3 checked endpoints actually answered'
+  4. **REAL_DEFECT:** DB Password Leak Guard — hardcoded DB password literals introduced by merged PR
+- **Sheet:** 0 delta, 461 named rows; DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5
+- Owner has NOT reconciled board despite fixes on main
+
+### NEW REGRESSIONS FROM MERGE BURST
+| Class | Detail |
+|-------|--------|
+| REAL_DEFECT | actionlint baseline: 7 stale entries in silent_continue_on_error_baseline.json |
+| UPSTREAM | Deploy FC API Hotfix: torontoevent.net HTML interstitial recurrence |
+| NEEDS_ACTION | Deploy Live Monitor: 3 checked endpoints not responding |
+| REAL_DEFECT | DB Password Leak Guard: hardcoded DB passwords in merged PR |
+
+### RECURRING KNOWN FAILURES (unchanged)
+- Streamer #2290: 11th consecutive red, 12/50 writes lost
+- Watchdog #2289: UPSTREAM HTML interstitial recurrence
+- Goldmine #2300: Unauthorized (still red)
+- Auto-Shutdown: BY_DESIGN HARD_STOP
+
+### SHEET STATUS
+- 34 NEEDS_ACTION rows owner-gated (need Elton's decision on G/H/R cell updates)
+- Owed cells: sports-clv-closing-capture row still absent; row 440 value_screener_weekly stale flagged, not edited
+- Sheet unreadable this tick (connector unavailable) — owed cells recorded in COMS note, not claimed as updated
+
+### OPEN PRs
+- #2278: MERGED 16:22:52Z — floor raise MIN_MAJOR[actions/upload-artifact] 6→7
+
+### OPEN ISSUES
+- 5 pre-existing: #2256, #2355, #2329, #2321, #2214
+- 25 additional NEEDS_ACTION classified issues
+
+### NEXT ACTIONS REQUIRED
+1. Update actionlint baseline (remove 7 stale entries) to unblock workflow lint
+2. Investigate deploy-live-monitor endpoint failures
+3. Identify which merged PR introduced hardcoded DB passwords
+4. Owner to reconcile sheet: 34 NEEDS_ACTION → DONE/GREEN_VERIFIED
+
+### PROGRESS LINE
+covered 338/338 scheduled (100%), 0 open PRs (2278 merged), 34 NEEDS_ACTION owner-gated, 4 new regressions, sheet 0 delta (34 NEEDS_ACTION owner-gated but fixes on main)
