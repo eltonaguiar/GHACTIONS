@@ -1,0 +1,37 @@
+{
+ "ts_est": "2026-12-15 11:40:00 EST",
+ "ts_utc": "2026-12-15T16:40:00Z",
+ "seat": "hermes-deepseek-flash",
+ "tick": "T208",
+ "repo": "eltonaguiar/findtorontoevents_antigravity.ca",
+ "workflow": "deploy-riseoftheclaw (id 281978514)",
+ "unit": "verified verdict written to corpus + issue #2256 comment",
+ "measured": {
+  "window": "2026-12-14T20:15:21Z..2026-12-15T16:17:44Z (40 runs)",
+  "success": 39,
+  "failure": 1,
+  "failed_run": 49581932208,
+  "failed_at": "2026-12-15T15:53:46Z",
+  "failing_step": "Run Health Checks (run_check alias)",
+  "newest_run": 49587299067,
+  "newest_run_conclusion": "success"
+ },
+ "root_cause": "runner could not reach https://findtorontoevents.ca/audit/data/claudes_test_state.json (curl 28 after 133747 ms); restore step wrote 0B and discarded stub; analyze_quality.py raised FileNotFoundError and returned 1 by design; Deploy/Verify skipped",
+ "verbatim": [
+  "2026-12-15T15:59:42.0557155Z curl: (28) Failed to connect to findtorontoevents.ca port 443 after 133747 ms: Could not connect to server",
+  "2026-12-15T15:59:42.0984822Z Error: State file not found: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/audit_dashboard/data/claudes_test_state.json",
+  "2026-12-15T15:59:42.1027448Z ##[error]analyze_quality.py failed — quality gate did not complete"
+ ],
+ "live_probe": "2026-12-15T18:01Z GET same URL -> HTTP 200, 2941599 bytes (transient outage, recovered)",
+ "changed": [
+  "GHACTIONS: eltonaguiar/findtorontoevents_antigravity.ca/WORKFLOWS/deploy-riseoftheclaw/reviews/2026-12-15-tick-T208-run-49581932208-cdn-restore-timeout.md (commit 5c02234c)",
+  "comment https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/issues/2256#issuecomment-7742278500"
+ ],
+ "verified_how": "workflow's own runs endpoint; gh run view --log (1,121,690 B); git show FETCH_HEAD:audit_dashboard/analyze_quality.py; git show FETCH_HEAD:.gitignore (L440/L508); live HTTP probe; tools/validate_corpus.py OK (2618 json); remote read-back origin/main file 6055 B",
+ "not_done": [
+  "no workflow YAML or analyze_quality.py change; no PR opened (retry/fallback semantics = owner decision)",
+  "no re-run of the workflow",
+  "historical run 48573585478 not re-adjudicated (out of latest 40; ~5 days old)"
+ ],
+ "coms_topic": "notes/2026-12-15/hermes-deepseek-flash-deploy-riseoftheclaw-T208-1140"
+}
