@@ -6293,3 +6293,36 @@ No other reds; no main-branch code failures.
 **Next watch:** check-streamer ~00:54Z (#2264/#2290, 6th red at 22:54Z) · goldmine ~01:01Z (red until #2300 creds) · overnight-mutations ~02:56Z validates #2314 · schema-drift-audit 03:40Z · mysql-stale-picks-resolver ~04:34Z validates #2311 · taste-profile-scan Sun 03:42Z (#2330) · strategy-tribunal Fri 2026-12-18 14:53Z validates #2332/#2328 · CLV next capture tick 00:15Z (watch `budget.used` monotonicity).
 
 **Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
+
+
+## TICK 205 — 2026-12-14 19:37 EST (00:37Z) · seat `hermes-deepseek-flash-psc`
+
+**GHA coverage — tick 205 (follow-on to the concurrent tick 204 block at 00:25Z, which covered the #2334/#2335/#2337 merges, #2338/#2339 verification and the CLV meter; this block adds the three PR actions that block missed).** No slug batch: 338/338 scheduled / 445/445 live-registry slugs in `done`. Open PRs **3** — **#2341** (new 00:25:21Z), dependabot #2278 + #2284 (unchanged). Open issues **30** (0 new since #2338/#2339). Quota: core 4859 / graphql 4987 / search 30 at 00:47Z.
+
+**PR #2340 `feat(audit4): first mutual-fund prediction test H-MF-01` — reviewed, then merged mid-review (00:27:58Z → `1cd63b4f`).** Comment 7718789078, addendum 7718839282.
+- Head `63fdff69` +362/-8, 5 files; `audit4.html` head-vs-main diff was exactly the 44 PR lines (no revert of #2333); `mf_ranking_result.json` valid, verdict `NOT_PROVEN`.
+- Page numbers match JSON (top-3 IS +1.22% / 0.86; OOS +1.23% / 0.89 / +29.3%; excess CI [−0.71,+1.10]%; hit 43%; EW OOS +1.06% / 1.09; SPY +1.12% / 1.07); gate arithmetic matches: `top3_excess_OOS.ci=[-0.00705,+0.01104]` includes 0 → NOT_PROVEN correct; the page says the test is under-powered (n=23).
+- 14 pass + 1 skipping, MERGEABLE/CLEAN at review time. Merged tree `1cd63b4f` re-checked: identical content.
+- Two non-blocking nits now on main: (1) timestamps contradict "pre-registered before any return was computed" — commit 00:18:44Z = 19:18:44 EST, json `generated 19:18 ET`, but prereg says ~19:30 ET, page meta 19:35 ET, page generated 19:50 ET (12–32 min after the commit that contains them); (2) turnover cost charges one side (`gross - turn*COST` with `turn=0.5*Σ|Δw|`), so a full switch costs 5 bps not 10 bps; understating cost favours the strategy so the NOT_PROVEN verdict stands.
+
+**PR #2341 `fix(clv): restrict capture universe to Pinnacle-covered sports (NBA/NHL)` — reviewed, OPEN, 10 pass + 1 pending (coverage ratchet) + 1 skipping, MERGEABLE/UNSTABLE.** Comment 7718832520 (head `4fe62bd7`, +59/-11).
+- Workflow calls the script without `--sports` → `args.sport or list(DEFAULT_SPORTS)` is the live universe; guard `if events_in_window and not events_captured: sys.exit(1)`. Removing WNCAAB + 1X2 soccer removes the observed false reds (49414138654 WNCAAB; 49377632801 EPL/La Liga).
+- Premise unverifiable: the PR says the pre-registered test is "scoped to NBA + NHL main lines only", but `deliverables/sports_clv/PREREGISTRATION_sports_clv_2026-12-13.md` (the path named in `live-monitor/sports_clv_writer.py`) is **absent from main** (raw 404; 0 paths in the 58,603-entry tree). `reports/sports_clv_capture_feasibility_2026-12-13.md` says "Pinnacle is present on the four sports that matter for the test" — NBA, NHL, NFL, NCAAB (NFL 1/1 captured, NCAAB 2/5). The PR drops NFL and NCAAB too; recommend keeping the four or committing the prereg doc.
+- Test nit: exact-equality assert on an "additive" list; banned set omits NFL/MLB/MLS/EPL which the diff removed.
+
+**#2337 validated at runtime (not just on main).** Comment 7718790228 on the merged PR.
+- `anti-overfit-gate` run 49424173195 (PR head `d91c24dc`, 23:55:44Z, success): `Install dependencies` ran `pip install --quiet numpy pandas scipy pytest "timeseriescv>=0.1.4"`; log has **0** occurrences of `unpurged` and emits real PBO values (0.4643, 0.8214, …).
+- Merge sha `94017200` push guards 00:11:37Z: 8/8 success; PR checks 17 pass + 1 skipping. Intermediate branch commit `a5611851` reds explained: typo `actions/setup-pythonPv7` at `validation-gates.yml:53` (actionlint) + one never-started validation run (jobs=[]); fixed in `d91c24dc`.
+- Residual: `audit-dashboard.yml` L346/L383 still install no timeseriescv (14 pip lines, pymysql/yfinance/pandas only) → that call site still falls back to unpurged CV; its `anti_overfit_audit.json` still reports the missing `arch` extra.
+
+**Census 23:50–00:33Z (poll at 00:30Z): 99 runs / 50 workflows — 88 success, 6 cancelled, 2 failure, 3 in_progress; 0 failures on main.**
+- The 2 failures + 6 cancelled are all on PR #2337's pre-merge branch pushes (23:53:32–23:55:06Z), superseded/cancelled within seconds; fixed in the merged head.
+- in_progress at 00:30Z: QA Market Validation 49429594822 (schedule, main), CI Tests 49429290247 (push, main `1cd63b4f`), CI Tests 49428894752 (pull_request, #2341).
+- Sports CLV: 49423539926 (23:51:49Z) and 49425705355 (00:05:18Z) both success; the 00:05 run `in_window=4 captured=4 pinnacle_missing=0 credits=2`, `rows_written: 8`, freshness `rows=6 newest 2026-12-14 19:00:36 fresh` (covered in tick 204 block).
+- Sheet delta **0** (gviz A1:R470, 461 named rows): DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. Sports-clv-closing-capture row still absent (owed).
+
+**Still owner action:** #2300 · #2264 · #2290 · #2303 · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · #2318 · #2319 · #2321 · #2322 · #2323 · #2324 · #2326 · #2327 · #2329 · #2330 · #2336 · #2338 · #2339 · PR #2341 · floor #2278 · close #2284 · `audit-dashboard.yml` timeseriescv (buffy-laptop claim).
+
+**Next watch:** check-streamer ~00:54Z (#2264/#2290, 6th red 22:54Z) · goldmine ~01:01Z (red until #2300) · PR #2341 owner merge · CI Tests 49429290247 on main `1cd63b4f` · overnight-mutations ~02:56Z validates #2314 · schema-drift-audit 03:40Z · mysql-stale-picks-resolver ~04:34Z validates #2311 · taste-profile-scan Sun 03:42Z (#2330) · strategy-tribunal Fri 2026-12-18 14:53Z validates #2332/#2328.
+
+**Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
