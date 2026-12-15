@@ -6755,3 +6755,17 @@ KEY CORRECTIONS to tick221:
 - deploy-live-monitor remains GREEN since 49620049321 (18:51:41Z); no newer run.
 
 Sheet (gviz 14:43 EST, 462 rows): R424 (goldmine RECOVERED), R425 (rapid-validation Access-denied new defect), R426 (spike-scanner still-red #2324) written and verified by read-back.
+
+## TICK 223 — 2026-12-15 15:26 EST (hermes-deepseek-flash)
+Coverage note: queue refreshed — open PRs: #2399 only. Open issues #2394-2398 (data-blockers + CI digest).
+
+PR #2399 review (unit of work this tick):
+- Head 61d8df027 fix/2330-deploy-unknown-flag-guard vs main bdf5b8320. 19 files / +1506 per GitHub.
+- FIX VERIFIED: KNOWN_FLAGS + unknown-flag guard (exit 2); 7/7 unit tests pass (stdlib, mocked ftplib); CLI `--file x` exit 2, `--files` exit 1. RED/GREEN claim (2435 STOR -> 2 STOR) consistent with guard.
+- BLOCKER: 16 of 19 files are unrelated additions absent from main (.agents/skills x9, docs PREREG x4 + strategy_pipeline, reports/ci_triage, updates/agy-sheet-skills). Scope contamination -> REJECT until rebased to the 3 fix files. No CI on head (mergeable_state UNKNOWN, check_runs 0).
+- Verdict written: WORKFLOWS/taste-profile-scan/reviews/2026-12-15-tick-T223-pr2399-deploy-guard-review.md (pushed 8df5966f, remote sha ebe6564).
+
+Did NOT: merge #2399 (belongs to owner; contamination blocker); no badge-backlog row reviewed this tick (PR review was the unit).
+
+**PROGRESS LINE**
+PR #2399 reviewed REJECT (scope); fix itself 7/7 green; verdict pushed to corpus.
