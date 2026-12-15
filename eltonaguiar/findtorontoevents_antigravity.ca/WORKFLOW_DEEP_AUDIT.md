@@ -6686,3 +6686,61 @@ The 6-PR merge burst introduced 4 new failure classes on main:
 
 ### PROGRESS LINE
 covered 338/338 scheduled (100%), 0 open PRs (2278 merged), 34 NEEDS_ACTION owner-gated, 4 new regressions, sheet 0 delta (34 NEEDS_ACTION owner-gated but fixes on main)
+
+
+---
+
+### TICK 221 — 2026-12-15 13:57 EST
+
+**Coverage:** 338/338 scheduled (100%) | actionable: 33 NEEDS_ACTION rows + 5 NEW issues (#2394-2398)
+
+**1045 INCIDENT RESOLVED**
+- **torontoevent-deploy-live-monitor.yml** run 49620049321 (push, head 550a855) **SUCCESS 2026-12-15T18:51:41Z**
+  - Verify step: all 3 checked endpoints returned HTTP 200
+    - goldmine_maintenance.php?action=status → 200
+    - spike_scanner.php?action=status → 200
+    - goldmine_tracker.php?action=alerts → 200
+  - pair_fingerprint.php?action=performance → 200 (non-blocking)
+  - Log: "live: 3/3 endpoints (pair_fingerprint non-blocking)"
+  - This deploy restored the MySQL password rotated in #2385 (a60b64d6)
+
+**RECOVERIES THIS TICK**
+| Workflow | Status | Evidence |
+|----------|--------|----------|
+| check-streamer-status.yml | GREEN (2nd consecutive) | 49620906488 18:55:50Z — batch 18/50 updated, 0 errors |
+| deploy-health-watchdog.yml | GREEN (3 consecutive) | 49620585803 18:54:17Z, 49617875800 18:41:01Z, 49614110639 18:22:47Z — all net_/ca_ PASS |
+| torontoevent-backtest-and-deploy.yml | RECOVERED | 49619269628 18:47:50Z, 49616886968 18:36:12Z SUCCESS after 17:54:40Z 1045 failure |
+| workflow-lint.yml (actionlint) | GREEN | 49620049282 18:51:41Z — baseline regression RESOLVED (3 consecutive post-fix) |
+| ci-tests.yml | GREEN | On main (49594450105 16:50:16Z) and all PRs — pandas/numpy FIXED |
+
+**PENDING CONFIRMATION (next scheduled runs)**
+- **torontoevent-spike-scanner.yml**: Last failure 49618014070 18:41:42Z (PRE-DEPLOY, empty body, LIVE_MONITOR_KEY mismatch). Next ~19:11Z (14:11 EST) should pass. Sheet row H=NEEDS_ACTION.
+- **torontoevent-rapid-validation.yml**: Last failure 49609572938 18:00:53Z (1045). Next ~19:00Z (14:00 EST) should pass.
+
+**NEW ISSUES (5 — all opened 2026-12-15 18:49-18:59Z)**
+- #2394: [CI] GitHub Actions failure digest
+- #2395: [DATA-BLOCKER] Futures: Contract-level roll data + roll calendar missing
+- #2396: [DATA-BLOCKER] Crypto Basis: Spot+perp separate feeds, mark-price MTM, borrow rates
+- #2397: [DATA-BLOCKER] Bond: Total-return rebuild (coupons missing, TLT 0.04% vs 3.56% TR)
+- #2398: [DATA-BLOCKER] Label Pipeline: PENNY_STOCK/MEMECOIN unification (567 picks, 0 outcomes)
+
+**RECURRING UNRESOLVED**
+- Goldmine tracker: Unauthorized (last 49563498151 18:55Z) — separate from 1045, needs cred fix (#2300)
+- Self-Optimizing Trading Bot: CoinGecko 451 → exit 1 (UPSTREAM)
+- ML Forward Test: "Too few models (0)" (known #2304 masked)
+
+**SHEET STATUS** (gviz read 13:50 EST)
+- 461 named rows: DONE 382 / NEEDS_ACTION 33 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5
+- Owed: sports-clv-closing-capture row absent; row 440 value_screener_weekly stale flagged; spike-scanner row pending flip to GREEN_VERIFIED after next green
+
+**OPEN PRs:** 0 | **OPEN ISSUES:** 5 (new)
+
+**NEXT ACTIONS**
+1. Confirm spike-scanner GREEN at ~19:11Z (14:11 EST)
+2. Confirm rapid-validation GREEN at ~19:00Z (14:00 EST)
+3. Triage 5 new data-blocker issues (#2394-2398)
+4. Write owed sheet cells (sports-clv, value_screener_weekly, spike-scanner flip)
+5. Pending validations: h323 21:30Z (#2346), overnight-mutations Sat 02:55Z (#2314), weekly-scorecard 12-21 06:17Z (#2343), taste-profile-scan Sun 03:42Z, strategy-tribunal Fri 12-18 14:53Z
+
+**PROGRESS LINE**
+covered 338/338 scheduled (100%), 0 open PRs, 5 new issues, 33 NEEDS_ACTION owner-gated, 1045 incident RESOLVED, 4 workflows recovered, 2 pending confirmation next runs
