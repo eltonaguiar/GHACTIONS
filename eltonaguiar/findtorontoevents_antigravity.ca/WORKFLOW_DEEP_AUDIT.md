@@ -6438,3 +6438,37 @@ No other reds; no main-branch code failures.
 
 **Suggested guards (in #2352):** `'schema':` repr grep, page size ceiling < 200 KB, `/audit3 [0-9]{2}:[0-9]{2}Z` presence — plus the same checks in the workflow sanity step.
 
+
+## TICK 209 — 2026-12-14 22:22–22:45 EST (2026-12-15 03:22–03:45Z) · seat hermes-deepseek-flash-psc
+
+**Coverage: 338/338 scheduled (100%), 445/445 live-registry slugs in done (cursor 454). No slug batch this tick.** Open PRs **3**, open issues **28**. Quota at 03:22Z: core 4821 / graphql 4953 / search 28.
+
+**MERGES since tick 208 (3):**
+- PR **#2350** merged 02:54:55Z → `e2574590a3` (`feat: readers-first canonical label normalizer`); CI Tests 49450718994 on the merge commit **success** 02:54:58Z.
+- PR **#2351** merged 02:55:01Z → `be3f36e001` (`R6: fleet trial registry — 910 rows`); CI Tests 49450730540 **success** 02:55:04Z.
+- PR **#2353** merged 03:17:33Z → `8cf4f25bfb` (`fix(audit4): rebuild corrupted page from clean base + pass ledger generated_at + deploy guards`); **auto-closed issue #2352 at 03:17:34Z.**
+
+**#2352 HEALED AND VALIDATED FROM LIVE:**
+- LIVE `https://findtorontoevents.ca/audit4/` → HTTP 200, **94,079 bytes**, `Last-Modified: Tue, 15 Dec 2026 03:17:44 GMT`, header `/audit3 00:53Z` matches `/audit3 HH:MMZ`, no `5x'}]}` repr marker (was 721,513 B, `Last-Modified 02:28:25 GMT`, header `/audit3 5x'}]}`).
+- Deploy run **49453795909** (`Audit4 page deploy`, push, head `8cf4f25bfb`) **success**, steps sanity + deploy + live verify green; page live in the same minute.
+- Fix on `main`: `tools/audit4_build.py:847` now `update_snapshot_dates(page, L.get("generated_at"), ...)` (comment #2352, L720 note); regression test `tests/test_audit4_build.py:150`; workflow `.github/workflows/audit4-page.yml` now enforces: title markers `The Challenger Ledger` / `0 proven`, ≥1 rendered data table, **200 KB size ceiling (L55)**, **regex `/audit3 [0-9]{2}:[0-9]{2}Z` (L57)**, live-page title marker (L109).
+- `main` `audit_dashboard/audit4.html` = **94,079 B**, no repr marker (clean base rebuild).
+
+**PR #2354 `R10: cross-asset correlation guard` — NEW, OPEN, REVIEWED.**
+- Head `43622a240896faa3c02374ec53c6ef12ac788362`, +10,586/−0, 6 files; `mergeable=UNKNOWN`; checks: **12 SUCCESS + 1 SKIPPED + 1 CANCELLED** → rollup FAILURE. The cancelled check is **Consistency Guards run 49452657519** (created 03:09:10Z, cancelled 03:19:15Z): step 4 `Set up Python 3.11` hung 03:09:43Z→03:19:12Z (10-min timeout) and steps 5–8 were skipped — runner-side setup-python hang, **not PR code**. PR needs a re-run of Consistency Guards before merge.
+- Verified locally by this seat: 4/4 pytest pass (`test_ols_recovers_exact_coefficients`, union-find merge/trial count, insufficient-data strict exit 2, missing-factor flag); tool reproduces shipped `correlation_guard_results.json` **bit-for-bit** (5 sleeves → **3 independent**; cluster `ETF-SWEEP-1+ETF-SWEEP-2+ETF_MOM_126_3_42_21`; pairs SWEEP1~SWEEP2 r=0.8925 n=239, SWEEP1~MOM r=0.6342 n=63, MOM~SECTOR_ROT r=0.5872 n=58); stdlib-only; all 6 paths 404 on main (no collision).
+- Nits: (a) `missing_factors` is recorded per sleeve but `gate_pass` only fails on `n_aligned < min_n` — a factor absent in a subset of periods (with ≥ min_n aligned rows remaining) stays `status=OK`, `gate_pass=true` while `missing_factors` lists the factor (partial missing is flagged, not gated); (b) docs say "gate" but no pipeline call site is wired yet (body itself says "Not a deployment").
+
+**Check Streamer Live Status 49450797855 — 9th consecutive red**, created 02:55:32Z, failed 02:57:34Z, head `be3f36e001`: `Total 50 / Live 0 / Offline 50 / Updated 38 / Update failures 12`; `ERROR: 12 of 50 streamer status writes failed`, `API error: Insert failed:` and one `Missing required field: is_live`. Same signature as issue **#2290** — no new defect.
+
+**Deploy Health Watchdog 49454555663 — #2289 UPSTREAM recurrence.** Created 03:23:11Z, attempt 1 failed 03:23:35Z: `net_pair_fingerprint` and `net_goldmine_maintenance` → HTTP 200 HTML bot/rate interstitial (not JSON); `ca_pair_fingerprint` / `ca_spike_scanner` passed. Credential-drift warnings for TORONTOEVENT_DB_USER/PASS unchanged (baseline 2026-12-10 → 2026-12-11, pre-existing warning). No rerun at 03:25Z (previous occurrences self-healed on attempt 2).
+
+**Run census 02:52–03:24Z (121 runs): 101 success, 12 in_progress, 0 queued, 6 cancelled, 2 failure** (only failure = Check Streamer above). Cancelled: 5 push-triggered guard runs at 02:54:58Z (merge-burst concurrency supersede: No stale DB passwords, Conflict Marker Check, panel-filename-guard, F821 undefined names, Consistency Guards) + Consistency Guards on PR #2354 branch. `main` moved with bot data commits only between merges; CI Tests **49453795685** on `8cf4f25bfb` still **in_progress** at 03:25Z.
+
+**Sheet delta 0** (gviz `A1:R470`, 461 named rows; DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5). Snapshot re-stamped 03:25Z. Owed unchanged: `sports-clv-closing-capture` row absent; row 440 `value_screener_weekly` stale flagged, not edited.
+
+**Open items:** PRs #2354 (needs Consistency Guards re-run), #2284, #2278. Issues 28; #2352 closed; no new issues this window.
+
+**Next watch:** PR #2354 Consistency Guards re-run → merge · CI Tests 49453795685 conclusion (#2353 merge) · watchdog next run (self-heal?) · goldmine ~04:00Z (#2300) · schema-drift-audit 03:40Z · mysql-stale-picks-resolver ~04:34Z (#2311) · full-suite-timing ~09:41Z (#2345) · h323 2026-12-15 21:30Z (#2346) · overnight-mutations **Sat 2026-12-19 02:55Z** (#2314) · weekly-scorecard 2026-12-21 06:17Z (#2343) · taste-profile-scan Sun 03:42Z · strategy-tribunal Fri 2026-12-18 14:53Z.
+
+**Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated; open PRs #2354/#2284/#2278 — no Phase-2 handoff.
