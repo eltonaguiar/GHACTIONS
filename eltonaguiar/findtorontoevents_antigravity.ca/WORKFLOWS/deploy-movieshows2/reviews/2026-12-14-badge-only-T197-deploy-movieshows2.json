@@ -1,0 +1,19 @@
+{
+  "batch": "T197",
+  "slug": "deploy-movieshows2",
+  "workflow_file": "deploy-movieshows2.yml",
+  "run_id": 45780040964,
+  "event": "workflow_dispatch",
+  "created_at": "2026-11-26T08:03:57Z",
+  "branch": "main",
+  "verdict": "GREEN_VERIFIED",
+  "cited_line": "2026-11-26T08:04:23.1158587Z db-config.php: uploaded 2886 B",
+  "supporting_lines": [
+    "2026-11-26T08:04:23.3601648Z GET  movies.php?action=stats -> HTTP 200",
+    "2026-11-26T08:04:23.9341668Z GET  get-movies.php -> HTTP 200",
+    "2026-11-26T08:04:24.0750119Z OPTIONS movies.php -> HTTP 204",
+    "2026-11-26T08:04:24.1973024Z OPTIONS get-movies.php -> HTTP 204"
+  ],
+  "note": "GREEN_VERIFIED — dispatch-only hotfix (no cron, 2 runs, both 2026-11-26). Run 45780040964: db-config.php uploaded to /findtorontoevents.ca/movieshows2/api (2886 B) over FTP, then the two PHP APIs smoke-tested from the runner: GET movies.php?action=stats -> HTTP 200, GET get-movies.php -> HTTP 200, OPTIONS preflight -> HTTP 204 for both. Scope is a single config file upload; the workflow has not run since 2026-11-26 (dispatch-only, no schedule), so its green badge reflects a one-off Nov 26 hotfix rather than a monitored pipeline.",
+  "issue": null
+}
