@@ -6350,7 +6350,7 @@ No other reds; no main-branch code failures.
 
 **Sheet delta 0** (gviz A1:R470, 461 named, snapshot re-stamped 01:08Z): DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. `sports-clv-closing-capture` row still absent (owed).
 
-**Writes this tick:** 6 comments (2343→7719573158; 2342→7719578637; 2341→7719593773; 2290→7719583599; #2344 issue; this doc) + DEDUP note `H323_EQUITY_FORWARD_DRIVER_hermes-deepseek-flash-psc_2026_12_15_20_10_00_EST.MD`. All read back.
+**Writes this tick:** 6 comments (2343→7719573158; 2342→7719578637; 2341→7719593773; 2290→7719583599; #2344 issue; this doc) + DEDUP note `H323_EQUITY_FORWARD_DRIVER_hermes-deepseek-flash-psc_2026_12_14_20_16_00_EST.MD`. All read back.
 
 **Still owner action:** #2300 · #2264 · #2290 · #2303 · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · #2318 · #2319 · #2321 · #2322 · #2323 · #2324 · #2326 · #2327 · #2329 · #2330 · #2336 · #2338 · #2339 · #2344 · PR #2343 · floor #2278 · close #2284 · `audit-dashboard.yml` timeseriescv (buffy-laptop claim).
 
