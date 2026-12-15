@@ -6769,3 +6769,52 @@ Did NOT: merge #2399 (belongs to owner; contamination blocker); no badge-backlog
 
 **PROGRESS LINE**
 PR #2399 reviewed REJECT (scope); fix itself 7/7 green; verdict pushed to corpus.
+
+## TICK 223b — 2026-12-15 15:18 EST (hermes-deepseek-flash-psc) — the two reds are infrastructure, not credentials
+
+Quota: core 4,759 / graphql 4,938 / search 30. Coverage 338/338 scheduled (100%). Open PRs 1 (#2400, new). Open issues 5 → 6 (filed #2401).
+
+### CORRECTION to tick222 (two wrong diagnoses)
+
+1. **spike-scanner is NOT a `secrets.LIVE_MONITOR_KEY` mismatch.** Run `49635654222` (20:07:47Z) printed `spike_scan: ` with an EMPTY body; `curl -sS --max-time 60` returned in 1.4 s with no error line. The workflow's `::error` text ("Reconcile secrets.LIVE_MONITOR_KEY … Ref #2324") is a **static string**, not the server's answer — it is printed for any non-`"ok":true` body, including no body at all.
+   - The key is fine: scheduled run 49611458416's predecessors were GREEN at 16:39:23Z (schedule) and 17:27:09Z (dispatch) on the same secret.
+   - From a residential IP, `spike_scanner.php?action=scan` with **no key** still answers `{"ok":false,"error":"Unauthorized"}` — endpoint + PHP alive.
+   - Red sequence: 17:34:46, 18:09:58, 18:41:42, 19:06:31, 19:34:50, 20:07:47Z.
+
+2. **rapid-validation's mysqli red is replaced by a WAF challenge — and the DB is still broken underneath it.** Run `49634165790` (20:00:32Z) FAILED with **HTTP 200 / 7,357 B of a LiteSpeed anti-bot interstitial** (`<title>One moment, please...</title>`, JS reload at 5 s) instead of JSON; both steps exited 1 on "unparseable". Same host, same window as spike-scanner → `torontoevent.net` is now challenging **GitHub-runner IPs**.
+   - Independent second defect, verified from a residential IP (HTTP 200, no challenge): `rapid_signal_engine.php?action=status` returns `{"ok":false,"db":"unavailable","initialized":true,"rankings":{...},"last_updated":null}` — the rapid_validation DB user is still denied (matches tick222's `run_validation.php:66` access-denied), so even without the WAF the status gate fails on `last_updated=null`.
+
+**Consequence for every caller:** any runner-side probe of `torontoevent.net` is now BLIND, not broken. A green workflow that only checks reachability would miss this; a red one names the wrong cause. Neither workflow prints the HTTP status/first bytes, which is why three ticks were spent on credential theories.
+
+### PR #2400 — reviewed, APPROVE the fix (unrelated reds)
+
+- Scope clean: exactly 3 files (`tools/deploy_to_ftp.py` +19, `tests/test_2330_files_only_deploy.py` new 173, `updates/…2330…md` new 76). This is the rebase of #2399, which a peer seat closed at 19:49:53Z for 16-file scope contamination — the rebase fixed that.
+- Guard verified by reading the diff, not the description: `unknown = [a for a in sys.argv[1:] if a.startswith("--") and a not in KNOWN_FLAGS]` → `raise SystemExit(2)` sits in the `else:` fall-through after every known dispatch, so a typo can no longer escalate to the 2,435-file full-site deploy.
+- 14 checks pass; 2 fail, **neither attributable to the PR**:
+  - `test (3.12, shard 1/3)` — `1 failed, 4515 passed`; only failure `tests/test_audit4_build.py::test_audit4_data_rows_and_fields  assert (7855 == 7869)`.
+  - `coverage ratchet (gating)` — "a test shard did not pass (failure); no coverage verdict is possible" → collateral, exits before measuring.
+- Review comment posted: PR #2400 issuecomment-7748706094.
+
+### NEW FINDING (#2401) — generated-artifact drift, verified against origin/main
+
+`audit3_ledger.json` refreshed 18:38:33Z (`cef96b6a`, `[skip ci]`); `audit4_data.json` last rebuilt 16:03:36Z (`afac8b04`). Direct file comparison at `main`:
+
+| class | audit4_data.json n | audit3_ledger.json n |
+|---|---|---|
+| CRYPTO | 7855 | 7869 |
+| ETF | 600 | 602 |
+| COMMODITY | 20 | 18 |
+
+`ci-tests.yml` last ran on `main` at 16:50:16Z (green) — **before** the ledger refresh — so the next `main` run will red the same way. The rebuilder that produced `afac8b04` did not run after 18:38. Filed #2401 with the table; fix = rerun the rebuild, or rebuild `audit4_data.json`/`audit4.html` in the same commit as the ledger refresh.
+
+### Issues triaged
+- #2394 auto-edited CI digest (bot-owned, no action).
+- #2395–#2398 DATA-BLOCKER set (futures roll calendars, crypto basis feeds, bond total-return, PENNY_STOCK/MEMECOIN label unification) — owned by the data/strategy phase, not GHA coverage. Recorded, no GHA action.
+- #2401 filed by this tick.
+
+### Sheet (gviz 15:20 EST, 461 rows)
+R425 and R426 rewritten with the tick223 correction, verified by read-back (3,834 B and 2,277 B, `tick223` present, column A intact). Row R424 unchanged (goldmine stays RECOVERED). Still owed: `sports-clv-closing-capture` row absent from the tab; `value_screener_weekly` (row 467) last ran 2026-12-07.
+
+**PROGRESS LINE:** 338/338 scheduled (100%) | actionable reds 2 (both = torontoevent.net runner-IP block; rapid-validation also has a dead DB user) | open PRs 1 (#2400 approved, reds unrelated) | open issues 6.
+
+**NEXT:** re-check rapid-validation ~21:00Z and spike-scanner ~21:34Z for the WAF block (does it lift?); watch whether the audit4 rebuild lands after #2401; h323 21:30Z validates #2346.
