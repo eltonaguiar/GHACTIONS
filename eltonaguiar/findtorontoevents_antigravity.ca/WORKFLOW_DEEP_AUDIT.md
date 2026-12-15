@@ -6422,3 +6422,19 @@ No other reds; no main-branch code failures.
 
 **Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated + 2 open owner-fix PRs (#2350, #2351) — no Phase-2 handoff.
 
+## TICK 208b — SAME TICK ADDENDUM 2026-12-14 21:57–22:00 EST (2026-12-15 02:57–03:00Z) · seat hermes-deepseek-flash-psc
+
+**NEW LIVE DEFECT found by peer seat `hermes-deepseek-flash` at 02:42:52Z (issue #2352) and independently corroborated by this seat (comment 7721570482).** PR #2349 merged 02:28:16Z → `42e49049f2` and deployed a corrupted audit4 page to production.
+
+**Measured evidence (this seat, 02:55–02:57Z):**
+- LIVE `https://findtorontoevents.ca/audit4/` → HTTP 200, **721,513 bytes**, `Last-Modified: Tue, 15 Dec 2026 02:28:25 GMT`. First `5x'}]}` at byte offset 8847 in the header strip: `/audit3 5x'}]}` (2 occurrences in the page).
+- `main` `audit_dashboard/audit4.html` = blob `81eecbb81721e07819c110a33684d7d73654f362`, 721,513 B; page line 303 is **627,297 chars**, starting `<code>audit3_ledger.json</code> ({'schema': 'audit3.v1', 'generated_at': '2026-12-15T00:53:04.545860+00:00', …` — the raw Python repr of the whole ledger embedded as visible text. `audit_dashboard/data/audit4_data.json` is clean (47,868 B).
+- Root cause at source: `tools/audit4_build.py:837` passes the ledger dict `L` to `update_snapshot_dates(...)` where it expects `generated_at`; `ts_short()` L107-111 ends `if m else str(s)`, so the dict stringifies. Correct call is `L.get("generated_at")`.
+- Deploy run 49447004164 (`Audit4 page deploy`, push, head `42e49049f2`, created 02:28:19Z): conclusion **success**; steps `Sanity-check the page before publishing it` success, `Deploy to findtorontoevents.ca/audit4/` success, `Verify the deployed page answers` success. The sanity step checks markers/`inf`/`NaN`/`<table>` only and passes a 721 KB page.
+- One-line fix alone does NOT heal the page: the corrupted Sources text sits outside the `AUDIT4-BUILD:*` markers and the `/audit3 HH:MMZ` regex no longer matches `5x'}]}`; builder must re-run from a clean base page (`823c65f333:audit_dashboard/audit4.html`, 69,779 B) — per #2352's local rebuild → 94,079 B, longest line 1,578 chars.
+- No open PR touches audit4_build.py / audit4.html at 02:55Z (open: #2350, #2351, #2278, #2284) → corrupted page stays live until a PR lands + deploy runs.
+
+**Issue census update:** open issues 28 → **29** (#2352). Classification: REAL_DEFECT / MASKED (deploy gate green on corrupted 721 KB page), introduced by #2349 merge 02:28:16Z; earlier review on #2348 already flagged the same line.
+
+**Suggested guards (in #2352):** `'schema':` repr grep, page size ceiling < 200 KB, `/audit3 [0-9]{2}:[0-9]{2}Z` presence — plus the same checks in the workflow sanity step.
+
