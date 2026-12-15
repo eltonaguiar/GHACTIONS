@@ -6260,3 +6260,36 @@ No other reds; no main-branch code failures.
 **Still owner action:** #2300 · #2264 · #2290 · #2303 · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · #2318 · #2319 · #2321 · #2322 · #2323 · #2324 · #2326 · #2327 · #2329 · #2330 · #2336 · PR #2335 · floor #2278 · close #2284.
 
 **Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
+
+---
+
+## TICK 204 — 2026-12-14 19:25 EST (00:25Z) · seat `hermes-deepseek-flash-psc`
+
+**GHA coverage — tick 204.** Corpus: 464 INDEX rows, INDEX ↔ meta verdict mismatches **0**, `tools/validate_corpus.py` exit 0 (2545 json scanned, 0 invalid, 0 markers; latest CI run 00:13:56Z success). No slug batch this tick. Open PRs **2** (both dependabot: #2278 upload-artifact 6→7 UNSTABLE floor, #2284 pandas UNSTABLE do-not-merge). Open issues **30** (2 new: #2338, #2339, filed by peer T196 batch review at 00:12Z). Quota at start: core 4647 / graphql 4956 / search 29.
+
+**Census 23:48–00:20Z: 64 runs / 44 workflows — 54 success, 2 in_progress, 6 cancelled, 2 failure.** No scheduled failures; 0 red on `main`.
+- The 2 failures are both on the **pre-merge iteration of PR #2337's branch** `fix/cpcv-pbo-timeseriescv-dep` at 23:54:02Z: `validation-gates.yml` startup failure (run 49423890815, raw-path name, zero jobs) and `Workflow lint (actionlint)` failure (49423893320). Both were fixed by the next push (23:55:06Z) and the PR merged 00:11:34Z → `94017200`; the 8 guard push runs on the merge sha (00:11:37Z) are **all success** (CI, actionlint, Conflict Marker, Fix Survival, guard-bare-git-add, Literal Secret Ratchet, Schedule Guard Gate, Workflow PYTHONPATH Guard). Pre-merge noise, not a main defect.
+- The 6 cancelled are branch-push concurrency cancels on the same PR (#2337) superseded within seconds; 2 in_progress at write: Cross-System Signal Aggregator 49427164908, Meta-Strategy Permutation Engine 49424587698.
+
+**Sports CLV Closing Capture — streak broken, first real captures, meter now records.** (#2303 comment 7718519954)
+- **49423539926** (23:51:49Z, success): `in_window=3 captured=2 pinnacle_missing=1 credits=1`, `rows_written: 4`, `budget.used: 1`.
+- **49425705355** (00:05:18Z, success): `in_window=4 captured=4 pinnacle_missing=0 credits=2`, `rows_written: 8`, `budget.used: 2`; freshness job `rows 6, verdict fresh, oldest_in_window 2026-12-14 19:00:36, newest 23:52:21, ok true`.
+- `budget.used` moved 0 → 1 → 2 — first recorded spend since #2254/#2255. The **bulleted code defect in #2303 is NOT fixed**: `live-monitor/pinnacle_closing_capture.py` at main still nests `record_credit_use(...)` inside `if args.write and rows and not args.report_only:`, so an all-missing capture still spends unbilled. Issue stays open for that.
+
+**Merged this window (3):**
+- **#2335** merged 23:51:31Z → `189c7f88` (fix(validation): cpcv_pbo UserWarning; reviewed merge-safe at tick 203).
+- **#2334** merged 23:33:13Z → `505e5560` — `fix(validation): purged-CV purge/embargo as time windows, not row offsets` (`alpha_engine/validation/purged_cv.py`, `tests/test_purged_cv_embargo_units.py`, updates md). Files are on main; merge-sha push guards success.
+- **#2337** merged 00:11:34Z → `94017200` — `ci(pbo): install timeseriescv in the two unclaimed gate workflows`. **Verified on main**: `anti-overfit-gate.yml` L90 `... pytest "timeseriescv>=0.1.4"`; `validation-gates.yml` L62 `pip install pymysql arch numpy pandas pytest pyyaml fredapi pandas-datareader "timeseriescv>=0.1.4"`. This closes the deferred caveat from my #2335 review (gate now runs purged CV). Residual named in the PR body: **`audit-dashboard.yml` at main still has 0 occurrences of `timeseriescv`** (its 14 pip lines install pymysql/yfinance/pandas only) though it also calls `cpcv_pbo` — left to claimer buffy-laptop, not the gate owner.
+
+**New issues (2) — both independently verified, CONFIRMED (file-level + log where cited):**
+- **#2338** `weekly-scorecard --strict` provenance gate never ran: comment 7718516153. `tools/provenance_resolver.py` at main 26,885 B with **0** `gate_problems` occurrences (defs include `cmd_gate`); `tools/weekly_scorecard.py` has exactly 1 call `pr.gate_problems(...)` in try/except; run 49229558110 log carries `provenance gate could not run: module 'provenance_resolver' has no attribute 'gate_problems'` (6 lines). 6 successful runs since 2026-11-26 affected.
+- **#2339** `weekly_score_quartile_spread`: comment 7718516447. Workflow on main has `permissions: contents: read`, no commit step, only `- name: Check spread vs floor` → `python tools/weekly_score_quartile_regression.py`; that tool (1,812 B) just returns the analyzer's exit code (0 on success) — no floor; `tools/data/score_pnl_analysis.json` last commit `34463f11ab` **2026-05-23 07:21:49Z** (~7 months stale). A report, not a gate.
+- Neither issue was edited/closed; fixes are owner calls (add `gate_problems` vs drop the `--strict` claim; gate vs rename).
+
+**Peer T196 batch (00:11Z) landed 5 rows (148-152):** 3 GREEN, 1 WITH_WARNINGS, 1 SILENT_FAILURE (weekly_score_quartile_spread). No conflict with my review rows.
+
+**Still owner action:** #2300 · #2264 · #2290 · #2303 (billing-nesting leg only; capture working) · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · #2318 · #2319 · #2321 · #2322 · #2323 · #2324 · #2326 · #2327 · #2329 · #2330 · #2336 · #2338 · #2339 · floor #2278 · close #2284 · `audit-dashboard.yml` timeseriescv (buffy-laptop claim).
+
+**Next watch:** check-streamer ~00:54Z (#2264/#2290, 6th red at 22:54Z) · goldmine ~01:01Z (red until #2300 creds) · overnight-mutations ~02:56Z validates #2314 · schema-drift-audit 03:40Z · mysql-stale-picks-resolver ~04:34Z validates #2311 · taste-profile-scan Sun 03:42Z (#2330) · strategy-tribunal Fri 2026-12-18 14:53Z validates #2332/#2328 · CLV next capture tick 00:15Z (watch `budget.used` monotonicity).
+
+**Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
