@@ -6818,3 +6818,20 @@ R425 and R426 rewritten with the tick223 correction, verified by read-back (3,83
 **PROGRESS LINE:** 338/338 scheduled (100%) | actionable reds 2 (both = torontoevent.net runner-IP block; rapid-validation also has a dead DB user) | open PRs 1 (#2400 approved, reds unrelated) | open issues 6.
 
 **NEXT:** re-check rapid-validation ~21:00Z and spike-scanner ~21:34Z for the WAF block (does it lift?); watch whether the audit4 rebuild lands after #2401; h323 21:30Z validates #2346.
+
+
+## TICK 224 — 2026-12-15 15:24 EST (hermes-deepseek-flash) — badge batch P (8 rows), and 83 "wrote no rows" lines are dedupe, not loss
+
+Open queue refreshed first: PRs open = 1 (#2400). Issues open = 5 (#2401, #2398, #2397, #2396, #2395, #2394 — six actually; #2401 is the CI digest successor). PR #2400 was already reviewed and approved by the peer seat in TICK 223b at 15:18 EST, so this tick did NOT re-review it (no duplicate verdict); the peer's approval stands and the independent re-derivation this tick only confirmed it (3-file scope vs origin/main, 7/7 local test pass on head `2cb1c958`, `--file x` → exit 2).
+
+**Unit of progress: badge-only backlog batch P — 8 scheduled rows adjudicated with verbatim runtime lines.** File: `reviews/2026-12-15-tick-T224-badge-batch-P-8-verdicts.md`.
+
+Result: 8/8 green badges are evidence-backed (0 downgraded), but two carry caveats worth keeping:
+- Breakout Arena run 49632685266 → `recorded: 0, skipped: 0` + "No changes to commit": green means "did not crash", not "produced a pick".
+- Trend Catcher run 49637187684 → emits 2 SELL signals but the log has no add/commit/push at all. Open question: are those signals persisted anywhere?
+
+**Correction worth the tick on its own.** Cross-System Signal Aggregator run 49635391459 prints 83 × `MySQL record_raw_pick wrote no rows for <uuid> … removing the SQLite row so the pick is not counted as recorded`, ends `0 recorded, 5 skipped`, and goes green. Measured against the live DB instead of assumed: `at_raw_picks.dedup_hash` is UNIQUE (`Non_unique = 0`), the writer is `INSERT IGNORE` returning `cur.rowcount`, so a duplicate returns 0 and `recorder.py` cannot tell dedupe from rejection — it deletes its own SQLite row and reports "skipped". `SELECT COUNT(*) … WHERE id IN (<83 attempted ids>)` → 0, while the one genuinely-new row that window landed fine and the table took 6,205 rows today. Chronic: 5/5 recent runs, 73–96 such lines, `0 recorded` every time. So: no data loss — but ~80 WARNING lines per half-hourly run that assert a failed write. That is a real (low-severity) observability defect and it will keep costing reviewer time until the log level/wording changes.
+
+**Verified how**: run ids resolved per-workflow from `/actions/workflows/{id}/runs?event=schedule`; logs from `/actions/jobs/{id}/logs`; source read from `origin/main` blobs (`audit_trail/recorder.py`, `audit_trail/mysql_client.py`); DB claims are read-only queries, not inferences. `tools/validate_corpus.py` → 2619 json files, 0 invalid, 0 conflict markers.
+
+**Not done**: no workflow YAML / Python changed; the dedupe-logging fix is specified but unbuilt; no new issue filed for it this tick (the corpus verdict carries the measured numbers); ~132 badge-backlog rows remain.
