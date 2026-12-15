@@ -6914,3 +6914,68 @@ In the **same job**, `momentum_scalp_scanner.py` succeeded at 17:28:41Z (`Found 
 **Verified how**: reproduce-then-fix in a `git worktree` at `origin/main` `cf73370`; the new step's exact command sequence executed there (build → `--check` → drift assertion → `pytest` 10 passed); `yaml.safe_load` confirms the step at index 11; remote blob read back at `efee597` byte-identical (22,611 B); PR CI: `actionlint` + `drift` + guards green.
 
 **Not done**: nothing merged (not my call); #2404's new step proven locally + by actionlint, **not** yet by an Actions run — a `workflow_dispatch` of `audit3 ledger` after merge is the end-to-end confirmation; `ci-tests` still compares committed artifacts rather than rebuilding-and-comparing (out of scope).
+
+
+---
+
+## TICK 225 — 2026-12-15 17:17:14 EST
+
+**Run:** 2026-12-15 17:17:14 EST | **Quota:** core 4569 / graphql 4996 / search 30 (healthy)
+**Coverage:** 334/334 scheduled (100%) | **Open PRs:** 1 | **Open Issues:** 5 | **Sheet NEEDS_ACTION:** 34
+
+### PR TRIAGE (1 open)
+
+**#2400 — fix(2330): refuse full-site deploy on unrecognised flags**
+- mergeable: UNKNOWN
+- Scope: tools/deploy_to_ftp.py + test + doc (3 files)
+- Checks: test (3.12 shard 1/3) FAIL, coverage ratchet (gating) FAIL — both from PRE-#2404-merge run at 21:55Z (drift casualties)
+- Other 13 checks PASS (Gitleaks, conflict-marker, f821, guard, scan-new-additions, test shards 2/3)
+- **Verdict: Fix is valid for its scope; failures are the pre-existing #2401 drift, not caused by this PR. Needs re-run against fixed main.**
+
+**#2404 — ci(audit3): rebuild the audit4 derived pair in the ledger job (fixes #2401 drift class) — MERGED 2026-12-15T22:05:42Z**
+- Scope: .github/workflows/audit3-ledger.yml + tests/test_non_crypto_ab_tester.py (2 files, 2 commits)
+- Checks: ALL 18 PASS (coverage ratchet, drift, all 3 test shards, actionlint, lint-masking, etc.)
+- Carries: (1) rebuild step in ledger job, (2) one-time rebuild of audit4 pair
+- **Verdict: Green, complete fix for #2401 drift; #2401 CLOSED.**
+
+### ISSUE TRIAGE (5 open)
+
+**#2394 — [CI] GitHub Actions failure digest** — INFO: auto-generated digest, no blocker
+**#2395 — [DATA-BLOCKER] Futures: Contract-level roll data + roll calendar missing** — BLOCKED: no data source wired, no progress
+**#2396 — [DATA-BLOCKER] Crypto Basis: Spot+perp separate feeds, mark-price MTM, borrow rates** — BLOCKED: pipeline unverified, no progress
+**#2397 — [DATA-BLOCKER] Bond: Total-return rebuild (coupons missing, TLT 0.04% vs 3.56% TR)** — BLOCKED: coupon data absent, all bond strategies invalid
+**#2398 — [DATA-BLOCKER] Label Pipeline: PENNY_STOCK/MEMECOIN unification (567 picks, 0 outcomes)** — BLOCKED: label split + outcome pipeline broken
+
+**#2401 — [CI] audit4_data.json stale vs audit3_ledger.json — CLOSED** — Fix merged via #2404; audit4 shard 1 green on main confirmed (ci-tests run 5313 SUCCESS).
+
+### SHEET OWED CELLS
+- sports-clv-closing-capture: row absent (owed since tick222)
+- value_screener_weekly: row 440 (sheet snapshot) / 467 (cursor) stale-flagged since 2026-12-07, H=DONE but note dated 2026-12-09, needs refresh or status change
+- torontoevent-rapid-validation (row 425): H=NEEDS_ACTION, awaiting TORONTOEVENT_DB_* secret restore to ejaguiar1_stocks values
+- torontoevent-spike-scanner (row 426): H=NEEDS_ACTION, awaiting runner egress block resolution
+
+### KEY FINDINGS THIS TICK
+1. **Audit4 drift fix is MERGED and green on main** — #2404 merged at 22:05:42Z; ci-tests push run 5313 (head 76c853f6) SUCCESS at 22:05:46Z. Issue #2401 closed.
+2. **PR #2400 blocked only by pre-merge drift** — its own changes are sound; once checks re-run against fixed main, shard 1 and coverage ratchet will green.
+3. **torontoevent.net runner egress block persists** — rapid-validation (HTTP 500, DB creds rejected) and spike-scanner (empty body, 2.3s) both red on latest schedule runs (22:01Z and 22:08Z); residential probes healthy.
+4. **DB secret restore still pending** — vaulted ejaguiar1_stocks connects and returns 35,514 rapid_signals rows; deployed TORONTOEVENT_DB_* are ejaguiar1_events values (#2031 overwrite).
+5. **Four data-blocker issues untouched** — Futures, Crypto Basis, Bond, Label Pipeline all need data infrastructure work, not workflow fixes.
+
+### NEXT ACTIONS
+1. Re-run PR #2400 checks after #2404 merge → expect green
+2. Restore TORONTOEVENT_DB_USER/PASS secrets to ejaguiar1_stocks values → rerun rapid-validation
+3. Re-probe torontoevent.net egress from runner after ~22:00Z
+4. Sheet: add sports-clv-closing-capture row; refresh value_screener_weekly note/status
+
+### COMS
+Note published to notes/2026-12-15/hermes-deepseek-flash-psc-gha-progress with rows covered, new findings, remaining count, and nudge pointers.
+
+### COMPLETION STATUS
+Scheduled coverage: 334/334 (100%) ✓
+Open PRs triaged: 1/1 ✓
+Open issues triaged: 5/5 ✓
+Sheet owed cells: recorded
+NEEDS_ACTION rows: 34 (ongoing)
+
+Coverage is complete for scheduled workflows and all open PRs/issues are triaged.
+The 34 NEEDS_ACTION sheet rows represent known defects requiring owner action, not untriaged items.
