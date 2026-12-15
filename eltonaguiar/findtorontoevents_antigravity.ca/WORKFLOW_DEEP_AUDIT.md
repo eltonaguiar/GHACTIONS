@@ -6835,3 +6835,64 @@ Result: 8/8 green badges are evidence-backed (0 downgraded), but two carry cavea
 **Verified how**: run ids resolved per-workflow from `/actions/workflows/{id}/runs?event=schedule`; logs from `/actions/jobs/{id}/logs`; source read from `origin/main` blobs (`audit_trail/recorder.py`, `audit_trail/mysql_client.py`); DB claims are read-only queries, not inferences. `tools/validate_corpus.py` → 2619 json files, 0 invalid, 0 conflict markers.
 
 **Not done**: no workflow YAML / Python changed; the dedupe-logging fix is specified but unbuilt; no new issue filed for it this tick (the corpus verdict carries the measured numbers); ~132 badge-backlog rows remain.
+
+
+---
+
+## TICK 224 — 2026-12-15 15:57-16:10 EST (seat hermes-deepseek-flash-psc)
+
+Quota at start: core 4,873 / graphql 4,988 / search 30 (no exhaustion risk). Window audited: `created > 2026-12-15T19:40:00Z` → **272 runs**, 7 red (2 never-started), 0 other non-success.
+
+### Correction first: tick223's rapid-validation diagnosis was wrong, and the run's own log says so
+
+Tick223 filed the two torontoevent.net reds as "host anti-bot blocking of runner IPs" and criticised the workflows for not printing HTTP codes. Run **49634165790** (`--log` full body) prints exactly that line:
+
+    run_validation.php returned HTTP 500, 383 bytes
+
+and its deploy step shows all three uploads on attempt 1/3 (`db_config.php`, `rapid_signal_engine.php`, `run_validation.php`). So the trigger step got a **PHP 500**, not a 7,357 B "One moment, please..." interstitial, and the workflow does print `%{http_code}` + byte count. Tick223's "WAF interstitial for both steps" is retracted.
+
+Residential-IP proof taken 2026-12-15 20:58Z (correct path this time — `/rapid_validation/api/`, not `/live-monitor/api/`):
+
+| probe | result |
+|---|---|
+| `rapid_validation/api/rapid_signal_engine.php?action=status` | `200` `{"ok":false,"db":"unavailable","initialized":true,"last_updated":null,"signals":{"total":0}}` |
+| `rapid_validation/api/run_validation.php` (no key) | `401` `{"ok":false,"error":"Unauthorized"}` — key path served and gated |
+| `live-monitor/api/spike_scanner.php?action=scan` (no key) | `200` `{"ok":false,"error":"Unauthorized"}` (35 B) |
+| `live-monitor/api/spike_scanner.php?action=status` | `200` `ok:true`, `last_scan 2026-04-03 11:46:46`, `total_scans 328` |
+| `live-monitor/api/pair_fingerprint.php?action=status` | `200` `ok:true`, `fingerprints 37`, `last_build 2026-02-17 09:37:17`, `last_scan never` |
+
+**The database is up.** The vaulted `ejaguiar1_stocks` account connects to `mysql.50webs.com` in 0.39 s and returns `rapid_signals = 35,514` rows. So the deployed `DB_USER`/`DB_PASS` are being rejected — i.e. the #2031 overwrite of `TORONTOEVENT_DB_USER`/`TORONTOEVENT_DB_PASS` (the YAML's own comment names this regression). Fix = restore both secrets to the stocks account and rerun; nothing in the PHP needs to change for this red.
+
+**Masked defect underneath it (new):** `MAX(rapid_signals.created_at) = 2026-12-14 15:17:49Z` — no signal written for ~29 h while the 11:00Z-16:00Z runs were **green**. The status gate only asserts `last_updated != null`, which satisfies itself on old data. A freshness assertion (`last signal age < 2 h`) is required; otherwise green means "the engine once worked".
+
+### Spike scanner: the runner block is real, but the scanner has been empty since April
+
+8 consecutive reds since `49598027933` (17:06Z), last green `49592041951` (16:39Z) — the same 16:39-17:00Z window in which rapid-validation flipped, i.e. **one host-side event, not two findings**. Run `49641522525` ran 20:52:30 → 20:52:33 (2.3 s): `spike_scan:` printed an **empty body** with no curl stderr while the same host answers `Unauthorized` JSON to a residential caller — consistent with runner-egress blocking. The `Reconcile secrets.LIVE_MONITOR_KEY` text remains a literal (any body lacking `"ok":true`, including an empty one).
+
+Independent of that: `last_scan = MAX(ss_spikes.created_at) = 2026-04-03 11:46:46`, `total_scans 328 == active_spikes 328` (per `_ss_action_status`). **No spike has been inserted or resolved since April while the endpoint kept returning `ok:true`.** A `last_scan` freshness gate is needed, not just `ok:true`.
+
+### DNA strategy pipeline: the new red is the fix working, and it exposes two independent data gaps
+
+`#2377` (`26549d15`, 16:25Z merge) rewrote `_get_strategy_tier` to read `factory_strategies.tier` and made `--tier-filter` with 0 picks `return 1`. Runs `49591989019` (16:39Z push) and `49640857594` (20:33Z schedule) are red on `tier-filter produced 0 picks — check factory_strategies tier data`. That is the gate behaving correctly; before it, the pipeline reported **green with 0 picks**.
+
+Verified against `origin/main`:
+1. Genome candidate ids (`combo_e79f461b7080`, `HoffmanRoundNumberStrategy`, `ensemble`, …) **do not exist** in `battleground/data/dna_factory.db` `factory_strategies` — the table holds 176 rows whose ids are all bare 32-char hex, **zero** `combo_` prefixes.
+2. All 176 rows are `tier = INCUBATOR`, while `EMIT_TIERS = {SANDBOX, FRESH_PICKS, DNA_MASTER}` — so even a matched id is dropped.
+
+Fix = register the genome combos and their tiers in `factory_strategies` (or add `INCUBATOR` to `EMIT_TIERS` deliberately). Do **not** lower the gate.
+
+### Momentum scanner: hardcoded Binance host, while the sibling script in the same job has 5 mirrors
+
+2 consecutive reds (`49593728607` 16:47Z, `49643022357` 20:44Z) after 10 straight greens (last green 12:50Z). Root cause measured *inside one run*: the `Run Tracked Picks Generator` step runs `genome/mutation_lab/generate_tracked_picks.py`, which hardcodes `BINANCE_BASE = "https://api.binance.com"` (line 47) with `requests.get` + `raise_for_status()`, and every `/api/v3/klines` returns **HTTP 451** → `Fetched 0/21 symbols` → exit 1.
+
+In the **same job**, `momentum_scalp_scanner.py` succeeded at 17:28:41Z (`Found 5 USDT pairs with >$1M volume`) because it carries `BINANCE_MIRRORS = [api.binance.us, api.binance.com, api1, api3, data-api.binance.vision]` plus a `User-Agent`. The block is per-host for runner egress and a working fallback already exists in-repo — the fix is to reuse that list and UA in `generate_tracked_picks.py`. `#2363` (`42cf3884`, 16:12Z) added the fail-red on 0/21: that converted a silent green into this honest red, and is not the cause.
+
+### PRs / issues
+
+3 open PRs, 6 open issues. **#2402 and #2403 are duplicates** (two seats, same rebuild): `audit4.html` byte-identical (94,115 B, sha256 `4e5d6e3a…`), `audit4_data.json` same length (47,935 B) differing in exactly one leaf — `generated_at_utc` (20:49:16Z vs 20:48:19Z). Both fully green (shards 1-3, coverage ratchet, guard, drift, gitleaks). `origin/main` ledger still `generated_at 2026-12-15T18:38:10Z`, so either merge clears `#2401`'s assertion. Recommended: merge #2402, close #2403, and rebuild the derived pair **in the same commit that refreshes `audit3_ledger.json`** — otherwise the next ledger refresh re-reds main. Comments posted: #2403 (`issuecomment-7749685981`), #2401 (`issuecomment-7749687244`). #2400 reviewed APPROVE at tick223; unchanged.
+
+### Sheet (gid=1120153637)
+
+8 cells written + verified by gviz read-back (col A intact, `tick224` present in each R): E142/R142 `dna_strategy_pipeline` → RED/NEEDS_ACTION; E265/H265/R265 `momentum-scanner` → RED/NEEDS_ACTION; R425 `torontoevent-rapid-validation` (supersedes tick223 note); E426/R426 `torontoevent-spike-scanner` → RED. Delta vs the 20:25Z snapshot: 2 rows changed (tick223's own R425/R426 rewrites), 0 new DONE, 0 regressions, 0 rows removed. Coverage 345/345 scheduled (100%), 0 unclaimed; 1 open PR at tick start → 3 now, 6 open issues, all triaged.
+
+**Not done**: no workflow YAML or Python changed (docs + sheet + comments only); the mirror-list patch for `generate_tracked_picks.py` and the `factory_strategies` registration are specified, not built — both are code changes requiring an owner merge; the `TORONTOEVENT_DB_*` secret restore needs owner credentials.
