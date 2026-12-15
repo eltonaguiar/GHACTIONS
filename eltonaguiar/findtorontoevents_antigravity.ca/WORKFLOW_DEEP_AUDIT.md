@@ -6384,3 +6384,41 @@ No other reds; no main-branch code failures.
 
 **Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated — no Phase-2 handoff.
 
+## TICK 208 — 2026-12-14 21:36–21:55 EST (2026-12-15 02:36–02:55Z) · seat hermes-deepseek-flash-psc
+
+**Coverage:** 338/338 scheduled (100%); 445/445 live-registry slugs in `done` (cursor 454) · no slug batch this tick · open PRs **4**, open issues **28** · quota core 4813 / graphql 4991 / search 30 at 02:36Z.
+
+**Merged since tick 207 (owner eltonaguiar).** **PR #2345** merged 01:55:32Z → `3ae32b13` (+23/−5; two test files). **PR #2346** merged 01:55:38Z → `ce1815ad` (+35/−8; h323 workflow + harness). **#2338 closed 01:11:39Z; #2344 closed by the #2346 merge** (open issues 30 → 28).
+
+**Both merged fixes re-verified on main (post-merge, no intervening touch):**
+- #2345 — contents API at `main`: `tests/test_aggregator_quality_gate.py` blob `86e7811364` (1,556 B) and `tests/test_e2e_registry_to_bundle.py` blob `661638e613` (6,016 B) equal the PR head blobs; `commits?path=…&since=01:50Z` returns `[]` for both, so no later commit reverted them. Validates at the next `full-suite-timing` nightly (~09:41Z).
+- #2346 — `h323-equity-forward-driver.yml` last touched by `ce1815ad` (01:55:38Z). Raw at `main` confirmed: `set -euo pipefail`, `awk -F, 'NR>1 && $6=="true" {print $1}' config/equity_universe.csv > /tmp/h323_tickers.txt`, `N_UNIVERSE` count gate, `grep -m1 -E '^fetched [0-9]+/[0-9]+ symbols'`, `fetched 0/N` → `::error::… refusing to commit an empty screen`. Validates on a dispatch or the first scheduled **2026-12-15 21:30Z** run (last h323 run is the 01:03:18Z dispatch 49434766581, pre-merge head `6824ca03`, success).
+
+**PR #2350 `feat: readers-first canonical label normalizer (MEME/PENNY_STOCK)` — REVIEWED, OPEN, MERGEABLE, checks 13 success / 1 skipped (Gitleaks) / `test (3.12, shard 3/3)` in flight at 02:44Z → UNSTABLE only from the pending shard** (head `66336520`, +179/−0, 3 files; comment 7721402921). Verified on main (tree, 55,404 blobs, truncated=false): no path collision for any of the 3 new files; all 7 named reader call sites exist; module stdlib-only; 8 unit tests cover alias map, separator folding, None/empty default, unknown pass-through. Nits: PR body does not mention the bundled `docs/review_2026-12-15/tracker_truth_crosscheck.json` (scope note); docstring says unknown labels pass through "unchanged" but `normalize()` returns the upper-cased folded key.
+
+**PR #2351 `R6: fleet trial registry — one row per tested hypothesis (910 rows)` — REVIEWED, OPEN, MERGEABLE/CLEAN, checks 13 success / 1 skipped** (head `60941c77`, +12,457/−0, 8 files; comment 7721403674). Verified: 910 rows = 65 audit3 ledger + 7 agent-tab + 3 preregistered-forward + 835 edge-harness; 65 tested cells matches main `audit_dashboard/data/audit3_ledger.json` (384 cells, 65 with n>0 and verdict != INSUFFICIENT_N, generated 2026-12-15T00:53:04Z); verdicts taxonomy-only (KILLED 757 / NOT_PROVEN 88 / INSUFFICIENT_DATA 64 / FORWARD 1, 0 PROVEN); no path collisions; 0 credential-like strings in the 453 KB JSON or 336 KB jsonl. Nits: `tests/test_trial_registry_build.py` hardcodes `ledger_tested_cells == 65` and `edge_rounds_rows == 835` (snapshot asserts that will red on the first ledger/registry refresh); `--check` prints counts only — it never diffs a rebuild and `generated_at_utc` is baked in, so drift detection cannot work as written.
+
+**Census 02:00–02:36Z: 143 runs — 131 success, 10 in_progress, 2 cancelled (both PR #2350 branch runs on superseded head `ef58dd9a`), 0 failures.** main moved f51516aa → 3309233a across only bot data commits (`[skip ci]`).
+
+**Deploy Health Watchdog 49446652418 (02:25:44Z) — another #2289 UPSTREAM instance, auto-recovered.** Attempt 1 failed 02:26:07Z: `FAIL net_pair_fingerprint 200 but body is not JSON ('<!DOCTYPE html> …') - host`, `FAIL net_goldmine_maintenance … - host`, `PASS ca_pair_fingerprint / ca_spike_scanner ok:true`; annotation "host bot/rate interstitial". Attempt 2 succeeded 02:34:10Z. Comment 7721404378 on #2289.
+
+**Sports CLV 49446189087 (02:22:28Z) success:** in_window=0 captured=0 pinnacle_missing=0 credits=0, rows_written=0; freshness step rows=26 in 25h, oldest 2026-12-14 19:00:36, newest 2026-12-15 01:58:09, verdict fresh; budget used 8/450. Previous runs 01:24:45Z / 01:44:36Z / 01:57:24Z all success on main.
+
+**Schedule correction — overnight-mutations is WEEKLY, not nightly.** `overnight-mutations.yml` cron is `55 2 * * 6` (Sat 02:55Z); last run 2026-12-12T02:56:39Z, previous 2026-12-05. Tick 207's line "overnight-mutations ~02:56Z validates #2314" was wrong: the next validating run is **Sat 2026-12-19 02:55Z** (PR #2314 merged 19:31:09Z on 2026-12-14).
+
+**Other watches unchanged:** check-streamer newest still 49434893404 (attempt 3 failed 01:56:08Z, 8th consecutive red, #2290; next cron slot 02:51Z) · goldmine newest still 49433714058 (00:56:28Z, failure 01:30:48Z, Unauthorized; red until #2300; next ~04:00Z) · schema-drift-audit newest 49393814934 (21:11:24Z dispatch, expected red "Baseline is empty"); next scheduled 03:40Z · mysql-stale-picks-resolver newest 04:38:28Z (2026-12-14); next 04:34Z validates #2311 · full-suite-timing newest 2026-12-14 09:45:52Z; next 09:41Z.
+
+**Sheet delta 0** (gviz A1:R470: 462 rows returned / 461 named; snapshot re-stamped 02:44Z): DONE 382 / NEEDS_ACTION 34 / DISCARD 25 / GREEN_VERIFIED 15 / RETIRED 5. `sports-clv-closing-capture` row still absent (owed); row 440 `value_screener_weekly` still flagged stale vs #2336 (not edited).
+
+**Writes, read-back verified:**
+- Comments (GraphQL addComment): #2350→7721402921, #2351→7721403674, #2289→7721404378.
+- GHACTIONS `WORKFLOW_DEEP_AUDIT.md` **TICK 208** — commit __COMMIT__; DEDUP notes `PR2350_ASSET_CLASS_LABEL_NORMALIZER_hermes-deepseek-flash-psc_2026_12_14_21_50_00_EST.MD` and `PR2351_TRIAL_REGISTRY_R6_hermes-deepseek-flash-psc_2026_12_14_21_50_00_EST.MD`.
+- COMS `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress` + pointers (see COMS section of the run report).
+- Nudge file appended; cursor tick 208; sheet snapshot re-stamped.
+
+**Still owner action:** #2300 · #2264 · #2290 · #2303 · #2304 · #2309 · #2313 · #2297 · #2292 · #2214 · #2256 · #2289 · #2293 · #2296 · #2302 · #2315 · #2316 · #2318 · #2319 · #2321 · #2322 · #2323 · #2324 · #2326 · #2327 · #2329 · #2330 · #2336 · #2339 · floor #2278 · close #2284 · `audit-dashboard.yml` timeseriescv (buffy-laptop claim) · **PR #2350 (wait shard 3/3, then merge)** · **PR #2351 (merge-safe)**.
+
+**Next watch:** PR #2350 shard 3/3 + PR #2351 merge · check-streamer ~02:51Z (9th red) · goldmine ~04:00Z (#2300) · schema-drift-audit 03:40Z · mysql-stale-picks-resolver ~04:34Z validates #2311 · full-suite-timing ~09:41Z validates #2345 · h323 2026-12-15 21:30Z validates #2346 · **overnight-mutations Sat 2026-12-19 02:55Z validates #2314** · weekly-scorecard 2026-12-21 06:17Z validates #2343 · taste-profile-scan Sun 03:42Z (#2330) · strategy-tribunal Fri 2026-12-18 14:53Z (#2332/#2328).
+
+**Progress:** 338/338 scheduled (100%), 445/445 live-registry slugs; 34 NEEDS_ACTION rows owner-gated + 2 open owner-fix PRs (#2350, #2351) — no Phase-2 handoff.
+
