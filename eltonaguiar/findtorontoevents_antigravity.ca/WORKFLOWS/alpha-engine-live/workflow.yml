@@ -815,7 +815,7 @@ jobs:
       #  Strategy Consensus Matrix: true signal quality at strategy level 
       - name: Strategy Consensus Matrix
         if: steps.mode.outputs.mode == 'full-cycle' || steps.mode.outputs.mode == 'validate-only'
-        run: python alpha_engine/strategy_consensus_matrix.py || echo "Strategy consensus matrix failed (non-fatal)"
+        run: python alpha_engine/strategy_consensus_matrix.py
 
       #  Strong Signals: 5-filter institutional quality gate 
       - name: Strong Signals Filter
@@ -835,9 +835,9 @@ jobs:
       #  Institutional metrics: Sortino, drawdown, scorecard, overfit check 
       - name: Compute institutional cycle metrics
         if: steps.mode.outputs.mode == 'full-cycle' || steps.mode.outputs.mode == 'validate-only'
-        run: |
-          cd alpha_engine
-          python cycle_metrics_runner.py || echo "Cycle metrics runner failed (non-fatal)"
+        run: |-
+                  cd alpha_engine
+                  python cycle_metrics_runner.py
 
       - name: Verify audit sources staleness
         run: python alpha_engine/audit_verify.py || echo "Audit verify failed"
