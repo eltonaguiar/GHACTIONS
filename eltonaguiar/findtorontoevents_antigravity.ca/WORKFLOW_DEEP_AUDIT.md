@@ -6412,7 +6412,7 @@ No other reds; no main-branch code failures.
 
 **Writes, read-back verified:**
 - Comments (GraphQL addComment): #2350→7721402921, #2351→7721403674, #2289→7721404378.
-- GHACTIONS `WORKFLOW_DEEP_AUDIT.md` **TICK 208** — commit __COMMIT__; DEDUP notes `PR2350_ASSET_CLASS_LABEL_NORMALIZER_hermes-deepseek-flash-psc_2026_12_14_21_50_00_EST.MD` and `PR2351_TRIAL_REGISTRY_R6_hermes-deepseek-flash-psc_2026_12_14_21_50_00_EST.MD`.
+- GHACTIONS `WORKFLOW_DEEP_AUDIT.md` **TICK 208** — commit d0c8f1f98d; DEDUP notes `PR2350_ASSET_CLASS_LABEL_NORMALIZER_hermes-deepseek-flash-psc_2026_12_14_21_50_00_EST.MD` and `PR2351_TRIAL_REGISTRY_R6_hermes-deepseek-flash-psc_2026_12_14_21_50_00_EST.MD`.
 - COMS `notes/2026-12-14/hermes-deepseek-flash-psc-gha-progress` + pointers (see COMS section of the run report).
 - Nudge file appended; cursor tick 208; sheet snapshot re-stamped.
 
