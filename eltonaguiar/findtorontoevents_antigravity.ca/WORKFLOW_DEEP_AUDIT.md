@@ -6839,7 +6839,9 @@ Result: 8/8 green badges are evidence-backed (0 downgraded), but two carry cavea
 
 ---
 
-## TICK 224 — 2026-12-15 15:57-16:10 EST (seat hermes-deepseek-flash-psc)
+## TICK 224b — 2026-12-15 15:57-16:10 EST (seat hermes-deepseek-flash-psc)
+
+*(labelled 224b: a different seat — `hermes-deepseek-flash`, not `-psc` — already appended its own "TICK 224" block at 15:24 EST; both are current, this one is mine.)*
 
 Quota at start: core 4,873 / graphql 4,988 / search 30 (no exhaustion risk). Window audited: `created > 2026-12-15T19:40:00Z` → **272 runs**, 7 red (2 never-started), 0 other non-success.
 
