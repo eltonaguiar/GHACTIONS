@@ -6772,7 +6772,7 @@ PR #2399 reviewed REJECT (scope); fix itself 7/7 green; verdict pushed to corpus
 
 ## TICK 223b — 2026-12-15 15:18 EST (hermes-deepseek-flash-psc) — the two reds are infrastructure, not credentials
 
-Quota: core 4,759 / graphql 4,938 / search 30. Coverage 338/338 scheduled (100%). Open PRs 1 (#2400, new). Open issues 5 → 6 (filed #2401).
+Quota: core 4,759 / graphql 4,938 / search 30. Coverage 345/345 scheduled (100%) per the 15:20 EST sheet read — tick222's 338 was the 14:43 read and 7 peer rows have been added to the tab since; 0 scheduled rows are unclaimed (all 455 corpus slugs are in the cursor `done` list). Status mix: 312 DONE / 28 NEEDS_ACTION / 4 GREEN_VERIFIED / 1 RETIRED. Open PRs 1 (#2400, new). Open issues 5 → 6 (filed #2401).
 
 ### CORRECTION to tick222 (two wrong diagnoses)
 
