@@ -1,105 +1,105 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 5.0,
-  "failure_pct": 0.0,
-  "minutes": 30.0,
-  "runs": 6,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/ai-model-portfolios-daily/logs/",
-   "run_id": 47939493156
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 5.0,
+    "failure_pct": 0.0,
+    "minutes": 30.0,
+    "runs": 6,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/ai-model-portfolios-daily/jobs_47939493156.json",
-   "run_id": 47939493156
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/ai-model-portfolios-daily/logs/",
+      "run_id": 47939493156
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/ai-model-portfolios-daily/jobs_47939493156.json",
+      "run_id": 47939493156
+    },
+    "workflow_yml": {
+      "sha256": "0c46af8d74bfe3da4738698f55014d8afea44ea5c62f91310f01b51da51453d6",
+      "bytes": 6462,
+      "git_blob_sha": "8a9c8e0dbb790b0b24cc291fcc57fffe0d0554fe",
+      "captured_at": "2026-12-10T12:31:17Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "0c46af8d74bfe3da4738698f55014d8afea44ea5c62f91310f01b51da51453d6",
-   "bytes": 6462,
-   "git_blob_sha": "8a9c8e0dbb790b0b24cc291fcc57fffe0d0554fe",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "ai-model-portfolios-daily.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48893745674,
-  "conclusion": "success",
-  "at": "2026-12-11T22:58:07Z",
-  "branch": "main"
- },
- "path": ".github/workflows/ai-model-portfolios-daily.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-11",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 4,
- "slug": "ai-model-portfolios-daily",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "RED",
- "verdict_note": "schedule run 48667670019 FAILED (2026-12-10T22:57Z). MySQL 2013 'Lost connection during query' raised in run_daily.py log_event (line 584 -> 504 db.execute -> 155), then main()'s handler called db.rollback() on the dead connection (line 690 -> 171) and raised pymysql InterfaceError (0,''), which replaces the real cause; ##[error]Process completed with exit code 1. The newest run for this workflow  | tick 176: last_completed_run refreshed to 48893745674 (2026-12-11T22:58Z success); cron is 1-5 weekdays so the 12-12/13 gap is expected. RED stands for the connection-loss bug (rollback on dead connection masks the MySQL 2013 cause).",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 4,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 6.19,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 6 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 6,
-  "failure_rate": 0.0,
-  "avg_minutes": 5.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain": {
-  "measured_utc": "2026-12-12T07:50Z",
-  "writes": "audit_dashboard/data/pf_portfolios.json (+ audit_dashboard/data/pf_portfolio_*.json)",
-  "on_main": true,
-  "non_writer_readers": 4,
-  "state": "empty-producer",
-  "note": "Readers measured 2026-12-12 on origin/main: 4 code files (*.py/*.php/*.js, writer tools/portfolios/export_json.py and docs excluded) reference pf_portfolios.json, and main holds a 60,549 B file from an earlier run. Run 48667670019 (2026-12-10T22:57Z) died at 'Run daily portfolio engine' (MySQL 2013 lost connection, then rollback on the dead connection raised pymysql InterfaceError); that step has no continue-on-error, so 'Export PF JSON snapshots' never ran and that day's snapshot was never produced. The verdict predates two green runs (48669995277, 48893745674) and is due a re-verdict."
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "audit_dashboard/data/pf_portfolios.json"
+  "file": "ai-model-portfolios-daily.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 49668745402,
+    "conclusion": "success",
+    "at": "2026-12-15T22:57:47Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/ai-model-portfolios-daily.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-11",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 4,
+  "slug": "ai-model-portfolios-daily",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 5,
-  "per_path": {
-   "audit_dashboard/data/pf_portfolios.json": {
-    "non_writer_readers": 5,
-    "sample": [
-     "tests/test_meta_effectiveness.py",
-     "tools/deploy_audit_files.py",
-     "tools/portfolios/export_json.py",
-     "tools/portfolios/meta_effectiveness.py",
-     "tools/strategy_admissibility_report.py"
-    ]
-   }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "RED demoted to GREEN_VERIFIED 2026-12-16: last 5 schedule runs all success (newest 49668745402, 2026-12-15T22:57:47Z). Stale RED cited MySQL 2013 failure run 48667670019 (2026-12-10) which has not recurred. Run 49668745402 job 152986857645 success, zero ##[error], 123 portfolios applied/exported, per-portfolio JSON uploaded to /findtorontoevents.ca/audit/data/. Verbatim: '[run_daily] mode=APPLY asof=2026-12-15 models=46 picks=7099 net=True' (2026-12-15T23:01:50Z). See latest/REVIEW.md.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 4,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 6.19,
+    "source": "gha_job_tracker.sqlite3"
   },
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 48667670019
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 6 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 6,
+    "failure_rate": 0.0,
+    "avg_minutes": 5.0,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain": {
+    "measured_utc": "2026-12-12T07:50Z",
+    "writes": "audit_dashboard/data/pf_portfolios.json (+ audit_dashboard/data/pf_portfolio_*.json)",
+    "on_main": true,
+    "non_writer_readers": 4,
+    "state": "empty-producer",
+    "note": "Readers measured 2026-12-12 on origin/main: 4 code files (*.py/*.php/*.js, writer tools/portfolios/export_json.py and docs excluded) reference pf_portfolios.json, and main holds a 60,549 B file from an earlier run. Run 48667670019 (2026-12-10T22:57Z) died at 'Run daily portfolio engine' (MySQL 2013 lost connection, then rollback on the dead connection raised pymysql InterfaceError); that step has no continue-on-error, so 'Export PF JSON snapshots' never ran and that day's snapshot was never produced. The verdict predates two green runs (48669995277, 48893745674) and is due a re-verdict."
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "audit_dashboard/data/pf_portfolios.json"
+    ],
+    "missing_on_main": [],
+    "non_writer_readers": 5,
+    "per_path": {
+      "audit_dashboard/data/pf_portfolios.json": {
+        "non_writer_readers": 5,
+        "sample": [
+          "tests/test_meta_effectiveness.py",
+          "tools/deploy_audit_files.py",
+          "tools/portfolios/export_json.py",
+          "tools/portfolios/meta_effectiveness.py",
+          "tools/strategy_admissibility_report.py"
+        ]
+      }
+    },
+    "runs_per_day": 1,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 49668745402
 }

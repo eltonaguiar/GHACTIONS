@@ -12,14 +12,14 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 60,
-  "GREEN_VERIFIED": 374,
-  "RED": 11,
+  "GREEN_VERIFIED": 375,
+  "RED": 10,
   "SILENT_FAILURE": 16,
   "PROVISIONAL_GREEN": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 84,
-  "STABLE": 341,
+  "ACTIVE_WORK": 83,
+  "STABLE": 342,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -481,7 +481,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -498,14 +498,14 @@
    },
    "reviewed_at": "2026-12-11",
    "last_completed_run": {
-    "id": 48893745674,
+    "id": 49668745402,
     "conclusion": "success",
-    "at": "2026-12-11T22:58:07Z",
+    "at": "2026-12-15T22:57:47Z",
     "branch": "main"
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 48667670019,
-   "feature_disabled_note": "schedule run 48667670019 FAILED (2026-12-10T22:57Z). MySQL 2013 'Lost connection during query' raised in run_daily.py log_event (line 584 -> 504 db.execute -> 155), then main()'s handler called db.rollback() on the dead connection (line 690 -> 171) and raised pymysql InterfaceError (0,''), which replaces the real cause; ##[error]Process completed with exit code 1. The newest run for this workflow  | tick 176: last_completed_run refreshed to 48893745674 (2026-12-11T22:58Z success); cron is 1-5 weekdays so the 12-12/13 gap is expected. RED stands for the connection-loss bug (rollback on dead connection masks the MySQL 2013 cause).",
+   "final_state": "STABLE",
+   "last_verified_run_id": 49668745402,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 30.0,
     "runs": 6,
@@ -513,7 +513,7 @@
     "avg_minutes_per_run": 5.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "schedule run 48667670019 FAILED (2026-12-10T22:57Z). MySQL 2013 'Lost connection during query' raised in run_daily.py log_event (line 584 -> 504 db.execute -> 155), then main()'s handler called db.rollback() on the dead connection (line 690 -> 171) and raised pymysql InterfaceError (0,''), which replaces the real cause; ##[error]Process completed with exit code 1. The newest run for this workflow  | tick 176: last_completed_run refreshed to 48893745674 (2026-12-11T22:58Z success); cron is 1-5 weekdays so the 12-12/13 gap is expected. RED stands for the connection-loss bug (rollback on dead connection masks the MySQL 2013 cause)."
+   "verdict_note": "RED demoted to GREEN_VERIFIED 2026-12-16: last 5 schedule runs all success (newest 49668745402, 2026-12-15T22:57:47Z). Stale RED cited MySQL 2013 failure run 48667670019 (2026-12-10) which has not recurred. Run 49668745402 job 152986857645 success, zero ##[error], 123 portfolios applied/exported, per-portfolio JSON uploaded to /findtorontoevents.ca/audit/data/. Verbatim: '[run_daily] mode=APPLY asof=2026-12-15 models=46 picks=7099 net=True' (2026-12-15T23:01:50Z). See latest/REVIEW.md."
   },
   {
    "slug": "ai-tournament-pipeline",
