@@ -7160,3 +7160,27 @@ NOT complete: 37 NEEDS_ACTION rows await owner actions; phase-2 handoff precondi
 
 **Loop status:** NOT complete — coverage complete but 37 NEEDS_ACTION rows await owner actions; phase-2 handoff precondition unmet. Recommend pausing/disabling this cron job.
 
+
+
+### TICK 241 — 2026-12-16 07:48 EST (12:48Z) cron run — repo eltonaguiar/findtorontoevents_antigravity.ca
+
+**Quota (healthy at tick start):** core 4981 / graphql 4999 / search 30. Spent ~12 REST + 2 GraphQL + 2 log reads this tick.
+
+**Coverage:** 345/345 scheduled workflows reviewed (100%), cursor done list 461 entries. All open PRs/issues triaged. No new workflows since tick 240. Re-poll of live state only.
+
+**Live runs since 11:00Z (120 fetched: 102 completed, 18 in progress; 100 success, 2 failure):**
+- **[torontoevent.net] Spike Scanner: FAILURE run 49797824403 12:34:51Z = ~22nd consecutive failure.** Also 49793051012 12:08:47Z, 49786926914 11:33:39Z, 49782057659 11:06:27Z. `--log-failed`: `spike_scan: ` EMPTY body ~2.2s, then static `::error::Spike scan rejected or failed ... Reconcile secrets.LIVE_MONITOR_KEY ... Ref #2324.` exit 1 = unchanged runner-egress block (UPSTREAM torontoevent.net anti-bot). Row 426 H=NEEDS_ACTION unchanged.
+- **DNA Strategy Pipeline: FAILURE run 49797366199 12:32:22Z (schedule).** `--log-failed` (7.6MB): tier-filter produced 0 picks — `GeneratePicks - ERROR - tier-filter produced 0 picks — check factory_strategies tier data`; hundreds of `combo_* not in factory_strategies; tier UNKNOWN` warnings. KNOWN tick224 defect (#2377 fail-loud tier filter; factory_strategies 176 rows bare-hex ids, all tier=INCUBATOR vs EMIT_TIERS={SANDBOX,FRESH_PICKS,DNA_MASTER}). Row 142 H=NEEDS_ACTION unchanged.
+- **[torontoevent.net] Rapid Validation Engine: SUCCESS run 49791546015 12:00:25Z = 12 consecutive green hourly runs 00:00Z–12:00Z.** Also 49780944796 11:00:24Z, 49770012034 10:00:21Z. Row 425 H=GREEN_VERIFIED unchanged.
+- **ci-tests: SUCCESS run 49795854046 12:24:11Z (schedule, main)**; prior 49753099224 08:25:25Z. Green.
+- **ml-forward-test:** last FAILURE 49758417551 08:56:43Z (known #2304 Too few models <10); row 255 H=NEEDS_ACTION unchanged.
+- **Cross-db-audit / backtest-trades-import / scrape-events:** unchanged owner-gated reds (rows 89/49/363, backtests/events DB credential class).
+- **Sports CLV Closing Capture:** continuing green; sheet row still ABSENT (owed since tick 222).
+
+**PR #2407:** OPEN, head 437c2333, statusCheckRollup SUCCESS, GraphQL mergeable UNKNOWN (recomputing). **Issues:** 5 open unchanged (#2394–2398), triaged owner-gated.
+
+**Sheet (gviz CSV export read OK, 461 named rows):** Column H = DONE 377 / NEEDS_ACTION 37 / DISCARD 25 / GREEN_VERIFIED 17 / RETIRED 5; 0 G/H/R delta vs tick240 snapshot. sports-clv-closing-capture row still ABSENT. googledrive connector tools not exposed in this cron session; no owned cell changes needed (delta 0; R425/R426 refreshed tick239). Owed cells recorded.
+
+**Loop status:** NOT complete — coverage complete but 37 NEEDS_ACTION rows await owner actions; phase-2 handoff precondition unmet. Recommend pausing/disabling this cron job.
+
+**Progress line:** 345/345 scheduled (100%) | actionable 37 | blockers: 37 NEEDS_ACTION owner-gated rows, 5 DATA-BLOCKER issues, spike-scanner runner-egress block, sports-clv-closing-capture row absent
