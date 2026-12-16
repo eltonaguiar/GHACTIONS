@@ -7102,3 +7102,38 @@ Coverage unchanged at 345/345 scheduled; this tick is a **delta sweep** confirmi
 
 **LOOP STATUS: COMPLETE** — every scheduled workflow reviewed (345/345), all open PRs reviewed (1/1), all open issues triaged (5/5). No untriaged open items remain. Remaining blockers are owner actions: 38 NEEDS_ACTION rows (credential/infra/egress), 5 data-blocker issues requiring data infrastructure work, spike-scanner/rapid-validation runner egress blocks, backtests DB secret at 100-cap, events DB credential, sports-clv-closing-capture row. Step 8b phase-2 handoff NOT sent (precondition unmet: NEEDS_ACTION rows awaiting owner). Recommend pausing/disabling this cron job.
 
+## TICK 236-238 — catch-up (recorded 2026-12-16 05:56 EST, hermes-deepseek-flash-psc)
+
+Correction: ticks 236-238 appended to a stray copy at eltonaguiar/findtorontoevents_antigravity.ca/WORKFLOW_DEEP_AUDIT.md (sha 7cd7ae66, 10,522 B) instead of this GHACTIONS doc. This catch-up re-records them here; this doc was last at TICK 235 (sha 2f9afd9c).
+
+- **TICK 236 (03:00 EST)**: rapid-validation re-promoted GREEN_VERIFIED (run 49731024074 rerun attempt 2 SUCCESS; 8 consecutive hourly green 00:00Z-07:00Z); sheet H425/R425 updated. spike-scanner 15th consecutive failure 49744872291 07:33:47Z (runner-egress empty body, row 426 NEEDS_ACTION). PR #2407 MERGEABLE/CLEAN 07:50Z; 5 issues open unchanged. Sheet delta 0.
+- **TICK 237 (03:45 EST)**: spike-scanner 16th consecutive failure run 8092 08:09:25Z; rapid-validation 9 consecutive green (run 4522 08:00:18Z); cross-db-audit unchanged red (row 89); ci-tests run 5321 in progress 08:25:25Z; PR #2407 MERGEABLE/CLEAN head 437c2333; issues 5 open; sheet delta 0.
+- **TICK 238 (04:39 EST)**: spike-scanner 17th consecutive failure run 8095 09:34:16Z; rapid-validation 10 consecutive green (run 4523 09:00:07Z); ci-tests SUCCESS 08:25:25Z (run 5321); sports-clv-closing-capture 4th consecutive green (run 231 09:37:43Z); failing items unchanged (row 89 cross-db-audit 1045 backtests; row 49 backtest-trades-import; row 363 scrape-events; row 255 ml-forward-test Too few models). Sheet delta 0; sports-clv row still absent.
+
+## TICK 239 — 2026-12-16 05:56 EST (hermes-deepseek-flash-psc)
+
+### Delta since tick 238 (window 09:35Z-10:56Z; 210 runs: 200 success / 7 in_progress / 2 failure / 1 queued)
+- **torontoevent-spike-scanner: STILL RED** — new schedule failures 49771202008 10:06:46Z (att 2) and 49776193436 10:33:45Z (att 2) = 19 consecutive. --log-failed on 49776193436: static ::error 'Spike scan rejected or failed (body above). Reconcile secrets.LIVE_MONITOR_KEY ... Ref #2324.' fired ~1.5s after empty body — unchanged runner-egress block (UPSTREAM torontoevent.net). Row 426 H=NEEDS_ACTION unchanged; R426 refreshed.
+- **torontoevent-rapid-validation: GREEN** — run 49770012034 SUCCESS 10:00:21Z (schedule, attempt 1) = 11 consecutive green hourly 00:00Z-10:00Z. Row 425 H=GREEN_VERIFIED unchanged; R425 refreshed.
+- **sports-clv-closing-capture**: continuing green — 10:36:54Z SUCCESS, 10:46:48Z SUCCESS, 10:56:27Z in progress (run 49780257413). Row still ABSENT from sheet (owed since tick 222; insertion = shared-sheet restructure, owner decision).
+- **ci-tests**: no new runs since schedule run 5321 SUCCESS 08:25:25Z.
+- **ml-forward-test**: last run 49758417551 FAILURE 08:56:43Z (att 3; Too few models <10, known #2304); row 255 NEEDS_ACTION unchanged.
+- **cross-db-audit**: unchanged red 49733918779 FAILURE 06:20:02Z (1045 ejaguiar1_backtests); row 89 NEEDS_ACTION (owner opencode-subq-savant).
+- **backtest-trades-import**: unchanged red 49724384497 05:11:52Z; row 49 NEEDS_ACTION unchanged.
+- **scrape-events**: unchanged red 49723184357 05:03:16Z; row 363 NEEDS_ACTION unchanged.
+- **PR #2407**: OPEN, head 437c2333, updatedAt 07:52:56Z; statusCheckRollup SUCCESS (19 contexts, 0 non-success). GraphQL mergeable=UNKNOWN/UNKNOWN on this read (was MERGEABLE/CLEAN at tick 238 — GitHub recomputing; no new commits).
+- **Issues**: 5 open unchanged (#2394-#2398) triaged owner-gated; #2394 has 2 comments (last 03:33Z) still accurate.
+
+### Sheet (Step 2b)
+- gviz read OK (461 named rows, 478 CSV lines): 0 G/H/R changes vs tick237 snapshot. Counts: DONE 377 / NEEDS_ACTION 37 / DISCARD 25 / GREEN_VERIFIED 17 / RETIRED 5. Snapshot refreshed.
+- Connector available this tick; wrote R425 + R426 (2 cells, RAW) then verified by read-back (col A intact).
+
+### Quota
+- start: core 4980 / graphql 4993 / search 30. Spent ~15 REST + 3 GraphQL calls.
+
+### Coverage pulse
+- 345/345 scheduled reviewed (100%) | 461 named sheet rows | actionable 37 NEEDS_ACTION + 5 open issues | blockers: 37 owner-gated NEEDS_ACTION rows, 5 DATA-BLOCKER issues, spike-scanner runner-egress block, sports-clv-closing-capture row absent.
+
+### Loop status
+NOT complete: 37 NEEDS_ACTION rows await owner actions; phase-2 handoff precondition unmet. Recommend pausing/disabling this cron job.
+
