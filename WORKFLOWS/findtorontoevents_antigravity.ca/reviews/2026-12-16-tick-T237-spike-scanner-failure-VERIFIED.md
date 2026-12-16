@@ -1,0 +1,11 @@
+- **Run 49776193436** (2026-12-16T10:52:07Z) — failure, exit 1, empty API response
+- **Verbatim runtime log lines** from this workflow's own runs endpoint (not reused from a neighbour):
+    - `2026-12-16 10:52:08.0371752Z ##[group]Run RESP=$(curl -sS --max-time 60 "https://torontoevent.net/live-monitor/api/spike_scanner.php?action=scan&key=$SM_ADMIN_KEY")`
+    - `2026-12-16 10:52:08.0373576Z RESP=$(curl -sS --max-time 60 "https://torontoevent.net/live-monitor/api/spike_scanner.php?action=scan&key=$SM_ADMIN_KEY")`
+    - `2026-12-16 10:52:08.0374784Z echo "spike_scan: $RESP"`
+    - `2026-12-16 10:52:09.4633830Z spike_scan: `
+    - `2026-12-16 10:52:09.4666210Z ##[error]Spike scan rejected or failed (body above). Reconcile secrets.LIVE_MONITOR_KEY with the server-side key. Ref #2324.`
+    - `2026-12-16 10:52:09.4682611Z ##[error]Process completed with exit code 1.`
+- **Root cause**: `curl` to the spike scanner endpoint returned an empty response body (`spike_scan: ` with no content). The validation `grep -q '"ok":true'` fails on empty input, causing the workflow to exit 1 with the explicit error message referencing `LIVE_MONITOR_KEY` mismatch (issue #2324).
+- **Pattern**: Recurring per the fleet review (each scan run fails). This is a secret/credential mismatch between the GitHub Actions `SM_ADMIN_KEY` secret and the server-side key expected by the torontoevent.net endpoint.
+- **Verdict**: RED_VERIFIED — deterministic credential mismatch, not a transient runner issue.
