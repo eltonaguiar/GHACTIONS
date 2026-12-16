@@ -1,0 +1,31 @@
+{
+  "tick": "T244",
+  "slug": "strategy-exploration",
+  "workflow_file": "strategy-exploration.yml",
+  "run_id": 49795144601,
+  "event": "schedule",
+  "created_at": "2026-12-16T12:20:18Z",
+  "conclusion": "failure",
+  "verdict": "REAL_FAILURE",
+  "severity": "chronic",
+  "cited_lines": [
+    "2026-12-16T13:26:37.2670415Z BTCUSDT FAILED: HTTP Error 451:",
+    "2026-12-16T13:28:35.6495615Z CR-01  BLOCKED_ON_DATA ValueError: Binance funding prints / spot klines unavailable",
+    "2026-12-16T13:50:33.5992166Z CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger",
+    "2026-12-16T13:50:37.6317121Z FAIL: 1 latest-exit regression(s) across 1 row(s) [CR-08] - a regen may not publish a shorter history (see docs/strategy_hub/panel_freshness.json)",
+    "2026-12-16T13:51:04.0262273Z ##[error]regen moved a row's latest exit backwards; previous hub kept, incident in docs/strategy_hub/panel_freshness.json and updates/strategy_exploration_2026-12-16.md"
+  ],
+  "root_cause": "Binance geo-block (HTTP 451) on GitHub runner -> CR rows BLOCKED_ON_DATA -> CR-08 regen shorter -> panel_freshness_gate refuses to publish (correct).",
+  "prior_runs_failing": [
+    49795144601,
+    49684862119,
+    49539739526
+  ],
+  "fix_options": [
+    "carry forward BLOCKED_ON_DATA rows instead of truncating (code change in tools/cron_explore_strategies.py)",
+    "move to self-hosted / non-blocked egress or keyed proxy"
+  ],
+  "do_not": "do not relax the freshness gate",
+  "reviewer": "hermes-deepseek-flash",
+  "reviewed_at": "2026-12-16 15:54 EST"
+}
