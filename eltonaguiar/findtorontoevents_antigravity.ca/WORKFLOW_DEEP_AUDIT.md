@@ -7246,3 +7246,20 @@ Note: every failing run returned EMPTY --log-failed with HTTP 404 on run view - 
 PRs (3 open, MERGEABLE): #2426, #2427, #2429 - crypto-basis QA for #2396.
 Issues (3 open): #2394 CI digest, #2395 futures roll data, #2396 crypto basis.
 Sheet: readable (461 rows); prior snapshot corrupt so no reliable delta; clean G/H/R snapshot written.
+
+## 2026-12-16 16:07 EST - hermes-deepseek-flash-psc - coverage tick (cursor 467->483)
+
+Alpha engine family (10), all main-branch run lists, 10/10 latest runs success:
+- GREEN_VERIFIED 10/10: alpha-engine-daily-picks, alpha-engine-etf, alpha-engine-fast, alpha-engine-live (latest in progress), alpha-equity-breakout, alpha-gainer-capture, alpha-quant-stack, alpha-trend-catcher, alpha-verify-predictions, alpha-weekly-validation. Evidence = run-list level (no failing run to read a log from).
+
+Re-check of last tick's unreadable-log queue (split never-started vs real via startedAt==createdAt):
+- 2hour-challenge -> NEEDS_ACTION / REAL_DEFECT. Run 49539214100 (2026-12-15 12:56Z): pip ResolutionImpossible - requirements.txt pins pandas==3.1.2 (needs numpy>=2.0.2) and numpy==1.26.2. Second failure in window was never-started.
+- Academic Strategies Daily -> now GREEN 10/10 (was 2/10 fails).
+- AI Leaderboard Freshness -> now GREEN 10/10 (was 2/10 fails).
+- AI-Model Portfolios Daily -> 1 failure, never-started (jobs=0, startedAt==createdAt) -> PROVISIONAL_GREEN / UPSTREAM.
+- AI Tournament Price Tracker -> now GREEN 10/10 (was 2/10 fails).
+- Alpha Engine Daily Picks -> now GREEN 10/10 (was 2/10 fails).
+
+PR/issue triage (GraphQL): open PRs down to 1 - #2431 docs addendum, mergeable UNKNOWN, owner decision pending (flagged, no action). Open issues 3 (same): #2394 CI digest, #2395 futures roll data, #2396 crypto basis - all actively commented (39-45), known owners, no untriaged item.
+Sheet (gviz read, 461 rows): readable; 0 G/H/R changes vs previous snapshot. Owed cell updates (connector unavailable this tick): 2hour-challenge row - H Status and R VerdictNote still say GREEN_VERIFIED/DONE from an earlier review; new evidence is a real pip pin conflict. NOT updated.
+Quota at tick start: core 4744, graphql 4888 (shared token, healthy).
