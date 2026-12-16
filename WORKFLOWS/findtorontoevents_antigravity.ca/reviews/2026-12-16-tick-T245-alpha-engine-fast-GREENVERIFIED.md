@@ -1,0 +1,8 @@
+- **Run 49894125827** (2026-12-16T20:13:19Z) — success, exit 0, verified
+- **Verbatim runtime log lines** from this workflow's own runs endpoint (not reused from a neighbour):
+    - `2026-12-16T20:45:41.4206440Z Active signals: 3`
+    - `2026-12-16T20:45:41.4209457Z BUY   SOLUSDT          entry=237.55  conf=0.67  mode=SCALP`
+    - `2026-12-16T20:45:41.4210886Z BUY   AVAXUSDT         entry=51.19  conf=0.62  mode=SCALP`
+    - `2026-12-16T20:45:41.4211752Z BUY   LINKUSDT         entry=24.88  conf=0.59  mode=SCALP`
+    - `2026-12-16T20:45:41.4212339Z Market: F&G=6, bias=BULLISH, avg_rsi=43.2`
+- Index updated: GREEN_VERIFIED

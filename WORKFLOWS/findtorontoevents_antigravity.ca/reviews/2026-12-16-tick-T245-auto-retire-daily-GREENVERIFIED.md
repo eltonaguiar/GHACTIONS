@@ -1,0 +1,10 @@
+- **Run 49761380361** (2026-12-16T09:13:09Z) — success, exit 0, verified
+- **Verbatim runtime log lines** from this workflow's own runs endpoint (not reused from a neighbour):
+    - `2026-12-16T09:13:55.1517035Z AUTO_RETIRE_APPLY=0 (DRY-RUN)`
+    - `2026-12-16T09:13:55.4080340Z Strategies evaluated: 135`
+    - `2026-12-16T09:13:55.4080737Z Quarantine candidates (11):`
+    - `2026-12-16T09:13:55.4081325Z   - QUARANTINE aggregated_picks: PF 0.35 < 0.5 after 57 trades`
+    - `2026-12-16T09:13:55.4082302Z   - SKIP alpha_engine: Max DD 211.6% > 20.0% -- TOUCHES FOREX; run docs/MUTATION_THREE_AXIS_PROTOCOL.md first`
+    - `2026-12-16T09:13:55.4083243Z   - QUARANTINE crypto_signal_engine: WR 14.0% < 35% after 93 trades`
+    - `2026-12-16T09:13:55.4083902Z   - QUARANTINE crypto_winners: PF 0.15 < 0.5 after 50 trades`
+- Index updated: GREEN_VERIFIED

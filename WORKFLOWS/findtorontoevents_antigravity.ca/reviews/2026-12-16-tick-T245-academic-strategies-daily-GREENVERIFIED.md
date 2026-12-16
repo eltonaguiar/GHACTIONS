@@ -1,0 +1,7 @@
+- **Run 49805484363** (2026-12-16T13:16:06Z) — success, exit 0, verified
+- **Verbatim runtime log lines** from this workflow's own runs endpoint (not reused from a neighbour):
+    - `2026-12-16T13:21:29.0575853Z HG=F       LONG   57     5      0.69   futures_tsmom_winner`
+    - `2026-12-16T13:21:29.0578926Z === priority_picks.json size ===`
+    - `2026-12-16T13:21:29.0714175Z n_picks: 51`
+    - `2026-12-16T13:21:29.0715669Z sources: ['academic_tsmom_volscaled', 'bond_duration_rotation', 'bond_tips_breakeven', 'bond_tlt_trend_vol_scaled', 'bond_yield_curve_slope', 'cheap_stock_cross_momentum_winner', 'commodity_cross_momentum_winner', 'equity_sector_rotation_winner', 'etf_managed_futures_proxy', 'etf_risk_parity', 'etf_sector_momentum_rotation', 'etf_sector_momentum_winner', 'funding_rate_arb', 'futures_tsmom_winner', 'fx_carry_vix_regime', 'fx_cot_extremes', 'fx_dxy_divergence', 'fx_overnight_reversal', 'june2026_luxalgo_short_fallback']`
+- Index updated: GREEN_VERIFIED

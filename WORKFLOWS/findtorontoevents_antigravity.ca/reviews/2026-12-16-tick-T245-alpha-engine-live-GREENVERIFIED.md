@@ -1,0 +1,12 @@
+- **Run 49897162629** (2026-12-16T20:27:55Z) — success, exit 0, verified
+- **Verbatim runtime log lines** from this workflow's own runs endpoint (not reused from a neighbour):
+    - `2026-12-16T21:09:47.2553899Z   ALPHA ENGINE - Cycle Summary`
+    - `2026-12-16T21:09:47.2754250Z   Active picks:    6`
+    - `2026-12-16T21:09:47.2755023Z     BUY  ZS=F             entry=1264.25  PnL=+2.35%  [commodity_term_cot]`
+    - `2026-12-16T21:09:47.2755643Z     BUY  CL=F             entry=77.82  PnL=-1.39%  [commodity_momentum]`
+    - `2026-12-16T21:09:47.2756112Z     BUY  NG=F             entry=3.964  PnL=-0.98%  [commodity_momentum]`
+    - `2026-12-16T21:09:47.2756878Z     LONG META             entry=657.72  PnL=+3.07%  [regime_mild_bull]`
+    - `2026-12-16T21:09:47.2757332Z     SHORT PLTR             entry=177.96  PnL=-2.81%  [regime_mild_bear]`
+    - `2026-12-16T21:09:47.2757769Z     SHORT IONQ             entry=29.76  PnL=-0.74%  [regime_mild_bear]`
+    - `2026-12-16T21:09:47.2758144Z   No closed picks yet`
+- Index updated: GREEN_VERIFIED
