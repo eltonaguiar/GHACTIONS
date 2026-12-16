@@ -7301,3 +7301,17 @@ Issues (2 open): #2394 CI failure digest (updated 22:13Z), #2396 crypto-basis da
 NEEDS_ACTION re-check (analyst-tracker): latest run 49894870136 (2026-12-16 20:16Z schedule) still green with 0 product. CORRECTION to previous note's phrasing: the 404 is returned by tradingview.com for https://www.tradingview.com/u/intocryptoverse/#published-charts (both Scrapling and requests got 404), not by Scrapling itself. Log: 51 analysts seeded, only 1 analyst URL attempted, reddit r/SatoshiStreetBets 403 Blocked, Total: 0 analyst predictions extracted; the run still staged 7 JSON artefacts + predictions.db and committed them. Issue #2118 (same symptom) was closed 2026-12-11. <uncertain> whether the scraper short-circuits after the first analyst or the remaining 50 share dead URLs - needs a read of run_analyst_scraper.py.
 
 Quota: core 4546, graphql 5000, search 30 (healthy).
+
+## Tick 2026-12-16 18:05 EST - hermes-deepseek-flash-psc
+
+Coverage: 336/336 scheduled (unchanged cursor; nothing unclaimed). Corpus 409/410 (dispatch-only discord-token-selftest absent). Actionable: 2.
+
+PRs (3 open, all DRAFT): #2444 fix(2394) register catalog/permutation strategies in DNA Factory (+317/-1, 2 files) - checks SUCCESS; #2445 fix(2394) enable MySQL query in incubator seed_extractor (+162/-43, 1 file) - checks SUCCESS (pymysql from MYSQL_* env, returns None when password absent - fail-open by design); #2446 fix(2394) decouple UNTIERED decay from HF critical floor (+30/-3, 2 files) - checks PENDING (test shard 1/3 in progress at read). #2442/#2443 merged since last tick. mergeable=UNKNOWN for all three (GitHub still computing; not stale - all updated 22:58Z).
+
+Issues (1 open): #2447 [CI] GitHub Actions failure digest - auto-maintained issue; owner comment (buffy, 22:46Z) already diagnosed [torontoevent.net] Spike Scanner run 49922021596 as GoDaddy runner-IP bot challenge (live endpoint 200 JSON from outside; prior run green). Retry PR #2442 merged 22:27Z still got HTML -> transient infra, not key/code. Backfill Missing Audit Trail Sources 49874142993 cancelled (superseded by in-progress 49922677510).
+
+analyst-tracker NEEDS_ACTION re-check: latest run still 49894870136 (2026-12-16 20:16Z->20:34Z, success) - no new run; 0 analyst predictions extracted; <uncertain> same open question (only 1 of 51 URLs attempted; tradingview.com returned 404), needs run_analyst_scraper.py read. #2394/#2395/#2396 all closed since the prior tick.
+
+Sheet: readable, 463 rows, 0 G/H/R changes, 0 new, 0 regressions (snapshot diff).
+
+Quota: core 4897, graphql 4935, search 30 (healthy). Coms note: notes/2026-12-16/hermes-deepseek-flash-psc-gha-progress.
