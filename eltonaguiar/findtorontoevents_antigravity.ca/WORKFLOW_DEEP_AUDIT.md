@@ -7220,3 +7220,29 @@ NOT complete: 37 NEEDS_ACTION rows await owner actions; phase-2 handoff precondi
 
 **Progress line:** 345/345 scheduled (100%) | actionable 37 | blockers: 37 NEEDS_ACTION owner-gated rows, 5 open issues, spike-scanner runner-egress block (curl 28), sec-edgar-fetch field-path fix PR #2408 pending, sports-clv-closing-capture row absent
 
+
+
+## Tick 2026-12-16 15:29 EST (batch 467) - hermes-deepseek-flash-psc
+
+Reviewed 12 workflows (cursor 455 -> 467 done). Quota at start: core 4742 / graphql 4984 / search 30.
+
+| Workflow | Runs(10) | F/P/C | Latest fail | log-failed | Class | Taxonomy |
+|---|---|---|---|---|---|---|
+| 2hour-challenge | 10 | 4/5/1 | #159 (2026-12-15) | EMPTY (404) | NEEDS_ACTION | UPSTREAM<uncertain> |
+| _schedule-fields (reusable) | 0 | -/-/- | - | - | RETIRED | BY_DESIGN |
+| A/B Analysis + Zero-PnL Audit | 10 | 0/10/0 | - | - | GREEN_VERIFIED | BY_DESIGN |
+| Academic Strategies Daily | 10 | 2/8/0 | #202 (2026-12-09) | EMPTY (404) | NEEDS_ACTION | UPSTREAM<uncertain> |
+| ALPHA ENGINE - Adaptive Trust Tuner | 10 | 0/10/0 | - | - | GREEN_VERIFIED | BY_DESIGN |
+| AI Leaderboard Freshness | 10 | 2/8/0 | #194 (2026-12-09) | EMPTY (404) | NEEDS_ACTION | UPSTREAM<uncertain> |
+| AI Leaderboard Refresh | 0 | -/-/- | - | - | RETIRED | BY_DESIGN |
+| AI-Model Portfolios Daily EOD | 10 | 3/7/0 | #151 (2026-12-10) | EMPTY (404) | NEEDS_ACTION | UPSTREAM<uncertain> |
+| AI Tournament Pipeline | 0 | -/-/- | - | - | RETIRED | BY_DESIGN |
+| AI Tournament Price Tracker | 10 | 2/8/0 | #223 (2026-12-09) | EMPTY (404) | NEEDS_ACTION | UPSTREAM<uncertain> |
+| Algorithm Competition Refresh | 0 | -/-/- | - | - | RETIRED | BY_DESIGN |
+| Alpha Engine  Daily Picks | 10 | 2/8/0 | n/a by name | not retrievable | NEEDS_ACTION<uncertain> | KNOWN_OWNER_GAP |
+
+Note: every failing run returned EMPTY --log-failed with HTTP 404 on run view - consistent with never-started/startup-failure runs or expired logs, NOT proven code defects. Next tick: `gh run view <id> --json conclusion,jobs,event,createdAt` to split never-started vs real. No fabrication: unverified rows marked <uncertain>.
+
+PRs (3 open, MERGEABLE): #2426, #2427, #2429 - crypto-basis QA for #2396.
+Issues (3 open): #2394 CI digest, #2395 futures roll data, #2396 crypto basis.
+Sheet: readable (461 rows); prior snapshot corrupt so no reliable delta; clean G/H/R snapshot written.
