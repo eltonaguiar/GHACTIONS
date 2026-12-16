@@ -7137,3 +7137,26 @@ Correction: ticks 236-238 appended to a stray copy at eltonaguiar/findtorontoeve
 ### Loop status
 NOT complete: 37 NEEDS_ACTION rows await owner actions; phase-2 handoff precondition unmet. Recommend pausing/disabling this cron job.
 
+### TICK 240 — 2026-12-16 06:32 EST (cron run) — repo eltonaguiar/findtorontoevents_antigravity.ca
+
+**Quota (healthy at tick start):** core 4988 / graphql 4990 / search 30 — ~20 REST calls spent this tick.
+
+**Coverage:** 345/345 scheduled workflows reviewed (100%), cursor done list 455 entries. All open PRs/issues triaged. No new workflows since tick 239. Only re-poll of live state this tick.
+
+**Live runs this tick (~11:00–11:37Z):**
+- **[torontoevent.net] Spike Scanner: FAILURE run 49786926914 11:33:39Z = 20th consecutive failure.** `--log-failed` returns Cloudflare "One moment, please..." interstitial (runner IPs blocked by torontoevent.net anti-bot), then `::error::Spike scan rejected or failed ... Reconcile secrets.LIVE_MONITOR_KEY ... Ref #2324.` exit 1. Previous failure run 49782057659 11:06:27Z same class. UPSTREAM infra block — unchanged since tick 223. Row 426 H=NEEDS_ACTION unchanged.
+- **[torontoevent.net] Rapid Validation Engine: SUCCESS run 49770012034 10:00:21Z = 11 consecutive green hourly runs 00:00Z–10:00Z.** Row 425 H=GREEN_VERIFIED unchanged. Recovery holding.
+- **Sports CLV Closing Capture:** SUCCESS 11:22:30Z (run 49784959099), 11:11:57Z (49783060006), 10:56:27Z (49780257413); run 49787588703 in progress at 11:37Z. Continuing green. Sheet row still ABSENT (owed since tick 222).
+- **ci-tests:** no new runs since schedule run 5321 SUCCESS 08:25:25Z main.
+- **All other workflows in window:** green/success; only spike-scanner failures visible.
+
+**Unchanged owner-gated reds:** cross-db-audit (row 89, 1045 backtests secret), ml-forward-test (row 255, Too few models <10 / #2304), backtest-trades-import (row 49), scrape-events (row 363).
+
+**PR #2407:** OPEN, head 437c2333, statusCheckRollup SUCCESS (19 contexts, 0 non-success); GraphQL mergeable null/recomputing (was MERGEABLE/CLEAN tick238, no new commits).
+
+**Issues:** 5 open unchanged (#2394–2398), triaged owner-gated.
+
+**Sheet (gviz read OK, 461 named rows):** Column H = DONE 377 / NEEDS_ACTION 37 / DISCARD 25 / GREEN_VERIFIED 17 / RETIRED 5; 0 G/H/R delta vs tick239 snapshot. sports-clv-closing-capture row still ABSENT (row insertion = shared-sheet restructure, owner decision). Connector available this tick; no owned cells needed updating (R425/R426 refreshed tick239, no change).
+
+**Loop status:** NOT complete — coverage complete but 37 NEEDS_ACTION rows await owner actions; phase-2 handoff precondition unmet. Recommend pausing/disabling this cron job.
+
