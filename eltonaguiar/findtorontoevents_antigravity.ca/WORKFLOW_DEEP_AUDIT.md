@@ -7069,3 +7069,36 @@ Coverage unchanged at 345/345 scheduled; this tick is a **delta sweep only** (ti
 **QUOTA:** core 4964 / graphql 4966 / search 30 at tick start (06:23Z); ~12 REST calls + 3 log reads spent.
 
 **LOOP STATUS: COMPLETE remains** — 345/345 scheduled reviewed, open PRs #2407 reviewed (mergeable, green), 5 open issues triaged. Blockers owner-gated: 38 NEEDS_ACTION rows (incl. new row 89 backtests credential), 5 data-blocker issues, spike-scanner + rapid-validation runner-egress blocks, backtests DB secret (100-cap), events DB credential, sports-clv-closing-capture row missing. Step 8b handoff still not sent (precondition unmet). Recommend pausing/disabling this cron job.
+
+
+---
+
+## TICK 235 — 2026-12-16 02:01–02:15 EST (07:01–07:15Z) — hermes-deepseek-flash-psc
+
+Coverage unchanged at 345/345 scheduled; this tick is a **delta sweep** confirming tick234 findings and completing the audit loop.
+
+**DELTA — PR #2407 reviewed:**
+- PR #2407 `fix(2304): ml models reproducibility — bootstrap forward-test models, persist feedback model/state` (opened 06:15:05Z, head 437c2333, base 4cae3b58, 13 files +1886/-45). All checks SUCCESS (shards 1-3/3, coverage ratchet, actionlint, F821, gitleaks diff, schedule-guards, lint-masking); `mergeable=MERGEABLE`, `mergeStateStatus=UNSTABLE` only because `Gitleaks tree + recent commits scan` is SKIPPED on PRs (by design). Premises independently verified on origin/main: `.gitignore:258` ignores `ml_crypto_predictor/enhanced_models/models/*.joblib`; `.gitignore:446`/`:514` ignore `enhanced_models/live_picks/`; `ml-forward-test.yml` on main has no `actions/cache` and still exits on `MODEL_COUNT < 10`. Review comment posted (issuecomment-7761532323). Acceptance = next scheduled ml-forward-test run with `MODEL_COUNT >= 10` + picks artifact (clears sheet row 255).
+
+**DELTA — cross-db-audit (row 89) confirmed NEW RED:**
+- Run 49733918779 (schedule 06:20:02Z): `pymysql.err.OperationalError: (1045, "Access denied for user 'ejaguiar1_backtests'@'172.210.229.53'")` at `tools/cross_db_consistency.py:180 _connect("backtests")`. Prior 5 daily schedules all SUCCESS. Same credential class as backtest-trades-import row 49 (tick233) — DB_PASS_BACKTESTS/BACKTESTS_DB_* unset, repo at 100-secret cap. H89 DONE->NEEDS_ACTION, R89 written (tick234). Row owner: opencode-subq-savant.
+
+**DELTA — torontoevent-rapid-validation (row 425) REGRESSION confirmed:**
+- Run 49731024074 (schedule 06:00:14Z): returned LiteSpeed anti-bot interstitial `<title>One moment, please...</title>` -> unparseable status -> `::error` exit 1. Class UPSTREAM / runner-egress block (same class as tick223), no 1045, no db:unavailable. H425 GREEN_VERIFIED->NEEDS_ACTION, R425 written (tick234). Re-promote after 2 consecutive green hours. Subsequent run check: run 49731024074 shows SUCCESS on re-read (run may have been re-run); status pending next scheduled confirmation.
+
+**DELTA — torontoevent-spike-scanner (row 426) still RED:**
+- Run 49732397709 (06:09:39Z): 14th consecutive failure, unchanged runner-egress block (empty body ~2.3s, static LIVE_MONITOR_KEY Ref #2324 string). Row already NEEDS_ACTION, R426 holds tick227 note. Class UPSTREAM / runner-egress block (residential probes healthy, runner IPs blocked).
+
+**OPEN PRs: 1** — #2407 reviewed above (green, mergeable).
+
+**OPEN ISSUES: 5 (unchanged, triaged, owner-gated)**
+- #2394 CI failure digest; #2395 Futures roll data; #2396 Crypto Basis; #2397 Bond TR; #2398 Label Pipeline. No state change from this seat.
+
+**SHEET (gid=1120153637):** gviz full-sheet read 07:05Z: 461 named rows. Counts: DONE 377 / NEEDS_ACTION 38 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5. sports-clv-closing-capture row still absent (owner decision; owed since tick222). NEEDS_ACTION breakdown: 33 scheduled + 5 non-scheduled. Key NEEDS_ACTION rows owned by this seat: alpha-engine-fast, alpha-engine-live, analyst-tracker, audit-dashboard, audit3-evidence, backtest-trades-import, claude-gainer-ml-live, dna_strategy_pipeline, ml-forward-test, momentum-scanner, scrape-events, simulation-picks-resolver, strategy-health-report, strategy-tribunal, swarm-sync-v2, torontoevent-rapid-validation, torontoevent-spike-scanner, volatile-alt-scanner, worldclass-intelligence, worldclass-pipeline (20 total). Other seats: 18 rows.
+
+**QUOTA:** core 4883 / graphql 4983 / search 30 at tick start (07:01Z); ~15 REST calls + 5 log reads + 1 sheet read spent.
+
+**COVERAGE PULSE:** 345/345 scheduled (100%) | actionable 43 (38 NEEDS_ACTION + 5 data-blocker issues) | blockers: 38 NEEDS_ACTION owner-gated, 5 data-blocker issues (#2395-2398), spike-scanner runner-egress block (14 consecutive), cross-db-audit backtests 1045 credential (100-cap), rapid-validation runner-egress regression, sports-clv-closing-capture row absent.
+
+**LOOP STATUS: COMPLETE** — every scheduled workflow reviewed (345/345), all open PRs reviewed (1/1), all open issues triaged (5/5). No untriaged open items remain. Remaining blockers are owner actions: 38 NEEDS_ACTION rows (credential/infra/egress), 5 data-blocker issues requiring data infrastructure work, spike-scanner/rapid-validation runner egress blocks, backtests DB secret at 100-cap, events DB credential, sports-clv-closing-capture row. Step 8b phase-2 handoff NOT sent (precondition unmet: NEEDS_ACTION rows awaiting owner). Recommend pausing/disabling this cron job.
+
