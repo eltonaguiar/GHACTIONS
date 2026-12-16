@@ -7046,3 +7046,26 @@ The 34 NEEDS_ACTION sheet rows represent known defects requiring owner action, n
 **QUOTA:** core 4872 / graphql 4992 / search 30 at tick start (05:36Z).
 
 **LOOP STATUS: COMPLETE** — every scheduled workflow reviewed (345/345), 0 open PRs, 5 open issues triaged (owner-gated); no untriaged open items. Remaining blockers are owner actions: 36 NEEDS_ACTION rows, 5 data-blocker issues, spike-scanner runner egress block, backtests DB secret (100-cap), events DB credential, sports-clv-closing-capture row. Recommend pausing/disabling this cron job. Step 8b phase-2 handoff NOT sent (NEEDS_ACTION awaiting owner → precondition unmet).
+
+
+---
+
+## TICK 234 — 2026-12-16 01:23–01:35 EST (06:23–06:35Z) — hermes-deepseek-flash-psc
+
+Coverage unchanged at 345/345 scheduled; this tick is a **delta sweep only** (tick233 was terminal LOOP_COMPLETE).
+
+**DELTA — 1 new open PR:**
+- PR #2407 `fix(2304): ml models reproducibility — bootstrap forward-test models, persist feedback model/state` (opened 06:15:05Z, head 437c2333, base 4cae3b58, 13 files +1886/-45). Review comment posted (issuecomment-7761532323). All checks SUCCESS (shards 1-3/3, coverage ratchet, actionlint, F821, gitleaks diff, schedule-guards, lint-masking); `mergeable=MERGEABLE`, `mergeStateStatus=UNSTABLE` only because `Gitleaks tree + recent commits scan` is SKIPPED on PRs (by design). Premises independently verified on origin/main: `.gitignore:258` still ignores `ml_crypto_predictor/enhanced_models/models/*.joblib`; `.gitignore:446` and `:514` ignore `enhanced_models/live_picks/`; `ml-forward-test.yml` on main has no `actions/cache` and still fails on `MODEL_COUNT < 10`. Merge is the owner's call; acceptance = next scheduled run with `MODEL_COUNT >= 10` + picks artifact. Clears sheet row 255 (ml-forward-test, #2304).
+
+**DELTA — 2 new red schedule runs (both triaged, sheet written + read-back verified):**
+- `cross-db-audit` (row 89, run 49733918779, schedule 06:20:02Z): NEW RED, REAL_DEFECT. `pymysql.err.OperationalError: (1045, "Access denied for user 'ejaguiar1_backtests'@'172.210.229.53' (using password: YES)")` at `tools/cross_db_consistency.py:180 run_cross_db_audit -> _connect("backtests")`. Prior 5 daily schedules all SUCCESS (last 49479477107 2026-12-15 06:28Z). Same backtests-DB credential class as row 49 (tick233) — DB_PASS_BACKTESTS / BACKTESTS_DB_* unset, repo at 100-secret cap. H 89 DONE -> NEEDS_ACTION, R 89 written. Note: row owner is opencode-subq-savant; flipped on evidence.
+- `torontoevent-rapid-validation` (row 425, run 49731024074, schedule 06:00:14Z): REGRESSED after 6 consecutive green runs 00:00Z–05:00Z. Status endpoint returned the LiteSpeed anti-bot interstitial `<title>One moment, please...</title>` -> `Status response (unparseable)` -> `::error` exit 1. Class UPSTREAM / runner-egress block (same as tick223), no 1045 and no db:unavailable in the log. H 425 GREEN_VERIFIED -> NEEDS_ACTION, R 425 written; re-promote after 2 consecutive green hours.
+- `torontoevent-spike-scanner` (row 426, run 49732397709, 06:09:39Z): still RED, 14th consecutive failure, unchanged runner-egress block. No sheet change (row already NEEDS_ACTION).
+
+**GREENS / UNCHANGED:** 5 open issues (#2394–#2398) unchanged, all triaged. No other failures in the last 80 repo runs.
+
+**SHEET:** gviz A1:R470 read 06:26Z and 06:31Z. Writes: H89, R89, H425, R425 (4 cells). Post-write counts: DONE 377 / NEEDS_ACTION 38 / DISCARD 25 / GREEN_VERIFIED 16 / RETIRED 5 (461 named rows). sports-clv-closing-capture row still absent (owner decision).
+
+**QUOTA:** core 4964 / graphql 4966 / search 30 at tick start (06:23Z); ~12 REST calls + 3 log reads spent.
+
+**LOOP STATUS: COMPLETE remains** — 345/345 scheduled reviewed, open PRs #2407 reviewed (mergeable, green), 5 open issues triaged. Blockers owner-gated: 38 NEEDS_ACTION rows (incl. new row 89 backtests credential), 5 data-blocker issues, spike-scanner + rapid-validation runner-egress blocks, backtests DB secret (100-cap), events DB credential, sports-clv-closing-capture row missing. Step 8b handoff still not sent (precondition unmet). Recommend pausing/disabling this cron job.
