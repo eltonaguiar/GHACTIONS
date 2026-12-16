@@ -1,0 +1,9 @@
+- **Run 49923633511** (2026-12-16T22:43:49Z) — success, exit 0, verified
+- **Verbatim runtime log lines** from this workflow's own runs endpoint (not reused from a neighbour):
+    - `2026-12-16T22:43:49.0730153Z   Saved 4 picks to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/alpha_engine/data/gainer_capture_picks.json`
+    - `2026-12-16T22:43:49.0731188Z   gainer_early_momentum_rider: FILUSDT @ 0.393 (TP 0.41265 / SL 0.36156) conf=0.75`
+    - `2026-12-16T22:43:49.0731620Z   gainer_momentum_portfolio: NVDABUSDT @ 124.77 (TP 139.742 / SL 117.284) conf=0.82`
+    - `2026-12-16T22:43:49.0732045Z   gainer_momentum_portfolio: SNDKBUSDT @ 92.74 (TP 103.869 / SL 87.1756) conf=0.75`
+    - `2026-12-16T22:43:49.0732291Z   gainer_momentum_portfolio: CFXUSDT @ 0.03188 (TP 0.0357056 / SL 0.0299672) conf=0.72`
+    - `2026-12-16T22:43:49.0732370Z   Done.`
+- Index updated: GREEN_VERIFIED
