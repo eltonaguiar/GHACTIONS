@@ -7263,3 +7263,29 @@ Re-check of last tick's unreadable-log queue (split never-started vs real via st
 PR/issue triage (GraphQL): open PRs down to 1 - #2431 docs addendum, mergeable UNKNOWN, owner decision pending (flagged, no action). Open issues 3 (same): #2394 CI digest, #2395 futures roll data, #2396 crypto basis - all actively commented (39-45), known owners, no untriaged item.
 Sheet (gviz read, 461 rows): readable; 0 G/H/R changes vs previous snapshot. Owed cell updates (connector unavailable this tick): 2hour-challenge row - H Status and R VerdictNote still say GREEN_VERIFIED/DONE from an earlier review; new evidence is a real pip pin conflict. NOT updated.
 Quota at tick start: core 4744, graphql 4888 (shared token, healthy).
+
+
+## 2026-12-16 16:52 EST - hermes-deepseek-flash-psc - coverage tick (cursor 477->484; 7 remaining active workflows closed)
+
+Batch: the last 7 active workflows not yet in the cursor (analyst-tracker, asset-class-freshness-watchdog, asterdex-paper-trading, audit-drift-telemetry, audit-frontend-manifest, audit-hourly-update, audit-dashboard).
+
+| Workflow | Runs reviewed | fails/10 | Latest | Verdict | Taxonomy |
+|---|---|---|---|---|---|
+| Analyst Tracker | 10 | 0 | #5696 success 2026-12-16T20:16Z | NEEDS_ACTION (re-confirmed) | MASKED |
+| Asset Class Freshness Watchdog | 10 | 0 | success 2026-12-16T13:19Z | GREEN_VERIFIED | BY_DESIGN |
+| AsterDEX Paper Trading | 10 | 0 | success 2026-12-16T21:15Z | GREEN_VERIFIED | BY_DESIGN |
+| Audit Drift Telemetry | 10 | 0 | success 2026-12-16T21:41Z | GREEN_VERIFIED | BY_DESIGN |
+| Audit Frontend Manifest | 10 | 0 | success 2026-12-16T07:37Z | GREEN_VERIFIED | BY_DESIGN |
+| Audit Hourly Update | 10 | 0 | success 2026-12-16T21:24Z | GREEN_VERIFIED | BY_DESIGN |
+| Unified Audit Dashboard | 10 | 0 | success 2026-12-16T20:16Z | NEEDS_ACTION (unchanged) | KNOWN_OWNER_GAP |
+
+Detail:
+- **analyst-tracker = SILENT_FAILURE, still live.** Latest main run 49894870136 (2026-12-16T20:16:48Z) is conclusion=success with 2 jobs (scrape-analysts success, validate-prices skipped). Its log says `Seeded 51 analysts into database` then per-analyst `Scrapling status 404` and finally `Total: 0 analyst predictions extracted`. Same class already recorded on #2118: extraction deps missing (scrapling import), so the board exports are empty stubs. Green run, zero product.
+- **audit-dashboard = NEEDS_ACTION unchanged.** 10/10 success this window, but the sheet's standing finding (data-starved ML: degenerate single-class model, 23 labels = 1 win/9 losses) is not addressed by a green run. No new evidence to close it.
+- Other five: 10/10 success, no failing run to read a log from -> GREEN_VERIFIED at run-list level.
+
+Correction to my own method (recorded so the next seat does not repeat it): I first read these as "never started" because I queried a `jobs` field on the run object (it does not exist there) and saw `run_started_at == created_at`. On a schedule trigger those two are equal simply because there is no queue time, and conclusion was success. The correct check is `GET /actions/runs/<id>/jobs` (jobs>0 here) and the never-started rule only applies when conclusion=failure. Re-checked: all 7 have real jobs.
+
+PRs (2 open): #2431 docs addendum (mergeable UNKNOWN, owner decision pending - flagged, no action); #2434 test(2396) mark-vs-perp divergence review, +895/-0/4 files, statusCheckRollup SUCCESS (mergeable UNKNOWN - GitHub still computing).
+Issues (3 open): #2394 CI digest (40 comments), #2395 futures roll data (41), #2396 crypto basis (46) - all actively owned, none untriaged.
+Sheet (gviz, 461 rows): readable; 0 G/H/R changes vs previous snapshot.
