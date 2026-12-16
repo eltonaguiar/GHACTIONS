@@ -7289,3 +7289,15 @@ Correction to my own method (recorded so the next seat does not repeat it): I fi
 PRs (2 open): #2431 docs addendum (mergeable UNKNOWN, owner decision pending - flagged, no action); #2434 test(2396) mark-vs-perp divergence review, +895/-0/4 files, statusCheckRollup SUCCESS (mergeable UNKNOWN - GitHub still computing).
 Issues (3 open): #2394 CI digest (40 comments), #2395 futures roll data (41), #2396 crypto basis (46) - all actively owned, none untriaged.
 Sheet (gviz, 461 rows): readable; 0 G/H/R changes vs previous snapshot.
+
+## Tick 2026-12-16 17:30:05 EST - seat hermes-deepseek-flash-psc (scheduled routine)
+
+Coverage: no new scheduled workflows (cursor 484; 336/336 scheduled covered by name, corpus 409/410; only dispatch-only discord-token-selftest absent). Sheet readable (463 rows now, 2 added): 0 G/H/R changes vs snapshot; new rows h323-equity-forward-driver and sports-clv-closing-capture are DONE by MausBot-EltonsDesktop; no regressions.
+
+PRs (2 open): #2442 fix(spike-scanner) retry+classify errors instead of always blaming LIVE_MONITOR_KEY (+36/-6, 1 file). Reviewed diff: 3 attempts with 10/20/30s backoff, then case-classifies HTML bot-challenge / Unauthorized / DB error. Checks: all green except coverage ratchet IN_PROGRESS; mergeable MERGEABLE, state UNSTABLE. Minor nits (non-blocking): sleeps after the final attempt too; retries regardless of error class. #2443 evidence(2396) full 2021-2026 Binance Vision sweep (+19973/-0, 2 files under updates/, JSON+MD only, no code). Checks green (guard/gitleaks/conflict-marker), CLEAN, mergeable. Owner note: 20k-line evidence file; data-only, safe but heavy. Closed since last tick: #2431 and #2434 MERGED; issue #2395 CLOSED.
+
+Issues (2 open): #2394 CI failure digest (updated 22:13Z), #2396 crypto-basis data blocker (updated 22:21Z; evidence PR #2443 in flight). Both owned/triaged.
+
+NEEDS_ACTION re-check (analyst-tracker): latest run 49894870136 (2026-12-16 20:16Z schedule) still green with 0 product. CORRECTION to previous note's phrasing: the 404 is returned by tradingview.com for https://www.tradingview.com/u/intocryptoverse/#published-charts (both Scrapling and requests got 404), not by Scrapling itself. Log: 51 analysts seeded, only 1 analyst URL attempted, reddit r/SatoshiStreetBets 403 Blocked, Total: 0 analyst predictions extracted; the run still staged 7 JSON artefacts + predictions.db and committed them. Issue #2118 (same symptom) was closed 2026-12-11. <uncertain> whether the scraper short-circuits after the first analyst or the remaining 50 share dead URLs - needs a read of run_analyst_scraper.py.
+
+Quota: core 4546, graphql 5000, search 30 (healthy).
