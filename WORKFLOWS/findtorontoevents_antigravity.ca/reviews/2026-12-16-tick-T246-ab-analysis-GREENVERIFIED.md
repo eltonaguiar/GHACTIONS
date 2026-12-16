@@ -1,0 +1,9 @@
+- **Run 49725625260** (2026-12-16T05:20:32Z) — success, exit 0, verified
+- **Verbatim runtime log lines** from this workflow's own runs endpoint (not reused from a neighbour):
+    - `2026-12-16T05:22:08.0801935Z "final_equity_p95": 1462.85,`
+    - `2026-12-16T05:22:08.0805529Z "final_equity_p95": 8147.96,`
+    - `2026-12-16T05:22:08.0808938Z "final_equity_p95": 23485.63,`
+    - `2026-12-16T05:22:08.0812634Z "final_equity_p95": 48709.36,`
+    - `2026-12-16T05:22:08.0814436Z "threshold": 0.85,`
+    - `2026-12-16T05:22:08.0816944Z   "caveat": "v1 vol-state proxy uses rolling-|pnl|-stdev quartile because trading_picks lacks per-trade ATR. v2 should join an ATR snapshot from the price-cache table."`
+- Index updated: GREEN_VERIFIED
