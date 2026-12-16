@@ -1,0 +1,19 @@
+- **Run 49742314816** (2026-12-16T07:17:03Z) — success, exit 0, 16 log lines, 0 errors
+- **Verbatim runtime log lines** from this workflow's own runs endpoint (not reused from a neighbour):
+    - `2026-12-16 07:19:23.5086553Z Active signals: 5`
+  - `2026-12-16 07:19:23.5088198Z BUY   LTCUSDT          entry=41.68500137  conf=0.64  mode=SCALP`
+  - `2026-12-16 07:19:23.5089461Z BUY   KASUSDT          entry=0.02156985  conf=0.76  mode=SCALP`
+  - `2026-12-16 07:19:23.5090162Z BUY   TAOUSDT          entry=149.58000183  conf=0.65  mode=SCALP`
+  - `2026-12-16 07:19:23.5090650Z BUY   XLMUSDT          entry=0.115451  conf=0.57  mode=SCALP`
+  - `2026-12-16 07:19:23.5091160Z BUY   HYPEUSDT         entry=62.93999863  conf=0.62  mode=SCALP`
+  - `2026-12-16 07:19:23.5091752Z Market: F&G=6, bias=BULLISH, avg_rsi=45.1`
+  - `2026-12-16 07:19:23.5092209Z Next best buys (15):`
+  - `2026-12-16 07:19:23.5092748Z BTCUSDT      score=100.0 RSI= 34.9 24h=-0.27% verdict=STRONG_BUY`
+  - `2026-12-16 07:19:23.5093261Z BNBUSDT      score=100.0 RSI= 40.7 24h=+1.96% verdict=STRONG_BUY`
+  - `2026-12-16 07:19:23.5093782Z DOGEUSDT     score=100.0 RSI= 33.3 24h=-1.22% verdict=STRONG_BUY`
+  - `2026-12-16 07:19:23.5094316Z XRPUSDT      score=100.0 RSI= 36.5 24h=-0.19% verdict=STRONG_BUY`
+  - `2026-12-16 07:19:23.5094824Z ADAUSDT      score=100.0 RSI= 43.7 24h=+1.79% verdict=STRONG_BUY`
+  - `2026-12-16 07:19:23.5095393Z UNIUSDT      score=100.0 RSI= 40.8 24h=+0.67% verdict=STRONG_BUY`
+  - `2026-12-16 07:19:23.5095873Z ATOMUSDT     score=100.0 RSI= 27.2 24h=-2.04% verdict=STRONG_BUY`
+  - `2026-12-16 07:19:23.5096323Z SUIUSDT      score=100.0 RSI= 33.3 24h=-1.46% verdict=STRONG_BUY`
+- Index updated: GREEN_VERIFIED 376→377
