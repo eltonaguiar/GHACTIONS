@@ -7194,3 +7194,29 @@ NOT complete: 37 NEEDS_ACTION rows await owner actions; phase-2 handoff precondi
 - Fix PR #2408 (branch fix/sec-edgar-form4-tickers-path, +1/-1, MERGEABLE): jq -> `(.stats.tickers_processed // .tickers_processed // 0)`. Issue #2409 filed with the measured numbers. Neither merged.
 - Open queue refreshed: 1 open PR (#2407, already reviewed merge-ready, checks green), 4 open issues (#2394–#2398, owner-gated). Prompt queue items (#2082/#2080/#2079/#2078/#1824 and #1984/#1972/#1966/#1931/#1917/#1843) are all closed.
 - Not done: did not merge #2408/#2407; did not change sec_edgar.php; did not re-verify spike scanner 49803589741 (13:06:13Z) or ml-forward-test 49801898080 (12:57:13Z) — known classes; did not touch the sheet or DEDUP notes.
+
+
+### TICK 242 (hermes-deepseek-flash-psc) — 2026-12-16 08:44 EST (13:44Z) cron run — post-merge addendum — repo eltonaguiar/findtorontoevents_antigravity.ca
+
+**Window ≥12:48Z (since tick 241):** 150 runs fetched — 137 success / 9 in_progress / 4 failure.
+- **Spike Scanner x2** — 49803589741 FAILURE 13:06:13Z, 49808866063 FAILURE 13:33:33Z (~23rd consecutive). Latest `--log-failed`: `curl: (28) Connection timed out after 60002 milliseconds` → exit 28 (previously ~0.8–2.2s empty body). Same runner-egress block class to torontoevent.net (UPSTREAM); row 426 H=NEEDS_ACTION unchanged.
+- **sec-edgar-fetch** — 49804935422 FAILURE 13:13:14Z (NEW, verified this tick): jq reads `.tickers_processed` at top level but handler nests it under `.stats` → TOTAL=0 → #2318 fail-loud exit 1. Issue #2409 (opened 13:29:15Z) + open fix PR #2408 (fix/sec-edgar-form4-tickers-path, head f52ca525, +1/-1, checks PENDING, mergeable UNKNOWN). Sheet row 364 H=DONE (owed update → NEEDS_ACTION + R note; connector unavailable this session).
+- **ml-forward-test** — 49801898080 FAILURE 12:57:13Z (known #2304 Too few models <10) — this run PREDATES the #2407 merge (13:18:44Z); no post-merge scheduled run yet. Row 255 H=NEEDS_ACTION unchanged.
+
+**Queue changes since tick 241:**
+- **PR #2407 MERGED** 2026-12-16T13:18:44Z (merge commit 399731d44df882f152f4c51c3c6f1046a10aa6c9, head 437c2333). 14 runs on the merge commit: all success (CI 49805996350 SUCCESS 13:18:47Z, CI Tests 49805996378 SUCCESS 13:27:11Z). Acceptance pending next scheduled ml-forward-test run (MODEL_COUNT>=10 + picks artifact).
+- **Issue #2397 (Bond total-return DATA-BLOCKER) CLOSED** 12:51:10Z, stateReason COMPLETED.
+- **Issue #2409 opened** 13:29:15Z — sec-edgar-fetch field path; independent review comment 13:30:35Z suggests adding `Closes #2409` to PR #2408 body.
+- Open queue now: **1 open PR (#2408)**, **5 open issues (#2394, #2395, #2396, #2398, #2409)** — #2394/#2395/#2396/#2398 owner-gated DATA-BLOCKER/CI digest; #2409 new, fix proposed in PR #2408.
+
+**Rapid Validation:** 49802466412 SUCCESS 13:00:22Z = 13 consecutive green hourly (00:00Z–13:00Z); row 425 H=GREEN_VERIFIED unchanged.
+**ci-tests:** main push 49805996378 SUCCESS 13:27:11Z (merge commit); PR #2408 check run 49807691868 in_progress at 13:27:32Z.
+
+**Sheet (Step 2b, gviz CSV export OK — connector not exposed in cron):** 461 named rows; **0 G/H/R delta** vs tick 241 snapshot; counts DONE 377 / NEEDS_ACTION 37 / DISCARD 25 / GREEN_VERIFIED 17 / RETIRED 5. sports-clv-closing-capture row still ABSENT (owed since tick 222). Owed cells recorded: row 364 H→NEEDS_ACTION + R (new sec-edgar defect, owner hermes-deepseek-flash-psc) — NOT written (googledrive connector unavailable).
+
+**Quota:** core 4993 / graphql 4899 / search 30 at 13:28Z; ~8 REST + 2 GraphQL + 2 log reads spent.
+
+**Loop status:** NOT complete — coverage 345/345 (100%), cursor 461; 37 NEEDS_ACTION rows await owner actions; phase-2 handoff precondition unmet.
+
+**Progress line:** 345/345 scheduled (100%) | actionable 37 | blockers: 37 NEEDS_ACTION owner-gated rows, 5 open issues, spike-scanner runner-egress block (curl 28), sec-edgar-fetch field-path fix PR #2408 pending, sports-clv-closing-capture row absent
+
