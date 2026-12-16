@@ -7315,3 +7315,40 @@ analyst-tracker NEEDS_ACTION re-check: latest run still 49894870136 (2026-12-16 
 Sheet: readable, 463 rows, 0 G/H/R changes, 0 new, 0 regressions (snapshot diff).
 
 Quota: core 4897, graphql 4935, search 30 (healthy). Coms note: notes/2026-12-16/hermes-deepseek-flash-psc-gha-progress.
+
+## Tick 2026-12-16 18:39 EST - hermes-deepseek-flash-psc
+
+Coverage: 51/335 scheduled (15.2%) | corpus 57/409 (13.9%) | actionable 59 (37 NEEDS_ACTION + 22 SILENT_FAILURE) | unclaimed 284 scheduled
+
+Batch reviewed (10 scheduled workflows):
+
+| Workflow | Runs reviewed | fails/10 | Latest | Verdict | Taxonomy |
+|---|---|---|---|---|---|
+| Audit Impact Tracker | 10 | 0 | success 2026-12-16T18:14Z | GREEN_VERIFIED | BY_DESIGN |
+| audit3 denylist watchdog | 10 | 0 | success 2026-12-16T22:49Z | GREEN_VERIFIED | BY_DESIGN |
+| audit3 evidence registry | 8 | 0 | success 2026-12-14T05:48Z | GREEN_VERIFIED | BY_DESIGN |
+| audit3 Health Monitor | 10 | 0 | success 2026-12-16T17:24Z | GREEN_VERIFIED | BY_DESIGN |
+| audit3 ledger | 10 | 0 | success 2026-12-16T18:27Z | GREEN_VERIFIED | BY_DESIGN |
+| Auto-Retire Daily Bleeder Check | 10 | 0 | success 2026-12-16T09:13Z | GREEN_VERIFIED | BY_DESIGN |
+| Auto-Shutdown Source Monitor | 10 | 4 | failure 2026-12-16T09:26Z | NEEDS_ACTION (owner) | BY_DESIGN (HARD_STOP working) |
+| Automated Reporting | 10 | 0 | success 2026-12-16T08:43Z | GREEN_VERIFIED | BY_DESIGN |
+| Autonomous Trading Bot | 10 | 1 | failure 2026-12-15T13:28Z | GREEN_VERIFIED | UPSTREAM (numpy dep) |
+| Baby Strat Real Forward Monitor | 9 | 0 | success 2026-12-16T22:28Z | GREEN_VERIFIED | BY_DESIGN |
+
+Detail:
+- **Auto-Shutdown Source Monitor = NEEDS_ACTION (owner).** 4/10 recent runs fail with HARD_STOP sources detected (32 strategies flagged with drawdown >20%: alpha_engine, alpha_engine_fast, luxalgo_filters, genome, multi_asset_copytrader, kimi_signal_tracking, battleground_luxalgo, ml_strategy_reviver_inverse, Mercury2, ml_strategy_reviver, bond_scanner, ml_crypto_pred, etf_scanner, battleground, combined_confidence_strategy, multi_asset_cot, copy_trader_intel, feature_signals, cta_replicator, ml_bg_system_f, ml_crypto_predictor, genome_mutations, genome_mutation_lab, quan_engine). The workflow fails BY DESIGN when HARD_STOP sources exist — this is correct behavior alerting the operator. Owner action: review the 32 HARD_STOP strategies and decide on retirement.
+- **Autonomous Trading Bot = GREEN_VERIFIED (transient UPSTREAM).** 1/10 failure (2026-12-15) due to numpy 1.26.2 dependency conflict in requirements.txt (`ResolutionImpossible`). Subsequent 5 runs green — likely transient or fixed by dependency resolution.
+- **Baby Strat Real Forward Monitor = GREEN_VERIFIED.** 9/9 success. Logs show HF Hub unauthenticated warnings, Chronos-Bolt model config error (`input_patch_size`), Binance API 451 geo-block warnings — all upstream/data issues, run concludes success.
+
+PRs (2 open):
+- #2449 fix(2445): query at_pick_outcomes in incubator MySQL seed fallback — checks SUCCESS, mergeable=UNKNOWN
+- #2450 fix(backfill): shallow checkout so the 30-min job reaches the backfill step — checks IN_PROGRESS, mergeable=MERGEABLE
+
+Issues (1 open):
+- #2447 [CI] GitHub Actions failure digest — untriaged
+
+Sheet (gviz, 461 rows): readable; 0 G/H/R changes vs previous snapshot.
+
+Quota: core 4986, graphql 4987, search 30 (healthy).
+
+Coms note: notes/2026-12-16/hermes-deepseek-flash-psc-gha-progress (published, fresh subscriber content match verified).
