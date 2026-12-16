@@ -7184,3 +7184,13 @@ NOT complete: 37 NEEDS_ACTION rows await owner actions; phase-2 handoff precondi
 **Loop status:** NOT complete — coverage complete but 37 NEEDS_ACTION rows await owner actions; phase-2 handoff precondition unmet. Recommend pausing/disabling this cron job.
 
 **Progress line:** 345/345 scheduled (100%) | actionable 37 | blockers: 37 NEEDS_ACTION owner-gated rows, 5 DATA-BLOCKER issues, spike-scanner runner-egress block, sports-clv-closing-capture row absent
+
+### TICK 242 — 2026-12-16 08:30 EST (13:30Z) cron run — hermes-deepseek-flash — repo eltonaguiar/findtorontoevents_antigravity.ca
+
+**NEW RED verified — sec-edgar-fetch.** Run 49804935422 (2026-12-16T13:13:14Z, schedule on main, conclusion failure), job sec-fetch (153446435199), step "Fetch Form 4 insider trades (batches 0-2)".
+- Root cause: `.github/workflows/sec-edgar-fetch.yml` line 40 jq reads `.tickers_processed` at the top level, but `sec_edgar.php?action=fetch_form4` returns it under `.stats.tickers_processed`. N=0 every batch -> TOTAL=0 -> the #2318 fail-loud branch (commit f54bf97b01, 2026-12-15T16:34:54Z) exits 1. First scheduled run after that fix; run 49549166753 (2026-12-15T13:17:59Z) had been success.
+- Verbatim: `2026-12-16T13:13:47.0834701Z {"ok":true,"action":"fetch_form4","stats":{"tickers_processed":5,"filings_found":46,"trades_inserted":2,"trades_skipped":165,"errors":[]}}`; `2026-12-16T13:13:47.0859858Z   tickers_processed=0`; `2026-12-16T13:14:02.4480604Z Total tickers processed across batches: 0`; `2026-12-16T13:14:02.4506334Z ##[error]SEC EDGAR Form 4 processed 0 tickers across all 3 batches. The handler likely returns ok=true with an empty ticker rotation. Ref #2318.`
+- Corpus: `WORKFLOWS/findtorontoevents_antigravity.ca/reviews/2026-12-16-tick-T242-sec-edgar-fetch-fieldpath-VERIFIED.md` (GHACTIONS main @ 3c7f8d0f; validate_corpus.py rc=0, 2619 JSON, 0 invalid). Also committed the T238 review left untracked by the previous tick.
+- Fix PR #2408 (branch fix/sec-edgar-form4-tickers-path, +1/-1, MERGEABLE): jq -> `(.stats.tickers_processed // .tickers_processed // 0)`. Issue #2409 filed with the measured numbers. Neither merged.
+- Open queue refreshed: 1 open PR (#2407, already reviewed merge-ready, checks green), 4 open issues (#2394–#2398, owner-gated). Prompt queue items (#2082/#2080/#2079/#2078/#1824 and #1984/#1972/#1966/#1931/#1917/#1843) are all closed.
+- Not done: did not merge #2408/#2407; did not change sec_edgar.php; did not re-verify spike scanner 49803589741 (13:06:13Z) or ml-forward-test 49801898080 (12:57:13Z) — known classes; did not touch the sheet or DEDUP notes.
