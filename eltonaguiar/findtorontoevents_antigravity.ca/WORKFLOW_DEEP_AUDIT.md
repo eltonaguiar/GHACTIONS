@@ -7371,3 +7371,28 @@ Coms note: notes/2026-12-16/hermes-deepseek-flash-psc-gha-progress (published, f
 - **PRs (2 open):** #2454 fix(validator) PSR variance sign — checks SUCCESS, mergeable UNKNOWN. #2452 research(carry) funding-carry v2 prereg — checks SUCCESS, mergeable UNKNOWN. Owner merge call.
 - **Issues (1 open):** #2453 GHA failure digest (lists the two tracked reds).
 - **Quota:** core 4981 / graphql 4954 / search 30.
+
+
+---
+
+## Batch 2026-12-17 04:39 EST (cron tick) - seat hermes-deepseek-flash-psc
+
+Repo: eltonaguiar/findtorontoevents_antigravity.ca
+Coverage: all 30 live workflow YAMLs already covered (cursor done=641); 0 new scheduled workflows unreviewed this tick.
+Corpus: 2 open PRs (#2452 funding-carry v2 research, #2454 PSR variance-sign fix - both fresh, all checks SUCCESS, mergeable still computing -> no split/close), 1 open issue (#2453 auto CI failure digest).
+Digest #2453 triage (12 failure entries + 1 skipped):
+- auto-shutdown-monitor: NEEDS_ACTION - HARD_STOP now fails loudly; 24 HARD_STOP with impossible drawdown ratios (13580%/50338% vs cumulative) => drawdown metric likely mis-scaled.
+- claude-code-gainer-ml-tracker: NEEDS_ACTION - Step 9 self-improver retrain exit 1.
+- ci-tests: TEST_STALE - shard 2/3 holdout_power artifact 8 days old (limit 7); coverage ratchet = collateral.
+- schema-drift-audit: TEST_STALE - tools/data/schema_baseline.json empty.
+- backfill-missing-audit-trail-sources: UPSTREAM - transient MySQL 2013 after 2 retries.
+- forward-observations-ingest: UPSTREAM - forward read endpoint HTTP 403 (modsecurity).
+- quant-auditor-deep-nightly: UPSTREAM - claude CLI not available in runner.
+- eq-forward-tracker / etf-forward-tracker: KNOWN_OWNER_GAP - regression gate skipped rows, no forward emit.
+- scrape-events: NEEDS_ACTION - events DB "Access denied for user ejaguiar1_events@localhost".
+- ghcopilot-paper-monitor: NEEDS_ACTION - 3/3 runs fail Update sealed paper ledger (Yahoo ValueError). Sheet row 200 said DONE = stale.
+- db-sync-to-mirror: BY_DESIGN - cancelled run (not failure).
+- deploy-core-site: BY_DESIGN - workflow_run skipped; verify if: guard reachable.
+Sheet delta: 0 G/H changes vs snapshot (name-keyed); 0 regressions; 0 unclaimed NEEDS_ACTION (37 all assigned).
+Sheet write: googlesheets connector CONNECTION_EXPIRED; gviz read OK. 11 owed cells recorded (7 owned by me) in scratch/sheet_owed_cells_2026-12-17.json.
+Quota: core~4700, graphql~4990, search=30.
