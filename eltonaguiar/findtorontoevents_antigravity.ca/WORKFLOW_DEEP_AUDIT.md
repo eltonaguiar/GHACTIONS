@@ -7424,3 +7424,26 @@ PR triage: #2458 (demote 12 negative-OOS CRYPTO strategies) reviewed - +99/-0 ov
 Sheet delta: gviz CSV export 200 (463 rows); 0 G/H/R changes vs snapshot; 0 regressions. Status unchanged: DONE=379 NEEDS_ACTION=37 DISCARD=25 GREEN_VERIFIED=17 RETIRED=5.
 Sheet writes: googledrive connector unavailable in this cron toolset; owed cells remain pending (ghcopilot-paper-monitor row 199, weekly_score_quartile_spread row 443, worldclass-pipeline row 457).
 Quota: core 4732, graphql 5000, search 30.
+
+
+---
+### Tick 2026-12-17 18:10 EST (hermes-deepseek-flash-psc)
+
+- Quota at start: core 4998 / graphql 4996 / search 30.
+- Registry: 444 live workflows; coverage 336/336 scheduled reviewed (100%).
+- NEEDS_ACTION recheck: 10 rows rechecked against live runs -> all 10 currently green
+  (deploy-vetted-picks, dna_strategy_pipeline, rapid-validation-claudecode_feb152026,
+  refresh-top-movies, simulation-picks-resolver, spike-scanner, stock-picks-writer,
+  strategy-health-report, audit-dashboard, audit3-evidence). Green runs do not clear the
+  underlying findings for 8 of them (masked deploy, tier-filter 0 picks, disabled deploy
+  workflow, gated steps on absent repo variables, stale dashboard page JSON, silent
+  test-stale scans) -> only audit3-evidence was closed (row 38 -> DONE; its sole finding
+  was the 12-09 zero-job startup storm, latest run 49222205492 success 12-14).
+- Still red: scrape-events (run 49980515609) - server-side events DB credential
+  "Access denied for user 'ejaguiar1_events'@'localhost'" + 403 anti-bot on source sites.
+  backtest-trades-import, weekly-filter, strategy-tribunal now green on latest runs;
+  db-sync-to-mirror cancelled by design.
+- Sheet delta: 1 row changed (audit3-evidence H/R). Status totals: DONE 380,
+  NEEDS_ACTION 36, DISCARD 25, GREEN_VERIFIED 17, RETIRED 5.
+- PRs open: #2457, #2458 (unchanged). Issues open: #2453 (digest tracking), #2456
+  (data-pipeline false-positive on conclusion; okx NoneType + 0-row crypto fetch real).
