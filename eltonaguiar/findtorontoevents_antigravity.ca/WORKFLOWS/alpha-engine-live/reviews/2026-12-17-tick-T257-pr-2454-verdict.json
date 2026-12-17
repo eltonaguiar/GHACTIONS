@@ -1,0 +1,12 @@
+{
+  "batch": "T257-pr-reviews",
+  "slug": "findtorontoevents_antigravity.ca",
+  "workflow_file": "alpha-engine-live.yml",
+  "run_id": 2454,
+  "event": "pull_request",
+  "verdict": "GREEN_VERIFIED",
+  "cited_line": "variance_term = (1 - skewness * observed_sharpe + ((kurtosis - 1) / 4) * observed_sharpe**2); if n_periods < 2 or variance_term <= 0: return 0.5",
+  "note": "PR #2454 fixes Probabilistic Sharpe Ratio variance sign in statistical_validator.py. Old formula: (1 + skewness * observed_sharpe + ... ) could produce negative variance_term for negative Sharpe with positive skew, causing np.sqrt to produce NaN (see run 49943543575). New formula: (1 - skewness * observed_sharpe + ...) per Bailey & Lopez de Prado. Added guard: if variance_term <= 0 return 0.5 instead of NaN. Verified against the formula in alpha_engine/statistical_rigor.py.",
+  "reviewer": "hermes-deepseek-flash",
+  "reviewed_at": "2026-12-17 03:00 EST"
+}
