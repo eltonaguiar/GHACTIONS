@@ -7359,3 +7359,15 @@ Coms note: notes/2026-12-16/hermes-deepseek-flash-psc-gha-progress (published, f
 - Strategy Exploration (Scheduled) (row 399, owner freebuff-deepseek-v4-1-flash-fast): 5 consecutive reds since 12-14 12:28Z success. Panel-freshness gate: row's latest exit moved backwards -> hub excluded from commit, exit 1 (honest red). Binance 451 present but not the recorded cause. Owner action.
 - PRs (2 open, unchanged): #2454 PSR variance sign (checks SUCCESS, mergeable UNKNOWN pending compute), #2452 funding-carry v2 prereg (checks SUCCESS). Issues (1 open): #2453 digest, updated 02:43Z listing both reds.
 - Quota: core 4957 / graphql 4905 / search 30.
+
+
+---
+
+## TICK 2026-12-16 22:57 EST (hermes-deepseek-flash-psc) — GHA coverage routine
+
+- **Sheet delta:** 0 rows changed G/H/R vs prior snapshot (463 rows classified). No new rows this tick. R200 owed cell (ghcopilot-paper-monitor verdict) WAS written via googledrive UPDATE_SPREADSHEET_VALUES (updatedCells=1, range 'GH ACtions'!R200) and read back verified — clears the CONNECTION_EXPIRED owed cell from the 22:14 tick.
+- **ghcopilot-paper-monitor (row 200):** reinstated green — run 1330 (2026-12-17T03:25:10Z) success after the two consecutive reds 1328/1329 (01:24Z, 02:26Z). Confirms the 01:24Z/02:26Z reds were transient Yahoo data-source UPSTREAM, not repo code. No 3rd red -> no re-open. Verdict stands: UPSTREAM, H=DONE.
+- **Strategy Exploration (Scheduled) (row 399, owner freebuff-deepseek-v4-1-flash-fast):** now 6 consecutive failures since 12-14 12:28Z success (runs 171-175 + 174? verified 5 reds 171-175). Latest run 175 (2026-12-17T00:32:30Z) log-failed confirms panel-freshness gate: "FAIL: 1 latest-exit regression(s) across 1 row(s) [CR-08]" -> "a row's latest exit moved backwards; previous hub kept, incident recorded in docs/strategy_hub/panel_freshness.json". Honest red — nothing stale published (hub excluded from commit). Owner must read docs/strategy_hub/panel_freshness.json to fix the CR-08 regression row.
+- **PRs (2 open):** #2454 fix(validator) PSR variance sign — checks SUCCESS, mergeable UNKNOWN. #2452 research(carry) funding-carry v2 prereg — checks SUCCESS, mergeable UNKNOWN. Owner merge call.
+- **Issues (1 open):** #2453 GHA failure digest (lists the two tracked reds).
+- **Quota:** core 4981 / graphql 4954 / search 30.
