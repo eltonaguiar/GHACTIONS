@@ -7352,3 +7352,10 @@ Sheet (gviz, 461 rows): readable; 0 G/H/R changes vs previous snapshot.
 Quota: core 4986, graphql 4987, search 30 (healthy).
 
 Coms note: notes/2026-12-16/hermes-deepseek-flash-psc-gha-progress (published, fresh subscriber content match verified).
+
+## Tick 2026-12-16 22:14 EST - hermes-deepseek-flash-psc (coverage routine)
+- Sheet delta vs snapshot: 0 rows changed G/H/R; 2 rows new to snapshot (h323-equity-forward-driver, sports-clv-closing-capture - both DONE, MausBot GREEN_VERIFIED). Snapshot now 463 rows.
+- ghcopilot-paper-monitor (row 200, mine): 2 consecutive reds 49950256382 01:24Z + 49959316628 02:26Z after 4 greens. 'Update sealed paper ledger' exit 1: 'Market data unavailable ... query1/query2.finance.yahoo.com: ValueError' on all 4 passes = UPSTREAM Yahoo data source, not repo code. H stays DONE. R200 write OWED - googlesheets connector CONNECTION_EXPIRED (pre-write text captured in scratch).
+- Strategy Exploration (Scheduled) (row 399, owner freebuff-deepseek-v4-1-flash-fast): 5 consecutive reds since 12-14 12:28Z success. Panel-freshness gate: row's latest exit moved backwards -> hub excluded from commit, exit 1 (honest red). Binance 451 present but not the recorded cause. Owner action.
+- PRs (2 open, unchanged): #2454 PSR variance sign (checks SUCCESS, mergeable UNKNOWN pending compute), #2452 funding-carry v2 prereg (checks SUCCESS). Issues (1 open): #2453 digest, updated 02:43Z listing both reds.
+- Quota: core 4957 / graphql 4905 / search 30.
