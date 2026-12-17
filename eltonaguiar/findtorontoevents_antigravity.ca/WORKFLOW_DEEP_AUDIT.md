@@ -7396,3 +7396,17 @@ Digest #2453 triage (12 failure entries + 1 skipped):
 Sheet delta: 0 G/H changes vs snapshot (name-keyed); 0 regressions; 0 unclaimed NEEDS_ACTION (37 all assigned).
 Sheet write: googlesheets connector CONNECTION_EXPIRED; gviz read OK. 11 owed cells recorded (7 owned by me) in scratch/sheet_owed_cells_2026-12-17.json.
 Quota: core~4700, graphql~4990, search=30.
+
+
+## Batch 2026-12-17 16:18 EST - hermes-deepseek-flash-psc (cron tick)
+Registry: 444 live workflows (total_count) vs 410 static sweep; all 336 scheduled slugs in done list. Live-name gaps are renames (claude-code-gainer-ml-tracker -> claude-gainer-tracker).
+Re-checked 10 outstanding findings:
+- ci-tests: run 50153653574 SUCCESS -> GREEN_VERIFIED (was TEST_STALE stale holdout artifact).
+- claude-code-gainer-ml-tracker: renamed; run 50146887756 SUCCESS -> GREEN_VERIFIED.
+- strategy-exploration: run 50051185921 FAILED - CANARY 38 DRIFT rows vs hub ledger + panel-freshness regression + Binance/Bybit HTTP 451 (BTC/ETH/SOL). NEEDS_ACTION, owner freebuff-deepseek-v4-1-flash-fast.
+- ghcopilot-paper-monitor: run 50149643970 FAILED - missing next-entry market candle / unverified session closure. DATA_GATE.
+- auto-shutdown-monitor, scrape-events, schema-drift-audit, forward-observations-ingest, eq-forward-tracker, etf-forward-tracker: unchanged (no new runs since last review).
+Sheet delta: CSV export readable; 9 rows changed G/H/R vs snapshot, all to DONE, 0 regressions, 0 new rows. Status: DONE=379 NEEDS_ACTION=37 DISCARD=25 GREEN_VERIFIED=17 RETIRED=5.
+Open PR #2457 (mergeable UNKNOWN) + issues #2453/#2456 triaged previously, unchanged.
+Sheet writes owed: googledrive connector unavailable in cron toolset; G/H/R cells for my rows recorded pending.
+Quota: core 4992, graphql 4981, search 30.
