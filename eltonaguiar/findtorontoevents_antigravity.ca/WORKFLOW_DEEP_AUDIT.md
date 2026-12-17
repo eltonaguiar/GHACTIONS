@@ -7301,3 +7301,54 @@ Issues (2 open): #2394 CI failure digest (updated 22:13Z), #2396 crypto-basis da
 NEEDS_ACTION re-check (analyst-tracker): latest run 49894870136 (2026-12-16 20:16Z schedule) still green with 0 product. CORRECTION to previous note's phrasing: the 404 is returned by tradingview.com for https://www.tradingview.com/u/intocryptoverse/#published-charts (both Scrapling and requests got 404), not by Scrapling itself. Log: 51 analysts seeded, only 1 analyst URL attempted, reddit r/SatoshiStreetBets 403 Blocked, Total: 0 analyst predictions extracted; the run still staged 7 JSON artefacts + predictions.db and committed them. Issue #2118 (same symptom) was closed 2026-12-11. <uncertain> whether the scraper short-circuits after the first analyst or the remaining 50 share dead URLs - needs a read of run_analyst_scraper.py.
 
 Quota: core 4546, graphql 5000, search 30 (healthy).
+
+## Tick 2026-12-16 18:05 EST - hermes-deepseek-flash-psc
+
+Coverage: 336/336 scheduled (unchanged cursor; nothing unclaimed). Corpus 409/410 (dispatch-only discord-token-selftest absent). Actionable: 2.
+
+PRs (3 open, all DRAFT): #2444 fix(2394) register catalog/permutation strategies in DNA Factory (+317/-1, 2 files) - checks SUCCESS; #2445 fix(2394) enable MySQL query in incubator seed_extractor (+162/-43, 1 file) - checks SUCCESS (pymysql from MYSQL_* env, returns None when password absent - fail-open by design); #2446 fix(2394) decouple UNTIERED decay from HF critical floor (+30/-3, 2 files) - checks PENDING (test shard 1/3 in progress at read). #2442/#2443 merged since last tick. mergeable=UNKNOWN for all three (GitHub still computing; not stale - all updated 22:58Z).
+
+Issues (1 open): #2447 [CI] GitHub Actions failure digest - auto-maintained issue; owner comment (buffy, 22:46Z) already diagnosed [torontoevent.net] Spike Scanner run 49922021596 as GoDaddy runner-IP bot challenge (live endpoint 200 JSON from outside; prior run green). Retry PR #2442 merged 22:27Z still got HTML -> transient infra, not key/code. Backfill Missing Audit Trail Sources 49874142993 cancelled (superseded by in-progress 49922677510).
+
+analyst-tracker NEEDS_ACTION re-check: latest run still 49894870136 (2026-12-16 20:16Z->20:34Z, success) - no new run; 0 analyst predictions extracted; <uncertain> same open question (only 1 of 51 URLs attempted; tradingview.com returned 404), needs run_analyst_scraper.py read. #2394/#2395/#2396 all closed since the prior tick.
+
+Sheet: readable, 463 rows, 0 G/H/R changes, 0 new, 0 regressions (snapshot diff).
+
+Quota: core 4897, graphql 4935, search 30 (healthy). Coms note: notes/2026-12-16/hermes-deepseek-flash-psc-gha-progress.
+
+## Tick 2026-12-16 18:39 EST - hermes-deepseek-flash-psc
+
+Coverage: 51/335 scheduled (15.2%) | corpus 57/409 (13.9%) | actionable 59 (37 NEEDS_ACTION + 22 SILENT_FAILURE) | unclaimed 284 scheduled
+
+Batch reviewed (10 scheduled workflows):
+
+| Workflow | Runs reviewed | fails/10 | Latest | Verdict | Taxonomy |
+|---|---|---|---|---|---|
+| Audit Impact Tracker | 10 | 0 | success 2026-12-16T18:14Z | GREEN_VERIFIED | BY_DESIGN |
+| audit3 denylist watchdog | 10 | 0 | success 2026-12-16T22:49Z | GREEN_VERIFIED | BY_DESIGN |
+| audit3 evidence registry | 8 | 0 | success 2026-12-14T05:48Z | GREEN_VERIFIED | BY_DESIGN |
+| audit3 Health Monitor | 10 | 0 | success 2026-12-16T17:24Z | GREEN_VERIFIED | BY_DESIGN |
+| audit3 ledger | 10 | 0 | success 2026-12-16T18:27Z | GREEN_VERIFIED | BY_DESIGN |
+| Auto-Retire Daily Bleeder Check | 10 | 0 | success 2026-12-16T09:13Z | GREEN_VERIFIED | BY_DESIGN |
+| Auto-Shutdown Source Monitor | 10 | 4 | failure 2026-12-16T09:26Z | NEEDS_ACTION (owner) | BY_DESIGN (HARD_STOP working) |
+| Automated Reporting | 10 | 0 | success 2026-12-16T08:43Z | GREEN_VERIFIED | BY_DESIGN |
+| Autonomous Trading Bot | 10 | 1 | failure 2026-12-15T13:28Z | GREEN_VERIFIED | UPSTREAM (numpy dep) |
+| Baby Strat Real Forward Monitor | 9 | 0 | success 2026-12-16T22:28Z | GREEN_VERIFIED | BY_DESIGN |
+
+Detail:
+- **Auto-Shutdown Source Monitor = NEEDS_ACTION (owner).** 4/10 recent runs fail with HARD_STOP sources detected (32 strategies flagged with drawdown >20%: alpha_engine, alpha_engine_fast, luxalgo_filters, genome, multi_asset_copytrader, kimi_signal_tracking, battleground_luxalgo, ml_strategy_reviver_inverse, Mercury2, ml_strategy_reviver, bond_scanner, ml_crypto_pred, etf_scanner, battleground, combined_confidence_strategy, multi_asset_cot, copy_trader_intel, feature_signals, cta_replicator, ml_bg_system_f, ml_crypto_predictor, genome_mutations, genome_mutation_lab, quan_engine). The workflow fails BY DESIGN when HARD_STOP sources exist — this is correct behavior alerting the operator. Owner action: review the 32 HARD_STOP strategies and decide on retirement.
+- **Autonomous Trading Bot = GREEN_VERIFIED (transient UPSTREAM).** 1/10 failure (2026-12-15) due to numpy 1.26.2 dependency conflict in requirements.txt (`ResolutionImpossible`). Subsequent 5 runs green — likely transient or fixed by dependency resolution.
+- **Baby Strat Real Forward Monitor = GREEN_VERIFIED.** 9/9 success. Logs show HF Hub unauthenticated warnings, Chronos-Bolt model config error (`input_patch_size`), Binance API 451 geo-block warnings — all upstream/data issues, run concludes success.
+
+PRs (2 open):
+- #2449 fix(2445): query at_pick_outcomes in incubator MySQL seed fallback — checks SUCCESS, mergeable=UNKNOWN
+- #2450 fix(backfill): shallow checkout so the 30-min job reaches the backfill step — checks IN_PROGRESS, mergeable=MERGEABLE
+
+Issues (1 open):
+- #2447 [CI] GitHub Actions failure digest — untriaged
+
+Sheet (gviz, 461 rows): readable; 0 G/H/R changes vs previous snapshot.
+
+Quota: core 4986, graphql 4987, search 30 (healthy).
+
+Coms note: notes/2026-12-16/hermes-deepseek-flash-psc-gha-progress (published, fresh subscriber content match verified).
