@@ -7410,3 +7410,17 @@ Sheet delta: CSV export readable; 9 rows changed G/H/R vs snapshot, all to DONE,
 Open PR #2457 (mergeable UNKNOWN) + issues #2453/#2456 triaged previously, unchanged.
 Sheet writes owed: googledrive connector unavailable in cron toolset; G/H/R cells for my rows recorded pending.
 Quota: core 4992, graphql 4981, search 30.
+
+
+## Batch 2026-12-17 17:01 EST - hermes-deepseek-flash-psc (cron tick)
+Registry: 444 live workflows (total_count) vs 410 static sweep; all 336 scheduled slugs in done list (recheck: no new scheduled names).
+Re-checked the 6 failures in the 20:14-21:56Z run window (300 runs):
+- Portfolio Trackers (Real Money + Theory): run 50154571032 FAILED - "No module named alpha_engine.real_money_tracker" and "...portfolio_theories" while both files exist at the checked-out sha 27a44be0 (raw 200). Runner workspace / partial-clone fault, not the workflow's code -> INFRA/UPSTREAM, re-run.
+- Signal Integrator - Isolated Source Aggregator: run 50148966050 FAILED - alpha_engine/isolated_signal_integrator.py missing in workspace after Checkout logged "fatal: protocol error: bad pack header" + 8 min retry. INFRA, re-run.
+- GHA Skipped-Run Gate: run 50149707548 FAILED (true positive) - gate found skipped latest run deploy-findcryptopairs-ftp.yml (run 50158447239). That deploy is guarded by if: workflow_run.conclusion == 'success' and its upstream Rapid Fire - NOW Scanner concluded cancelled, so the skip is BY_DESIGN. Gate self-test 11 passed. Add --allow deploy-findcryptopairs-ftp.yml or fix the cancelled upstream.
+- GHCOPILOT prospective paper monitor: runs 50149643970 + 50161095247 FAILED - known DATA_GATE "missing next-entry market candle or unverified session closure" (trade 1f44d51da1d39f0484a7c2fb). Unchanged, owner gap.
+- Protected Path Guard: run 50153653479 = PR #2457's guard check, known dirty self-hosted workspace.
+PR triage: #2458 (demote 12 negative-OOS CRYPTO strategies) reviewed - +99/-0 over 3 files; verified against alpha_engine/data/walkforward_results.json at head fb5027b8: all 12 blocked rows have negative wf_oos_sharpe, keepers positive and unblocked, test pins both. "unknown" (-10.35) deliberately not blocked - it is a fallback bucket, not a strategy name. Checks: 3/3 test shards, coverage ratchet, audit, gitleaks green; f821 + guard queued. Code verdict APPROVE; merge is the owner's call. #2457 unchanged (MERGEABLE/UNSTABLE, guard infra).
+Sheet delta: gviz CSV export 200 (463 rows); 0 G/H/R changes vs snapshot; 0 regressions. Status unchanged: DONE=379 NEEDS_ACTION=37 DISCARD=25 GREEN_VERIFIED=17 RETIRED=5.
+Sheet writes: googledrive connector unavailable in this cron toolset; owed cells remain pending (ghcopilot-paper-monitor row 199, weekly_score_quartile_spread row 443, worldclass-pipeline row 457).
+Quota: core 4732, graphql 5000, search 30.
