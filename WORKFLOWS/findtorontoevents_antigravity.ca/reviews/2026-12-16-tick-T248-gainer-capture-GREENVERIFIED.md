@@ -1,0 +1,6 @@
+- **Run 49929176333** (2026-12-16T23:14:27Z) — success, exit 0, verified
+- **Verbatim runtime log lines** from this workflow's own runs endpoint (not reused from a neighbour):
+    - `2026-12-16T23:14:27.3331086Z   gainer_momentum_portfolio: NVDABUSDT @ 125.83 (TP 140.93 / SL 118.28) conf=0.82`
+    - `2026-12-16T23:14:27.3331630Z   gainer_momentum_portfolio: INITUSDT @ 0.17866 (TP 0.200099 / SL 0.16794) conf=0.75`
+    - `2026-12-16T23:14:27.3332170Z   gainer_momentum_portfolio: SNDKBUSDT @ 93.7 (TP 104.944 / SL 88.078) conf=0.72`
+- Index updated: GREEN_VERIFIED
