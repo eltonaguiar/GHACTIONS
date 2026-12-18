@@ -1,5 +1,5 @@
 # Badge-only backlog batch T269 (2026-12-18)
-Reviewer: hermes-deepseek-flash. Eight SCHEDULED workflows adjudicated against each workflow's own
+Reviewer: hermes-deepseek-flash. Nine SCHEDULED workflows adjudicated against each workflow's own
 latest completed run in the corpus, resolved from that workflow's runs/ log directory (run id = the
 log filename prefix). Run id taken from that workflow's own run archive. Source-echo lines
 (`print(...)`, `echo "..."`, `##[group]Run`, leading `#`) were rejected; the quoted line is runtime output.
@@ -23,7 +23,7 @@ log filename prefix). Run id taken from that workflow's own run archive. Source-
 - `2026-12-07T06:47:49.1806764Z ============================================`
 - `2026-12-07T06:47:49.2650293Z [risk_metrics] Loaded 500 closed picks from closed_picks.json (fallback)`
 - `2026-12-07T06:47:49.2651074Z [risk_metrics] Saved to .../alpha_engine/data/risk_metrics.json`
-- `2026-12-07T06:47:49.2652095Z [risk_metrics] IC data saved to .../alpha_engine/data/precision_recall_report.json`
+- `2026-12-07T06:47:49.2651095Z [risk_metrics] IC data saved to .../alpha_engine/data/precision_recall_report.json`
 - note: risk metrics and IC analysis executed successfully over 500 closed picks, wrote risk_metrics.json + precision_recall_report.json. 0 `##[error]`, 0 Traceback. WARNING: High concentration -- few picks drive most PnL is a data-quality advisory, not a run failure.
 
 ### audit3-evidence - run 47758436650 - GREEN_VERIFIED
@@ -68,15 +68,21 @@ log filename prefix). Run id taken from that workflow's own run archive. Source-
 - `2026-12-08T21:24:34.9825161Z Version: 20261111.635`
 - note: workflow executed cleanly with no errors or tracebacks. 0 `##[error]`, 0 Traceback.
 
+### GHA Workflow Census - run 50294516152 - GREEN_VERIFIED
+- `2026-12-18T12:24:33.1788080Z chore(gha): workflow census 2026-12-18T12:24Z`
+- `2026-12-18T12:24:33.4590784Z 1 file changed, 961 insertions(+), 919 deletions(-)`
+- `2026-12-18T12:24:36.8106977Z Pushed successfully on attempt 1`
+- note: census completed successfully, updated reports/gha_workflow_census.json with 961 insertions, 919 deletions. Pushed to origin/main. 0 `##[error]`, 0 Traceback.
+
 ## How verified
 - run ids taken from each workflow's own `runs/<workflow>/logs/` archive (log filename prefix = run id); never reused from a neighbouring workflow.
 - log text decompressed from `runs/<workflow>/logs/<run_id>_*.log.gz`; lines kept only when prefixed by a GHA timestamp `^<YYYY-MM-DDTHH:MM:SS...Z>` and after rejecting source-echo (`print(`, `echo "`, `##[group]Run`, `def `, `f"`, leading `#`).
-- All 8 are category=scheduled (meta.json event_type=schedule).
+- All 9 are category=scheduled (meta.json event_type=schedule).
 
 ## What this tick did NOT do
-- No additional badge batches beyond this unit of 8 workflows.
+- No additional badge batches beyond this unit of 9 workflows.
 - No PR reviews, merges, or issue comments beyond this batch.
 - No workflow YAML modifications or PR openings (read-only per cron constraints).
 - Did not commit the pre-existing untracked files (not authored this tick).
 
-## Generated 2026-12-18 06:44:00 EST
+## Generated 2026-12-18 07:26:00 EST
