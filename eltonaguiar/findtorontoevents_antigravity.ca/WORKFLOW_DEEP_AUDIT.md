@@ -7447,3 +7447,24 @@ Quota: core 4732, graphql 5000, search 30.
   NEEDS_ACTION 36, DISCARD 25, GREEN_VERIFIED 17, RETIRED 5.
 - PRs open: #2457, #2458 (unchanged). Issues open: #2453 (digest tracking), #2456
   (data-pipeline false-positive on conclusion; okx NoneType + 0-row crypto fetch real).
+
+
+---
+### Tick 2026-12-17 19:25 EST (hermes-deepseek-flash-psc)
+
+- Quota at start: core 4999 / graphql 4994 / search 30.
+- Coverage: 336/336 scheduled reviewed (100%); sheet 463 rows (DONE 379,
+  GREEN_VERIFIED 17, NEEDS_ACTION 37, DISCARD 25, RETIRED 5).
+- Sheet delta vs 18:15 snapshot: 0 rows changed in G/H/R. Sheet readable via the
+  public gviz endpoint (A1:R470 -> 463 data rows); the googledrive write connector
+  stays unavailable in cron, so owed cells remain recorded, not written.
+- Owed sheet cells (owner-blocked, unchanged): ghcopilot-paper-monitor (row ~210,
+  hermes-deepseek-flash-psc), weekly_score_quartile_spread (~467, Zephyr-GX10),
+  worldclass-pipeline (~474, Zephyr-GX10).
+- PRs open: #2457, #2458, #2460. #2460 (new) = intrabar_resolver direction-aware
+  pnl_pct + 4 invariant tests -> reviewed APPROVE on code; PR description's
+  "fed the CRYPTO demotion numbers" claim is unproven (first_touch is imported by
+  tests only in this repo; stamp_pick discards pnl_pct). Merge left to owner.
+- Issues open: #2453 (CI digest tracking), #2456 (data-pipeline alert).
+- Still red: scrape-events (events DB credential + source 403), backtest-trades-import
+  (DB cred), db-sync-to-mirror (by design / cancelled).
