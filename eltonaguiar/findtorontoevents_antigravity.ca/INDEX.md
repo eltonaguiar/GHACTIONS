@@ -165,7 +165,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `ema-retracement-scan` | 3 | 250 | 0 | 48795670326 | STABLE | 48795670326 | - |
 | GREEN_VERIFIED | Q4 | schedule | `enhanced-ml-crypto` | 5 | 893 | 0 | 48785760522 | STABLE | 48785760522 | - |
 | GREEN_VERIFIED | Q4 | schedule | `equities-agent` | 0 | 16 | 0 | 48791050963 | STABLE | 48791050963 | - |
-| GREEN_VERIFIED | Q4 | schedule | `etf-agent` | 4 | 13 | 0 | 48324975384 | STABLE | 48324975384 | - |
+| RED | Q4 | schedule | `etf-agent` | 4 | 13 | 0 | 50315286226 | STABLE | 50315286226 | - |
 | GREEN_VERIFIED | Q4 | schedule | `etf-bond-scanner` | 4 | 84 | 0 | 48793935189 | STABLE | 48793935189 | - |
 | GREEN_VERIFIED | Q4 | schedule | `etf-trend-forward-month-end` | 2 | 91 | 0 | 48179345675 | STABLE | 48179345675 | - |
 | GREEN_VERIFIED | Q4 | schedule | `fc-crypto-pro` | 1 | 97 | 0 | 48787392267 | STABLE | 48787392267 | - |
