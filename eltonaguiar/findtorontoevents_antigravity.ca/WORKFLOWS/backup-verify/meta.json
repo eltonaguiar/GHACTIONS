@@ -7,36 +7,45 @@
   "log": {
    "files": 1,
    "path": "runs/backup-verify/logs/",
-   "run_id": 45782858761
+   "run_id": 49483102061
   },
   "run_json": {
    "jobs": 1,
    "path": "runs/backup-verify/jobs_45782858761.json",
-   "run_id": 45782858761
+   "run_id": 49483102061
   },
   "workflow_yml": {
-   "sha256": "8f1a3f82df550e30536ba3be12b452acd656ebca51fd854dac9446574b8a0b27",
    "bytes": 13303,
-   "git_blob_sha": "0f7a3fa6da2ab258d43e5c7204fd95bcceec04bd",
    "captured_at": "2026-12-10T12:31:17Z",
+   "git_blob_sha": "0f7a3fa6da2ab258d43e5c7204fd95bcceec04bd",
+   "sha256": "8f1a3f82df550e30536ba3be12b452acd656ebca51fd854dac9446574b8a0b27",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "backup-verify.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-11-26T08:24:47Z",
+  "at": "2026-12-15T06:53:30Z",
   "branch": "main",
   "conclusion": "success",
-  "id": 45782858761
+  "id": 49483102061
  },
- "last_reviewed_utc": "2026-12-09T12:50:00Z",
+ "last_reviewed_utc": "2026-12-19T18:00:00Z",
+ "last_verified_run_id": 49483102061,
  "metrics_measured": {
   "avg_minutes": 0.37,
   "failure_rate": 0.0,
   "failures": 0,
   "runs": 2,
   "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "writes": []
  },
  "path": ".github/workflows/backup-verify.yml",
  "priority": {
@@ -50,8 +59,8 @@
   "source": "tracker"
  },
  "priority_quadrant": "Q?",
- "reviewed_at": "2026-12-10",
- "reviewed_by": "opencode-gemini-4-neon",
+ "reviewed_at": "2026-12-19",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 1,
@@ -61,14 +70,6 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "CLOSED AS TRANSIENT, ROOT-CAUSED (hermes-mercury3, 2026-12-10). Run #15, 2026-12-09T10:47Z: zero-job startup failure. That was not a workflow defect: at SHA 73ce5df93dc496d6691258f564bfec7488729149 on branch fix/forward-trackers-20261209 this file carried UNRESOLVED MERGE-CONFLICT MARKERS (<<<<<<< HEAD / ======= / >>>>>>> origin/main), so GitHub could not parse it - the run is named after the file PATH instead of the workflow name, has 0 jobs, and concludes failure. The same SHA produced the whole storm (34 zero-job runs). Main is clean: this file parses on origin/main with 1 job and 0 conflict markers. Cadence is monthly on the 15th, and no scheduled run has occurred since the storm, so no fresh cron has failed. GUARD CAVEAT: the zero-job guard's 0/300 is NOT the proof - 100 runs span roughly 8 minutes in this repo, so 300 runs covers ~25 minutes and the 12-09 runs sit far outside that window. RESIDUAL RISK (not fixed, needs an owner decision): the branch still exists at that SHA with the markers intact (backup-verify.yml 27, weekly-filter.yml 6), so do not push to it or open a PR from it - any push re-breaks the same workflows.",
- "workflow_state": "active",
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict_note": "GREEN_VERIFIED held \u2014 re-evidenced 2026-12-19 run 49483102061 (2026-12-15 01:53:30 EST, schedule monthly 15th, success on main): runtime lines show trading_picks COUNT=1064, at_pick_outcomes COUNT=52, files OK, 'All checks PASSED.'; ##[error] count 0 in log zip. Schedule has now fired (first schedule run after dispatch-only Nov runs). Prior dispatch run 45782858761 and transient zero-job branch storm (2026-12-09, conflict markers on non-main SHA) unchanged.",
+ "workflow_state": "active"
 }

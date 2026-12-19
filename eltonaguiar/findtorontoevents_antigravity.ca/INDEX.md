@@ -5,7 +5,7 @@ Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
 Verdicts: BY_DESIGN=62, COST_DEFECT=2, GREEN_VERIFIED=372, PROVISIONAL_GREEN=1, RED=12, SILENT_FAILURE=17
 
-Final states: ACTIVE_WORK=86, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=341 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=87, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=340 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -24,6 +24,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | RED | Q4 | schedule | `auto-shutdown-monitor` | 1 | 8 | 0 | 49243912867 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `db-sync-to-mirror` | 3 | 50 | 0 | 49080065491 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `dna_strategy_pipeline` | 6 | 583 | 0 | 49686211529 | ACTIVE_WORK | - | - |
+| RED | Q4 | schedule | `etf-agent` | 4 | 13 | 0 | 50315286226 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `ml-forward-test` | 7 | 93 | 0 | 49688154439 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `momentum-scanner` | 0 | 75 | 0 | 49687342348 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `schema-drift-audit` | 5 | 8 | 0 | 50439114788 | ACTIVE_WORK | - | - |
@@ -114,7 +115,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `backfill-features` | 7 | 16 | 0 | 49067950155 | STABLE | 49067950155 | - |
 | GREEN_VERIFIED | Q4 | schedule | `backtest-and-deploy` | 7 | 235 | 0 | 49162705747 | STABLE | 49162705747 | - |
 | GREEN_VERIFIED | Q4 | schedule | `backtest-trades-import` | 3 | 40 | 0 | 49070654358 | STABLE | 49070654358 | - |
-| GREEN_VERIFIED | Q? | schedule | `backup-verify` | 1 | - | - | 45782858761 | STABLE | 45782858761 | - |
+| GREEN_VERIFIED | Q? | schedule | `backup-verify` | 1 | - | - | 49483102061 | STABLE | 49483102061 | - |
 | GREEN_VERIFIED | Q4 | schedule | `benchmark-comparison` | 5 | 8 | 0 | 49082003277 | STABLE | 49082003277 | - |
 | GREEN_VERIFIED | Q? | schedule | `beta-portfolio-refresh` | 2 | 1 | 0 | 46591557410 | STABLE | 46591557410 | - |
 | GREEN_VERIFIED | Q4 | schedule | `blacklist-reconciler` | 1 | 17 | 0 | 48713603561 | STABLE | 48713603561 | - |
@@ -165,7 +166,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `ema-retracement-scan` | 3 | 250 | 0 | 48795670326 | STABLE | 48795670326 | - |
 | GREEN_VERIFIED | Q4 | schedule | `enhanced-ml-crypto` | 5 | 893 | 0 | 48785760522 | STABLE | 48785760522 | - |
 | GREEN_VERIFIED | Q4 | schedule | `equities-agent` | 0 | 16 | 0 | 48791050963 | STABLE | 48791050963 | - |
-| RED | Q4 | schedule | `etf-agent` | 4 | 13 | 0 | 50315286226 | STABLE | 50315286226 | - |
 | GREEN_VERIFIED | Q4 | schedule | `etf-bond-scanner` | 4 | 84 | 0 | 48793935189 | STABLE | 48793935189 | - |
 | GREEN_VERIFIED | Q4 | schedule | `etf-trend-forward-month-end` | 2 | 91 | 0 | 48179345675 | STABLE | 48179345675 | - |
 | GREEN_VERIFIED | Q4 | schedule | `fc-crypto-pro` | 1 | 97 | 0 | 48787392267 | STABLE | 48787392267 | - |
@@ -432,6 +432,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | workflow_dispatch | `ops-ftp-php-test` | 6 | - | - | 45883470956 | DISABLED_FEATURE_RESIDUAL | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `queue-reaper-selftest` | 4 | 8 | 0 | 47993339051 | STABLE | 47993339051 | - |
 | BY_DESIGN | Q? | workflow_dispatch | `resolver-step7-apply` | 3 | - | - | - | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `won-pnl-contradiction-backfill` | 1 | 2 | 0 | 47817781673 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q3 | workflow_dispatch | `clear-channel-command` | 1 | 6 | 3 | 48174926668 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `closed-picks-command` | 2 | - | - | 45875901667 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-bestiejob-page` | 3 | - | - | 45782977682 | ACTIVE_WORK | 45782977682 | - |
@@ -463,7 +464,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `sports-prediction-market-sync` | 2 | - | - | 43756373683 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `test-fast` | 6 | - | - | 45783502986 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `torontoevent-algorithm-refresh` | 2 | 2 | 0 | 47641426488 | ACTIVE_WORK | - | - |
-| BY_DESIGN | Q? | workflow_dispatch | `won-pnl-contradiction-backfill` | 1 | 2 | 0 | 47817781673 | ACTIVE_WORK | - | - |
 | PROVISIONAL_GREEN | Q? | workflow_dispatch | `db-credentials-test` | 3 | - | - | 45758301886 | ACTIVE_WORK | - | - |
 
 ## residue (30)

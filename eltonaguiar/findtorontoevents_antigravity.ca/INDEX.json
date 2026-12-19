@@ -18,8 +18,8 @@
   "PROVISIONAL_GREEN": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 86,
-  "STABLE": 341,
+  "ACTIVE_WORK": 87,
+  "STABLE": 340,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -2252,18 +2252,18 @@
     "runs": 2,
     "source": "tracker"
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-19",
    "last_completed_run": {
-    "at": "2026-11-26T08:24:47Z",
+    "at": "2026-12-15T06:53:30Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 45782858761
+    "id": 49483102061
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 45782858761,
+   "last_verified_run_id": 49483102061,
    "feature_disabled_note": "",
    "cost": null,
-   "verdict_note": "CLOSED AS TRANSIENT, ROOT-CAUSED (hermes-mercury3, 2026-12-10). Run #15, 2026-12-09T10:47Z: zero-job startup failure. That was not a workflow defect: at SHA 73ce5df93dc496d6691258f564bfec7488729149 on branch fix/forward-trackers-20261209 this file carried UNRESOLVED MERGE-CONFLICT MARKERS (<<<<<<< HEAD / ======= / >>>>>>> origin/main), so GitHub could not parse it - the run is named after the file PATH instead of the workflow name, has 0 jobs, and concludes failure. The same SHA produced the whole storm (34 zero-job runs). Main is clean: this file parses on origin/main with 1 job and 0 conflict markers. Cadence is monthly on the 15th, and no scheduled run has occurred since the storm, so no fresh cron has failed. GUARD CAVEAT: the zero-job guard's 0/300 is NOT the proof - 100 runs span roughly 8 minutes in this repo, so 300 runs covers ~25 minutes and the 12-09 runs sit far outside that window. RESIDUAL RISK (not fixed, needs an owner decision): the branch still exists at that SHA with the markers intact (backup-verify.yml 27, weekly-filter.yml 6), so do not push to it or open a PR from it - any push re-breaks the same workflows."
+   "verdict_note": "GREEN_VERIFIED held \u2014 re-evidenced 2026-12-19 run 49483102061 (2026-12-15 01:53:30 EST, schedule monthly 15th, success on main): runtime lines show trading_picks COUNT=1064, at_pick_outcomes COUNT=52, files OK, 'All checks PASSED.'; ##[error] count 0 in log zip. Schedule has now fired (first schedule run after dispatch-only Nov runs). Prior dispatch run 45782858761 and transient zero-job branch storm (2026-12-09, conflict markers on non-main SHA) unchanged."
   },
   {
    "slug": "battle_test",
@@ -5113,7 +5113,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "badge-only T158: SILENT_FAILURE on run 48464153603 - Last updated: 2026-02-10T22:00:00-05:00 / WARNING: 5 deal(s) may have expired! / (job exits 0)",
+   "feature_disabled_note": "Re-checked 2026-12-19 on own-endpoint run 49312769956 (schedule, success, 2026-12-14T14:45:13Z): runtime 'Last updated: 2026-02-10T22:00:00-05:00' (308 days old) and 'WARNING: 5 deal(s) may have expired!' (5 EXPIRED lines, 2026-02-10..2026-03-01) yet job exits 0; ##[error] 0, log zip 5,341 B. Expired branch prints WARNING without sys.exit(1); live main has no git add/upload-artifact (read-only probe). Held SILENT_FAILURE. Corpus workflow.yml archive stale vs live main (sha256 76cbf2e7\u2026, 7360 B).",
    "cost": {
     "minutes": 2.0,
     "runs": 2,
@@ -6894,25 +6894,25 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.9,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 7,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.9,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-19",
+   "reviewed_at": "2026-12-19T16:55:00Z",
    "last_completed_run": {
-    "id": 50315286226,
-    "conclusion": "failure",
     "at": "2026-12-18T14:26:38Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "failure",
+    "id": 50315286226
    },
-   "final_state": "STABLE",
+   "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "",
+   "feature_disabled_note": "2026-12-19 recheck run 50315286226 (2026-12-18 schedule main) FAILURE loud: scanner OK (82 symbols, 1 quality/8 raw) but git add non_crypto_agent/data/etf_picks.json refused outside sparse-checkout, ##[error] exit 1, output not persisted. Prior run 50075550935 committed [main 3a1764c1e]. Evidence reviews/2026-12-19-run-50315286226-recheck.md",
    "cost": {
     "minutes": 13.0,
     "runs": 7,
@@ -20402,10 +20402,10 @@
    },
    "reviewed_at": "2026-12-19",
    "last_completed_run": {
-    "id": 47817781673,
-    "conclusion": "success",
     "at": "2026-12-07T12:14:57Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 47817781673
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
