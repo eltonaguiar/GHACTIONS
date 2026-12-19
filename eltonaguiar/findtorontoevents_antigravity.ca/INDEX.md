@@ -25,7 +25,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | RED | Q4 | schedule | `dna_strategy_pipeline` | 6 | 583 | 0 | 49686211529 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `ml-forward-test` | 7 | 93 | 0 | 49688154439 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `momentum-scanner` | 0 | 75 | 0 | 49687342348 | ACTIVE_WORK | - | - |
-| RED | Q4 | schedule | `schema-drift-audit` | 5 | 8 | 0 | 49712153387 | ACTIVE_WORK | - | - |
+| RED | Q4 | schedule | `schema-drift-audit` | 5 | 8 | 0 | 50439114788 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `statistical_validation` | 3 | 22 | 0 | 49686038303 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 49684862119 | ACTIVE_WORK | - | - |
 | RED | Q2 | schedule | `torontoevent-spike-scanner` | 4 | 425 | 0 | 49715576235 | ACTIVE_WORK | - | - |
