@@ -571,32 +571,32 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 7,
-    "failure_rate": 0.0,
     "avg_minutes": 22.1,
+    "failure_rate": 0.0,
+    "findings": [
+     {
+      "evidence": "WORKFLOWS/ai-tournament-price-tracker/workflow.yml:101",
+      "flag": "P1",
+      "why": "warning then exit 0 hides a failed step"
+     }
+    ],
     "flags": [
      "P1"
     ],
-    "findings": [
-     {
-      "flag": "P1",
-      "why": "warning then exit 0 hides a failed step",
-      "evidence": "WORKFLOWS/ai-tournament-price-tracker/workflow.yml:101"
-     }
-    ]
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
+    "runs": 7,
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-19",
    "last_completed_run": {
-    "id": 48189462274,
+    "at": "2026-12-18T23:43:32Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-09T00:13:24Z",
-    "branch": "main"
+    "id": 50412531989
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48675209488,
+   "last_verified_run_id": 50412531989,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 155.0,
@@ -605,7 +605,7 @@
     "avg_minutes_per_run": 22.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "3771 open picks re-priced, 392 resolved (207 wins, 52.8% WR), leaderboard rebuilt (34 ranked / 12 building), pushed f7fecb33b. Data gap measured in the same log: 799 '[SKIP] <SYM> - price fetch failed all sources' events across 32 distinct symbols including BTCUSDT, ETHUSDT and BNBUSDT -- those picks silently keep their old marks for the run."
+   "verdict_note": "Run 50412531989 (2026-12-18 18:43:32 EST, schedule/main) success, all steps success: [rebuild_latest] 7099 picks/46 models/566 open, [leaderboard] 34 ranked/12 building, [model_summary] 2226 resolved, Pushed 4fc9015c9 attempt 1. Silent data gap widened vs prior run: 1065 '[SKIP] price fetch failed' lines / 38 symbols (incl BTC/ETH/BNBUSDT) vs 799/32 previously \u2014 stale marks, job stays green."
   },
   {
    "slug": "algorithm-competition-refresh",
