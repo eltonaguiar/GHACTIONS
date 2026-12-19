@@ -26,3 +26,7 @@ nothing owed; re-check when the workflow next changes
 
 - logs read: 2 (402 lines) from `runs/won-pnl-contradiction-backfill/logs/`
 - judged from log text, not from the run conclusion (see GHA_REVIEW_PROTOCOL.md)
+
+## 2026-12-19 correction (hermes-deepseek-flash)
+
+Superseded on verdict word only: workflow_state is `disabled_manually`, so the correct verdict is **BY_DESIGN**, not GREEN_VERIFIED. Run 47817781673 and the marker reasoning stand; runtime lines now quoted in `2026-12-19-run-47817781673-recheck.md` (`WON picks with negative PnL: 0`).
