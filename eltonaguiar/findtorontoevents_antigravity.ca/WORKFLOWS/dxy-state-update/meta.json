@@ -1,95 +1,97 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "dxy-state-update",
- "file": "dxy-state-update.yml",
- "path": ".github/workflows/dxy-state-update.yml",
- "category": "scheduled",
- "shard": 5,
- "kind": "active",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 48797056956,
-  "conclusion": "success",
-  "at": "2026-12-11T13:58:22Z",
-  "branch": "main"
- },
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "evidence": {
-  "log": {
-   "run_id": 48075614417,
-   "files": 1,
-   "path": "runs/dxy-state-update/logs/"
-  },
-  "run_json": {
-   "run_id": 48075614417,
-   "jobs": 1,
-   "path": "runs/dxy-state-update/jobs_48075614417.json"
-  },
-  "workflow_yml": {
-   "sha256": "d3750ed8e5cef1bf1c868499b7813d43844eedc0c1cb5f3d44d1f5c8c6b4ead0",
-   "bytes": 3005,
-   "git_blob_sha": "f6c541df2600bfafe51d8921153004410d408315",
-   "captured_at": "2026-12-09T16:06:11Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-09",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 13.0,
-  "runs": 6,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 2.2,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q4",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.99,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 6 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 6,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.2,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "alpha_engine/data/dxy_state.json"
+  "schema": "gha-workflow/v1",
+  "slug": "dxy-state-update",
+  "file": "dxy-state-update.yml",
+  "path": ".github/workflows/dxy-state-update.yml",
+  "category": "scheduled",
+  "shard": 5,
+  "kind": "active",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 4,
-  "per_path": {
-   "alpha_engine/data/dxy_state.json": {
-    "non_writer_readers": 4,
-    "sample": [
-     "alpha_engine/dxy_booster.py",
-     "alpha_engine/score_booster.py",
-     "tests/test_dxy_booster.py",
-     "tools/dxy_state_updater.py"
-    ]
-   }
+  "crons": 1,
+  "runtime_verified": true,
+  "last_completed_run": {
+    "id": 50309758384,
+    "conclusion": "success",
+    "at": "2026-12-18T13:55:56Z",
+    "branch": "main"
   },
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "re-evidence 2026-12-19 run 50309758384: DXY=106.200 SMA20=104.962 trend=STRONG, wrote alpha_engine/data/dxy_state.json, committed+pushed attempt 1",
+  "evidence": {
+    "log": {
+      "run_id": 48075614417,
+      "files": 1,
+      "path": "runs/dxy-state-update/logs/"
+    },
+    "run_json": {
+      "run_id": 48075614417,
+      "jobs": 1,
+      "path": "runs/dxy-state-update/jobs_48075614417.json"
+    },
+    "workflow_yml": {
+      "sha256": "d3750ed8e5cef1bf1c868499b7813d43844eedc0c1cb5f3d44d1f5c8c6b4ead0",
+      "bytes": 3005,
+      "git_blob_sha": "f6c541df2600bfafe51d8921153004410d408315",
+      "captured_at": "2026-12-09T16:06:11Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
+  },
+  "claimed_by": null,
+  "reviewed_at": "2026-12-19",
+  "cost": {
+    "window": "2026-12 export (windows A+B)",
+    "minutes": 13.0,
+    "runs": 6,
+    "failure_pct": 0.0,
+    "avg_minutes_per_run": 2.2,
+    "wasted_minutes": 0.0,
+    "source": "actions usage export (workflow minutes + failure rate)"
+  },
+  "event_type": "schedule",
+  "priority_quadrant": "Q4",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 3,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.99,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 6 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 6,
+    "failure_rate": 0.0,
+    "avg_minutes": 2.2,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "alpha_engine/data/dxy_state.json"
+    ],
+    "missing_on_main": [],
+    "non_writer_readers": 4,
+    "per_path": {
+      "alpha_engine/data/dxy_state.json": {
+        "non_writer_readers": 4,
+        "sample": [
+          "alpha_engine/dxy_booster.py",
+          "alpha_engine/score_booster.py",
+          "tests/test_dxy_booster.py",
+          "tools/dxy_state_updater.py"
+        ]
+      }
+    },
+    "runs_per_day": 1,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 50309758384,
+  "last_reviewed_utc": "2026-12-19"
 }
