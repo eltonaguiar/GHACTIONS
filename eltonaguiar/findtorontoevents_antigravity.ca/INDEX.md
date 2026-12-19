@@ -109,7 +109,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `audit3-health` | 7 | 16 | 0 | 49140375795 | STABLE | 49140375795 | - |
 | GREEN_VERIFIED | Q4 | schedule | `audit3-ledger` | 0 | 129 | 0 | 49188354861 | STABLE | 49188354861 | - |
 | GREEN_VERIFIED | Q4 | schedule | `auto-retire-daily` | 4 | 8 | 0 | 49091588739 | STABLE | 49091588739 | - |
-| GREEN_VERIFIED | Q4 | schedule | `automated-reporting` | 0 | 30 | 0 | 48747996494 | STABLE | 48747996494 | - |
+| GREEN_VERIFIED | Q4 | schedule | `automated-reporting` | 0 | 30 | 0 | 50013012185 | STABLE | 50013012185 | - |
 | GREEN_VERIFIED | Q2 | schedule | `baby-strat-forward-paper` | 2 | 4,009 | 0 | 48793145934 | STABLE | 48793145934 | - |
 | GREEN_VERIFIED | Q4 | schedule | `backfill-features` | 7 | 16 | 0 | 49067950155 | STABLE | 49067950155 | - |
 | GREEN_VERIFIED | Q4 | schedule | `backtest-and-deploy` | 7 | 235 | 0 | 49162705747 | STABLE | 49162705747 | - |
