@@ -31,7 +31,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | RED | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 49684862119 | ACTIVE_WORK | - | - |
 | RED | Q2 | schedule | `torontoevent-spike-scanner` | 4 | 425 | 0 | 49715576235 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 49087638984 | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 48781652909 | ACTIVE_WORK | 48712238165 | - |
+| SILENT_FAILURE | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 50486050997 | ACTIVE_WORK | 50486050997 | - |
 | SILENT_FAILURE | Q4 | schedule | `autonomous_trading` | 6 | 165 | 0 | 49189174737 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `check-streamer-status` | 2 | 320 | 0 | 49201740953 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `crypto-test-portfolios` | 2 | 398 | 0 | 49188407309 | ACTIVE_WORK | 49188407309 | - |

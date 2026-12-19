@@ -24,24 +24,63 @@
    "run_id": 48151195024
   },
   "workflow_yml": {
-   "sha256": "64322ef8378f5bd4638804eebf0bace33e7dd19b5506d814d611bdab26b67512",
    "bytes": 2867,
-   "git_blob_sha": "bdd443b1e905d493bc95bfeef3ae2c503e69d5b8",
    "captured_at": "2026-12-09T16:06:11Z",
+   "git_blob_sha": "bdd443b1e905d493bc95bfeef3ae2c503e69d5b8",
+   "sha256": "64322ef8378f5bd4638804eebf0bace33e7dd19b5506d814d611bdab26b67512",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
+ "feature_disabled_note": "Re-checked 2026-12-19 on own-endpoint run 50486050997 (schedule, success, 2026-12-19 07:14:31 EST): 4/4 strategies 'No signals' at 08:53:03 EST, then 'Post job cleanup' \u2014 no save/commit/artifact; ##[error] 0. Verdict held SILENT_FAILURE on structural grounds: schedule is always mode=scan, the only commit step is gated mode=='backtest', no upload-artifact \u2014 a live scan signal cannot persist (cf. 48712238165). Live-main YAML byte-identical to corpus copy.",
  "file": "alpha-trend-catcher.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48781652909,
+  "at": "2026-12-19T12:14:31Z",
+  "branch": "main",
   "conclusion": "success",
-  "at": "2026-12-11T12:23:33Z",
-  "branch": "main"
+  "id": 50486050997
+ },
+ "last_verified_run_id": 50486050997,
+ "metrics_measured": {
+  "avg_minutes": 1.81,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 8,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "measured_utc": "2026-12-12T07:50Z",
+  "non_writer_readers": 0,
+  "note": "Measured 2026-12-12 on origin/main: the file does not exist there and its only code reference is alpha_engine/trend_catcher.py, the writer - 0 non-writer readers. The commit step fires only in backtest mode, which the cron never uses: every scheduled 'scan' run computes a live signal and ends, so nothing is saved, committed or read while the badge stays green (runs 1218-1222 all success).",
+  "on_main": false,
+  "state": "uncommitted",
+  "writes": "alpha_engine/data/trend_catcher_backtest.json"
+ },
+ "output_chain_auto": {
+  "derived_state": "uncommitted",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "missing_on_main": [
+   "alpha_engine/data/trend_catcher_backtest.json"
+  ],
+  "non_writer_readers": 0,
+  "per_path": {},
+  "runs_per_day": 6,
+  "writes": []
  },
  "path": ".github/workflows/alpha-trend-catcher.yml",
+ "priority": {
+  "avg_minutes": 1.4,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 48 < 192 (p75 of source)",
+  "runs": 48,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-11",
+ "reviewed_at": "2026-12-19",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 3,
@@ -51,44 +90,6 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "computed one live signal (SELL AVAX-USD) and then ended at 'Post job cleanup' -- no save line, no commit, no artifact. The workflow commits only in backtest mode, so every scheduled run produces output that is discarded while the badge stays green.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 8,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.81,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 48 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 48,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.4,
-  "flags": [],
-  "findings": []
- },
- "output_chain": {
-  "measured_utc": "2026-12-12T07:50Z",
-  "writes": "alpha_engine/data/trend_catcher_backtest.json",
-  "on_main": false,
-  "non_writer_readers": 0,
-  "state": "uncommitted",
-  "note": "Measured 2026-12-12 on origin/main: the file does not exist there and its only code reference is alpha_engine/trend_catcher.py, the writer - 0 non-writer readers. The commit step fires only in backtest mode, which the cron never uses: every scheduled 'scan' run computes a live signal and ends, so nothing is saved, committed or read while the badge stays green (runs 1218-1222 all success)."
- },
- "output_chain_auto": {
-  "derived_state": "uncommitted",
-  "writes": [],
-  "missing_on_main": [
-   "alpha_engine/data/trend_catcher_backtest.json"
-  ],
-  "non_writer_readers": 0,
-  "per_path": {},
-  "runs_per_day": 6,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 48712238165
+ "verdict_note": "Re-checked 2026-12-19 on own-endpoint run 50486050997 (schedule, success, 2026-12-19 07:14:31 EST): 4/4 strategies 'No signals' at 08:53:03 EST, then 'Post job cleanup' \u2014 no save/commit/artifact; ##[error] 0. Verdict held SILENT_FAILURE on structural grounds: schedule is always mode=scan, the only commit step is gated mode=='backtest', no upload-artifact \u2014 a live scan signal cannot persist (cf. 48712238165). Live-main YAML byte-identical to corpus copy.",
+ "workflow_state": "active"
 }

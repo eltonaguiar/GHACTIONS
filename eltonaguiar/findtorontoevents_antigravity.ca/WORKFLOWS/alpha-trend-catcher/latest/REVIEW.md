@@ -1,21 +1,25 @@
 # alpha-trend-catcher — SILENT_FAILURE
-**Review:** 2026-12-11, in-parent batch F (badge-only greens), adjudicated from the run log.
-**Run:** [48712238165](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48712238165) — `schedule`
-**Verdict:** SILENT_FAILURE
+**Review:** 2026-12-19 (re-evidence, hermes-deepseek-flash-psc). Own-endpoint newest completed main run.
+**Run:** [50486050997](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/50486050997) — `schedule`, `success`, created 2026-12-19 07:14:31 EST
+**Verdict:** SILENT_FAILURE (held)
 
-**Deciding runtime line**
-
-```
-2026-12-11T04:19:22.9556537Z   [ema_stack_momentum_4h] SELL AVAX-USD @ 5.654 (conf=0.6, RR=1.55)
-```
-
-**Corroborating lines**
+**Deciding runtime lines**
 
 ```
-2026-12-11T04:19:22.9555423Z Loaded 10 symbols
-workflow .github/workflows/alpha-trend-catcher.yml gates its only commit step on if: steps.mode.outputs.mode == 'backtest', so scan mode (the only mode the schedule ever uses) writes nothing
+2026-12-19T13:53:03.0314175Z   [supertrend_pullback_4h] No signals
+2026-12-19T13:53:03.0314327Z   [ema_stack_momentum_4h] No signals
+2026-12-19T13:53:03.0314474Z   [donchian_trend_rider_4h] No signals
+2026-12-19T13:53:03.0314626Z   [keltner_trend_squeeze_4h] No signals
+2026-12-19T13:53:03.0980252Z Post job cleanup.
 ```
 
-**Assessment.** computed one live signal (SELL AVAX-USD) and then ended at 'Post job cleanup' -- no save line, no commit, no artifact. The workflow commits only in backtest mode, so every scheduled run produces output that is discarded while the badge stays green.
+**Assessment.** Clean zero-signal scan (`##[error]` 0), but structurally silent:
+the schedule always runs `mode=scan`, the only commit step is gated
+`if: steps.mode.outputs.mode == 'backtest'`, and there is no artifact step — a live
+signal in scan mode leaves the runner unpersisted (prior runs 48712238165/48996382739).
+Live-main YAML this tick is byte-identical to the corpus copy (sha256 9108835e…).
 
-**Next run must show:** either a persisted artifact (a file plus commit/push) or an explicit '0 signals' line that proves the scanner ran with no candidates; printing a signal and exiting 0 is not output.
+**Next run must show:** scan mode persisting its output (file + commit, or an
+artifact upload). Another green zero-signal scan does not clear this.
+
+Full evidence: `reviews/2026-12-19-run-50486050997-recheck.md`
