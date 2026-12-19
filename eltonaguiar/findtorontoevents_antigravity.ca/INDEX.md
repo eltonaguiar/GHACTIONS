@@ -158,7 +158,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `dna-mutation-cycle` | 1 | 8 | 0 | 48720005393 | STABLE | 48720005393 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dxy-state-update` | 5 | 13 | 0 | 48797056956 | STABLE | 48797056956 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dynamic-alpha-engine` | 2 | 3,205 | 0 | 48784187630 | STABLE | 48784187630 | - |
-| GREEN_VERIFIED | Q4 | schedule | `dynamic-universe` | 0 | 113 | 0 | 48782328662 | STABLE | 48782328662 | - |
+| GREEN_VERIFIED | Q4 | schedule | `dynamic-universe` | 0 | 113 | 0 | 50464273537 | STABLE | 50464273537 | - |
 | GREEN_VERIFIED | Q4 | schedule | `edge-decay-check` | 0 | 6 | 0 | 48735207316 | STABLE | 48735207316 | - |
 | GREEN_VERIFIED | Q4 | schedule | `edge-stability-daily` | 2 | 17 | 0 | 48204312816 | STABLE | 48204312816 | - |
 | GREEN_VERIFIED | Q4 | schedule | `edge-stability-refresh` | 6 | 24 | 0 | 48198968784 | STABLE | 48198968784 | - |
