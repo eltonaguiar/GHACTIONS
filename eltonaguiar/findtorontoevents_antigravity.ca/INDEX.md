@@ -96,7 +96,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `alpha-gainer-capture` | 3 | 789 | 0 | 48795002291 | STABLE | 48738857420 | - |
 | GREEN_VERIFIED | Q2 | schedule | `alpha-quant-stack` | 4 | 402 | 0 | 48738128679 | STABLE | 48741205261 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-verify-predictions` | 5 | 100 | 0 | 49171210742 | STABLE | 49171210742 | - |
-| GREEN_VERIFIED | Q? | schedule | `alpha-weekly-validation` | 6 | 2 | 0 | 47766413831 | STABLE | 47766413831 | - |
+| GREEN_VERIFIED | Q? | schedule | `alpha-weekly-validation` | 6 | 2 | 0 | 49230723960 | STABLE | 49230723960 | - |
 | GREEN_VERIFIED | Q2 | schedule | `analyst-tracker` | 5 | 541 | 0 | 48793269563 | STABLE | 48793269563 | - |
 | GREEN_VERIFIED | Q4 | schedule | `asset-class-freshness-watchdog` | 7 | 19 | 0 | 49114748893 | STABLE | 49114748893 | - |
 | GREEN_VERIFIED | Q4 | schedule | `asterdex-paper-trading` | 7 | 226 | 0 | 48791105551 | STABLE | 48791105551 | - |
