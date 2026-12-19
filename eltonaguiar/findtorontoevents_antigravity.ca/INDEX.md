@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=60, COST_DEFECT=2, GREEN_VERIFIED=377, PROVISIONAL_GREEN=1, RED=10, SILENT_FAILURE=16
+Verdicts: BY_DESIGN=60, COST_DEFECT=2, GREEN_VERIFIED=376, PROVISIONAL_GREEN=1, RED=10, SILENT_FAILURE=17
 
-Final states: ACTIVE_WORK=85, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=342 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=86, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=341 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -38,6 +38,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 48715217283 | ACTIVE_WORK | 49214630064 | - |
 | SILENT_FAILURE | Q4 | schedule | `db-sync-bidirectional` | 6 | 16 | 0 | 48747861868 | ACTIVE_WORK | 49088766979 | - |
 | SILENT_FAILURE | Q? | schedule | `deals-refresh` | 5 | 2 | 0 | 47844994805 | ACTIVE_WORK | - | - |
+| SILENT_FAILURE | Q4 | schedule | `deploy-vetted-picks` | 7 | 175 | 0 | 50445288382 | ACTIVE_WORK | 50445288382 | - |
 | SILENT_FAILURE | Q4 | schedule | `live_spike_trading` | 3 | 1,459 | 0 | 48781898547 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `penny-stock-picks` | 7 | 43 | 0 | 48788075167 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q2 | schedule | `signal-quality-monitor` | 5 | 383 | 0 | 49177826210 | ACTIVE_WORK | 49177826210 | - |
@@ -153,7 +154,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `deploy-battleground-ftp` | 2 | 265 | 0 | 49190668580 | STABLE | 49190668580 | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-findcryptopairs-ftp` | 0 | 433 | 0 | 48783849536 | STABLE | 48783849536 | - |
 | GREEN_VERIFIED | Q? | schedule | `deploy-health-watchdog` | 0 | - | - | 49244121916 | STABLE | 49244121916 | - |
-| GREEN_VERIFIED | Q4 | schedule | `deploy-vetted-picks` | 7 | 175 | 0 | 48786515877 | STABLE | 48786515877 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dna-mutation-cycle` | 1 | 8 | 0 | 48720005393 | STABLE | 48720005393 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dxy-state-update` | 5 | 13 | 0 | 48797056956 | STABLE | 48797056956 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dynamic-alpha-engine` | 2 | 3,205 | 0 | 48784187630 | STABLE | 48784187630 | - |
