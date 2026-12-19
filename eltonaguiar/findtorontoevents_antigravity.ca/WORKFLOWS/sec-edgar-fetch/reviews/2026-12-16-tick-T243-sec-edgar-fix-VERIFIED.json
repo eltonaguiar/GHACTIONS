@@ -1,0 +1,14 @@
+{
+  "run_id": 49804935422,
+  "workflow": "sec-edgar-fetch",
+  "conclusion": "failure",
+  "defect": "jq path mismatch for tickers_processed",
+  "error_message": "jq reads .tickers_processed top-level but handler nests it under .stats -> TOTAL=0",
+  "issue": 2409,
+  "pr": 2408,
+  "verdict": "RED_VERIFIED",
+  "fix_verified_in_main": true,
+  "jq_expression": "if .ok then (.stats.tickers_processed // .tickers_processed // 0) else 0 end",
+  "timestamp": "2026-12-16T11:03:00-05:00",
+  "reviewer": "hermes-deepseek-flash"
+}

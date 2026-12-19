@@ -1,0 +1,138 @@
+{
+ "stocks-daily": {
+  "workflow_file": "stocks-daily.yml",
+  "run_id": 49400683391,
+  "event": "schedule",
+  "created_at": "2026-12-14T21:45:35Z",
+  "verdict": "GREEN_VERIFIED",
+  "cited_line": "2026-12-14T21:46:50.2562480Z ✅ Generated 30 stock picks",
+  "supporting_lines": [
+   "2026-12-14T21:46:50.2243256Z ✅ Fetched data for 123 stocks",
+   "2026-12-14T21:46:57.0830447Z Pushed successfully on attempt 1",
+   "2026-12-14T21:46:50.5430659Z [main 87f2e487] auto: daily stock picks 2026-12-14 [skip ci]",
+   "2026-12-14T21:46:50.2572939Z 🏆 Top Overall Pick: NET (82/100, STRONG BUY)"
+  ],
+  "cron": "41 21 * * 1-5",
+  "runs_total": 151,
+  "note": "GREEN_VERIFIED — cron `41 21 * * 1-5`, 151 runs. Fetched 123 symbols (all via YAHOO_FINANCE; NAKD/SQ/SPLK returned `All APIs failed`), generated 30 picks (CAN SLIM Growth 13, Composite Rating 17; top pick NET 82/100 STRONG BUY), wrote STOCKSUNIFY/scripts/data/daily-stocks.json plus STOCKSUNIFY/data and STOCKSUNIFY/public/data copies, committed 87f2e487 (2 files, 231 insertions / 235 deletions) and pushed on attempt 1; hub-vintage-guard and source-reversion-guard OK. Observation: this workflow is a near-duplicate of `stocks-daily-stocksunify.yml` (cron `32 21 * * 1-5`): both ran within 8 minutes on 2026-12-14, generated the identical 30 picks from the same script, and committed the same STOCKSUNIFY/data/daily-stocks.json — the later run overwrites the earlier commit with a new pickedAt, doubling the weekday cost. The three Technical Momentum screeners (24h/3d/7d) printed headers with zero picks."
+ },
+ "stocks-daily-stocksunify": {
+  "workflow_file": "stocks-daily-stocksunify.yml",
+  "run_id": 49399165786,
+  "event": "schedule",
+  "created_at": "2026-12-14T21:37:49Z",
+  "verdict": "GREEN_VERIFIED",
+  "cited_line": "2026-12-14T21:39:00.6710339Z ✅ Generated 30 stock picks",
+  "supporting_lines": [
+   "2026-12-14T21:39:00.6493210Z ✅ Fetched data for 123 stocks",
+   "2026-12-14T21:39:06.6689758Z Pushed successfully on attempt 1",
+   "2026-12-14T21:39:00.8314292Z [main 470bf62e] chore(stocksunify): refresh daily-stocks.json 2026-12-14 [skip ci]",
+   "2026-12-14T21:39:06.6689124Z    1279ef6ad..143aff6a5  HEAD -> main"
+  ],
+  "cron": "32 21 * * 1-5",
+  "runs_total": 151,
+  "note": "GREEN_VERIFIED — cron `32 21 * * 1-5`, 151 runs. Same generator as `stocks-daily.yml`: fetched 123 symbols (NAKD/SQ/SPLK `All APIs failed`), generated 30 picks, archived STOCKSUNIFY/data/picks-archive/2026-12-14.json, committed 470bf62e (2 files, 699 insertions / 204 deletions) and rebased+pushed as 143aff6a5 on attempt 1. Duplicate-workflow observation: `stocks-daily.yml` (cron `41 21 * * 1-5`) runs the same generator ~8 minutes later and also commits STOCKSUNIFY/data/daily-stocks.json, so both push the same picks each weekday; one of the pair should be retired (owner decision)."
+ },
+ "stocksunify2-pull": {
+  "workflow_file": "stocksunify2-pull.yml",
+  "run_id": 49296232808,
+  "event": "schedule",
+  "created_at": "2026-12-14T13:22:45Z",
+  "verdict": "GREEN_VERIFIED",
+  "cited_line": "2026-12-14T13:24:21.5833099Z [stocksunify2_sync] wrote 6 picks to audit_dashboard/data/stocksunify2_active_picks.json",
+  "supporting_lines": [
+   "2026-12-14T13:24:32.0542403Z [main eded1ccac5c] chore(stocksunify2): daily picks sync 2026-12-14 13:24 UTC [skip ci]",
+   "2026-12-14T13:24:34.7284006Z Pushed successfully on attempt 1",
+   "2026-12-14T13:24:21.6192233Z  audit_dashboard/data/stocksunify2_active_picks.json | 2 +-"
+  ],
+  "cron": "14 13 * * *",
+  "runs_total": 213,
+  "note": "GREEN_VERIFIED — cron `14 13 * * *`, 213 runs. `tools/sync_stocksunify2.py` wrote 6 picks to audit_dashboard/data/stocksunify2_active_picks.json (diff 1 insertion / 1 deletion — single-line JSON), committed eded1ccac5c and pushed on attempt 1; hub-vintage-guard and source-reversion-guard OK."
+ },
+ "strategy-forward-tester": {
+  "workflow_file": "strategy-forward-tester.yml",
+  "run_id": 49389403898,
+  "event": "schedule",
+  "created_at": "2026-12-14T20:49:25Z",
+  "verdict": "GREEN_VERIFIED_WITH_WARNINGS",
+  "cited_line": "2026-12-14T20:50:28.7814650Z [TSMOM] Total: 12 signals across 2 asset classes",
+  "supporting_lines": [
+   "2026-12-14T20:50:21.3805575Z [CRSI2] BTCUSDT failed: All Binance mirrors failed for BTCUSDT",
+   "2026-12-14T20:50:21.3807587Z [CRSI2] Wrote 0 picks to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/alpha_engine/data/connors_rsi2_picks.json",
+   "2026-12-14T20:50:24.0017864Z [CARRY] Wrote 6 carry signals to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/alpha_engine/alpha_engine/data/forward_tests/forex/carry_trade.json",
+   "2026-12-14T20:50:29.9599186Z [main 3f7aad2c] Forward test + scorecard update 2026-12-14T20:50 [skip ci]",
+   "2026-12-14T20:50:38.6520662Z Pushed successfully on attempt 1"
+  ],
+  "cron": "47 */2 * * *",
+  "runs_total": 2448,
+  "note": "GREEN_VERIFIED_WITH_WARNINGS — cron `47 */2 * * *`, 2,448 runs. Committed 3f7aad2c and pushed on attempt 1. Signals written: forex_carry 6, TSMOM 12 (8 futures + 4 bonds); connors_rsi2 wrote 0 picks because all four Binance mirrors failed for BTC/ETH/SOL/BNB and SPY/QQQ had 0 signals; the prover scorecard marked all 20 listed strategy/class rows UNPROVEN. Warning: every work step is wrapped in `|| true` (connors_rsi2, forex_carry, tsmom, strategy_prover), so a hard failure of any strategy is invisible and the job stays green; the crypto leg of RSI-2 is dead on Binance access yet silent."
+ },
+ "strategy-health-monitor": {
+  "workflow_file": "strategy-health-monitor.yml",
+  "run_id": 49387476441,
+  "event": "schedule",
+  "created_at": "2026-12-14T20:39:51Z",
+  "verdict": "GREEN_VERIFIED",
+  "cited_line": "2026-12-14T20:43:15.8097203Z Found 605 strategy/source combinations with closed trades",
+  "supporting_lines": [
+   "2026-12-14T20:43:15.8109945Z Wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/strategy_health/data/banned_strategies.json — 107 banned, 639 incubator",
+   "2026-12-14T20:43:15.8110728Z Summary: 104 banned, 635 incubator",
+   "2026-12-14T20:43:16.3786870Z [main 1f2598dc] strategy-health: update banned_strategies.json [2026-12-14 20:43 UTC] [skip ci]",
+   "2026-12-14T20:43:26.0798110Z Pushed successfully on attempt 1"
+  ],
+  "cron": "34 */4 * * *",
+  "runs_total": 1226,
+  "note": "GREEN_VERIFIED — cron `34 */4 * * *`, 1,226 runs. Read 605 strategy/source combinations with closed trades, applied tier changes, wrote strategy_health/data/banned_strategies.json, committed 1f2598dc and pushed on attempt 1; the 2026-12-10 push-failure gate (`exit 1` if 3 push attempts fail) is in the workflow. Log count caveat: the write line says `107 banned, 639 incubator` while `Summary:` says `104 banned, 635 incubator`, and the file on main holds 104 + 635 — the first number includes 4 regime_* pseudo-strategies filtered before writing, so the persisted file is consistent with the summary."
+ },
+ "strategy-health-report": {
+  "workflow_file": "strategy-health-report.yml",
+  "run_id": 49248729500,
+  "event": "schedule",
+  "created_at": "2026-12-14T08:54:50Z",
+  "verdict": "GREEN_VERIFIED",
+  "cited_line": "2026-12-14T08:55:27.4101460Z Tier changes (24h): 72",
+  "supporting_lines": [
+   "2026-12-14T08:55:27.4076042Z CORE (0)",
+   "2026-12-14T08:55:27.4076725Z INCUBATOR (639)",
+   "2026-12-14T08:55:27.4089414Z BANNED (107)",
+   "2026-12-14T08:55:27.4115365Z No DISCORD_HEALTH_WEBHOOK set, skipping Discord send"
+  ],
+  "cron": "52 8 * * *",
+  "runs_total": 212,
+  "note": "GREEN_VERIFIED — cron `52 8 * * *`, 212 runs (read-only, no commit step). Report computed: CORE (0), INCUBATOR (639), BANNED (107), Tier changes (24h): 72. `No DISCORD_HEALTH_WEBHOOK set, skipping Discord send` is the intended delivery-off path (webhook env empty since 2026-12-10), so the compute step now actually runs: the 2026-12-13 removal of the never-true `vars.DISCORD_ENABLED` gate is live."
+ },
+ "strategy-perf-by-class-rebuild": {
+  "workflow_file": "strategy-perf-by-class-rebuild.yml",
+  "run_id": 49294740261,
+  "event": "schedule",
+  "created_at": "2026-12-14T13:14:54Z",
+  "verdict": "GREEN_VERIFIED",
+  "cited_line": "2026-12-14T13:15:45.4649380Z   \"resolved_rows\": 35567,",
+  "supporting_lines": [
+   "2026-12-14T13:15:45.4649649Z   \"strategy_class_cells\": 1036,",
+   "2026-12-14T13:15:45.7999990Z   \"n_classes\": 11,",
+   "2026-12-14T13:15:45.8000272Z   \"n_cells\": 1036",
+   "2026-12-14T13:15:52.5263308Z Pushed d6be77382 on index-only attempt 1"
+  ],
+  "cron": "3 13 * * *",
+  "runs_total": 198,
+  "note": "GREEN_VERIFIED — cron `3 13 * * *`, 198 runs. Rebuilt strategy_perf_by_class from 35,567 resolved rows -> 1,036 strategy/class cells across 11 classes (CRYPTO 899, FOREX 35, EQUITY 33, COMMODITY 18, MEMECOIN 17, UNKNOWN 10, FUTURES 9, ETF 8, BOND 4, PENNY_STOCK 2, INDEX 1); export wrote audit_dashboard/data/strategy_perf_by_class.json (n_classes 11, n_cells 1036); pushed d6be77382 on index-only attempt 1."
+ },
+ "strategy-tribunal": {
+  "workflow_file": "strategy-tribunal.yml",
+  "run_id": 48808019190,
+  "event": "schedule",
+  "created_at": "2026-12-11T14:57:28Z",
+  "verdict": "SILENT_FAILURE",
+  "cited_line": "2026-12-11T14:58:03.3564432Z No tribunal changes to commit",
+  "supporting_lines": [
+   "2026-12-11T14:58:03.3075198Z   \"generated_at\": \"2026-12-11T14:58:03Z\",",
+   "2026-12-11T14:58:03.3078033Z       \"strategy\": \"volume_spike_breakout\",",
+   "2026-12-11T14:58:03.3190482Z git add reports/strategy_tribunal_*.json audit_trail/data/emitter_audit.json audit_dashboard/data/strategy_tribunal_latest.json 2>/dev/null || true"
+  ],
+  "cron": "53 14 * * 5",
+  "runs_total": 31,
+  "issue": 2328,
+  "note": "SILENT_FAILURE — issue #2328. Cron `53 14 * * 5`, 31 runs. Run 48808019190 computed the report (generated_at 2026-12-11T14:58:03Z; KILL row volume_spike_breakout CRYPTO n=113 WR 23.9% PF 0.48) then logged `No tribunal changes to commit`. Root cause: the Commit report step runs `git add reports/strategy_tribunal_*.json audit_trail/data/emitter_audit.json audit_dashboard/data/strategy_tribunal_latest.json 2>/dev/null || true`; `audit_trail/data/emitter_audit.json` does not exist on main and one unmatched pathspec makes git add exit 128 and stage nothing (reproduced: with the missing path rc 128 and `git diff --cached --name-only` empty; without it both files stage). `2>/dev/null` hides the fatal message, `|| true` hides the exit code. Result: no `reports/strategy_tribunal_*.json` exists on main, and `audit_dashboard/data/strategy_tribunal_latest.json` is stale at generated_at 2026-11-26T04:08:27Z (last touched by the 2026-11-26 restore a93c8006ff). Same `No tribunal changes to commit` in 47359422876 (2026-12-04) and 46020524291 (2026-11-27)."
+ }
+}
