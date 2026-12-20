@@ -1,94 +1,94 @@
 {
-  "category": "scheduled",
-  "claimed_by": null,
-  "cost": {
-    "avg_minutes_per_run": 1.9,
-    "failure_pct": 0.0,
-    "minutes": 13.0,
-    "runs": 7,
-    "source": "actions usage export (workflow minutes + failure rate)",
-    "wasted_minutes": 0.0,
-    "window": "2026-12 export (windows A+B)"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 1.9,
+  "failure_pct": 0.0,
+  "minutes": 13.0,
+  "runs": 7,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/etf-agent/logs/",
+   "run_id": 48081775779
   },
-  "crons": 1,
-  "event_type": "schedule",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "runs/etf-agent/logs/",
-      "run_id": 48081775779
-    },
-    "run_json": {
-      "jobs": 1,
-      "path": "runs/etf-agent/jobs_48081775779.json",
-      "run_id": 48081775779
-    },
-    "workflow_yml": {
-      "bytes": 8535,
-      "captured_at": "2026-12-10T12:32:21Z",
-      "git_blob_sha": "5d381c5df4c140e0a580d91806df754011c7a211",
-      "sha256": "72024a46538310a4154165d7d83084f2885d993392ca034fb43b84296a670516",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/etf-agent/jobs_48081775779.json",
+   "run_id": 48081775779
   },
-  "file": "etf-agent.yml",
-  "kind": "active",
-  "last_completed_run": {
-    "at": "2026-12-18T14:26:38Z",
-    "branch": "main",
-    "conclusion": "failure",
-    "id": 50315286226
-  },
-  "last_verified_run_id": null,
-  "metrics_measured": {
-    "avg_minutes": 1.26,
-    "failure_rate": 0.0,
-    "failures": 0,
-    "runs": 4,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "output_chain_auto": {
-    "derived_state": "wired",
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
-    "missing_on_main": [],
+  "workflow_yml": {
+   "bytes": 8535,
+   "captured_at": "2026-12-10T12:32:21Z",
+   "git_blob_sha": "5d381c5df4c140e0a580d91806df754011c7a211",
+   "sha256": "72024a46538310a4154165d7d83084f2885d993392ca034fb43b84296a670516",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "file": "etf-agent.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-18T14:26:38Z",
+  "branch": "main",
+  "conclusion": "failure",
+  "id": 50315286226
+ },
+ "last_verified_run_id": null,
+ "metrics_measured": {
+  "avg_minutes": 1.26,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 4,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "missing_on_main": [],
+  "non_writer_readers": 2,
+  "per_path": {
+   "non_crypto_agent/data/etf_picks.json": {
     "non_writer_readers": 2,
-    "per_path": {
-      "non_crypto_agent/data/etf_picks.json": {
-        "non_writer_readers": 2,
-        "sample": [
-          "audit_trail/dashboard_generator.py",
-          "tests/test_orphan_emitter_wire.py"
-        ]
-      }
-    },
-    "runs_per_day": 1,
-    "writes": [
-      "non_crypto_agent/data/etf_picks.json"
+    "sample": [
+     "audit_trail/dashboard_generator.py",
+     "tests/test_orphan_emitter_wire.py"
     ]
+   }
   },
-  "path": ".github/workflows/etf-agent.yml",
-  "priority": {
-    "avg_minutes": 1.9,
-    "failure_rate": 0.0,
-    "findings": [],
-    "flags": [],
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
-    "runs": 7,
-    "source": "usage-export"
-  },
-  "priority_quadrant": "Q4",
-  "reviewed_at": "2026-12-19T16:55:00Z",
-  "runtime_verified": true,
-  "schema": "gha-workflow/v1",
-  "shard": 4,
-  "slug": "etf-agent",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
-  ],
-  "verdict": "RED",
-  "verdict_note": "2026-12-19 recheck run 50315286226 (2026-12-18 schedule main) FAILURE loud: scanner OK (82 symbols, 1 quality/8 raw) but git add non_crypto_agent/data/etf_picks.json refused outside sparse-checkout, ##[error] exit 1, output not persisted. Prior run 50075550935 committed [main 3a1764c1e]. Evidence reviews/2026-12-19-run-50315286226-recheck.md",
-  "workflow_state": "active"
+  "runs_per_day": 1,
+  "writes": [
+   "non_crypto_agent/data/etf_picks.json"
+  ]
+ },
+ "path": ".github/workflows/etf-agent.yml",
+ "priority": {
+  "avg_minutes": 1.9,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
+  "runs": 7,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-19T19:30:00Z",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 4,
+ "slug": "etf-agent",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "RED",
+ "verdict_note": "Re-evidence 2026-12-19: newest main run 50315286226 (2026-12-18T14:26:38Z, cron '22 14 * * 1-5') FAILED at the commit step \u2014 scanner produced picks but 'git add non_crypto_agent/data/etf_picks...' failed, so nothing published. Weekday-only cron means no re-verification is possible before Mon 2026-12-21 14:22Z. RED held.",
+ "workflow_state": "active"
 }

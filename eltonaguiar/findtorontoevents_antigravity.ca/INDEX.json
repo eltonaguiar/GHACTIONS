@@ -12,14 +12,14 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 62,
-  "GREEN_VERIFIED": 371,
-  "RED": 13,
+  "GREEN_VERIFIED": 372,
+  "RED": 12,
   "SILENT_FAILURE": 17,
   "PROVISIONAL_GREEN": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 88,
-  "STABLE": 339,
+  "ACTIVE_WORK": 87,
+  "STABLE": 340,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -1226,7 +1226,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -1241,16 +1241,16 @@
     "runs": 241,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-19T18:32:00Z",
+   "reviewed_at": "2026-12-19T19:24:00Z",
    "last_completed_run": {
-    "at": "2026-12-19T16:16:33Z",
+    "at": "2026-12-19T20:16:23Z",
     "branch": "main",
-    "conclusion": "failure",
-    "id": 50509933894
+    "conclusion": "success",
+    "id": 50534725449
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 50509933894,
-   "feature_disabled_note": "Re-evidence 2026-12-19: newest main schedule run 50509933894 FAILED at Install dependencies ('Could not open requirements file: predictions/requirements.txt', exit 1); prior run 50486438393 success ('Pushed successfully on attempt 1', 4 files changed). predictions/requirements.txt exists on main/head 0bf50af0fb (542B) so failure is not a missing file on main \u2014 checkout showed many 'not uptodate; will not remove' errors. Prior GREEN_VERIFIED rested on a 190B stub with no run id. Downgraded to RED pending a passing install+push run.",
+   "final_state": "STABLE",
+   "last_verified_run_id": 50534725449,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 541.0,
     "runs": 241,
@@ -1258,7 +1258,7 @@
     "avg_minutes_per_run": 2.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Re-evidence 2026-12-19: newest main schedule run 50509933894 FAILED at Install dependencies ('Could not open requirements file: predictions/requirements.txt', exit 1); prior run 50486438393 success ('Pushed successfully on attempt 1', 4 files changed). predictions/requirements.txt exists on main/head 0bf50af0fb (542B) so failure is not a missing file on main \u2014 checkout showed many 'not uptodate; will not remove' errors. Prior GREEN_VERIFIED rested on a 190B stub with no run id. Downgraded to RED pending a passing install+push run."
+   "verdict_note": "2026-12-19 promotion: next scheduled main run 50534725449 (20:16:23Z, head b99119b1) cleared the two conditions the RED required \u2014 'Install dependencies' success (prior failure was a checkout anomaly: predictions/requirements.txt present on main, 542B) and 'Pushed successfully on attempt 1' after 'staged 7 artefact(s)' / '4 files changed, 3 insertions(+), 3 deletions(-)' at 2026-12-19T22:40:41.5086272Z."
   },
   {
    "slug": "anti-overfit-gate",
@@ -6086,25 +6086,25 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 3.6,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 49,
-    "failure_rate": 0.0,
-    "avg_minutes": 3.6,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-19",
+   "reviewed_at": "2026-12-19T19:28:00Z",
    "last_completed_run": {
-    "id": 50489276994,
+    "at": "2026-12-19T20:48:30Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-19T12:48:11Z",
-    "branch": "main"
+    "id": 50537954039
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": 50489276994,
-   "feature_disabled_note": "re-evidence 2026-12-19 run 50489276994: green badge but Vetted 0/Rejected 29, No picks passed vetting, master_picks_history.json missing, No changes to commit; confirms 2026-12-14 and today-morning silent-zero reviews. Verdict held SILENT_FAILURE.",
+   "feature_disabled_note": "Re-evidence 2026-12-19: newest main schedule run 50537954039 (green) still logged 'Vetted: 0, Rejected: 56' / 'No picks passed vetting!' and 'artifact signal_aggregator/data/master_picks_history.json missing - nothing to stage'. Green badge over an empty side effect \u2014 SILENT_FAILURE held, not promoted.",
    "cost": {
     "minutes": 175.0,
     "runs": 49,
@@ -6112,7 +6112,7 @@
     "avg_minutes_per_run": 3.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-evidence 2026-12-19 run 50489276994: green badge but Vetted 0/Rejected 29, No picks passed vetting, master_picks_history.json missing, No changes to commit; confirms 2026-12-14 and today-morning silent-zero reviews. Verdict held SILENT_FAILURE."
+   "verdict_note": "Re-evidence 2026-12-19: newest main schedule run 50537954039 (green) still logged 'Vetted: 0, Rejected: 56' / 'No picks passed vetting!' and 'artifact signal_aggregator/data/master_picks_history.json missing - nothing to stage'. Green badge over an empty side effect \u2014 SILENT_FAILURE held, not promoted."
   },
   {
    "slug": "discord-bot",
@@ -6903,7 +6903,7 @@
     "runs": 7,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-19T16:55:00Z",
+   "reviewed_at": "2026-12-19T19:30:00Z",
    "last_completed_run": {
     "at": "2026-12-18T14:26:38Z",
     "branch": "main",
@@ -6912,7 +6912,7 @@
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "2026-12-19 recheck run 50315286226 (2026-12-18 schedule main) FAILURE loud: scanner OK (82 symbols, 1 quality/8 raw) but git add non_crypto_agent/data/etf_picks.json refused outside sparse-checkout, ##[error] exit 1, output not persisted. Prior run 50075550935 committed [main 3a1764c1e]. Evidence reviews/2026-12-19-run-50315286226-recheck.md",
+   "feature_disabled_note": "Re-evidence 2026-12-19: newest main run 50315286226 (2026-12-18T14:26:38Z, cron '22 14 * * 1-5') FAILED at the commit step \u2014 scanner produced picks but 'git add non_crypto_agent/data/etf_picks...' failed, so nothing published. Weekday-only cron means no re-verification is possible before Mon 2026-12-21 14:22Z. RED held.",
    "cost": {
     "minutes": 13.0,
     "runs": 7,
@@ -6920,7 +6920,7 @@
     "avg_minutes_per_run": 1.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "2026-12-19 recheck run 50315286226 (2026-12-18 schedule main) FAILURE loud: scanner OK (82 symbols, 1 quality/8 raw) but git add non_crypto_agent/data/etf_picks.json refused outside sparse-checkout, ##[error] exit 1, output not persisted. Prior run 50075550935 committed [main 3a1764c1e]. Evidence reviews/2026-12-19-run-50315286226-recheck.md"
+   "verdict_note": "Re-evidence 2026-12-19: newest main run 50315286226 (2026-12-18T14:26:38Z, cron '22 14 * * 1-5') FAILED at the commit step \u2014 scanner produced picks but 'git add non_crypto_agent/data/etf_picks...' failed, so nothing published. Weekday-only cron means no re-verification is possible before Mon 2026-12-21 14:22Z. RED held."
   },
   {
    "slug": "etf-bond-scanner",
@@ -20391,16 +20391,16 @@
    "event_type": "workflow_dispatch",
    "priority_quadrant": "Q?",
    "priority": {
+    "avg_minutes": 32.14,
+    "failure_rate": 50.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "sample too small (n=2 < 5) - not evidence of low value",
-    "source": "tracker",
     "runs": 2,
-    "failure_rate": 50.0,
-    "avg_minutes": 32.14,
-    "flags": [],
-    "findings": []
+    "source": "tracker"
    },
-   "reviewed_at": "2026-12-19",
+   "reviewed_at": "2026-12-19T19:31:00Z",
    "last_completed_run": {
     "at": "2026-12-07T12:14:57Z",
     "branch": "main",
@@ -20417,7 +20417,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "2026-12-19 recheck run 47817781673 (2026-12-07 dispatch main) success, dry-run: WON picks with negative PnL: 0, Database is clean, artifact won-pnl-report uploaded (323 B). workflow_state=disabled_manually so BY_DESIGN (cannot fail), not GREEN_VERIFIED. Apply path never exercised. Evidence reviews/2026-12-19-run-47817781673-recheck.md"
+   "verdict_note": "2026-12-19 re-evidence: workflow_state=disabled_manually (absent from /actions/workflows), so it cannot run or fail; last run 47817781673 (2026-12-07 dispatch) succeeded as a dry-run with 'WON picks with negative PnL: 0' / 'Database is clean'. BY_DESIGN is the correct verdict and must not be promoted to GREEN_VERIFIED."
   },
   {
    "slug": "workflow-lint",

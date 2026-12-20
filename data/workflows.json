@@ -2,17 +2,17 @@
  "cost_totals": {
   "minutes": 156341.0,
   "wasted_minutes": 11686.0,
-  "workflows_with_cost": 377
+  "workflows_with_cost": 379
  },
  "counts": {
-  "scheduled": 341,
+  "scheduled": 343,
   "dispatch": 50,
   "main": 43,
   "residue": 30
  },
  "derived_from": "WORKFLOWS/*/meta.json",
  "event_types": {
-  "schedule": 347,
+  "schedule": 349,
   "workflow_dispatch": 58,
   "pull_request": 24,
   "unknown": 15,
@@ -22,7 +22,7 @@
   "None": 1
  },
  "quadrants": {
-  "Q4": 225,
+  "Q4": 227,
   "Q?": 135,
   "Q2": 88,
   "Q3": 14,
@@ -33,10 +33,10 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 375,
-  "BY_DESIGN": 60,
-  "SILENT_FAILURE": 16,
-  "RED": 10,
+  "GREEN_VERIFIED": 372,
+  "BY_DESIGN": 62,
+  "SILENT_FAILURE": 17,
+  "RED": 12,
   "COST_DEFECT": 2,
   "PROVISIONAL_GREEN": 1
  },
@@ -167,9 +167,9 @@
    "event_type": "schedule",
    "file": "ab_analysis.yml",
    "last_completed_run": {
-    "id": 49071401202,
+    "id": 50448306744,
     "conclusion": "success",
-    "at": "2026-12-13T05:23:48Z",
+    "at": "2026-12-19T05:20:41Z",
     "branch": "main"
    },
    "path": ".github/workflows/ab_analysis.yml",
@@ -184,7 +184,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-13",
+   "reviewed_at": "2026-12-19",
    "shard": 6,
    "slug": "ab_analysis",
    "triggers": [
@@ -193,7 +193,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "badge-only T160: GREEN_VERIFIED on run 49071401202 - [main 22d7e771] 19 files changed, A/B + zero-PnL audit refresh committed",
+   "verdict_note": "re-evidence 2026-12-19: GREEN_VERIFIED held on run 50448306744 - [main a8bbca7c] 19 files changed, 546 insertions(+)/510 deletions(-), Pushed successfully on attempt 1, 86 zero-PnL candidates",
    "workflow_state": "active"
   },
   {
@@ -210,9 +210,9 @@
    "event_type": "schedule",
    "file": "academic-strategies-daily.yml",
    "last_completed_run": {
-    "id": 49114409281,
+    "id": 50491773997,
     "conclusion": "success",
-    "at": "2026-12-13T13:17:51Z",
+    "at": "2026-12-19T13:14:22Z",
     "branch": "main"
    },
    "path": ".github/workflows/academic-strategies-daily.yml",
@@ -227,7 +227,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-19",
    "shard": 4,
    "slug": "academic-strategies-daily",
    "triggers": [
@@ -235,7 +235,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "verified 2026-12-14T02:50Z from run 49114409281 (schedule, attempt 1): 'Wrote 55 picks to alpha_engine/data/priority_picks.json'; caveat: BOND+MEME flagships raise ModuleNotFoundError alpha_engine.bond_real_rate_momentum, Binance/Bybit 451/403, OKX fallback used",
+   "verdict_note": "re-evidenced 2026-12-19 from run 50491773997 (schedule, head de4ff220b): 'Wrote 48 picks to alpha_engine/data/priority_picks.json'; 'Merged: existing=63 new_in_priority=48 added=48 total=106'; commit f01bafea (2 files, 3233 insertions) 'Pushed successfully on attempt 1'; job 155795759457 steps 1-8 success, 0 Traceback/##[error] in 758-line log. Caveat disclosed: BOND/MEME 'No module named alpha_engine.bond_real_rate_momentum' x3.",
    "workflow_state": "active"
   },
   {
@@ -526,32 +526,32 @@
    "event_type": "schedule",
    "file": "ai-tournament-price-tracker.yml",
    "last_completed_run": {
-    "id": 48189462274,
+    "at": "2026-12-18T23:43:32Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-09T00:13:24Z",
-    "branch": "main"
+    "id": 50412531989
    },
    "path": ".github/workflows/ai-tournament-price-tracker.yml",
    "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 7,
-    "failure_rate": 0.0,
     "avg_minutes": 22.1,
+    "failure_rate": 0.0,
+    "findings": [
+     {
+      "evidence": "WORKFLOWS/ai-tournament-price-tracker/workflow.yml:101",
+      "flag": "P1",
+      "why": "warning then exit 0 hides a failed step"
+     }
+    ],
     "flags": [
      "P1"
     ],
-    "findings": [
-     {
-      "flag": "P1",
-      "why": "warning then exit 0 hides a failed step",
-      "evidence": "WORKFLOWS/ai-tournament-price-tracker/workflow.yml:101"
-     }
-    ]
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
+    "runs": 7,
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-19",
    "shard": 0,
    "slug": "ai-tournament-price-tracker",
    "triggers": [
@@ -559,7 +559,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "3771 open picks re-priced, 392 resolved (207 wins, 52.8% WR), leaderboard rebuilt (34 ranked / 12 building), pushed f7fecb33b. Data gap measured in the same log: 799 '[SKIP] <SYM> - price fetch failed all sources' events across 32 distinct symbols including BTCUSDT, ETHUSDT and BNBUSDT -- those picks silently keep their old marks for the run.",
+   "verdict_note": "Run 50412531989 (2026-12-18 18:43:32 EST, schedule/main) success, all steps success: [rebuild_latest] 7099 picks/46 models/566 open, [leaderboard] 34 ranked/12 building, [model_summary] 2226 resolved, Pushed 4fc9015c9 attempt 1. Silent data gap widened vs prior run: 1065 '[SKIP] price fetch failed' lines / 38 symbols (incl BTC/ETH/BNBUSDT) vs 799/32 previously — stale marks, job stays green.",
    "workflow_state": "active"
   },
   {
@@ -1019,24 +1019,24 @@
    "event_type": "schedule",
    "file": "alpha-trend-catcher.yml",
    "last_completed_run": {
-    "id": 48781652909,
+    "at": "2026-12-19T12:14:31Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T12:23:33Z",
-    "branch": "main"
+    "id": 50486050997
    },
    "path": ".github/workflows/alpha-trend-catcher.yml",
    "priority": {
+    "avg_minutes": 1.4,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 48 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 48,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.4,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-19",
    "shard": 3,
    "slug": "alpha-trend-catcher",
    "triggers": [
@@ -1044,7 +1044,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "computed one live signal (SELL AVAX-USD) and then ended at 'Post job cleanup' -- no save line, no commit, no artifact. The workflow commits only in backtest mode, so every scheduled run produces output that is discarded while the badge stays green.",
+   "verdict_note": "Re-checked 2026-12-19 on own-endpoint run 50486050997 (schedule, success, 2026-12-19 07:14:31 EST): 4/4 strategies 'No signals' at 08:53:03 EST, then 'Post job cleanup' — no save/commit/artifact; ##[error] 0. Verdict held SILENT_FAILURE on structural grounds: schedule is always mode=scan, the only commit step is gated mode=='backtest', no upload-artifact — a live scan signal cannot persist (cf. 48712238165). Live-main YAML byte-identical to corpus copy.",
    "workflow_state": "active"
   },
   {
@@ -1103,9 +1103,9 @@
    "event_type": "schedule",
    "file": "alpha-weekly-validation.yml",
    "last_completed_run": {
-    "id": 47766413831,
+    "id": 49230723960,
     "conclusion": "success",
-    "at": "2026-12-07T06:47:57Z",
+    "at": "2026-12-14T06:56:16Z",
     "branch": "main"
    },
    "path": ".github/workflows/alpha-weekly-validation.yml",
@@ -1120,7 +1120,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-13",
+   "reviewed_at": "2026-12-19",
    "shard": 6,
    "slug": "alpha-weekly-validation",
    "triggers": [
@@ -1128,7 +1128,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 47766413831 - a0e3f6b21..2f6bdf3bd  HEAD -> main / Pushed successfully on attempt 1",
+   "verdict_note": "re-evidence 2026-12-19 run 49230723960: own-endpoint newest completed (schedule, head 519d85b), job 151453787741 all steps success, runtime lines show risk_metrics (2252 picks) + rolling_wf (5729 rows) Saved lines, commit ea140073 3 files pushed successfully on attempt 1; 0 traceback/ERROR, single disclosed git-add || true in commit step. Supersedes badge-only stub.",
    "workflow_state": "active"
   },
   {
@@ -1145,24 +1145,24 @@
    "event_type": "schedule",
    "file": "analyst-tracker.yml",
    "last_completed_run": {
-    "id": 48793269563,
+    "at": "2026-12-19T20:16:23Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T13:40:03Z",
-    "branch": "main"
+    "id": 50534725449
    },
    "path": ".github/workflows/analyst-tracker.yml",
    "priority": {
+    "avg_minutes": 2.2,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 241 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 241,
-    "failure_rate": 0.0,
-    "avg_minutes": 2.2,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-11T13:20:00Z",
+   "reviewed_at": "2026-12-19T19:24:00Z",
    "shard": 5,
    "slug": "analyst-tracker",
    "triggers": [
@@ -1170,7 +1170,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48784424969 (2026-12-11T12:41Z schedule): 'Pushed successfully on attempt 2' after staged 7 artefacts / 4 files changed",
+   "verdict_note": "2026-12-19 promotion: next scheduled main run 50534725449 (20:16:23Z, head b99119b1) cleared the two conditions the RED required — 'Install dependencies' success (prior failure was a checkout anomaly: predictions/requirements.txt present on main, 542B) and 'Pushed successfully on attempt 1' after 'staged 7 artefact(s)' / '4 files changed, 3 insertions(+), 3 deletions(-)' at 2026-12-19T22:40:41.5086272Z.",
    "workflow_state": "active"
   },
   {
@@ -1793,9 +1793,9 @@
    "event_type": "schedule",
    "file": "automated-reporting.yml",
    "last_completed_run": {
-    "id": 48747996494,
+    "id": 50013012185,
     "conclusion": "success",
-    "at": "2026-12-11T08:50:20Z",
+    "at": "2026-12-17T08:43:56Z",
     "branch": "main"
    },
    "path": ".github/workflows/automated-reporting.yml",
@@ -1810,7 +1810,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-19",
    "shard": 0,
    "slug": "automated-reporting",
    "triggers": [
@@ -1818,7 +1818,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 2950 lines (2 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: schedule-fields / resolve=success, generate-report=success Supersedes INDEX run 48022467452 (2026-12-08).",
+   "verdict_note": "re-evidenced 2026-12-19 from run 50013012185 (schedule, 2026-12-17 03:43:56 EST): '=== Daily Report Generated ==='; 'HTML report saved: reports/daily/latest.html'; commit a97bf2d5ade (3 files, 47 insertions/5 deletions, new report_20261217_0845.json); 'Pushed successfully on attempt 2' after attempt-1 non-fast-forward; artifact daily-report-249 (126670 bytes). Newer 50259480091 cancelled and 50466793744 queued/zero-jobs excluded.",
    "workflow_state": "active"
   },
   {
@@ -1921,32 +1921,32 @@
    "event_type": "schedule",
    "file": "backfill.yml",
    "last_completed_run": {
-    "id": 48785535677,
-    "conclusion": "success",
-    "at": "2026-12-11T13:51:20Z",
-    "branch": "main"
+    "at": "2026-12-19T08:37:22Z",
+    "branch": "main",
+    "conclusion": "failure",
+    "id": 50466198345
    },
    "path": ".github/workflows/backfill.yml",
    "priority": {
+    "avg_minutes": 3.9,
+    "failure_rate": 15.62,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q3",
     "reason": "failure 15.6% >= 10.0% on runs 106 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 106,
-    "failure_rate": 15.62,
-    "avg_minutes": 3.9,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-19",
    "shard": 2,
    "slug": "backfill",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 792 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: backfill=success findings: timeout; timeout Recovered transient: finding 'transient MySQL 2013 on attempt 1/3 ... retrying'; succeeds. Supersedes INDEX failure 48215076484 (2026-12-09T03:33Z).",
+   "verdict": "RED",
+   "verdict_note": "re-evidence 2026-12-19 run 50466198345 RED: MySQL 2013 timeout in backfill_missing_sources.py:382, retries 1/3+2/3 exhausted, terminal exit 1, nothing pushed; 30-run main window 1 success/25 failure/4 cancelled. Supersedes 2026-12-09 GREEN_VERIFIED local-log note (run 48165446148).",
    "workflow_state": "active"
   },
   {
@@ -2084,10 +2084,10 @@
    "event_type": "schedule",
    "file": "backup-verify.yml",
    "last_completed_run": {
-    "at": "2026-11-26T08:24:47Z",
+    "at": "2026-12-15T06:53:30Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 45782858761
+    "id": 49483102061
    },
    "path": ".github/workflows/backup-verify.yml",
    "priority": {
@@ -2101,7 +2101,7 @@
     "source": "tracker"
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-19",
    "shard": 1,
    "slug": "backup-verify",
    "triggers": [
@@ -2109,7 +2109,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "CLOSED AS TRANSIENT, ROOT-CAUSED (hermes-mercury3, 2026-12-10). Run #15, 2026-12-09T10:47Z: zero-job startup failure. That was not a workflow defect: at SHA 73ce5df93dc496d6691258f564bfec7488729149 on branch fix/forward-trackers-20261209 this file carried UNRESOLVED MERGE-CONFLICT MARKERS (<<<<<<< HEAD / ======= / >>>>>>> origin/main), so GitHub could not parse it - the run is named after the file PATH instead of the workflow name, has 0 jobs, and concludes failure. The same SHA produced the whole storm (34 zero-job runs). Main is clean: this file parses on origin/main with 1 job and 0 conflict markers. Cadence is monthly on the 15th, and no scheduled run has occurred since the storm, so no fresh cron has failed. GUARD CAVEAT: the zero-job guard's 0/300 is NOT the proof - 100 runs span roughly 8 minutes in this repo, so 300 runs covers ~25 minutes and the 12-09 runs sit far outside that window. RESIDUAL RISK (not fixed, needs an owner decision): the branch still exists at that SHA with the markers intact (backup-verify.yml 27, weekly-filter.yml 6), so do not push to it or open a PR from it - any push re-breaks the same workflows.",
+   "verdict_note": "GREEN_VERIFIED held — re-evidenced 2026-12-19 run 49483102061 (2026-12-15 01:53:30 EST, schedule monthly 15th, success on main): runtime lines show trading_picks COUNT=1064, at_pick_outcomes COUNT=52, files OK, 'All checks PASSED.'; ##[error] count 0 in log zip. Schedule has now fired (first schedule run after dispatch-only Nov runs). Prior dispatch run 45782858761 and transient zero-job branch storm (2026-12-09, conflict markers on non-main SHA) unchanged.",
    "workflow_state": "active"
   },
   {
@@ -4113,10 +4113,10 @@
    "event_type": "schedule",
    "file": "daily-prices-yf-refresh.yml",
    "last_completed_run": {
-    "at": "2026-12-11T08:43:00Z",
+    "at": "2026-12-18T08:35:04Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 48746955642
+    "id": 50258107032
    },
    "path": ".github/workflows/daily-prices-yf-refresh.yml",
    "priority": {
@@ -4130,7 +4130,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-19",
    "shard": 3,
    "slug": "daily-prices-yf-refresh",
    "triggers": [
@@ -4138,7 +4138,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 48746955642 (2026-12-11T08:40:33Z). The reference date written (2026-12-10) trails the run date (2026-12-11 08:40Z) by one session. That is consistent with a settled-data window and is not, by itself, evidence of a stale table — but the workflow's own guard (`all 3 attempts failed — daily_prices STALE`) only fires on a hard failure, not on a silently empty fetch, so the 153/153 count is what carries this verdict. The newest scheduled run available at review time is 2026-12-11; the badge is green as of that date only.",
+   "verdict_note": "re-evidenced 2026-12-19 from run 50258107032 (schedule, 2026-12-18 03:35:04 EST, workflow 311074238): '153 tickers | window=30d'; 'Done | ok=153 fail=0 | new rows inserted=153 | daily_prices now 2026-12-17 / 153 tickers'. 371-line log, 0 Traceback/ERROR, no runtime || true / continue-on-error; single STALE is echoed guard source, not fired. Reference date trails run by one session (settled-data window); 153/153 count carries verdict.",
    "workflow_state": "active"
   },
   {
@@ -4155,10 +4155,11 @@
    "event_type": "schedule",
    "file": "daily-scrutiny-engine.yml",
    "last_completed_run": {
-    "at": "2026-12-11T07:46:57Z",
+    "at": "2026-12-19T07:41:10Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 48738714074
+    "head_sha": "e98ac651565aeed835c93111783aad53b94a7bb8",
+    "id": 50461078319
    },
    "path": ".github/workflows/daily-scrutiny-engine.yml",
    "priority": {
@@ -4172,7 +4173,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-19",
    "shard": 0,
    "slug": "daily-scrutiny-engine",
    "triggers": [
@@ -4180,7 +4181,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 49083170840 (2026-12-13T07:42:12Z). Two findings print as failures but are wired warning-only by design: `FAIL: 31 strategies with >= 20 resolved rows are 100% one-sided (FINDING#12)` runs under `if ! python3 tools/check_one_sided_resolution.py ...; then echo \"::warning::...\"; fi`, and the sibling auto-shutdown monitor reported `Problems: 30` (30 HARD_STOP sources). So this green certifies the report is produced and published — it does not certify the strategies are healthy. 31 one-sided resolution sets remain an open data-quality finding.",
+   "verdict_note": "re-evidence 2026-12-19 run 50461078319 GREEN_VERIFIED: Found 80 pairs n>=20, report saved, committed+pushed (3784 insertions); 30-run main window 30/0/0. Caveat unchanged: FINDING#12 now 30 one-sided sets (was 31) and auto-shutdown Problems: 32 (was 30), both warning-only by design — green certifies report production/publish, not strategy health.",
    "workflow_state": "active"
   },
   {
@@ -4512,14 +4513,14 @@
     "source": "tracker"
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-19",
    "shard": 3,
    "slug": "db-credentials-test",
    "triggers": [
     "workflow_dispatch"
    ],
    "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "Run 45758301886 (2026-11-26T04:56:00Z). This cannot be promoted to GREEN_VERIFIED: the workflow is `workflow_dispatch`-only (0 scheduled runs, 4 total) and its newest run is 2026-11-26T04:56Z — 18 days before this review. A green badge on a manual-only test asserts the state of the world on the day someone last pressed the button. Nothing here covers the credential class that issue #2214 tracks (the mirror import user failing 1045 as runner IPs rotate); this test's own note `this IP must be in the 50webs Remote-MySQL allowlist` is precisely the failure mode that cannot be detected by a test nobody schedules.",
+   "verdict_note": "Run 45758301886 (2026-11-26T04:56:00Z, main, success; 10/10 databases authenticated, stocks 464 tables) re-verified from its own log zip this tick. Verdict stays PROVISIONAL_GREEN: workflow is workflow_dispatch-only and now disabled_manually (updated 2026-12-08), no runs since 2026-11-26, so it cannot detect the rotating runner-IP 1045 class (#1917). Branch run 45763680381 excluded.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -4536,21 +4537,21 @@
    "event_type": "schedule",
    "file": "db-freshness-guardian.yml",
    "last_completed_run": {
-    "id": 48790236518,
+    "at": "2026-12-19T08:13:26Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T13:16:31Z",
-    "branch": "main"
+    "id": 50463982797
    },
    "path": ".github/workflows/db-freshness-guardian.yml",
    "priority": {
+    "avg_minutes": 1.3,
+    "failure_rate": 11.32,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q1",
     "reason": "failure 11.3% >= 10.0% and runs 250 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 250,
-    "failure_rate": 11.32,
-    "avg_minutes": 1.3,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
    "reviewed_at": "2026-12-09",
@@ -4562,7 +4563,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "schedule runs green (latest 48219910476 success); 02:57 push failure was genuine Freshness verdict RED (DB stale at that moment) - guard firing as designed, not a defect.",
+   "verdict_note": "fresh run 50463982797 success but overall=YELLOW (degraded, informational per contract); verdict step warns, artifact db-freshness-report uploaded 688B ID 17300261501. Guard firing as designed, not silent.",
    "workflow_state": "active"
   },
   {
@@ -4749,9 +4750,9 @@
    "event_type": "schedule",
    "file": "deals-refresh.yml",
    "last_completed_run": {
-    "id": 47844994805,
+    "id": 49312769956,
     "conclusion": "success",
-    "at": "2026-12-07T14:42:07Z",
+    "at": "2026-12-14T14:45:13Z",
     "branch": "main"
    },
    "path": ".github/workflows/deals-refresh.yml",
@@ -4766,7 +4767,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-13",
+   "reviewed_at": "2026-12-19",
    "shard": 5,
    "slug": "deals-refresh",
    "triggers": [
@@ -4774,7 +4775,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "badge-only T158: SILENT_FAILURE on run 48464153603 - Last updated: 2026-02-10T22:00:00-05:00 / WARNING: 5 deal(s) may have expired! / (job exits 0)",
+   "verdict_note": "Re-checked 2026-12-19 on own-endpoint run 49312769956 (schedule, success, 2026-12-14T14:45:13Z): runtime 'Last updated: 2026-02-10T22:00:00-05:00' (308 days old) and 'WARNING: 5 deal(s) may have expired!' (5 EXPIRED lines, 2026-02-10..2026-03-01) yet job exits 0; ##[error] 0, log zip 5,341 B. Expired branch prints WARNING without sys.exit(1); live main has no git add/upload-artifact (read-only probe). Held SILENT_FAILURE. Corpus workflow.yml archive stale vs live main (sha256 76cbf2e7…, 7360 B).",
    "workflow_state": "active"
   },
   {
@@ -5621,9 +5622,9 @@
    "event_type": "schedule",
    "file": "deploy-riseoftheclaw.yml",
    "last_completed_run": {
-    "id": 49097081957,
+    "id": 50453447539,
     "conclusion": "success",
-    "at": "2026-12-13T10:14:21Z",
+    "at": "2026-12-19T06:17:23Z",
     "branch": "main"
    },
    "path": ".github/workflows/deploy-riseoftheclaw.yml",
@@ -5646,7 +5647,7 @@
     ]
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-13",
+   "reviewed_at": "2026-12-19",
    "shard": 6,
    "slug": "deploy-riseoftheclaw",
    "triggers": [
@@ -5654,7 +5655,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "evidenced review 2026-12-13: own latest 49097081957 schedule success job 151026471400; github-pages artifact 55558576 B id 16669520238; verify HTTP 200; historical 48573585478 not current. Residual: SQLite 0 signals (exit 0).",
+   "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. Historical 48573585478 failure superseded (8/8 latest main runs success).",
    "workflow_state": "active"
   },
   {
@@ -5671,32 +5672,32 @@
    "event_type": "schedule",
    "file": "deploy-vetted-picks.yml",
    "last_completed_run": {
-    "id": 48786515877,
+    "at": "2026-12-19T20:48:30Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T12:56:57Z",
-    "branch": "main"
+    "id": 50537954039
    },
    "path": ".github/workflows/deploy-vetted-picks.yml",
    "priority": {
+    "avg_minutes": 3.6,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 49,
-    "failure_rate": 0.0,
-    "avg_minutes": 3.6,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-19T19:28:00Z",
    "shard": 7,
    "slug": "deploy-vetted-picks",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "Re-evidence 2026-12-19: newest main schedule run 50537954039 (green) still logged 'Vetted: 0, Rejected: 56' / 'No picks passed vetting!' and 'artifact signal_aggregator/data/master_picks_history.json missing - nothing to stage'. Green badge over an empty side effect — SILENT_FAILURE held, not promoted.",
    "workflow_state": "active"
   },
   {
@@ -6005,9 +6006,9 @@
    "event_type": "schedule",
    "file": "dxy-state-update.yml",
    "last_completed_run": {
-    "id": 48797056956,
+    "id": 50309758384,
     "conclusion": "success",
-    "at": "2026-12-11T13:58:22Z",
+    "at": "2026-12-18T13:55:56Z",
     "branch": "main"
    },
    "path": ".github/workflows/dxy-state-update.yml",
@@ -6022,7 +6023,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-19",
    "shard": 5,
    "slug": "dxy-state-update",
    "triggers": [
@@ -6030,7 +6031,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "re-evidence 2026-12-19 run 50309758384: DXY=106.200 SMA20=104.962 trend=STRONG, wrote alpha_engine/data/dxy_state.json, committed+pushed attempt 1",
    "workflow_state": "active"
   },
   {
@@ -6089,9 +6090,9 @@
    "event_type": "schedule",
    "file": "dynamic-universe.yml",
    "last_completed_run": {
-    "id": 48782328662,
+    "id": 50464273537,
     "conclusion": "success",
-    "at": "2026-12-11T12:27:50Z",
+    "at": "2026-12-19T09:54:49Z",
     "branch": "main"
    },
    "path": ".github/workflows/dynamic-universe.yml",
@@ -6106,7 +6107,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-19",
    "shard": 0,
    "slug": "dynamic-universe",
    "triggers": [
@@ -6114,7 +6115,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "re-evidence 2026-12-19 run 50464273537: own-endpoint newest completed (schedule, head 8c28cf1), job 155710632790 all steps success, runtime lines show fetch/Saved to dynamic_universe.json/50 hot symbols, commit 383ecf24b pushed successfully on attempt 1; 0 traceback/ERROR/||true in log. Supersedes badge-only stub.",
    "workflow_state": "active"
   },
   {
@@ -6425,32 +6426,32 @@
    "event_type": "schedule",
    "file": "etf-agent.yml",
    "last_completed_run": {
-    "id": 48324975384,
-    "conclusion": "success",
-    "at": "2026-12-09T14:33:34Z",
-    "branch": "main"
+    "at": "2026-12-18T14:26:38Z",
+    "branch": "main",
+    "conclusion": "failure",
+    "id": 50315286226
    },
    "path": ".github/workflows/etf-agent.yml",
    "priority": {
+    "avg_minutes": 1.9,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 7,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.9,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-11T15:10:00Z",
+   "reviewed_at": "2026-12-19T19:30:00Z",
    "shard": 4,
    "slug": "etf-agent",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "badge-only-K run 48803423242: 2026-12-11T14:34:33.0381911Z Pushed successfully on attempt 1",
+   "verdict": "RED",
+   "verdict_note": "Re-evidence 2026-12-19: newest main run 50315286226 (2026-12-18T14:26:38Z, cron '22 14 * * 1-5') FAILED at the commit step — scanner produced picks but 'git add non_crypto_agent/data/etf_picks...' failed, so nothing published. Weekday-only cron means no re-verification is possible before Mon 2026-12-21 14:22Z. RED held.",
    "workflow_state": "active"
   },
   {
@@ -8717,6 +8718,39 @@
   },
   {
    "category": "scheduled",
+   "claimed_by": "MausBot-EltonsDesktop",
+   "cost": {
+    "minutes": null,
+    "runs": null,
+    "failure_pct": null,
+    "avg_minutes_per_run": 1.9,
+    "wasted_minutes": null
+   },
+   "crons": 1,
+   "event_type": "schedule",
+   "file": "h323-equity-forward-driver.yml",
+   "last_completed_run": {
+    "id": 50393239996,
+    "conclusion": "success",
+    "at": "2026-12-18T21:35:27Z",
+    "branch": "main"
+   },
+   "path": ".github/workflows/h323-equity-forward-driver.yml",
+   "priority": null,
+   "priority_quadrant": "Q4",
+   "reviewed_at": "2026-12-19",
+   "shard": null,
+   "slug": "h323-equity-forward-driver",
+   "triggers": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "GREEN_VERIFIED held — re-evidenced 2026-12-19 run 50393239996 (schedule, success): pytest 30 passed, fetched 221/226 symbols (##[warning] partial universe), committed+pushed state/h323/entries_2026-12-18.json; ##[error] count 0. Residual gaps from 2026-12-16 review unchanged (force=true overwrite; --earnings not wired).",
+   "workflow_state": "active"
+  },
+  {
+   "category": "scheduled",
    "claimed_by": "hermes-deepseek-flash",
    "cost": {
     "minutes": 6.0,
@@ -10047,10 +10081,10 @@
    "event_type": "schedule",
    "file": "master-picks-health.yml",
    "last_completed_run": {
-    "at": "2026-12-09T03:30:22Z",
-    "branch": "main",
+    "id": 48221271100,
     "conclusion": "success",
-    "id": 48221271100
+    "at": "2026-12-09T03:30:22Z",
+    "branch": "main"
    },
    "path": ".github/workflows/master-picks-health.yml",
    "priority": {
@@ -10064,15 +10098,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-19",
    "shard": 5,
    "slug": "master-picks-health",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Post-merge verified after PR #1672 + #1724; latest run 48221271100 succeeded",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "re-evidence 2026-12-19 run 48221271100: run genuinely sent health score (picks_router/master_picks_tracker runtime lines), but workflow is disabled_manually (API updated 2026-12-08) with no runs since 2026-12-09 and DISCORD_MASTER_PICKS blanked on main 2026-12-10 (owner directive). BY_DESIGN (intentionally off), not GREEN_VERIFIED. Supersedes badge-only GREEN_VERIFIED + 2026-12-10 echo-only citation.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -15089,9 +15123,9 @@
    "event_type": "schedule",
    "file": "schema-drift-audit.yml",
    "last_completed_run": {
-    "id": 49712153387,
+    "id": 50439114788,
     "conclusion": "failure",
-    "at": "2026-12-16T03:41:53Z",
+    "at": "2026-12-19T03:42:24Z",
     "branch": "main"
    },
    "path": ".github/workflows/schema-drift-audit.yml",
@@ -15106,7 +15140,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-16",
+   "reviewed_at": "2026-12-19",
    "shard": 5,
    "slug": "schema-drift-audit",
    "triggers": [
@@ -15114,7 +15148,7 @@
     "workflow_dispatch"
    ],
    "verdict": "RED",
-   "verdict_note": "RED — baseline empty and DB_HOST/DB_USER unset: 'ERROR: Baseline is empty (tools/data/schema_baseline.json) — nothing was compared.' Loud-fail landed in #2320 (2026-12-14); nightly failure since 2026-12-15T03:46:59Z (49457756381). tools/data/schema_baseline.json is the 2026-05-23 placeholder (tables {}). Ref #2317.",
+   "verdict_note": "RED — re-verified 2026-12-19 run 50439114788: 'ERROR: Baseline is empty (tools/data/schema_baseline.json) — nothing was compared.' DB_HOST/DB_USER empty in log env. Nightly failure streak 2026-12-15 (49457756381) through 2026-12-19. Fix: populate baseline via --snapshot with reachable DB. Ref #2317.",
    "workflow_state": "active"
   },
   {
@@ -16171,6 +16205,34 @@
    "verdict": "GREEN_VERIFIED",
    "verdict_note": "parallel review: recent runs success",
    "workflow_state": "disabled_manually"
+  },
+  {
+   "category": "scheduled",
+   "claimed_by": "MausBot-EltonsDesktop",
+   "cost": {
+    "minutes": null,
+    "runs": null,
+    "failure_pct": null,
+    "avg_minutes_per_run": 1.2,
+    "wasted_minutes": null
+   },
+   "crons": 1,
+   "event_type": "schedule",
+   "file": "sports-clv-closing-capture.yml",
+   "last_completed_run": null,
+   "path": ".github/workflows/sports-clv-closing-capture.yml",
+   "priority": null,
+   "priority_quadrant": "Q4",
+   "reviewed_at": "2026-12-16",
+   "shard": null,
+   "slug": "sports-clv-closing-capture",
+   "triggers": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "Verdict: **GREEN_VERIFIED** (enabled and capturing; credit-guard regression fixed; cost + 25h freshness window worth watching).",
+   "workflow_state": "active"
   },
   {
    "category": "dispatch",
@@ -18951,24 +19013,24 @@
    },
    "path": ".github/workflows/won-pnl-contradiction-backfill.yml",
    "priority": {
+    "avg_minutes": 32.14,
+    "failure_rate": 50.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "sample too small (n=2 < 5) - not evidence of low value",
-    "source": "tracker",
     "runs": 2,
-    "failure_rate": 50.0,
-    "avg_minutes": 32.14,
-    "flags": [],
-    "findings": []
+    "source": "tracker"
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-19T19:31:00Z",
    "shard": 1,
    "slug": "won-pnl-contradiction-backfill",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 396 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: backfill=success Hits are echoed comments about a historical bad arg (audit_won_picks_auto.py: unrecognized arguments: false), actual markers 0.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2026-12-19 re-evidence: workflow_state=disabled_manually (absent from /actions/workflows), so it cannot run or fail; last run 47817781673 (2026-12-07 dispatch) succeeded as a dry-run with 'WON picks with negative PnL: 0' / 'Database is clean'. BY_DESIGN is the correct verdict and must not be promoted to GREEN_VERIFIED.",
    "workflow_state": "disabled_manually"
   },
   {

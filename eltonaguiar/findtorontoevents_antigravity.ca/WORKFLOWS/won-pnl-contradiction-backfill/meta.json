@@ -24,10 +24,10 @@
    "run_id": 47817781673
   },
   "workflow_yml": {
-   "sha256": "ffa966bced0200b30388be30a960dc454eb9488e71857831ecd986ce7304c76c",
    "bytes": 2745,
-   "git_blob_sha": "63433184e3a17d7b23ec2f0fa977b14bec492e57",
    "captured_at": "2026-12-10T12:31:17Z",
+   "git_blob_sha": "63433184e3a17d7b23ec2f0fa977b14bec492e57",
+   "sha256": "ffa966bced0200b30388be30a960dc454eb9488e71857831ecd986ce7304c76c",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
@@ -40,9 +40,34 @@
   "id": 47817781673
  },
  "last_reviewed_utc": "2026-12-19T17:27:00Z",
+ "metrics_measured": {
+  "avg_minutes": 32.14,
+  "failure_rate": 50.0,
+  "failures": 1,
+  "runs": 2,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 0,
+  "writes": []
+ },
  "path": ".github/workflows/won-pnl-contradiction-backfill.yml",
+ "priority": {
+  "avg_minutes": 32.14,
+  "failure_rate": 50.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q?",
+  "reason": "sample too small (n=2 < 5) - not evidence of low value",
+  "runs": 2,
+  "source": "tracker"
+ },
  "priority_quadrant": "Q?",
- "reviewed_at": "2026-12-19",
+ "reviewed_at": "2026-12-19T19:31:00Z",
  "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -52,31 +77,6 @@
   "workflow_dispatch"
  ],
  "verdict": "BY_DESIGN",
- "verdict_note": "2026-12-19 recheck run 47817781673 (2026-12-07 dispatch main) success, dry-run: WON picks with negative PnL: 0, Database is clean, artifact won-pnl-report uploaded (323 B). workflow_state=disabled_manually so BY_DESIGN (cannot fail), not GREEN_VERIFIED. Apply path never exercised. Evidence reviews/2026-12-19-run-47817781673-recheck.md",
- "workflow_state": "disabled_manually",
- "metrics_measured": {
-  "runs": 2,
-  "failures": 1,
-  "failure_rate": 50.0,
-  "avg_minutes": 32.14,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q?",
-  "reason": "sample too small (n=2 < 5) - not evidence of low value",
-  "source": "tracker",
-  "runs": 2,
-  "failure_rate": 50.0,
-  "avg_minutes": 32.14,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 0,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict_note": "2026-12-19 re-evidence: workflow_state=disabled_manually (absent from /actions/workflows), so it cannot run or fail; last run 47817781673 (2026-12-07 dispatch) succeeded as a dry-run with 'WON picks with negative PnL: 0' / 'Database is clean'. BY_DESIGN is the correct verdict and must not be promoted to GREEN_VERIFIED.",
+ "workflow_state": "disabled_manually"
 }

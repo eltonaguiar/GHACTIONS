@@ -1,5 +1,5 @@
-# analyst-tracker — RED
+# analyst-tracker — GREEN_VERIFIED
 
-**Review:** 2026-12-19 13:32:00 EST (re-evidence; prior 2026-12-08 stub cited no run id)
-**Verdict:** RED — newest main schedule run 50509933894 failed at Install dependencies: `ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'predictions/requirements.txt'` (2026-12-19T18:28:43.5386797Z). Prior run 50486438393 succeeded with `Pushed successfully on attempt 1` (2026-12-19T14:36:12.8385474Z). File exists on main/head (542 B), so likely transient checkout anomaly — needs next run to pass install + terminal push line. Full evidence: `reviews/2026-12-19-run-50509933894-recheck.md`.
-**Next run must show:** install passing and terminal push/nothing-to-persist line on main.
+**Review:** 2026-12-19 19:24 EST (promotion; prior RED from `reviews/2026-12-19-run-50509933894-recheck.md`)
+**Verdict:** GREEN_VERIFIED — next scheduled main run 50534725449 (2026-12-19T20:16:23Z, head b99119b1) satisfied both clearance conditions the RED required: `Install dependencies` succeeded (the prior failure was `Could not open requirements file: 'predictions/requirements.txt'`, and that file was present on main at 542 B, so it was a checkout anomaly) and the commit step logged `staged 7 artefact(s)`, `4 files changed, 3 insertions(+), 3 deletions(-)`, `Pushed successfully on attempt 1` (2026-12-19T22:40:41.5086272Z). Full evidence: `reviews/2026-12-19-run-50534725449-recheck.md`.
+**Next run must show:** `Install dependencies` passing and `Pushed successfully on attempt N` (or an explicit nothing-to-persist line). Any recurrence of `Could not open requirements file` reopens this verdict.

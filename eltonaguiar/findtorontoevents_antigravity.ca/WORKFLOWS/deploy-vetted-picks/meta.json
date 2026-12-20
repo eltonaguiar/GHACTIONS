@@ -24,57 +24,34 @@
    "run_id": 48158020354
   },
   "workflow_yml": {
-   "sha256": "4727bffb54a739ae23bef8735b67e342ebc88af7f533677e599484ba0859d55f",
    "bytes": 2980,
-   "git_blob_sha": "9b45c455eb5225f1e7abdf8c820c094c2b21e3bb",
    "captured_at": "2026-12-10T14:11:49Z",
+   "git_blob_sha": "9b45c455eb5225f1e7abdf8c820c094c2b21e3bb",
+   "sha256": "4727bffb54a739ae23bef8735b67e342ebc88af7f533677e599484ba0859d55f",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "deploy-vetted-picks.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 50489276994,
+  "at": "2026-12-19T20:48:30Z",
+  "branch": "main",
   "conclusion": "success",
-  "at": "2026-12-19T12:48:11Z",
-  "branch": "main"
+  "id": 50537954039
  },
- "path": ".github/workflows/deploy-vetted-picks.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-19",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 7,
- "slug": "deploy-vetted-picks",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "SILENT_FAILURE",
- "verdict_note": "re-evidence 2026-12-19 run 50489276994: green badge but Vetted 0/Rejected 29, No picks passed vetting, master_picks_history.json missing, No changes to commit; confirms 2026-12-14 and today-morning silent-zero reviews. Verdict held SILENT_FAILURE.",
- "workflow_state": "active",
+ "last_reviewed_utc": "2026-12-19T15:15:00Z",
+ "last_verified_run_id": 50489276994,
  "metrics_measured": {
-  "runs": 9,
-  "failures": 0,
-  "failure_rate": 0.0,
   "avg_minutes": 3.16,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 49,
   "failure_rate": 0.0,
-  "avg_minutes": 3.6,
-  "flags": [],
-  "findings": []
+  "failures": 0,
+  "runs": 9,
+  "source": "gha_job_tracker.sqlite3"
  },
  "output_chain_auto": {
   "derived_state": "wired",
-  "writes": [
-   "signal_aggregator/data/master_picks_tracker.json"
-  ],
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
   "missing_on_main": [
    "signal_aggregator/data/master_picks_history.json"
   ],
@@ -93,10 +70,33 @@
    }
   },
   "runs_per_day": 6,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  "writes": [
+   "signal_aggregator/data/master_picks_tracker.json"
+  ]
  },
- "last_reviewed_utc": "2026-12-19T15:15:00Z",
- "last_verified_run_id": 50489276994,
- "reviewed_by": "hermes-deepseek-flash"
+ "path": ".github/workflows/deploy-vetted-picks.yml",
+ "priority": {
+  "avg_minutes": 3.6,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
+  "runs": 49,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-19T19:28:00Z",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 7,
+ "slug": "deploy-vetted-picks",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "Re-evidence 2026-12-19: newest main schedule run 50537954039 (green) still logged 'Vetted: 0, Rejected: 56' / 'No picks passed vetting!' and 'artifact signal_aggregator/data/master_picks_history.json missing - nothing to stage'. Green badge over an empty side effect \u2014 SILENT_FAILURE held, not promoted.",
+ "workflow_state": "active"
 }
