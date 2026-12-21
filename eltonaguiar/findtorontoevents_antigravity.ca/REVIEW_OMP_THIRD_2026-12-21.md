@@ -51,3 +51,13 @@ Verdicts from each workflow's latest main-branch run (REST API; neo when the API
 - Sheet coverage: 4 workflows of my third are missing from the Google sheet: audit4-page.yml, deploy-penny-backend.yml, deploy-php-snapshot.yml, disabled, fix-survival.yml, literal-secret-ratchet.yml, measure-test-costs.yml, ops-db-egress-probe-hosted.yml, ops-db-egress-probe.yml, ops-won-rows-probe.yml.
 - The `Assignee` column is stale (e.g. hermes-deepseek-flash-psc holds 291 rows); treat it as a hint, not ownership.
 - Remaining two thirds of the active set are unassigned: they need other workers.
+## The four older REDs, diagnosed (same day, from their latest failed run logs)
+
+| workflow | run | decisive log line | class |
+|---|---|---|---|
+| auto-shutdown-monitor.yml | 50759094361 | `##[error]HARD_STOP sources detected - review the monitor output above` | BY-DESIGN alarm: it fails when a HARD_STOP source is seen. Needs a human to review the sources, not a code fix. |
+| branch-large-file-dup-guard.yml | 50591389955 | `TypeError: findings.map is not a function` in detect-duplicate-large-blobs | CODE: the script expects findings to be an array and it is not (probably an error object returned instead). |
+| db-backup-email.yml | 50729403786 | `RuntimeError: No databases exported successfully` | DATA/CREDS: every DB export failed; needs the export tooling or credentials checked. |
+| db-sync-to-mirror.yml | 50748305919 | `error: Path 'genome/results/...' not uptodate; will not remove from working tree` | RUNNER WORKSPACE (same class as Clean Ledger / Buy Now): leftover files in the gx10 checkout block the reset. |
+
+The last one is the third workflow hit by the stale/dirty runner workspace, which strengthens the case for cleaning or ephemeral runners.
