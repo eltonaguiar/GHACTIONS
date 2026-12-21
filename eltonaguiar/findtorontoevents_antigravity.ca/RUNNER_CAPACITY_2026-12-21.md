@@ -1,0 +1,15 @@
+# gx10 runner capacity vs queue (measured 2026-12-21 ~23:5xZ)
+
+- gx10 (192.168.2.52): 20 cores, load average 4-5, 121 GB RAM (48 GB used), disk 81%, **3 runner listeners** (gx10-arm64-linux, -2 = runner-b, -3).
+- At the time of measurement, 10 runs were in progress: **3 on gx10** (one long job each occupies a runner) and 7 on ubuntu-latest.
+- gx10-labelled runs waiting in the queue: Protected Path Guard since 18:00Z (**~6 h**), Cross-System Signal Aggregator since 18:33Z (~5.5 h), Deploy Battleground to FTP since 23:06Z, Deploy Competition to Live Site since 23:56Z.
+- 50 workflows had a latest run that never concluded; the oldest queued was 5.3 h old.
+- 4 runs from 2026-12-07 are stuck in `queued` with no jobs and no labels - GitHub-side orphans, not cancellable (409), not a capacity problem.
+
+## Conclusion
+The box is NOT saturated (20 cores, load 4-5, 3 jobs running), but the runner POOL is: 3 slots for ~39 active gx10 workflows, several of them long jobs. The 5-6 h waits come from the slot count, not CPU or memory.
+
+## Options, cheapest first
+1. Add runner instances on gx10 (it has CPU headroom: load ~4 on 20 cores). Register 2-3 more runner dirs, e.g. one more service, and the queue drains without moving any workflow.
+2. Move gx10-only-for-WAF jobs back to hosted runners where the target host does not bot-challenge (most trading/data jobs are fine on ubuntu-latest); keep gx10 for torontoevent.net / findtorontoevents.ca callers.
+3. Shorten long jobs (the three currently in progress) or split them.
