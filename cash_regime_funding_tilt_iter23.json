@@ -1,0 +1,480 @@
+{
+  "generated": "2026-12-19 11:46:25 EST",
+  "test": "cash_regime_funding_tilt_iter23",
+  "definition": "Primary funding_tilt (fw30,k2,price-only,eq,weekly,dollar-neutral gross1,10bp,START60) identical harness to iter22; regimes evaluated at rebalance using only data <=start: btc_trend200 (BTC>SMA200 prior), btc_mom20, ew_mom20, btc_vol_low (BTC vol30 < trailing250d median vol30), and trend+vol. Off => cash flat that week (turnover charged on entry/exit). 6 variants tested; DSR N=29 estate sensitivity (24 pooled iter22 +5 new).",
+  "price_days": 1000,
+  "price_range": [
+    "2024-03-25",
+    "2026-12-19"
+  ],
+  "results": {
+    "none": {
+      "turnover_per_rebal": 0.35447761194029853,
+      "regime_on": {
+        "IS_on_frac": 1.0,
+        "OOS_on_frac": 1.0
+      },
+      "seg": {
+        "full": {
+          "n": 938,
+          "mean_daily": 0.00019670566799103806,
+          "vol_daily": 0.01058131496258292,
+          "sharpe_ann": 0.3551596870084997,
+          "total_return": 0.1412217509898488,
+          "maxdd": -0.22855342507439702
+        },
+        "IS": {
+          "n": 656,
+          "mean_daily": 3.6203452833052996e-05,
+          "vol_daily": 0.01129957906084919,
+          "sharpe_ann": 0.0612116603173112,
+          "total_return": -0.017913845580866172,
+          "maxdd": -0.20729527736286268
+        },
+        "OOS": {
+          "n": 282,
+          "mean_daily": 0.0005700725231103224,
+          "vol_daily": 0.008672086565208712,
+          "sharpe_ann": 1.255893858954407,
+          "total_return": 0.16203832612306446,
+          "maxdd": -0.11744357958693019
+        }
+      }
+    },
+    "btc_trend200": {
+      "turnover_per_rebal": 0.2835820895522388,
+      "regime_on": {
+        "IS_on_frac": 0.7340425531914894,
+        "OOS_on_frac": 0.3
+      },
+      "seg": {
+        "full": {
+          "n": 938,
+          "mean_daily": 0.0003165179473184451,
+          "vol_daily": 0.009113256285180059,
+          "sharpe_ann": 0.6635462345785184,
+          "total_return": 0.29429914783023103,
+          "maxdd": -0.21330901770788546
+        },
+        "IS": {
+          "n": 656,
+          "mean_daily": 0.0002853760540507545,
+          "vol_daily": 0.010432354200596027,
+          "sharpe_ann": 0.522614718831637,
+          "total_return": 0.16360772798229672,
+          "maxdd": -0.21330901770788546
+        },
+        "OOS": {
+          "n": 282,
+          "mean_daily": 0.0003889615004517961,
+          "vol_daily": 0.004802858702161141,
+          "sharpe_ann": 1.5472241622927012,
+          "total_return": 0.11231570288257986,
+          "maxdd": -0.031210020584649834
+        }
+      }
+    },
+    "btc_mom20": {
+      "turnover_per_rebal": 0.373134328358209,
+      "regime_on": {
+        "IS_on_frac": 0.44680851063829785,
+        "OOS_on_frac": 0.475
+      },
+      "seg": {
+        "full": {
+          "n": 938,
+          "mean_daily": -4.416745780596208e-05,
+          "vol_daily": 0.008341945983553227,
+          "sharpe_ann": -0.10115362749103234,
+          "total_return": -0.07131509538874659,
+          "maxdd": -0.2521056917666793
+        },
+        "IS": {
+          "n": 656,
+          "mean_daily": -2.885138993427035e-05,
+          "vol_daily": 0.009141719507789582,
+          "sharpe_ann": -0.060295552742876436,
+          "total_return": -0.045244774259287746,
+          "maxdd": -0.2521056917666793
+        },
+        "OOS": {
+          "n": 282,
+          "mean_daily": -7.979632491174144e-05,
+          "vol_daily": 0.006087567761139724,
+          "sharpe_ann": -0.25042951580722955,
+          "total_return": -0.027305764269823674,
+          "maxdd": -0.13974464378189955
+        }
+      }
+    },
+    "ew_mom20": {
+      "turnover_per_rebal": 0.3694029850746269,
+      "regime_on": {
+        "IS_on_frac": 0.4148936170212766,
+        "OOS_on_frac": 0.425
+      },
+      "seg": {
+        "full": {
+          "n": 938,
+          "mean_daily": 0.0002150236286233797,
+          "vol_daily": 0.00827699728412484,
+          "sharpe_ann": 0.4963177485416899,
+          "total_return": 0.1849014891491516,
+          "maxdd": -0.226278167721649
+        },
+        "IS": {
+          "n": 656,
+          "mean_daily": 0.00031906750607489453,
+          "vol_daily": 0.009176798780683991,
+          "sharpe_ann": 0.6642595408390096,
+          "total_return": 0.19929286282367786,
+          "maxdd": -0.226278167721649
+        },
+        "OOS": {
+          "n": 282,
+          "mean_daily": -2.7007518923406535e-05,
+          "vol_daily": 0.0056472487251375495,
+          "sharpe_ann": -0.09136801824326787,
+          "total_return": -0.011999882698077724,
+          "maxdd": -0.12620805014325187
+        }
+      }
+    },
+    "btc_vol_low": {
+      "turnover_per_rebal": 0.33955223880597013,
+      "regime_on": {
+        "IS_on_frac": 0.7127659574468085,
+        "OOS_on_frac": 0.575
+      },
+      "seg": {
+        "full": {
+          "n": 938,
+          "mean_daily": 0.00012089397004876191,
+          "vol_daily": 0.00919310155839371,
+          "sharpe_ann": 0.25124013262278605,
+          "total_return": 0.07657424959909065,
+          "maxdd": -0.20780118917582402
+        },
+        "IS": {
+          "n": 656,
+          "mean_daily": 0.00016472713358560063,
+          "vol_daily": 0.010317566565405835,
+          "sharpe_ann": 0.30502419813062176,
+          "total_return": 0.07591028847419512,
+          "maxdd": -0.20780118917582402
+        },
+        "OOS": {
+          "n": 282,
+          "mean_daily": 1.8927461963066145e-05,
+          "vol_daily": 0.005784695104172924,
+          "sharpe_ann": 0.06251127268673212,
+          "total_return": 0.0006171156945029566,
+          "maxdd": -0.058924347081740436
+        }
+      }
+    },
+    "btc_trend200_and_vol_low": {
+      "turnover_per_rebal": 0.24253731343283583,
+      "regime_on": {
+        "IS_on_frac": 0.6595744680851063,
+        "OOS_on_frac": 0.15
+      },
+      "seg": {
+        "full": {
+          "n": 938,
+          "mean_daily": 0.00016764639581895102,
+          "vol_daily": 0.008623953590040404,
+          "sharpe_ann": 0.3713934521434313,
+          "total_return": 0.1301887214159292,
+          "maxdd": -0.22995624681120586
+        },
+        "IS": {
+          "n": 656,
+          "mean_daily": 0.00018228266990365867,
+          "vol_daily": 0.010143314089559359,
+          "sharpe_ann": 0.3433301471240081,
+          "total_return": 0.08964086049665165,
+          "maxdd": -0.22995624681120586
+        },
+        "OOS": {
+          "n": 282,
+          "mean_daily": 0.00013359889298360274,
+          "vol_daily": 0.0028354731280947187,
+          "sharpe_ann": 0.9001683850608094,
+          "total_return": 0.037212133271870895,
+          "maxdd": -0.03135062599276184
+        }
+      }
+    }
+  },
+  "conditional_unfiltered_by_regime": {
+    "btc_trend200": {
+      "on": {
+        "n": 567,
+        "mean_daily": 0.0005359679622305141,
+        "vol_daily": 0.011716141139215515,
+        "sharpe_ann": 0.8739783363103085,
+        "total_return": 0.3033927261145959,
+        "maxdd": -0.21212872424333495
+      },
+      "off": {
+        "n": 371,
+        "mean_daily": -0.0003217895364126894,
+        "vol_daily": 0.008535088424081806,
+        "sharpe_ann": -0.720294876344455,
+        "total_return": -0.1244221882441987,
+        "maxdd": -0.2736031595847441
+      }
+    },
+    "btc_mom20": {
+      "on": {
+        "n": 427,
+        "mean_daily": -2.3253104032769177e-05,
+        "vol_daily": 0.012363361822803126,
+        "sharpe_ann": -0.03593277743853848,
+        "total_return": -0.04159099179584702,
+        "maxdd": -0.24155593196865355
+      },
+      "off": {
+        "n": 511,
+        "mean_daily": 0.0003805068336547674,
+        "vol_daily": 0.00881606040445079,
+        "sharpe_ann": 0.8245829220991392,
+        "total_return": 0.19074606062837907,
+        "maxdd": -0.15895585709113214
+      }
+    },
+    "ew_mom20": {
+      "on": {
+        "n": 392,
+        "mean_daily": 0.0005910514378794137,
+        "vol_daily": 0.012793709367882364,
+        "sharpe_ann": 0.8826229782746912,
+        "total_return": 0.22099183288540547,
+        "maxdd": -0.22161839300055342
+      },
+      "off": {
+        "n": 546,
+        "mean_daily": -8.641437192882132e-05,
+        "vol_daily": 0.008639668233111821,
+        "sharpe_ann": -0.19108884890600264,
+        "total_return": -0.06533219940304202,
+        "maxdd": -0.3336534290015172
+      }
+    },
+    "btc_vol_low": {
+      "on": {
+        "n": 630,
+        "mean_daily": 0.00019666435540593438,
+        "vol_daily": 0.011215374708097598,
+        "sharpe_ann": 0.3350104060015353,
+        "total_return": 0.08794869223619672,
+        "maxdd": -0.20660928811970247
+      },
+      "off": {
+        "n": 308,
+        "mean_daily": 0.00019679017100602286,
+        "vol_daily": 0.009148509122042413,
+        "sharpe_ann": 0.41095995947855674,
+        "total_return": 0.048966517570005585,
+        "maxdd": -0.1817667162934825
+      }
+    },
+    "btc_trend200_and_vol_low": {
+      "on": {
+        "n": 476,
+        "mean_daily": 0.0003419166371390253,
+        "vol_daily": 0.012103050901469646,
+        "sharpe_ann": 0.5397240938380057,
+        "total_return": 0.13642592384391183,
+        "maxdd": -0.2276406236877675
+      },
+      "off": {
+        "n": 462,
+        "mean_daily": 4.7094366444626955e-05,
+        "vol_daily": 0.008738103562824088,
+        "sharpe_ann": 0.10296703410847405,
+        "total_return": 0.004220096572342902,
+        "maxdd": -0.2523814732107271
+      }
+    }
+  },
+  "EW_hold": {
+    "full": {
+      "n": 938,
+      "mean_daily": -0.0002238531897043493,
+      "vol_daily": 0.03311867220242567,
+      "sharpe_ann": -0.12913286976596242,
+      "total_return": -0.5159195383539334,
+      "maxdd": -0.7728256059742536
+    },
+    "IS": {
+      "n": 656,
+      "mean_daily": 0.00031455486385742514,
+      "vol_daily": 0.035342704101491144,
+      "sharpe_ann": 0.17003685452762285,
+      "total_return": -0.183718094598325,
+      "maxdd": -0.6314017929799034
+    },
+    "OOS": {
+      "n": 282,
+      "mean_daily": -0.0014763201511813848,
+      "vol_daily": 0.027210463044201588,
+      "sharpe_ann": -1.0365518895999706,
+      "total_return": -0.4069690159212085,
+      "maxdd": -0.5211500566393921
+    }
+  },
+  "DSR_N29": {
+    "none": {
+      "raw_Nestate29": {
+        "N_trials": 29,
+        "T": 938,
+        "sr_daily_obs": 0.01858990765199015,
+        "sr0_daily": 0.04202662367616881,
+        "DSR": 0.23592618964307827,
+        "verdict": "NOT_PROVEN"
+      },
+      "excessEW_Nestate29": {
+        "N_trials": 29,
+        "T": 938,
+        "sr_daily_obs": 0.011975295775114273,
+        "sr0_daily": 0.01055470225599365,
+        "DSR": 0.5173336078062919,
+        "verdict": "NOT_PROVEN"
+      }
+    },
+    "btc_trend200": {
+      "raw_Nestate29": {
+        "N_trials": 29,
+        "T": 938,
+        "sr_daily_obs": 0.03473159729230542,
+        "sr0_daily": 0.04202662367616881,
+        "DSR": 0.41137747740745145,
+        "verdict": "NOT_PROVEN"
+      },
+      "excessEW_Nestate29": {
+        "N_trials": 29,
+        "T": 938,
+        "sr_daily_obs": 0.015217739910384335,
+        "sr0_daily": 0.01055470225599365,
+        "DSR": 0.5567055227669976,
+        "verdict": "NOT_PROVEN"
+      }
+    },
+    "btc_mom20": {
+      "raw_Nestate29": {
+        "N_trials": 29,
+        "T": 938,
+        "sr_daily_obs": -0.005294622848558543,
+        "sr0_daily": 0.04202662367616881,
+        "DSR": 0.07408984720500822,
+        "verdict": "NOT_PROVEN"
+      },
+      "excessEW_Nestate29": {
+        "N_trials": 29,
+        "T": 938,
+        "sr_daily_obs": 0.005097625067912606,
+        "sr0_daily": 0.01055470225599365,
+        "DSR": 0.43368042951819175,
+        "verdict": "NOT_PROVEN"
+      }
+    },
+    "ew_mom20": {
+      "raw_Nestate29": {
+        "N_trials": 29,
+        "T": 938,
+        "sr_daily_obs": 0.025978458279283467,
+        "sr0_daily": 0.04202662367616881,
+        "DSR": 0.3102695083723982,
+        "verdict": "NOT_PROVEN"
+      },
+      "excessEW_Nestate29": {
+        "N_trials": 29,
+        "T": 938,
+        "sr_daily_obs": 0.012549147969698016,
+        "sr0_daily": 0.01055470225599365,
+        "DSR": 0.5243276628123574,
+        "verdict": "NOT_PROVEN"
+      }
+    },
+    "btc_vol_low": {
+      "raw_Nestate29": {
+        "N_trials": 29,
+        "T": 938,
+        "sr_daily_obs": 0.01315050957295042,
+        "sr0_daily": 0.04202662367616881,
+        "DSR": 0.1881379854472956,
+        "verdict": "NOT_PROVEN"
+      },
+      "excessEW_Nestate29": {
+        "N_trials": 29,
+        "T": 938,
+        "sr_daily_obs": 0.009750568135579759,
+        "sr0_daily": 0.01055470225599365,
+        "DSR": 0.49018401024188585,
+        "verdict": "NOT_PROVEN"
+      }
+    },
+    "btc_trend200_and_vol_low": {
+      "raw_Nestate29": {
+        "N_trials": 29,
+        "T": 938,
+        "sr_daily_obs": 0.019439621754523562,
+        "sr0_daily": 0.04202662367616881,
+        "DSR": 0.24441598454592373,
+        "verdict": "NOT_PROVEN"
+      },
+      "excessEW_Nestate29": {
+        "N_trials": 29,
+        "T": 938,
+        "sr_daily_obs": 0.011010760750556774,
+        "sr0_daily": 0.01055470225599365,
+        "DSR": 0.5055667359902746,
+        "verdict": "NOT_PROVEN"
+      }
+    }
+  },
+  "bootstrap_OOS_diff_vs_none": {
+    "btc_trend200": {
+      "mean_diff_bp_day": -1.8111102265852639,
+      "CI95_bp_day": [
+        -10.489926934075605,
+        6.449405966031263
+      ],
+      "p_le0": 0.665
+    },
+    "btc_mom20": {
+      "mean_diff_bp_day": -6.498688480220639,
+      "CI95_bp_day": [
+        -13.491344497516087,
+        0.9024388148976524
+      ],
+      "p_le0": 0.9585
+    },
+    "ew_mom20": {
+      "mean_diff_bp_day": -5.97080042033729,
+      "CI95_bp_day": [
+        -13.584207392983172,
+        1.6098362277324474
+      ],
+      "p_le0": 0.9355
+    },
+    "btc_vol_low": {
+      "mean_diff_bp_day": -5.511450611472562,
+      "CI95_bp_day": [
+        -13.350222064228978,
+        1.9236058681215877
+      ],
+      "p_le0": 0.923
+    },
+    "btc_trend200_and_vol_low": {
+      "mean_diff_bp_day": -4.364736301267198,
+      "CI95_bp_day": [
+        -14.18940993878569,
+        4.804362834096103
+      ],
+      "p_le0": 0.8025
+    }
+  }
+}

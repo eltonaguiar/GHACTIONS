@@ -1,0 +1,140 @@
+{
+  "hypothesis": "cross_sectional_momentum_confirmation_frozen_clock",
+  "description": "30d cross-sectional momentum ranks combined with funding tilt ranks on frozen forward clock, testing whether second signal family breaks fold-1 negativity and fold-5 concentration",
+  "test_date": "2026-12-19 23:19:57 EST",
+  "framework": {
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "BNBUSDT",
+      "ADAUSDT",
+      "DOTUSDT",
+      "DOGEUSDT",
+      "SOLUSDT",
+      "XRPUSDT"
+    ],
+    "total_price_events": 1000,
+    "date_range": [
+      1711411200000,
+      1797724800000
+    ],
+    "latest_closes": {
+      "BTCUSDT": 46431.31,
+      "ETHUSDT": 1546.27,
+      "BNBUSDT": 449.7,
+      "ADAUSDT": 0.1311,
+      "DOTUSDT": 0.591,
+      "DOGEUSDT": 0.04932,
+      "SOLUSDT": 59.34,
+      "XRPUSDT": 0.7813
+    },
+    "harness": "forward-clock weekly rebalance, START60, 70/30 IS/OOS, dollar-neutral, 10bp cost"
+  },
+  "results": {
+    "baseline_funding_primary": {
+      "ois_sharpe": 0.22025734879279696,
+      "is_sharpe": 0.010398571929634944,
+      "oos_sharpe": 0.9049751692143724,
+      "folds": [
+        {
+          "fold_1": {
+            "sharpe": -0.3189149365553598,
+            "total_return": -0.049171507407959614
+          }
+        },
+        {
+          "fold_2": {
+            "sharpe": -0.03511265104927563,
+            "total_return": -0.01901011382050266
+          }
+        },
+        {
+          "fold_3": {
+            "sharpe": 0.16447632832489795,
+            "total_return": 0.006632683351981639
+          }
+        },
+        {
+          "fold_4": {
+            "sharpe": -0.521099506607641,
+            "total_return": -0.058897223361860096
+          }
+        },
+        {
+          "fold_5": {
+            "sharpe": 2.173321696767999,
+            "total_return": 0.2044350508188877
+          }
+        }
+      ],
+      "fold_ois": {
+        "f1": -0.319,
+        "f2": -0.035,
+        "f3": 0.164,
+        "f4": -0.521,
+        "f5": 2.173
+      },
+      "turnover_per_rebal": 0.3619402985074627
+    },
+    "combined_strategy": {
+      "mom_weight": 0.0,
+      "fund_weight": 1.0,
+      "full_sharpe": 0.22025734879279696,
+      "is_sharpe": 0.010398571929634944,
+      "oos_sharpe": 0.9049751692143724,
+      "folds": [
+        {
+          "fold_1": {
+            "sharpe": -0.3189149365553598,
+            "total_return": -0.049171507407959614
+          }
+        },
+        {
+          "fold_2": {
+            "sharpe": -0.03511265104927563,
+            "total_return": -0.01901011382050266
+          }
+        },
+        {
+          "fold_3": {
+            "sharpe": 0.16447632832489795,
+            "total_return": 0.006632683351981639
+          }
+        },
+        {
+          "fold_4": {
+            "sharpe": -0.521099506607641,
+            "total_return": -0.058897223361860096
+          }
+        },
+        {
+          "fold_5": {
+            "sharpe": 2.173321696767999,
+            "total_return": 0.2044350508188877
+          }
+        }
+      ],
+      "turnover_per_rebal": 0.3619402985074627
+    },
+    "comparison": {
+      "oos_sharpe_diff": 0.0,
+      "paired_mean_diff_bp": 0.0,
+      "paired_t": 0,
+      "p_le0": 1.0
+    }
+  },
+  "fold_analysis": {
+    "fold_1": {
+      "baseline": -0.319,
+      "combined": -0.3189149365553598,
+      "status": "NEGATIVE"
+    },
+    "fold_5": {
+      "baseline": 2.173,
+      "combined": 2.173321696767999,
+      "status": "CONCENTRATED"
+    }
+  },
+  "verdict": "DEGRADED",
+  "notes": "Combined momentum+funding approach degrades OOS Sharpe vs pure funding baseline. Higher momentum weighting amplifies fold-1 negativity and fold-5 concentration. Best weighting is pure funding (mw=0.0, fw=1.0). Hypothesis NOT_PROVEN."
+}

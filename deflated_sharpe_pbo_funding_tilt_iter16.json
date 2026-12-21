@@ -1,0 +1,142 @@
+{
+  "generated": "2026-12-19 04:35:53 EST",
+  "test": "deflated_sharpe_PBO_funding_tilt_iter16",
+  "data": "daily_ohlcv refreshed 8 Binance symbols x1000d; funding 4000 events/symbol (3/day x ~1333d) aggregated daily",
+  "definition": "weekly rebalance, rank trailing mean daily funding, long lowest-funding k, short highest-funding k, dollar-neutral; carry included in primary (long pays, short receives)",
+  "primary_config": {
+    "fund_win_days": 30,
+    "top_k": 2,
+    "include_carry": true
+  },
+  "primary": {
+    "full": {
+      "n": 966,
+      "mean_daily": 0.00024558676246624694,
+      "vol_daily": 0.011041902110547201,
+      "sharpe_ann": 0.42492031372554395,
+      "skew": 0.20427695177976277,
+      "kurt": 11.921139634387329,
+      "total_return": 0.1952951355108079
+    },
+    "IS": {
+      "n": 676,
+      "mean_daily": 0.00021357897268017544,
+      "vol_daily": 0.011894692702809767,
+      "sharpe_ann": 0.3430454779834105,
+      "skew": 0.09104794993984366,
+      "kurt": 11.814326601039397,
+      "total_return": 0.10137270086771055
+    },
+    "OOS": {
+      "n": 290,
+      "mean_daily": 0.00032019802417446874,
+      "vol_daily": 0.008736151958181403,
+      "sharpe_ann": 0.7002367508804506,
+      "skew": 0.8601259231313486,
+      "kurt": 6.6769181219664855,
+      "total_return": 0.08527761271829237
+    }
+  },
+  "all_configs_IS_OOS_sharpe": {
+    "(7, 1, True)": {
+      "IS": 0.22869140756592296,
+      "OOS": 0.39635059902049935,
+      "full": 0.27140524367114083
+    },
+    "(7, 1, False)": {
+      "IS": 0.0902112667568784,
+      "OOS": 0.24044153974563603,
+      "full": 0.1289923280293633
+    },
+    "(7, 2, True)": {
+      "IS": 1.486936182886553,
+      "OOS": 0.6706886717686537,
+      "full": 1.2639631050581024
+    },
+    "(7, 2, False)": {
+      "IS": 1.347368820501751,
+      "OOS": 0.5230857377738802,
+      "full": 1.1224065051708447
+    },
+    "(7, 3, True)": {
+      "IS": 1.8490851489468731,
+      "OOS": 1.3233723423892896,
+      "full": 1.7077416338446838
+    },
+    "(7, 3, False)": {
+      "IS": 1.7271561756587586,
+      "OOS": 1.1890508765614713,
+      "full": 1.583847729982805
+    },
+    "(30, 1, True)": {
+      "IS": -0.6198623266469445,
+      "OOS": 0.9953176045743606,
+      "full": -0.20904235113889888
+    },
+    "(30, 1, False)": {
+      "IS": -0.7444254070583469,
+      "OOS": 0.8423948017084716,
+      "full": -0.3394646330082914
+    },
+    "(30, 2, True)": {
+      "IS": 0.3430454779834105,
+      "OOS": 0.7002367508804506,
+      "full": 0.42492031372554395
+    },
+    "(30, 2, False)": {
+      "IS": 0.21081945587696863,
+      "OOS": 0.5224004070045695,
+      "full": 0.28314239364828275
+    },
+    "(30, 3, True)": {
+      "IS": 0.5535519785677121,
+      "OOS": 0.03905679698589452,
+      "full": 0.42915221424196753
+    },
+    "(30, 3, False)": {
+      "IS": 0.4339189509588111,
+      "OOS": -0.11772618669237604,
+      "full": 0.3021647945972443
+    }
+  },
+  "best_OOS_config": "(7, 3, True)",
+  "best_OOS_sharpe": 1.3233723423892896,
+  "DSR": {
+    "N_trials": 12,
+    "T_days": 966,
+    "sr_daily_obs": 0.022241345739848845,
+    "sr0_daily": 0.08857275557060239,
+    "skew": 0.20427695177976277,
+    "kurt": 11.921139634387329,
+    "DSR": 0.019516157751504226,
+    "verdict": "NOT_PROVEN"
+  },
+  "PBO_CSCV": {
+    "S_blocks": 16,
+    "combos": 12870,
+    "PBO": 0.9658119658119658,
+    "median_logit_omega": -2.4849066497880004,
+    "verdict": "OVERFIT_RISK"
+  },
+  "latest_ranking": [
+    "DOTUSDT",
+    "ADAUSDT",
+    "BNBUSDT",
+    "XRPUSDT",
+    "SOLUSDT",
+    "DOGEUSDT",
+    "ETHUSDT",
+    "BTCUSDT"
+  ],
+  "latest_funding_30d_mean": {
+    "BTCUSDT": 9.877566666666667e-05,
+    "ETHUSDT": 8.572566666666666e-05,
+    "BNBUSDT": 4.7202333333333334e-05,
+    "ADAUSDT": -0.00015313566666666669,
+    "DOTUSDT": -0.00022943033333333332,
+    "DOGEUSDT": 8.440933333333333e-05,
+    "SOLUSDT": 6.6944e-05,
+    "XRPUSDT": 6.3569e-05
+  },
+  "verdict": "DSR 0.020 <=0.95 NOT_PROVEN; PBO 0.966 >0.5 overfit risk"
+}

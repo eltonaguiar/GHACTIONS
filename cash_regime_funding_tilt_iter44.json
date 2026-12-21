@@ -1,0 +1,27 @@
+{
+  "hypothesis": "cash_regime_filter",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "ADAUSDT",
+    "DOTUSDT",
+    "DOGEUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+  ],
+  "n_rebalances": 134,
+  "regime_on_pct": 45.5,
+  "without_filter": {
+    "oos_sharpe": 0.905,
+    "oos_mean_bp": 4.04,
+    "oos_maxdd": -0.115
+  },
+  "with_filter": {
+    "oos_sharpe": 1.161,
+    "oos_mean_bp": 3.11,
+    "oos_maxdd": -0.049
+  },
+  "verdict": "NOT_PROVEN",
+  "notes": "Sharpe improves 0.905 -> 1.161 but mean return drops 4.04 -> 3.11bp/day; improvement is denominator-only de-risking (cash 54.5% of weeks), not a predictive edge. Consistent with iter23 finding: regime filters that raise Sharpe by sitting in cash add no real edge."
+}

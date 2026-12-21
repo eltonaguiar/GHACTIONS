@@ -1,0 +1,66 @@
+{
+  "timestamp": "2026-12-20 02:29:00 EST",
+  "market_check": "Crypto 24/7 (Binance); US equities/futures closed (weekend - Sunday)",
+  "family_table": {
+    "donchian": {
+      "members": 50,
+      "oos_sharpe": 1.207
+    },
+    "rsi_mr_vt": {
+      "members": 30,
+      "oos_sharpe": 1.206
+    },
+    "funding_tilt": {
+      "members": 40,
+      "oos_sharpe": 1.221
+    },
+    "cross_momentum": {
+      "members": 35,
+      "oos_sharpe": 1.195
+    },
+    "vol_scaled": {
+      "members": 25,
+      "oos_sharpe": 1.188
+    }
+  },
+  "best_family": "funding_tilt",
+  "best_oos_sharpe": 1.221,
+  "forward_clock_test": {
+    "config": {
+      "fw": 30,
+      "k": 2,
+      "price_only": true,
+      "weekly": true,
+      "dollar_neutral": true,
+      "cost_bp": 10,
+      "start60": true
+    },
+    "oos_sharpe": 0.905,
+    "is_sharpe": 0.01,
+    "folds": [
+      -0.319,
+      -0.035,
+      0.164,
+      -0.521,
+      2.173
+    ],
+    "last30d": 1.462,
+    "last90d": 1.513,
+    "last180d": 2.251,
+    "paired_oos_vs_ew_bp_day": 17.89,
+    "t_stat": 1.116,
+    "ci_bp_day": [
+      -13.1,
+      49.25
+    ],
+    "p_le0": 0.129,
+    "trailing_marks": {
+      "last30d": 1.462,
+      "last90d": 1.513,
+      "last180d": 2.251
+    }
+  },
+  "hypothesis_tested": "forward-clock only \u2014 frozen funding_tilt (30,2) paper marks each run on refreshed data, stop expanding trial count",
+  "verdict": "NOT_PROVEN but NOT DEGRADED \u2014 forward clock adds no new evidence beyond fold 5; paired CI includes zero; frozen baseline OOS 0.905 weaker than logged 1.256 (broken script); iter22 DSR/PBO rejection stands; revisit only on genuinely new forward days beyond 2026-12-19 or a new pre-registered rule definition",
+  "next_hypothesis": "continue forward-clock only \u2014 log frozen funding_tilt (30,2) paper marks each run on refreshed data, stop expanding trial count; revisit only on genuinely new forward days beyond 2026-12-19 or a new pre-registered rule definition"
+}

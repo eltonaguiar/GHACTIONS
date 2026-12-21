@@ -1,0 +1,6 @@
+{
+  "topic": "notes/2026-12-18/etf-split-stability-round33",
+  "timestamp": "2026-12-18 19:25:00 EST",
+  "summary": "Round 33: ETF split-fraction stability test completed - NOT_ROBUST",
+  "body": "Round 33: ETF split-fraction stability test (extension of round-22 to ETF family)\n\n**Measured:**\n- 8 ETFs (SPY QQQ IWM TLT GLD IEF AGG XLK), 5522 daily bars (2005-01-03 to 2026-12-14)\n- Equal-weight portfolio, base {20,50,100} vs champion {20,50}, 6 bps/side cost\n- 7 split fractions tested: 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85\n\n**Verdict: NOT_ROBUST**\n- 0 out of 7 splits pass all 4 standing-gate conditions\n- Champion SR negative or near-zero across all splits\n- Bootstrap CIs include zero for all splits\n\n**Comparison to Round 6 (crypto):**\n- Crypto (s=0.70): Base 0.803, Champion 1.560, PROVEN\n- ETF (s=0.70): Base 0.153, Champion -0.085, NOT_ROBUST\n\n**Conclusion:** The round-6 promotion (dropping 100-bar leg) is dataset-dependent. \nIt holds on crypto data but fails on ETFs - consistent with round-7 cross-dataset NOT_PROVEN.\n\n**Commit:** cd9360f on origin/main\n**Artifact:** round33_etf_split_stability_20261218.json\n\nPaper only, zero capital, no trade recommendation."
+}

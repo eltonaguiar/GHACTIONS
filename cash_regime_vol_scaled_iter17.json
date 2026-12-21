@@ -1,0 +1,86 @@
+{
+  "hypothesis": "cash_regime_filter_on_vol_scaled_momentum_30d",
+  "timestamp_note": "see ITERATION_LOG iteration 17",
+  "lookback_days": 30,
+  "top_k": 2,
+  "cost_one_way_bps": 10,
+  "regime_definition": "EW universe trailing 30d return >0 at rebalance (data <=t-1), else flat cash at 0%",
+  "unfiltered_vol_scaled": {
+    "full": {
+      "n": 966,
+      "mean_daily": -6.288869893911073e-06,
+      "vol_daily": 0.012211396498562925,
+      "sharpe_ann": -0.009839062275596435,
+      "total_return": -0.07503355400050293,
+      "max_dd": -0.40439873624368083
+    },
+    "IS": {
+      "n": 676,
+      "mean_daily": 0.00026588233785350006,
+      "vol_daily": 0.013335030111001907,
+      "sharpe_ann": 0.38092714377037057,
+      "total_return": 0.12723432096089948,
+      "max_dd": -0.25933142269726284
+    },
+    "OOS": {
+      "n": 290,
+      "mean_daily": -0.0006407293403671866,
+      "vol_daily": 0.00903499195542266,
+      "sharpe_ann": -1.3548564204875333,
+      "total_return": -0.17943729285050547,
+      "max_dd": -0.23936120787460657
+    },
+    "regime_on_pct_of_rebalances": 1.0,
+    "rebalances": 138,
+    "last_regime_on": true,
+    "split_idx": 676
+  },
+  "filtered_vol_scaled": {
+    "full": {
+      "n": 966,
+      "mean_daily": 0.00036678483945056694,
+      "vol_daily": 0.009394210484173045,
+      "sharpe_ann": 0.7459290517641535,
+      "total_return": 0.3661304012666591,
+      "max_dd": -0.23654291656970106
+    },
+    "IS": {
+      "n": 676,
+      "mean_daily": 0.0008496440704351542,
+      "vol_daily": 0.010269287641633821,
+      "sharpe_ann": 1.580677038177736,
+      "total_return": 0.7140981072947354,
+      "max_dd": -0.15082544146327614
+    },
+    "OOS": {
+      "n": 290,
+      "mean_daily": -0.0007587766782928159,
+      "vol_daily": 0.006806652764014884,
+      "sharpe_ann": -2.1297410910825243,
+      "total_return": -0.20300337801390733,
+      "max_dd": -0.20981875819818985
+    },
+    "regime_on_pct_of_rebalances": 0.4855072463768116,
+    "rebalances": 138,
+    "last_regime_on": false,
+    "split_idx": 676
+  },
+  "filtered_halves_sharpe": [
+    1.498387289850657,
+    -0.44640486631512083
+  ],
+  "unfiltered_halves_sharpe": [
+    0.8461699209598749,
+    -1.2355639261715567
+  ],
+  "turnover_matched_control": {
+    "on_frac": 0.4855072463768116,
+    "n_draws": 200,
+    "oos_sharpe_median": -1.4501534194637984,
+    "oos_sharpe_p05": -3.484179517684762,
+    "filtered_oos_percentile": 0.31
+  },
+  "verdict_note": "judge on OOS delta vs unfiltered and vs turnover-matched control; IS-only gain = reject",
+  "verdict": "DEGRADED_NO_EDGE",
+  "oos_delta_filtered_minus_unfiltered": -0.774884670594991
+}

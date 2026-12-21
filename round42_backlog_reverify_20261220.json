@@ -1,0 +1,60 @@
+{
+  "round": 42,
+  "item": "backlog re-verification + data-availability check",
+  "timestamp_est": "2026-12-20 05:01:00 EST",
+  "verdict": "BACKLOG_COMPLETE",
+  "panels": {
+    "crypto": {
+      "dsr_round": "R36",
+      "dsr": 0.6324,
+      "split_stability": "R35 0/4",
+      "status": "NOT_PROVEN"
+    },
+    "crypto_reconcile": {
+      "dsr_round": "R38",
+      "dsr": 0.4214,
+      "status": "NOT_REPRODUCED"
+    },
+    "etf": {
+      "dsr_round": "R37",
+      "dsr": 0.1012,
+      "split_stability": "R33 0/7",
+      "status": "NOT_PROVEN"
+    },
+    "equity": {
+      "dsr_round": "R39",
+      "dsr": 0.3581,
+      "split_stability": "R40 0/4",
+      "status": "NOT_PROVEN"
+    },
+    "bonds": {
+      "dsr_round": "R30",
+      "dsr": 0.0,
+      "status": "NOT_PROVEN"
+    },
+    "commodity": {
+      "dsr_round": "R30",
+      "n": 6,
+      "status": "NOT_PROVEN_N_below_12"
+    },
+    "futures": {
+      "baseline": 1.2858,
+      "n": 101,
+      "status": "BLOCKED_ON_LIVE_DATA"
+    }
+  },
+  "data_availability": {
+    "daily_ohlcv.json": "8 crypto symbols, 999 bars, 2024-03-26..2026-12-19 UTC (current)",
+    "round39_panel_frozen.json": "equity panel AAPL MSFT NVDA, 2520 bars, 2016-11-28..2026-12-07 (frozen)",
+    "yf.json": "NOT ON DISK (pruned)",
+    "yf2.json": "NOT ON DISK (pruned)",
+    "multi_ohlcv.json": "NOT ON DISK"
+  },
+  "conditions_to_continue": [
+    "new data (fresh OOS window or new asset-class universe)",
+    "restoration of pruned yf/yf2/multi_ohlcv panels",
+    "live intrabar ledger data for FUTURES baseline"
+  ],
+  "unrun_items_remaining": 0,
+  "note": "Paper only, zero capital, no trade recommendation."
+}

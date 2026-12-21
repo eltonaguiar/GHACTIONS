@@ -1,0 +1,236 @@
+{
+  "generated": "2026-12-19 13:48:31 EST",
+  "test": "rsi_mr_vt_real_harness_iter25",
+  "definition": "Real-data RSI mean-reversion + vol-target (rsi_mr_vt) harness, definition fixed before running (placeholder family had no published rule in lane): per-symbol Wilder RSI(period) causal; flat->long if RSI<lo, flat->short if RSI>hi, exit to flat when RSI crosses back through 50; position decided at close t earns t->t+1; vol-target scale = clip((0.30/sqrt(365))/trailing20d realized vol,0.25,1.5) using data through t only; weight=pos*scale/8; 10bp/unit turnover; START=60; 70/30 split, IS-selection then single OOS read. Grid period{7,14} x thresholds{(30,70),(20,80)}=4 trials; predeclared primary (14,30,70). DSR estate N=42 (38 through iter24 +4 new), raw and excess-vs-EW. No published rsi_mr_vt rule exists in lane files, so this is a lane-defined representative, not a reproduction of discover.py placeholder members=30.",
+  "price_days": 1000,
+  "price_range": [
+    "2024-03-25",
+    "2026-12-19"
+  ],
+  "primary_config": "(14, 30, 70)",
+  "primary": {
+    "full": {
+      "n": 939,
+      "mean_daily": -0.00032494262850738215,
+      "vol_daily": 0.008662279322653153,
+      "sharpe_ann": -0.7166728258997679,
+      "total_return": -0.2886890184989225,
+      "maxdd": -0.38758784214664155
+    },
+    "IS": {
+      "n": 657,
+      "mean_daily": -9.491973047130378e-05,
+      "vol_daily": 0.008193912691654563,
+      "sharpe_ann": -0.2213153804086862,
+      "total_return": -0.08092765085858844,
+      "maxdd": -0.23432212782679562
+    },
+    "OOS": {
+      "n": 282,
+      "mean_daily": -0.0008608470398893094,
+      "vol_daily": 0.0096445842266234,
+      "sharpe_ann": -1.705253354423531,
+      "total_return": -0.22605550894271054,
+      "maxdd": -0.2702261685538603
+    }
+  },
+  "excess_vs_EW_primary": {
+    "full": {
+      "n": 939,
+      "mean_daily": -0.00012608896758255084,
+      "vol_daily": 0.03208120948665125,
+      "sharpe_ann": -0.0750883891791164,
+      "total_return": -0.4534970814835102,
+      "maxdd": -0.8114158736107377
+    },
+    "IS": {
+      "n": 657,
+      "mean_daily": -0.0004166298331832284,
+      "vol_daily": 0.03463909751475893,
+      "sharpe_ann": -0.22978952564478256,
+      "total_return": -0.48794435074171616,
+      "maxdd": -0.8114158736107377
+    },
+    "OOS": {
+      "n": 282,
+      "mean_daily": 0.0005508094320615808,
+      "vol_daily": 0.025118528852598288,
+      "sharpe_ann": 0.41894170974639405,
+      "total_return": 0.067272510923575,
+      "maxdd": -0.4139551650982083
+    }
+  },
+  "EW_hold": {
+    "full": {
+      "n": 939,
+      "mean_daily": -0.00019885366092483128,
+      "vol_daily": 0.03310988637503321,
+      "sharpe_ann": -0.11474197810878838,
+      "total_return": -0.5046643266662072,
+      "maxdd": -0.7728256059742536
+    },
+    "IS": {
+      "n": 657,
+      "mean_daily": 0.00032171010271192464,
+      "vol_daily": 0.03531627232344584,
+      "sharpe_ann": 0.17403487055484998,
+      "total_return": -0.17962399450692113,
+      "maxdd": -0.6314017929799034
+    },
+    "OOS": {
+      "n": 282,
+      "mean_daily": -0.0014116564719508903,
+      "vol_daily": 0.0272474557724143,
+      "sharpe_ann": -0.9898046721703809,
+      "total_return": -0.396208970012383,
+      "maxdd": -0.5211500566393914
+    }
+  },
+  "IS_best_config": "(7, 20, 80)",
+  "IS_best": {
+    "full": {
+      "n": 939,
+      "mean_daily": -0.0002503488096215272,
+      "vol_daily": 0.007501145194954289,
+      "sharpe_ann": -0.637623611833999,
+      "total_return": -0.23036434307209763,
+      "maxdd": -0.30358558828485716
+    },
+    "IS": {
+      "n": 657,
+      "mean_daily": -2.242633605397221e-05,
+      "vol_daily": 0.006987439204573781,
+      "sharpe_ann": -0.061317821332022,
+      "total_return": -0.030417862251403194,
+      "maxdd": -0.16665216599413368
+    },
+    "OOS": {
+      "n": 282,
+      "mean_daily": -0.0007813596788906182,
+      "vol_daily": 0.008555962070130575,
+      "sharpe_ann": -1.7447314027944045,
+      "total_return": -0.20621922891956113,
+      "maxdd": -0.2456819060204415
+    }
+  },
+  "excess_vs_EW_ISbest": {
+    "full": {
+      "n": 939,
+      "mean_daily": -5.149514869669597e-05,
+      "vol_daily": 0.032392349047259114,
+      "sharpe_ann": -0.03037178418379369,
+      "total_return": -0.4200007869417869,
+      "maxdd": -0.7924378763921672
+    },
+    "IS": {
+      "n": 657,
+      "mean_daily": -0.0003441364387658968,
+      "vol_daily": 0.035053078591323804,
+      "sharpe_ann": -0.18756462185984704,
+      "total_return": -0.4686829093585362,
+      "maxdd": -0.7924378763921672
+    },
+    "OOS": {
+      "n": 282,
+      "mean_daily": 0.0006302967930602721,
+      "vol_daily": 0.02510996176994801,
+      "sharpe_ann": 0.47956279000905,
+      "total_return": 0.09162536510537533,
+      "maxdd": -0.4170047794951389
+    }
+  },
+  "all_configs": {
+    "(7, 30, 70)": {
+      "IS": -0.2527736674379001,
+      "OOS": -1.8465971902636027,
+      "full": -0.7477736793158596,
+      "OOS_maxdd": -0.33735911842355704,
+      "turnover_per_day": 0.0640133984799862,
+      "position_changes": 690
+    },
+    "(14, 30, 70)": {
+      "IS": -0.2213153804086862,
+      "OOS": -1.705253354423531,
+      "full": -0.7166728258997679,
+      "OOS_maxdd": -0.2702261685538603,
+      "turnover_per_day": 0.02215861972412783,
+      "position_changes": 214
+    },
+    "(7, 20, 80)": {
+      "IS": -0.061317821332022,
+      "OOS": -1.7447314027944045,
+      "full": -0.637623611833999,
+      "OOS_maxdd": -0.2456819060204415,
+      "turnover_per_day": 0.026494591541986117,
+      "position_changes": 302
+    },
+    "(14, 20, 80)": {
+      "IS": -0.17079456644743551,
+      "OOS": -0.5664241091684422,
+      "full": -0.3316025413568034,
+      "OOS_maxdd": -0.11303761640603938,
+      "turnover_per_day": 0.0076491356804803,
+      "position_changes": 75
+    }
+  },
+  "sides_primary": {
+    "pnl_by_side": {
+      "-1": -0.14455830743253156,
+      "0": 0.0,
+      "1": -0.13975587681494417
+    },
+    "symbol_days_by_side": {
+      "-1": 1202,
+      "0": 0,
+      "1": 1554
+    }
+  },
+  "DSR": {
+    "raw_primary_N42estate": {
+      "N_trials": 42,
+      "T": 939,
+      "sr_daily_obs": -0.03751237017462698,
+      "sr0_daily": 0.0332454583120018,
+      "DSR": 0.014027812517547922,
+      "verdict": "NOT_PROVEN"
+    },
+    "excessEW_primary_N42estate": {
+      "N_trials": 42,
+      "T": 939,
+      "sr_daily_obs": -0.003930305920511366,
+      "sr0_daily": 0.015293769927882448,
+      "DSR": 0.2779796880748324,
+      "verdict": "NOT_PROVEN"
+    },
+    "raw_ISbest_N42estate": {
+      "N_trials": 42,
+      "T": 939,
+      "sr_daily_obs": -0.03337474520422916,
+      "sr0_daily": 0.0332454583120018,
+      "DSR": 0.01751533182121967,
+      "verdict": "NOT_PROVEN"
+    },
+    "excessEW_ISbest_N42estate": {
+      "N_trials": 42,
+      "T": 939,
+      "sr_daily_obs": -0.0015897318413544707,
+      "sr0_daily": 0.015293769927882448,
+      "DSR": 0.3025253504402161,
+      "verdict": "NOT_PROVEN"
+    },
+    "raw_primary_N4family": {
+      "N_trials": 4,
+      "T": 939,
+      "sr_daily_obs": -0.03751237017462698,
+      "sr0_daily": 0.015112073641101975,
+      "DSR": 0.05117142330916269,
+      "verdict": "NOT_PROVEN"
+    }
+  },
+  "paired_OOS_primary_minus_EW": {
+    "mean_daily": 0.0005508094320615808,
+    "t": 0.3682406451065397,
+    "n": 282
+  },
+  "verdict": "primary OOS -1.705 vs EW -0.990; IS-best (7, 20, 80) OOS -1.745; DSR excess primary 0.278 raw 0.014 (N=42)"
+}
