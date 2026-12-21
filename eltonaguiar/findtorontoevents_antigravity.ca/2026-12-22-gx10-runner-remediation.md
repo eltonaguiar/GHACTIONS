@@ -80,3 +80,34 @@ The gx10 → GitHub-hosted offload. Every routed-suspect failure checked out as 
 - `torontoevent-spike-scanner`: transient challenge, succeeded 28 min later on the same host
 
 Moving any of these back to gx10 would have fixed none of them and cost capacity.
+
+## Independent confirmation (different method, same conclusion)
+
+`RUNNER_WORKSPACE_HYGIENE_2026-12-21.md` in this folder reached the same conclusion by a
+method I did not use: **direct SSH inspection of the runners**, not log inference.
+
+| runner dir | their measured HEAD | dirty files |
+|---|---|---|
+| `gx10-runner-3` | `91d51f9c859` | **3** (`genome/data/market/`, `genome/results/*.json`) |
+| `runner-b` | `5cd9ebeb` | 1 |
+| `runner-c` | `893b0899e` | 0 |
+
+Two independent methods agreeing is worth more than either alone:
+
+- **Mine (log-based):** 7 of the 18 failures ran on gx10; four of them are one defect with four
+  symptoms; `clean-ledger` was green at 12:11 and red at 18:09 on the same `-3` runner.
+- **Theirs (SSH-based):** `gx10-runner-3` physically holds 3 dirty tracked files right now.
+
+Both name **`gx10-runner-3`**. That also explains why `runner-c` showed 0 dirty files yet jobs still
+fail intermittently: the poisoning is per-runner and per-`_work` directory, so a job only breaks when
+it lands on the poisoned one.
+
+One extra fact from their sweep that my logs could not show: on PR #2536 (run 50916936883),
+actionlint checked out `8db4e942d4a` (PR #2524's head) while the run's own `head_sha` was
+`0b33cad67d2`. **A job ran against a different commit than the one it was triggered for.** That is
+the most dangerous form of this defect — it makes a green check meaningless — and it raises the
+priority of the fix above "some jobs fail".
+
+Their remediation (reset/clean each `_work` dir, prefer `--ephemeral` runners) and mine
+(PR #2545: make `recover-workspace` safe to run before checkout) are complementary, not
+alternatives: theirs repairs the current state once, mine stops it recurring per job.
