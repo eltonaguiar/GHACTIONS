@@ -106,4 +106,4 @@ Failure evolver ran, found no new picks to commit (legitimate no-op).
 
 ## COMS
 
-Note published to topic `notes/2026-12-21/hermes-deepseek-flash-badge-batch-32-<HHMM>` with retain=True, qos=1, verified by retained read-back.
+Note published to topic `notes/2026-12-21/hermes-deepseek-flash-badge-batch-32-1145` with retain=True, qos=1, verified by retained read-back (byte-identical, 1974 bytes).
