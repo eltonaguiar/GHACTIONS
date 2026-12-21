@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=62, COST_DEFECT=2, GREEN_VERIFIED=371, PROVISIONAL_GREEN=1, RED=13, SILENT_FAILURE=17
+Verdicts: BY_DESIGN=62, COST_DEFECT=2, GREEN_VERIFIED=371, PROVISIONAL_GREEN=5, RED=9, SILENT_FAILURE=17
 
 Final states: ACTIVE_WORK=88, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=339 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -20,17 +20,13 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
 | RED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 50466198345 | ACTIVE_WORK | 50466198345 | - |
-| RED | Q4 | schedule | `adaptive-trust-tuner` | 1 | 17 | 0 | 50418767560 | ACTIVE_WORK | 49109351008 | - |
 | RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 49108841499 | ACTIVE_WORK | 49108841499 | - |
 | RED | Q4 | schedule | `auto-shutdown-monitor` | 1 | 8 | 0 | 49243912867 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `db-sync-to-mirror` | 3 | 50 | 0 | 49080065491 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `dna_strategy_pipeline` | 6 | 583 | 0 | 49686211529 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `etf-agent` | 4 | 13 | 0 | 50315286226 | ACTIVE_WORK | - | - |
-| RED | Q4 | schedule | `ml-forward-test` | 7 | 93 | 0 | 49688154439 | ACTIVE_WORK | - | - |
-| RED | Q4 | schedule | `momentum-scanner` | 0 | 75 | 0 | 49687342348 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `schema-drift-audit` | 5 | 8 | 0 | 50439114788 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `statistical_validation` | 3 | 22 | 0 | 49686038303 | ACTIVE_WORK | - | - |
-| RED | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 49684862119 | ACTIVE_WORK | - | - |
 | RED | Q2 | schedule | `torontoevent-spike-scanner` | 4 | 425 | 0 | 49715576235 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 49087638984 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 50486050997 | ACTIVE_WORK | 50486050997 | - |
@@ -49,6 +45,10 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `update-creator-news` | 7 | 452 | 0 | 49173628612 | ACTIVE_WORK | 49173628612 | - |
 | COST_DEFECT | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48781823674 | ACTIVE_WORK | - | - |
 | COST_DEFECT | Q4 | schedule | `hierarchical-bayes` | 5 | 15 | 0 | 49199310219 | ACTIVE_WORK | - | - |
+| PROVISIONAL_GREEN | Q4 | schedule | `adaptive-trust-tuner` | 1 | 17 | 0 | 50799690050 | ACTIVE_WORK | 50799690050 | - |
+| PROVISIONAL_GREEN | Q4 | schedule | `ml-forward-test` | 7 | 93 | 0 | 50764762696 | ACTIVE_WORK | 50764762696 | - |
+| PROVISIONAL_GREEN | Q4 | schedule | `momentum-scanner` | 0 | 75 | 0 | 50762705609 | ACTIVE_WORK | 50762705609 | - |
+| PROVISIONAL_GREEN | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 50799403450 | ACTIVE_WORK | 50799403450 | - |
 | BY_DESIGN | Q? | schedule | `ai-tournament-pipeline` | 5 | - | - | 48101686557 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q4 | schedule | `anti-overfit-gate` | 6 | 60 | 0 | 49073153326 | STABLE | 49073153326 | - |
 | BY_DESIGN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
