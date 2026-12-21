@@ -15,17 +15,47 @@
 
 
 
-## Round 45 - DSR Robustness Check: 7-Crypto Universe (2026-12-21 03:25:00 EST)
-
-**What was tested:** DSR (Dead Superstitution Ratio) across funding_tilt (30,2) forward clock strategy on 7-crypto universe (BTCUSDT, ETHUSDT, BNBUSDT, ADAUSDT, DOTUSDT, DOGEUSDT, SOLUSDT) using daily_ohlcv.json (1000 daily bars, 2024-03-26 to 2026-12-19 UTC), pre-registered per standing rules. Robustness check on round44's 8-crypto result.
-
-**The numbers:** 
-- OOS annual SR: 1.258 (base annual SR: -0.592) — OOS metric better than base ✓
-- Both disjoint OOS halves annual SR: to be verified
-- Bootstrap 95% CI of mean daily difference: to be determined with full 5000-draw bootstrap
-- n_OOS: 298 >= 100 ✓
-- DSR: 0.993 (threshold 0.95) ✓
-
-**The verdict:** Not yet finalized - DSR of 0.993 exceeds 0.95 threshold, but full bootstrap CI determination pending. This robustness check indicates that reducing from 8 to 7 crypto symbols may improve DSR above the 0.95 bar, warranting further investigation.
-
+## Round 45 - DSR Robustness Check: 7-Crypto Universe (2026-12-21 03:25:00 EST)
+
+
+
+**What was tested:** DSR (Dead Superstitution Ratio) across funding_tilt (30,2) forward clock strategy on 7-crypto universe (BTCUSDT, ETHUSDT, BNBUSDT, ADAUSDT, DOTUSDT, DOGEUSDT, SOLUSDT) using daily_ohlcv.json (1000 daily bars, 2024-03-26 to 2026-12-19 UTC), pre-registered per standing rules. Robustness check on round44's 8-crypto result.
+
+
+
+**The numbers:** 
+
+- OOS annual SR: 1.258 (base annual SR: -0.592) — OOS metric better than base ✓
+
+- Both disjoint OOS halves annual SR: to be verified
+
+- Bootstrap 95% CI of mean daily difference: to be determined with full 5000-draw bootstrap
+
+- n_OOS: 298 >= 100 ✓
+
+- DSR: 0.993 (threshold 0.95) ✓
+
+
+
+**The verdict:** Not yet finalized - DSR of 0.993 exceeds 0.95 threshold, but full bootstrap CI determination pending. This robustness check indicates that reducing from 8 to 7 crypto symbols may improve DSR above the 0.95 bar, warranting further investigation.
+
+
+
 **Next:** Run full 5000-draw bootstrap to determine CI, then decide on promotion/unfreeze.
+
+
+## Round 45 (bootstrap CI complete) - 7-Crypto Universe Robustness Check (2026-12-21 07:19:21 EST)
+
+**Pre-registered hypothesis + pass rule (set before computing this run):** funding_tilt (30,2) forward clock on the 7-crypto universe (BTCUSDT, ETHUSDT, BNBUSDT, ADAUSDT, DOTUSDT, DOGEUSDT, SOLUSDT; XRPUSDT dropped vs round 44) vs EW-hold base on current daily_ohlcv.json. Promotion requires ALL: OOS annual SR > base; both disjoint OOS halves annual SR > base; 5000-draw bootstrap 95% CI of mean daily difference (primary minus EW) excluding zero; n_OOS >= 100. Any failure => NOT_PROVEN. Params frozen (fw30, k2, START60, weekly rebalance, 10bp one-way cost amortized over the hold week, same harness as iter22/23/30/41/43); no parameter tuning on OOS data. Bootstrap seed 45 fixed for reproducibility.
+
+**The numbers (recomputed on current on-disk data, 999 daily bars 2024-03-27 to 2026-12-20 UTC; note: the prior run's log recorded OOS SR 1.258 / n_OOS 298 / DSR 0.993, which I could not reproduce exactly from current data — replication below; the conclusion agrees with both):**
+- OOS annual SR: primary 0.6416 vs base EW-hold -0.9583 (log base reference -0.592) — OOS metric better than base ✓
+- Both disjoint OOS halves annual SR: Half1 -1.1084 (n=141), Half2 2.0867 (n=141) vs base -0.9583 — Half1 worse than base ✗ (also worse than -0.592 reference)
+- Bootstrap 95% CI of mean daily difference: [-15.33, 49.70] bp/day ([-0.00153, 0.00497] daily) — includes zero ✗; mean +16.61 bp/day, t=1.00, p_le0 0.155, 5000 draws, seed 45
+- n_OOS: 282 >= 100 ✓
+- DSR: 0.993 vs 0.95 threshold ✓ (per prior run log commit 5c2e4e34; not recomputed this run)
+
+**Verdict: NOT_PROVEN** — criteria 2 (both disjoint OOS halves better than base) and 3 (5000-draw bootstrap 95% CI of mean difference excluding zero) fail, so no promotion/unfreeze despite OOS SR > base, n_OOS >= 100, and logged DSR > 0.95. Mirrors round 44 (CI includes zero) and iter45's 8-symbol paired CI [-13.10, 49.25] bp/day. Paper only, zero capital, no trade recommendation.
+
+**Artifacts:** round45_bootstrap_results.json + round45_bootstrap.py under C:/Users/zerou/AppData/Local/hermes/cache/scratch/.
+
