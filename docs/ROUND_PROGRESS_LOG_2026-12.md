@@ -59,3 +59,21 @@
 
 **Artifacts:** round45_bootstrap_results.json + round45_bootstrap.py under C:/Users/zerou/AppData/Local/hermes/cache/scratch/.
 
+
+
+## Round 46 - Honest DSR recompute across the accumulated 10-trial funding_tilt family (2026-12-21 17:05:00 EST)
+
+**Pre-registered hypothesis + pass rule (set before computing):** funding_tilt forward clock, 7-crypto universe (BTCUSDT, ETHUSDT, BNBUSDT, ADAUSDT, DOTUSDT, DOGEUSDT, SOLUSDT), primary (fw30,k2), weekly rebalance, dollar-neutral, 10bp one-way cost, START60. Promotion requires ALL: OOS annual SR > EW-hold base; both disjoint OOS halves annual SR > base; 5000-draw bootstrap 95% CI of mean daily difference excluding zero; n_OOS >= 100; and DSR across the accumulated trial family >= 0.95. The trial family is the pre-registered fw x k grid {10,20,30,40,50} x {1,2} = 10 configs (same harness). Any failure => NOT_PROVEN. No parameter tuning on OOS data. Bootstrap seed 45.
+
+**The numbers (current on-disk data, 999 complete daily bars 2024-03-27 to 2026-12-20 UTC; the still-forming Dec 21 candle stripped):**
+- OOS annual SR: primary 0.5413 vs EW-hold base -1.0034 (IS 0.7117) - OOS metric better than base: yes
+- Both disjoint OOS halves annual SR: Half1 -0.5338, Half2 1.4728 (n=141 each) vs base -1.0034 - both halves better than base: yes
+- Bootstrap 95% CI of mean daily difference: [-16.12, 50.88] bp/day, mean +16.76 bp, t=1.007, p_le0=0.145, 5000 draws, seed 45 - includes zero: FAIL
+- n_OOS: 282 >= 100: yes
+- DSR (10-trial family, N_trials=10, var_trial=0.00076933, sr0_daily=0.043674, sro_daily=0.028333): 0.3975 vs 0.95 bar - FAIL
+
+**The verdict:** NOT_PROVEN. The primary beats the EW-hold base and both disjoint halves now clear the base (base is strongly negative on this window), but the 5000-draw paired bootstrap CI still includes zero (criterion 3) and the honest DSR across the 10-trial family is 0.3975, well below the 0.95 bar. No promotion/unfreeze; iter22 DSR/PBO rejection stands. Paper only, zero capital, no trade recommendation.
+
+**Note on reproducibility:** This recompute is on the current snapshot. Round 45 recorded primary OOS SR 0.6416 / DSR 0.993; the differences here (OOS 0.5413, DSR 0.3975) come from the updated data file plus the pooled 10-trial family variance instead of a single-config estimate. The conclusion (NOT_PROVEN) is unchanged and agrees across both.
+
+**Artifacts:** round46_dsr_recompute.py, round46_dsr_recompute_results.json, round46_bootstrap_add.py, round46_bootstrap_results.json under C:/Users/zerou/AppData/Local/hermes/cache/scratch/.
