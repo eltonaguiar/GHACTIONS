@@ -22,3 +22,9 @@ Suggested remediation (needs an idle window or runner admin):
 1. `git -C <workspace> reset --hard && git -C <workspace> clean -fd` for each `_work/.../<repo>` dir, or delete the `_work` dirs while no job runs.
 2. Prefer `--ephemeral` runners, or add a job step that checks out clean (`actions/checkout` with `clean: true`, which it already defaults to - the failures show the update itself failing, not the clean).
 3. Disk is at 81% on gx10; clearing build caches in the workspaces helps both problems.
+
+## Correction / further analysis (same day)
+
+- `tools/build_clean_ledger_v2.py` has existed on main since 2026-06-05 (#540), so "the run used a stale checkout" is NOT proven - the earlier table row overstated it. What is proven: the file was absent from the checkout at run time. Ruled out: sparse checkout (core.sparseCheckout=false; an inert .git/info/sparse-checkout file remains), skip-worktree/assume-unchanged index flags (0), and a recent addition of the file.
+- The workspaces are partial clones (`remote.origin.promisor=true`, `partialclonefilter=blob:none`) on gx10-runner-3 and runner-b (runner-c is not). In a blobless clone every file is fetched lazily; a failed lazy fetch or pruned object store can leave a checkout incomplete, which matches both the missing script and the "not uptodate; will not remove" errors better than "dirty workspace" alone.
+- Still the same remediation: clean/reset the workspaces in an idle window, or make the runners ephemeral. Also check the object store for corruption (`git fsck --connectivity-only`) in each workspace.
