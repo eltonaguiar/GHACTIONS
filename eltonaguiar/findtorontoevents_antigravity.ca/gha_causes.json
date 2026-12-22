@@ -333,10 +333,25 @@
   "owner": "43384"
  },
  ".github/workflows/db-backup-email.yml": {
-  "class": "FIXED_MERGED",
-  "cause": "Rewritten to run on gx10 with self-contained Python dumper (tools/godaddy_db_dump.py). Uses mysql.connector, works from whitelisted gx10 IP (142.126.185.227). Verified: 2,393 rows from ejaguiar1_news. Removed PHP/50webs indirection. Gap: ejaguiar1_backtests and ejaguiar1_backups only on 50webs \u2014 need second pass if needed. No email step (50webs SMTP refused external relay); artifacts only.",
-  "owner": "hermes",
-  "fix_commit": "pending PR"
+  "class": "NEEDS_SECRET",
+  "cause": "Missing FINDTORONTOEVENTS_DB_CREDENTIALS secret (not in repo's 78 secrets). 8 DBs on mysql.50webs.com fail with 'using password: NO'. Script uses empty defaults. Same secret needed by db-sync-to-mirror, db-sync-bidirectional, deploy-fc-api-hotfix. Owner must add secret with JSON of 8 DB credentials.",
+  "owner": "user",
+  "credentials": {
+   "host": "mysql.50webs.com",
+   "secret_name": "FINDTORONTOEVENTS_DB_CREDENTIALS",
+   "databases": [
+    "backtests",
+    "backups",
+    "deals",
+    "events",
+    "favcreators",
+    "memecoin",
+    "news",
+    "sportsbet",
+    "stocks",
+    "tvmoviestrailers"
+   ]
+  }
  },
  ".github/workflows/db-sync-to-mirror.yml": {
   "class": "WS_CLASS",
@@ -392,8 +407,8 @@
  },
  ".github/workflows/strategy-exploration.yml": {
   "class": "SKIP",
-  "cause": "Panel freshness: 19 closed trades lost (CR-08 x19) \u2014 KNOWN GAP, accepted as exception. Gate correctly blocks. Owner decision: SKIP for now.",
-  "owner": "elton-decision",
+  "cause": "Panel freshness: 19 closed trades lost (CR-08 x19) \u2014 KNOWN GAP, accepted as exception. Gate correctly blocks. Marked SKIP per owner \u2014 19 CR-08 trades lost July-Aug 2026; gate working correctly; marked as known gap/skip.",
+  "owner": "none",
   "resolution": "SKIP",
   "note": "19 CR-08 closed trades lost July-Aug 2026; gate working correctly; marked as known gap/skip"
  },
@@ -477,5 +492,20 @@
   "cause": "PR #2567 merged (04:35Z) pinning scikit-learn==1.9.1; both consumers (claude-gainer-ml-tracker #1535 and claude-gainer-ml-live #7716) will now use 1.9.1. Latent risk: alpha_engine/data/ml_challenger.joblib and meta_strategy/data/meta_learner.joblib also break under sklearn 1.10.0 on py3.12; currently latent as they run on py3.11.",
   "owner": "43384",
   "fix_pr": 2567
+ },
+ ".github/workflows/meta-strategy.yml": {
+  "class": "LATENT_RISK",
+  "cause": "Installs bare 'scikit-learn' \u2014 on py3.12 will pull 1.10.0 which breaks meta_strategy/data/meta_learner.joblib (TypeError __cinit__). Currently latent (runs on py3.11). Pin scikit-learn==1.9.1 or retrain model.",
+  "owner": "43384"
+ },
+ "alpha_engine/ml-gatekeeper-train-ab.yml": {
+  "class": "SAFE",
+  "cause": "Already pins scikit-learn==1.3.2 \u2014 safe from 1.10.0 break.",
+  "owner": "43384"
+ },
+ "alpha_engine/data/ml_challenger.joblib": {
+  "class": "LATENT_RISK",
+  "cause": "Breaks under sklearn 1.10.0 on py3.12 (TypeError __cinit__). Currently latent (runs on py3.11). If workflow moves to py3.12, will break. Pin or retrain.",
+  "owner": "43384"
  }
 }
