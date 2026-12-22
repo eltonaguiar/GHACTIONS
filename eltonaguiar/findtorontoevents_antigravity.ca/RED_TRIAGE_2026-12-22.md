@@ -16,3 +16,9 @@ Unit: the latest main run per workflow (hourly state 02:21Z). Each RED's failed 
 | ENV_CONFIG | 1 | weekly_score_quartile_spread: BINANCE_FUTURES_DISABLED=True |
 
 So of 19 RED: 9 are environmental/by-design/provider (not code defects), 4 are the workspace class, 3 are pre-fix runs to re-check after their fix, 1 is a real financial signal, and 4 still need a log read.
+
+## Reconciliation against the current latest runs (~03:00Z)
+
+16 of the 19 are still RED (same run id). No longer RED: backfill (queued run 50955805581 after #2558), strategy-exploration (in progress), torontoevent-goldmine-tracker (run 50939013111 is SUCCESS now).
+gha-quality-framework's latest failure is BASELINE_MISSING: GHACTIONS_LIVE/gha_quality_baseline.json is absent, so the Q-rule gate cannot block anything (fail-closed by design).
+mysql-stale-picks-resolver is BY_DESIGN: a scheduled run is dry-run by default and errors when N stale picks would have been resolved.
