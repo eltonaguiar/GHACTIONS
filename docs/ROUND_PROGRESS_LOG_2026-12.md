@@ -90,3 +90,17 @@
 **Verdict:** NOT_ROBUST → forward-clock OOS marks are snapshot-uncertain. No promotion/unfreeze. Paper only, zero capital, no trade recommendation.
 
 **Next:** Snapshot sensitivity results committed at 67a6f46d; log entry appended this run.
+
+
+## Round 49 (2026-12-22 08:33 EST) - Snapshot Sensitivity Rerun on Current daily_ohlcv Schema
+
+**Pre-registration:** PREREG_iter49_snapshot_sensitivity.md written 2026-12-22 08:33 EST (before computing): hypothesis = frozen funding_tilt (30,2) forward-clock OOS Sharpe stable across snapshot A (daily_ohlcv_iter31_prev.json, wrapper schema, untouched since 2026-12-20) and snapshot B (daily_ohlcv.json, current on-disk Binance kline list schema [timestamp,open,high,low,close,volume,...], refreshed 2026-12-22 07:32 — the round-48 parser rejects this schema; only the loader is adapted, no harness or parameter change). Same iter48 harness (fw30,k2,price-only,weekly rebalance,dollar-neutral,10bp one-way cost amortized over the hold week,START60,70/30 chronological IS/OOS split,funding_rates_iter16.json). No parameter tuning. No new trials. Pass rule: |OOS_sharpe_ann(A) - OOS_sharpe_ann(B)| <= 0.10 -> ROBUST else NOT_ROBUST.
+
+**The numbers (script test_snapshot_sensitivity_iter49.py; artifact snapshot_sensitivity_iter49.json):**
+- OOS annual SR A: 0.9050 (n=282, 2024-03-26 to 2026-12-19) — exactly reproduces round 48's snapshot A
+- OOS annual SR B: 0.7864 (n=282, 2024-03-28 to 2026-12-21) — was 1.2775 on the pre-refresh B snapshot (Dec 20 run)
+- abs_OOS_gap: 0.1186 > threshold 0.10
+
+**Verdict:** NOT_ROBUST — forward-clock OOS marks remain snapshot-uncertain (gap just above the 0.10 bar on current data). NOT_PROVEN status holds; no promotion/unfreeze; iter22 DSR/PBO rejection stands. Paper only, zero capital, no trade recommendation.
+
+**Artifacts:** PREREG_iter49_snapshot_sensitivity.md, test_snapshot_sensitivity_iter49.py, snapshot_sensitivity_iter49.json under C:/Users/zerou/diag/strategy_lane.
