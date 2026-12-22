@@ -11,15 +11,15 @@
  },
  "verdicts": {
   "COST_DEFECT": 2,
-  "BY_DESIGN": 62,
-  "GREEN_VERIFIED": 378,
+  "BY_DESIGN": 64,
+  "GREEN_VERIFIED": 376,
   "RED": 6,
   "SILENT_FAILURE": 17,
   "PROVISIONAL_GREEN": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 81,
-  "STABLE": 346,
+  "ACTIVE_WORK": 83,
+  "STABLE": 344,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -32,9 +32,9 @@
   "Q1": 1
  },
  "event_types": {
-  "schedule": 349,
+  "schedule": 348,
   "workflow_call": 3,
-  "workflow_dispatch": 58,
+  "workflow_dispatch": 59,
   "null": 1,
   "pull_request": 24,
   "push": 12,
@@ -1226,7 +1226,7 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "crons": 2,
+   "crons": 1,
    "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
@@ -5452,6 +5452,7 @@
    "category": "dispatch",
    "shard": 7,
    "triggers": [
+    "push",
     "workflow_dispatch"
    ],
    "crons": 0,
@@ -11472,6 +11473,7 @@
    "category": "scheduled",
    "shard": 0,
    "triggers": [
+    "repository_dispatch",
     "schedule",
     "workflow_dispatch"
    ],
@@ -12759,7 +12761,7 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "crons": 4,
+   "crons": 2,
    "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
@@ -13787,31 +13789,32 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "BY_DESIGN",
    "claimed_by": null,
-   "workflow_state": "active",
+   "workflow_state": "not_in_api",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.9,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 49,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.9,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-22",
    "last_completed_run": {
-    "id": 48785622057,
+    "at": "2026-12-15T12:49:13Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T12:48:25Z",
-    "branch": "main"
+    "head_sha": "16d99f4f023cc252340cfc2c9579d87c049798b3",
+    "id": 49543520030
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48785622057,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "workflow_state=not_in_api; cannot be STABLE while inactive/unmeasured",
    "cost": {
     "minutes": 91.0,
     "runs": 49,
@@ -13819,7 +13822,7 @@
     "avg_minutes_per_run": 1.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "BY_DESIGN (reclassified from GREEN_VERIFIED) 2026-12-22. The workflow file parquet-ingest.yml is NOT on main: commit 2ade5c1c49 (2026-12-15T15:39:17Z) 'fix: resolve open issues (dead workflows, commit outputs, credit meter)' removed .github/workflows/parquet-ingest.yml ('Retire prune-strategy-performance and parquet-ingest workflows (dead targets)', refs #2330 #2336 #2339 #2303 #2316 #2313 #2315; updates/2026-12-15-open-issues-fixes.md #2313: 'The workflow wrote data/parquet/ (ignored by .gitignore via data/parquet/ and *.parquet), then git add data/parquet/ || true silently did nothing; no artifact upload and no consumer exists'). The Actions API workflow record for workflow_id 281986095 ('Parquet Data Ingestion', .github/workflows/parquet-ingest.yml) has state 'deleted' (updated 2026-12-15T16:11:10Z) and /actions/workflows (447 entries) lists no parquet workflow. Last run: 49543520030 (schedule, 2026-12-15T12:47:52Z, success, run_number 1241, head 16d99f4f02); its log: 'Ingestion complete: 15000 new bars across 15 pairs x 2 intervals', 'Total new bars ingested: 15000', 'The following paths are ignored by one of your .gitignore files:', 'Nothing to push \u2014 local HEAD matches origin/main'. Prior badge review T187 (reviews/2026-12-14-badge-only-T187-parquet-ingest.md, run 49337808154) found SILENT_FAILURE: 15,000 bars written to gitignored data/parquet/ and discarded every cycle; issue #2313 was resolved by retiring the workflow. Whole-log scan: 366 lines, no '##[error]' lines. Retired file, not a defect - kept as history with workflow_state not_in_api."
   },
   {
    "slug": "pead-shadow-collector",
@@ -15126,31 +15129,32 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "BY_DESIGN",
    "claimed_by": null,
-   "workflow_state": "active",
+   "workflow_state": "not_in_api",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 8,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-22",
    "last_completed_run": {
-    "id": 48705120117,
+    "at": "2026-12-15T03:21:40Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T03:21:39Z",
-    "branch": "main"
+    "head_sha": "30e28da9173625345b77f9931dd6809a813816be",
+    "id": 49454239887
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48705120117,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "workflow_state=not_in_api; cannot be STABLE while inactive/unmeasured",
    "cost": {
     "minutes": 8.0,
     "runs": 8,
@@ -15158,7 +15162,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "BY_DESIGN (reclassified from GREEN_VERIFIED) 2026-12-22. The workflow file prune-strategy-performance.yml is NOT on main: commit 2ade5c1c49 (2026-12-15T15:39:17Z) 'fix: resolve open issues (dead workflows, commit outputs, credit meter)' removed .github/workflows/prune-strategy-performance.yml ('Retire prune-strategy-performance and parquet-ingest workflows (dead targets)', refs #2330 #2336 #2339 #2303 #2316 #2313 #2315; updates/2026-12-15-open-issues-fixes.md #2316: 'alpha_engine/data/strategy_performance.json is gitignored and never committed, so the scheduled workflow ran 209 times and always printed \"target not found ... nothing to prune\". ... Retired the scheduled workflow by deleting .github/workflows/prune-strategy-performance.yml. The local tool tools/prune_strategy_performance.py remains for local use; its tests are unchanged.'). The Actions API workflow record for workflow_id 282205713 ('Prune strategy_performance.json (30d)', .github/workflows/prune-strategy-performance.yml) has state 'deleted' (updated 2026-12-15T16:11:10Z) and /actions/workflows (447 entries) lists no prune workflow. Last run: 49454239887 (schedule, 2026-12-15T03:20:54Z, success, run_number 211, head 30e28da917); its log: '[prune_strategy_performance] target not found: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/alpha_engine/data/strategy_performance.json -- nothing to prune (exit 0)', 'nothing to commit, working tree clean', 'Nothing staged to commit -- exiting cleanly'. Prior badge review T189 (reviews/2026-12-14-badge-only-T189-prune-strategy-performance.md, run 49204959575) found SILENT_FAILURE: the daily no-op ran 209 times because the target file is gitignored; issue #2316 was resolved by retiring the workflow. Whole-log scan: 310 lines, no '##[error]' lines. Retired file, not a defect - kept as history with workflow_state not_in_api."
   },
   {
    "slug": "qa-market-validation",
@@ -18460,14 +18464,13 @@
    "category": "scheduled",
    "shard": 0,
    "triggers": [
-    "schedule",
     "workflow_dispatch"
    ],
-   "crons": 1,
+   "crons": 0,
    "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
-   "event_type": "schedule",
+   "event_type": "workflow_dispatch",
    "priority_quadrant": "Q4",
    "priority": {
     "quadrant": "Q4",

@@ -15,13 +15,23 @@ concurrency:
 
 jobs:
   test-data-sources:
-    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
     - name: Checkout repository
       uses: actions/checkout@v7
       with:
         token: ${{ secrets.GH_PAT || github.token }}
+
+    - name: Restore dirty tracked paths (shared-runner hygiene)
+      # #2498: concurrent scheduled workflows on the shared runner leave
+      # gha_logs/ and data/kalshi_snapshots/ modified. actions/checkout
+      # then refuses to overwrite them ("not uptodate; will not remove")
+      # and the data fetcher step fails with git worktree errors.
+      # Best-effort revert scoped to these two generated paths only.
+      run: |
+        git reset --hard HEAD -- gha_logs data 2>/dev/null || true
+        git clean -fd -- gha_logs data 2>/dev/null || true
 
     - name: Set up Python
       uses: actions/setup-python@v7
@@ -42,7 +52,10 @@ jobs:
 
     - name: Test data fetcher
       env:
-        ALPHA_VANTAGE_KEY: ${{ secrets.ALPHA_VANTAGE_KEY }}
+        # secrets.ALPHA_VANTAGE_KEY does not exist; the real secret is
+        # ALPHA_VANTAGE_API_KEY. Empty here makes the healthcheck log
+        # "Alpha Vantage API key not provided" and forces daily forex fallback.
+        ALPHA_VANTAGE_KEY: ${{ secrets.ALPHA_VANTAGE_API_KEY }}
         PYTHONPATH: ${{ github.workspace }}
       run: python tools/data_pipeline_healthcheck.py
 

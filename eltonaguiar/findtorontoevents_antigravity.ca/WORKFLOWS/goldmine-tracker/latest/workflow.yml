@@ -23,7 +23,7 @@ env:
 
 jobs:
   track-and-maintain:
-    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
@@ -33,7 +33,7 @@ jobs:
           
           # Step 1: Archive new picks from all source systems
           ARCHIVE=$(curl -sf --max-time 25 \
-            "https://findtorontoevents.ca/live-monitor/api/goldmine_tracker.php?action=archive" \
+            "https://findtorontoevents.ca/live-monitor/api/goldmine_tracker.php?action=archive&key=$SM_ADMIN_KEY" \
             2>&1 || echo '{"ok":false,"error":"timeout or blocked"}')
           echo "Archive response: $ARCHIVE"
 
@@ -70,4 +70,24 @@ jobs:
           
           echo ""
           echo " Goldmine tracker maintenance complete"
+          python3 - "$ARCHIVE" "$HEALTH" <<'PYEOF'
+          import json, sys
+          
+          fails = []
+          for name, raw in (("archive", sys.argv[1]), ("check_health", sys.argv[2])):
+              try:
+                  d = json.loads(raw)
+              except Exception:
+                  fails.append(f"{name}: response is not JSON ({raw[:120]!r})")
+                  continue
+              if not isinstance(d, dict) or d.get("ok") is not True:
+                  err = d.get("error") if isinstance(d, dict) else None
+                  fails.append(f"{name}: ok is not true (error: {err!r})")
+          if fails:
+              for f in fails:
+                  print(f"::error title=goldmine tracker silent failure::{f}")
+              print("GOLDMINE TRACKER FAILED")
+              sys.exit(1)
+          print("Goldmine tracker archive + health both ok")
+          PYEOF
 

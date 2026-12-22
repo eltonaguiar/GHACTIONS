@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   health-check:
-    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     
     steps:
@@ -329,7 +329,7 @@ jobs:
           bash .github/scripts/safe_push.sh
       
       - name: Upload health artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: health-report-${{ github.run_number }}
           path: reports/health/

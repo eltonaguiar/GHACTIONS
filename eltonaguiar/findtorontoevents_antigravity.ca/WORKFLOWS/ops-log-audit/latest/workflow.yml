@@ -1,6 +1,6 @@
-name: Ops - sharded audit of all workflows (self-hosted)
+name: Ops - sharded audit of all workflows (GitHub-hosted)
 
-# Ownership: hermes-desktop. Dispatch/schedule only, 3 shards on the gx10 pool.
+# Ownership: hermes-desktop. Dispatch/schedule only, 3 shards on GitHub-hosted `ubuntu-latest`.
 # Modifies no production workflow's runs-on, so it cannot strand a production job.
 #
 # API BUDGET (this is why the design looks like this):
@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   arm:
-    runs-on: [self-hosted, gx10]
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -90,7 +90,7 @@ jobs:
               json.dump({"shard": shard, "calls": calls, "pages": pages,
                          "workflows": latest}, f, indent=1)
           PY
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: audit-shard-${{ matrix.shard }}
           path: audit_shard_${{ matrix.shard }}.json

@@ -12,8 +12,8 @@
  },
  "derived_from": "WORKFLOWS/*/meta.json",
  "event_types": {
-  "schedule": 349,
-  "workflow_dispatch": 58,
+  "schedule": 348,
+  "workflow_dispatch": 59,
   "pull_request": 24,
   "unknown": 15,
   "push": 12,
@@ -33,8 +33,8 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 378,
-  "BY_DESIGN": 62,
+  "GREEN_VERIFIED": 376,
+  "BY_DESIGN": 64,
   "SILENT_FAILURE": 17,
   "RED": 6,
   "COST_DEFECT": 2,
@@ -1142,7 +1142,7 @@
     "avg_minutes_per_run": 2.2,
     "wasted_minutes": 0.0
    },
-   "crons": 2,
+   "crons": 1,
    "event_type": "schedule",
    "file": "analyst-tracker.yml",
    "last_completed_run": {
@@ -5108,6 +5108,7 @@
    "shard": 7,
    "slug": "deploy-fc-api-hotfix",
    "triggers": [
+    "push",
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
@@ -10726,6 +10727,7 @@
    "shard": 0,
    "slug": "ml-battleground-retrain",
    "triggers": [
+    "repository_dispatch",
     "schedule",
     "workflow_dispatch"
    ],
@@ -11898,7 +11900,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "crons": 4,
+   "crons": 2,
    "event_type": "schedule",
    "file": "non-crypto-ab-test.yml",
    "last_completed_run": {
@@ -12854,33 +12856,34 @@
    "event_type": "schedule",
    "file": "parquet-ingest.yml",
    "last_completed_run": {
-    "id": 48785622057,
+    "at": "2026-12-15T12:49:13Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T12:48:25Z",
-    "branch": "main"
+    "head_sha": "16d99f4f023cc252340cfc2c9579d87c049798b3",
+    "id": 49543520030
    },
    "path": ".github/workflows/parquet-ingest.yml",
    "priority": {
+    "avg_minutes": 1.9,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 49,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.9,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-22",
    "shard": 6,
    "slug": "parquet-ingest",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "active"
+   "verdict": "BY_DESIGN",
+   "verdict_note": "BY_DESIGN (reclassified from GREEN_VERIFIED) 2026-12-22. The workflow file parquet-ingest.yml is NOT on main: commit 2ade5c1c49 (2026-12-15T15:39:17Z) 'fix: resolve open issues (dead workflows, commit outputs, credit meter)' removed .github/workflows/parquet-ingest.yml ('Retire prune-strategy-performance and parquet-ingest workflows (dead targets)', refs #2330 #2336 #2339 #2303 #2316 #2313 #2315; updates/2026-12-15-open-issues-fixes.md #2313: 'The workflow wrote data/parquet/ (ignored by .gitignore via data/parquet/ and *.parquet), then git add data/parquet/ || true silently did nothing; no artifact upload and no consumer exists'). The Actions API workflow record for workflow_id 281986095 ('Parquet Data Ingestion', .github/workflows/parquet-ingest.yml) has state 'deleted' (updated 2026-12-15T16:11:10Z) and /actions/workflows (447 entries) lists no parquet workflow. Last run: 49543520030 (schedule, 2026-12-15T12:47:52Z, success, run_number 1241, head 16d99f4f02); its log: 'Ingestion complete: 15000 new bars across 15 pairs x 2 intervals', 'Total new bars ingested: 15000', 'The following paths are ignored by one of your .gitignore files:', 'Nothing to push — local HEAD matches origin/main'. Prior badge review T187 (reviews/2026-12-14-badge-only-T187-parquet-ingest.md, run 49337808154) found SILENT_FAILURE: 15,000 bars written to gitignored data/parquet/ and discarded every cycle; issue #2313 was resolved by retiring the workflow. Whole-log scan: 366 lines, no '##[error]' lines. Retired file, not a defect - kept as history with workflow_state not_in_api.",
+   "workflow_state": "not_in_api"
   },
   {
    "category": "scheduled",
@@ -14103,33 +14106,34 @@
    "event_type": "schedule",
    "file": "prune-strategy-performance.yml",
    "last_completed_run": {
-    "id": 48705120117,
+    "at": "2026-12-15T03:21:40Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T03:21:39Z",
-    "branch": "main"
+    "head_sha": "30e28da9173625345b77f9931dd6809a813816be",
+    "id": 49454239887
    },
    "path": ".github/workflows/prune-strategy-performance.yml",
    "priority": {
+    "avg_minutes": 1.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 8,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-22",
    "shard": 7,
    "slug": "prune-strategy-performance",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
-   "workflow_state": "active"
+   "verdict": "BY_DESIGN",
+   "verdict_note": "BY_DESIGN (reclassified from GREEN_VERIFIED) 2026-12-22. The workflow file prune-strategy-performance.yml is NOT on main: commit 2ade5c1c49 (2026-12-15T15:39:17Z) 'fix: resolve open issues (dead workflows, commit outputs, credit meter)' removed .github/workflows/prune-strategy-performance.yml ('Retire prune-strategy-performance and parquet-ingest workflows (dead targets)', refs #2330 #2336 #2339 #2303 #2316 #2313 #2315; updates/2026-12-15-open-issues-fixes.md #2316: 'alpha_engine/data/strategy_performance.json is gitignored and never committed, so the scheduled workflow ran 209 times and always printed \"target not found ... nothing to prune\". ... Retired the scheduled workflow by deleting .github/workflows/prune-strategy-performance.yml. The local tool tools/prune_strategy_performance.py remains for local use; its tests are unchanged.'). The Actions API workflow record for workflow_id 282205713 ('Prune strategy_performance.json (30d)', .github/workflows/prune-strategy-performance.yml) has state 'deleted' (updated 2026-12-15T16:11:10Z) and /actions/workflows (447 entries) lists no prune workflow. Last run: 49454239887 (schedule, 2026-12-15T03:20:54Z, success, run_number 211, head 30e28da917); its log: '[prune_strategy_performance] target not found: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/alpha_engine/data/strategy_performance.json -- nothing to prune (exit 0)', 'nothing to commit, working tree clean', 'Nothing staged to commit -- exiting cleanly'. Prior badge review T189 (reviews/2026-12-14-badge-only-T189-prune-strategy-performance.md, run 49204959575) found SILENT_FAILURE: the daily no-op ran 209 times because the target file is gitignored; issue #2316 was resolved by retiring the workflow. Whole-log scan: 310 lines, no '##[error]' lines. Retired file, not a defect - kept as history with workflow_state not_in_api.",
+   "workflow_state": "not_in_api"
   },
   {
    "category": "scheduled",
@@ -17209,8 +17213,8 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "crons": 1,
-   "event_type": "schedule",
+   "crons": 0,
+   "event_type": "workflow_dispatch",
    "file": "swarm-pick-review.yml",
    "last_completed_run": {
     "id": 48709034247,
@@ -17234,7 +17238,6 @@
    "shard": 0,
    "slug": "swarm-pick-review",
    "triggers": [
-    "schedule",
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",

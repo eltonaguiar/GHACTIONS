@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   check-streamers:
-    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
     - name: Checkout repository
@@ -39,7 +39,7 @@ jobs:
     
     - name: Upload results
       if: always()
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: streamer-check-results
         path: |

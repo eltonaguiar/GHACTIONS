@@ -47,7 +47,7 @@ jobs:
   odds-refresh:
     # Playwright Betway step -> chromium is unsupported on ubuntu 26.04; pin the
     # last supported image until playwright catches up.
-    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 20  # 2026-05-06: was 10 — Playwright Betway step runs ~2-3 min and pushes total runtime to 10+ min; raised to 20 so post-scraper steps (auto-place/settle) also complete instead of timing out at step boundary
 
     steps:
@@ -517,7 +517,7 @@ jobs:
     - name: Upload backtest artifacts
       if: github.event_name == 'workflow_dispatch' && github.event.inputs.generate_backtest_artifacts == 'true'
       continue-on-error: true
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: backtest-artifacts
         path: live-monitor/backfill/backtests/
@@ -745,7 +745,7 @@ jobs:
             sys.exit(1)
         PY
   custom-sports-update:
-    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
@@ -781,7 +781,7 @@ jobs:
         git stash pop || true
 
     - name: Commit updated picks
-      uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c  # v7.2.1
+      uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6  # v7.3.1
       with:
         commit_message: "[skip ci] Auto-update custom sports picks"
         file_pattern: backfill/sports_custom_picks.json

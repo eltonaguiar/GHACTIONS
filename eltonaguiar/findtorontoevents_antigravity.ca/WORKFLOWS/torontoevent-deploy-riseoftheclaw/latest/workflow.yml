@@ -37,10 +37,64 @@ jobs:
         with:
           fetch-depth: 1
 
+      # 2026-12-22: runs-on is the ACTIONS_RUNNER_LABEL variable, so this job can
+      # land on the self-hosted gx10 pool where skip-worktree bits left by an
+      # earlier job make checkout skip tracked paths. Runs 50929269625 (23:51) and
+      # 50924421244 (23:23) on 2026-12-21 died at the first python step:
+      #   python: can't open file '.../KIMI_RISEOFTHECLAW/live_scanner.py':
+      #   [Errno 2] No such file or directory
+      # while that file is 449,228 bytes on main. The cause was a sparse checkout on
+      # a shared runner leaving ~59,772 skip-worktree bits (removed in
+      # daily-feed-summary.yml, ce90f872b); this step is the repair if one returns.
+      # The 'Assert required files' step below only NAMES the gap.
+      - name: Recover stale runner workspace
+        uses: ./.github/actions/recover-workspace
+        with:
+          required-files: KIMI_RISEOFTHECLAW/live_scanner.py KIMI_RISEOFTHECLAW/signal_tracker.py tools/ftp_deploy_guard.py
+
       - name: Fix broken submodule entry
         run: |
           git rm --cached tmp/fte_clone 2>/dev/null || true
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      # Run 50924421244 (2026-12-21T23:23Z, gx10-arm64-linux) is the reason this exists.
+      # actions/checkout reported success, then:
+      #   python could not open KIMI_RISEOFTHECLAW/live_scanner.py        (449,228 B at HEAD)
+      #   ModuleNotFoundError: tools.ftp_deploy_guard                     (6,824 B at HEAD)
+      # Both files exist on main. Neither sparse-checkout nor filter: blob:none is set in this
+      # workflow, so the usual explanations do not apply - a reused self-hosted workspace can
+      # simply hand back a tree that is short files while checkout exits 0.
+      # Failing here names the missing file immediately, instead of letting three later steps
+      # fail with unrelated-looking errors (a missing script, a missing module, then a stale
+      # deploy_stamp.json because the FTP step aborted before writing a new one).
+      - name: Assert required files are present
+        shell: bash
+        run: |
+          set -uo pipefail
+          cd "${GITHUB_WORKSPACE:-$PWD}"
+          missing=0
+          for f in KIMI_RISEOFTHECLAW/live_scanner.py KIMI_RISEOFTHECLAW/signal_tracker.py tools/ftp_deploy_guard.py; do
+            if [ ! -f "$f" ]; then
+              echo "::error title=incomplete checkout::$f is missing from the workspace but exists at HEAD - the checkout did not materialise the tree"
+              missing=$((missing + 1))
+            fi
+          done
+          if [ "$missing" -gt 0 ]; then
+            echo "::warning::tree short by $missing required file(s); workspace=$(pwd)"
+            # Diagnostic lines only - no `|| true` here. Q7 (P0 silent-failure) flags a
+            # gate-shaped step that masks a command, and this step IS gate-shaped (it exits 1).
+            # The counts below are informational, so compute them defensively instead of
+            # swallowing the exit code.
+            # Q7 flagged the `|| fallback` masks below as swallowed failures, and it was right:
+            # `grep -c` exits 1 on zero matches and `wc -l` on no input, so neither should need
+            # a mask. awk always exits 0, so the diagnostics stay and nothing is swallowed.
+            sw=$(git ls-files -v | awk '/^S/{n++} END{print n+0}')
+            entries=$(git ls-files | awk 'END{print NR+0}')
+            if [ "$(git config --local --bool core.sparseCheckout || echo unset)" = "true" ]; then sparse=true; else sparse=unset; fi
+            echo "index entries: ${entries}; skip-worktree bits: ${sw}; core.sparseCheckout=${sparse}"
+            exit 1
+          fi
+          echo "all required files present"
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -61,7 +115,7 @@ jobs:
           CRYPTOQUANT_API_KEY: ${{ secrets.CRYPTOQUANT_API_KEY }}
           CURRENCYLAYER_API_KEY: ${{ secrets.CURRENCYLAYER_API_KEY }}
           COINDESK_API_KEY: ${{ secrets.COINDESK_API_KEY }}
-          CRYPTOSCAN_API_KEY: ${{ secrets.CRYPTOSCAN_API_KEY }}
+          CRYPTOSCAN_API_KEY: ${{ secrets.CRYPTO_SCAN_KEY }}
         run: |
           echo " Running live trading pipeline..."
           python KIMI_RISEOFTHECLAW/live_scanner.py
@@ -126,7 +180,25 @@ jobs:
 
           echo " Deployment directory ready"
 
+          # Per-run stamp so Verify can tell this deploy from last run's HTTP 200s
+          # (issue #2196). Uploaded with the data/ glob on both hosts.
+          python - <<'STAMP'
+          import json, os
+          from pathlib import Path
+          dest = Path("deploy_riseoftheclaw/riseoftheclaw/data")
+          dest.mkdir(parents=True, exist_ok=True)
+          payload = {
+              "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+              "sha": os.environ.get("GITHUB_SHA", ""),
+              "run_number": os.environ.get("GITHUB_RUN_NUMBER", ""),
+          }
+          (dest / "deploy_stamp.json").write_text(json.dumps(payload) + "\n", encoding="utf-8")
+          print(" wrote", dest / "deploy_stamp.json", payload)
+          STAMP
+
       - name: Deploy to torontoevent.net via FTP
+        id: deploy_mirror
+        continue-on-error: true
         env:
           FTP_HOST: ${{ secrets.FTPGODADDYHOST_TE_DOTNET }}
           FTP_USER: ${{ secrets.FTPGODADDYUSER }}
@@ -136,13 +208,24 @@ jobs:
           import ftplib, os, random, sys, time
           from pathlib import Path
 
+          sys.path.insert(0, os.environ.get("GITHUB_WORKSPACE", "."))
+          from tools.ftp_deploy_guard import describe, format_failure  # noqa: E402
+
+          phase = "connect"
+
           host = os.environ.get("FTP_HOST", "").strip()
           user = os.environ.get("FTP_USER", "")
           pwd = os.environ.get("FTP_PASS", "")
 
           if not all([host, user, pwd]):
-              print("::warning::GoDaddy FTP credentials not set (FTPGODADDYHOST_TE_DOTNET / FTPGODADDYUSER / FTPGODADDYPASS) — skipping torontoevent.net deploy")
-              sys.exit(0)
+              # 2026-12-11: a deploy workflow that cannot deploy must not report
+              # success. This used to warn and sys.exit(0), so the job stayed green
+              # while torontoevent.net kept serving the previous build. A secret that
+              # does not exist resolves to "", so empty counts as missing. Values are
+              # never printed - only the variable names.
+              print("::error title=torontoevent.net FTP::missing credentials "
+                    "FTPGODADDYHOST_TE_DOTNET / FTPGODADDYUSER / FTPGODADDYPASS")
+              sys.exit(1)
 
           src = Path("deploy_riseoftheclaw")
 
@@ -161,9 +244,11 @@ jobs:
                   t0 = time.time()
                   print(f" Connecting to {host} (torontoevent.net) attempt {attempt}/{MAX_RETRIES} via TLS (socket timeout {FTP_TIMEOUT}s)...")
                   ftp = ftplib.FTP_TLS(host, timeout=FTP_TIMEOUT)
+                  phase = "login"
                   ftp.login(user, pwd)
                   ftp.prot_p()
                   print(f" Connected (TLS) in {time.time()-t0:.1f}s")
+                  phase = "transfer"
 
                   def ensure_dir(ftp, remote_dir):
                       ftp.cwd("/")
@@ -257,7 +342,15 @@ jobs:
                   print(f"\n Deployed {uploaded} files to torontoevent.net in {time.time()-t0:.1f}s")
                   sys.exit(0)
               except Exception as e:
-                  print(f" torontoevent.net FTP attempt {attempt}/{MAX_RETRIES} failed after {time.time()-t0:.1f}s: {type(e).__name__}: {e}")
+                  print(f" torontoevent.net FTP attempt {attempt}/{MAX_RETRIES} failed after {time.time()-t0:.1f}s: "
+                        f"{format_failure(e, phase, attempt, MAX_RETRIES)}")
+                  _info = describe(e, phase)
+                  if not _info["retryable"]:
+                      # A rejected login, a bad certificate or a missing write
+                      # permission fails identically four times; fail fast and say why.
+                      print(f"::error title=torontoevent.net FTP::non-retryable "
+                            f"{_info['category']} at phase={_info['phase']}: {_info['hint']}")
+                      sys.exit(1)
                   try:
                       ftp.close()
                   except Exception:
@@ -286,21 +379,31 @@ jobs:
           import ftplib, os, sys, time
           from pathlib import Path
 
+          sys.path.insert(0, os.environ.get("GITHUB_WORKSPACE", "."))
+          from tools.ftp_deploy_guard import describe, format_failure  # noqa: E402
+
+          phase = "connect"
+
           host = os.environ.get("FTP_HOST", "")
           user = os.environ.get("FTP_USER", "")
           pwd = os.environ.get("FTP_PASS", "")
 
           if not all([host, user, pwd]):
-              print(" FTP credentials not set for findtorontoevents.ca, skipping")
-              exit(0)
+              # 2026-12-11: was a silent skip with exit 0.
+              print("::error title=findtorontoevents.ca FTP::missing credentials "
+                    "FTP_HOST / FTP_USERNAME_50WEBS / FTP_PASSWORD_50WEBS")
+              sys.exit(1)
 
           src = Path("deploy_riseoftheclaw")
 
           print(f" Connecting to {host} (findtorontoevents.ca / 50webs) via TLS...")
+          phase = "connect"
           ftp = ftplib.FTP_TLS(host, timeout=120)
+          phase = "login"
           ftp.login(user, pwd)
           ftp.prot_p()
           print(" Connected (TLS)")
+          phase = "transfer"
 
           # 50webs path is /findtorontoevents.ca/ for site root
           SITE_ROOT = "findtorontoevents.ca"
@@ -381,7 +484,13 @@ jobs:
                   print(f"\n Deployed {uploaded} files to findtorontoevents.ca (50webs)")
                   sys.exit(0)
               except Exception as e:
-                  print(f" findtorontoevents.ca FTP attempt {attempt} failed: {e}")
+                  print(f" findtorontoevents.ca FTP attempt {attempt}/{MAX_RETRIES} failed: "
+                        f"{format_failure(e, phase, attempt, MAX_RETRIES)}")
+                  _info = describe(e, phase)
+                  if not _info["retryable"]:
+                      print(f"::error title=findtorontoevents.ca FTP::non-retryable "
+                            f"{_info['category']} at phase={_info['phase']}: {_info['hint']}")
+                      sys.exit(1)
                   if attempt < MAX_RETRIES:
                       print(f"  Retrying in {BACKOFF}s...")
                       time.sleep(BACKOFF)
@@ -392,10 +501,16 @@ jobs:
 
       - name: Verify deployment
         if: always()
-        # informational health check — a curl timeout must not fail the deploy
-        # (mask removed 2026-12-10: it is now an error when nothing is live)
+        env:
+          PRIMARY_OUTCOME: ${{ steps.deploy_50webs.outcome }}
+          MIRROR_OUTCOME: ${{ steps.deploy_mirror.outcome }}
+        # HTTP 200 is liveness, not freshness (#2196). Fail only when the
+        # primary stamp does not match this run. A mirror FTP timeout is
+        # reported separately and no longer reds a healthy primary.
         run: |
           echo " Checking deployments..."
+          echo "primary_deployed=${PRIMARY_OUTCOME}"
+          echo "mirror_deployed=${MIRROR_OUTCOME}"
           sleep 10
 
           status=$(curl -o /dev/null -s -w "%{http_code}" --max-time 15 "https://torontoevent.net/riseoftheclaw.html?_=${GITHUB_RUN_NUMBER}" || echo "000")
@@ -404,41 +519,42 @@ jobs:
           status2=$(curl -o /dev/null -s -w "%{http_code}" --max-time 15 "https://findtorontoevents.ca/riseoftheclaw.html?_=${GITHUB_RUN_NUMBER}" || echo "000")
           echo "findtorontoevents.ca main: $status2"
 
-          if [ "$status" = "200" ]; then
-            echo " Rise of the Claw live on torontoevent.net!"
-          else
-            echo " torontoevent.net returned $status"
-          fi
-          if [ "$status2" = "200" ]; then
-            echo " Rise of the Claw live on findtorontoevents.ca!"
-          else
-            echo " findtorontoevents.ca returned $status2 (may need time)"
+          stamp_url="https://findtorontoevents.ca/riseoftheclaw/data/deploy_stamp.json?_=${GITHUB_RUN_ID}"
+          stamp=$(curl -fsS --max-time 15 "$stamp_url" || echo "{}")
+          echo "primary_stamp_body=$stamp"
+          stamp_run=$(python -c 'import json,os,sys; d=json.loads(sys.stdin.read() or "{}"); print(d.get("run_id",""))' <<<"$stamp")
+          echo "primary_stamp_run_id=$stamp_run expected=$GITHUB_RUN_ID"
+          if [ "$stamp_run" != "$GITHUB_RUN_ID" ]; then
+            echo "::error title=primary stamp stale::deploy_stamp.json run_id='$stamp_run' != GITHUB_RUN_ID='$GITHUB_RUN_ID' (HTTP 200 on previous files is not a deploy)"
+            exit 1
           fi
 
           echo ""
-          echo " Wired dashboards (torontoevent.net):"
-          ok=0
+          echo " Wired dashboards (torontoevent.net / mirror):"
+          mirror_ok=0
           for page in pair-fingerprints.html unified-dashboard.html goldmine-alerts.html forex-portfolio.html riseoftheclaw/scanner-log.html; do
             pg_status=$(curl -o /dev/null -s -w "%{http_code}" --max-time 10 "https://torontoevent.net/${page}?_=${GITHUB_RUN_NUMBER}" || echo "000")
             echo " ${page}: $pg_status"
-            [ "$pg_status" = "200" ] && ok=$((ok+1))
+            [ "$pg_status" = "200" ] && mirror_ok=$((mirror_ok+1))
           done
 
           echo ""
-          echo " Wired dashboards (findtorontoevents.ca):"
+          echo " Wired dashboards (findtorontoevents.ca / primary):"
+          primary_ok=0
           for page in pair-fingerprints.html unified-dashboard.html goldmine-alerts.html forex-portfolio.html; do
             pg_status=$(curl -o /dev/null -s -w "%{http_code}" --max-time 10 "https://findtorontoevents.ca/${page}?_=${GITHUB_RUN_NUMBER}" || echo "000")
             echo " ${page}: $pg_status"
-            [ "$pg_status" = "200" ] && ok=$((ok+1))
+            [ "$pg_status" = "200" ] && primary_ok=$((primary_ok+1))
           done
-          if [ "${ok:-0}" -eq 0 ]; then
-            echo "::error title=rise of the claw not deployed::0 of the wired dashboards returned 200 on either host"
+          echo "primary_live: $primary_ok/4 dashboards"
+          echo "mirror_live: $mirror_ok/5 dashboards"
+          if [ "${primary_ok:-0}" -eq 0 ]; then
+            echo "::error title=rise of the claw not deployed::0 of the primary dashboards returned 200"
             exit 1
           fi
-          if [ "${ok:-0}" -lt 9 ]; then
-            echo "::warning title=rise of the claw partially live::only $ok of 9 dashboards returned 200"
+          if [ "${mirror_ok:-0}" -lt 5 ]; then
+            echo "::warning title=mirror partially live::mirror_deployed=${MIRROR_OUTCOME} mirror_live=$mirror_ok/5"
           fi
-          echo "live: $ok/9 dashboards"
 
       - name: Summary
         if: always()

@@ -43,7 +43,7 @@ jobs:
       schedule: ${{ github.event.schedule }}
 
   predict-and-track:
-    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
       contents: write
@@ -59,7 +59,7 @@ jobs:
         uses: actions/setup-python@v7
         with:
           update-environment: true
-          python-version: '3.11'
+          python-version: '3.12'
           cache: 'pip'
 
       - name: Install dependencies
@@ -418,7 +418,7 @@ jobs:
   # Weekly retrain job
   weekly-retrain:
     needs: [schedule-fields]
-    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: write
@@ -436,7 +436,7 @@ jobs:
         uses: actions/setup-python@v7
         with:
           update-environment: true
-          python-version: '3.11'
+          python-version: '3.12'
           cache: 'pip'
 
       - name: Install deps

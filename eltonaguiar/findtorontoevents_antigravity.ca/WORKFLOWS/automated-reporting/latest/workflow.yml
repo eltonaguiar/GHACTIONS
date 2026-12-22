@@ -41,7 +41,7 @@ jobs:
 
   generate-report:
     needs: [schedule-fields]
-    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     
     steps:
@@ -429,7 +429,7 @@ jobs:
           bash .github/scripts/safe_push.sh
       
       - name: Upload report artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.report-type.outputs.type }}-report-${{ github.run_number }}
           path: reports/${{ steps.report-type.outputs.type }}/

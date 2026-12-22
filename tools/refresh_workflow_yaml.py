@@ -45,6 +45,11 @@ def sparse_clone(dest, git):
     env["GIT_TERMINAL_PROMPT"] = "0"
     steps = [["init", "-q"],
              ["remote", "add", "origin", f"https://github.com/{REPO}.git"],
+             # 2026-12-22: on a Windows host with global core.autocrlf=true the checkout turns
+             # every LF into CRLF, so the bytes hashed into meta.evidence.workflow_yml
+             # (sha256/bytes/git_blob_sha) described a file that does not exist on GitHub and
+             # disagreed with the LF blob git actually commits. Force LF in the disposable clone.
+             ["config", "core.autocrlf", "false"],
              ["config", "core.sparseCheckout", "true"],
              ["config", "extensions.partialClone", "origin"],
              ["fetch", "--depth", "1", "--filter=blob:none", "origin", "main"]]

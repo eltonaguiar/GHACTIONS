@@ -19,8 +19,8 @@ concurrency:
 
 jobs:
   collect:
-    runs-on: ${{ vars.ACTIONS_RUNNER_LABEL || 'ubuntu-latest' }}
-    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    timeout-minutes: 10  # 5 min could not fit safe_commit_push.sh's 360 s retry budget (#2120)
     permissions:
       contents: write
 
@@ -41,11 +41,16 @@ jobs:
           echo "Running: python tools/funding_rate_collector.py"
           python tools/funding_rate_collector.py
 
+      - name: Enrich archive with mark price at each funding timestamp (#2396)
+        run: |
+          echo "Running: python tools/fetch_markprice_history.py"
+          python tools/fetch_markprice_history.py
+
       - name: Commit funding-rate archive
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/funding_rate_archive/
+          git add data/funding_rate_archive/ data/funding_rate_archive_markprice/
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

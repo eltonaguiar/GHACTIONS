@@ -3,13 +3,13 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=62, COST_DEFECT=2, GREEN_VERIFIED=378, PROVISIONAL_GREEN=1, RED=6, SILENT_FAILURE=17
+Verdicts: BY_DESIGN=64, COST_DEFECT=2, GREEN_VERIFIED=376, PROVISIONAL_GREEN=1, RED=6, SILENT_FAILURE=17
 
-Final states: ACTIVE_WORK=81, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=346 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=83, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=344 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
-Events: schedule=349, workflow_dispatch=58, pull_request=24, unknown=15, push=12, workflow_run=4, workflow_call=3, None=1
+Events: schedule=348, workflow_dispatch=59, pull_request=24, unknown=15, push=12, workflow_run=4, workflow_call=3, None=1
 
 Cost (usage export): **156,341 minutes**, **11,686 wasted on failures**, 379 workflows with cost data.
 
@@ -51,6 +51,8 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q4 | schedule | `discord_status` | 7 | 191 | 0 | 48199479468 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | BY_DESIGN | Q4 | schedule | `master-picks-health` | 5 | 51 | 0 | 48221271100 | ACTIVE_WORK | 48221271100 | - |
 | BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |
+| BY_DESIGN | Q4 | schedule | `parquet-ingest` | 6 | 91 | 0 | 49543520030 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q4 | schedule | `prune-strategy-performance` | 7 | 8 | 0 | 49454239887 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q2 | schedule | `tv-paper-tpsl-watchdog` | 2 | 701 | 0 | 48790952429 | STABLE | 48790952429 | - |
 | GREEN_VERIFIED | Q? | ? | `audit-dashboard` | 7 | 5,649 | 1,540 | 48782261639 | COST_ONLY | 48782261639 | - |
 | GREEN_VERIFIED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 49186677931 | STABLE | 49186677931 | - |
@@ -260,7 +262,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `outcome-resolver` | 0 | 1,210 | 0 | 48795782898 | STABLE | 48795782898 | - |
 | GREEN_VERIFIED | Q? | schedule | `overnight-mutations` | 4 | 4 | 0 | 47470436966 | STABLE | 47470436966 | - |
 | GREEN_VERIFIED | Q4 | schedule | `paper-pilot-daily` | 0 | 8 | 0 | 48794172247 | STABLE | 48794172247 | hermes-deepseek-flash |
-| GREEN_VERIFIED | Q4 | schedule | `parquet-ingest` | 6 | 91 | 0 | 48785622057 | STABLE | 48785622057 | - |
 | GREEN_VERIFIED | Q4 | schedule | `pead-shadow-collector` | 5 | 44 | 0 | 48174052135 | STABLE | 48174052135 | - |
 | GREEN_VERIFIED | Q? | schedule | `peer-claim-verification` | 7 | 3 | 0 | 47766262727 | STABLE | 47766262727 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `penny-skyrocket-runner` | 6 | 11 | 0 | 48326814371 | STABLE | 48326814371 | - |
@@ -280,7 +281,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `prediction-quality-tracker` | 4 | 216 | 0 | 48785837275 | STABLE | 48785837275 | - |
 | GREEN_VERIFIED | Q4 | schedule | `proven-strategies-scanner` | 2 | 424 | 0 | 49175263078 | STABLE | 49175263078 | - |
 | GREEN_VERIFIED | Q2 | schedule | `provenance-verify` | 6 | 281 | 0 | 48797158075 | STABLE | 48797158075 | - |
-| GREEN_VERIFIED | Q4 | schedule | `prune-strategy-performance` | 7 | 8 | 0 | 48705120117 | STABLE | 48705120117 | - |
 | GREEN_VERIFIED | Q4 | schedule | `quant-auditor-deep-nightly` | 4 | 8 | 0 | 48732106753 | STABLE | 48732106753 | - |
 | GREEN_VERIFIED | Q4 | schedule | `quick-guess-ml` | 6 | 441 | 0 | 48790351910 | STABLE | 48790351910 | - |
 | GREEN_VERIFIED | Q4 | schedule | `rapid-validation-claudecode_feb152026` | 0 | - | - | 48783773863 | STABLE | 48783773863 | hermes-deepseek-flash |
@@ -332,7 +332,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | schedule | `strategy-tribunal` | 7 | 1 | 0 | 47359422876 | STABLE | 47359422876 | - |
 | GREEN_VERIFIED | Q2 | schedule | `sustained-gainer-scan` | 2 | 611 | 0 | 49178956339 | STABLE | 49178956339 | - |
 | GREEN_VERIFIED | Q4 | schedule | `swarm-janitor` | 1 | 8 | 0 | 48712757562 | STABLE | 48712757562 | - |
-| GREEN_VERIFIED | Q4 | schedule | `swarm-pick-review` | 0 | 21 | 0 | 48709034247 | STABLE | 48709034247 | - |
+| GREEN_VERIFIED | Q4 | workflow_dispatch | `swarm-pick-review` | 0 | 21 | 0 | 48709034247 | STABLE | 48709034247 | - |
 | GREEN_VERIFIED | Q4 | schedule | `swing_screener_daily` | 4 | 18 | 0 | 48322773466 | STABLE | 48322773466 | - |
 | GREEN_VERIFIED | Q4 | schedule | `system-health-check` | 2 | 117 | 0 | 48785771857 | STABLE | 48619919521 | - |
 | GREEN_VERIFIED | Q? | schedule | `taste-profile-scan` | 4 | 17 | 0 | 47604729582 | STABLE | 47604729582 | - |

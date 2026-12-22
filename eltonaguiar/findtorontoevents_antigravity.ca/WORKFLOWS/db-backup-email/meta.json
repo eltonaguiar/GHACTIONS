@@ -24,10 +24,10 @@
       "run_id": 47987921289
     },
     "workflow_yml": {
-      "bytes": 10243,
-      "captured_at": "2026-12-10T12:31:17Z",
-      "git_blob_sha": "b431b9a207778cd4cb188dd0363e19beeec5f3fd",
-      "sha256": "757d5f30f50cfa464dbea63f1a62e8bb32d21a925fd0719efbc1fe9c67c935f0",
+      "sha256": "68507b5b3028022452ad3cf34d9028b7b431ce711ffc21f3f15b66b752e4eea5",
+      "bytes": 4379,
+      "git_blob_sha": "9416bc70b230375df2e86dadcb5cb78058887600",
+      "captured_at": "2026-12-22T12:26:30Z",
       "source": "origin/main sparse clone (.github/workflows)"
     }
   },
@@ -87,7 +87,7 @@
     "workflow_dispatch"
   ],
   "verdict": "SILENT_FAILURE",
-  "verdict_note": "Run 49214630064 (2026-12-14T04:46:26Z). Two defects, both silent:  1. **Partial backup is indistinguishable from a complete one.** The only guard is `if total == 0: raise RuntimeError(\"No databases exported successfully\")`, so losing any number of databases short of all of them exits 0, and the Summary step prints `Database Backup Complete` plus a `Recipients` row for a backup that is missing 2 of 8 databases \u2014 including `stocks`, the 464-table primary. 2. **`***_deals.sql.gz` is 297 bytes** and is counted in the same `6 databases exported` total as the 3.1 MB `events` dump: an empty schema-only dump passes as a backup.  This is not a one-off. The two prior scheduled runs show the identical pattern, same two databases, same 6-database total:   - run 49067878016 (2026-12-13): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`   - run 48932091728 (2026-12-12): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`  So at least three consecutive daily backups are green with `favcreators` and `stocks` unbacked. Fix: fail when `total < len(databases)` (or assert a per-DB expected set), and fail on dumps below a minimum size.",
+  "verdict_note": "Run 49214630064 (2026-12-14T04:46:26Z). Two defects, both silent:  1. **Partial backup is indistinguishable from a complete one.** The only guard is `if total == 0: raise RuntimeError(\"No databases exported successfully\")`, so losing any number of databases short of all of them exits 0, and the Summary step prints `Database Backup Complete` plus a `Recipients` row for a backup that is missing 2 of 8 databases — including `stocks`, the 464-table primary. 2. **`***_deals.sql.gz` is 297 bytes** and is counted in the same `6 databases exported` total as the 3.1 MB `events` dump: an empty schema-only dump passes as a backup.  This is not a one-off. The two prior scheduled runs show the identical pattern, same two databases, same 6-database total:   - run 49067878016 (2026-12-13): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`   - run 48932091728 (2026-12-12): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`  So at least three consecutive daily backups are green with `favcreators` and `stocks` unbacked. Fix: fail when `total < len(databases)` (or assert a per-DB expected set), and fail on dumps below a minimum size.",
   "workflow_state": "active",
   "output_chain": {
     "writes": "/tmp/db_backups/*.sql.gz combined archive - uploaded as an Actions artifact (90-day) and emailed; not committed to main",

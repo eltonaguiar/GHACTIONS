@@ -39,11 +39,13 @@ jobs:
           ODDS_API_IO_KEY: ${{ secrets.ODDS_API_IO_KEY }}
           MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          LIVE_MONITOR_KEY: ${{ secrets.LIVE_MONITOR_KEY }}
         run: |
           python3 - <<'PYEOF'
           import os
           db_user = os.environ.get('TORONTOEVENT_DB_USER', 'admin')
           db_pass = os.environ.get('TORONTOEVENT_DB_PASS', '')
+          admin_key = os.environ.get('LIVE_MONITOR_KEY', '')
           cl_key  = os.environ.get('CURRENCY_LAYER_API_KEY', '')
           odds_key    = os.environ.get('THE_ODDS_API_KEY', '')
           odds_io_key = os.environ.get('ODDS_API_IO_KEY', '')
@@ -80,7 +82,7 @@ jobs:
           $CURRENCYLAYER_API_KEY = '{cl_key}';
           $FINNHUB_API_KEY       = '{finnhub_key}';
 
-          // Sports Betting  separate database (same admin user on torontoevent.net)
+          // Sports Betting  separate database (same account on mysql.50webs.com, matches rapid-validation)
           $sports_servername = 'localhost';
           $sports_username   = '{db_user}';
           $sports_password   = '{db_pass}';
@@ -93,6 +95,9 @@ jobs:
           // Supplemental data API keys
           $FMP_API_KEY     = '{fmp_key}';
           $MASSIVE_API_KEY = '{massive_key}';
+
+          // Admin key for live-monitor write endpoints (spike_scanner, pair_fingerprint, goldmine_tracker)
+          $ADMIN_API_KEY = '{admin_key}';
           ?>
           """
           with open('live-monitor/api/db_config.php', 'w') as f:
@@ -178,6 +183,7 @@ jobs:
           ODDS_API_IO_KEY: ${{ secrets.ODDS_API_IO_KEY }}
           MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          LIVE_MONITOR_KEY: ${{ secrets.LIVE_MONITOR_KEY }}
         run: |
           if [ -z "$FTP_USER" ]; then
             echo "::warning::50webs FTP credentials not configured. Skipping."
@@ -187,6 +193,7 @@ jobs:
           python3 - <<'PYEOF'
           import os, json
           creds       = json.loads(os.environ['DB_PASSWORDS_JSON'])
+          admin_key   = os.environ.get('LIVE_MONITOR_KEY', '')
           odds_key    = os.environ.get('THE_ODDS_API_KEY', '')
           odds_io_key = os.environ.get('ODDS_API_IO_KEY', '')
           massive_key = os.environ.get('MASSIVE_API_KEY', '')
@@ -219,6 +226,9 @@ jobs:
           $ODDS_API_IO_KEY  = '{odds_io_key}';
           $FMP_API_KEY     = '{fmp_key}';
           $MASSIVE_API_KEY = '{massive_key}';
+
+          // Admin key for live-monitor write endpoints (spike_scanner, pair_fingerprint, goldmine_tracker)
+          $ADMIN_API_KEY = '{admin_key}';
           ?>
           """
           target = 'live-monitor/api/db_config.php'
@@ -247,7 +257,7 @@ jobs:
             curl -T "$file" \
               "ftp://ftps2.50webs.com/findtorontoevents.ca/live-monitor/api/$filename" \
               --user "$FTP_USER:$FTP_PASS" \
-              --ftp-create-dirs --insecure --silent --max-time 30 || echo "  WARNING: failed to upload $filename"
+              --ftp-create-dirs --insecure --silent --max-time 30 || { echo "::warning::deploy upload failed: $filename"; UPLOAD_FAILED="${UPLOAD_FAILED:-} $filename"; }
           done
           echo "=== 50webs: deploy PHP-5.2-safe sports failover stubs (replaces any broken site-wide parse error) ==="
           python3 - <<'PYEOF'
@@ -304,7 +314,7 @@ jobs:
             curl -T "$f" \
               "ftp://ftps2.50webs.com/findtorontoevents.ca/live-monitor/api/$name" \
               --user "$FTP_USER:$FTP_PASS" \
-              --ftp-create-dirs --insecure --silent --max-time 30 || echo "  WARNING: failed to upload $name"
+              --ftp-create-dirs --insecure --silent --max-time 30 || { echo "::warning::deploy upload failed: $name"; UPLOAD_FAILED="${UPLOAD_FAILED:-} $name"; }
           done
           for file in live-monitor/*.html live-monitor/*.js; do
             [ -f "$file" ] || continue
@@ -313,8 +323,12 @@ jobs:
             curl -T "$file" \
               "ftp://ftps2.50webs.com/findtorontoevents.ca/live-monitor/$filename" \
               --user "$FTP_USER:$FTP_PASS" \
-              --ftp-create-dirs --insecure --silent --max-time 30 || echo "  WARNING: failed to upload $filename"
+              --ftp-create-dirs --insecure --silent --max-time 30 || { echo "::warning::deploy upload failed: $filename"; UPLOAD_FAILED="${UPLOAD_FAILED:-} $filename"; }
           done
+          if [ -n "${UPLOAD_FAILED:-}" ]; then
+            echo "::error::deploy upload failed:${UPLOAD_FAILED}"
+            exit 1
+          fi
           echo "=== 50webs deploy complete ==="
 
       - name: Verify endpoints on torontoevent.net

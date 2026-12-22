@@ -24,24 +24,53 @@
    "run_id": 48156096727
   },
   "workflow_yml": {
-   "sha256": "9048c02628b5c65721125538aedcec26244728e54487c31485e9947057d2f8db",
    "bytes": 1248,
-   "git_blob_sha": "9b48bca9624db0ec5cee15449dc1699d2dacf4ff",
    "captured_at": "2026-12-09T16:06:11Z",
+   "git_blob_sha": "9b48bca9624db0ec5cee15449dc1699d2dacf4ff",
+   "sha256": "9048c02628b5c65721125538aedcec26244728e54487c31485e9947057d2f8db",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "parquet-ingest.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48785622057,
+  "at": "2026-12-15T12:49:13Z",
+  "branch": "main",
   "conclusion": "success",
-  "at": "2026-12-11T12:48:25Z",
-  "branch": "main"
+  "head_sha": "16d99f4f023cc252340cfc2c9579d87c049798b3",
+  "id": 49543520030
+ },
+ "last_reviewed_utc": "2026-12-22T12:19:00Z",
+ "last_verified_run_id": null,
+ "metrics_measured": {
+  "avg_minutes": 1.37,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 9,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 6,
+  "writes": []
  },
  "path": ".github/workflows/parquet-ingest.yml",
+ "priority": {
+  "avg_minutes": 1.9,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
+  "runs": 49,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-22",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 6,
@@ -50,32 +79,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 9,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.37,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 49,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.9,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 6,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict": "BY_DESIGN",
+ "verdict_note": "BY_DESIGN (reclassified from GREEN_VERIFIED) 2026-12-22. The workflow file parquet-ingest.yml is NOT on main: commit 2ade5c1c49 (2026-12-15T15:39:17Z) 'fix: resolve open issues (dead workflows, commit outputs, credit meter)' removed .github/workflows/parquet-ingest.yml ('Retire prune-strategy-performance and parquet-ingest workflows (dead targets)', refs #2330 #2336 #2339 #2303 #2316 #2313 #2315; updates/2026-12-15-open-issues-fixes.md #2313: 'The workflow wrote data/parquet/ (ignored by .gitignore via data/parquet/ and *.parquet), then git add data/parquet/ || true silently did nothing; no artifact upload and no consumer exists'). The Actions API workflow record for workflow_id 281986095 ('Parquet Data Ingestion', .github/workflows/parquet-ingest.yml) has state 'deleted' (updated 2026-12-15T16:11:10Z) and /actions/workflows (447 entries) lists no parquet workflow. Last run: 49543520030 (schedule, 2026-12-15T12:47:52Z, success, run_number 1241, head 16d99f4f02); its log: 'Ingestion complete: 15000 new bars across 15 pairs x 2 intervals', 'Total new bars ingested: 15000', 'The following paths are ignored by one of your .gitignore files:', 'Nothing to push — local HEAD matches origin/main'. Prior badge review T187 (reviews/2026-12-14-badge-only-T187-parquet-ingest.md, run 49337808154) found SILENT_FAILURE: 15,000 bars written to gitignored data/parquet/ and discarded every cycle; issue #2313 was resolved by retiring the workflow. Whole-log scan: 366 lines, no '##[error]' lines. Retired file, not a defect - kept as history with workflow_state not_in_api.",
+ "workflow_state": "not_in_api"
 }
