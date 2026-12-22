@@ -19,6 +19,10 @@ A path-filtered history does not show this: the merge has no change to those pat
 either parent. Do not name the lost side as "first parent" - name it by commit
 (`07cf2cd69ba` is the stale side; `bca43f80fb7` holds the fixes).
 
+Turf check on gha-log-archive.yml: of its two changes in this window, the runner move (#2530)
+is on main and the retry budget (#2540) is not. All 27 PRs merged in the window are checked
+(7740): 20 hold, 7 set back.
+
 ## Options (as measured so far)
 1. **Bring the other line level with main (recommended).** 43384 measured (not re-measured
    by omp): 457 workflow files differ, main has 65,893 lines the other line lacks, the other
