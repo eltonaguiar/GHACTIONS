@@ -77,3 +77,16 @@
 **Note on reproducibility:** This recompute is on the current snapshot. Round 45 recorded primary OOS SR 0.6416 / DSR 0.993; the differences here (OOS 0.5413, DSR 0.3975) come from the updated data file plus the pooled 10-trial family variance instead of a single-config estimate. The conclusion (NOT_PROVEN) is unchanged and agrees across both.
 
 **Artifacts:** round46_dsr_recompute.py, round46_dsr_recompute_results.json, round46_bootstrap_add.py, round46_bootstrap_results.json under C:/Users/zerou/AppData/Local/hermes/cache/scratch/.
+
+## Round 48 (2026-12-22 05:12 EST) - Snapshot Sensitivity
+
+**What was tested:** funding_tilt (30,2) forward clock OOS Sharpe stability across two on-disk daily_ohlcv snapshots A (daily_ohlcv_iter31_prev.json) and B (daily_ohlcv.json), per pre-registration PREREG_iter48_snapshot_sensitivity.md. Pass rule: |OOS_sharpe(A) - OOS_sharpe(B)| ≤ 0.10 → ROBUST else NOT_ROBUST.
+
+**The numbers:** 
+- OOS annual SR A: 0.9050 (n=282, range 2024-03-26 to 2026-12-19)
+- OOS annual SR B: 1.2775 (n=282, range 2024-03-25 to 2026-12-19)
+- abs_OOS_gap: 0.3726 > threshold 0.10
+
+**Verdict:** NOT_ROBUST → forward-clock OOS marks are snapshot-uncertain. No promotion/unfreeze. Paper only, zero capital, no trade recommendation.
+
+**Next:** Snapshot sensitivity results committed at 67a6f46d; log entry appended this run.
