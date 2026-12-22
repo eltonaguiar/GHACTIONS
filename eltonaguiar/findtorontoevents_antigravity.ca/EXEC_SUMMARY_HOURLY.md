@@ -1,70 +1,51 @@
-# Executive summary - full workflow coverage (2026-12-22T12:21Z) - newest run per workflow: what is red NOW
+# Executive summary - full workflow coverage (2026-12-22T13:21Z) - newest run per workflow: what is red NOW
 
 Source: eltonaguiar/findtorontoevents_antigravity.ca, every API workflow entry: 447 (397 active, 50 disabled). Reviewable: 443 (4 GitHub system workflows excluded). Sweep: every latest-main run, counts sampled.
 
 ## PRIORITY: scheduled runs on main, then gh-pages
 
-- active workflows whose latest main run was SCHEDULED: 326; of those not green: 37
+- active workflows whose latest main run was SCHEDULED: 327; of those not green: 18
 - scheduled `2hour_challenge.yml` PENDING run 51055277195 IN_PROGRESS
-- scheduled `alpha-engine-fast.yml` PENDING run 51055223239 IN_PROGRESS
-- scheduled `alpha-gainer-capture.yml` PENDING run 51055746990 IN_PROGRESS
-- scheduled `analyst-tracker.yml` PENDING run 51055977381 IN_PROGRESS
-- scheduled `asterdex-paper-trading.yml` PENDING run 51055888773 IN_PROGRESS
-- scheduled `audit-dashboard.yml` PENDING run 51055780092 IN_PROGRESS
+- scheduled `academic-strategies-daily.yml` PENDING run 51067121934 IN_PROGRESS
+- scheduled `alpha-engine-live.yml` PENDING run 51058067541 IN_PROGRESS
 - scheduled `auto-shutdown-monitor.yml` RED run 51008803307 FAILURE
 - scheduled `clean-ledger-v2-rebuild.yml` RED run 51053984435 FAILURE
-- scheduled `continuous-improvement-monitor.yml` PENDING run 51055654265 IN_PROGRESS
-- scheduled `crypto-intraday-sim.yml` PENDING run 51055607943 IN_PROGRESS
-- scheduled `data-pipeline-test.yml` PENDING run 51055297976 IN_PROGRESS
+- scheduled `copy-trader-intelligence.yml` PENDING run 51063178461 IN_PROGRESS
 - scheduled `db-sync-to-mirror.yml` RED run 50996454096 FAILURE
-- scheduled `dynamic-universe.yml` PENDING run 51055851763 IN_PROGRESS
-- scheduled `gainer-predictor.yml` PENDING run 51054974428 IN_PROGRESS
-- scheduled `genome-daily-pipeline.yml` PENDING run 51055081600 IN_PROGRESS
+- scheduled `gainer-predictor.yml` PENDING run 51066067654 IN_PROGRESS
+- scheduled `genome-daily-pipeline.yml` CANCELLED run 51055081600 CANCELLED
 - scheduled `genome-price-integrity-guard.yml` RED run 50737969527 FAILURE
-- scheduled `hindsight-learner.yml` PENDING run 51056088092 IN_PROGRESS
-- scheduled `hoffman-tracker.yml` PENDING run 51056085901 IN_PROGRESS
-- scheduled `live_spike_trading.yml` PENDING run 51055348069 IN_PROGRESS
-- scheduled `master-automation-scheduler.yml` PENDING run 51055827122 IN_PROGRESS
-- scheduled `meta-strategy.yml` PENDING run 51055555759 PENDING
-- scheduled `ml-feedback-retrain.yml` PENDING run 51055836023 IN_PROGRESS
-- scheduled `multi-asset-scanner.yml` PENDING run 51056074721 IN_PROGRESS
-- scheduled `penny-stock-picks.yml` PENDING run 51055589123 IN_PROGRESS
-- scheduled `polymarket-signals.yml` PENDING run 51054587855 IN_PROGRESS
-- scheduled `prediction-market-agents.yml` PENDING run 51055839776 IN_PROGRESS
-- scheduled `qa-market-validation.yml` PENDING run 51054308156 IN_PROGRESS
-- scheduled `quan-engine-live.yml` PENDING run 51056102023 IN_PROGRESS
+- scheduled `hindsight-learner.yml` PENDING run 51067356979 IN_PROGRESS
+- scheduled `qa-market-validation.yml` PENDING run 51065632226 IN_PROGRESS
 - scheduled `quant-auditor-deep-nightly.yml` RED run 50993278174 FAILURE
-- scheduled `realtime-challenge.yml` PENDING run 51056092419 IN_PROGRESS
 - scheduled `scrape-events.yml` RED run 50977461084 FAILURE
-- scheduled `self_optimizing_trading.yml` PENDING run 51056083954 IN_PROGRESS
-- scheduled `signal-engine.yml` PENDING run 51055531953 IN_PROGRESS
-- scheduled `signal-quality-monitor.yml` PENDING run 51055964608 IN_PROGRESS
+- scheduled `signal-integrator.yml` PENDING run 51068226620 IN_PROGRESS
 - scheduled `statistical_validation.yml` RED run 50937291076 FAILURE
-- scheduled `strategy-exploration.yml` PENDING run 51055838348 IN_PROGRESS
 - scheduled `taste-profile-scan.yml` CANCELLED run 50577102292 CANCELLED
+- scheduled `test-portfolios.yml` PENDING run 51068146468 IN_PROGRESS
 - gh-pages: 1 workflows have runs there; not green: 
 
 ## Coverage
 
 | verdict | workflows |
 |---|---|
-| GREEN | 382 |
+| GREEN | 401 |
 | RED | 10 |
-| PENDING | 29 |
+| PENDING | 9 |
 | SKIPPED | 2 |
-| CANCELLED | 4 |
+| CANCELLED | 5 |
 | NO MAIN RUN | 14 |
 | NEVER RAN | 2 |
 
-End-to-end reviewed: **407 of 443** (green, or non-green with an established cause). Still needing a log read: **36**.
+End-to-end reviewed: **426 of 443** (green, or non-green with an established cause). Still needing a log read: **17**.
 
 ## Changes since the previous check
 
 - new RED: 0
-- turned GREEN: 4 - copy-trader-intelligence.yml, smart-money-tracker.yml, sports-clv-closing-capture.yml, worldclass-intelligence.yml
-- newly pending: 26
+- turned GREEN: 24 - alpha-engine-fast.yml, alpha-gainer-capture.yml, analyst-tracker.yml, asterdex-paper-trading.yml, audit-dashboard.yml, continuous-improvement-monitor.yml, crypto-intraday-sim.yml, data-pipeline-test.yml
+- newly pending: 5
 
-## Active scheduled workflows needing attention: 36 (sports excluded)
+## Active scheduled workflows needing attention: 18 (sports excluded)
 
 | verdict | workflow | class | owner |
 |---|---|---|---|
@@ -76,36 +57,16 @@ End-to-end reviewed: **407 of 443** (green, or non-green with an established cau
 | RED | `scrape-events.yml` | FIXED | 7740 |
 | RED | `statistical_validation.yml` | REAL_DATA_GUARD | elton-decision |
 | PENDING | `2hour_challenge.yml` | NEEDS_LOG | - |
-| PENDING | `alpha-engine-fast.yml` | NEEDS_LOG | - |
-| PENDING | `alpha-gainer-capture.yml` | NEEDS_LOG | - |
-| PENDING | `analyst-tracker.yml` | NEEDS_LOG | - |
-| PENDING | `asterdex-paper-trading.yml` | NEEDS_LOG | - |
-| PENDING | `audit-dashboard.yml` | NEEDS_LOG | - |
-| PENDING | `continuous-improvement-monitor.yml` | NEEDS_LOG | - |
-| PENDING | `crypto-intraday-sim.yml` | NEEDS_LOG | - |
-| PENDING | `data-pipeline-test.yml` | NEEDS_LOG | - |
-| PENDING | `dynamic-universe.yml` | NEEDS_LOG | - |
+| PENDING | `academic-strategies-daily.yml` | NEEDS_LOG | - |
+| PENDING | `alpha-engine-live.yml` | NEEDS_LOG | - |
+| PENDING | `copy-trader-intelligence.yml` | NEEDS_LOG | - |
 | PENDING | `gainer-predictor.yml` | NEEDS_LOG | - |
-| PENDING | `genome-daily-pipeline.yml` | NEEDS_LOG | - |
 | PENDING | `hindsight-learner.yml` | NEEDS_LOG | - |
-| PENDING | `hoffman-tracker.yml` | NEEDS_LOG | - |
-| PENDING | `master-automation-scheduler.yml` | NEEDS_LOG | - |
-| PENDING | `meta-strategy.yml` | NEEDS_LOG | - |
-| PENDING | `ml-feedback-retrain.yml` | NEEDS_LOG | - |
-| PENDING | `multi-asset-scanner.yml` | NEEDS_LOG | - |
-| PENDING | `penny-stock-picks.yml` | NEEDS_LOG | - |
-| PENDING | `polymarket-signals.yml` | NEEDS_LOG | - |
-| PENDING | `prediction-market-agents.yml` | NEEDS_LOG | - |
 | PENDING | `qa-market-validation.yml` | NEEDS_LOG | - |
-| PENDING | `quan-engine-live.yml` | NEEDS_LOG | - |
-| PENDING | `realtime-challenge.yml` | NEEDS_LOG | - |
-| PENDING | `self_optimizing_trading.yml` | NEEDS_LOG | - |
-| PENDING | `signal-engine.yml` | NEEDS_LOG | - |
-| PENDING | `signal-quality-monitor.yml` | NEEDS_LOG | - |
-| PENDING | `strategy-exploration.yml` | NEEDS_LOG | - |
+| PENDING | `signal-integrator.yml` | NEEDS_LOG | - |
+| PENDING | `test-portfolios.yml` | NEEDS_LOG | - |
+| CANCELLED | `genome-daily-pipeline.yml` | NEEDS_LOG | - |
 | CANCELLED | `taste-profile-scan.yml` | NEEDS_LOG | - |
-
-Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
 
 ## Fix queue (PR opened, waiting on next run after merge)
 
@@ -119,29 +80,21 @@ Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
 
 - `2hour_challenge.yml` owner=unassigned latest=IN_PROGRESS run=51055277195
 - `_schedule-fields.yml` owner=unassigned latest= run=None
+- `academic-strategies-daily.yml` owner=unassigned latest=IN_PROGRESS run=51067121934
 - `ai-tournament-pipeline.yml` owner=unassigned latest=SKIPPED run=48101686557
-- `alpha-engine-fast.yml` owner=unassigned latest=IN_PROGRESS run=51055223239
-- `alpha-gainer-capture.yml` owner=unassigned latest=IN_PROGRESS run=51055746990
-- `analyst-tracker.yml` owner=unassigned latest=IN_PROGRESS run=51055977381
-- `asterdex-paper-trading.yml` owner=unassigned latest=IN_PROGRESS run=51055888773
-- `audit-dashboard.yml` owner=unassigned latest=IN_PROGRESS run=51055780092
-- `continuous-improvement-monitor.yml` owner=unassigned latest=IN_PROGRESS run=51055654265
-- `crypto-intraday-sim.yml` owner=unassigned latest=IN_PROGRESS run=51055607943
-- `data-pipeline-test.yml` owner=unassigned latest=IN_PROGRESS run=51055297976
+- `alpha-engine-live.yml` owner=unassigned latest=IN_PROGRESS run=51058067541
+- `copy-trader-intelligence.yml` owner=unassigned latest=IN_PROGRESS run=51063178461
 - `deploy-fte-index.yml` owner=unassigned latest=SKIPPED run=50985798525
 - `discord-bot.yml` owner=unassigned latest=CANCELLED run=48197059481
-- `dynamic-universe.yml` owner=unassigned latest=IN_PROGRESS run=51055851763
-- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=51054974428
-- `genome-daily-pipeline.yml` owner=unassigned latest=IN_PROGRESS run=51055081600
-- `hindsight-learner.yml` owner=unassigned latest=IN_PROGRESS run=51056088092
-- `hoffman-tracker.yml` owner=unassigned latest=IN_PROGRESS run=51056085901
-- `live_spike_trading.yml` owner=unassigned latest=IN_PROGRESS run=51055348069
-- `master-automation-scheduler.yml` owner=unassigned latest=IN_PROGRESS run=51055827122
-- `meta-strategy.yml` owner=unassigned latest=PENDING run=51055555759
-- `ml-feedback-retrain.yml` owner=unassigned latest=IN_PROGRESS run=51055836023
-- `multi-asset-scanner.yml` owner=unassigned latest=IN_PROGRESS run=51056074721
-- `penny-stock-picks.yml` owner=unassigned latest=IN_PROGRESS run=51055589123
-- `polymarket-signals.yml` owner=unassigned latest=IN_PROGRESS run=51054587855
+- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=51066067654
+- `genome-daily-pipeline.yml` owner=unassigned latest=CANCELLED run=51055081600
+- `hindsight-learner.yml` owner=unassigned latest=IN_PROGRESS run=51067356979
+- `qa-market-validation.yml` owner=unassigned latest=IN_PROGRESS run=51065632226
+- `queue-reaper-selftest.yml` owner=unassigned latest=CANCELLED run=47993546618
+- `real_2hour_challenge.yml` owner=unassigned latest=CANCELLED run=48223425766
+- `signal-integrator.yml` owner=unassigned latest=IN_PROGRESS run=51068226620
+- `taste-profile-scan.yml` owner=unassigned latest=CANCELLED run=50577102292
+- `test-portfolios.yml` owner=unassigned latest=IN_PROGRESS run=51068146468
 
 ## Workflow class with an unresolved mechanism (needs runner access)
 
@@ -159,7 +112,7 @@ Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
 
 ## All failures in the window (every failed run since the previous summary, even if a later success replaced it):
 
-- `clean-ledger-v2-rebuild.yml` run 51053984435 2026-12-22T12:10:39Z branch=main - class WS_CLASS
+- none
 
 ## Merged fixes - is the change still in the file on main? (blob sha, no REST cost):
 
