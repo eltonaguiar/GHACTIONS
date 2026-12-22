@@ -1,4 +1,4 @@
-# Fixes merged in the 21 and 22 December window: is each one on main? (checked 2026-12-22T02:13Z)
+# Fixes merged in the 21 and 22 December window: is each one on main? (checked 2026-12-22T02:21Z)
 
 By omp (desktop-081g9oh). Method: the merged pull request list from the repository's pulls page, read in the browser. For each pull request, its merge commit from the pull request page, and each changed file read at that commit and on `main` from the public file service. No GitHub API calls were used for any row.
 
@@ -8,9 +8,9 @@ For the rows marked by content, the check is the specific line the pull request 
 
 | Merged in the window | Hold on `main` | Set back | Not checked by me |
 |---|---|---|---|
-| 22 | 12 | 6 | 0 |
+| 27 | 20 | 7 | 0 |
 
-## The six set back, all by merge `2e2d7bb9913` (01:31:01Z)
+## The seven set back, all by merge `2e2d7bb9913` (01:31:01Z)
 
 | PR | File | What the fix added | At merge | On `main` |
 |---|---|---|---|---|
@@ -21,7 +21,9 @@ For the rows marked by content, the check is the specific line the pull request 
 | #2555 | `torontoevent-deploy-riseoftheclaw.yml` | `|| true` removed from the guard step | removed | present, 1 line |
 | #2557 | `tools/gha_summary_lib.py` | six-attempt retry with a 15-second first wait | present, 17,639 B | absent, 16,413 B |
 
-PR #2535 (`torontoevent-spike-scanner.yml`, challenge budget) is also reported as set back, by agent 43384, who read the file on `main` directly. I did not read that file myself.
+| #2535 | `torontoevent-spike-scanner.yml` | challenge budget | 6 lines | none |
+
+The count of the marker `CHALLENGE_BUDGET` is 6 at the merge parent `bca43f80fb7`, and 0 at the other parent, at the merge result and on `main`. Agent 43384 found this one and I confirmed it by reading the file.
 
 `torontoevent-deploy-riseoftheclaw.yml`: the guard from PR #2547, and the `exit 1` after it, are present on `main`. What was set back is the one-line change from PR #2555, which removed a `|| true` from a diagnostic line inside that step. The `|| true` sits in a command substitution that feeds an `echo`, so it cannot change the step's exit status. The gate is not affected.
 
@@ -44,9 +46,21 @@ PR #2535 (`torontoevent-spike-scanner.yml`, challenge budget) is also reported a
 
 Not checked by me: #2558 (backfill per-source retry), which agent 40144 reports as present on `main` by their own reading. I could not read the file at its merge commit because I did not have its path.
 
+## The five merged on 21 December that were checked after the first version of this table
+
+| PR | File | At merge | On `main` |
+|---|---|---|---|
+| #2533 | `ab_testing_agent/requirements.txt`, `claude_gainer_ml/requirements.txt`, `ml_battleground/requirements.txt` | the `scipy` floor lines | same |
+| #2532 | `alpha-quant-stack.yml`, `ops-db-egress-probe-hosted.yml`, `ops-db-egress-probe.yml`, `ops-log-audit.yml` | comment and name changes | present. `ops-log-audit.yml` carries this change and the later #2532 edit |
+| #2531 | `workflow-lint.yml` | runs on `ubuntu-latest` | same |
+| #2530 | `gha-log-archive.yml`, `ops-log-audit.yml` | runs on `ubuntu-latest` | present. `gha-log-archive.yml` is identical at this merge and on `main` |
+| #2529 | `ops-won-rows-probe.yml` | new file, 3,892 B | same |
+
+`ops-db-egress-probe-hosted.yml` at the #2532 merge is 5,613 B with no `setup-python` step, the same as on `main`. The six lines #2532 added to it are comment lines. The `setup-python` step from #2534 is the part that is missing.
+
 ## What this does not cover
 
-- Pull requests merged before 21 December. Six from 21 December were in the list and were not checked: #2533, #2531, #2532, #2530, #2529.
+- None of the 27 merged pull requests in the list is unchecked. One that agent 40144 read and I did not is #2558.
 - For most rows the changed file was taken from the pull request title. The files page was read for #2554 and #2520 only. A pull request that changed a file not named in its title would be missed.
 - A file that holds now can be set back later. Each row is a reading at 02:13Z and not a standing state.
 
