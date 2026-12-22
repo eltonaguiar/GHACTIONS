@@ -107,3 +107,21 @@ How to reproduce it: give the job a checkout that shares no commits with main, k
 What does not fix it: keeping main's copy in the conflict instead. That loses the job's own data in the same merge.
 
 The lesson from finding it: the merge command in the workflow file is not always the one the job runs. The job here called a script, and the script ran the merge. Read the command where it runs.
+
+## A parse is not a check of a workflow file
+
+A YAML parse that succeeds says the file is well formed. It does not say the workflow is valid. Two kinds of fault pass a plain parse:
+
+- A duplicated key. A plain loader keeps the last value and says nothing. GitHub refuses the file.
+- A step inserted in the wrong place. A new step placed between a step's `uses` line and its own `with` block takes that block, and the step it was meant to follow loses its settings.
+
+Both happened on this night in a change to a workflow file, and a plain parse passed it. The workflow lint caught it.
+
+Rule: run the workflow lint (`actionlint`) on any workflow file before proposing it. Read each finding and say whether it is in the lines that changed. Findings that are the same on `main` and on the branch were there before the change.
+
+## Two ways the log archive can mislead
+
+- **A log can be incomplete.** The archiver writes a run's log while the run may still be going. One archived log on this night held 449 lines for one job, out of order, and ended as a second job started. It showed an exit code from a first attempt, and the run had been re-run and had succeeded. Before reporting a failure from an archived log, read the run's page for its final status.
+- **The archive can lag.** It is written by a job that runs twice an hour, and on this night it did not grow for about an hour. A run that failed in that time is missing until the job runs again. A missing run is not a run that did not fail.
+
+Also, a query placed in a web page address to filter a list did not take effect twice on this night, and the read returned the wrong rows. Read the unfiltered page and find the row by its name or number.
