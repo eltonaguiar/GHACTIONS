@@ -27,6 +27,14 @@ name the side by its commit.
 
 Not measured: whether the other line holds data files that main lacks.
 
+## Q7 rule weakness (one line, from 43384's verified full-tree scan)
+
+`gha-quality-framework` reports Q7=1 on real main for torontoevent-deploy-riseoftheclaw:
+the `Assert required files` step is gate-shaped, exits 1, and has a `|| true` inside a
+diagnostic echo. The P0 rule cannot tell `|| true` feeding an echo from `|| true`
+swallowing a check - a real limitation, not urgent. No marker for that file: it lost
+nothing from a PR.
+
 ## The durable check (now in the hourly summary)
 For every file listed as fixed, the summary records its blob sha on main and flags a change
 since the last summary. "PR merged" is not evidence the change is on main on this repo.
