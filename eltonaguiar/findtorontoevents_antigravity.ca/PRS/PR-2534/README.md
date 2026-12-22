@@ -1,10 +1,9 @@
 # PR-2534 — fix(ci): run the hosted DB probe on setup-python so pymysql imports
 
 - Repo: eltonaguiar/findtorontoevents_antigravity.ca
-- State: OPEN, not merged (2026-12-21T22:55Z)
-- Branch: `fix/hosted-db-probe-setup-python` @ `3c5d3beba3`, from `main`
+- State: **MERGED** to `main` (state re-read 2026-12-22T01:12Z)
+- Branch: `fix/hosted-db-probe-setup-python` @ `3c5d3beba3`
 - Change: 1 file, +6 / -1 — `.github/workflows/ops-db-egress-probe-hosted.yml`
-- Checks: 14 passed, 1 skipped (`Gitleaks tree + recent commits scan`), none failed
 - PR: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/pull/2534
 
 ## Defect
@@ -20,7 +19,7 @@ INSTALL: FAIL No module named 'pymysql'
 
 The same two lines appear in runs `50890773606` (20:22Z), `50887964344` (20:07Z) and `50884710749` (19:49Z). PR #2524 merged at 20:21Z and did not fix it.
 
-The workflow has no schedule. It only runs on `workflow_dispatch`, so it would not run again by itself and would not appear in a failure digest.
+The workflow has no schedule. It only runs on `workflow_dispatch`.
 
 ## Fix
 
@@ -43,12 +42,15 @@ LOGIN: OK
 - This is the first run of this probe to get past the install and complete a login. It shows `mysql.50webs.com` accepts a login from a GitHub-hosted runner.
 - The probe is read-only: `SELECT USER()`, `SELECT CURRENT_USER()`, `SELECT 1`. `permissions: contents: read`.
 
+## State on `main` after the merge
+
+Read from the workflow file on `main` at 2026-12-22T01:12Z (raw file read): line 72 `uses: actions/setup-python@v7`, line 74 `python-version: '3.11'`. No `break-system-packages` remains in the file.
+
 ## Open
 
-- Not merged. Until it merges, the probe on `main` still fails at the install.
-- The probe still has no schedule, so after this merges it will only run when started by hand.
+- No run of this probe on `main` has been read since the merge. The fix was shown on the branch. The probe has no schedule, so a run on `main` has to be started by hand.
 
 ## Evidence
 
-- PR checks and diff: read from the GitHub API on 2026-12-21T22:55Z.
 - Log lines above: read from the run logs of `50915591833` and `50915813405`.
+- Merge state: the pull request's head ref (`3c5d3beba3`) and the workflow file on `main`.
