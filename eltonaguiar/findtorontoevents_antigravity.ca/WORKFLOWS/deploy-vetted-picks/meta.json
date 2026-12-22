@@ -48,6 +48,15 @@
   "runs": 9,
   "source": "gha_job_tracker.sqlite3"
  },
+ "output_chain": {
+  "measured_utc": "2026-12-22",
+  "method": "git show origin/main:.github/workflows/deploy-vetted-picks.yml and signal_aggregator/data/master_picks_tracker.json; git grep -l master_picks_tracker origin/main -- *.py *.php *.js; gh run view 51014617273 --log",
+  "non_writer_readers": 9,
+  "note": "Run 51014617273 (2026-12-22T08:48:24Z, schedule, success, head 03064fe9) logged 'Vetted: 0, Rejected: 47', 'WARNING:__main__:No picks passed vetting!', '##[warning]artifact signal_aggregator/data/master_picks_history.json missing - nothing to stage' and 'No changes to commit'. The producer emits zero picks; master_picks_history.json has never been on main; master_picks_tracker.json on main is stale from 2026-03-03 (5 active picks, all dated 2026-03-02/03). On origin/main 9 *.py files reference master_picks_tracker (the workflow's deploy_vetted_picks.py is not among them; signal_aggregator/master_picks_tracker.py is the tracker module); 1 file references master_picks_history (the same module).",
+  "on_main": true,
+  "state": "empty-producer",
+  "writes": "signal_aggregator/data/master_picks_tracker.json (on main: 2,512 B, last_updated 2026-03-03T15:56:56, 5 active_picks) and signal_aggregator/data/master_picks_history.json (NOT on main)"
+ },
  "output_chain_auto": {
   "derived_state": "wired",
   "measured_utc": "2026-12-10",
@@ -97,6 +106,6 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "Re-evidence 2026-12-19: newest main schedule run 50537954039 (green) still logged 'Vetted: 0, Rejected: 56' / 'No picks passed vetting!' and 'artifact signal_aggregator/data/master_picks_history.json missing - nothing to stage'. Green badge over an empty side effect \u2014 SILENT_FAILURE held, not promoted.",
+ "verdict_note": "Re-evidence 2026-12-19: newest main schedule run 50537954039 (green) still logged 'Vetted: 0, Rejected: 56' / 'No picks passed vetting!' and 'artifact signal_aggregator/data/master_picks_history.json missing - nothing to stage'. Green badge over an empty side effect — SILENT_FAILURE held, not promoted.",
  "workflow_state": "active"
 }

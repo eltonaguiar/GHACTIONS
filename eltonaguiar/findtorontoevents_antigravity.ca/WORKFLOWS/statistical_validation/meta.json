@@ -24,22 +24,56 @@
    "run_id": 47956285791
   },
   "workflow_yml": {
-   "sha256": "76eaec1da67bc3df254f3cb6f191a665e3a002ea5730f6f11562dae7d5721ff3",
    "bytes": 4299,
-   "git_blob_sha": "fe0d1800117aa42beb63736aef43c09510ad11f2",
    "captured_at": "2026-12-09T16:06:12Z",
+   "git_blob_sha": "fe0d1800117aa42beb63736aef43c09510ad11f2",
+   "sha256": "76eaec1da67bc3df254f3cb6f191a665e3a002ea5730f6f11562dae7d5721ff3",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "statistical_validation.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 49686038303,
-  "conclusion": "failure",
   "at": "2026-12-16T00:43:12Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "failure",
+  "id": 49686038303
+ },
+ "metrics_measured": {
+  "avg_minutes": 2.57,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 3,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "measured_utc": "2026-12-22",
+  "method": "git show origin/main:.github/workflows/statistical_validation.yml; git cat-file -e origin/main:<path> for each output; git grep -l origin/main -- *.py *.php *.js; gh run view 50937291076 --log",
+  "non_writer_readers": 0,
+  "note": "Run 50937291076 (2026-12-22T00:40:26Z, schedule, failure, head e21933e6) ran 'python statistical_validator.py --input alpha_engine/data/closed_picks.json --min-signals 1000 --report STATISTICAL_VALIDATION_REPORT.md --out alpha_engine/data/statistical_validation_result.json 2>&1 | tee statistical_validation.log' and logged 'Loaded 2244 closed trades with pnl_pct from alpha_engine/data/closed_picks.json', 'Sharpe ratio: -4.244', 'Monte Carlo percentile: 52.2%', 'Bootstrap 95% CI: [-4.700, -3.794]', 'PSR (prob SR > 0): 0.000', 'Validated: False', 'statistical_validator: wrote STATISTICAL_VALIDATION_REPORT.md and alpha_engine/data/statistical_validation_result.json', then '##[error]returns failed statistical validation (1/4 checks)' and exit 1. This is a genuine negative result (the validator correctly fails). Because the validation step fails, the later commit step does not run (no if: always()), so the files never reach main: statistical_validation.log and alpha_engine/data/statistical_validation_result.json are absent on origin/main and STATISTICAL_VALIDATION_REPORT.md is the placeholder from the 2026-05-23 stripped reset. 0 non-writer code files reference the outputs (statistical_validator.py is the writer).",
+  "on_main": false,
+  "state": "uncommitted",
+  "writes": "statistical_validation.log (NOT on main), STATISTICAL_VALIDATION_REPORT.md (on main 1,376 B, last changed 2026-05-23 stripped reset), alpha_engine/data/statistical_validation_result.json (NOT on main)"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "writes": []
  },
  "path": ".github/workflows/statistical_validation.yml",
+ "priority": {
+  "avg_minutes": 2.8,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+  "runs": 8,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
  "reviewed_at": "2026-12-16",
  "runtime_verified": true,
@@ -52,30 +86,5 @@
  ],
  "verdict": "RED",
  "verdict_note": "RED — genuine negative result: first real-data run after #2326 loaded 2252 closed trades, Sharpe -2.714, PSR 0.000, 1/4 checks; validator correctly fails. Residual: Commit results step skipped on failure. T229 review.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.57,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 8,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.8,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "workflow_state": "active"
 }

@@ -24,22 +24,56 @@
    "run_id": 47980896338
   },
   "workflow_yml": {
-   "sha256": "dd5bbc4aa402ed0aea66d367e6fd6691b25402e76e92c3eef585b9a1ba638649",
    "bytes": 1006,
-   "git_blob_sha": "25fc04731843ce7ad3ded12e9f1da0d814e989d2",
    "captured_at": "2026-12-10T17:36:40Z",
+   "git_blob_sha": "25fc04731843ce7ad3ded12e9f1da0d814e989d2",
+   "sha256": "dd5bbc4aa402ed0aea66d367e6fd6691b25402e76e92c3eef585b9a1ba638649",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "schema-drift-audit.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 50439114788,
-  "conclusion": "failure",
   "at": "2026-12-19T03:42:24Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "failure",
+  "id": 50439114788
+ },
+ "metrics_measured": {
+  "avg_minutes": 0.61,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 3,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "measured_utc": "2026-12-22",
+  "method": "git show origin/main:.github/workflows/schema-drift-audit.yml and origin/main:tools/data/schema_baseline.json; gh run view 50965487875 --log",
+  "non_writer_readers": 0,
+  "note": "Run 50965487875 (2026-12-22T03:42:35Z, schedule, success, head 5f61b913) logged envelope DB_HOST mysql.50webs.com, DB_USER ejaguiar1_stocks and 'No schema drift detected.' The 2026-12-19 RED (run 50439114788, 'ERROR: Baseline is empty (tools/data/schema_baseline.json) — nothing was compared.') is stale: the baseline now holds tables (973,997 B on main, last changed by 7eb7d4a933 'chore(schema): regenerate schema baseline [skip ci]' at 2026-12-22T00:24:09Z). The workflow has permissions: contents: read and no git add — its only output is the log/exit status; baseline readers are tools/db_schema_snapshot.py and tests/test_schema_snapshot.py.",
+  "on_main": false,
+  "state": "none",
+  "writes": "(none) read-only check: python tools/db_schema_snapshot.py --check compares the live DB against tools/data/schema_baseline.json (973,997 B on main, regenerated 2026-12-22T00:24:09Z in commit 7eb7d4a933); the output is the run log and exit code only"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "writes": []
  },
  "path": ".github/workflows/schema-drift-audit.yml",
+ "priority": {
+  "avg_minutes": 1.0,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+  "runs": 8,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
  "reviewed_at": "2026-12-19",
  "runtime_verified": true,
@@ -52,30 +86,5 @@
  ],
  "verdict": "RED",
  "verdict_note": "RED — re-verified 2026-12-19 run 50439114788: 'ERROR: Baseline is empty (tools/data/schema_baseline.json) — nothing was compared.' DB_HOST/DB_USER empty in log env. Nightly failure streak 2026-12-15 (49457756381) through 2026-12-19. Fix: populate baseline via --snapshot with reachable DB. Ref #2317.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.61,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 8,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "workflow_state": "active"
 }

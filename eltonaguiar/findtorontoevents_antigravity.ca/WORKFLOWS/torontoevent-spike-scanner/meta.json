@@ -24,22 +24,56 @@
    "run_id": 48166664769
   },
   "workflow_yml": {
-   "sha256": "5f2a1b31448fbffa5d0bfe0d2781a574ca5c1b6fe07c616083b4c98cf0add75c",
    "bytes": 1490,
-   "git_blob_sha": "c5388b65d4d2ae164c960a1871e430ad1c83242e",
    "captured_at": "2026-12-10T17:36:40Z",
+   "git_blob_sha": "c5388b65d4d2ae164c960a1871e430ad1c83242e",
+   "sha256": "5f2a1b31448fbffa5d0bfe0d2781a574ca5c1b6fe07c616083b4c98cf0add75c",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "torontoevent-spike-scanner.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 49715576235,
-  "conclusion": "failure",
   "at": "2026-12-16T04:07:04Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "failure",
+  "id": 49715576235
+ },
+ "metrics_measured": {
+  "avg_minutes": 0.72,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 30,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "measured_utc": "2026-12-22",
+  "method": "git show origin/main:.github/workflows/torontoevent-spike-scanner.yml and origin/main:live-monitor/api/spike_scanner.php; git grep -l ss_spikes origin/main -- *.py *.php *.js; gh run view 51011876120 --log",
+  "non_writer_readers": 0,
+  "note": "Run 51011876120 (2026-12-22T08:33:46Z, schedule, success, head 2be7b92f) logged the status endpoints: spike_scanner status {\"ok\":true,\"engine\":\"Multi-Asset Spike Scanner\",\"version\":\"CURSORCODE_Feb152026\",\"active_spikes\":651,\"total_scans\":651,\"baselines\":1031,\"last_scan\":\"2026-12-22 08:52:31\",...} and pair_fingerprint status {\"ok\":true,\"engine\":\"Pair Fingerprint Engine\",...,\"fingerprints\":37,\"active_alerts\":0,\"last_build\":\"2026-12-22 08:52:45\",...}. The 2026-12-16 RED (run 49715576235, HTTP 500 empty body from spike_scanner.php?action=scan) is stale: the endpoint now answers ok:true and the workflow on main now validates the response, retries a bot-challenge page within a 900 s budget and exits 1 when '\"ok\":true' is absent. The workflow writes no repo file; output lives in server-side MySQL (ss_spikes, ss_baselines) and is read through the live-monitor API (action=active/history/performance). 3 code files in the repo reference ss_spikes (live-monitor/api/spike_scanner.php, tools/scrap_sports_tables.py, tools/setup_torontoevent_databases.py).",
+  "on_main": false,
+  "state": "none",
+  "writes": "(none in repo) POSTs https://torontoevent.net/live-monitor/api/spike_scanner.php?action=scan and pair_fingerprint.php?action=build (key secret LIVE_MONITOR_KEY); the server-side PHP writes MySQL tables ss_spikes and ss_baselines and pair-fingerprint tables; no git add, permissions: contents: read"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 24,
+  "writes": []
  },
  "path": ".github/workflows/torontoevent-spike-scanner.yml",
+ "priority": {
+  "avg_minutes": 1.1,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q2",
+  "reason": "failure 0.0% < 10.0% but runs 379 >= 192 (p75 of source)",
+  "runs": 379,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q2",
  "reviewed_at": "2026-12-16",
  "runtime_verified": true,
@@ -52,30 +86,5 @@
  ],
  "verdict": "RED",
  "verdict_note": "RED — spike_scanner.php?action=scan returns HTTP 500 with empty body (confirmed live probe 2026-12-16 04:1xZ: root=200 ok, action=scan&key=500 empty). 24+ consecutive failures since 2026-12-15T17:06:28Z (run 49598027933). Last success 49592041951 2026-12-15T16:39:23Z. Ref #2324.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 30,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.72,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 379 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 379,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.1,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 24,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "workflow_state": "active"
 }

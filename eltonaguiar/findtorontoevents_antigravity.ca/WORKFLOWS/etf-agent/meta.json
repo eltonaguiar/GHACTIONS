@@ -47,6 +47,15 @@
   "runs": 4,
   "source": "gha_job_tracker.sqlite3"
  },
+ "output_chain": {
+  "measured_utc": "2026-12-22",
+  "method": "git show origin/main:.github/workflows/etf-agent.yml and origin/main:non_crypto_agent/data/etf_picks.json; git grep -l etf_picks.json origin/main -- *.py *.php *.js; gh run view 50822053364 --log",
+  "non_writer_readers": 2,
+  "note": "Newest run 50822053364 (2026-12-21T14:26:37Z, schedule, success, head 30c2a47d) logged 'ETF agent: 1 quality picks from 8 raw', 'Symbols tracked : 80', 'Raw picks       : 8', 'Quality picks   : 1', committed '[main b2660eaa3] ETF agent: 2026-12-21 16:02 UTC scan [skip ci]' and 'Pushed successfully on attempt 1'. origin/main now holds non_crypto_agent/data/etf_picks.json (4,227 B) with timestamp 2026-12-21T16:02:10, status OK, total_raw 8, quality 1 (XLE, etf_vix_regime_rotation, confidence 0.8, risk_reward 1.67). The 2026-12-18 RED (run 50315286226, failed at the commit step) is stale. 2 *.py files reference etf_picks.json: audit_trail/dashboard_generator.py and tests/test_orphan_emitter_wire.py.",
+  "on_main": true,
+  "state": "none",
+  "writes": "non_crypto_agent/data/etf_picks.json"
+ },
  "output_chain_auto": {
   "derived_state": "wired",
   "measured_utc": "2026-12-10",
@@ -89,6 +98,6 @@
   "workflow_dispatch"
  ],
  "verdict": "RED",
- "verdict_note": "Re-evidence 2026-12-19: newest main run 50315286226 (2026-12-18T14:26:38Z, cron '22 14 * * 1-5') FAILED at the commit step \u2014 scanner produced picks but 'git add non_crypto_agent/data/etf_picks...' failed, so nothing published. Weekday-only cron means no re-verification is possible before Mon 2026-12-21 14:22Z. RED held.",
+ "verdict_note": "Re-evidence 2026-12-19: newest main run 50315286226 (2026-12-18T14:26:38Z, cron '22 14 * * 1-5') FAILED at the commit step — scanner produced picks but 'git add non_crypto_agent/data/etf_picks...' failed, so nothing published. Weekday-only cron means no re-verification is possible before Mon 2026-12-21 14:22Z. RED held.",
  "workflow_state": "active"
 }
