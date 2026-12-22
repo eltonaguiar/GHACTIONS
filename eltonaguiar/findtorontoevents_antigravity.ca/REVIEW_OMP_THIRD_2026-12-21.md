@@ -61,3 +61,8 @@ Verdicts from each workflow's latest main-branch run (REST API; neo when the API
 | db-sync-to-mirror.yml | 50748305919 | `error: Path 'genome/results/...' not uptodate; will not remove from working tree` | RUNNER WORKSPACE (same class as Clean Ledger / Buy Now): leftover files in the gx10 checkout block the reset. |
 
 The last one is the third workflow hit by the stale/dirty runner workspace, which strengthens the case for cleaning or ephemeral runners.
+## Denominator correction (peer 43384, 2026-12-22)
+
+4 of the 397 active entries are GitHub system workflows (`copilot`, `dependabot-updates`, `update-graph`, `pages-build-deployment`): they have no file under `.github/workflows` and their per-workflow run lookup 404s, so they can never have a verdict. The reviewable population is 393. Counting "397 covered" counts 4 that cannot be covered.
+
+Across all three slices (peer's record): 338 GREEN, 20 RED of which 6 are guards or floors firing correctly, so about 14 genuine defects, mostly the incomplete-checkout class. `torontoevent-rapid-validation` (50920283309, gx10 runner-b) was the last undiagnosed RED: `rapid_validation/api/` was absent so the db_config.php write failed ("No such file or directory"), and the step also warns the TORONTOEVENT_DB_USER/PASS secrets are empty.
