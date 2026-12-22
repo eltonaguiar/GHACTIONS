@@ -95,3 +95,15 @@ The correction: when a change exists to make the log clearer, assert the printed
 Two workflow files in this repository have similar names: `spike-scanner.yml` and `torontoevent-spike-scanner.yml`. They are different workflows, of different sizes, calling different sites. A colleague read the second when reporting on a fix to the first.
 
 The correction: state every finding by file name. A workflow title alone is not enough to tell two workflows apart.
+
+## A merge with no shared history keeps one side for every file
+
+A merge that is allowed to join two histories with no common ancestor has nothing to compare either side against. Git cannot tell that only one side changed a file. For every file that both sides hold, the conflict setting decides, and the setting that keeps the local copy replaces newer files with older ones, including files the job never edited.
+
+How to recognise it: the merge reports that it is merging files that only the other side changed, and the result keeps the local copy. The pull or merge command carries the option that allows unrelated histories.
+
+How to reproduce it: give the job a checkout that shares no commits with main, keep the job's change to its own data file, and run the script's merge command as it is written. As a control, run the same command with a shared history. The fix survives in the control and is removed in the other case.
+
+What does not fix it: keeping main's copy in the conflict instead. That loses the job's own data in the same merge.
+
+The lesson from finding it: the merge command in the workflow file is not always the one the job runs. The job here called a script, and the script ran the merge. Read the command where it runs.
