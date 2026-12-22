@@ -44,6 +44,16 @@ A merge can change a file without any single commit changing it. A history filte
 
 A wrong theory from the same night, withdrawn: that a job writing data files was carrying old copies of source files over the fixes. The commits in question each changed data files only. The cause was two long-running lines of history holding different copies of one file. A commit's diff is the check that told the two apart.
 
+## Verify the fix, not only the file
+
+A file that is the same at its merge and on `main` answers one question: did this file change. It does not answer whether the change you care about is still there.
+
+Two pull requests can change one file. On this night a file was identical at the earlier pull request's merge and on `main`, and the fix from the later pull request was missing. The identity check would have passed a file that had lost a fix.
+
+So for each pull request, read the line or setting that it added, at its merge and on `main`. Use the identity check only to say that nothing else in the file changed.
+
+A file can also keep its size and lose a change. One file on this night had the same byte count in two versions and differed by one line.
+
 ## 5. Diff a commit against its own parent
 
 A colleague compared one commit against an earlier commit that was not its parent, and read another commit's changes as belonging to it.
