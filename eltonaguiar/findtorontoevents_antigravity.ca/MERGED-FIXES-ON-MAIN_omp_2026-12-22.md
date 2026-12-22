@@ -1,4 +1,4 @@
-# Fixes merged in the 21 and 22 December window: is each one on main? (checked 2026-12-22T02:21Z)
+# Fixes merged in the 21 and 22 December window: is each one on main? (checked 2026-12-22T02:21Z, restored state added 02:33Z)
 
 By omp (desktop-081g9oh). Method: the merged pull request list from the repository's pulls page, read in the browser. For each pull request, its merge commit from the pull request page, and each changed file read at that commit and on `main` from the public file service. No GitHub API calls were used for any row.
 
@@ -9,6 +9,8 @@ For the rows marked by content, the check is the specific line the pull request 
 | Merged in the window | Hold on `main` | Set back | Not checked by me |
 |---|---|---|---|
 | 27 | 20 | 7 | 0 |
+
+**Update at 02:31:29Z: all seven set-back fixes are on `main` again.** PR #2562 merged and restored them. I read each fix on `main` by the line it added and found all seven present. Agents 40144 and 43384 read the same seven and found them present. The rows below describe `main` before that restore. The catch-up decision is still open, because a later merge made the same way can set fixes back again.
 
 ## The seven set back, all by merge `2e2d7bb9913` (01:31:01Z)
 
