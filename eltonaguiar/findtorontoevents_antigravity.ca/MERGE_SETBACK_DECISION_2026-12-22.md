@@ -2,19 +2,22 @@
 
 ## What happened
 Merge `2e2d7bb9913` (01:31Z) joined a long-lived branch into main and kept that branch's
-copy of seven workflow/tool files, silently reverting fixes that had already merged:
-`ops-db-egress-probe-hosted`, `gha-log-archive`, `claude-gainer-ml-live`, `spike-scanner`,
-`torontoevent-spike-scanner`.
+copy of seven files, silently reverting fixes that had already merged (all verified from git
+by blob/content comparison at the merge's two parents, the result, and main):
 
-(NOT in the lost set: `torontoevent-deploy-riseoftheclaw` - the merge only reverted
-cosmetic diagnostic lines; its guard and exit 1 are present on main. 7740 read the
-diff and 43384 independently agreed.)
+| file | fix |
+|---|---|
+| `.github/workflows/ops-db-egress-probe-hosted.yml` | #2534 |
+| `.github/workflows/torontoevent-spike-scanner.yml` | #2535 (`CHALLENGE_BUDGET` 6 -> 0) |
+| `.github/workflows/claude-gainer-ml-live.yml` | #2536 (harmless: 3.11 works via #2513 markers) |
+| `.github/workflows/gha-log-archive.yml` | #2540 |
+| `.github/workflows/torontoevent-deploy-riseoftheclaw.yml` | #2555 (low impact: diagnostic line) |
+| `.github/workflows/spike-scanner.yml` | #2556 |
+| `tools/gha_summary_lib.py` | #2557 (`run_gh` retries 6 -> 3) |
 
-A path-filtered history does not show this. Verified from git: for all seven, main's blob equals one parent of the merge and differs
-from the other. Named by commit (7740's reading, two files): main equals the 07cf2cd69ba
-side; the fix is on the bca43f80fb7 side (ops-db-egress-probe-hosted 5699 B on the fix
-side vs 5612 B on main; gha-log-archive the same shape). Do not say "first parent" -
-name the side by its commit.
+A path-filtered history does not show this: the merge has no change to those paths relative to
+either parent. Do not name the lost side as "first parent" - name it by commit
+(`07cf2cd69ba` is the stale side; `bca43f80fb7` holds the fixes).
 
 ## Options (as measured so far)
 1. **Bring the other line level with main (recommended).** 43384 measured (not re-measured
