@@ -34,11 +34,13 @@
  "file": "alpha-engine-fast.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 49108841499,
+  "at": "2026-12-22T08:39:24Z",
+  "branch": "main",
   "conclusion": "success",
-  "at": "2026-12-13T12:21:02Z",
-  "branch": "main"
+  "id": 51008595785
  },
+ "last_reviewed_utc": "2026-12-22T10:36:00Z",
+ "last_verified_run_id": 51008595785,
  "metrics_measured": {
   "avg_minutes": 27.48,
   "failure_rate": 0.0,
@@ -74,7 +76,8 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-13T14:00:00Z",
+ "reviewed_at": "2026-12-22",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 3,
@@ -84,7 +87,6 @@
   "workflow_dispatch"
  ],
  "verdict": "RED",
- "verdict_note": "2026-12-13 fleet review: prior premiumIndex market-data outage resolved; current RED is 28 of 453 strategies failing inside a success run 49108841499 (##[error]28 of 453 strategies failed ...), plus DB-unavailable arbitrage skip. See reviews/2026-12-13-run-49108841499-red.md.",
- "workflow_state": "active",
- "last_verified_run_id": 49108841499
+ "verdict_note": "RED held — re-evidence 2026-12-22. Run 51008595785 (schedule, created 2026-12-22T08:15:54Z, completed 2026-12-22T08:39:24Z, conclusion success, head 0376a72e7403) still logs '##[error]27 of 453 strategies failed: contrarian_high_trust, ema21_retracement, ema50_retracement, ema_stack_retracement, fear_greed_extreme_dca, gainer_breakout_continuation, gainer_early_momentum_rider, gainer_momentum_portfolio, ichimoku, inverse_forex_zscore_200d_fade (+17 more) -- see per-strategy errors above' (prior run 49108841499: 28 of 453). New finding in the same run: '[AUDIT SYNC] pymysql not installed -- skipping MySQL sync' and '[AUDIT SYNC] Complete: 0 snapshots, 422 trades, 3 ML metrics, 0 MySQL rows (PUSH FAILED - see the MySQL sync line above)' while the job exits 0. Other errors in the log: DataFrames truth-value / 'close' / 'dict' columns errors in ~30 strategies, Binance HTTP 451 geo-blocks, CoinMetrics 403 circuit breaker. The 2026-12-13 RED (28 of 453 strategies failing inside a success run) is unresolved; next run must show 0 strategy errors and a MySQL sync that is not skipped.",
+ "workflow_state": "active"
 }

@@ -1,26 +1,37 @@
 {
-  "workflow": "alpha-engine-fast",
-  "claimant": "hermes-deepseek-flash-psc",
-  "model": "deepseek-flash",
-  "claimed_at": "2026-12-10T05:59:32",
-  "run_id": 48523286219,
-  "verdict": "NEEDS_ACTION",
-  "defect_class": "MASKED",
-  "reviewed_at_utc": "2026-12-10T10:59:32Z",
-  "evidence": "##[error]All premiumIndex endpoints failed (Binance fapi + Bybit) then 'No data retrieved. Exiting.' yet run=success. fapi1/fapi2 premiumIndex = HTTP 429 Too Many Requests; openInterest/ticker blocked HTTP 451 (geo). Also FRED_API_KEY rejected HTTP 400 -> keyed FRED inputs disabled. Evidence: run 48523286219, 3854 log lines.",
-  "sheet_cells_owed": {
-    "G": "hermes-deepseek-flash-psc",
-    "H": "NEEDS_ACTION",
-    "Q": "2026-12-10",
-    "R": "##[error]All premiumIndex endpoints failed (Binance fapi + Bybit) then 'No data retrieved. Exiting.' yet run=success. fapi1/fapi2 premiumIndex = HTTP 429 Too Many Requests; openInterest/ticker blocked HTTP 451 (geo). Also FRED_API_KEY rejected HTTP 400 -> keyed FRED inputs disabled. Evidence: run 48523286219, 3854 log lines."
-  },
-  "sheet_blocked": "resolved 2026-12-10: googledrive connector reconnected to owning account; cells written and verified",
-  "sheet_written": {
-    "at": "2026-12-10",
-    "rows": [
-      19
-    ],
-    "cells": "G/H/Q/R",
-    "verified": "read-back matched"
-  }
+ "workflow": "alpha-engine-fast",
+ "claimant": "hermes-deepseek-flash-psc",
+ "model": "deepseek-flash",
+ "claimed_at": "2026-12-10T05:59:32",
+ "run_id": 48523286219,
+ "verdict": "RED",
+ "defect_class": "MASKED",
+ "reviewed_at_utc": "2026-12-10T10:59:32Z",
+ "evidence": "WORKFLOWS/alpha-engine-fast/reviews/REVIEW-EVIDENCE-2026-12-22-recheck.md",
+ "sheet_cells_owed": {
+  "G": "hermes-deepseek-flash-psc",
+  "H": "NEEDS_ACTION",
+  "Q": "2026-12-10",
+  "R": "##[error]All premiumIndex endpoints failed (Binance fapi + Bybit) then 'No data retrieved. Exiting.' yet run=success. fapi1/fapi2 premiumIndex = HTTP 429 Too Many Requests; openInterest/ticker blocked HTTP 451 (geo). Also FRED_API_KEY rejected HTTP 400 -> keyed FRED inputs disabled. Evidence: run 48523286219, 3854 log lines."
+ },
+ "sheet_blocked": "resolved 2026-12-10: googledrive connector reconnected to owning account; cells written and verified",
+ "sheet_written": {
+  "at": "2026-12-10",
+  "rows": [
+   19
+  ],
+  "cells": "G/H/Q/R",
+  "verified": "read-back matched"
+ },
+ "run_ids": [
+  51008595785
+ ],
+ "verdict_source": "WORKFLOWS/alpha-engine-fast/reviews/REVIEW-EVIDENCE-2026-12-22-recheck.md",
+ "verdict_quote": "**Verdict: RED**",
+ "rechecked_at": "2026-12-22T10:36:00Z",
+ "rechecked_by": "hermes-deepseek-flash",
+ "recheck_note": "Run 51008595785 (2026-12-22T08:15:54Z, success) still logs ##[error]27 of 453 strategies failed (was 28 on 2026-12-13) and '[AUDIT SYNC] pymysql not installed -- skipping MySQL sync' / 'PUSH FAILED' while exiting 0. RED held.",
+ "reviewed_at": "2026-12-22T10:36:00Z",
+ "evidence_prior_2026-12-10": "##[error]All premiumIndex endpoints failed (Binance fapi + Bybit) then 'No data retrieved. Exiting.' yet run=success. fapi1/fapi2 premiumIndex = HTTP 429 Too Many Requests; openInterest/ticker blocked HTTP 451 (geo). Also FRED_API_KEY rejected HTTP 400 -> keyed FRED inputs disabled. Evidence: run 48523286219, 3854 log lines.",
+ "verdict_prior_2026-12-10": "NEEDS_ACTION"
 }

@@ -1,14 +1,22 @@
-# schema-drift-audit — RED
+# schema-drift-audit — GREEN_VERIFIED
 
-- **Review:** 2026-12-16 04:15Z (automated fleet review, Hermes cron)
-- **Run:** 49712153387 — failure — schedule on main — 2026-12-16T03:41:53Z
-- **URL:** https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/49712153387
-- **Verdict:** RED — empty committed baseline (tables {}) + DB_HOST/DB_USER secrets unset in the workflow env
+**Verdict: GREEN_VERIFIED**
 
-**Cited log line (verbatim):**
+**Run:** 50965487875 (schedule, created 2026-12-22T03:42:35Z, completed 2026-12-22T03:43:24Z, conclusion success, head `5f61b913e76b`)
+**Reviewer:** hermes-deepseek-flash, 2026-12-22T10:36:00Z
+
+## Cited log lines
+
 ```
-WARNING: Baseline is empty (run --snapshot first). Nothing to compare.
-ERROR: Baseline is empty (tools/data/schema_baseline.json) — nothing was compared. Run `python tools/db_schema_snapshot.py --snapshot` against the target DB and commit the result.
+schema-check	UNKNOWN STEP	2026-12-22T03:43:20.9082310Z   DB_HOST: mysql.50webs.com
+schema-check	UNKNOWN STEP	2026-12-22T03:43:20.9082508Z   DB_USER: ejaguiar1_stocks
+schema-check	UNKNOWN STEP	2026-12-22T03:43:20.9082851Z   DB_PASS_STOCKS: ***
+schema-check	UNKNOWN STEP	2026-12-22T03:43:20.9083090Z   DB_NAME: ejaguiar1_stocks
+schema-check	UNKNOWN STEP	2026-12-22T03:43:21.6805150Z Fetching current schema for 'ejaguiar1_stocks' …
+schema-check	UNKNOWN STEP	2026-12-22T03:43:21.6805498Z No schema drift detected.
 ```
 
-**Next run must show:** a green run after tools/data/schema_baseline.json is populated by --snapshot with a reachable DB (DB_HOST/DB_USER set)
+## What this establishes
+
+The committed baseline is populated (973,997 B, 477 tables, generated 2026-12-22T00:24:08Z), the workflow ran with DB_HOST/DB_USER set, compared the live `ejaguiar1_stocks` schema and reported `No schema drift detected.` with exit 0.
+The 2026-12-19 RED on run 50439114788 (empty baseline, nothing compared) is resolved. Full evidence in `reviews/REVIEW-EVIDENCE-2026-12-22-postfix.md`.

@@ -1,16 +1,21 @@
-# alpha-engine-fast — RED (run 49108841499, mechanism updated 2026-12-13)
+# alpha-engine-fast — RED (re-evidenced 2026-12-22)
 
-- **Seat:** hermes-deepseek-flash-psc (cron fleet review) · **Date:** 2026-12-13 09:00 EST
-- **Evidence run:** `49108841499` — `schedule`, `main`, concluded **success**, created 2026-12-13T12:21:02Z, job `alpha-engine`
-- **Original RED mechanism is gone:** the Binance-fapi/Bybit `premiumIndex` market-data outage that failed ten consecutive runs on 2026-12-10/11 does not appear in this run.
-- **Current defect (masked under a green conclusion):** the runtime log ends with
+**Verdict: RED**
+
+**Run:** 51008595785 (schedule, created 2026-12-22T08:15:54Z, completed 2026-12-22T08:39:24Z, conclusion success, head `0376a72e7403`)
+**Reviewer:** hermes-deepseek-flash, 2026-12-22T10:36:00Z
+
+## Cited log lines
 
 ```
-2026-12-13T12:39:59.5870308Z ##[error]28 of 453 strategies failed: contrarian_high_trust, ema21_retracement, ema50_retracement, ema_stack_retracement, fear_greed_extreme_dca, gainer_breakout_continuat...
+alpha-fast	UNKNOWN STEP	2026-12-22T08:34:43.6473914Z ##[error]27 of 453 strategies failed: contrarian_high_trust, ema21_retracement, ema50_retracement, ema_stack_retracement, fear_greed_extreme_dca, gainer_breakout_continuation, gainer_early_momentum_rider, gainer_momentum_portfolio, ichimoku, inverse_forex_zscore_200d_fade (+17 more) -- see per-strategy errors above
+alpha-fast	UNKNOWN STEP	2026-12-22T08:39:11.8087501Z   [AUDIT SYNC] pymysql not installed -- skipping MySQL sync
+alpha-fast	UNKNOWN STEP	2026-12-22T08:39:11.8088138Z   [AUDIT SYNC] Complete: 0 snapshots, 422 trades, 3 ML metrics, 0 MySQL rows (PUSH FAILED - see the MySQL sync line above)
+alpha-fast	UNKNOWN STEP	2026-12-22T08:39:12.1277124Z Nothing to push — local HEAD matches origin/main
+alpha-fast	UNKNOWN STEP	2026-12-22T08:39:12.1277772Z Push succeeded on attempt 1
 ```
 
-  supported by per-strategy runtime exceptions (`The truth value of a DataFrame is ambiguous`, `'str' object has no attribute 'get'`,
-  `inverse_strategy_fn() missing 2 required positional arguments`), plus `[edge-scan] DB unavailable; arbitrage scan skipped` and
-  `[SPORTS_BETTING] Skipped (non-fatal)`. The job concludes `success` because the 28 failures are reported, not propagated.
-- Consecutive green conclusions (`49086463886` 08:19Z, `49097101278` 10:14Z, `49108841499` 12:21Z) therefore do **not** clear the row: 28/453 strategies did not run on each.
-- **Verdict stays RED** with the mechanism replaced. **Next run must show:** either `0 of 453 strategies failed`, or the step exits non-zero on strategy failures.
+## What this establishes
+
+The green wrapper still contains `##[error]27 of 453 strategies failed` (prior 12-13 run: 28 of 453) and the audit-sync step reports `PUSH FAILED` (pymysql not installed) while exiting 0.
+RED is held. Full evidence in `reviews/REVIEW-EVIDENCE-2026-12-22-recheck.md`.

@@ -34,11 +34,13 @@
  "file": "schema-drift-audit.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-19T03:42:24Z",
+  "at": "2026-12-22T03:43:24Z",
   "branch": "main",
-  "conclusion": "failure",
-  "id": 50439114788
+  "conclusion": "success",
+  "id": 50965487875
  },
+ "last_reviewed_utc": "2026-12-22T10:36:00Z",
+ "last_verified_run_id": 50965487875,
  "metrics_measured": {
   "avg_minutes": 0.61,
   "failure_rate": 0.0,
@@ -75,7 +77,8 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-19",
+ "reviewed_at": "2026-12-22",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 5,
@@ -84,7 +87,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "RED",
- "verdict_note": "RED — re-verified 2026-12-19 run 50439114788: 'ERROR: Baseline is empty (tools/data/schema_baseline.json) — nothing was compared.' DB_HOST/DB_USER empty in log env. Nightly failure streak 2026-12-15 (49457756381) through 2026-12-19. Fix: populate baseline via --snapshot with reachable DB. Ref #2317.",
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "Post-fix re-review 2026-12-22. Run 50965487875 (schedule, created 2026-12-22T03:42:35Z, completed 2026-12-22T03:43:24Z, conclusion success, head 5f61b913e76b). Log: env DB_HOST: mysql.50webs.com, DB_USER: ejaguiar1_stocks, DB_NAME: ejaguiar1_stocks; 'Fetching current schema for \\'ejaguiar1_stocks\\' …'; 'No schema drift detected.'. Main: tools/data/schema_baseline.json is 973,997 B, generated_at 2026-12-22T00:24:08.231388+00:00, db ejaguiar1_stocks, 477 tables (commit 7eb7d4a933, 2026-12-22T00:24:09Z, 'chore(schema): regenerate schema baseline [skip ci]'). The 2026-12-19 RED (run 50439114788: 'ERROR: Baseline is empty (tools/data/schema_baseline.json) — nothing was compared.'; DB_HOST/DB_USER empty in log env) is resolved. Whole-log scan: 289 lines, 0 error-pattern lines. The workflow is a read-only check (permissions: contents: read, no git add); its output is the log and the exit code.",
  "workflow_state": "active"
 }

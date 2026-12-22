@@ -21,7 +21,7 @@ FIXED_PENDING_VALIDATION = {
     "smart-money-tracker", "claudes-test-portfolios",
     
     "torontoevent-rapid-validation", "refresh-top-movies",
-    "live_spike_trading", "sports-data-snapshots", "value_screener_weekly",
+    "sports-data-snapshots", "value_screener_weekly",
     "torontoevent-deploy-riseoftheclaw",
 }
 

@@ -123,7 +123,11 @@ def _self_test():
           "result-prose and verdict-without-evidence are handled as designed")
     return 0
 
-RUN_ID = re.compile(r"\b4\d{10}\b")   # GitHub run ids are 11 digits (48xxxxxxxxx)
+# GitHub run ids are 11 digits. The first ones seen in this corpus were 48xxxxxxxxx, so the
+# pattern was written as 4\d{10}; ids have since rolled into 50xxxxxxxxx / 51xxxxxxxxx (451 ->
+# 51031245115 on 2026-12-22) and a review citing only a 5xxxxxxxxxx run id was reported as
+# "cited review contains no run id" (false fatal). Accept both leading digits, same 11-digit shape.
+RUN_ID = re.compile(r"\b[45]\d{10}\b")
 
 def main():
     ap = argparse.ArgumentParser()
