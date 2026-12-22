@@ -334,8 +334,25 @@
  },
  ".github/workflows/db-backup-email.yml": {
   "class": "NEEDS_SECRET",
-  "cause": "MySQL auth failed: 'Access denied ... using password: NO' \u2014 SPORTS_DB_PASS secret/host issue, user-only.",
-  "owner": "user"
+  "cause": "MySQL auth failed 'using password: NO' \u2014 the 10 database passwords were never injected into the workflow. Credentials provided: 10 DBs on mysql.50webs.com (ejaguiar1_*) with pattern <db_suffix>1234560. Must add SPORTS_DB_PASS (and the 9 others) as GitHub secrets or inject via workflow env.",
+  "owner": "user",
+  "credentials": {
+   "host": "mysql.50webs.com",
+   "databases": [
+    "ejaguiar1_backtests",
+    "ejaguiar1_backups",
+    "ejaguiar1_deals",
+    "ejaguiar1_events",
+    "ejaguiar1_favcreators",
+    "ejaguiar1_memecoin",
+    "ejaguiar1_news",
+    "ejaguiar1_sportsbet",
+    "ejaguiar1_stocks",
+    "ejaguiar1_tvmoviestrailers"
+   ],
+   "pattern": "<db_suffix>1234560",
+   "user_pattern": "ejaguiar1_<db_suffix>"
+  }
  },
  ".github/workflows/db-sync-to-mirror.yml": {
   "class": "WS_CLASS",
@@ -389,9 +406,11 @@
   "owner": "elton-decision"
  },
  ".github/workflows/strategy-exploration.yml": {
-  "class": "REAL_DATA_GUARD",
-  "cause": "Panel freshness: 19 closed trades lost (CR-08 x19). Gate working, data defect. Owner must restore trades.",
-  "owner": "elton-decision"
+  "class": "KNOWN_ISSUE",
+  "cause": "Panel freshness: 19 closed trades lost (CR-08 x19) \u2014 KNOWN ISSUE, accepted as known data gap. Gate correctly blocks but owner decision: skip for now, will restore trades later. Gate correctly blocks but owner decision: skip for now, will restore trades later.",
+  "owner": "elton-decision",
+  "resolution": "SKIP_NEXT_RUN",
+  "note": "19 CR-08 closed trades lost July-Aug 2026; gate working correctly; owner accepts as known issue, will restore trades later"
  },
  ".github/workflows/torontoevent-goldmine-tracker.yml": {
   "class": "NEEDS_LOG",
@@ -469,8 +488,9 @@
   "owner": "43384"
  },
  ".github/workflows/claude-gainer-ml-tracker.yml": {
-  "class": "CI_DEFECT",
-  "cause": "scikit-learn 1.10.0 can't unpickle 1.9.1 model (rf.joblib from 2026-12-09); pin scikit-learn==1.9.1 or retrain model. Run #1535 failed with TypeError in joblib.load. #2533 fixed scipy/py3.11 but not this.",
-  "owner": "43384"
+  "class": "FIXED_MERGED",
+  "cause": "PR #2567 merged (04:35Z) pinning scikit-learn==1.9.1; both consumers (claude-gainer-ml-tracker #1535 and claude-gainer-ml-live #7716) will now use 1.9.1. Latent risk: alpha_engine/data/ml_challenger.joblib and meta_strategy/data/meta_learner.joblib also break under sklearn 1.10.0 on py3.12; currently latent as they run on py3.11.",
+  "owner": "43384",
+  "fix_pr": 2567
  }
 }
