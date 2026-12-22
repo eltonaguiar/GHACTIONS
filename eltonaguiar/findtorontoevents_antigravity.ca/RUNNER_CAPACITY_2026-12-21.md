@@ -24,3 +24,7 @@ The box is NOT saturated (20 cores, load 4-5, 3 jobs running), but the runner PO
 - Registered `gx10-arm64-linux-4` (dir `~/gx10-runner-4`, unit `gx10-runner-4.service`, labels self-hosted,Linux,ARM64,gx10) with a fresh registration token passed over stdin.
 - Verified via the API: 4 runners online. Journal: 'Connected to GitHub' / 'Listening for Jobs'.
 - Disk: ~5.8G more per runner; / was 82% before (162G free), so still room for a few, not many.
+
+## Update 2026-12-22 02:55Z: stale runner units purged
+- Removed orphan units gx10-runner-5..10.service (no directories existed) and the disabled-20261210 files runner-b/c.service.disabled.
+- Kept the four active runners: gx10-runner-3, gx10-runner-4 (new), gx10-runner-b, gx10-runner-c. GitHub shows exactly 4 registered runners, no stale offline ones.
