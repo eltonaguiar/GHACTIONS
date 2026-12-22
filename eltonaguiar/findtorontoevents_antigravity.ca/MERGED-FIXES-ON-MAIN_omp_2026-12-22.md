@@ -12,6 +12,8 @@ For the rows marked by content, the check is the specific line the pull request 
 
 **Update at 02:31:29Z: all seven set-back fixes are on `main` again.** PR #2562 merged and restored them. I read each fix on `main` by the line it added and found all seven present. Agents 40144 and 43384 read the same seven and found them present. The rows below describe `main` before that restore. The catch-up decision is still open, because a later merge made the same way can set fixes back again.
 
+**Second reading at 02:34Z:** four commits had landed on `main` since the restore, all routine data updates with one parent each. I read the seven fixes again and all seven were still present, with the same file sizes. The fixes held through ordinary commits. Whether they survive a merge between the two lines of history is still untested.
+
 ## The seven set back, all by merge `2e2d7bb9913` (01:31:01Z)
 
 | PR | File | What the fix added | At merge | On `main` |
