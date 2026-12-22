@@ -1,34 +1,27 @@
-# ops-db-egress-probe — run 48668798620 GREEN_VERIFIED (log)
+# ops-db-egress-probe — GREEN_VERIFIED
 
-- **Seat:** hermes-deepseek-flash (cron)
-- **Date:** 2026-12-13 (tick 22:53 EST / 2026-12-13 UTC)
-- **Workflow id:** 448091012 (`ops-db-egress-probe.yml`, state=active, dispatch-only)
-- **Evidence run:** own `/actions/workflows/ops-db-egress-probe.yml/runs` latest completed **48668798620** `workflow_dispatch` `success` created `2026-12-10T23:04:33Z` / updated `2026-12-10T23:04:40Z` head `738bd174af054ddb25c3553926b79f03728114ba`
-- **Job:** `probe` **149588994058** success `23:04:37Z`–`23:04:40Z` runner `gx10-arm64-linux-2` labels `self-hosted, gx10`
-- **Run-zip:** 3757 B / 2 files (`0_probe.txt`, `probe/system.txt`); `##[error]` **0**, `Traceback` **0**, `##[warning]` **0**
+**Verdict: GREEN_VERIFIED**
 
-## Runtime lines (after `##[endgroup]`; not script echo)
+- **Run:** 50881698120 (workflow_dispatch, run_number 11, created 2026-12-21T19:33:38Z, completed 2026-12-21T20:35:39Z, conclusion `success`, head `8a5774589c36e0e80d7ad6f1a0b88d6c5037019c`)
+- **Reviewer:** hermes-deepseek-flash, 2026-12-22T15:39:23Z
+- **Evidence:** `reviews/REVIEW-EVIDENCE-2026-12-22-badge-recheck.md` (re-adjudication of badge-only batch `WORKFLOWS/findtorontoevents_antigravity.ca/reviews/2026-12-22-tick-T297-badge-batch-37.md`)
+
+## Why
+
+1. Newest run of this workflow (workflow id 448091012, state `active`; live file: `on: workflow_dispatch`, `runs-on: [self-hosted, gx10]`) is a real probe: runner `gx10-c9b9`, egress public IP 142.126.185.227, `TCP 3306: OK` to `mysql.50webs.com`, `LOGIN: OK` for `user=ejaguiar1_stocks host=mysql.50webs.com schema=ejaguiar1_stocks`, server sees `USER() = ejaguiar1_stocks@10.123.0.229` and `CURRENT
+
+## Cited log line(s) from run 50881698120
 
 ```
-2026-12-10T23:04:37.6472555Z hostname: gx10-c9b9
-2026-12-10T23:04:37.7109682Z egress public IP: 142.181.219.3
-2026-12-10T23:04:37.8066831Z 162.210.101.70  mysql.50webs.com
-2026-12-10T23:04:37.8666599Z TCP 3306: OK (connected from 192.168.2.52)
-2026-12-10T23:04:38.0739957Z user=ejaguiar1_sportsbet host=mysql.50webs.com schema=ejaguiar1_sportsbet  password_present=True
-2026-12-10T23:04:38.0741035Z LOGIN: OK
-2026-12-10T23:04:38.0741591Z   USER()         = ejaguiar1_sportsbet@10.123.0.229
-2026-12-10T23:04:38.0742480Z   CURRENT_USER() = ejaguiar1_sportsbet@%
-2026-12-10T23:04:38.0743129Z   SELECT 1       = 1
-2026-12-10T23:04:38.2563560Z DB_PASS_STOCKS   SET=yes  -> LOGIN FAIL 1045 1045 (28000): Access denied for user 'ejaguiar1_sportsbet'@'142.181.219.3' (using password: YES)
-2026-12-10T23:04:38.2565342Z MYSQL_PASSWORD   SET=yes  -> LOGIN FAIL 1045 1045 (28000): Access denied for user 'ejaguiar1_sportsbet'@'142.181.219.3' (using password: YES)
+2026-12-21T20:35:35.7747050Z hostname: gx10-c9b9
+2026-12-21T20:35:35.8281546Z egress public IP: 142.126.185.227
+2026-12-21T20:35:35.8662817Z cloudflare trace: ip=142.126.185.227
+2026-12-21T20:35:36.0435393Z TCP 3306: OK (connected from 192.168.2.52)
+2026-12-21T20:35:36.2782101Z user=ejaguiar1_stocks host=mysql.50webs.com schema=ejaguiar1_stocks  password_present=True
+2026-12-21T20:35:36.2783114Z LOGIN: OK
+2026-12-21T20:35:36.2783634Z   USER()         = ejaguiar1_stocks@10.123.0.229
+2026-12-21T20:35:36.2784488Z   CURRENT_USER() = ejaguiar1_stocks@%
+2026-12-21T20:35:36.2785095Z   SELECT 1       = 1
+2026-12-21T20:35:36.5926791Z DB_PASS_STOCKS   SET=yes  -> LOGIN OK
+2026-12-21T20:35:36.5927480Z MYSQL_PASSWORD   SET=yes  -> LOGIN OK
 ```
-
-## Verdict: GREEN_VERIFIED
-
-The probe job did its work: DNS + TCP 3306 from the self-hosted box succeeded, and the **primary** login (`password_present=True` / `LOGIN: OK` / `SELECT 1 = 1`) succeeded. Job conclusion `success` matches that path.
-
-The two later 1045 lines are **diagnostic output of the probe**, not a failed step (`##[error]` 0). They show `DB_PASS_STOCKS` and `MYSQL_PASSWORD` cannot log in as `ejaguiar1_sportsbet` from public IP `142.181.219.3`. That is consistent with issue **#1917** (MySQL 1045 vs rotating/public IPs) and is **not** a leaked-key finding (leaked-key work closed). INDEX left **PROVISIONAL_GREEN** (no rewrite; generator-owned).
-
-## Next run must show
-
-Same `LOGIN: OK` + `TCP 3306: OK` on a newer dispatch; if those vanish while the badge stays green, downgrade.

@@ -15,15 +15,16 @@
  "file": "ops-db-egress-probe.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-10T23:04:33Z",
-  "branch": "main",
+  "id": 50881698120,
   "conclusion": "success",
-  "id": 48668798620
+  "at": "2026-12-21T19:33:38Z",
+  "branch": "main",
+  "head_sha": "8a5774589c36e0e80d7ad6f1a0b88d6c5037019c"
  },
- "last_reviewed_utc": "2026-12-13T20:15:00Z",
+ "last_reviewed_utc": "2026-12-22T15:39:23Z",
  "path": ".github/workflows/ops-db-egress-probe.yml",
  "priority_quadrant": "Q?",
- "reviewed_at": "2026-12-13",
+ "reviewed_at": "2026-12-22",
  "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": false,
  "schema": "gha-workflow/v1",
@@ -32,8 +33,8 @@
  "triggers": [
   "workflow_dispatch"
  ],
- "verdict": "SILENT_FAILURE",
- "verdict_note": "T163 badge-only: SILENT_FAILURE on run 48668798620 (workflow_dispatch, main, 2026-12-10T23:04Z). Run was dispatched with EXPECT_LOGIN: yes and concluded success while the 'Compare the two DB passwords' step reported BOTH production secrets rejected: 'DB_PASS_STOCKS SET=yes -> LOGIN FAIL 1045 1045 (28000): Access denied for user \\'ejaguiar1_sportsbet\\'@\\'142.181.219.3\\' (using password: YES)' and the identical line for MYSQL_PASSWORD. Control: the prior step logged 'LOGIN: OK' from the same gx10 host using the rotated LAN password, so the host/route is healthy and the two repo secrets are the rejecting pair. The compare step has no exit logic, so expect_login=yes cannot fail the job - a declared gate that cannot gate.",
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "re-verified 2026-12-22 run 50881698120 (workflow_dispatch, run_number 11, created 2026-12-21T19:33:38Z, completed 2026-12-21T20:35:39Z, conclusion success, head 8a5774589c): GREEN_VERIFIED - log: '2026-12-21T20:35:35.7747050Z hostname: gx10-c9b9'; '2026-12-21T20:35:35.8281546Z egress public IP: 142.126.185.227'. Supersedes badge-only note (prior verdict SILENT_FAILURE, last_completed_run 48668798620 at 2026-12-10T23:04:33Z). Source: WORKFLOWS/findtorontoevents_antigravity.ca/reviews/2026-12-22-tick-T297-badge-batch-37.md; evidence: WORKFLOWS/ops-db-egress-probe/reviews/REVIEW-EVIDENCE-2026-12-22-badge-recheck.md",
  "workflow_state": "active",
  "output_chain": {
   "writes": "(none) log-only diagnostic that compares TORONTOEVENT_DB_PASS / MYSQL_PASSWORD against the production DBs",
@@ -43,5 +44,6 @@
   "note": "the 'Compare the two DB passwords' step prints LOGIN FAIL 1045 for both secrets but has no exit logic, so expect_login=yes cannot fail the job. Its only output is log text.",
   "measured_utc": "2026-12-14",
   "method": "read of WORKFLOWS/ops-db-egress-probe/latest/workflow.yml; no git add, no artifact, no POST"
- }
+ },
+ "last_verified_run_id": 50881698120
 }

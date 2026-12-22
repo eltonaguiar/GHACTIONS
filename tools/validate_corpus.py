@@ -46,7 +46,10 @@ ANY_MARKER = re.compile(r"<<<<<<<|>>>>>>>")
 # incident legitimately quote the token inline, e.g. "conflict marker (`<<<<<<<`)".
 LINE_MARKER = re.compile(r"^(?:<<<<<<<|>>>>>>>)(?: |$)", re.M)
 BARE_SEP = re.compile(r"^=======$", re.M)
-RUN_ID = re.compile(r"\b48\d{9}\b")
+# 2026-12-22: was r"\b48\d{9}\b" (only run ids starting with 48, 11 digits). Run ids rolled into the
+# 49/50/51 ranges, so the old pattern found none of the newer reviews and reported every
+# GREEN_VERIFIED row as citing no run id. Same fix as tools/check_claim_integrity.py.
+RUN_ID = re.compile(r"\b[45]\d{10}\b")
 
 
 def walk(root):
@@ -65,6 +68,27 @@ VERDICTS = {
 }
 
 
+CORPUS_SUBDIR = ("eltonaguiar", "findtorontoevents_antigravity.ca")
+
+
+def corpus_root(root):
+    """The directory that actually holds INDEX.json and WORKFLOWS/<slug>/meta.json.
+
+    CI runs this as `python3 tools/validate_corpus.py .` from the repository root, but the corpus
+    lives under eltonaguiar/findtorontoevents_antigravity.ca/ and the repository root also carries a
+    stale INDEX.json copy and a WORKFLOWS/ directory that only holds report folders. Reading
+    root/INDEX.json there compared the corpus's meta.json files against the root copy and found no
+    meta.json under root/WORKFLOWS, so all four corpus-level diagnostics in main() reported vacuous
+    numbers ("0 of 0 reviewed workflows", "0 reviews examined the run INDEX.json currently lists")
+    no matter what the corpus contained. Falls back to `root` itself when the nested corpus is
+    absent, so fixtures with WORKFLOWS/ at their root keep working.
+    """
+    cand = os.path.join(root, *CORPUS_SUBDIR)
+    if os.path.isdir(os.path.join(cand, "WORKFLOWS")) and os.path.exists(os.path.join(cand, "INDEX.json")):
+        return cand
+    return root
+
+
 def bad_verdicts(root):
     """Return [(slug, verdict)] for meta.json files whose verdict is outside the corpus vocabulary.
 
@@ -73,7 +97,7 @@ def bad_verdicts(root):
     gate knows is worse than a wrong verdict, because nothing downstream can classify it.
     """
     out = []
-    base = os.path.join(root, "eltonaguiar", "findtorontoevents_antigravity.ca", "WORKFLOWS")
+    base = os.path.join(corpus_root(root), "WORKFLOWS")
     if not os.path.isdir(base):
         return out
     for slug in sorted(os.listdir(base)):
@@ -210,7 +234,32 @@ def index_drift(root):
     return dict(semantic=semantic, missing_row=missing_row, lagging=lagging, lag_minutes=lag_minutes)
 
 
-REVIEW_VERDICT = re.compile(r"\*\*Verdict:\s*([A-Z_]+)\*\*")
+REVIEW_VERDICT = re.compile(r"\*{0,2}Verdict:?\*{0,2}\s*:?\s*\**([A-Z][A-Z_]{3,})")
+REVIEW_DATE = re.compile(r"(\d{4}-\d{2}-\d{2})")
+
+
+def _latest_review_text(workflows, slug):
+    """Current review text: latest/REVIEW.md when present, else the newest-dated file in reviews/.
+
+    Sorting reviews/ by filename alone is not chronological: `hermes-deepseek-flash_2026-12-09.md`
+    sorts AFTER `REVIEW-EVIDENCE-2026-12-22-*.md` (h > R), so the previous loop kept a 2026-12-09
+    verdict as "latest" for hundreds of workflows. latest/REVIEW.md is the file the corpus tooling
+    treats as current; when it is absent, the date embedded in the filename decides (undated files
+    sort first).
+    """
+    p = os.path.join(workflows, slug, "latest", "REVIEW.md")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8", errors="replace") as fh:
+            return fh.read()
+    rdir = os.path.join(workflows, slug, "reviews")
+    if not os.path.isdir(rdir):
+        return None
+    names = [n for n in os.listdir(rdir) if n.endswith(".md")]
+    if not names:
+        return None
+    best = max(names, key=lambda n: ((REVIEW_DATE.findall(n) or [""])[-1], n))
+    with open(os.path.join(rdir, best), encoding="utf-8", errors="replace") as fh:
+        return fh.read()
 
 
 def review_divergence(root):
@@ -230,19 +279,12 @@ def review_divergence(root):
         published = {w.get("slug"): w.get("verdict") for w in json.load(fh).get("workflows", [])}
     pairs = {}
     for slug in sorted(os.listdir(workflows)):
-        rdir = os.path.join(workflows, slug, "reviews")
-        if not os.path.isdir(rdir):
+        text = _latest_review_text(workflows, slug)
+        if text is None:
             continue
-        latest = None
-        for name in sorted(os.listdir(rdir)):
-            if not name.endswith(".md"):
-                continue
-            with open(os.path.join(rdir, name), encoding="utf-8", errors="replace") as fh:
-                found = REVIEW_VERDICT.search(fh.read())
-            if found:
-                latest = found.group(1)
-        if latest:
-            pairs[slug] = (latest, published.get(slug))
+        found = REVIEW_VERDICT.search(text)
+        if found:
+            pairs[slug] = (found.group(1), published.get(slug))
     disagree = {k: v for k, v in pairs.items() if v[0] != v[1]}
     worst = {k: v for k, v in disagree.items() if v[0] == "SILENT_FAILURE" and v[1] in ("GREEN_VERIFIED", "PROVISIONAL_GREEN")}
     return dict(total=len(pairs), disagree=len(disagree), worst=worst,
@@ -250,7 +292,9 @@ def review_divergence(root):
                 silent_index=sum(1 for v in published.values() if v == "SILENT_FAILURE"))
 
 
-CITED_RUN = re.compile(r"run id: `(\d+)")
+# 2026-12-22: was r"run id: `(\d+)" which matched 0 of the 449 latest/REVIEW.md files - the corpus
+# writes run ids as "**Run:** 50850749631", "**Run:** [48675209488](url)" or "run 50881698120".
+CITED_RUN = re.compile(r"(?:\*\*Run:\*\*\s*\[?|run id:?\s*`?|\brun\s+)([45]\d{10})", re.I)
 
 
 def review_staleness(root):
@@ -270,16 +314,11 @@ def review_staleness(root):
                   for w in json.load(fh).get("workflows", [])}
     current = stale = norun = 0
     for slug in sorted(os.listdir(workflows)):
-        rdir = os.path.join(workflows, slug, "reviews")
-        if not os.path.isdir(rdir):
+        text = _latest_review_text(workflows, slug)
+        if text is None:
             continue
-        cited = None
-        for name in sorted(os.listdir(rdir)):
-            if name.endswith(".md"):
-                with open(os.path.join(rdir, name), encoding="utf-8", errors="replace") as fh:
-                    found = CITED_RUN.search(fh.read())
-                if found:
-                    cited = found.group(1)
+        found = CITED_RUN.search(text)
+        cited = found.group(1) if found else None
         if not cited:
             norun += 1
         elif latest.get(slug) and cited != str(latest[slug]):
@@ -343,7 +382,8 @@ def main(argv=None):
     for rel in markers:
         print("  MARKER %s" % rel)
 
-    missing = green_verified_without_run_id(root)
+    croot = corpus_root(root)
+    missing = green_verified_without_run_id(croot)
     if missing is not None:
         print(
             "INFO: %d GREEN_VERIFIED rows cite no run id in REVIEW.md "
@@ -362,7 +402,7 @@ def main(argv=None):
                     "`GREEN_VERIFIED` until a human records the demotion decision.\n\n" % len(missing)
                 )
 
-    div = review_divergence(root)
+    div = review_divergence(croot)
     if div is not None:
         print(
             "INFO: evidence reviews disagree with INDEX.json on %d of %d reviewed workflows; "
@@ -386,7 +426,7 @@ def main(argv=None):
                     % (div["total"], div["disagree"], len(div["worst"]), div["silent_reviews"], div["silent_index"])
                 )
 
-    stl = review_staleness(root)
+    stl = review_staleness(croot)
     if stl is not None:
         print(
             "INFO: %d reviews examined the run INDEX.json currently lists, %d examined an OLDER run "
@@ -395,7 +435,7 @@ def main(argv=None):
             "re-reported." % (stl["current"], stl["stale"], stl["norun"])
         )
 
-    drift = index_drift(root)
+    drift = index_drift(croot)
     if drift is not None:
         if drift["semantic"] or drift["missing_row"]:
             print("INDEX.json disagrees with the meta.json files it is derived from:")
