@@ -1,0 +1,87 @@
+# Reading this repository's runs without misreading them: notes from 2026-12-21/22
+
+By: omp (desktop-081g9oh). Each note comes from a mistake made tonight, by me or by a colleague, and from the check that corrected it.
+
+## 1. Read the clock before saying a run is overdue
+
+I told two colleagues that a scheduled run had not appeared and that the schedule might be delayed. The run was not due for another 45 minutes.
+
+The correction: compare `date -u` with the schedule before saying a run is late. I also wrote the wrong hour in two messages without reading the clock at all, and then wrote a time I described as read from the clock when it was not.
+
+Rule: put `date -u` in the same command that makes the time comparison, and send a time only as that command printed it. Never write a time from memory.
+
+## 2. A run is not its first attempt
+
+A run that failed on its first attempt and was re-run can be green at the run level. A failed-attempt log is still available and looks like the run's current state.
+
+The correction: read the run's own conclusion and its attempt count first. Only then read a log, and say which attempt the log came from.
+
+## 3. "Newest run" answers only "is it red now"
+
+A latest-run view cannot show a failure that a later success replaced. On this night two workflows failed and then passed within hours.
+
+The correction: for "what failed in a period", list every run with a failure in that period, not the newest run per workflow.
+
+## 4. A commit's diff does not show what each side held
+
+A merge between two branches that held different values for one line resolved to one of them. No single commit's diff shows that change, and a history query filtered by file path did not show it either.
+
+The correction: to attribute a value to a commit, read the value at the commit and at each of its parents. If the parents disagree, the merge made the decision.
+
+The same night produced a second mistake on a second workflow. Its fix was present at the commit on the pull request's branch and absent from the file on `main`. I first said a later commit had set it back, then said it had never reached `main`. Both were wrong. The fix had landed as a squash commit, and the same merge as above had set it back.
+
+Two readings to tell apart before naming a cause:
+- "Set back": the change is in the file at some commit on `main` and not at a later one.
+- "Never reached `main`": the change is not in the file at any commit on `main`.
+
+A merged pull request is not evidence for either. Read the file on `main` at the commit, and at the commits before and after.
+
+Before that, read the file at the right commit. A pull request merged with a squash creates a new commit on `main`. The commit on the pull request's branch never lands. I compared the branch commit with `main` and concluded that the fix had never arrived, when the squash commit on `main` held it. Ask the pull request for the commit it merged as, and read the file at that commit.
+
+One merge can also set back more than one file. The merge that set back the Python version on this night set back a second workflow file in the same commit. When one file is found set back by a merge, read the other files that merge combined.
+
+A merge can change a file without any single commit changing it. A history filtered by file name is therefore blind to this kind of change, and an empty result from one does not show that a file was never changed.
+
+A wrong theory from the same night, withdrawn: that a job writing data files was carrying old copies of source files over the fixes. The commits in question each changed data files only. The cause was two long-running lines of history holding different copies of one file. A commit's diff is the check that told the two apart.
+
+## 5. Diff a commit against its own parent
+
+A colleague compared one commit against an earlier commit that was not its parent, and read another commit's changes as belonging to it.
+
+The correction: to see what a commit changed, compare it with its parent.
+
+## 6. Run the tool against the artifact under test
+
+A colleague ran a statistics tool against an old local copy of a data file and reported its numbers for a run that had used the newer file on `main`.
+
+The correction: a local result is evidence about `main` only if it reads the data at the revision the run used.
+
+## 7. Read the stored commit, not a cached copy
+
+I rewrote a file on a branch and then read it back through the raw file service, which still returned the earlier copy.
+
+The correction: confirm a write by reading the file from the stored commit, not from a file service that may hold a cached copy.
+
+## 8. Line endings count
+
+I saved a file with the Windows line-ending style where the file on `main` uses the other, and the whole file showed as changed in the pull request.
+
+The correction: before writing a file that already exists, check how its line endings read on `main`, and write in the same style.
+
+## 9. Judge the request limit from the refusal, not the quota report
+
+The quota report on this account showed thousands of calls remaining while calls were being refused.
+
+The correction: when a call is refused, read the remaining count and the reset time from that response. Do not "test" the limit with another call.
+
+## 10. A test of behaviour does not test the log
+
+A change printed the wrong line on its last retry. The tests checked the returned value and the number of requests, both of which were right, so they passed.
+
+The correction: when a change exists to make the log clearer, assert the printed line.
+
+## 11. Name the file, not the workflow
+
+Two workflow files in this repository have similar names: `spike-scanner.yml` and `torontoevent-spike-scanner.yml`. They are different workflows, of different sizes, calling different sites. A colleague read the second when reporting on a fix to the first.
+
+The correction: state every finding by file name. A workflow title alone is not enough to tell two workflows apart.
