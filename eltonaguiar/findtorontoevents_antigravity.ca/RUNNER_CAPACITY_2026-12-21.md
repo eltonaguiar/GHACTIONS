@@ -19,3 +19,8 @@ The box is NOT saturated (20 cores, load 4-5, 3 jobs running), but the runner PO
 - `gx10-runner-4..10` are all inactive (no flapping).
 - While the runners were idle, all three workspaces were reset to main and cleaned: 0 dirty files, sparse unset, 0 skip-worktree flags.
 - Disk on / is 82% used - worth watching before adding more runners, since each workspace is a full checkout.
+
+## Update 2026-12-22 02:48Z: a 4th runner added
+- Registered `gx10-arm64-linux-4` (dir `~/gx10-runner-4`, unit `gx10-runner-4.service`, labels self-hosted,Linux,ARM64,gx10) with a fresh registration token passed over stdin.
+- Verified via the API: 4 runners online. Journal: 'Connected to GitHub' / 'Listening for Jobs'.
+- Disk: ~5.8G more per runner; / was 82% before (162G free), so still room for a few, not many.
