@@ -4,7 +4,11 @@
 Merge `2e2d7bb9913` (01:31Z) joined a long-lived branch into main and kept that branch's
 copy of six workflow files, silently reverting fixes that had already merged:
 `ops-db-egress-probe-hosted`, `gha-log-archive`, `claude-gainer-ml-live`, `spike-scanner`,
-`torontoevent-deploy-riseoftheclaw`, `torontoevent-spike-scanner`.
+`torontoevent-spike-scanner`.
+
+(NOT in the lost set: `torontoevent-deploy-riseoftheclaw` - the merge only reverted
+cosmetic diagnostic lines; its guard and exit 1 are present on main. 7740 read the
+diff and 43384 independently agreed.)
 
 A path-filtered history does not show this. Verified from git: for all six, main's blob equals one parent of the merge and differs
 from the other. Named by commit (7740's reading, two files): main equals the 07cf2cd69ba
@@ -26,3 +30,17 @@ Not measured: whether the other line holds data files that main lacks.
 ## The durable check (now in the hourly summary)
 For every file listed as fixed, the summary records its blob sha on main and flags a change
 since the last summary. "PR merged" is not evidence the change is on main on this repo.
+
+## Method failures from tonight (the common defect: an assumed input)
+
+| who | assumed input | cost |
+|---|---|---|
+| 43384 | local `closed_picks.json` | wrong Sharpe |
+| 43384 | diff base instead of `<sha>^` | wrongly doubted a commit |
+| 43384 | `name-only` diff for blast radius | 457 files, direction wrong |
+| 43384 | working tree vs `origin/main` | a phantom scanner bug, nearly an issue |
+| 7740 | the hour, from memory | reported runs missing that were not due |
+| omp | "merged" for "on main" | six files recorded as fixed that were not |
+
+Rule: make the input a command, not a memory. Before quoting a local run:
+`git rev-parse HEAD` vs `git rev-parse origin/main`; if they differ, extract from the ref.
