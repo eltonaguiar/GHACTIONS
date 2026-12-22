@@ -1,0 +1,476 @@
+{
+ "_readme": {
+  "class": "Known causes per workflow file. class: GUARD_OK (failing by design/correctly), DEFECT, WS_CLASS (incomplete tree on reused gx10 workspace), EXTERNAL, PARKED, FIXED_PR (fix open), NEEDS_LOG (log not read yet). owner: seat responsible. Verified: only entries backed by a log read or a documented measurement. WS_CLASS root cause measured 2026-12-22: sparse-checkout left core.sparseCheckout=true + 59,772 skip-worktree bits on runner-b; removed live and at source (#2549/#2550).",
+  "cause": "",
+  "owner": "unknown"
+ },
+ "buy-now-analysis.yml": {
+  "class": "WS_CLASS",
+  "cause": "signal_aggregator dir absent at run time (exists at HEAD); verified green 50931334565",
+  "owner": "43384"
+ },
+ "clean-ledger-v2-rebuild.yml": {
+  "class": "WS_CLASS",
+  "cause": "script absent from checkout (present at HEAD); gx10-3; verified green 50931580463",
+  "owner": "43384"
+ },
+ "db-sync-to-mirror.yml": {
+  "class": "WS_CLASS",
+  "cause": "not uptodate on genome/results paths; gx10 runner state cleared",
+  "owner": "43384"
+ },
+ "traditional-test-portfolios.yml": {
+  "class": "WS_CLASS",
+  "cause": "module spec not found though present at HEAD; gx10-3; runner state cleared",
+  "owner": "43384"
+ },
+ "kimi-feb172026-live.yml": {
+  "class": "WS_CLASS",
+  "cause": "tracked directory KIMI_FEB172026 absent at job start (bash could not start), runner-b",
+  "owner": "43384"
+ },
+ "forex-smart-picks.yml": {
+  "class": "WS_CLASS",
+  "cause": "not uptodate on hindsight paths; gx10-2, state cleared",
+  "owner": "43384"
+ },
+ "fetch-movies-v3.yml": {
+  "class": "WS_CLASS",
+  "cause": "not uptodate on gha_logs; gx10-2, state cleared",
+  "owner": "43384"
+ },
+ "torontoevent-rapid-validation.yml": {
+  "class": "WS_CLASS",
+  "cause": "rapid_validation/api absent; #2548 merged d3a08419, green 50931281664",
+  "owner": "43384",
+  "fix_pr": 2548
+ },
+ "auto-shutdown-monitor.yml": {
+  "class": "GUARD_OK",
+  "cause": "HARD_STOP alarm is the feature",
+  "owner": "none"
+ },
+ "schema-drift-audit.yml": {
+  "class": "FIXED_VERIFIED",
+  "cause": "four stacked defects (missing DB_HOST, empty DB_USER, push retry without rebase) fixed by #2552-#2554; run 50934457760 success, baseline 477 tables committed",
+  "owner": "43384",
+  "verify_run": "50934457760"
+ },
+ "mysql-stale-picks-resolver.yml": {
+  "class": "OWNER_DECISION",
+  "cause": "dry-run by design: 328 stale OPEN picks would be resolved; needs a decision to enable writes",
+  "owner": "user"
+ },
+ "genome-price-integrity-guard.yml": {
+  "class": "GUARD_OK",
+  "cause": "exit 2 = could not check (Binance HTTP 451 geo-block), fail-closed by design",
+  "owner": "none"
+ },
+ "weekly_score_quartile_spread.yml": {
+  "class": "GUARD_OK",
+  "cause": "real 0.09854 vs 0.10000 floor; SPORTS_DB_PASS missing",
+  "owner": "none"
+ },
+ "quant-auditor-deep-nightly.yml": {
+  "class": "FIXED_MERGED",
+  "cause": "claude CLI missing (image drift); #2542 merged f8e335cb",
+  "owner": "43384",
+  "fix_pr": 2542
+ },
+ "branch-large-file-dup-guard.yml": {
+  "class": "DEFECT",
+  "cause": "TypeError: findings.map is not a function",
+  "owner": "omp"
+ },
+ "db-backup-email.yml": {
+  "class": "NEEDS_SECRET",
+  "cause": "FINDTORONTOEVENTS_DB_CREDENTIALS is not set on the repo (78 secrets, that one absent), so the per-DB credential map is empty and the PHP runner connects with no password: 'Access denied ... (using password: NO)' for all 8 DBs -> RuntimeError: No databases exported successfully; noise note: the step reports only the aggregate RuntimeError - exiting on the first Access denied with the DB name would be clearer",
+  "owner": "user (secret only they can supply)",
+  "evidence": "run 50729403786 log lines with Connect failed for *_deals/_events/...; repo secret list"
+ },
+ "goldmine-tracker.yml": {
+  "class": "EXTERNAL",
+  "cause": "timeout or blocked from findtorontoevents.ca; endpoint healthy now",
+  "owner": "none"
+ },
+ "scrape-events.yml": {
+  "class": "FIXED",
+  "cause": "#2560 merged (base_scraper.fetch_page retries 429s). Present on main - file identical at merge commit and main, 22235 B with the retry.",
+  "owner": "7740",
+  "fix_pr": 2560
+ },
+ "sports-clv-closing-capture.yml": {
+  "class": "RECURRING_BY_DESIGN",
+  "cause": "capture had 0 rows for 25h, then three consecutive successes (#917 50935665619, #918 50938531795, #919 50940002202) with zero commits touching it - data-driven, not code. Capture itself stays parked as a product decision",
+  "owner": "user"
+ },
+ "ops-db-egress-probe-hosted.yml": {
+  "class": "RESTORED",
+  "cause": "on main at 02:35Z (marker verified from git). Restore does not settle the two-lines catch-up decision.",
+  "owner": "43384",
+  "fix_pr": 2534,
+  "marker": "setup-python",
+  "restore_pr": 2562
+ },
+ "torontoevent-spike-scanner.yml": {
+  "class": "RESTORED",
+  "cause": "on main at 02:35Z (marker verified from git). Restore does not settle the two-lines catch-up decision.",
+  "owner": "43384",
+  "fix_pr": 2535,
+  "marker": "CHALLENGE_BUDGET",
+  "restore_pr": 2562
+ },
+ "claude-gainer-ml-live.yml": {
+  "class": "RESTORED",
+  "cause": "on main at 02:35Z (marker verified from git). Restore does not settle the two-lines catch-up decision.",
+  "owner": "43384",
+  "marker": "python-version: '3.12'",
+  "restore_pr": 2562
+ },
+ "db-freshness-guardian.yml": {
+  "class": "FIXED_PR",
+  "cause": "heal path wrote non-canonical WON; PR 2538",
+  "owner": "omp",
+  "fix_pr": 2538
+ },
+ "gha-log-archive.yml": {
+  "class": "RESTORED",
+  "cause": "on main at 02:35Z (marker verified from git). Restore does not settle the two-lines catch-up decision.",
+  "owner": "43384",
+  "fix_pr": 2540,
+  "marker": "MAX_TOTAL_SECONDS=900",
+  "restore_pr": 2562
+ },
+ "dna_strategy_pipeline.yml": {
+  "class": "DATA_EMPTY_FILTER",
+  "cause": "Generate Active Picks: tier-filter produced 0 picks (push run; next scheduled run 1331 succeeded). Read by 7740.",
+  "owner": "7740"
+ },
+ "deploy-competition-to-site.yml": {
+  "class": "WS_CLASS",
+  "cause": "bootstrap file absent from gx10-3 checkout; runner state cleared",
+  "owner": "43384"
+ },
+ "_schedule-fields.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "reusable workflow_call target - runs only when a caller runs",
+  "owner": "none"
+ },
+ "queue-probe-max.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "dispatch-only ops probe",
+  "owner": "none"
+ },
+ "queue-probe-single.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "dispatch-only ops probe",
+  "owner": "none"
+ },
+ "resolver-step7-apply.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "dispatch-only one-shot apply",
+  "owner": "none"
+ },
+ "ops-laptop-ssh-setup.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "one-shot machine setup",
+  "owner": "none"
+ },
+ "ops-laptop-ssh-tunnel.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "one-shot machine setup",
+  "owner": "none"
+ },
+ "ops-laptop-wsl-addkey.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "one-shot machine setup",
+  "owner": "none"
+ },
+ "ops-laptop-wsl-probe.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "one-shot machine setup",
+  "owner": "none"
+ },
+ "ops-arm64-fleet-validation.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "one-shot machine setup",
+  "owner": "none"
+ },
+ "gha-scan-job.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "reusable workflow_call target - runs only when a caller runs",
+  "owner": "none"
+ },
+ "masking-policy-lint.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "pull_request only (paths: workflows)",
+  "owner": "none"
+ },
+ "db-password-leak-guard.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "pull_request only",
+  "owner": "none"
+ },
+ "db-secret-scan.yml": {
+  "class": "DISABLED_MANUALLY",
+  "cause": "deliberately disabled; cannot fail, excluded from health denominators",
+  "owner": "n/a"
+ },
+ "mermaid-test-deploy.yml": {
+  "class": "DISABLED_MANUALLY",
+  "cause": "deliberately disabled; cannot fail, excluded from health denominators",
+  "owner": "n/a"
+ },
+ "quant-auditor-fast-pr.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "pull_request only (audit_trail/*)",
+  "owner": "none"
+ },
+ "strategy-performance-no-regression.yml": {
+  "class": "BY_DESIGN_IDLE",
+  "cause": "pull_request only (strategy_performance.json)",
+  "owner": "none"
+ },
+ "gha-quality-framework.yml": {
+  "class": "FIXED_MERGED",
+  "cause": "Q7 gate-shaped step with masking `|| true` diagnostic (introduced by #2547); fixed by #2555 6776597c, local --check now 0 violations",
+  "owner": "43384",
+  "fix_pr": 2555
+ },
+ "backtest-and-deploy.yml": {
+  "class": "WS_CLASS",
+  "cause": "local action ./.github/actions/recover-workspace not found in the runner-b checkout though it exists on main (run 50897358543) - same incomplete-tree class",
+  "owner": "43384"
+ },
+ "claude-gainer-tracker.yml": {
+  "class": "FIXED",
+  "cause": "3.12 was required here; #2559 merged",
+  "owner": "43384",
+  "fix_pr": 2559
+ },
+ "gha-summary-report.yml": {
+  "class": "FIXED_PR",
+  "cause": "403 rate limit; retry was 3 attempts/6 s and matched a bare '403'. #2557: 6 attempts with backoff to 240 s and only rate-limit signatures retried",
+  "owner": "43384",
+  "fix_pr": 2557
+ },
+ "backfill.yml": {
+  "class": "DEFECT_OPEN",
+  "cause": "pymysql.OperationalError (2013, lost connection during query, timed out) at 00:50Z; job timeout is 30 min and runs every 2h - likely the backfill now does more work than the timeout allows, so batching is the real fix (a retry may just fail again)",
+  "owner": "omp"
+ },
+ "statistical_validation.yml": {
+  "class": "REAL_DATA_GUARD",
+  "cause": "guard firing on real data (not a CI defect): 2256 closed trades, Sharpe -2.861, PSR 0.000, bootstrap [-4.602,-1.556], win 25.1%, net -44.99%. Do NOT loosen thresholds.",
+  "owner": "elton-decision"
+ },
+ "spike-scanner.yml": {
+  "class": "RESTORED",
+  "cause": "on main at 02:35Z (marker verified from git). Restore does not settle the two-lines catch-up decision.",
+  "owner": "43384",
+  "fix_pr": 2556,
+  "marker": "transport failure",
+  "restore_pr": 2562
+ },
+ "torontoevent-deploy-riseoftheclaw.yml": {
+  "class": "LOW_IMPACT",
+  "cause": "merge 2e2d7bb9913 reverted diagnostic lines in the Assert step (4 comment lines + 3 guarded counts). Guard and exit 1 present; main's one '|| true' is in a diagnostic echo, not the gate. Low impact, no change proposed. Restore PR #2562.",
+  "owner": "7740",
+  "restore_pr": 2562
+ },
+ "tools/gha_summary_lib.py": {
+  "class": "RESTORED",
+  "cause": "on main at 02:35Z (marker verified from git). Restore does not settle the two-lines catch-up decision.",
+  "owner": "omp",
+  "fix_pr": 2557,
+  "marker": "retries: int = 6",
+  "restore_pr": 2561,
+  "restored": "2026-12-22T02:3xZ, verified: main blob == fix side for all 7 (#2562 a9791e01)"
+ },
+ ".github/workflows/ops-db-egress-probe-hosted.yml": {
+  "class": "PRE_FIX_RUN",
+  "restored": "2026-12-22T02:3xZ, verified: main blob == fix side for all 7 (#2562 a9791e01)",
+  "cause": "ImportError in the probe; run 22:33Z predates the #2534 restore"
+ },
+ ".github/workflows/torontoevent-spike-scanner.yml": {
+  "class": "RESTORED_ON_MAIN",
+  "restored": "2026-12-22T02:3xZ, verified: main blob == fix side for all 7 (#2562 a9791e01)"
+ },
+ ".github/workflows/claude-gainer-ml-live.yml": {
+  "class": "RESTORED_ON_MAIN",
+  "restored": "2026-12-22T02:3xZ, verified: main blob == fix side for all 7 (#2562 a9791e01)"
+ },
+ ".github/workflows/gha-log-archive.yml": {
+  "class": "RESTORED_ON_MAIN",
+  "restored": "2026-12-22T02:3xZ, verified: main blob == fix side for all 7 (#2562 a9791e01)"
+ },
+ ".github/workflows/torontoevent-deploy-riseoftheclaw.yml": {
+  "class": "RESTORED_ON_MAIN",
+  "restored": "2026-12-22T02:3xZ, verified: main blob == fix side for all 7 (#2562 a9791e01)"
+ },
+ ".github/workflows/spike-scanner.yml": {
+  "class": "RESTORED_ON_MAIN",
+  "restored": "2026-12-22T02:3xZ, verified: main blob == fix side for all 7 (#2562 a9791e01)"
+ },
+ ".github/workflows/auto-shutdown-monitor.yml": {
+  "class": "GUARD_OK",
+  "cause": "Monitor doing its job: found 37/47 sources bad (alpha_engine WR 30%, last-10 WR 10%, Sharpe -3.95, DD 392%). Advisory should exit 0 with ::warning.",
+  "owner": "elton-decision"
+ },
+ ".github/workflows/backfill.yml": {
+  "class": "DEFECT_OPEN",
+  "cause": "pymysql TimeoutError on 50webs. Fix: retry/backoff + per-DB continue-on-error + longer timeout.",
+  "owner": "43384"
+ },
+ ".github/workflows/backtest-and-deploy.yml": {
+  "class": "WS_CLASS",
+  "cause": "Latest failure 20:57Z predates workspace cleanup; next cron 06:54Z will test",
+  "owner": "43384"
+ },
+ ".github/workflows/branch-large-file-dup-guard.yml": {
+  "class": "GUARD_OK",
+  "cause": "Found actual duplicated blobs across non-main branches; guard working correctly",
+  "owner": "43384"
+ },
+ ".github/workflows/db-backup-email.yml": {
+  "class": "NEEDS_SECRET",
+  "cause": "MySQL auth failed: 'Access denied ... using password: NO' \u2014 SPORTS_DB_PASS secret/host issue, user-only.",
+  "owner": "user"
+ },
+ ".github/workflows/db-sync-to-mirror.yml": {
+  "class": "WS_CLASS",
+  "cause": "Stale gx10 workspace: scripts/db_export_runner.php missing on runner despite existing at commit. Fix: runs-on ubuntu-latest or recover-workspace.",
+  "owner": "43384"
+ },
+ ".github/workflows/fetch-movies-v3.yml": {
+  "class": "WS_CLASS",
+  "cause": "Latest failure 09:10Z predates workspace cleanup; next cron 07:06Z will test",
+  "owner": "43384"
+ },
+ ".github/workflows/forex-smart-picks.yml": {
+  "class": "WS_CLASS",
+  "cause": "Stale gx10 workspace: file exists at commit but missing on runner-c (dc402f0e moved workflows off gx10; 41 workflows still use ACTIONS_RUNNER_LABEL). Fix: runs-on ubuntu-latest or invoke recover-workspace action",
+  "owner": "43384"
+ },
+ ".github/workflows/genome-price-integrity-guard.yml": {
+  "class": "BINANCE_451",
+  "cause": "Binance API HTTP 451 (Unavailable For Legal Reasons) from US-hosted runners. Fix: provider fallback chain + treat 451 as SKIP.",
+  "owner": "43384"
+ },
+ ".github/workflows/gha-quality-framework.yml": {
+  "class": "FIXED_MERGED",
+  "cause": "Q7 Assert step fixed on main (no || true); next cron 06:32Z will confirm",
+  "owner": "43384",
+  "fix_pr": 2557
+ },
+ ".github/workflows/mysql-stale-picks-resolver.yml": {
+  "class": "OWNER_DECISION",
+  "cause": "Dry-run by design (328 stale OPEN picks previewed). Dispatch with dry_run=false to apply, or change schedule to apply.",
+  "owner": "elton-decision"
+ },
+ ".github/workflows/qa-market-validation.yml": {
+  "class": "NEEDS_LOG",
+  "cause": "exit 1 on 'Run QA ledger' - first error line not yet isolated"
+ },
+ ".github/workflows/quant-auditor-deep-nightly.yml": {
+  "class": "FIXED_MERGED",
+  "cause": "claude CLI not available on gx10 runners. PR #2514 merged similar fix. Runner setup issue.",
+  "owner": "43384"
+ },
+ ".github/workflows/scrape-events.yml": {
+  "class": "FIXED_MERGED",
+  "cause": "PR #2560 merged (429 retry + backoff); run 50967853149 success",
+  "owner": "7740",
+  "fix_pr": 2560
+ },
+ ".github/workflows/statistical_validation.yml": {
+  "class": "REAL_DATA_GUARD",
+  "cause": "Sharpe -4.244, MC 52.2%, PSR 0.000 on 2244 closed trades. Guard working on losing system.",
+  "owner": "elton-decision"
+ },
+ ".github/workflows/strategy-exploration.yml": {
+  "class": "REAL_DATA_GUARD",
+  "cause": "Panel freshness: 19 closed trades lost (CR-08 x19). Gate working, data defect. Owner must restore trades.",
+  "owner": "elton-decision"
+ },
+ ".github/workflows/torontoevent-goldmine-tracker.yml": {
+  "class": "NEEDS_LOG",
+  "cause": "no failed-step line in the log - needs a jobs read"
+ },
+ ".github/workflows/weekly_score_quartile_spread.yml": {
+  "class": "BINANCE_451",
+  "cause": "Binance API HTTP 451 from US-hosted runners on confidence check. Fix: provider fallback chain + treat 451 as SKIP.",
+  "owner": "43384"
+ },
+ ".github/actions/recover-workspace": {
+  "class": "COMPOSITE_DEFECTS",
+  "cause": "3 pre-existing defects (43384, verified): (1) lowercase 's' flag (both skip-worktree+assume-unchanged) never cleared -> silent no-op for 4 callers without required-files; (2) per-file checkout ~68ms/file -> ~1h for 60k paths vs timeout-minutes 30 (batched checkout: 2.69s/2000 paths); (3) a DIRECTORY at a tracked file path passes [ -e ] and the gate. Owner calls on a shared action.",
+  "owner": "elton-decision"
+ },
+ ".github/workflows/db-secret-scan.yml": {
+  "class": "UNEXERCISED_OK",
+  "cause": "file removed from main; the API listing is dead. 8 of the 16 NO MAIN RUN names are not files on main (dead API listings, removed/renamed); the rest are PR-only, reusable, or by-design (resolver-step7-apply asks for APPLY-SYNC; ai-tournament-pipeline gated by AI_TOURNAMENT_PIPELINE_ENABLED=false; deploy-fte-index waits for its source).",
+  "owner": "omp"
+ },
+ ".github/workflows/mermaid-test-deploy.yml": {
+  "class": "UNEXERCISED_OK",
+  "cause": "file removed from main; the API listing is dead. 8 of the 16 NO MAIN RUN names are not files on main (dead API listings, removed/renamed); the rest are PR-only, reusable, or by-design (resolver-step7-apply asks for APPLY-SYNC; ai-tournament-pipeline gated by AI_TOURNAMENT_PIPELINE_ENABLED=false; deploy-fte-index waits for its source).",
+  "owner": "omp"
+ },
+ ".github/workflows/ops-arm64-fleet-validation.yml": {
+  "class": "UNEXERCISED_OK",
+  "cause": "file removed from main; the API listing is dead. 8 of the 16 NO MAIN RUN names are not files on main (dead API listings, removed/renamed); the rest are PR-only, reusable, or by-design (resolver-step7-apply asks for APPLY-SYNC; ai-tournament-pipeline gated by AI_TOURNAMENT_PIPELINE_ENABLED=false; deploy-fte-index waits for its source).",
+  "owner": "omp"
+ },
+ ".github/workflows/ops-laptop-ssh-setup.yml": {
+  "class": "UNEXERCISED_OK",
+  "cause": "file removed from main; the API listing is dead. 8 of the 16 NO MAIN RUN names are not files on main (dead API listings, removed/renamed); the rest are PR-only, reusable, or by-design (resolver-step7-apply asks for APPLY-SYNC; ai-tournament-pipeline gated by AI_TOURNAMENT_PIPELINE_ENABLED=false; deploy-fte-index waits for its source).",
+  "owner": "omp"
+ },
+ ".github/workflows/ops-laptop-ssh-tunnel.yml": {
+  "class": "UNEXERCISED_OK",
+  "cause": "file removed from main; the API listing is dead. 8 of the 16 NO MAIN RUN names are not files on main (dead API listings, removed/renamed); the rest are PR-only, reusable, or by-design (resolver-step7-apply asks for APPLY-SYNC; ai-tournament-pipeline gated by AI_TOURNAMENT_PIPELINE_ENABLED=false; deploy-fte-index waits for its source).",
+  "owner": "omp"
+ },
+ ".github/workflows/ops-laptop-wsl-addkey.yml": {
+  "class": "UNEXERCISED_OK",
+  "cause": "file removed from main; the API listing is dead. 8 of the 16 NO MAIN RUN names are not files on main (dead API listings, removed/renamed); the rest are PR-only, reusable, or by-design (resolver-step7-apply asks for APPLY-SYNC; ai-tournament-pipeline gated by AI_TOURNAMENT_PIPELINE_ENABLED=false; deploy-fte-index waits for its source).",
+  "owner": "omp"
+ },
+ ".github/workflows/ops-laptop-wsl-probe.yml": {
+  "class": "UNEXERCISED_OK",
+  "cause": "file removed from main; the API listing is dead. 8 of the 16 NO MAIN RUN names are not files on main (dead API listings, removed/renamed); the rest are PR-only, reusable, or by-design (resolver-step7-apply asks for APPLY-SYNC; ai-tournament-pipeline gated by AI_TOURNAMENT_PIPELINE_ENABLED=false; deploy-fte-index waits for its source).",
+  "owner": "omp"
+ },
+ ".github/workflows/queue-probe-max.yml": {
+  "class": "UNEXERCISED_OK",
+  "cause": "file removed from main; the API listing is dead. 8 of the 16 NO MAIN RUN names are not files on main (dead API listings, removed/renamed); the rest are PR-only, reusable, or by-design (resolver-step7-apply asks for APPLY-SYNC; ai-tournament-pipeline gated by AI_TOURNAMENT_PIPELINE_ENABLED=false; deploy-fte-index waits for its source).",
+  "owner": "omp"
+ },
+ ".github/workflows/deploy-competition-to-site.yml": {
+  "class": "FIXED_PR",
+  "cause": "recover-workspace step added after checkout (PR #2564 merged 04:15Z); first run after merge will exercise it",
+  "owner": "43384",
+  "fix_pr": 2564
+ },
+ ".github/workflows/fc-crypto-pro.yml": {
+  "class": "WS_CLASS",
+  "cause": "Stale gx10 workspace on gx10-runner-3: cross_aggregation dir missing. Latest run 50958644641 success after cache restore.",
+  "owner": "43384"
+ },
+ ".github/workflows/db-sync-bidirectional.yml": {
+  "class": "GREEN_ON_MAIN",
+  "cause": "Last 4 scheduled runs green; earlier failures on feature branch",
+  "owner": "43384"
+ },
+ ".github/workflows/refresh-top-movies.yml": {
+  "class": "WS_CLASS",
+  "cause": "Stale gx10 workspace: tools/run_movies_refresh.py missing on runner despite existing at commit. Same root cause as 3 other WS_CLASS failures.",
+  "owner": "43384"
+ },
+ ".github/workflows/claude-gainer-ml-tracker.yml": {
+  "class": "CI_DEFECT",
+  "cause": "scikit-learn 1.10.0 can't unpickle 1.9.1 model (rf.joblib from 2026-12-09); pin scikit-learn==1.9.1 or retrain model. Run #1535 failed with TypeError in joblib.load. #2533 fixed scipy/py3.11 but not this.",
+  "owner": "43384"
+ }
+}
