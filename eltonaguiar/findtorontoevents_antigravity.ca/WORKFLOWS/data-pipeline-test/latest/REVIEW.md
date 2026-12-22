@@ -25,3 +25,12 @@ Pre-merge run 50935588453 (2026-12-22T00:30:11Z) was still green with `FAIL BTC/
 ## Caveat
 
 The health-report push needed 4 attempts (`Pushed successfully on attempt 4`) because main moves fast; it landed. Full evidence in `reviews/REVIEW-EVIDENCE-2026-12-22-postfix.md`.
+
+## Whole-log scan (promotion condition 3: no other producer failed)
+
+`gh run view 50989456194 --log` = 597 lines. Grep for `ERROR|Exception|Traceback|failed|FAIL|Error` returned 24 lines, all accounted for:
+- `2026-12-22T06:23:32.7657197Z ERROR:data_fetcher_enhanced:binance: All 5 attempts failed` and `2026-12-22T06:24:20.0644888Z ERROR:data_fetcher_enhanced:binance: All 5 attempts failed` — binance HTTP 451 geo-block on the runner; OKX succeeded on attempt 1 for both BTC/USDT and ETH/USDT (`2026-12-22T06:23:34.8167288Z INFO:data_fetcher_enhanced:✓ Successfully fetched from okx`).
+- `2026-12-22T06:25:22.2902503Z ERROR:data_fetcher_enhanced:alphavantage: All 5 attempts failed` ("This is a premium endpoint") — forex fell through to `frankfurter: Success on attempt 1`, result `OK EUR/USD: 41 rows`.
+- `Push failed on attempt 1 (ref-lock race)`, `Push failed on attempt 2 (ref-lock race)`, `Push failed on attempt 3, backing off 12s...` — followed by `2026-12-22T06:26:26.5466379Z Pushed successfully on attempt 4`.
+
+Every step of job `test-data-sources` concluded success; the only failed producers were upstream exchanges the workflow is designed to fall back from, and every fallback produced rows.
