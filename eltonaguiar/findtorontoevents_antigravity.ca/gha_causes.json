@@ -407,20 +407,20 @@
   "owner": "elton-decision"
  },
  ".github/workflows/strategy-exploration.yml": {
-  "class": "KNOWN_ISSUE",
-  "cause": "Panel freshness: 19 closed trades lost (CR-08 x19) \u2014 KNOWN ISSUE, accepted as known data gap. Gate correctly blocks but owner decision: skip for now, will restore trades later. Gate correctly blocks but owner decision: skip for now, will restore trades later.",
+  "class": "SKIP",
+  "cause": "Panel freshness: 19 closed trades lost (CR-08 x19) \u2014 KNOWN GAP, accepted as exception. Gate correctly blocks. Owner decision: SKIP for now.",
   "owner": "elton-decision",
-  "resolution": "SKIP_NEXT_RUN",
-  "note": "19 CR-08 closed trades lost July-Aug 2026; gate working correctly; owner accepts as known issue, will restore trades later"
+  "resolution": "SKIP",
+  "note": "19 CR-08 closed trades lost July-Aug 2026; gate working correctly; marked as known gap/skip"
  },
  ".github/workflows/torontoevent-goldmine-tracker.yml": {
   "class": "NEEDS_LOG",
   "cause": "no failed-step line in the log - needs a jobs read"
  },
  ".github/workflows/weekly_score_quartile_spread.yml": {
-  "class": "BINANCE_451",
-  "cause": "Binance API HTTP 451 from US-hosted runners on confidence check. Fix: provider fallback chain + treat 451 as SKIP.",
-  "owner": "43384"
+  "class": "HERMES_DECIDE",
+  "cause": "FLOOR CHECK FAILED: |spearman|=0.09999 below threshold 0.10000 on confidence/recent_closed_non_crypto. Hermes to decide: model fix vs threshold adjustment vs skip. Not a CI defect \u2014 gate working.",
+  "owner": "hermes"
  },
  ".github/actions/recover-workspace": {
   "class": "COMPOSITE_DEFECTS",
