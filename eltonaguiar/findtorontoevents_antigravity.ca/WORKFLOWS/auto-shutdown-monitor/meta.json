@@ -1,93 +1,94 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "auto-shutdown-monitor",
- "file": "auto-shutdown-monitor.yml",
- "path": ".github/workflows/auto-shutdown-monitor.yml",
  "category": "scheduled",
- "shard": 1,
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 1.0,
+  "failure_pct": 0.0,
+  "minutes": 8.0,
+  "runs": 8,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/auto-shutdown-monitor/logs/",
+   "run_id": 48018400020
+  },
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/auto-shutdown-monitor/jobs_48018400020.json",
+   "run_id": 48018400020
+  },
+  "workflow_yml": {
+   "bytes": 4081,
+   "captured_at": "2026-12-22T11:27:00Z",
+   "git_blob_sha": "90b4ef8d55a84ea4dea933ca1720b907fac86fa4",
+   "sha256": "dff57e0d442b102849aed357ec20c389fb3283de07a80d24561a1c01daf54834",
+   "source": "origin/main via raw.githubusercontent.com (.github/workflows), refreshed 2026-12-22"
+  }
+ },
+ "file": "auto-shutdown-monitor.yml",
  "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-22T08:54:26Z",
+  "branch": "main",
+  "conclusion": "failure",
+  "head_sha": "ea761e6a6739d34e4dc53f969ee9dbb50c7ce252",
+  "id": 51008803307
+ },
+ "last_reviewed_utc": "2026-12-22T11:26:00Z",
+ "last_verified_run_id": 51008803307,
+ "metrics_measured": {
+  "avg_minutes": 0.93,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 3,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "measured_utc": "2026-12-14",
+  "method": "read of WORKFLOWS/auto-shutdown-monitor/workflow.yml; every output step tees to /tmp or echoes to the log, no git add and no API POST",
+  "non_writer_readers": 0,
+  "note": "reads the stocks DB and UPDATEs trading_picks.closed_at as a side-effect, but the defect (21/39 sources HARD_STOP) exists only in the run log; no artifact reaches any page.",
+  "on_main": false,
+  "state": "none",
+  "writes": "(none) monitor output captured to /tmp/monitor_report.txt on the runner only - HARD_STOP sources are echoed to the run log; nothing is committed or posted"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "writes": []
+ },
+ "path": ".github/workflows/auto-shutdown-monitor.yml",
+ "priority": {
+  "avg_minutes": 1.0,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+  "runs": 8,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-22",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 1,
+ "slug": "auto-shutdown-monitor",
  "triggers": [
   "schedule",
   "workflow_dispatch"
  ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 49243912867,
-  "conclusion": "failure",
-  "at": "2026-12-14T08:25:03Z",
-  "branch": "main"
- },
  "verdict": "RED",
- "verdict_note": "RED: run 49243912867 (schedule main 2026-12-14T08:25Z) failed with '##[error]HARD_STOP sources detected' — 40 sources, 31 problems, 23 HARD_STOP, 4 DEMOTE_TO_PAPER. Delta vs 12-13: +1 source, +1 problem, +1 HARD_STOP (etf_scanner: n=26 WR=4% last10=0%), none cleared. Gate is correct after #2199 made it reachable; the open defect is the 23 strategies past hard-stop thresholds (strategy decision, not a workflow edit). Second consecutive red.",
- "evidence": {
-  "log": {
-   "run_id": 48018400020,
-   "files": 1,
-   "path": "runs/auto-shutdown-monitor/logs/"
-  },
-  "run_json": {
-   "run_id": 48018400020,
-   "jobs": 1,
-   "path": "runs/auto-shutdown-monitor/jobs_48018400020.json"
-  },
-  "workflow_yml": {
-   "sha256": "972f6df8ba4c04fbc021e280882afd0c6fae07097824b845e4a9b06a57060564",
-   "bytes": 2161,
-   "git_blob_sha": "e7b736566caf5d0560e511ececbcc763441c3f06",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-14",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 8.0,
-  "runs": 8,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 1.0,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q4",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.93,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 8,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": null,
- "output_chain": {
-  "writes": "(none) monitor output captured to /tmp/monitor_report.txt on the runner only - HARD_STOP sources are echoed to the run log; nothing is committed or posted",
-  "on_main": false,
-  "non_writer_readers": 0,
-  "state": "none",
-  "note": "reads the stocks DB and UPDATEs trading_picks.closed_at as a side-effect, but the defect (21/39 sources HARD_STOP) exists only in the run log; no artifact reaches any page.",
-  "measured_utc": "2026-12-14",
-  "method": "read of WORKFLOWS/auto-shutdown-monitor/workflow.yml; every output step tees to /tmp or echoes to the log, no git add and no API POST"
- },
- "reviewed_by": "hermes-cron-fleet-review",
- "last_reviewed_utc": "2026-12-14T08:45:00Z"
+ "verdict_note": "RED held — re-evidence 2026-12-22. Run 51008803307 (schedule, attempt 3, run_number 234, created 2026-12-22T08:17:04Z, completed 2026-12-22T08:54:26Z, conclusion failure, head ea761e6a67). Log: 'Auto-Shutdown Monitor — 47 sources checked', 'Problems: 37', '  🔴 etf_scanner                         n=  30 WR=3% last10_WR=0% Sharpe=-3.57 [HARD_STOP] | drawdown=240% of cumulative profits>20%', '##[error]HARD_STOP sources detected - review the monitor output above', '##[error]Process completed with exit code 1.'. Counts in the report: HARD_STOP 28, DEMOTE_TO_PAPER 4, OK 10, NO_DATA 5 (47 sources). Prior recorded run 49243912867 (2026-12-14) had 40 sources, 31 problems, 23 HARD_STOP, 4 DEMOTE_TO_PAPER: now +7 sources, +6 problems, +5 HARD_STOP. Consecutive failing main runs: 50464109451 (12-19), 50600703203 (12-20), 50759094361 (12-21), 51008803307 (12-22). The second job backfill-pnl succeeded: 'Found 413 rows with NULL pnl_pct and valid entry/exit prices', 'Fixed: 331 rows | Skipped (no valid prices): 54 | Sign violations: 28', 'closed_at backfill: 403 rows'. Whole-log scan: 722 lines, 3 pattern hits (the two ##[error] lines above plus one echoed echo line in the backfill-pnl script).",
+ "workflow_state": "active"
 }

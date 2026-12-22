@@ -1,100 +1,101 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "db-sync-to-mirror",
- "file": "db-sync-to-mirror.yml",
- "path": ".github/workflows/db-sync-to-mirror.yml",
  "category": "scheduled",
- "shard": 3,
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 2.6,
+  "failure_pct": 0.0,
+  "minutes": 50.0,
+  "runs": 19,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/db-sync-to-mirror/logs/",
+   "run_id": 48007632586
+  },
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/db-sync-to-mirror/jobs_48007632586.json",
+   "run_id": 48007632586
+  },
+  "workflow_yml": {
+   "bytes": 28511,
+   "captured_at": "2026-12-22T11:27:00Z",
+   "git_blob_sha": "efb45d4d38002a98737b9837adb21f8c4b053ba3",
+   "sha256": "5bcafd2fe669a19528c6ee6f39504e4d67895900e2c021ed571358dbcd3c5c4e",
+   "source": "origin/main via raw.githubusercontent.com (.github/workflows), refreshed 2026-12-22"
+  }
+ },
+ "file": "db-sync-to-mirror.yml",
  "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-22T07:53:19Z",
+  "branch": "main",
+  "conclusion": "failure",
+  "head_sha": "a22571f00635bdaea46ecd6ffbcfad1edf25d40e",
+  "id": 50996454096
+ },
+ "last_reviewed_utc": "2026-12-22T11:26:00Z",
+ "last_verified_run_id": 50996454096,
+ "metrics_measured": {
+  "avg_minutes": 2.97,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 3,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "measured_by": "hermes-cron fleet review 2026-12-13",
+  "non_writer_readers": 0,
+  "note": "Run 49125264342/49130317351: export + FTP upload succeed, import login rejected 1045 on all 10 DBs, so no mirror row is written. Consumers are the torontoevent.net site (PHP), outside this repo; readers are not countable here.",
+  "on_main": false,
+  "state": "none",
+  "writes": "torontoevent.net MySQL mirror rows (FTP dumps to _sync_dumps/ then imported by _db_import_tmp.php); no repo file"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "writes": []
+ },
+ "path": ".github/workflows/db-sync-to-mirror.yml",
+ "priority": {
+  "avg_minutes": 2.6,
+  "failure_rate": 0.0,
+  "findings": [
+   {
+    "evidence": "WORKFLOWS/db-sync-to-mirror/workflow.yml:91",
+    "flag": "P0",
+    "why": "TLS certificate verification disabled on a secret-bearing transfer"
+   }
+  ],
+  "flags": [
+   "P0"
+  ],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 19 < 192 (p75 of source)",
+  "runs": 19,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-22",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 3,
+ "slug": "db-sync-to-mirror",
  "triggers": [
   "schedule",
   "workflow_dispatch"
  ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 49080065491,
-  "conclusion": "failure",
-  "at": "2026-12-13T07:53:48Z",
-  "branch": "main",
-  "head_sha": "516d51373b7af44ac88673c95a19339b2e7bc56d"
- },
  "verdict": "RED",
- "verdict_note": "RED \u2014 the preflight reaches the mirror runner and MySQL rejects the import login on every database (1045 = authentication), so nothing can be synced. Fix needs a mirror-side account that accepts the credential we hold (#2214).",
- "evidence": {
-  "log": {
-   "run_id": 48007632586,
-   "files": 1,
-   "path": "runs/db-sync-to-mirror/logs/"
-  },
-  "run_json": {
-   "run_id": 48007632586,
-   "jobs": 1,
-   "path": "runs/db-sync-to-mirror/jobs_48007632586.json"
-  },
-  "workflow_yml": {
-   "sha256": "4609fa371fd061d669fcabb4b93fa4f92cf6c41f2d0639e01fa174157e99f09e",
-   "bytes": 23153,
-   "git_blob_sha": "e2bcaaf1b9df6769642cecaadab3ec21e4cc97df",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-13",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 50.0,
-  "runs": 19,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 2.6,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q4",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.97,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 19 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 19,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.6,
-  "flags": [
-   "P0"
-  ],
-  "findings": [
-   {
-    "flag": "P0",
-    "why": "TLS certificate verification disabled on a secret-bearing transfer",
-    "evidence": "WORKFLOWS/db-sync-to-mirror/workflow.yml:91"
-   }
-  ]
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_reviewed_utc": "2026-12-13T17:12:00Z",
- "reviewed_by": "hermes-fleet-review-2026-12-13",
- "output_chain": {
-  "writes": "torontoevent.net MySQL mirror rows (FTP dumps to _sync_dumps/ then imported by _db_import_tmp.php); no repo file",
-  "on_main": false,
-  "non_writer_readers": 0,
-  "state": "none",
-  "note": "Run 49125264342/49130317351: export + FTP upload succeed, import login rejected 1045 on all 10 DBs, so no mirror row is written. Consumers are the torontoevent.net site (PHP), outside this repo; readers are not countable here.",
-  "measured_by": "hermes-cron fleet review 2026-12-13"
- }
+ "verdict_note": "RED held — re-evidence 2026-12-22. Run 50996454096 (schedule, attempt 3, run_number 241, created 2026-12-22T07:04:45Z, completed 2026-12-22T07:53:19Z, conclusion failure, head a22571f006). Log: ' Exporting databases from findtorontoevents.ca (one at a time)...', ' Exporting ***_deals...', '  HTTP 200, response size: 215 bytes', '    Export errors: [\"Connect failed for ***_deals at localhost: Access denied for user '***'@'localhost' (using password: NO)\"]', 'Total exported: 0/8', ' No databases exported  aborting', '##[error]Process completed with exit code 1.'. The same export error appears for all 8 databases (***_deals, ***_events, ***_favcreators, ***_memecoin, ***_news, ***_sportsbet, ***_stocks, ***_tvmoviestrailers; names masked by GitHub in the log). The PHP export endpoint answers (ping: {\"status\":\"ok\",\"ping\":true,\"timestamp\":\"2026-12-22T07:53:12+00:00\"}; ' Export script is reachable and returns valid JSON') but its DB connection fails with 'using password: NO' (no password supplied to the exporter). Prior RED (run 49080065491, 2026-12-13, head 516d51373b): mirror-side import login rejected (1045). Now the failure is at the source export step (0 of 8 exported). Next run must show 'Total exported: 8/8' and a completed import. Whole-log scan: 715 lines, 36 pattern hits; the executed failure is the export error block ending in '##[error]Process completed with exit code 1.', the rest are echoed script source lines.",
+ "workflow_state": "active"
 }

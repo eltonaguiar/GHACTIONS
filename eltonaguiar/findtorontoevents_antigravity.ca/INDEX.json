@@ -12,14 +12,14 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 62,
-  "GREEN_VERIFIED": 376,
-  "PROVISIONAL_GREEN": 5,
-  "RED": 5,
-  "SILENT_FAILURE": 16
+  "GREEN_VERIFIED": 378,
+  "RED": 6,
+  "SILENT_FAILURE": 17,
+  "PROVISIONAL_GREEN": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 83,
-  "STABLE": 344,
+  "ACTIVE_WORK": 81,
+  "STABLE": 346,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -315,31 +315,32 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "PROVISIONAL_GREEN",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.1,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 16 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 16,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.1,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-21",
+   "reviewed_at": "2026-12-22",
    "last_completed_run": {
-    "id": 50799690050,
+    "at": "2026-12-22T00:35:18Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-21T12:22:39Z",
-    "branch": "main"
+    "head_sha": "f0fa8e9d8da09fbf3106f6aa225872af5b3f40ec",
+    "id": 50936281431
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 50799690050,
-   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
+   "final_state": "STABLE",
+   "last_verified_run_id": 50936281431,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 17.0,
     "runs": 16,
@@ -347,7 +348,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50799690050 success (schedule, 2026-12-21T12:22:39Z); prior RED 50418767560 (2026-12-19) was a stale sparse workspace (file existed at head sha 76f3288a2), not a repo defect. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited."
+   "verdict_note": "GREEN_VERIFIED (promoted from PROVISIONAL_GREEN) 2026-12-22. Run 50936281431 (schedule, attempt 1, run_number 430, created 2026-12-22T00:34:12Z, completed 2026-12-22T00:35:18Z, conclusion success, head f0fa8e9d8d). Log: '  ADAPTIVE TRUST TUNER -- Forward Performance Report', '  Closed trades analyzed: 411', '  Strategies analyzed:    65', '  Strategies boosted:     7', '  Strategies penalized:   7', '  Written to: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/alpha_engine/data/trust_adjustments.json', '  Last updated: 2026-12-22T00:35:05.238747+00:00', '[main 63816571] Trust tuner update [skip ci]', ' 1 file changed, 77 insertions(+), 51 deletions(-)', 'Pushed successfully on attempt 1', '   36cb834fd..1e5968f9a  HEAD -> main'. Side effect: commit 1e5968f9a73b230040906a0e57c39723e37a4e48 on findtorontoevents_antigravity.ca main (alpha_engine/data/trust_adjustments.json; meta total_closed_analyzed 411, strategies_analyzed 65, strategies_boosted 7, strategies_penalized 7; verified at the 00:36Z main tip e261240833, blob 1ac3ff13fab4). Caveat: the file on main now carries the 2026-12-21T14:42:25.832491+00:00 content (418 closed, 64 strategies, 4 boosted, 6 penalized): a concurrent bot push 07cf2cd69b (parent db0f0b75ff, 01:29:23Z) and merge 2e2d7bb9913 (01:31:01Z) restored the older version; PR #2563 (00b382865f, 03:33:51Z) 'fix: stop bot data pushes reverting merged fixes, and stop a slow inventory redding a backfill' covers that class. Next scheduled run is 12:16Z. Whole-log scan: 416 lines, 0 lines match ##[error]|ERROR|Traceback|Exception|FAILED|fatal:|error:|failed|FAIL|Error."
   },
   {
    "slug": "ai-leaderboard-freshness",
@@ -1880,25 +1881,26 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 8,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-22",
    "last_completed_run": {
-    "id": 49243912867,
+    "at": "2026-12-22T08:54:26Z",
+    "branch": "main",
     "conclusion": "failure",
-    "at": "2026-12-14T08:25:03Z",
-    "branch": "main"
+    "head_sha": "ea761e6a6739d34e4dc53f969ee9dbb50c7ce252",
+    "id": 51008803307
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "RED: run 49243912867 (schedule main 2026-12-14T08:25Z) failed with '##[error]HARD_STOP sources detected' \u2014 40 sources, 31 problems, 23 HARD_STOP, 4 DEMOTE_TO_PAPER. Delta vs 12-13: +1 source, +1 problem, +1 HARD_STOP (etf_scanner: n=26 WR=4% last10=0%), none cleared. Gate is correct after #2199 made it reachable; the open defect is the 23 strategies past hard-stop thresholds (strategy decision, not a workflow edit). Second consecutive red.",
+   "last_verified_run_id": 51008803307,
+   "feature_disabled_note": "RED held \u2014 re-evidence 2026-12-22. Run 51008803307 (schedule, attempt 3, run_number 234, created 2026-12-22T08:17:04Z, completed 2026-12-22T08:54:26Z, conclusion failure, head ea761e6a67). Log: 'Auto-Shutdown Monitor \u2014 47 sources checked', 'Problems: 37', '  \ud83d\udd34 etf_scanner                         n=  30 WR=3% last10_WR=0% Sharpe=-3.57 [HARD_STOP] | drawdown=240% of cumulative profits>20%', '##[error]HARD_STOP sources detected - review the monitor output above', '##[error]Process completed with exit code 1.'. Counts in the report: HARD_STOP 28, DEMOTE_TO_PAPER 4, OK 10, NO_DATA 5 (47 sources). Prior recorded run 49243912867 (2026-12-14) had 40 sources, 31 problems, 23 HARD_STOP, 4 DEMOTE_TO_PAPER: now +7 sources, +6 problems, +5 HARD_STOP. Consecutive failing main runs: 50464109451 (12-19), 50600703203 (12-20), 50759094361 (12-21), 51008803307 (12-22). The second job backfill-pnl succeeded: 'Found 413 rows with NULL pnl_pct and valid entry/exit prices', 'Fixed: 331 rows | Skipped (no valid prices): 54 | Sign violations: 28', 'closed_at backfill: 403 rows'. Whole-log scan: 722 lines, 3 pattern hits (the two ##[error] lines above plus one echoed echo line in the backfill-pnl script).",
    "cost": {
     "minutes": 8.0,
     "runs": 8,
@@ -1906,7 +1908,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED: run 49243912867 (schedule main 2026-12-14T08:25Z) failed with '##[error]HARD_STOP sources detected' \u2014 40 sources, 31 problems, 23 HARD_STOP, 4 DEMOTE_TO_PAPER. Delta vs 12-13: +1 source, +1 problem, +1 HARD_STOP (etf_scanner: n=26 WR=4% last10=0%), none cleared. Gate is correct after #2199 made it reachable; the open defect is the 23 strategies past hard-stop thresholds (strategy decision, not a workflow edit). Second consecutive red."
+   "verdict_note": "RED held \u2014 re-evidence 2026-12-22. Run 51008803307 (schedule, attempt 3, run_number 234, created 2026-12-22T08:17:04Z, completed 2026-12-22T08:54:26Z, conclusion failure, head ea761e6a67). Log: 'Auto-Shutdown Monitor \u2014 47 sources checked', 'Problems: 37', '  \ud83d\udd34 etf_scanner                         n=  30 WR=3% last10_WR=0% Sharpe=-3.57 [HARD_STOP] | drawdown=240% of cumulative profits>20%', '##[error]HARD_STOP sources detected - review the monitor output above', '##[error]Process completed with exit code 1.'. Counts in the report: HARD_STOP 28, DEMOTE_TO_PAPER 4, OK 10, NO_DATA 5 (47 sources). Prior recorded run 49243912867 (2026-12-14) had 40 sources, 31 problems, 23 HARD_STOP, 4 DEMOTE_TO_PAPER: now +7 sources, +6 problems, +5 HARD_STOP. Consecutive failing main runs: 50464109451 (12-19), 50600703203 (12-20), 50759094361 (12-21), 51008803307 (12-22). The second job backfill-pnl succeeded: 'Found 413 rows with NULL pnl_pct and valid entry/exit prices', 'Fixed: 331 rows | Skipped (no valid prices): 54 | Sign violations: 28', 'closed_at backfill: 403 rows'. Whole-log scan: 722 lines, 3 pattern hits (the two ##[error] lines above plus one echoed echo line in the backfill-pnl script)."
   },
   {
    "slug": "automated-reporting",
@@ -5041,34 +5043,34 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 19 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 19,
-    "failure_rate": 0.0,
     "avg_minutes": 2.6,
+    "failure_rate": 0.0,
+    "findings": [
+     {
+      "evidence": "WORKFLOWS/db-sync-to-mirror/workflow.yml:91",
+      "flag": "P0",
+      "why": "TLS certificate verification disabled on a secret-bearing transfer"
+     }
+    ],
     "flags": [
      "P0"
     ],
-    "findings": [
-     {
-      "flag": "P0",
-      "why": "TLS certificate verification disabled on a secret-bearing transfer",
-      "evidence": "WORKFLOWS/db-sync-to-mirror/workflow.yml:91"
-     }
-    ]
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 19 < 192 (p75 of source)",
+    "runs": 19,
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-13",
+   "reviewed_at": "2026-12-22",
    "last_completed_run": {
-    "id": 49080065491,
-    "conclusion": "failure",
-    "at": "2026-12-13T07:53:48Z",
+    "at": "2026-12-22T07:53:19Z",
     "branch": "main",
-    "head_sha": "516d51373b7af44ac88673c95a19339b2e7bc56d"
+    "conclusion": "failure",
+    "head_sha": "a22571f00635bdaea46ecd6ffbcfad1edf25d40e",
+    "id": 50996454096
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "RED \u2014 the preflight reaches the mirror runner and MySQL rejects the import login on every database (1045 = authentication), so nothing can be synced. Fix needs a mirror-side account that accepts the credential we hold (#2214).",
+   "last_verified_run_id": 50996454096,
+   "feature_disabled_note": "RED held \u2014 re-evidence 2026-12-22. Run 50996454096 (schedule, attempt 3, run_number 241, created 2026-12-22T07:04:45Z, completed 2026-12-22T07:53:19Z, conclusion failure, head a22571f006). Log: ' Exporting databases from findtorontoevents.ca (one at a time)...', ' Exporting ***_deals...', '  HTTP 200, response size: 215 bytes', '    Export errors: [\"Connect failed for ***_deals at localhost: Access denied for user '***'@'localhost' (using password: NO)\"]', 'Total exported: 0/8', ' No databases exported  aborting', '##[error]Process completed with exit code 1.'. The same export error appears for all 8 databases (***_deals, ***_events, ***_favcreators, ***_memecoin, ***_news, ***_sportsbet, ***_stocks, ***_tvmoviestrailers; names masked by GitHub in the log). The PHP export endpoint answers (ping: {\"status\":\"ok\",\"ping\":true,\"timestamp\":\"2026-12-22T07:53:12+00:00\"}; ' Export script is reachable and returns valid JSON') but its DB connection fails with 'using password: NO' (no password supplied to the exporter). Prior RED (run 49080065491, 2026-12-13, head 516d51373b): mirror-side import login rejected (1045). Now the failure is at the source export step (0 of 8 exported). Next run must show 'Total exported: 8/8' and a completed import. Whole-log scan: 715 lines, 36 pattern hits; the executed failure is the export error block ending in '##[error]Process completed with exit code 1.', the rest are echoed script source lines.",
    "cost": {
     "minutes": 50.0,
     "runs": 19,
@@ -5076,7 +5078,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED \u2014 the preflight reaches the mirror runner and MySQL rejects the import login on every database (1045 = authentication), so nothing can be synced. Fix needs a mirror-side account that accepts the credential we hold (#2214)."
+   "verdict_note": "RED held \u2014 re-evidence 2026-12-22. Run 50996454096 (schedule, attempt 3, run_number 241, created 2026-12-22T07:04:45Z, completed 2026-12-22T07:53:19Z, conclusion failure, head a22571f006). Log: ' Exporting databases from findtorontoevents.ca (one at a time)...', ' Exporting ***_deals...', '  HTTP 200, response size: 215 bytes', '    Export errors: [\"Connect failed for ***_deals at localhost: Access denied for user '***'@'localhost' (using password: NO)\"]', 'Total exported: 0/8', ' No databases exported  aborting', '##[error]Process completed with exit code 1.'. The same export error appears for all 8 databases (***_deals, ***_events, ***_favcreators, ***_memecoin, ***_news, ***_sportsbet, ***_stocks, ***_tvmoviestrailers; names masked by GitHub in the log). The PHP export endpoint answers (ping: {\"status\":\"ok\",\"ping\":true,\"timestamp\":\"2026-12-22T07:53:12+00:00\"}; ' Export script is reachable and returns valid JSON') but its DB connection fails with 'using password: NO' (no password supplied to the exporter). Prior RED (run 49080065491, 2026-12-13, head 516d51373b): mirror-side import login rejected (1045). Now the failure is at the source export step (0 of 8 exported). Next run must show 'Total exported: 8/8' and a completed import. Whole-log scan: 715 lines, 36 pattern hits; the executed failure is the export error block ending in '##[error]Process completed with exit code 1.', the rest are echoed script source lines."
   },
   {
    "slug": "deals-refresh",
@@ -11609,31 +11611,32 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "PROVISIONAL_GREEN",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.9,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 49,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.9,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-21",
+   "reviewed_at": "2026-12-22",
    "last_completed_run": {
-    "id": 50764762696,
+    "at": "2026-12-22T09:01:56Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-21T08:56:33Z",
-    "branch": "main"
+    "head_sha": "a648d637379e0c385278e0836889e618af7874a0",
+    "id": 51016234879
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
+   "last_verified_run_id": 51016234879,
+   "feature_disabled_note": "SILENT_FAILURE (reclassified from PROVISIONAL_GREEN) 2026-12-22. Run 51016234879 (schedule, attempt 1, run_number 1283, created 2026-12-22T08:57:03Z, completed 2026-12-22T09:01:56Z, conclusion success, head a648d63737). Log: 'Cache not found for input keys: enhanced-models-forward-v1-51016234879, enhanced-models-forward-v1-', 'Cache not found for input keys: enhanced-live-picks-v1-51016234879, enhanced-live-picks-v1-', 'Found 0 model files before bootstrap', 'Fewer than 10 models - training a small documented subset from keyless public klines (issue #2304).', '    [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.' (6 lines) and '    [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation' (2 lines), '[train_models] trained 24 models (34.4 MB) in 165.9s', 'Found 32 model files after bootstrap', '=== ML Forward Test: 32 model files present ===', '  Active: 0', '    [BLOCKED] XRPUSDT 4h SELL blocked \u2014 BTC bullish regime (conf=0.59<0.60)', '  Generated: 0 predictions', '  Added to active: 0 (skipped 0: 0 direction, 0 symbol-dedup, 0 TF-conflict)', '  Total active now: 0', 'active_picks.json: 0', 'closed_picks.json: 0'. Artifacts: 'Artifact enhanced-models-manifest-1283 has been successfully uploaded! Final size is 2677 bytes. Artifact ID is 17529815192' and 'Artifact enhanced-live-picks-1283 has been successfully uploaded! Final size is 683 bytes. Artifact ID is 17527599220'. Why SILENT_FAILURE: the run is green but the forward-test output is empty (0 predictions, 0 active, 0 closed). The workflow is named 'ML Forward Test 1745 Models', yet no model cache is present: /actions/caches?per_page=100 lists 17 caches, none matching enhanced-models-forward-v1- or enhanced-live-picks-v1-, so each run retrains only the 24-model bootstrap subset (issue #2304); exactly 1 candidate (XRPUSDT 4h SELL) was produced by those models and was blocked by the BTC-bullish regime filter (conf 0.59 < 0.60), and the D_ensemble_stack variant failed on all 8 pair/timeframe combinations. The workflow writes no repo file (live_picks/ and models/ are gitignored); state lives only in Actions cache/artifacts. Whole-log scan: 647 lines, 11 pattern hits (echoed script source, the 8 D_ensemble_stack [FAIL] lines, 2 Binance 451 WARN lines).",
    "cost": {
     "minutes": 93.0,
     "runs": 49,
@@ -11641,7 +11644,7 @@
     "avg_minutes_per_run": 1.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50764762696 success (schedule, 2026-12-21T08:56:33Z), run 50731604919 success (2026-12-21T04:56:58Z); prior RED 49688154439 (2026-12-16, 'Too few models (0)') not reproduced. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited."
+   "verdict_note": "SILENT_FAILURE (reclassified from PROVISIONAL_GREEN) 2026-12-22. Run 51016234879 (schedule, attempt 1, run_number 1283, created 2026-12-22T08:57:03Z, completed 2026-12-22T09:01:56Z, conclusion success, head a648d63737). Log: 'Cache not found for input keys: enhanced-models-forward-v1-51016234879, enhanced-models-forward-v1-', 'Cache not found for input keys: enhanced-live-picks-v1-51016234879, enhanced-live-picks-v1-', 'Found 0 model files before bootstrap', 'Fewer than 10 models - training a small documented subset from keyless public klines (issue #2304).', '    [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.' (6 lines) and '    [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation' (2 lines), '[train_models] trained 24 models (34.4 MB) in 165.9s', 'Found 32 model files after bootstrap', '=== ML Forward Test: 32 model files present ===', '  Active: 0', '    [BLOCKED] XRPUSDT 4h SELL blocked \u2014 BTC bullish regime (conf=0.59<0.60)', '  Generated: 0 predictions', '  Added to active: 0 (skipped 0: 0 direction, 0 symbol-dedup, 0 TF-conflict)', '  Total active now: 0', 'active_picks.json: 0', 'closed_picks.json: 0'. Artifacts: 'Artifact enhanced-models-manifest-1283 has been successfully uploaded! Final size is 2677 bytes. Artifact ID is 17529815192' and 'Artifact enhanced-live-picks-1283 has been successfully uploaded! Final size is 683 bytes. Artifact ID is 17527599220'. Why SILENT_FAILURE: the run is green but the forward-test output is empty (0 predictions, 0 active, 0 closed). The workflow is named 'ML Forward Test 1745 Models', yet no model cache is present: /actions/caches?per_page=100 lists 17 caches, none matching enhanced-models-forward-v1- or enhanced-live-picks-v1-, so each run retrains only the 24-model bootstrap subset (issue #2304); exactly 1 candidate (XRPUSDT 4h SELL) was produced by those models and was blocked by the BTC-bullish regime filter (conf 0.59 < 0.60), and the D_ensemble_stack variant failed on all 8 pair/timeframe combinations. The workflow writes no repo file (live_picks/ and models/ are gitignored); state lives only in Actions cache/artifacts. Whole-log scan: 647 lines, 11 pattern hits (echoed script source, the 8 D_ensemble_stack [FAIL] lines, 2 Binance 451 WARN lines)."
   },
   {
    "slug": "ml-gatekeeper-ab-bootstrap",
@@ -12051,31 +12054,32 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "PROVISIONAL_GREEN",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.5,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 49,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.5,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-21",
+   "reviewed_at": "2026-12-22",
    "last_completed_run": {
-    "id": 50762705609,
+    "at": "2026-12-22T08:46:12Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-21T08:43:29Z",
-    "branch": "main"
+    "head_sha": "a11bcb2628a34430b5ff0e2e132d24e4f7abb895",
+    "id": 51013718221
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
+   "final_state": "STABLE",
+   "last_verified_run_id": 51013718221,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 75.0,
     "runs": 49,
@@ -12083,7 +12087,7 @@
     "avg_minutes_per_run": 1.5,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50762705609 success (schedule, 2026-12-21T08:43:29Z), run 50730134535 success (2026-12-21T04:44:01Z); prior RED 49687342348 (2026-12-16, Binance /api/v3/klines HTTP 451 geo-block) not reproduced. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited."
+   "verdict_note": "GREEN_VERIFIED (promoted from PROVISIONAL_GREEN) 2026-12-22. Run 51013718221 (schedule, attempt 1, run_number 1283, created 2026-12-22T08:43:39Z, completed 2026-12-22T08:46:12Z, conclusion success, head a11bcb2628). Log: '  Found 144 USDT pairs with >$1M volume', '  Scanning 39 momentum symbols...', '  TOTAL: 22 momentum picks from 39 new symbols', 'Saved to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/genome/data/momentum_scalp_picks.json', '  TRACKED LIVE PICKS GENERATOR', '  TOTAL: 15 picks from 5 strategies', 'Saved 15 picks to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/genome/data/tracked_live_picks.json', '  Results: TP=0 SL=0 Expired=0 Pending=22', '  Results: TP=0 SL=0 Expired=0 Pending=15', '[main 5f5cc25e] Momentum scan + outcome check: 2026-12-22 08:46 UTC [skip ci]', ' 5 files changed, 708 insertions(+), 712 deletions(-)', 'Pushed successfully on attempt 1', '   7c06563e7..25fb0fd84  HEAD -> main'. Side effect on main (commit 25fb0fd84): genome/data/momentum_scalp_picks.json generated_at 2026-12-22T08:44:36.838864+00:00, symbols_scanned 39, new_symbols_found 29, bounce_candidates 10, picks_generated 22 (22 picks); genome/data/tracked_live_picks.json generated_at 2026-12-22T08:45:21.842206+00:00, num_picks 15, symbols_scanned 21, strategies_run 5 (15 picks). Warning (5 lines): '    [WARN] https://data-api.binance.vision kline fetch failed for \u5e01\u5b89\u4eba\u751fUSDT: 'ascii' codec can't encode characters in position 26-29: ordinal not in range(128)' (same for api.binance.com, api1, api3, api.binance.us) - a non-ASCII Binance symbol name breaks the kline request; the tracked run still fetched 21/21 symbols ('Fetched 21/21 symbols') and logged 'market data: https://data-api.binance.vision (primary https://api.binance.com unreachable)'. Whole-log scan: 673 lines, 5 lines match the error pattern (the 5 WARN lines above)."
   },
   {
    "slug": "momentum-tracker",
@@ -17715,16 +17719,17 @@
     "runs": 8,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-16",
+   "reviewed_at": "2026-12-22",
    "last_completed_run": {
-    "at": "2026-12-16T00:43:12Z",
+    "at": "2026-12-22T02:29:56Z",
     "branch": "main",
     "conclusion": "failure",
-    "id": 49686038303
+    "head_sha": "e21933e6512dba59e4b2b90dd895018e633ba076",
+    "id": 50937291076
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "RED \u2014 genuine negative result: first real-data run after #2326 loaded 2252 closed trades, Sharpe -2.714, PSR 0.000, 1/4 checks; validator correctly fails. Residual: Commit results step skipped on failure. T229 review.",
+   "last_verified_run_id": 50937291076,
+   "feature_disabled_note": "RED held \u2014 re-evidence 2026-12-22. Run 50937291076 (schedule, attempt 3, run_number 218, created 2026-12-22T00:40:26Z, completed 2026-12-22T02:29:56Z, conclusion failure, head e21933e651). Log: '##[error]returns failed statistical validation (1/4 checks)', 'Loaded 2244 closed trades with pnl_pct from alpha_engine/data/closed_picks.json', '  Sample size: 2244', '  Sharpe ratio: -4.244', '  Monte Carlo percentile: 52.2%', '  Bootstrap 95% CI: [-4.700, -3.794]', '  PSR (prob SR > 0): 0.000', '  Validated: False', 'statistical_validator: wrote STATISTICAL_VALIDATION_REPORT.md and alpha_engine/data/statistical_validation_result.json', '##[error]Process completed with exit code 1.'. Prior RED (run 49686038303, 2026-12-16): 2252 closed trades, Sharpe -2.714, PSR 0.000, 1/4 checks. Now 2244 trades, Sharpe -4.244 (worse), PSR 0.000, still 1/4 checks. The validation step fails, so the later commit step does not run (no if: always()); the files never reach main (output_chain.state uncommitted). Consecutive scheduled runs: 50419598383 (12-19 cancelled), 50560583311 (12-20 failure), 50703299306 (12-21 cancelled), 50937291076 (12-22 failure). Whole-log scan: 423 lines, 2 pattern hits (the two ##[error] lines).",
    "cost": {
     "minutes": 22.0,
     "runs": 8,
@@ -17732,7 +17737,7 @@
     "avg_minutes_per_run": 2.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED \u2014 genuine negative result: first real-data run after #2326 loaded 2252 closed trades, Sharpe -2.714, PSR 0.000, 1/4 checks; validator correctly fails. Residual: Commit results step skipped on failure. T229 review."
+   "verdict_note": "RED held \u2014 re-evidence 2026-12-22. Run 50937291076 (schedule, attempt 3, run_number 218, created 2026-12-22T00:40:26Z, completed 2026-12-22T02:29:56Z, conclusion failure, head e21933e651). Log: '##[error]returns failed statistical validation (1/4 checks)', 'Loaded 2244 closed trades with pnl_pct from alpha_engine/data/closed_picks.json', '  Sample size: 2244', '  Sharpe ratio: -4.244', '  Monte Carlo percentile: 52.2%', '  Bootstrap 95% CI: [-4.700, -3.794]', '  PSR (prob SR > 0): 0.000', '  Validated: False', 'statistical_validator: wrote STATISTICAL_VALIDATION_REPORT.md and alpha_engine/data/statistical_validation_result.json', '##[error]Process completed with exit code 1.'. Prior RED (run 49686038303, 2026-12-16): 2252 closed trades, Sharpe -2.714, PSR 0.000, 1/4 checks. Now 2244 trades, Sharpe -4.244 (worse), PSR 0.000, still 1/4 checks. The validation step fails, so the later commit step does not run (no if: always()); the files never reach main (output_chain.state uncommitted). Consecutive scheduled runs: 50419598383 (12-19 cancelled), 50560583311 (12-20 failure), 50703299306 (12-21 cancelled), 50937291076 (12-22 failure). Whole-log scan: 423 lines, 2 pattern hits (the two ##[error] lines)."
   },
   {
    "slug": "stock-picks-writer",
@@ -17970,31 +17975,32 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "PROVISIONAL_GREEN",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 37.6,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 20 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 20,
-    "failure_rate": 0.0,
-    "avg_minutes": 37.6,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-21",
+   "reviewed_at": "2026-12-22",
    "last_completed_run": {
-    "id": 50799403450,
-    "conclusion": "success",
-    "at": "2026-12-21T12:20:58Z",
-    "branch": "main"
+    "at": "2026-12-22T02:54:56Z",
+    "branch": "main",
+    "conclusion": "failure",
+    "head_sha": "7db24a631c9be42e856d9db6e7da50a714af24da",
+    "id": 50936082899
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
+   "last_verified_run_id": 50936082899,
+   "feature_disabled_note": "RED (reclassified from PROVISIONAL_GREEN) 2026-12-22. Run 50936082899 (schedule, attempt 3, run_number 188, created 2026-12-22T00:33:01Z, completed 2026-12-22T02:54:56Z, conclusion failure, head 7db24a631c). Log: 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger', 'FAILED (exit 2)', 'REGRESSION row=CR-08 symbol=BTCUSDT kind=symbol latest_exit 2026-12-08 -> 2026-11-24 (n 21 -> 217)', 'data incident: 19 closed trade(s) lost, 0 re-dated backwards, 14 re-dated forwards (panel advanced), rows CR-08', 'FAIL: 1 latest-exit regression(s) across 1 row(s) [CR-08] - a regen may not publish a shorter history (see docs/strategy_hub/panel_freshness.json)', '**RUN FAILED \u2014 panel freshness: a row's latest exit moved backwards. This regen must not be published as a fresh hub; see docs/strategy_hub/panel_freshness.json and the section above.**', '##[error]Process completed with exit code 1.'. The later 'Freshness + anchor gates' step carries an allowlist entry ('ALLOWED   REGRESSION row=CR-08 symbol=BTCUSDT kind=symbol latest_exit 2026-12-08 -> 2026-11-24 (n 21 -> 217)  # previous row was built from the truncated funding cache fixed 2026-12-18; the Vision archive ends with the last complete month, n 21 -> 217'), passes ('PASS: every row's latest exit is >= the previous regen's', 'Anchor gate PASS \u2014 hub is canonical') and commits: 'Pushed 4f49c32bc on index-only attempt 1'. The hub on main has generated_at 2026-12-22T02:53:12.759272+00:00 (296 rows), so a failing run still published. Prior PROVISIONAL_GREEN run: 50799403450 (2026-12-21T12:20:58Z success); prior RED was 49684862119 (2026-12-16, hub-gate/Binance-451). Whole-log scan: 1081 lines, 26 pattern hits; the executed failure lines are the cited ones (the other hits are OOS_FAILS/OOS_WEAK result lines and echoed script source).",
    "cost": {
     "minutes": 753.0,
     "runs": 20,
@@ -18002,7 +18008,7 @@
     "avg_minutes_per_run": 37.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50799403450 success (schedule, 2026-12-21T12:20:58Z), run 50702179055 success (2026-12-21T00:38:32Z); prior RED 49684862119 (2026-12-16, hub-gate/Binance-451) not reproduced. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited."
+   "verdict_note": "RED (reclassified from PROVISIONAL_GREEN) 2026-12-22. Run 50936082899 (schedule, attempt 3, run_number 188, created 2026-12-22T00:33:01Z, completed 2026-12-22T02:54:56Z, conclusion failure, head 7db24a631c). Log: 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger', 'FAILED (exit 2)', 'REGRESSION row=CR-08 symbol=BTCUSDT kind=symbol latest_exit 2026-12-08 -> 2026-11-24 (n 21 -> 217)', 'data incident: 19 closed trade(s) lost, 0 re-dated backwards, 14 re-dated forwards (panel advanced), rows CR-08', 'FAIL: 1 latest-exit regression(s) across 1 row(s) [CR-08] - a regen may not publish a shorter history (see docs/strategy_hub/panel_freshness.json)', '**RUN FAILED \u2014 panel freshness: a row's latest exit moved backwards. This regen must not be published as a fresh hub; see docs/strategy_hub/panel_freshness.json and the section above.**', '##[error]Process completed with exit code 1.'. The later 'Freshness + anchor gates' step carries an allowlist entry ('ALLOWED   REGRESSION row=CR-08 symbol=BTCUSDT kind=symbol latest_exit 2026-12-08 -> 2026-11-24 (n 21 -> 217)  # previous row was built from the truncated funding cache fixed 2026-12-18; the Vision archive ends with the last complete month, n 21 -> 217'), passes ('PASS: every row's latest exit is >= the previous regen's', 'Anchor gate PASS \u2014 hub is canonical') and commits: 'Pushed 4f49c32bc on index-only attempt 1'. The hub on main has generated_at 2026-12-22T02:53:12.759272+00:00 (296 rows), so a failing run still published. Prior PROVISIONAL_GREEN run: 50799403450 (2026-12-21T12:20:58Z success); prior RED was 49684862119 (2026-12-16, hub-gate/Binance-451). Whole-log scan: 1081 lines, 26 pattern hits; the executed failure lines are the cited ones (the other hits are OOS_FAILS/OOS_WEAK result lines and echoed script source)."
   },
   {
    "slug": "strategy-forward-tester",

@@ -24,25 +24,62 @@
    "run_id": 48159528466
   },
   "workflow_yml": {
-   "sha256": "51f3dc1d78badf2f2ac3fe1c0a7a0214e739dba9bd31a337d8414b59a9505ed3",
-   "bytes": 3727,
-   "git_blob_sha": "0c8b958f3856966505cfb6d73c3b1627e358ef67",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+   "bytes": 5768,
+   "captured_at": "2026-12-22T11:27:00Z",
+   "git_blob_sha": "b596e0a177f16546aef06da51d9a7ae656ce3806",
+   "sha256": "a3cb9129b8e51deb987f5847d45c4980f47fad9a141f20591ffc2e850c691844",
+   "source": "origin/main via raw.githubusercontent.com (.github/workflows), refreshed 2026-12-22"
   }
  },
  "file": "ml-forward-test.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 50764762696,
+  "at": "2026-12-22T09:01:56Z",
+  "branch": "main",
   "conclusion": "success",
-  "at": "2026-12-21T08:56:33Z",
-  "branch": "main"
+  "head_sha": "a648d637379e0c385278e0836889e618af7874a0",
+  "id": 51016234879
+ },
+ "last_reviewed_utc": "2026-12-22T11:26:00Z",
+ "last_verified_run_id": 51016234879,
+ "metrics_measured": {
+  "avg_minutes": 1.87,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 9,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "measured_utc": "2026-12-22",
+  "method": "gh run view 51016234879 --log; gh api repos/eltonaguiar/findtorontoevents_antigravity.ca/actions/caches?per_page=100; origin/main .github/workflows/ml-forward-test.yml",
+  "non_writer_readers": 0,
+  "note": "Run 51016234879 (2026-12-22T08:57:03Z, success) uploaded enhanced-live-picks-1283 (683 bytes, 4 files) containing active_picks.json: 0 and closed_picks.json: 0, and enhanced-models-manifest-1283 (2,677 bytes). No enhanced-models-forward-v1-* or enhanced-live-picks-v1-* cache exists (17 caches total), so the 24-model bootstrap retrains every run and generates 0 predictions.",
+  "on_main": false,
+  "state": "empty-producer",
+  "writes": "(no repo file) ml_crypto_predictor/enhanced_models/live_picks/active_picks.json + closed_picks.json are gitignored; state lives in Actions cache enhanced-live-picks-v1-<run_id> and artifact enhanced-live-picks-1283; models in cache enhanced-models-forward-v1-<run_id> / artifact enhanced-models-manifest-1283"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 6,
+  "writes": []
  },
  "path": ".github/workflows/ml-forward-test.yml",
+ "priority": {
+  "avg_minutes": 1.9,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
+  "runs": 49,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-21",
- "reviewed_by": "hermes-deepseek-flash-psc",
+ "reviewed_at": "2026-12-22",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 7,
@@ -51,32 +88,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "PROVISIONAL_GREEN",
- "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50764762696 success (schedule, 2026-12-21T08:56:33Z), run 50731604919 success (2026-12-21T04:56:58Z); prior RED 49688154439 (2026-12-16, 'Too few models (0)') not reproduced. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 9,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.87,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 49,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.9,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 6,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "SILENT_FAILURE (reclassified from PROVISIONAL_GREEN) 2026-12-22. Run 51016234879 (schedule, attempt 1, run_number 1283, created 2026-12-22T08:57:03Z, completed 2026-12-22T09:01:56Z, conclusion success, head a648d63737). Log: 'Cache not found for input keys: enhanced-models-forward-v1-51016234879, enhanced-models-forward-v1-', 'Cache not found for input keys: enhanced-live-picks-v1-51016234879, enhanced-live-picks-v1-', 'Found 0 model files before bootstrap', 'Fewer than 10 models - training a small documented subset from keyless public klines (issue #2304).', '    [FAIL] D_ensemble_stack: Must have at least 1 validation dataset for early stopping.' (6 lines) and '    [FAIL] D_ensemble_stack: For early stopping, at least one dataset and eval metric is required for evaluation' (2 lines), '[train_models] trained 24 models (34.4 MB) in 165.9s', 'Found 32 model files after bootstrap', '=== ML Forward Test: 32 model files present ===', '  Active: 0', '    [BLOCKED] XRPUSDT 4h SELL blocked — BTC bullish regime (conf=0.59<0.60)', '  Generated: 0 predictions', '  Added to active: 0 (skipped 0: 0 direction, 0 symbol-dedup, 0 TF-conflict)', '  Total active now: 0', 'active_picks.json: 0', 'closed_picks.json: 0'. Artifacts: 'Artifact enhanced-models-manifest-1283 has been successfully uploaded! Final size is 2677 bytes. Artifact ID is 17529815192' and 'Artifact enhanced-live-picks-1283 has been successfully uploaded! Final size is 683 bytes. Artifact ID is 17527599220'. Why SILENT_FAILURE: the run is green but the forward-test output is empty (0 predictions, 0 active, 0 closed). The workflow is named 'ML Forward Test 1745 Models', yet no model cache is present: /actions/caches?per_page=100 lists 17 caches, none matching enhanced-models-forward-v1- or enhanced-live-picks-v1-, so each run retrains only the 24-model bootstrap subset (issue #2304); exactly 1 candidate (XRPUSDT 4h SELL) was produced by those models and was blocked by the BTC-bullish regime filter (conf 0.59 < 0.60), and the D_ensemble_stack variant failed on all 8 pair/timeframe combinations. The workflow writes no repo file (live_picks/ and models/ are gitignored); state lives only in Actions cache/artifacts. Whole-log scan: 647 lines, 11 pattern hits (echoed script source, the 8 D_ensemble_stack [FAIL] lines, 2 Binance 451 WARN lines).",
+ "workflow_state": "active"
 }

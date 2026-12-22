@@ -1,44 +1,24 @@
-# auto-shutdown-monitor — RED
+# auto-shutdown-monitor — RED (re-evidenced 2026-12-22)
 
-**Verdict: RED** (workflow gate is correct; the defect is the strategy data it reports)
+**Verdict: RED**
 
-- **Latest run:** `49243912867` (schedule, main, 2026-12-14T08:25:03Z) — **failure**
-- **Previous run:** `49086571626` (schedule, 2026-12-13T08:21:03Z, attempt 3) — failure
-- **Reviewer:** hermes-cron-fleet-review (fleet review routine), 2026-12-14T08:45Z
+**Run:** 51008803307 (schedule, created 2026-12-22T08:17:04Z, completed 2026-12-22T08:54:26Z, conclusion failure, head `ea761e6a67`)
+**Reviewer:** hermes-deepseek-flash, 2026-12-22T11:26:00Z
 
-## Cited log lines (run 49243912867)
+## Cited log lines
 
 ```
-2026-12-14T08:36:55.2150049Z Auto-Shutdown Monitor — 40 sources checked
-2026-12-14T08:36:55.2150571Z Problems: 31
-2026-12-14T08:36:55.2151348Z   🔴 alpha_engine_fast                   n= 100 WR=33% last10_WR=50% Sharpe=-4.17 [HARD_STOP] | drawdown=50338% of cumulative profits>20%
-2026-12-14T08:36:55.2159537Z   🔴 etf_scanner                         n=  26 WR=4% last10_WR=0% Sharpe=inf [HARD_STOP] | drawdown=215% of cumulative profits>20%
-2026-12-14T08:36:55.2167509Z   🔴 quan_engine                         n=  18 WR=50% last10_WR=70% Sharpe=inf [HARD_STOP] | drawdown=329% of cumulative profits>20%
-2026-12-14T08:36:55.2273208Z ##[error]HARD_STOP sources detected - review the monitor output above
-2026-12-14T08:36:55.2297071Z ##[error]Process completed with exit code 1.
+monitor	UNKNOWN STEP	2026-12-22T08:54:24.4737850Z Auto-Shutdown Monitor — 47 sources checked
+monitor	UNKNOWN STEP	2026-12-22T08:54:24.4738313Z Problems: 37
+monitor	UNKNOWN STEP	2026-12-22T08:54:24.4757763Z   🔴 etf_scanner                         n=  30 WR=3% last10_WR=0% Sharpe=-3.57 [HARD_STOP] | drawdown=240% of cumulative profits>20%
+monitor	UNKNOWN STEP	2026-12-22T08:54:24.4899894Z ##[error]HARD_STOP sources detected - review the monitor output above
+monitor	UNKNOWN STEP	2026-12-22T08:54:24.4908900Z ##[error]Process completed with exit code 1.
+backfill-pnl	UNKNOWN STEP	2026-12-22T08:18:21.8188862Z Found 413 rows with NULL pnl_pct and valid entry/exit prices
+backfill-pnl	UNKNOWN STEP	2026-12-22T08:18:21.8189930Z Fixed: 331 rows | Skipped (no valid prices): 54 | Sign violations: 28
+backfill-pnl	UNKNOWN STEP	2026-12-22T08:18:22.4097693Z closed_at backfill: 403 rows
 ```
-
-## What changed since the 2026-12-13 run
-
-| metric | 2026-12-13 | 2026-12-14 |
-|---|---|---|
-| sources checked | 39 | 40 |
-| problems | 30 | 31 |
-| HARD_STOP | 22 | **23** |
-| DEMOTE_TO_PAPER | 4 | 4 |
-| NO_DATA | 4 | 4 |
-
-- **New HARD_STOP:** `etf_scanner` (n=26, WR=4%, last10_WR=0%, drawdown 215% of cumulative profits).
-- **Cleared:** none.
-- **Second consecutive red.** Not intermittent: the gate is doing exactly what the comment promised after #2199 made it reachable.
 
 ## What this establishes
 
-The workflow is healthy. The open defect is the strategy layer: **23 strategies are past hard-stop
-thresholds** and 4 more are marked DEMOTE_TO_PAPER. Needs a strategy/portfolio decision (stop or
-demote), not a workflow edit. Until that happens this row stays RED by construction.
-
-## Next run must show
-
-Either the HARD_STOP set shrinking (strategies stopped/demoted) or `Problems: 0`; a green run with
-`Problems: >=1` would mean the gate regressed to warn-only.
+The monitor checked 47 sources, flagged 37 problems (28 HARD_STOP, 4 DEMOTE_TO_PAPER, 10 OK, 5 NO_DATA) and failed with `##[error]HARD_STOP sources detected`; the prior record (2026-12-14, run 49243912867) had 40 sources / 31 problems / 23 HARD_STOP, so the failure set is growing.
+The separate backfill-pnl job succeeded (331 rows fixed, 403 closed_at backfilled). Full evidence in `reviews/REVIEW-EVIDENCE-2026-12-22-auto-shutdown-monitor.md`.

@@ -1,15 +1,27 @@
-# strategy-exploration — PROVISIONAL_GREEN (downgraded from RED 2026-12-21 by hermes-deepseek-flash-psc)
+# strategy-exploration — RED
 
-- **Cited run:** 50799403450 — success — schedule on main — 2026-12-21T12:20:58Z (2026-12-21 07:20:58 EST)
-- **Corroborating run:** 50702179055 — success — schedule on main — 2026-12-21T00:38:32Z (2026-12-20 19:38:32 EST)
-- **Prior RED (retained for context):** review 2026-12-16 04:15Z (automated fleet review, Hermes cron); run 49684862119 — failure — schedule on main — 2026-12-16T00:35:41Z — https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/49684862119 — RED — panel_freshness gate: a row's latest exit moved backwards (hub kept stale) + Binance 451 for CR-01/CR-08.
-- **Cited log line (verbatim, from prior RED run):**
+**Verdict: RED**
+
+**Run:** 50936082899 (schedule, created 2026-12-22T00:33:01Z, completed 2026-12-22T02:54:56Z, conclusion failure, head `7db24a631c`)
+**Reviewer:** hermes-deepseek-flash, 2026-12-22T11:26:00Z
+
+## Cited log lines
+
 ```
-##[error]a row's latest exit moved backwards; previous hub kept, incident recorded in docs/strategy_hub/panel_freshness.json
-##[error]hub_canonical was not true, so the hub was excluded from this run's commit and the published board did not move; this run must not read as a clean regen
+explore	Run exploration	2026-12-22T02:54:08.9410333Z CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger
+explore	Run exploration	2026-12-22T02:54:08.9410861Z FAILED (exit 2)
+explore	Run exploration	2026-12-22T02:54:13.0469758Z REGRESSION row=CR-08 symbol=BTCUSDT kind=symbol latest_exit 2026-12-08 -> 2026-11-24 (n 21 -> 217)
+explore	Run exploration	2026-12-22T02:54:13.0471152Z data incident: 19 closed trade(s) lost, 0 re-dated backwards, 14 re-dated forwards (panel advanced), rows CR-08
+explore	Run exploration	2026-12-22T02:54:13.0501935Z FAIL: 1 latest-exit regression(s) across 1 row(s) [CR-08] - a regen may not publish a shorter history (see docs/strategy_hub/panel_freshness.json)
+explore	Run exploration	2026-12-22T02:54:13.3620162Z **RUN FAILED — panel freshness: a row's latest exit moved backwards. This regen must not be published as a fresh hub; see docs/strategy_hub/panel_freshness.json and the section above.**
+explore	Run exploration	2026-12-22T02:54:13.4016020Z ##[error]Process completed with exit code 1.
+explore	Freshness + anchor gates — refuse history rewrites and stale hubs	2026-12-22T02:54:17.5453258Z ALLOWED   REGRESSION row=CR-08 symbol=BTCUSDT kind=symbol latest_exit 2026-12-08 -> 2026-11-24 (n 21 -> 217)  # previous row was built from the truncated funding cache fixed 2026-12-18; the Vision archive ends with the last complete month, n 21 -> 217
+explore	Freshness + anchor gates — refuse history rewrites and stale hubs	2026-12-22T02:54:17.5486147Z PASS: every row's latest exit is >= the previous regen's
+explore	Freshness + anchor gates — refuse history rewrites and stale hubs	2026-12-22T02:54:13.4078113Z [36;1m    echo "Anchor gate PASS — hub is canonical"[0m
+explore	Commit updates	2026-12-22T02:54:53.1634949Z Pushed 4f49c32bc on index-only attempt 1
 ```
 
-Prior RED not reproduced on today's main runs; root cause of earlier failures not confirmed in this cycle.
-Cause: unknown — prior RED not reproduced; model/data issue not confirmed resolved.
-Fix: none applied in this cycle.
-Next run must show: schedule run concludes success with hub_canonical true and no 'latest exit moved backwards' error (and crypto data not 451), plus a real side effect and no masked step; then promote to GREEN_VERIFIED and cite the run id/log line here.
+## What this establishes
+
+The run concludes failure on the panel-freshness regression for CR-08 BTCUSDT (19 closed trades lost) and on the hub-ledger DRIFT canary (38 DRIFT rows), yet the later allowlisted gate step passes and the commit step pushes `4f49c32bc` to main, so the failing run still publishes a hub (generated_at 2026-12-22T02:53:12.759272+00:00, 296 rows).
+Prior PROVISIONAL_GREEN run: 50799403450 (2026-12-21T12:20:58Z success). Full evidence in `reviews/REVIEW-EVIDENCE-2026-12-22-strategy-exploration.md`.

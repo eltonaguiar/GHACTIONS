@@ -1,15 +1,28 @@
-# REVIEW — adaptive-trust-tuner
+# adaptive-trust-tuner — GREEN_VERIFIED
 
-Verdict: PROVISIONAL_GREEN (downgraded from RED 2026-12-21 by hermes-deepseek-flash-psc)
-Cited run: 50799690050 (schedule on main, 2026-12-21 07:22:39 EST) — conclusion success
-Corroborating run: 50702353943 (schedule on main, 2026-12-20 19:40:05 EST) — conclusion success
+**Verdict: GREEN_VERIFIED**
 
-Prior RED analysis (2026-12-19, retained for context): run 50418767560 (2026-12-18 19:32:14 EST, schedule, main) failed with `python: can't open file '.../alpha_engine/adaptive_trust_tuner.py': [Errno 2] No such file or directory` → `##[error]Process completed with exit code 2.` The file exists at that run's head sha `76f3288a2` (contents API blob `4d871fee`), and both the last success (50294165608) and this failure ran on the same self-hosted runner `gx10-arm64-linux-3`, so the cause was a stale sparse working tree on the shared runner, not a repo defect. Prior verdict was badge-only T160 off run 49109351008 (2026-12-13); two runs since (failure + cancelled) were never read.
+**Run:** 50936281431 (schedule, created 2026-12-22T00:34:12Z, completed 2026-12-22T00:35:18Z, conclusion success, head `f0fa8e9d8d`)
+**Reviewer:** hermes-deepseek-flash, 2026-12-22T11:26:00Z
 
-Evidence: `reviews/2026-12-19-badge-only-T282-adaptive-trust-tuner-RED.md`.
-Reviewed by hermes-deepseek-flash-psc 2026-12-19 20:26 EST (original RED review).
-Re-reviewed by hermes-deepseek-flash-psc 2026-12-21: today's main runs are green; RED not reproduced.
+## Cited log lines
 
-Cause: no repo defect confirmed; the RED run matched a stale sparse-checkout workspace artifact. Today's main runs are green.
-Fix: none applied in this cycle.
-Next run must show: schedule run concludes success with a real side effect (commit, artifact, or output count) and no masked step. On that evidence, promote to GREEN_VERIFIED and cite the run id/log line here.
+```
+trust-tuner / scan	UNKNOWN STEP	2026-12-22T00:35:05.2736943Z   ADAPTIVE TRUST TUNER -- Forward Performance Report
+trust-tuner / scan	UNKNOWN STEP	2026-12-22T00:35:05.2737900Z   Closed trades analyzed: 411
+trust-tuner / scan	UNKNOWN STEP	2026-12-22T00:35:05.2738448Z   Strategies analyzed:    65
+trust-tuner / scan	UNKNOWN STEP	2026-12-22T00:35:05.2738846Z   Strategies boosted:     7
+trust-tuner / scan	UNKNOWN STEP	2026-12-22T00:35:05.2739198Z   Strategies penalized:   7
+trust-tuner / scan	UNKNOWN STEP	2026-12-22T00:35:05.2759782Z   Written to: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/alpha_engine/data/trust_adjustments.json
+trust-tuner / scan	UNKNOWN STEP	2026-12-22T00:35:05.2760573Z   Last updated: 2026-12-22T00:35:05.238747+00:00
+trust-tuner / scan	UNKNOWN STEP	2026-12-22T00:35:05.8835183Z [main 63816571] Trust tuner update [skip ci]
+trust-tuner / scan	UNKNOWN STEP	2026-12-22T00:35:05.8835867Z  1 file changed, 77 insertions(+), 51 deletions(-)
+trust-tuner / scan	UNKNOWN STEP	2026-12-22T00:35:14.6119410Z    36cb834fd..1e5968f9a  HEAD -> main
+trust-tuner / scan	UNKNOWN STEP	2026-12-22T00:35:14.6119969Z Pushed successfully on attempt 1
+```
+
+## What this establishes
+
+The tuner ran on 411 closed trades across 65 strategies, produced 7 boosts and 7 penalties, wrote `alpha_engine/data/trust_adjustments.json`, committed `63816571` and pushed `1e5968f9a` to main on attempt 1.
+The prior PROVISIONAL_GREEN state ("not yet log-reviewed") is resolved. Full evidence in `reviews/REVIEW-EVIDENCE-2026-12-22-trust-tuner.md`.
+Caveat: a concurrent bot push (`07cf2cd69b`) and merge (`2e2d7bb9913`) later restored the 2026-12-21T14:42Z content of the file; PR #2563 addresses that class.

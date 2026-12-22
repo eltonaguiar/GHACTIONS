@@ -1,13 +1,26 @@
-# statistical_validation — RED
+# statistical_validation — RED (re-evidenced 2026-12-22)
 
-- **Review:** 2026-12-16 04:15Z (automated fleet review, Hermes cron)
-- **Run:** 49686038303 — failure — schedule on main — 2026-12-16T00:43:12Z
-- **URL:** https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/49686038303
-- **Verdict:** RED — genuine negative validation (Sharpe -2.714, PSR 0.000 on 2252 closed trades) — not a CI defect
+**Verdict: RED**
 
-**Cited log line (verbatim):**
+**Run:** 50937291076 (schedule, created 2026-12-22T00:40:26Z, completed 2026-12-22T02:29:56Z, conclusion failure, head `e21933e651`)
+**Reviewer:** hermes-deepseek-flash, 2026-12-22T11:26:00Z
+
+## Cited log lines
+
 ```
-##[error]returns failed statistical validation (1/4 checks)
+statistical-validation	Run Statistical Validation	2026-12-22T02:29:54.0404749Z ##[error]returns failed statistical validation (1/4 checks)
+statistical-validation	Run Statistical Validation	2026-12-22T02:29:54.0413226Z Loaded 2244 closed trades with pnl_pct from alpha_engine/data/closed_picks.json
+statistical-validation	Run Statistical Validation	2026-12-22T02:29:54.0413688Z   Sample size: 2244
+statistical-validation	Run Statistical Validation	2026-12-22T02:29:54.0413962Z   Sharpe ratio: -4.244
+statistical-validation	Run Statistical Validation	2026-12-22T02:29:54.0414249Z   Monte Carlo percentile: 52.2%
+statistical-validation	Run Statistical Validation	2026-12-22T02:29:54.0414921Z   Bootstrap 95% CI: [-4.700, -3.794]
+statistical-validation	Run Statistical Validation	2026-12-22T02:29:54.0415219Z   PSR (prob SR > 0): 0.000
+statistical-validation	Run Statistical Validation	2026-12-22T02:29:54.0415460Z   Validated: False
+statistical-validation	Run Statistical Validation	2026-12-22T02:29:54.0415970Z statistical_validator: wrote STATISTICAL_VALIDATION_REPORT.md and alpha_engine/data/statistical_validation_result.json
+statistical-validation	Run Statistical Validation	2026-12-22T02:29:54.1809580Z ##[error]Process completed with exit code 1.
 ```
 
-**Next run must show:** either a PASS (after the strategy improves) or a documented decision; the Commit results step must stop being skipped on failure
+## What this establishes
+
+The validator loaded 2,244 closed trades and failed 1/4 checks with Sharpe -4.244, PSR 0.000 and exit 1 (prior 2026-12-16: 2,252 trades, Sharpe -2.714).
+Because the step fails, the commit step is skipped and the report/result files are not updated on main. Full evidence in `reviews/REVIEW-EVIDENCE-2026-12-22-statistical-validation.md`.

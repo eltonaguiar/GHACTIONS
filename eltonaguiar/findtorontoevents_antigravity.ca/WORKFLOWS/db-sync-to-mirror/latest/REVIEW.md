@@ -1,10 +1,23 @@
-# db-sync-to-mirror — RED
-**Review:** 2026-12-13 12:12 EST (fleet review; supersedes the 07:06Z anti-bot reading)
-**Verdict:** RED — the preflight now reaches the mirror runner and MySQL rejects the import login on every database (1045 = authentication), so nothing can be synced.
-**Evidence:**
-- dispatch run `49130317351` (2026-12-13T15:51:33Z, main 51a910bb) and `49125264342` (15:03:35Z, e88fd65c) — both `failure` at step `Preflight import permissions on torontoevent.net`: `attempt 1: HTTP 200, 1578 bytes` (runner reached; not the anti-bot interstitial) then `[required] ***_deals writable=False SQLSTATE[HY000] [1045] Access denied ... (using password: YES)` for deals/events/favcreators/memecoin/news/sportsbet/stocks/tvmoviestrailers; backtests/backups also 1045. `##[error]Import user cannot write 8 of 8 exported databases`.
-- schedule run `49080065491` (2026-12-13T07:06:21Z) — `failure`; earlier schedule runs `48945129089` (12-12) and `48733744501` failed in preflight. Last successful scheduled sync 48493061654 (2026-12-10) — before the 2026-12-10 password rotation.
-- `secrets.TORONTOEVENT_DB_USER` / `secrets.TORONTOEVENT_DB_PASS` both exist in the repo and are mapped at `.github/workflows/db-sync-to-mirror.yml:110-111`, so the value is stale, not missing.
-**Cause:** 1045 is login rejection (unknown user/wrong password/host grant), not 1044 missing-grant; every DB failing at login points at the credentials the import runner is built with.
-**Fix:** update `TORONTOEVENT_DB_USER` + `TORONTOEVENT_DB_PASS` to the current mirror account (10 DBs on one login) and re-dispatch; no per-database GRANT change is indicated.
-**Next run must show:** `All 8 exported databases writable by the import user.` — a run that still logs 1045 is not a fix.
+# db-sync-to-mirror — RED (re-evidenced 2026-12-22)
+
+**Verdict: RED**
+
+**Run:** 50996454096 (schedule, created 2026-12-22T07:04:45Z, completed 2026-12-22T07:53:19Z, conclusion failure, head `a22571f006`)
+**Reviewer:** hermes-deepseek-flash, 2026-12-22T11:26:00Z
+
+## Cited log lines
+
+```
+Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:12.3892755Z [36;1mecho " Exporting databases from findtorontoevents.ca (one at a time)..."[0m
+Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:13.3107300Z  Exporting ***_deals...
+Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:13.3107512Z   HTTP 200, response size: 215 bytes
+Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:13.3107938Z     Export errors: ["Connect failed for ***_deals at localhost: Access denied for user '***'@'localhost' (using password: NO)"]
+Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:13.3114729Z Total exported: 0/8
+Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:12.3927734Z [36;1m    print(" No databases exported  aborting")[0m
+Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:13.3175286Z ##[error]Process completed with exit code 1.
+```
+
+## What this establishes
+
+All 8 database exports failed with `Access denied for user '***'@'localhost' (using password: NO)` at the source export step (`Total exported: 0/8`, ` No databases exported  aborting`, exit 1), although the PHP export endpoint itself is reachable.
+Prior 2026-12-13 run failed at the mirror import login (1045). Full evidence in `reviews/REVIEW-EVIDENCE-2026-12-22-db-sync-to-mirror.md`.

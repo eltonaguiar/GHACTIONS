@@ -24,61 +24,35 @@
    "run_id": 48157147141
   },
   "workflow_yml": {
-   "sha256": "ac1c27e6a9184b7aa220bb14a58af5da9fda0a9b9bc083879f7b8fdd44f8058f",
-   "bytes": 2122,
-   "git_blob_sha": "01ef5cfea4496829e2777b9b744950bba15f1948",
-   "captured_at": "2026-12-09T16:06:11Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+   "bytes": 2018,
+   "captured_at": "2026-12-22T11:27:00Z",
+   "git_blob_sha": "2e48382c7fe25045646a8c120bca3fb3fab1e64a",
+   "sha256": "56ce2574834a0f228a2ed44c841b410f130157c90031dffbf2e75cb5c9bf2e61",
+   "source": "origin/main via raw.githubusercontent.com (.github/workflows), refreshed 2026-12-22"
   }
  },
  "file": "momentum-scanner.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 50762705609,
+  "at": "2026-12-22T08:46:12Z",
+  "branch": "main",
   "conclusion": "success",
-  "at": "2026-12-21T08:43:29Z",
-  "branch": "main"
+  "head_sha": "a11bcb2628a34430b5ff0e2e132d24e4f7abb895",
+  "id": 51013718221
  },
- "path": ".github/workflows/momentum-scanner.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-21",
- "reviewed_by": "hermes-deepseek-flash-psc",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 0,
- "slug": "momentum-scanner",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "PROVISIONAL_GREEN",
- "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50762705609 success (schedule, 2026-12-21T08:43:29Z), run 50730134535 success (2026-12-21T04:44:01Z); prior RED 49687342348 (2026-12-16, Binance /api/v3/klines HTTP 451 geo-block) not reproduced. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited.",
- "workflow_state": "active",
+ "last_reviewed_utc": "2026-12-22T11:26:00Z",
+ "last_verified_run_id": 51013718221,
  "metrics_measured": {
-  "runs": 9,
-  "failures": 0,
-  "failure_rate": 0.0,
   "avg_minutes": 1.24,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 49,
   "failure_rate": 0.0,
-  "avg_minutes": 1.5,
-  "flags": [],
-  "findings": []
+  "failures": 0,
+  "runs": 9,
+  "source": "gha_job_tracker.sqlite3"
  },
  "output_chain_auto": {
   "derived_state": "wired",
-  "writes": [
-   "audit_dashboard/data/claude_top_picks.json",
-   "genome/data/momentum_scalp_picks.json",
-   "genome/data/top_gainers_scan.json",
-   "genome/data/tracked_live_picks.json"
-  ],
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
   "missing_on_main": [],
   "non_writer_readers": 9,
   "per_path": {
@@ -112,7 +86,36 @@
    }
   },
   "runs_per_day": 6,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "writes": [
+   "audit_dashboard/data/claude_top_picks.json",
+   "genome/data/momentum_scalp_picks.json",
+   "genome/data/top_gainers_scan.json",
+   "genome/data/tracked_live_picks.json"
+  ]
+ },
+ "path": ".github/workflows/momentum-scanner.yml",
+ "priority": {
+  "avg_minutes": 1.5,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
+  "runs": 49,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-22",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 0,
+ "slug": "momentum-scanner",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "GREEN_VERIFIED (promoted from PROVISIONAL_GREEN) 2026-12-22. Run 51013718221 (schedule, attempt 1, run_number 1283, created 2026-12-22T08:43:39Z, completed 2026-12-22T08:46:12Z, conclusion success, head a11bcb2628). Log: '  Found 144 USDT pairs with >$1M volume', '  Scanning 39 momentum symbols...', '  TOTAL: 22 momentum picks from 39 new symbols', 'Saved to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/genome/data/momentum_scalp_picks.json', '  TRACKED LIVE PICKS GENERATOR', '  TOTAL: 15 picks from 5 strategies', 'Saved 15 picks to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/genome/data/tracked_live_picks.json', '  Results: TP=0 SL=0 Expired=0 Pending=22', '  Results: TP=0 SL=0 Expired=0 Pending=15', '[main 5f5cc25e] Momentum scan + outcome check: 2026-12-22 08:46 UTC [skip ci]', ' 5 files changed, 708 insertions(+), 712 deletions(-)', 'Pushed successfully on attempt 1', '   7c06563e7..25fb0fd84  HEAD -> main'. Side effect on main (commit 25fb0fd84): genome/data/momentum_scalp_picks.json generated_at 2026-12-22T08:44:36.838864+00:00, symbols_scanned 39, new_symbols_found 29, bounce_candidates 10, picks_generated 22 (22 picks); genome/data/tracked_live_picks.json generated_at 2026-12-22T08:45:21.842206+00:00, num_picks 15, symbols_scanned 21, strategies_run 5 (15 picks). Warning (5 lines): '    [WARN] https://data-api.binance.vision kline fetch failed for 币安人生USDT: 'ascii' codec can't encode characters in position 26-29: ordinal not in range(128)' (same for api.binance.com, api1, api3, api.binance.us) - a non-ASCII Binance symbol name breaks the kline request; the tracked run still fetched 21/21 symbols ('Fetched 21/21 symbols') and logged 'market data: https://data-api.binance.vision (primary https://api.binance.com unreachable)'. Whole-log scan: 673 lines, 5 lines match the error pattern (the 5 WARN lines above).",
+ "workflow_state": "active"
 }

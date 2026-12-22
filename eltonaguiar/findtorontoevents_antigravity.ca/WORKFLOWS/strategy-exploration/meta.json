@@ -24,26 +24,62 @@
    "run_id": 48129038238
   },
   "workflow_yml": {
-   "sha256": "a3506331c3bae15cd7e9701e80c94e2efe1deeed92d5757859f80933241dd950",
-   "bytes": 22979,
-   "git_blob_sha": "f8911211d7faa7e5228a8864445ef14cc7637f4d",
-   "captured_at": "2026-12-10T12:31:17Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+   "bytes": 22851,
+   "captured_at": "2026-12-22T11:27:00Z",
+   "git_blob_sha": "57ed4ccf6aaa4b2594017b9ac072341830c16b1a",
+   "sha256": "7dcf80528457717f0c269cd2cd07780b57d4633ffadcaac14fdb2a30ea653e11",
+   "source": "origin/main via raw.githubusercontent.com (.github/workflows), refreshed 2026-12-22"
   }
  },
  "file": "strategy-exploration.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 50799403450,
-  "conclusion": "success",
-  "at": "2026-12-21T12:20:58Z",
-  "branch": "main"
+  "at": "2026-12-22T02:54:56Z",
+  "branch": "main",
+  "conclusion": "failure",
+  "head_sha": "7db24a631c9be42e856d9db6e7da50a714af24da",
+  "id": 50936082899
  },
- "last_reviewed_utc": "2026-12-09T10:05:00Z",
+ "last_reviewed_utc": "2026-12-22T11:26:00Z",
+ "last_verified_run_id": 50936082899,
+ "metrics_measured": {
+  "avg_minutes": 26.23,
+  "failure_rate": 30.0,
+  "failures": 3,
+  "runs": 10,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "measured_utc": "2026-12-22",
+  "method": "gh run view 50936082899 --log; raw.githubusercontent.com main docs/strategy_hub/strategies_hub.json",
+  "non_writer_readers": 0,
+  "note": "Run 50936082899 (2026-12-22T00:33:01Z, attempt 3, failure) logged 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger', 'FAILED (exit 2)', 'FAIL: 1 latest-exit regression(s) across 1 row(s) [CR-08]', '**RUN FAILED — panel freshness...**' and '##[error]Process completed with exit code 1.'. The later allowlisted gate step passed ('PASS: every row's latest exit is >= the previous regen's', 'Anchor gate PASS — hub is canonical') and 'Pushed 4f49c32bc on index-only attempt 1'. The hub on main has generated_at 2026-12-22T02:53:12.759272+00:00, 296 rows — a failing run still published.",
+  "on_main": true,
+  "state": "none",
+  "writes": "docs/strategy_hub/strategies_hub.json, strategies.html, strategies.json, drilldown_v4.html, all_trades.csv, all_trades.json, trade_log.csv, panel_freshness.json, research/theory_lab/*.json, updates/strategy_exploration_*.md — committed to main by the 'Commit updates' step"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 4,
+  "writes": []
+ },
  "path": ".github/workflows/strategy-exploration.yml",
+ "priority": {
+  "avg_minutes": 37.6,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 20 < 192 (p75 of source)",
+  "runs": 20,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-21",
- "reviewed_by": "hermes-deepseek-flash-psc",
+ "reviewed_at": "2026-12-22",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 3,
@@ -52,32 +88,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "PROVISIONAL_GREEN",
- "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50799403450 success (schedule, 2026-12-21T12:20:58Z), run 50702179055 success (2026-12-21T00:38:32Z); prior RED 49684862119 (2026-12-16, hub-gate/Binance-451) not reproduced. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 10,
-  "failures": 3,
-  "failure_rate": 30.0,
-  "avg_minutes": 26.23,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 20 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 20,
-  "failure_rate": 0.0,
-  "avg_minutes": 37.6,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 4,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict": "RED",
+ "verdict_note": "RED (reclassified from PROVISIONAL_GREEN) 2026-12-22. Run 50936082899 (schedule, attempt 3, run_number 188, created 2026-12-22T00:33:01Z, completed 2026-12-22T02:54:56Z, conclusion failure, head 7db24a631c). Log: 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger', 'FAILED (exit 2)', 'REGRESSION row=CR-08 symbol=BTCUSDT kind=symbol latest_exit 2026-12-08 -> 2026-11-24 (n 21 -> 217)', 'data incident: 19 closed trade(s) lost, 0 re-dated backwards, 14 re-dated forwards (panel advanced), rows CR-08', 'FAIL: 1 latest-exit regression(s) across 1 row(s) [CR-08] - a regen may not publish a shorter history (see docs/strategy_hub/panel_freshness.json)', '**RUN FAILED — panel freshness: a row's latest exit moved backwards. This regen must not be published as a fresh hub; see docs/strategy_hub/panel_freshness.json and the section above.**', '##[error]Process completed with exit code 1.'. The later 'Freshness + anchor gates' step carries an allowlist entry ('ALLOWED   REGRESSION row=CR-08 symbol=BTCUSDT kind=symbol latest_exit 2026-12-08 -> 2026-11-24 (n 21 -> 217)  # previous row was built from the truncated funding cache fixed 2026-12-18; the Vision archive ends with the last complete month, n 21 -> 217'), passes ('PASS: every row's latest exit is >= the previous regen's', 'Anchor gate PASS — hub is canonical') and commits: 'Pushed 4f49c32bc on index-only attempt 1'. The hub on main has generated_at 2026-12-22T02:53:12.759272+00:00 (296 rows), so a failing run still published. Prior PROVISIONAL_GREEN run: 50799403450 (2026-12-21T12:20:58Z success); prior RED was 49684862119 (2026-12-16, hub-gate/Binance-451). Whole-log scan: 1081 lines, 26 pattern hits; the executed failure lines are the cited ones (the other hits are OOS_FAILS/OOS_WEAK result lines and echoed script source).",
+ "workflow_state": "active"
 }
