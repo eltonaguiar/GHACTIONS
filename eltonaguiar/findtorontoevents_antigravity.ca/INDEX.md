@@ -140,8 +140,8 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `crypto-smart-picks` | 1 | 134 | 0 | 49200975399 | STABLE | 49200975399 | - |
 | GREEN_VERIFIED | Q4 | schedule | `crypto-winner-scan` | 3 | 33 | 0 | 49186699231 | STABLE | 49186699231 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `daily-feed-summary` | 3 | 96 | 0 | 49197840469 | STABLE | 49197840469 | - |
-| GREEN_VERIFIED | Q4 | schedule | `daily-miracle-scan` | 4 | 6 | 0 | 48336173301 | STABLE | 48336173301 | - |
-| GREEN_VERIFIED | Q4 | schedule | `daily-picks-snapshot` | 0 | 7 | 0 | 48342512073 | STABLE | 48342512073 | - |
+| GREEN_VERIFIED | Q4 | schedule | `daily-miracle-scan` | 4 | 6 | 0 | 50921079455 | STABLE | 50921079455 | - |
+| GREEN_VERIFIED | Q4 | schedule | `daily-picks-snapshot` | 0 | 7 | 0 | 50911400891 | STABLE | 50911400891 | - |
 | GREEN_VERIFIED | Q4 | schedule | `daily-prices-yf-refresh` | 3 | 13 | 0 | 50258107032 | STABLE | 50258107032 | - |
 | GREEN_VERIFIED | Q4 | schedule | `daily-scrutiny-engine` | 0 | 25 | 0 | 50461078319 | STABLE | 50461078319 | - |
 | GREEN_VERIFIED | Q4 | schedule | `daily-top-picks-filter` | 0 | 208 | 0 | 48783718512 | STABLE | 49213167776 | - |
