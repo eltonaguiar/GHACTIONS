@@ -6,9 +6,11 @@ copy of six workflow files, silently reverting fixes that had already merged:
 `ops-db-egress-probe-hosted`, `gha-log-archive`, `claude-gainer-ml-live`, `spike-scanner`,
 `torontoevent-deploy-riseoftheclaw`, `torontoevent-spike-scanner`.
 
-A path-filtered history does not show this. Verified from git: for all six, main's blob ==
-the merge's FIRST parent, and differs from the second parent (e.g. spike-scanner retry
-lines: parent2=3, parent1=1, main=parent1).
+A path-filtered history does not show this. Verified from git: for all six, main's blob equals one parent of the merge and differs
+from the other. Named by commit (7740's reading, two files): main equals the 07cf2cd69ba
+side; the fix is on the bca43f80fb7 side (ops-db-egress-probe-hosted 5699 B on the fix
+side vs 5612 B on main; gha-log-archive the same shape). Do not say "first parent" -
+name the side by its commit.
 
 ## Options (as measured so far)
 1. **Bring the other line level with main (recommended).** 43384 measured (not re-measured
