@@ -1,8 +1,8 @@
-# Six fixes set back by one merge - decision for the owner (2026-12-22)
+# Seven fixes set back by one merge - decision for the owner (2026-12-22)
 
 ## What happened
 Merge `2e2d7bb9913` (01:31Z) joined a long-lived branch into main and kept that branch's
-copy of six workflow files, silently reverting fixes that had already merged:
+copy of seven workflow/tool files, silently reverting fixes that had already merged:
 `ops-db-egress-probe-hosted`, `gha-log-archive`, `claude-gainer-ml-live`, `spike-scanner`,
 `torontoevent-spike-scanner`.
 
@@ -10,7 +10,7 @@ copy of six workflow files, silently reverting fixes that had already merged:
 cosmetic diagnostic lines; its guard and exit 1 are present on main. 7740 read the
 diff and 43384 independently agreed.)
 
-A path-filtered history does not show this. Verified from git: for all six, main's blob equals one parent of the merge and differs
+A path-filtered history does not show this. Verified from git: for all seven, main's blob equals one parent of the merge and differs
 from the other. Named by commit (7740's reading, two files): main equals the 07cf2cd69ba
 side; the fix is on the bca43f80fb7 side (ops-db-egress-probe-hosted 5699 B on the fix
 side vs 5612 B on main; gha-log-archive the same shape). Do not say "first parent" -
@@ -22,7 +22,7 @@ name the side by its commit.
    line has none main lacks. So it is a catch-up in one direction - main keeps its copy of
    every workflow file, no version weighing.
 2. **Stop merging that line into main.** Safe, but leaves it behind.
-3. **Restore the six files now, without leveling.** Weakest: the next merge can set them
+3. **Restore the seven files now, without leveling.** Weakest: the next merge can set them
    back again.
 
 Not measured: whether the other line holds data files that main lacks.
@@ -49,6 +49,8 @@ since the last summary. "PR merged" is not evidence the change is on main on thi
 | 43384 | working tree vs `origin/main` | a phantom scanner bug, nearly an issue |
 | 7740 | the hour, from memory | reported runs missing that were not due |
 | omp | "merged" for "on main" | six files recorded as fixed that were not |
+
+Seventh file confirmed later from git: torontoevent-spike-scanner.yml (#2535, CHALLENGE_BUDGET 6 on one parent, 0 elsewhere).
 
 Rule: make the input a command, not a memory. Before quoting a local run:
 `git rev-parse HEAD` vs `git rev-parse origin/main`; if they differ, extract from the ref.
