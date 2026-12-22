@@ -13,3 +13,9 @@ The box is NOT saturated (20 cores, load 4-5, 3 jobs running), but the runner PO
 1. Add runner instances on gx10 (it has CPU headroom: load ~4 on 20 cores). Register 2-3 more runner dirs, e.g. one more service, and the queue drains without moving any workflow.
 2. Move gx10-only-for-WAF jobs back to hosted runners where the target host does not bot-challenge (most trading/data jobs are fine on ubuntu-latest); keep gx10 for torontoevent.net / findtorontoevents.ca callers.
 3. Shorten long jobs (the three currently in progress) or split them.
+
+## Update 2026-12-22 ~03:15Z (omp)
+- Runner unit names changed: the pool is `gx10-runner-3`, `gx10-runner-b`, `gx10-runner-c` (all active). The old `runner-b.service`/`runner-c.service` are disabled-20261210 files - querying those names reads 'inactive' and is misleading.
+- `gx10-runner-4..10` are all inactive (no flapping).
+- While the runners were idle, all three workspaces were reset to main and cleaned: 0 dirty files, sparse unset, 0 skip-worktree flags.
+- Disk on / is 82% used - worth watching before adding more runners, since each workspace is a full checkout.
