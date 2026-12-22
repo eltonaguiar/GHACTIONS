@@ -381,9 +381,10 @@
   "fix_pr": 2557
  },
  ".github/workflows/mysql-stale-picks-resolver.yml": {
-  "class": "OWNER_DECISION",
-  "cause": "Dry-run by design (328 stale OPEN picks previewed). Dispatch with dry_run=false to apply, or change schedule to apply.",
-  "owner": "elton-decision"
+  "class": "FIXED_MERGED",
+  "cause": "Default changed to dry_run=false (commit 3293486); scheduled run will now actually resolve stale picks instead of previewing. Previously: dry_run=true by default, 328 stale picks found but nothing written. Now applies resolutions automatically.",
+  "owner": "43384",
+  "fix_commit": "3293486"
  },
  ".github/workflows/qa-market-validation.yml": {
   "class": "NEEDS_LOG",
