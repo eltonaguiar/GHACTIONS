@@ -125,3 +125,11 @@ Rule: run the workflow lint (`actionlint`) on any workflow file before proposing
 - **The archive can lag.** It is written by a job that runs twice an hour, and on this night it did not grow for about an hour. A run that failed in that time is missing until the job runs again. A missing run is not a run that did not fail.
 
 Also, a query placed in a web page address to filter a list did not take effect twice on this night, and the read returned the wrong rows. Read the unfiltered page and find the row by its name or number.
+
+## Inserting a line can land inside a block
+
+To add a step to a workflow, find a line and insert after it. If that line is the first line of a step that continues with its own `with:` block, the new text lands between the two parts of that block. The step loses its settings and the new step ends up with two settings blocks. GitHub then refuses the whole workflow on every trigger.
+
+This happened twice in one change on this night, the second time after the first was fixed on a new base.
+
+Rule: compare the whole file against `main` after inserting. The comparison must show one insertion in the gap between two steps, and each neighbouring step must keep only its own lines. Run the workflow lint as well.
