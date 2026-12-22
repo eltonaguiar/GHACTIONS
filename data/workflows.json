@@ -33,12 +33,12 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 371,
+  "GREEN_VERIFIED": 372,
   "BY_DESIGN": 62,
-  "SILENT_FAILURE": 17,
-  "RED": 13,
-  "COST_DEFECT": 2,
-  "PROVISIONAL_GREEN": 1
+  "SILENT_FAILURE": 16,
+  "RED": 9,
+  "PROVISIONAL_GREEN": 5,
+  "COST_DEFECT": 2
  },
  "workflows": [
   {
@@ -294,9 +294,9 @@
    "event_type": "schedule",
    "file": "adaptive-trust-tuner.yml",
    "last_completed_run": {
-    "id": 50418767560,
-    "conclusion": "failure",
-    "at": "2026-12-19T00:32:14Z",
+    "id": 50799690050,
+    "conclusion": "success",
+    "at": "2026-12-21T12:22:39Z",
     "branch": "main"
    },
    "path": ".github/workflows/adaptive-trust-tuner.yml",
@@ -311,15 +311,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-19",
+   "reviewed_at": "2026-12-21",
    "shard": 1,
    "slug": "adaptive-trust-tuner",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "RED 2026-12-19 from run 50418767560 (failure, schedule/main): 'python: can't open file .../alpha_engine/adaptive_trust_tuner.py: [Errno 2] No such file or directory' then '##[error]Process completed with exit code 2.' File exists at that run's head sha 76f3288a2; same runner gx10-arm64-linux-3 as the last success 50294165608 -> stale sparse workspace, not a repo defect. Supersedes badge-only GREEN_VERIFIED (T160, run 49109351008).",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50799690050 success (schedule, 2026-12-21T12:22:39Z); prior RED 50418767560 (2026-12-19) was a stale sparse workspace (file existed at head sha 76f3288a2), not a repo defect. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited.",
    "workflow_state": "active"
   },
   {
@@ -4410,10 +4410,10 @@
    "event_type": "schedule",
    "file": "data-pipeline-test.yml",
    "last_completed_run": {
-    "at": "2026-12-11T12:28:53Z",
+    "at": "2026-12-22T06:26:32Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 48781814765
+    "id": 50989456194
    },
    "path": ".github/workflows/data-pipeline-test.yml",
    "priority": {
@@ -4427,15 +4427,15 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-22",
    "shard": 7,
    "slug": "data-pipeline-test",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "SILENT_FAILURE",
-   "verdict_note": "Run 49186843286 (2026-12-14T00:42:56Z). `tools/data_pipeline_healthcheck.py` ends with:      ok_any = any(r.get(\"success\") for r in results[\"sources\"].values())     sys.exit(0 if ok_any else 1)  EUR/USD succeeding is enough to satisfy `any()`, so the job exits 0 while BTC/USDT and ETH/USDT are empty — every six hours. The workflow's only alert path is `- name: Alert on failures` with `if: failure()`, which therefore never runs; the `Data Pipeline Failure Detected` issue alert is dead code for any partial outage, and has been for as long as one asset class has data. The cause of the crypto zeros is environmental, not a code bug: `binance ... exchangeInfo 451` (restricted location) on all 5 attempts and `bybit ... 403 Forbidden (CloudFront: block access from your country)` on all 5, with okx/kucoin returning frames that then scored 0 rows. Fix: require success per expected symbol (`all()`, or an explicit required-source set) so partial loss fails the step and the existing alert fires.",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "Post-fix re-review 2026-12-22. Run 50989456194 (schedule, created 2026-12-22T06:21:31Z, completed 2026-12-22T06:26:32Z, conclusion success, head 7c7dc0a1aa). Log: '=== DATA SOURCE HEALTH ===', 'OK BTC/USDT: 300 rows', 'OK ETH/USDT: 300 rows', 'OK EUR/USD: 41 rows', 'Pushed successfully on attempt 4'. Health report committed ff79b45e2dd7 (data_source_health.json tested_at 2026-12-22T06:22:47, BTC/USDT and ETH/USDT success rows 300 latest 2026-12-22 06:00:00, EUR/USD success rows 41). The prior SILENT_FAILURE (run 49186843286, 2026-12-14: green while BTC/USDT and ETH/USDT were 0 rows because tools/data_pipeline_healthcheck.py exited on any()) was fixed by PR #2520 (merged 2026-12-22T01:53:53Z, merge commit 8d356fec5c7e30df5b21d85b359f81e97bbe5961): the healthcheck now exits 1 if ANY expected source fails, and data_fetcher_enhanced.validate_data_freshness is interval-aware (interval + 15 min = 75 min for 1h candles). Pre-merge run 50935588453 (00:30:11Z) was still green with FAIL BTC/USDT: 0 rows / FAIL ETH/USDT: 0 rows / OK EUR/USD: 41 rows; the post-merge run shows 300 rows for both crypto pairs via OKX (binance remains HTTP 451 geo-blocked on the runner). Evidence: reviews/REVIEW-EVIDENCE-2026-12-22-postfix.md and latest/REVIEW.md.",
    "workflow_state": "active"
   },
   {
@@ -5643,6 +5643,11 @@
       "flag": "P1",
       "why": "warning then exit 0 hides a failed step",
       "evidence": "WORKFLOWS/deploy-riseoftheclaw/workflow.yml:707"
+     },
+     {
+      "flag": "P1",
+      "why": "Twirp sync fix (sleep 90) absent from main; artifact race and state-file error re-verified on run 48573585478",
+      "evidence": "WORKFLOWS/deploy-riseoftheclaw/reviews/2026-12-22-tick-T227-deploy-riseoftheclaw-fix-not-landed.md"
      }
     ]
    },
@@ -5655,7 +5660,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. Historical 48573585478 failure superseded (8/8 latest main runs success).",
+   "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. 2026-12-22 re-check: last 10 schedule runs (2026-12-22, ids 50958092300-50997909351) all success; run 48573585478 re-verified from this workflow's own runs API and failed at 'Deploy to GitHub Pages' with verbatim 'No artifacts named github-pages' (14:58:16.0659207Z) plus 'State file not found: ...claudes_test_state.json' (14:57:41.3990338Z). Root cause (REST vs Twirp artifact index, no bounded sync wait) still present on main FETCH_HEAD 0034e62faf7: NO 'sleep 90' wait — the T227 fix was never landed. Latest-run greens are attempt-2 retry masked, not a fix. Defect remains OPEN.",
    "workflow_state": "active"
   },
   {
@@ -10824,9 +10829,9 @@
    "event_type": "schedule",
    "file": "ml-forward-test.yml",
    "last_completed_run": {
-    "id": 49688154439,
-    "conclusion": "failure",
-    "at": "2026-12-16T00:56:35Z",
+    "id": 50764762696,
+    "conclusion": "success",
+    "at": "2026-12-21T08:56:33Z",
     "branch": "main"
    },
    "path": ".github/workflows/ml-forward-test.yml",
@@ -10841,15 +10846,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-16",
+   "reviewed_at": "2026-12-21",
    "shard": 7,
    "slug": "ml-forward-test",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "RED — 'Too few models (0) — cannot run forward test without trained models. See issue #2304.' Failing since at least 2026-12-15T16:56:48Z (49595887095).",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50764762696 success (schedule, 2026-12-21T08:56:33Z), run 50731604919 success (2026-12-21T04:56:58Z); prior RED 49688154439 (2026-12-16, 'Too few models (0)') not reproduced. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited.",
    "workflow_state": "active"
   },
   {
@@ -11236,9 +11241,9 @@
    "event_type": "schedule",
    "file": "momentum-scanner.yml",
    "last_completed_run": {
-    "id": 49687342348,
-    "conclusion": "failure",
-    "at": "2026-12-16T00:51:25Z",
+    "id": 50762705609,
+    "conclusion": "success",
+    "at": "2026-12-21T08:43:29Z",
     "branch": "main"
    },
    "path": ".github/workflows/momentum-scanner.yml",
@@ -11253,15 +11258,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-16",
+   "reviewed_at": "2026-12-21",
    "shard": 0,
    "slug": "momentum-scanner",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "RED — Binance /api/v3/klines returns HTTP 451 for every symbol (geo-block); momentum-scan exits 1. Failing since at least 2026-12-15T16:47:00Z (49593728607). Ref TICK 224.",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50762705609 success (schedule, 2026-12-21T08:43:29Z), run 50730134535 success (2026-12-21T04:44:01Z); prior RED 49687342348 (2026-12-16, Binance /api/v3/klines HTTP 451 geo-block) not reproduced. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited.",
    "workflow_state": "active"
   },
   {
@@ -15376,9 +15381,9 @@
    "event_type": "schedule",
    "file": "secret-scan.yml",
    "last_completed_run": {
-    "id": 48715917939,
+    "id": 50730255107,
     "conclusion": "success",
-    "at": "2026-12-11T04:49:41Z",
+    "at": "2026-12-21T04:45:03Z",
     "branch": "main"
    },
    "path": ".github/workflows/secret-scan.yml",
@@ -15393,7 +15398,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-21",
    "shard": 0,
    "slug": "secret-scan",
    "triggers": [
@@ -15402,7 +15407,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md",
+   "verdict_note": "re-verified 2026-12-21 run 50730255107: gitleaks scanned HEAD (365 baseline findings, expected) and recent commits (0 new leaks) with exit-code 0. Evidence: REVIEW.md",
    "workflow_state": "active"
   },
   {
@@ -16747,9 +16752,9 @@
    "event_type": "schedule",
    "file": "strategy-exploration.yml",
    "last_completed_run": {
-    "id": 49684862119,
-    "conclusion": "failure",
-    "at": "2026-12-16T00:35:41Z",
+    "id": 50799403450,
+    "conclusion": "success",
+    "at": "2026-12-21T12:20:58Z",
     "branch": "main"
    },
    "path": ".github/workflows/strategy-exploration.yml",
@@ -16764,15 +16769,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-16",
+   "reviewed_at": "2026-12-21",
    "shard": 3,
    "slug": "strategy-exploration",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "RED — hub canonical gate: 'a row's latest exit moved backwards; previous hub kept, incident recorded in docs/strategy_hub/panel_freshness.json' + Binance funding/spot klines HTTP 451 (CR-01/CR-08 BLOCKED_ON_DATA). Failing since at least 2026-12-15T00:42:33Z (49431555628).",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50799403450 success (schedule, 2026-12-21T12:20:58Z), run 50702179055 success (2026-12-21T00:38:32Z); prior RED 49684862119 (2026-12-16, hub-gate/Binance-451) not reproduced. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited.",
    "workflow_state": "active"
   },
   {

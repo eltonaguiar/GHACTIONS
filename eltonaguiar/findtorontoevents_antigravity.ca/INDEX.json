@@ -12,14 +12,14 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 62,
-  "GREEN_VERIFIED": 371,
-  "RED": 13,
-  "SILENT_FAILURE": 17,
-  "PROVISIONAL_GREEN": 1
+  "GREEN_VERIFIED": 372,
+  "PROVISIONAL_GREEN": 5,
+  "RED": 9,
+  "SILENT_FAILURE": 16
  },
  "final_states": {
-  "ACTIVE_WORK": 88,
-  "STABLE": 339,
+  "ACTIVE_WORK": 87,
+  "STABLE": 340,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -315,7 +315,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -330,16 +330,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-19",
+   "reviewed_at": "2026-12-21",
    "last_completed_run": {
-    "id": 50418767560,
-    "conclusion": "failure",
-    "at": "2026-12-19T00:32:14Z",
+    "id": 50799690050,
+    "conclusion": "success",
+    "at": "2026-12-21T12:22:39Z",
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 49109351008,
-   "feature_disabled_note": "RED 2026-12-19 from run 50418767560 (failure, schedule/main): 'python: can't open file .../alpha_engine/adaptive_trust_tuner.py: [Errno 2] No such file or directory' then '##[error]Process completed with exit code 2.' File exists at that run's head sha 76f3288a2; same runner gx10-arm64-linux-3 as the last success 50294165608 -> stale sparse workspace, not a repo defect. Supersedes badge-only GREEN_VERIFIED (T160, run 49109351008).",
+   "last_verified_run_id": 50799690050,
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 17.0,
     "runs": 16,
@@ -347,7 +347,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED 2026-12-19 from run 50418767560 (failure, schedule/main): 'python: can't open file .../alpha_engine/adaptive_trust_tuner.py: [Errno 2] No such file or directory' then '##[error]Process completed with exit code 2.' File exists at that run's head sha 76f3288a2; same runner gx10-arm64-linux-3 as the last success 50294165608 -> stale sparse workspace, not a repo defect. Supersedes badge-only GREEN_VERIFIED (T160, run 49109351008)."
+   "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50799690050 success (schedule, 2026-12-21T12:22:39Z); prior RED 50418767560 (2026-12-19) was a stale sparse workspace (file existed at head sha 76f3288a2), not a repo defect. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited."
   },
   {
    "slug": "ai-leaderboard-freshness",
@@ -4725,7 +4725,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -4740,16 +4740,16 @@
     "runs": 32,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-22",
    "last_completed_run": {
-    "at": "2026-12-11T12:28:53Z",
+    "at": "2026-12-22T06:26:32Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 48781814765
+    "id": 50989456194
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 49186843286,
-   "feature_disabled_note": "Run 49186843286 (2026-12-14T00:42:56Z). `tools/data_pipeline_healthcheck.py` ends with:      ok_any = any(r.get(\"success\") for r in results[\"sources\"].values())     sys.exit(0 if ok_any else 1)  EUR/USD succeeding is enough to satisfy `any()`, so the job exits 0 while BTC/USDT and ETH/USDT are empty \u2014 every six hours. The workflow's only alert path is `- name: Alert on failures` with `if: failure()`, which therefore never runs; the `Data Pipeline Failure Detected` issue alert is dead code for any partial outage, and has been for as long as one asset class has data. The cause of the crypto zeros is environmental, not a code bug: `binance ... exchangeInfo 451` (restricted location) on all 5 attempts and `bybit ... 403 Forbidden (CloudFront: block access from your country)` on all 5, with okx/kucoin returning frames that then scored 0 rows. Fix: require success per expected symbol (`all()`, or an explicit required-source set) so partial loss fails the step and the existing alert fires.",
+   "final_state": "STABLE",
+   "last_verified_run_id": 50989456194,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 163.0,
     "runs": 32,
@@ -4757,7 +4757,7 @@
     "avg_minutes_per_run": 5.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 49186843286 (2026-12-14T00:42:56Z). `tools/data_pipeline_healthcheck.py` ends with:      ok_any = any(r.get(\"success\") for r in results[\"sources\"].values())     sys.exit(0 if ok_any else 1)  EUR/USD succeeding is enough to satisfy `any()`, so the job exits 0 while BTC/USDT and ETH/USDT are empty \u2014 every six hours. The workflow's only alert path is `- name: Alert on failures` with `if: failure()`, which therefore never runs; the `Data Pipeline Failure Detected` issue alert is dead code for any partial outage, and has been for as long as one asset class has data. The cause of the crypto zeros is environmental, not a code bug: `binance ... exchangeInfo 451` (restricted location) on all 5 attempts and `bybit ... 403 Forbidden (CloudFront: block access from your country)` on all 5, with okx/kucoin returning frames that then scored 0 rows. Fix: require success per expected symbol (`all()`, or an explicit required-source set) so partial loss fails the step and the existing alert fires."
+   "verdict_note": "Post-fix re-review 2026-12-22. Run 50989456194 (schedule, created 2026-12-22T06:21:31Z, completed 2026-12-22T06:26:32Z, conclusion success, head 7c7dc0a1aa). Log: '=== DATA SOURCE HEALTH ===', 'OK BTC/USDT: 300 rows', 'OK ETH/USDT: 300 rows', 'OK EUR/USD: 41 rows', 'Pushed successfully on attempt 4'. Health report committed ff79b45e2dd7 (data_source_health.json tested_at 2026-12-22T06:22:47, BTC/USDT and ETH/USDT success rows 300 latest 2026-12-22 06:00:00, EUR/USD success rows 41). The prior SILENT_FAILURE (run 49186843286, 2026-12-14: green while BTC/USDT and ETH/USDT were 0 rows because tools/data_pipeline_healthcheck.py exited on any()) was fixed by PR #2520 (merged 2026-12-22T01:53:53Z, merge commit 8d356fec5c7e30df5b21d85b359f81e97bbe5961): the healthcheck now exits 1 if ANY expected source fails, and data_fetcher_enhanced.validate_data_freshness is interval-aware (interval + 15 min = 75 min for 1h candles). Pre-merge run 50935588453 (00:30:11Z) was still green with FAIL BTC/USDT: 0 rows / FAIL ETH/USDT: 0 rows / OK EUR/USD: 41 rows; the post-merge run shows 300 rows for both crypto pairs via OKX (binance remains HTTP 451 geo-blocked on the runner). Evidence: reviews/REVIEW-EVIDENCE-2026-12-22-postfix.md and latest/REVIEW.md."
   },
   {
    "slug": "db-backup-email",
@@ -6047,6 +6047,11 @@
       "flag": "P1",
       "why": "warning then exit 0 hides a failed step",
       "evidence": "WORKFLOWS/deploy-riseoftheclaw/workflow.yml:707"
+     },
+     {
+      "flag": "P1",
+      "why": "Twirp sync fix (sleep 90) absent from main; artifact race and state-file error re-verified on run 48573585478",
+      "evidence": "WORKFLOWS/deploy-riseoftheclaw/reviews/2026-12-22-tick-T227-deploy-riseoftheclaw-fix-not-landed.md"
      }
     ]
    },
@@ -6067,7 +6072,7 @@
     "avg_minutes_per_run": 4.3,
     "wasted_minutes": 18.3
    },
-   "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. Historical 48573585478 failure superseded (8/8 latest main runs success)."
+   "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. 2026-12-22 re-check: last 10 schedule runs (2026-12-22, ids 50958092300-50997909351) all success; run 48573585478 re-verified from this workflow's own runs API and failed at 'Deploy to GitHub Pages' with verbatim 'No artifacts named github-pages' (14:58:16.0659207Z) plus 'State file not found: ...claudes_test_state.json' (14:57:41.3990338Z). Root cause (REST vs Twirp artifact index, no bounded sync wait) still present on main FETCH_HEAD 0034e62faf7: NO 'sleep 90' wait \u2014 the T227 fix was never landed. Latest-run greens are attempt-2 retry masked, not a fix. Defect remains OPEN."
   },
   {
    "slug": "deploy-vetted-picks",
@@ -11604,7 +11609,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -11619,16 +11624,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-16",
+   "reviewed_at": "2026-12-21",
    "last_completed_run": {
-    "id": 49688154439,
-    "conclusion": "failure",
-    "at": "2026-12-16T00:56:35Z",
+    "id": 50764762696,
+    "conclusion": "success",
+    "at": "2026-12-21T08:56:33Z",
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "RED \u2014 'Too few models (0) \u2014 cannot run forward test without trained models. See issue #2304.' Failing since at least 2026-12-15T16:56:48Z (49595887095).",
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 93.0,
     "runs": 49,
@@ -11636,7 +11641,7 @@
     "avg_minutes_per_run": 1.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED \u2014 'Too few models (0) \u2014 cannot run forward test without trained models. See issue #2304.' Failing since at least 2026-12-15T16:56:48Z (49595887095)."
+   "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50764762696 success (schedule, 2026-12-21T08:56:33Z), run 50731604919 success (2026-12-21T04:56:58Z); prior RED 49688154439 (2026-12-16, 'Too few models (0)') not reproduced. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited."
   },
   {
    "slug": "ml-gatekeeper-ab-bootstrap",
@@ -12046,7 +12051,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -12061,16 +12066,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-16",
+   "reviewed_at": "2026-12-21",
    "last_completed_run": {
-    "id": 49687342348,
-    "conclusion": "failure",
-    "at": "2026-12-16T00:51:25Z",
+    "id": 50762705609,
+    "conclusion": "success",
+    "at": "2026-12-21T08:43:29Z",
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "RED \u2014 Binance /api/v3/klines returns HTTP 451 for every symbol (geo-block); momentum-scan exits 1. Failing since at least 2026-12-15T16:47:00Z (49593728607). Ref TICK 224.",
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 75.0,
     "runs": 49,
@@ -12078,7 +12083,7 @@
     "avg_minutes_per_run": 1.5,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED \u2014 Binance /api/v3/klines returns HTTP 451 for every symbol (geo-block); momentum-scan exits 1. Failing since at least 2026-12-15T16:47:00Z (49593728607). Ref TICK 224."
+   "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50762705609 success (schedule, 2026-12-21T08:43:29Z), run 50730134535 success (2026-12-21T04:44:01Z); prior RED 49687342348 (2026-12-16, Binance /api/v3/klines HTTP 451 geo-block) not reproduced. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited."
   },
   {
    "slug": "momentum-tracker",
@@ -16511,15 +16516,15 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-21",
    "last_completed_run": {
-    "id": 48715917939,
+    "id": 50730255107,
     "conclusion": "success",
-    "at": "2026-12-11T04:49:41Z",
+    "at": "2026-12-21T04:45:03Z",
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48715917939,
+   "last_verified_run_id": 50730255107,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 1627.0,
@@ -16528,7 +16533,7 @@
     "avg_minutes_per_run": 2.4,
     "wasted_minutes": 6.2
    },
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md"
+   "verdict_note": "re-verified 2026-12-21 run 50730255107: gitleaks scanned HEAD (365 baseline findings, expected) and recent commits (0 new leaks) with exit-code 0. Evidence: REVIEW.md"
   },
   {
    "slug": "self_optimizing_trading",
@@ -17965,7 +17970,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -17980,16 +17985,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-16",
+   "reviewed_at": "2026-12-21",
    "last_completed_run": {
-    "id": 49684862119,
-    "conclusion": "failure",
-    "at": "2026-12-16T00:35:41Z",
+    "id": 50799403450,
+    "conclusion": "success",
+    "at": "2026-12-21T12:20:58Z",
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "RED \u2014 hub canonical gate: 'a row's latest exit moved backwards; previous hub kept, incident recorded in docs/strategy_hub/panel_freshness.json' + Binance funding/spot klines HTTP 451 (CR-01/CR-08 BLOCKED_ON_DATA). Failing since at least 2026-12-15T00:42:33Z (49431555628).",
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 753.0,
     "runs": 20,
@@ -17997,7 +18002,7 @@
     "avg_minutes_per_run": 37.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED \u2014 hub canonical gate: 'a row's latest exit moved backwards; previous hub kept, incident recorded in docs/strategy_hub/panel_freshness.json' + Binance funding/spot klines HTTP 451 (CR-01/CR-08 BLOCKED_ON_DATA). Failing since at least 2026-12-15T00:42:33Z (49431555628)."
+   "verdict_note": "Downgraded RED->PROVISIONAL_GREEN 2026-12-21: latest main runs green -- run 50799403450 success (schedule, 2026-12-21T12:20:58Z), run 50702179055 success (2026-12-21T00:38:32Z); prior RED 49684862119 (2026-12-16, hub-gate/Binance-451) not reproduced. Not yet log-reviewed; promote to GREEN_VERIFIED once a run's log and side effect are cited."
   },
   {
    "slug": "strategy-forward-tester",

@@ -1,36 +1,27 @@
-# data-pipeline-test — SILENT_FAILURE
+# data-pipeline-test — GREEN_VERIFIED
 
-**Verdict: SILENT_FAILURE**
+**Verdict: GREEN_VERIFIED**
 
-**Run:** 49186843286 (schedule, attempt 1, created 2026-12-14T00:42:56Z, Data Pipeline Reliability Test)
-**Reviewer:** hermes-deepseek-flash, 2026-12-14T05:10Z
+**Run:** 50989456194 (schedule, created 2026-12-22T06:21:31Z, completed 2026-12-22T06:26:32Z, conclusion success, head `7c7dc0a1aa`)
+**Reviewer:** hermes-deepseek-flash, 2026-12-22T07:15Z
 
 ## Cited log lines
 
 ```
-2026-12-14T00:46:02.0574920Z ERROR:data_fetcher_enhanced:All crypto sources failed for BTC/USDT
-2026-12-14T00:48:36.7692482Z FAIL BTC/USDT: 0 rows
-2026-12-14T00:48:36.7692830Z FAIL ETH/USDT: 0 rows
-2026-12-14T00:48:36.7693123Z OK EUR/USD: 41 rows
+test-data-sources	Test data fetcher	2026-12-22T06:23:34.8167288Z INFO:data_fetcher_enhanced:✓ Successfully fetched from okx
+test-data-sources	Test data fetcher	2026-12-22T06:25:22.6110995Z === DATA SOURCE HEALTH ===
+test-data-sources	Test data fetcher	2026-12-22T06:25:22.6111898Z OK BTC/USDT: 300 rows
+test-data-sources	Test data fetcher	2026-12-22T06:25:22.6112293Z OK ETH/USDT: 300 rows
+test-data-sources	Test data fetcher	2026-12-22T06:25:22.6112642Z OK EUR/USD: 41 rows
+test-data-sources	Commit health report	2026-12-22T06:26:26.5466379Z Pushed successfully on attempt 4
 ```
 
 ## What this establishes
 
-Two of the three sources the workflow exists to test returned nothing (both crypto pairs 0 rows) and the run is green, committed its health report, and pushed.
+All three sources the workflow exists to test returned data in the post-merge run, the run concluded success, and the health report was committed (`ff79b45e2dd7`). The earlier SILENT_FAILURE on run 49186843286 (2026-12-14: green while BTC/USDT and ETH/USDT had 0 rows because the healthcheck exited on `any()`) was fixed by PR #2520 (merged 2026-12-22T01:53:53Z, merge commit `8d356fec5c7e30df5b21d85b359f81e97bbe5961`): `tools/data_pipeline_healthcheck.py` now exits 1 if ANY expected source fails, and `data_fetcher_enhanced.py` `validate_data_freshness` is interval-aware (interval + 15 min, 75 min for 1h candles).
 
-## Defect
-
-`tools/data_pipeline_healthcheck.py` ends with:
-
-    ok_any = any(r.get("success") for r in results["sources"].values())
-    sys.exit(0 if ok_any else 1)
-
-EUR/USD succeeding is enough to satisfy `any()`, so the job exits 0 while BTC/USDT and ETH/USDT are empty — every six hours. The workflow's only alert path is `- name: Alert on failures` with `if: failure()`, which therefore never runs; the `Data Pipeline Failure Detected` issue alert is dead code for any partial outage, and has been for as long as one asset class has data. The cause of the crypto zeros is environmental, not a code bug: `binance ... exchangeInfo 451` (restricted location) on all 5 attempts and `bybit ... 403 Forbidden (CloudFront: block access from your country)` on all 5, with okx/kucoin returning frames that then scored 0 rows. Fix: require success per expected symbol (`all()`, or an explicit required-source set) so partial loss fails the step and the existing alert fires.
+Pre-merge run 50935588453 (2026-12-22T00:30:11Z) was still green with `FAIL BTC/USDT: 0 rows` / `FAIL ETH/USDT: 0 rows`; the post-merge run 50989456194 shows 300 rows for both. `binance` remains geo-blocked (HTTP 451) on the runner and OKX served the crypto frames — environmental, not a workflow defect.
 
 ## Caveat
 
-The workflow voluntarily routes the API key as `ALPHA_VANTAGE_KEY: ${{ secrets.ALPHA_VANTAGE_API_KEY }}`; the in-file comment records that the historically wrong name `secrets.ALPHA_VANTAGE_KEY` never existed, which is why forex falls back to the daily source. No secret exposure: `DB_PASSWORDS_JSON` and `DB_PASS_STOCKS` are masked in the log.
-
-## Method
-
-Run id resolved from this workflow's own `/actions/workflows/data-pipeline-test.yml/runs?branch=main&per_page=10` endpoint (never borrowed from a neighbouring workflow); the newest scheduled run is reviewed. Every cited line above was re-checked programmatically as an exact substring of that run's own log after ANSI stripping. Executor echoes (`[command]`, shell `echo`/`printf` source, `print(` source, YAML bodies) were excluded before framing — where a fact could not be established from a log line it is labelled as external evidence and sourced.
+The health-report push needed 4 attempts (`Pushed successfully on attempt 4`) because main moves fast; it landed. Full evidence in `reviews/REVIEW-EVIDENCE-2026-12-22-postfix.md`.

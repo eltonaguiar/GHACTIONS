@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=62, COST_DEFECT=2, GREEN_VERIFIED=371, PROVISIONAL_GREEN=5, RED=9, SILENT_FAILURE=17
+Verdicts: BY_DESIGN=62, COST_DEFECT=2, GREEN_VERIFIED=372, PROVISIONAL_GREEN=5, RED=9, SILENT_FAILURE=16
 
-Final states: ACTIVE_WORK=88, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=339 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=87, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=340 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -33,7 +33,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `autonomous_trading` | 6 | 165 | 0 | 49189174737 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `check-streamer-status` | 2 | 320 | 0 | 49201740953 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `crypto-test-portfolios` | 2 | 398 | 0 | 49188407309 | ACTIVE_WORK | 49188407309 | - |
-| SILENT_FAILURE | Q4 | schedule | `data-pipeline-test` | 7 | 163 | 0 | 48781814765 | ACTIVE_WORK | 49186843286 | - |
 | SILENT_FAILURE | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 48715217283 | ACTIVE_WORK | 49214630064 | - |
 | SILENT_FAILURE | Q4 | schedule | `db-sync-bidirectional` | 6 | 16 | 0 | 48747861868 | ACTIVE_WORK | 49088766979 | - |
 | SILENT_FAILURE | Q? | schedule | `deals-refresh` | 5 | 2 | 0 | 49312769956 | ACTIVE_WORK | - | - |
@@ -45,10 +44,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `update-creator-news` | 7 | 452 | 0 | 49173628612 | ACTIVE_WORK | 49173628612 | - |
 | COST_DEFECT | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48781823674 | ACTIVE_WORK | - | - |
 | COST_DEFECT | Q4 | schedule | `hierarchical-bayes` | 5 | 15 | 0 | 49199310219 | ACTIVE_WORK | - | - |
-| PROVISIONAL_GREEN | Q4 | schedule | `adaptive-trust-tuner` | 1 | 17 | 0 | 50799690050 | ACTIVE_WORK | 50799690050 | - |
-| PROVISIONAL_GREEN | Q4 | schedule | `ml-forward-test` | 7 | 93 | 0 | 50764762696 | ACTIVE_WORK | 50764762696 | - |
-| PROVISIONAL_GREEN | Q4 | schedule | `momentum-scanner` | 0 | 75 | 0 | 50762705609 | ACTIVE_WORK | 50762705609 | - |
-| PROVISIONAL_GREEN | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 50799403450 | ACTIVE_WORK | 50799403450 | - |
 | BY_DESIGN | Q? | schedule | `ai-tournament-pipeline` | 5 | - | - | 48101686557 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q4 | schedule | `anti-overfit-gate` | 6 | 60 | 0 | 49073153326 | STABLE | 49073153326 | - |
 | BY_DESIGN | Q? | schedule | `battle_test` | 2 | - | - | 27452766767 | ACTIVE_WORK | - | - |
@@ -79,7 +74,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q3 | schedule | `money-ready-snapshot` | 7 | 55 | 11 | 48732876300 | STABLE | 48732876300 | - |
 | GREEN_VERIFIED | Q3 | schedule | `model-picks-emission` | 5 | 31 | 10 | 48204853860 | STABLE | 48204853860 | - |
 | GREEN_VERIFIED | Q2 | schedule | `master-automation-scheduler` | 1 | 275 | 9 | 48791057838 | STABLE | 48791057838 | - |
-| GREEN_VERIFIED | Q2 | schedule | `secret-scan` | 0 | 1,627 | 6 | 48715917939 | STABLE | 48715917939 | - |
+| GREEN_VERIFIED | Q2 | schedule | `secret-scan` | 0 | 1,627 | 6 | 50730255107 | STABLE | 50730255107 | - |
 | GREEN_VERIFIED | Q4 | schedule | `gha-skipped-run-gate` | 3 | 64 | 6 | 48783931246 | STABLE | 48783931246 | - |
 | GREEN_VERIFIED | Q3 | schedule | `hc-parity` | 6 | 6 | 4 | 48430624185 | STABLE | 48430624185 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q3 | schedule | `etf-forward-tracker` | 2 | 8 | 3 | 48723211636 | STABLE | 48723211636 | - |
@@ -152,6 +147,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `daily_runs` | 3 | 16 | 0 | 49187139309 | STABLE | 49187139309 | - |
 | GREEN_VERIFIED | Q2 | schedule | `darwin-evolution` | 3 | 1,800 | 0 | 48796101648 | STABLE | 48796101648 | - |
 | GREEN_VERIFIED | Q2 | schedule | `dashboard-pick-trader` | 3 | 224 | 0 | 48794842517 | STABLE | 48794842517 | - |
+| GREEN_VERIFIED | Q4 | schedule | `data-pipeline-test` | 7 | 163 | 0 | 50989456194 | STABLE | 50989456194 | - |
 | GREEN_VERIFIED | Q4 | schedule | `decile-separation-test` | 7 | 8 | 0 | 48732668099 | STABLE | 49079161932 | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-battleground-ftp` | 2 | 265 | 0 | 49190668580 | STABLE | 49190668580 | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-findcryptopairs-ftp` | 0 | 433 | 0 | 48783849536 | STABLE | 48783849536 | - |
@@ -362,6 +358,10 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48773817337 | STABLE | 48773817337 | - |
 | GREEN_VERIFIED | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48643622286 | STABLE | 48643622286 | - |
 | GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 48792910398 | STABLE | 48792910398 | hermes-deepseek-flash |
+| PROVISIONAL_GREEN | Q4 | schedule | `adaptive-trust-tuner` | 1 | 17 | 0 | 50799690050 | ACTIVE_WORK | 50799690050 | - |
+| PROVISIONAL_GREEN | Q4 | schedule | `ml-forward-test` | 7 | 93 | 0 | 50764762696 | ACTIVE_WORK | - | - |
+| PROVISIONAL_GREEN | Q4 | schedule | `momentum-scanner` | 0 | 75 | 0 | 50762705609 | ACTIVE_WORK | - | - |
+| PROVISIONAL_GREEN | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 50799403450 | ACTIVE_WORK | - | - |
 
 ## main (43)
 
