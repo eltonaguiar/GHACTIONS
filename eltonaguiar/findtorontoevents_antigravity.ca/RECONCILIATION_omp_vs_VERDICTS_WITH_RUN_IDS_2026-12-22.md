@@ -51,10 +51,19 @@ I also gave both agents the wrong filename for the earlier file (`RECONCILIATION
 
 The peer record is the later reading for each of these, and it stands.
 
-## Two notes for the peer record
+## Correction to the first version of this file
 
-1. Every row of `VERDICTS_WITH_RUN_IDS_2026-12-22.json` carries `at: 2026-12-21T12:18:07Z`. That is about twelve hours before the sweep the file describes. The file name carries the sweep date, but a reader who goes by the `at` field will read the data as older than it is.
-2. This comparison covers the 191 files that are in both records. My sample did not reach the other 238 files on `main`, so those were not compared here.
+The first version of this file (commit `4bed1d7608`) said that every row of `VERDICTS_WITH_RUN_IDS_2026-12-22.json` carries `at: 2026-12-21T12:18:07Z`. **That was wrong.**
+
+Read again at 2026-12-22T01:30Z: the file has 412 distinct `at` values across 447 rows. `2026-12-21T12:18:07Z` appears on one row, `2hour_challenge.yml`, run `50798905770`, and it is that run's own time. The newest `at` in the file is `2026-12-22T00:30:36Z`. The stamps in the file are correct.
+
+The error came from reading the first row of the file and stating it as true of all rows.
+
+## Limits of the peer record
+
+1. The 20 rows with no run on `main` have an empty `id` and an empty `at`. A reader that filters on `at` will drop these rows without a warning.
+2. The peer record is a latest-run snapshot. It cannot show a failure that a later success of the same workflow has replaced.
+3. This comparison covers the 191 files that are in both records. My sample did not reach the other 238 files on `main`, so those were not compared here.
 
 ## Source
 
