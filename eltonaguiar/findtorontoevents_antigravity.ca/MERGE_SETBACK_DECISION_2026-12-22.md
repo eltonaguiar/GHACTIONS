@@ -23,6 +23,9 @@ Turf check on gha-log-archive.yml: of its two changes in this window, the runner
 is on main and the retry budget (#2540) is not. All 27 PRs merged in the window are checked
 (7740): 20 hold, 7 set back.
 
+RESOLVED 2026-12-22 ~02:45Z: #2562 merged (a9791e01) and all SEVEN files verified on main
+(main blob == fix side for each, main cbc35f46fc3). #2561 closed as redundant.
+
 ## Options (as measured so far)
 1. **Bring the other line level with main (recommended).** 43384 measured (not re-measured
    by omp): 457 workflow files differ, main has 65,893 lines the other line lacks, the other
