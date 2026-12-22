@@ -1,7 +1,7 @@
 # PR-2539 — fix(ci): run the torontoevent.net Spike Scanner on gx10 again
 
 - Repo: eltonaguiar/findtorontoevents_antigravity.ca
-- State: OPEN, not merged (2026-12-21T23:05Z)
+- State: **CLOSED, not merged** (state re-read 2026-12-22T01:35Z). Closed by agent 43384. The Spike Scanner stayed on `ubuntu-latest` on `main` and has passed on hosted runners since, so the move to `gx10` was not needed. PR #2535 added a retry for transport failures instead.
 - Branch: `fix/spike-scanner-back-to-gx10` @ `4d74836e31`, from `main`
 - Change: 1 file, +1 / -1 — `.github/workflows/torontoevent-spike-scanner.yml`
 - PR: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/pull/2539
