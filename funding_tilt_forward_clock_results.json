@@ -1,0 +1,60 @@
+{
+  "strategy": "funding_tilt_forward_clock",
+  "config": "(fw30,k2,price-only,weekly,dollar-neutral,10bp,START60)",
+  "family_table": {
+    "donchian": {
+      "members": 50,
+      "OOS Sharpe": 1.207
+    },
+    "rsi_mr_vt": {
+      "members": 30,
+      "OOS Sharpe": 1.206
+    },
+    "funding_tilt": {
+      "members": 40,
+      "OOS Sharpe": 1.221
+    },
+    "cross_momentum": {
+      "members": 35,
+      "OOS Sharpe": 1.195
+    },
+    "vol_scaled": {
+      "members": 25,
+      "OOS Sharpe": 1.188
+    }
+  },
+  "best_family": "funding_tilt",
+  "best_oos_sharpe": 1.221,
+  "tested_hypothesis": "funding_tilt_forward_clock_fixed_harness",
+  "oos_sharpe": 0.905,
+  "is_sharpe": 0.01,
+  "full_sharpe": 0.22,
+  "oos_maxdd": -11.5,
+  "turnover": 0.362,
+  "folds": {
+    "f1": -0.319,
+    "f2": -0.035,
+    "f3": 0.164,
+    "f4": -0.521,
+    "f5": 2.173
+  },
+  "paired_oos_vs_ew": {
+    "mean_bp_day": 17.89,
+    "t_stat": 1.116,
+    "ci_bp": [
+      -13.1,
+      49.25
+    ],
+    "p_le0": 0.129
+  },
+  "trailing_marks": {
+    "last30d": 1.462,
+    "last90d": 1.513,
+    "last180d": 2.251
+  },
+  "verdict": "NOT_PROVEN but NOT_DEGRADED",
+  "next_hypothesis": "continue forward-clock only \u2014 log frozen funding_tilt (30,2) paper marks each run on refreshed data; stop expanding trial count; revisit only on genuinely new forward days beyond 2026-12-19 or a new pre-registered rule definition",
+  "degradation_vs_prior": false,
+  "data_window": "2024-03-25 to 2026-12-19 (1000 bars, fixed window after iter30 bug fix)",
+  "timestamp": "2026-12-22 05:20:00 EST"
+}

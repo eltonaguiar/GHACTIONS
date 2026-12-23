@@ -118,3 +118,18 @@
 
 **Verdict:** Routine data refresh completed. OOS Sharpe 0.6469 vs EW-hold -0.3426. Paired CI includes zero. No promotion/unfreeze. Paper only, zero capital, no trade recommendation.
 
+## Round 51 - Forward-Clock Funding Tilt Iter85 Data Refresh (2026-12-23 13:19 EST)
+
+**What was tested:** frozen funding_tilt (fw30,k2,price-only,weekly,dollar-neutral,10bp,START60) forward-clock on refreshed Binance daily_ohlcv.json (8 crypto symbols, iter85 data, 938 bars). No new configs/trials. Data refreshed via Binance API; in-progress UTC candle stripped.
+
+**The numbers:**
+- OOS annual SR: 0.4860 (n=282)
+- IS annual SR: -0.9538 (n=656)
+- Full annual SR: -0.6657 (n=938)
+- EW-hold OOS: -0.3426
+- Paired OOS primary minus EW: mean 12.23 bp/day, t=0.689, p_le0=0.2454, 95% CI [-22.56, 47.03] bp/day
+
+**Verdict:** Routine data refresh completed. OOS Sharpe 0.4860 vs EW-hold -0.3426. Paired CI includes zero. No promotion/unfreeze. Paper only, zero capital, no trade recommendation.
+
+**Artifacts:** iter85_analysis extracted from forward_clock_funding_tilt_iter85.json.
+

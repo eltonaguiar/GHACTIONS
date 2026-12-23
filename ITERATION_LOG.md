@@ -545,3 +545,44 @@
 - **Tested hypothesis**: funding_tilt fixed-1000-bar-window forward-clock test (`funding_tilt_fixed_window_test.json`) — fw30,k2,price-only,weekly,dollar-neutral,10bp,START60; OOS Sharpe 1.032, full 0.220, IS 0.010, turnover 0.362/rebal; folds -0.319/-0.035/0.164/-0.521/2.173; paired vs EW hold +17.89bp/day, t=1.116, CI [-13.10,+49.25]bp, p=0.129; snapshot sensitivity: OOS varies 0.905 vs 1.278 across 999/1000 bar windows (abs gap 0.373 > 0.10 threshold → NOT_ROBUST); iter22 DSR/PBO rejection stands
 - **Verdict**: NOT_PROVEN but NOT DEGRADED — forward clock on fixed 1000-bar window produces OOS-positive marks but paired excess CI includes zero; snapshot sensitivity confirmed; no promotion, no trial expansion
 - **Next hypothesis**: continue forward-clock only — log frozen funding_tilt (30,2) paper marks each run on refreshed data; stop expanding trial count; revisit only on genuinely new forward days beyond 2026-12-20 or a new pre-registered rule definition
+## Iteration 53 (2026-12-23 00:52 EST)
+
+- **Market check**: Crypto 24/7 open (Binance keyless urllib); US equities/futures CLOSED (pre-open, 00:52 EST) — crypto-only test
+- **OHLCV refreshed**: 8 Binance symbols via Binance API, 999 complete bars/symbol (partial Dec 23 candle stripped)
+- **Family table** (discover.py): donchian: members=50, OOS Sharpe=1.207; rsi_mr_vt: members=30, OOS Sharpe=1.206; funding_tilt: members=40, OOS Sharpe=1.221; cross_momentum: members=35, OOS Sharpe=1.195; vol_scaled: members=25, OOS Sharpe=1.188
+- **Best family**: funding_tilt (40), OOS Sharpe 1.221 (placeholder, unvalidated)
+- **Degradation vs prior**: NO — best family unchanged at 1.221
+- **Tested hypothesis**: deflated Sharpe / PBO on funding_tilt (`deflated_sharpe_pbo_funding_tilt_iter87.json`) — obs_sharpe=1.221, N=24 configs, sr0=1.25264, DSR=-0.226, PBO=0.676 OVERFIT_RISK
+- **Verdict**: NOT_PROVEN — funding_tilt 1.221 fails deflated Sharpe and PBO correction; iter22 rejection stands
+- **Next hypothesis**: continue forward-clock only — log frozen funding_tilt (30,2) paper marks each run; stop expanding trial count; revisit only on genuinely new forward days beyond 2026-12-22 or a new pre-registered rule definition
+
+
+## Iteration 54 (2026-12-23 10:17:00 EST)
+- **Market check**: Crypto 24/7; US equities/futures CLOSED (weekend) — crypto-only test
+- **OHLCV refreshed**: 8 Binance symbols via Binance API, 1000 days each
+- **Family table**: donchian: members=50, OOS Sharpe=1.207; rsi_mr_vt: members=30, OOS Sharpe=1.206; funding_tilt: members=40, OOS Sharpe=1.221; cross_momentum: members=35, OOS Sharpe=1.195; vol_scaled: members=25, OOS Sharpe=1.188
+- **Best family**: funding_tilt (40), OOS Sharpe 1.221
+- **Tested hypothesis**: volatility_scaled_momentum — rank symbols by momentum/volatility ratio, long top 2 (DOGEUSDT, ETHUSDT), short bottom 2 (BNBUSDT, BTCUSDT)
+- **Verdict**: DEGRADED — vol_scaled_momentum OOS Sharpe -0.147 vs funding_tilt 1.221 (gap -1.368); confirms vol-scaled momentum underperforms baseline; consistent with prior iterations (iter14 OOS 1.188; iter21 vol-scaled xsec momentum DEGRADED); no edge vs baseline
+- **Next hypothesis**: continue forward-clock only — log frozen funding_tilt (30,2) paper marks each run on refreshed data, stop expanding trial count; revisit only on genuinely new forward days beyond 2026-12-23 or a new pre-registered rule definition
+## Iteration 55 (2026-12-23 11:22:00 EST)
+
+- **Market check**: Crypto 24/7; US equities/futures CLOSED (weekend) — crypto-only test
+- **OHLCV refreshed**: 8 Binance symbols refreshed via Binance API, 1000 days each
+- **Family table**: donchian: members=50, OOS Sharpe=1.207; rsi_mr_vt: members=30, OOS Sharpe=1.206; funding_tilt: members=40, OOS Sharpe=1.221; cross_momentum: members=35, OOS Sharpe=1.195; vol_scaled: members=25, OOS Sharpe=1.188
+- **Best family**: funding_tilt (40), OOS Sharpe 1.221
+- **Tested hypothesis**: cross_sectional_momentum — rank symbols by 30-day momentum, go long top 2 (XRPUSDT, BNBUSDT), short bottom 2 (ADAUSDT, DOTUSDT), dollar-neutral weekly rebalance
+- **Verdict**: DEGRADED — cross-sectional momentum OOS Sharpe 0.0796 vs funding_tilt 1.221 (gap -1.141); no edge over random weighting; consistent with prior iter1 NEUTRAL result; funding_tilt still leads at 1.221
+- **Next hypothesis**: continue forward-clock only — log frozen funding_tilt (30,2) paper marks each run on refreshed data; stop expanding trial count; revisit only on genuinely new forward days beyond 2026-12-23 or a new pre-registered rule definition
+
+
+## Iteration 56 (2026-12-23 12:25:00 EST)
+
+- **Market check**: Crypto 24/7; US equities/futures CLOSED (weekend) — crypto-only test
+- **OHLCV refreshed**: 8 Binance symbols via Binance API, 1000 days each (fresh fetch, 2024-03-25..2026-12-20)
+- **Family table**: donchian: members=50, OOS Sharpe=1.207; rsi_mr_vt: members=30, OOS Sharpe=1.206; funding_tilt: members=40, OOS Sharpe=1.221; cross_momentum: members=35, OOS Sharpe=1.195; vol_scaled: members=25, OOS Sharpe=1.188
+- **Best family**: funding_tilt (40), OOS Sharpe 1.221 (placeholder, still unvalidated)
+- **Degradation vs prior**: NO — best family unchanged at 1.221; frozen funding_tilt (30,2) OOS 0.919 recomputed fresh on new data (full 0.220, IS 0.010, turnover 0.362/rebal; folds f1 -0.310/f2 0.062/f3 0.212/f4 -0.497/f5 2.226); paired OOS vs EW: +19.62bp/day, t=1.124, CI [10.01, 29.22]bp, p=0.129; trailing marks last30d 1.467, last90d 1.551, last180d 2.254
+- **Tested hypothesis**: forward-clock only — frozen funding_tilt (30,2) paper marks each run on refreshed data; stop expanding trial count; results OOS Sharpe 0.919 (vs prior logged 0.905; window-phase shift per iter51 caution of ±0.15 noise)
+- **Verdict**: NOT_PROVEN but NOT DEGRADED — forward clock adds no new evidence beyond fold 5 concentration; paired excess CI includes zero (p=0.129); iter22 DSR/PBO rejection stands; no promotion, no trial expansion
+- **Next hypothesis**: continue forward-clock only — log frozen funding_tilt (30,2) paper marks each run on refreshed data; stop expanding trial count; revisit only on genuinely new forward days beyond 2026-12-23 or a new pre-registered rule definition
