@@ -1,73 +1,66 @@
-# Executive summary - full workflow coverage (2026-12-23T18:21Z) - newest run per workflow: what is red NOW
+# Executive summary - full workflow coverage (2026-12-23T20:21Z) - newest run per workflow: what is red NOW
 
 Source: eltonaguiar/findtorontoevents_antigravity.ca, every API workflow entry: 447 (397 active, 50 disabled). Reviewable: 443 (4 GitHub system workflows excluded). Sweep: every latest-main run, counts sampled.
 
 ## PRIORITY: scheduled runs on main, then gh-pages
 
-- active workflows whose latest main run was SCHEDULED: 327; of those not green: 18
-- scheduled `alpha-engine-fast.yml` PENDING run 51404134496 IN_PROGRESS
-- scheduled `audit-dashboard.yml` RED run 51379385527 FAILURE
+- active workflows whose latest main run was SCHEDULED: 328; of those not green: 15
+- scheduled `alpha-engine-fast.yml` PENDING run 51427794652 IN_PROGRESS
+- scheduled `alpha-gainer-capture.yml` CANCELLED run 50480385659 CANCELLED
+- scheduled `analyst-tracker.yml` PENDING run 51428585876 IN_PROGRESS
+- scheduled `audit-dashboard.yml` PENDING run 51428362810 IN_PROGRESS
 - scheduled `auto-shutdown-monitor.yml` RED run 51284734348 FAILURE
-- scheduled `ci-tests.yml` RED run 51380403239 FAILURE
-- scheduled `continuous-improvement-monitor.yml` PENDING run 51404663980 IN_PROGRESS
+- scheduled `ci-tests.yml` PENDING run 51429391896 IN_PROGRESS
 - scheduled `db-sync-to-mirror.yml` CANCELLED run 51272243551 CANCELLED
-- scheduled `gainer-predictor.yml` PENDING run 51403843926 IN_PROGRESS
-- scheduled `genome-daily-pipeline.yml` PENDING run 51404036446 IN_PROGRESS
-- scheduled `hindsight-learner.yml` PENDING run 51405014469 IN_PROGRESS
-- scheduled `live_spike_trading.yml` PENDING run 51404192724 IN_PROGRESS
-- scheduled `meta-strategy.yml` PENDING run 51404451801 IN_PROGRESS
-- scheduled `ml-feedback-loop.yml` PENDING run 51405454476 IN_PROGRESS
-- scheduled `prediction-market-agents.yml` PENDING run 51404913366 IN_PROGRESS
-- scheduled `quan-engine-live.yml` PENDING run 51405005429 IN_PROGRESS
+- scheduled `gainer-predictor.yml` PENDING run 51427520161 IN_PROGRESS
+- scheduled `hindsight-learner.yml` PENDING run 51428691476 IN_PROGRESS
+- scheduled `live_spike_trading.yml` PENDING run 51427894335 IN_PROGRESS
+- scheduled `signal-integrator.yml` PENDING run 51429632865 IN_PROGRESS
 - scheduled `statistical_validation.yml` RED run 51210797917 FAILURE
 - scheduled `strategy-exploration.yml` RED run 51330924177 FAILURE
 - scheduled `taste-profile-scan.yml` CANCELLED run 50577102292 CANCELLED
-- scheduled `torontoevent-goldmine-tracker.yml` RED run 51404744557 FAILURE
+- scheduled `torontoevent-spike-scanner.yml` RED run 51426568326 FAILURE
 - gh-pages: 1 workflows have runs there; not green: 
 
 ## Coverage
 
 | verdict | workflows |
 |---|---|
-| GREEN | 404 |
-| RED | 6 |
-| PENDING | 10 |
-| SKIPPED | 2 |
-| CANCELLED | 5 |
+| GREEN | 408 |
+| RED | 4 |
+| PENDING | 8 |
+| SKIPPED | 1 |
+| CANCELLED | 6 |
 | NO MAIN RUN | 14 |
 | NEVER RAN | 2 |
 
-End-to-end reviewed: **423 of 443** (green, or non-green with an established cause). Still needing a log read: **20**.
+End-to-end reviewed: **427 of 443** (green, or non-green with an established cause). Still needing a log read: **16**.
 
 ## Changes since the previous check
 
-- new RED: 1 - torontoevent-goldmine-tracker.yml
-- turned GREEN: 4 - copy-trader-intelligence.yml, sidecar-status-update.yml, signal-integrator.yml, torontoevent-spike-scanner.yml
-- newly pending: 9
+- new RED: 1 - torontoevent-spike-scanner.yml
+- turned GREEN: 5 - alpha-engine-live.yml, claudes-test-portfolios.yml, copy-trader-intelligence.yml, gha-log-archive.yml, sports-clv-closing-capture.yml
+- newly pending: 5
 
-## Active scheduled workflows needing attention: 17 (sports excluded)
+## Active scheduled workflows needing attention: 13 (sports excluded)
 
 | verdict | workflow | class | owner |
 |---|---|---|---|
-| RED | `audit-dashboard.yml` | NEEDS_LOG | - |
 | RED | `auto-shutdown-monitor.yml` | GUARD_OK | none |
-| RED | `ci-tests.yml` | NEEDS_LOG | - |
 | RED | `statistical_validation.yml` | REAL_DATA_GUARD | elton-decision |
 | RED | `strategy-exploration.yml` | NEEDS_LOG | - |
-| RED | `torontoevent-goldmine-tracker.yml` | NEEDS_LOG | - |
 | PENDING | `alpha-engine-fast.yml` | NEEDS_LOG | - |
-| PENDING | `continuous-improvement-monitor.yml` | NEEDS_LOG | - |
+| PENDING | `analyst-tracker.yml` | NEEDS_LOG | - |
+| PENDING | `audit-dashboard.yml` | NEEDS_LOG | - |
+| PENDING | `ci-tests.yml` | NEEDS_LOG | - |
 | PENDING | `gainer-predictor.yml` | NEEDS_LOG | - |
-| PENDING | `genome-daily-pipeline.yml` | NEEDS_LOG | - |
 | PENDING | `hindsight-learner.yml` | NEEDS_LOG | - |
-| PENDING | `meta-strategy.yml` | NEEDS_LOG | - |
-| PENDING | `ml-feedback-loop.yml` | NEEDS_LOG | - |
-| PENDING | `prediction-market-agents.yml` | NEEDS_LOG | - |
-| PENDING | `quan-engine-live.yml` | NEEDS_LOG | - |
+| PENDING | `signal-integrator.yml` | NEEDS_LOG | - |
+| CANCELLED | `alpha-gainer-capture.yml` | NEEDS_LOG | - |
 | CANCELLED | `db-sync-to-mirror.yml` | WS_CLASS | 43384 |
 | CANCELLED | `taste-profile-scan.yml` | NEEDS_LOG | - |
 
-Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
+Parked (sports bet workflows, lowest priority): 2 - `live_spike_trading.yml`, `torontoevent-spike-scanner.yml`
 
 ## Fix queue (PR opened, waiting on next run after merge)
 
@@ -81,41 +74,35 @@ Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
 
 - `_schedule-fields.yml` owner=unassigned latest= run=None
 - `ai-tournament-pipeline.yml` owner=unassigned latest=SKIPPED run=48101686557
-- `alpha-engine-fast.yml` owner=unassigned latest=IN_PROGRESS run=51404134496
-- `audit-dashboard.yml` owner=unassigned latest=FAILURE run=51379385527
-- `ci-tests.yml` owner=unassigned latest=FAILURE run=51380403239
-- `continuous-improvement-monitor.yml` owner=unassigned latest=IN_PROGRESS run=51404663980
+- `alpha-engine-fast.yml` owner=unassigned latest=IN_PROGRESS run=51427794652
+- `alpha-gainer-capture.yml` owner=unassigned latest=CANCELLED run=50480385659
+- `analyst-tracker.yml` owner=unassigned latest=IN_PROGRESS run=51428585876
+- `audit-dashboard.yml` owner=unassigned latest=IN_PROGRESS run=51428362810
+- `ci-tests.yml` owner=unassigned latest=IN_PROGRESS run=51429391896
 - `discord-bot.yml` owner=unassigned latest=CANCELLED run=48197059481
-- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=51403843926
-- `genome-daily-pipeline.yml` owner=unassigned latest=IN_PROGRESS run=51404036446
-- `hindsight-learner.yml` owner=unassigned latest=IN_PROGRESS run=51405014469
-- `live_spike_trading.yml` owner=unassigned latest=IN_PROGRESS run=51404192724
-- `meta-strategy.yml` owner=unassigned latest=IN_PROGRESS run=51404451801
-- `ml-feedback-loop.yml` owner=unassigned latest=IN_PROGRESS run=51405454476
-- `prediction-market-agents.yml` owner=unassigned latest=IN_PROGRESS run=51404913366
-- `quan-engine-live.yml` owner=unassigned latest=IN_PROGRESS run=51405005429
+- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=51427520161
+- `hindsight-learner.yml` owner=unassigned latest=IN_PROGRESS run=51428691476
+- `live_spike_trading.yml` owner=unassigned latest=IN_PROGRESS run=51427894335
 - `queue-reaper-selftest.yml` owner=unassigned latest=CANCELLED run=47993546618
 - `real_2hour_challenge.yml` owner=unassigned latest=CANCELLED run=48223425766
+- `signal-integrator.yml` owner=unassigned latest=IN_PROGRESS run=51429632865
 - `strategy-exploration.yml` owner=unassigned latest=FAILURE run=51330924177
 - `taste-profile-scan.yml` owner=unassigned latest=CANCELLED run=50577102292
-- `torontoevent-goldmine-tracker.yml` owner=unassigned latest=FAILURE run=51404744557
 
 ## Workflow class with an unresolved mechanism (needs runner access)
 
-- 2 workflows: incomplete tree on a reused gx10 workspace; cause not established. Members: db-sync-to-mirror.yml, deploy-competition-to-site.yml
+- 1 workflows: incomplete tree on a reused gx10 workspace; cause not established. Members: db-sync-to-mirror.yml
 
 ## Post-fix failures (newest run after the last fix, RED):
 
 - 2026-12-23T00:41:44Z `statistical_validation.yml` run 51210797917
 - 2026-12-23T08:17:19Z `auto-shutdown-monitor.yml` run 51284734348
 - 2026-12-23T12:21:22Z `strategy-exploration.yml` run 51330924177
-- 2026-12-23T16:16:43Z `audit-dashboard.yml` run 51379385527
-- 2026-12-23T16:21:23Z `ci-tests.yml` run 51380403239
-- 2026-12-23T18:17:44Z `torontoevent-goldmine-tracker.yml` run 51404744557
+- 2026-12-23T20:06:18Z `torontoevent-spike-scanner.yml` run 51426568326
 
 ## All failures in the window (every failed run since the previous summary, even if a later success replaced it):
 
-- `torontoevent-goldmine-tracker.yml` run 51404744557 2026-12-23T18:17:44Z branch=main - class NEEDS_LOG
+- `actions-failure-guardian.yml` run 51417710974 2026-12-23T19:21:41Z branch=main - class NEEDS_LOG
 
 ## Merged fixes - is the change still in the file on main? (blob sha, no REST cost):
 
