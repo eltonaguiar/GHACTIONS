@@ -104,3 +104,17 @@
 **Verdict:** NOT_ROBUST — forward-clock OOS marks remain snapshot-uncertain (gap just above the 0.10 bar on current data). NOT_PROVEN status holds; no promotion/unfreeze; iter22 DSR/PBO rejection stands. Paper only, zero capital, no trade recommendation.
 
 **Artifacts:** PREREG_iter49_snapshot_sensitivity.md, test_snapshot_sensitivity_iter49.py, snapshot_sensitivity_iter49.json under C:/Users/zerou/diag/strategy_lane.
+
+## Round 50 (2026-12-22 23:57 EST) - Forward-Clock Funding Tilt Iter86 Data Refresh
+
+**What was tested:** frozen funding_tilt (fw30,k2,price-only,weekly,dollar-neutral,10bp,START60) forward-clock on refreshed Binance daily_ohlcv.json (8 crypto symbols, 938 bars 2024-03-29 to 2026-12-22). No new configs/trials. Data refreshed via Binance API; in-progress UTC candle stripped.
+
+**The numbers:**
+- OOS annual SR: 0.6469 (n=282)
+- IS annual SR: 0.1002 (n=656)
+- Full annual SR: 0.2261 (n=938)
+- EW-hold OOS: -0.3426
+- Paired OOS primary minus EW: mean 13.54 bp/day, t=0.758, p_le0=0.224, 95% CI [-21.49, 48.56] bp/day
+
+**Verdict:** Routine data refresh completed. OOS Sharpe 0.6469 vs EW-hold -0.3426. Paired CI includes zero. No promotion/unfreeze. Paper only, zero capital, no trade recommendation.
+
