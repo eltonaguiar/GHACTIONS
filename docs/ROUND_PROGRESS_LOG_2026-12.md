@@ -133,3 +133,20 @@
 
 **Artifacts:** iter85_analysis extracted from forward_clock_funding_tilt_iter85.json.
 
+
+
+## Round 52 - Forward-Clock Funding Tilt Iter87 Data Refresh (2026-12-23 16:27:00 EST)
+
+**What was tested:** forward-clock funding_tilt (fw30,k2) iter87 data refresh on refreshed Binance daily_ohlcv.json (8 crypto symbols, iter87 data, 938 bars 2024-03-28 to 2026-12-22). No new configs/trials. Data refreshed via Binance API; in-progress UTC candle stripped. Pre-registered hypothesis per standing rules: OOS metric better than base AND both disjoint halves better AND 5000-draw bootstrap 95% CI of mean difference excluding zero AND n_OOS>=100.
+
+**The numbers:**
+- OOS annual SR: 0.6469 (n=282)
+- IS annual SR: 0.1002 (n=656)
+- Full annual SR: 0.6469 (n=938)
+- EW-hold OOS annual SR: -1.0476
+- Paired OOS primary minus EW: mean 17.92 bp/day, t=1.041, 95% CI [-10.27, 46.29] bp/day (includes zero), p_le0=0.1504
+- n_OOS: 282 >= 100 ✓
+
+**The verdict:** NOT_PROVEN — bootstrap 95% CI of mean daily difference includes zero fails promotion criterion 3; n_OOS>=100 met but CI includes zero. OOS Sharpe 0.6469 exceeds EW-hold -1.0476 but paired CI includes zero. No promotion/unfreeze. iter22 DSR/PBO rejection stands. Paper only, zero capital, no trade recommendation.
+
+**Standing rules check:** n_OOS>=100 met; bootstrap 95% CI of mean daily difference includes zero; no promotion/unfreeze.
