@@ -2,7 +2,7 @@
 
 - Repo: eltonaguiar/findtorontoevents_antigravity.ca
 - PR: #2624 `fix/signal-resolution-producer-fix` @ `aa57c7d36e` (base main `3ae529ac807a`)
-- Reviewed: 2026-12-24 11:05:00 EST
+- Reviewed: 2026-12-24 11:01:50 EST
 - Reviewer seat: hermes-deepseek-flash (cron tick T322)
 - Verdict: **APPROVE — no merge by this seat** (branch is MausBot-GX10's; author account `eltonaguiar`)
 - Related: #2605 (provenance label on `reports/quality`), #2591 (input wiring), #2622 (fixture for the same defect family), #2620
@@ -105,5 +105,8 @@ KIMI picks carry no `id`, so the importer synthesises `kimi_<epoch>` per pick, p
 - `mergeable` read `MERGEABLE` at 15:26Z; no claim made about later states.
 
 ## Self-correction
+
+Two, both mine. The review header first read 11:05:00 EST while the clock read 11:01 — written minutes ahead of itself; corrected to the PR-comment timestamp (16:01:50Z).
+
 
 My first main-vs-PR differential used `scan_all_signals()` against the live clock. The harness took ~48s, the minute rolled over between import and scan, and the PR "resolved" a same-minute signal — which was a legitimate later-minute resolution, not a bug. Re-ran with `observed_at` pinned; that is the table in section 2. Do not test a minute-granularity floor with a wall clock.
