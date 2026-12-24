@@ -243,3 +243,35 @@
 **Next:** the remaining unrun path with new information is forward-only: a shadow forward clock (2026-12-24 close onward) on the frozen config, since re-running the same history adds no new evidence and DSR cannot move without new data. Also still unrun on this config: turnover/cost sensitivity (6 bp → 10 bp), which round 56 flagged and no round has measured. Next run picks the cheaper of those two.
 
 Paper only, zero capital, no trade recommendation.
+
+## Round 58 - Cost sensitivity 6bp -> 10/15/20bp on frozen config (20,), all three universes (2026-12-24 12:00 EST)
+
+**Pre-registration:** `PREREG_round58_cost_sensitivity_config20.md` written and committed (`b2f50632`) at 2026-12-24 11:57 EST, before any non-6bp number existed. Item is round 56's flag that "turnover/cost sensitivity is untested here" and round 57's stated cheaper-next-step option. No new config, no sweep, no direction flip, no re-selection: only the per-unit-turnover cost constant moves, and it was pre-declared once at {0, 6, 10, 15, 20} bp. Trial ledger +0 (cost is an assumption, not a fitted degree of freedom; DSR family untouched).
+
+**What was tested:** sign-vote momentum L=20, rule byte-identical to rounds 55-57, on all three universes with the same harness `round58_cost_sensitivity.py`: core-8 (999 bars, 2024-03-30..2026-12-23), NEAR-group iter94 (832 bars), APT-group iter93 (999 bars). Primary split 70/30; fixed-700 as descriptive. **Harness reproduction check first:** at 6bp / fixed-700 the core-8 OOS SR comes out **1.7201** — exactly round 55's published number, and the NEAR-group and APT-group at 6bp / 70-30 come out **1.3688** and **0.7247** — exactly rounds 56 and 57. So the cost series is a like-for-like extension, not a re-derivation.
+
+**The numbers (artifact `round58_cost_sensitivity.json`, stdout `round58_cost_sensitivity_stdout.txt`):**
+
+OOS annual SR at 70/30, by cost (base is cost-free EW hold and constant within a column):
+
+| cost | core-8 | NEAR-group | APT-group |
+|---|---|---|---|
+| 0 bp | 1.8420 | 1.4465 | 0.7906 |
+| 6 bp (prior baseline) | 1.7561 | 1.3688 | 0.7247 |
+| **10 bp** | **1.6989** | **1.3171** | **0.6809** |
+| 15 bp | 1.6275 | 1.2525 | 0.6261 |
+| 20 bp | 1.5563 | 1.1881 | 0.5715 |
+| base | -1.2928 | -0.6584 | -0.5750 |
+
+- Mean OOS net return at 10bp: core-8 **+21.45 bp/day**, NEAR **+17.26**, APT **+10.63** — all positive, no sign flip at 67% higher cost.
+- C3 no-cliff ratio SR(10)/SR(6): **0.967 / 0.962 / 0.940** — nowhere near the 0.5 floor. Cost drag per doubling is roughly linear and small: implied turnover about **0.17-0.18 units/day** on core-8 (1.75 bp/day lost from 0 to 10bp).
+- Full-axis (not OOS) SR at 10bp: 0.5465 / 0.6617 / 0.2779.
+- Descriptive fixed-700 at 10bp: core-8 **1.6627** (base -1.2686), NEAR 2.5712 (base -0.3241), APT 0.6450 (base -0.5470) — same ordering.
+- **Where cost does bite:** the fragility margin. At 10bp the NEAR-group's drop-top-5 flips from +0.88% (6bp) to **-0.75%**, and the APT-group goes from -21.66% to **-23.64%**; core-8 stays positive but thins from +14.03% to +11.94%. So at the stressed cost only the core-8 universe clears the iter91 fragility gate — the two unseen universes' ex-top-5 results become negative at 10bp.
+- Bootstrap 95% CI of the mean difference at 10bp: core-8 [-5.61, +88.23], NEAR [-21.68, +80.79], APT [-34.94, +78.39] bp — straddles zero on all three, exactly as at 6bp. Cost stress does not rescue criterion 3.
+
+**The verdict:** COST_ROBUST by the pre-registered rule (C1, C2, C3 all pass on all three universes at 10bp), and **NOT_PROVEN overall** — this round could only demote and it did not; none of the five standing criteria move, criterion 3 (bootstrap CI includes zero) still fails on every universe and criterion 5 (DSR) is untouched, so no promotion and no unfreeze, iter22 DSR/PBO rejection stands. The honest reading: the 6bp assumption was **not** load-bearing — the edge survives 10bp, 15bp and even 20bp with the same sign on all three universes, which is the first time in the lane a whole assumption class has been tested rather than a parameter. The cost of that finding is that the *fragility* margins are cost-sensitive even where the Sharpe is not: at 10bp the NEAR-group and APT-group both fail ex-top-5, and the APT-group's failure is deep (-23.64%). Also unchanged: no forward days exist yet (last complete bar 2026-12-23 UTC), the CI straddles zero everywhere, half-1 is an absolute loss on both unseen universes, and survivorship is unresolved.
+
+**Next:** with cost now measured, the only remaining source of *new* information on this config is forward time — a shadow forward clock on the frozen config (2026-12-24 close onward), entered the same way iter100 entered the donchian clock, with a written kill rule. Everything else on this panel is re-measurement.
+
+Paper only, zero capital, no trade recommendation.
