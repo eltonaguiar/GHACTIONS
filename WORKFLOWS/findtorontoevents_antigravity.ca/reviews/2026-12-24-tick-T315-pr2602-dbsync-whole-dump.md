@@ -97,3 +97,19 @@ deployed runner (`dumps: {db: "<b64>"}` for every request, list or table).
 - Did not touch #2600/#2601 (other seats' work).
 - Did not raise `set_time_limit(120)` — recorded as follow-up so the change stays
   reviewable and PHP-untested locally.
+
+## CI gate (added after the first push)
+
+The repository did **not** create any `pull_request` run for #2602 — only
+`actionlint` and `Conflict Marker Check` fired. `CI Tests` is path-filtered on
+`tests/**` and should have matched, so this was a trigger miss, not a filter
+miss; `workflow_dispatch` was used to get a real gate on the branch.
+
+- run `51573041376` (head `55c5a5f3`), `workflow_dispatch`:
+  **success**, 6/6 shards + `coverage ratchet (gating)` all success.
+- Positive evidence the new tests executed, not just "CI was green": artifact
+  `test-results-py3.12-shard1` (id `17762508364`) contains six
+  `tests.test_db_sync_export_budget` cases, including
+  `test_whole_database_payload_is_not_mistaken_for_a_table_list` (0.006 s) and
+  `test_whole_dump_export_never_multiplies_requests_on_a_large_payload`
+  (0.006 s), both without `<failure>`. Shard summary: 5159 passed / 477 skipped.
