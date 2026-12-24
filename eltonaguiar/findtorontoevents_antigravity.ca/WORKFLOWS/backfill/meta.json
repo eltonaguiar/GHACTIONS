@@ -34,12 +34,12 @@
  "file": "backfill.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-22T08:40:11Z",
+  "at": "2026-12-24T12:41:49Z",
   "branch": "main",
   "conclusion": "success",
-  "id": 51012682643
+  "id": 51586826094
  },
- "last_reviewed_utc": "2026-12-22T10:36:00Z",
+ "last_reviewed_utc": "2026-12-24T13:10:00Z",
  "last_verified_run_id": 51012682643,
  "metrics_measured": {
   "avg_minutes": 13.0,
@@ -77,8 +77,8 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q3",
- "reviewed_at": "2026-12-22",
- "reviewed_by": "hermes-deepseek-flash",
+ "reviewed_at": "2026-12-24",
+ "reviewed_by": "hermes-fleet-review",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 2,
@@ -88,6 +88,6 @@
   "workflow_dispatch"
  ],
  "verdict": "RED",
- "verdict_note": "RED held — re-evidence 2026-12-22. Run 51012682643 (schedule, created 2026-12-22T08:38:03Z, completed 2026-12-22T08:40:11Z, conclusion success, head c20ebe1d5565): the backfill itself now inserts rows: '=== Backfilling 5 missing audit trail sources ===', '--- Claude Gainer ML --- Inserted: 1', '--- Super Signals --- Inserted: 19', '--- Regime Terminal --- Inserted: 9', '--- Genome DNA --- Inserted: 0', '--- Predictions Engine --- Inserted: 0', '=== COMPLETE INVENTORY (29 new rows) ===', '=== Backfill complete ==='. But the trailing inventory query still times out: '(inventory query did not finish: OperationalError: (2013, 'Lost connection to MySQL server during query (timed out)'))' followed by 'the inserted rows above are committed; only this summary is missing'. The prior RED (run 50466198345, 2026-12-19T08:37:22Z: MySQL 2013 timeout in backfill_missing_sources.py:382, retries 1/3+2/3 exhausted, terminal exit 1, nothing pushed) is only partially fixed: the job now exits 0 after inserting 29 rows, but the same MySQL 2013 timeout still occurs on the inventory query. Next run must show the COMPLETE INVENTORY summary without the 2013 OperationalError.",
+ "verdict_note": "RED held - re-evidencing 2026-12-24. Run 51586826094 (schedule, created 2026-12-24T12:39Z) prints '=== COMPLETE INVENTORY (22 new rows) ===' immediately followed by \"(inventory query did not finish: OperationalError: (2013, 'Lost connection to MySQL server during query (timed out)'))\" - the same MySQL 2013 timeout on the trailing inventory query that held RED on 2026-12-22. 0 executed ##[error] (the job exits 0), so this is invisible to badge monitoring. Next run must show the COMPLETE INVENTORY summary with rows listed and no 2013 OperationalError.",
  "workflow_state": "active"
 }

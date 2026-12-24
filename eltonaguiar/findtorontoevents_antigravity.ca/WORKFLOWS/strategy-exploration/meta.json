@@ -34,13 +34,12 @@
  "file": "strategy-exploration.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-22T02:54:56Z",
+  "at": "2026-12-24T12:48:18Z",
   "branch": "main",
-  "conclusion": "failure",
-  "head_sha": "7db24a631c9be42e856d9db6e7da50a714af24da",
-  "id": 50936082899
+  "conclusion": "success",
+  "id": 51583835560
  },
- "last_reviewed_utc": "2026-12-22T11:26:00Z",
+ "last_reviewed_utc": "2026-12-24T13:10:00Z",
  "last_verified_run_id": 50936082899,
  "metrics_measured": {
   "avg_minutes": 26.23,
@@ -78,8 +77,8 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-22",
- "reviewed_by": "hermes-deepseek-flash",
+ "reviewed_at": "2026-12-24",
+ "reviewed_by": "hermes-fleet-review",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 3,
@@ -89,6 +88,6 @@
   "workflow_dispatch"
  ],
  "verdict": "RED",
- "verdict_note": "RED (reclassified from PROVISIONAL_GREEN) 2026-12-22. Run 50936082899 (schedule, attempt 3, run_number 188, created 2026-12-22T00:33:01Z, completed 2026-12-22T02:54:56Z, conclusion failure, head 7db24a631c). Log: 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger', 'FAILED (exit 2)', 'REGRESSION row=CR-08 symbol=BTCUSDT kind=symbol latest_exit 2026-12-08 -> 2026-11-24 (n 21 -> 217)', 'data incident: 19 closed trade(s) lost, 0 re-dated backwards, 14 re-dated forwards (panel advanced), rows CR-08', 'FAIL: 1 latest-exit regression(s) across 1 row(s) [CR-08] - a regen may not publish a shorter history (see docs/strategy_hub/panel_freshness.json)', '**RUN FAILED — panel freshness: a row's latest exit moved backwards. This regen must not be published as a fresh hub; see docs/strategy_hub/panel_freshness.json and the section above.**', '##[error]Process completed with exit code 1.'. The later 'Freshness + anchor gates' step carries an allowlist entry ('ALLOWED   REGRESSION row=CR-08 symbol=BTCUSDT kind=symbol latest_exit 2026-12-08 -> 2026-11-24 (n 21 -> 217)  # previous row was built from the truncated funding cache fixed 2026-12-18; the Vision archive ends with the last complete month, n 21 -> 217'), passes ('PASS: every row's latest exit is >= the previous regen's', 'Anchor gate PASS — hub is canonical') and commits: 'Pushed 4f49c32bc on index-only attempt 1'. The hub on main has generated_at 2026-12-22T02:53:12.759272+00:00 (296 rows), so a failing run still published. Prior PROVISIONAL_GREEN run: 50799403450 (2026-12-21T12:20:58Z success); prior RED was 49684862119 (2026-12-16, hub-gate/Binance-451). Whole-log scan: 1081 lines, 26 pattern hits; the executed failure lines are the cited ones (the other hits are OOS_FAILS/OOS_WEAK result lines and echoed script source).",
+ "verdict_note": "RED held - re-evidencing 2026-12-24. Run 51583835560 (schedule, created 2026-12-24T12:19Z, conclusion success) executes 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger' - the same 38 DRIFT count as the 2026-12-22 RED. The later freshness/anchor step passes ('Anchor gate PASS - hub is canonical') and the run pushes (Pushed 5414330a8), so a failed canary still publishes; 0 executed ##[error]. Next run must show a canary pass (0 DRIFT) before this can be promoted.",
  "workflow_state": "active"
 }
