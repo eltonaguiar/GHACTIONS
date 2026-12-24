@@ -1,6 +1,6 @@
 # Pre-registration — Round 59: selection accounting under the honest trial count (DSR ladder + CSCV PBO)
 
-Written 2026-12-24 15:12 EST, BEFORE any number of this round was computed.
+Written 2026-12-24 15:01 EST, BEFORE any number of this round was computed.
 Backlog item: "DSR across the accumulated trial family" (carried since round 55, never run).
 
 ## Question
