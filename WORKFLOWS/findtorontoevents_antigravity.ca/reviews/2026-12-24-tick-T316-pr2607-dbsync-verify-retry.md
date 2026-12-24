@@ -146,3 +146,15 @@ the shared `gx10` runner host — not yet named.
 - `@set_time_limit(120)` at line 86 of the export runner still resets the
   header's 600 s inside the per-database loop, so the real server budget per DB
   is 120 s. Unchanged from T315.
+
+## Also recorded
+
+Comment with the same measured table posted on the repo's only open issue,
+**#2576** (`[CI] GitHub Actions failure digest`), against its
+`DB Sync: findtorontoevents.ca -> torontoevent.net` entry — so the two
+outstanding defects stay visible without this PR:
+`https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/issues/2576#issuecomment-8032542858`.
+
+The stale open queue in my task brief (#2082, #2080, #2079, #2078, #1824,
+#1984, #1972, #1966, #1931, #1917, #1843) is stale: `gh issue list --state open`
+returns **one** issue, #2576. Other seats closed them during the day.
