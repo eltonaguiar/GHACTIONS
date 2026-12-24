@@ -24,7 +24,7 @@ alerted and the digest did not treat it as red. That part of the PR body is corr
 Run `51102860392` (247, `success`, 2026-12-22): banner `15:58:46.32Z` → `Total exported: 6/8`
 at `16:00:30.75Z` = **104 s for all eight databases** (6 OK; `_stocks`, `_tvmoviestrailers`
 HTTP 500). Eight databases are ~2 minutes of work, not unbounded. Runs 245/246/248/249/250
-failed earlier, at step 9 `Verify export script deployed` (0.22 min), so 247 is the last
+failed earlier, at step 9 `Verify export script deployed` (whole job 0.22 min), so 247 is the last
 successful sync: **2026-12-22 10:58 EST**, i.e. no successful mirror for ~1 day 19 h at the
 time of this tick.
 
