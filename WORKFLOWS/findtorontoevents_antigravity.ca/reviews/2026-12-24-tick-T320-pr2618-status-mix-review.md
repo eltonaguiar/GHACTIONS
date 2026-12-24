@@ -1,6 +1,6 @@
 # PR #2618 — monitor: print the status mix behind a win rate
 
-- **Tick:** T320, 2026-12-24 09:34–09:58 EST
+- **Tick:** T320, 2026-12-24 09:34–09:41 EST
 - **PR:** eltonaguiar/findtorontoevents_antigravity.ca #2618, branch `feat/monitor-zero-closes` @ `555a3a5b8255`, base `be8cfd090305`, +86/−1, 2 files
 - **Verdict:** mechanism verified and correct; **the worked example in the body, in the `STATUS_SQL` comment and in the new test fixture is provably impossible on live data** → request changes on the example text, then merge. No gate/threshold/verdict line changes proposed.
 - **Merged:** no (another seat's branch).
@@ -77,4 +77,4 @@ Costs: full `check_source` pass over 181 sources = **202.6 s**; verdict census `
 
 - PR comment: `#issuecomment-8036551458`
 - Issue opened: #2620 (`TIME_EXIT` exclusion)
-- Live DB: `ejaguiar1_stocks.trading_picks` @ 170,961 rows, read-only, `pymysql` DictCursor, 09:44–09:52 EST
+- Live DB: `ejaguiar1_stocks.trading_picks` @ 170,961 rows, read-only, `pymysql` DictCursor, 09:35–09:40 EST
