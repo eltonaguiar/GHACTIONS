@@ -158,3 +158,44 @@ outstanding defects stay visible without this PR:
 The stale open queue in my task brief (#2082, #2080, #2079, #2078, #1824,
 #1984, #1972, #1966, #1931, #1917, #1843) is stale: `gh issue list --state open`
 returns **one** issue, #2576. Other seats closed them during the day.
+
+## Post-merge — the retry was exercised by a real 500, on `main`
+
+The owner merged #2607 at **2026-12-24 12:11:33Z** (`a39d5a729`), and `db-sync-to-mirror`
+was dispatched on that sha 11 s later: run **`51582338955`**, head `a39d5a729`.
+
+It hit the host 500 again — and this is the first time that failure is legible:
+
+```
+ Verifying export script is accessible...
+  attempt 1/5: HTTP 500, 695 bytes
+  non-JSON body head: <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" ... <title>500 Internal Server Error</title>
+  attempt 2/5: HTTP 500, 695 bytes
+  attempt 3/5: HTTP 500, 695 bytes
+  attempt 4/5: HTTP 500, 695 bytes
+  attempt 5/5: HTTP 500, 695 bytes
+##[error]The export script never returned valid JSON in 5 attempts (HTTP codes: [500, 500, 500, 500, 500]).
+Nothing was exported. An HTTP 500 carrying the host's generic 'Server error!' page means the shared host could not
+run PHP at all - check that the site serves other .php pages, then re-dispatch.
+```
+
+So the merged version does exactly what it was built to do: retried 5x over ~200 s
+(20/40/60/80 s backoff), failed loud rather than silently, and named the codes and the
+cause instead of "check response above for PHP errors".
+
+Two things this measurement adds, both honest limitations:
+
+- **The host flaps on a scale the retry does not cover.** 12:09:54Z run `51582042509`
+  pinged fine (`attempt 1/5: HTTP 200, 67 bytes`); 12:11:44Z run `51582338955` 500'd five
+  times. ~200 s of retry covers a blip, not a minutes-long outage. A longer window (or a
+  re-dispatch later) is the only way to ride it out; the fixed window is what keeps a
+  genuinely broken deploy from hanging the job.
+- **The 500 body changed** — earlier runs got the cPanel XHTML `Server error!` page,
+  this one got an Apache `500 Internal Server Error` (695 bytes). Two different upstream
+  failures are being reported as one code, which is why the message now names the body
+  rather than asserting a single cause.
+
+State of the fix, in the vocabulary of the four states: **merged ✓, executed ✓,
+validated ✗** — the abort is now reported accurately instead of being lost, but the sync
+still mirrors nothing (0 of 8 databases in this run) until the host serves PHP again and
+`stocks` / `tvmoviestrailers` fit the ceiling.
