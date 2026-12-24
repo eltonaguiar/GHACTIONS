@@ -185,3 +185,23 @@
 **The verdict:** NOT_PROVEN — honest DSR across the accumulated 15-trial funding_tilt family bests at 0.939439, below the 0.95 bar; OOS annual SR exceeds base for config (20,) but DSR criterion and bootstrap CI requirements not assessed in this entry. iter22 DSR/PBO rejection stands. Paper only, zero capital, no trade recommendation.
 
 **Next:** Full 5000-draw bootstrap CI computation and disjoint OOS half assessment required for final verdict.
+
+## Round 55 - Round 54's "Next": full bootstrap CI + disjoint halves + fragility gate on config (20,) (2026-12-24 02:55 EST)
+
+**Pre-registration:** `PREREG_round55_bootstrap_halves.md` written 2026-12-24 02:50 EST, before any computation. Item is round 54's own stated next step ("Full 5000-draw bootstrap CI computation and disjoint OOS half assessment required for final verdict"). No new configs, no tuning, no new data; trial ledger +0.
+
+**What was tested:** config (20,) — the highest-DSR member of round 54's 15-config sign-vote momentum family (singles {10,20,30,40,50} + 10 pairs) — under the full standing promotion rule: OOS metric vs base, both contiguous disjoint OOS halves vs base, 5000-draw paired bootstrap 95% CI of mean daily difference, n_OOS>=100, DSR>=0.95. Plus the iter91 fragility gate (drop top-5 days, leave-one-symbol-out), now lane standard.
+
+**Data:** `daily_ohlcv_<SYM>.json` (kline list schema), 8 symbols, 999 daily bars each, 2024-03-30 .. 2026-12-23 UTC. Harness identical to round 54 (`dsr_compute.py`), loader adapted to the kline schema; IS = first 700 usable bars, OOS = trailing 298.
+
+**The numbers (artifact `round55_complete_criteria.json`, script `round55_complete_criteria.py`):**
+- OOS annual SR: config **1.7201** vs EW buy-and-hold base **-1.2686** — criterion 1 PASS
+- Disjoint OOS halves (n=149 each): half1 config 0.1618 vs base -1.5353; half2 config 2.7765 vs base -1.0920 — criterion 2 PASS (but essentially all of the edge sits in half 2)
+- Paired bootstrap (5000 draws, seed 55): mean **+40.01 bp/day**, t=1.627, 95% CI **[-7.23, +89.97] bp**, p_le0=0.0460 — criterion 3 **FAIL** (CI includes zero)
+- n_OOS 298 >= 100 — criterion 4 PASS
+- DSR across the 15-config family: **0.926398** (honest N=15 quantiles) — criterion 5 **FAIL**. Round 54 reported 0.939439; recomputing with round 54's literal 1.67/0.94 quantile constants gives 0.935044, so part of the gap is that constant choice and a small residual is snapshot/loader difference. Either way the value is below 0.95.
+- Fragility gate: **PASS** — OOS total +64.79%, drop-top-5-days still **+12.37%**, and all 8 LOO runs stay positive (SR range 1.5416 .. 1.8108, total range +57.9% .. +71.2%). Median OOS day is still -5.5 bp.
+
+**The verdict:** NOT_PROVEN. Criteria 1, 2 and 4 pass and — unlike the funding_tilt primary — this config survives the fragility gate on every single-symbol drop and on the top-5-day drop, which is the first time a family member has done that. But criterion 3 fails (bootstrap CI straddles zero) and criterion 5 fails (DSR 0.926398 < 0.95), so no promotion and no unfreeze; iter22 DSR/PBO rejection stands. Second honest caveat: half-1 OOS SR is 0.16 while half-2 is 2.78, and the median day is negative — the edge is still concentrated in a minority of days, just less fatally than funding_tilt's. Paper only, zero capital, no trade recommendation.
+
+**Next:** the only genuinely new inputs left are new forward days (2026-12-24 close onward) and new universes. Re-running this config on more OOS days is the one path that could move criterion 3; DSR cannot be moved without new data.
