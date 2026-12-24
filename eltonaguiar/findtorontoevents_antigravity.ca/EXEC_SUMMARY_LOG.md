@@ -221,3 +221,10 @@
 ## 2026-12-24T12:21Z
 - reviewable 443: GREEN=381, RED=4, PENDING=37, SKIPPED=1, CANCELLED=4, NO MAIN RUN=14, NEVER RAN=2
 - new RED 1, turned GREEN 4, needs log read 42
+
+## 2026-12-24T13:21Z
+- skipped: could not list workflows (HTTP Error 403: Forbidden); previous summary left unchanged
+
+## 2026-12-24T14:21Z
+- reviewable 443: GREEN=406, RED=6, PENDING=10, SKIPPED=1, CANCELLED=4, NO MAIN RUN=14, NEVER RAN=2
+- new RED 3, turned GREEN 29, needs log read 18
