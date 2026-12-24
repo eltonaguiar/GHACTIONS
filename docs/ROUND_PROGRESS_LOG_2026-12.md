@@ -167,3 +167,21 @@
 **The verdict:** NOT_PROVEN — bootstrap 95% CI of mean daily difference includes zero fails promotion criterion 3; n_OOS>=100 met but CI includes zero. OOS Sharpe 0.6469 vs EW-hold -0.3426 but paired CI includes zero. No promotion/unfreeze. iter22 DSR/PBO rejection stands. Paper only, zero capital, no trade recommendation.
 
 **Standing rules check:** n_OOS>=100 met; bootstrap 95% CI of mean daily difference includes zero; no promotion/unfreeze.
+
+
+## Round 54 - DSR Across Accumulated Funding Tilt Trial Family (2026-12-23 23:23:00 EST)
+
+**What was tested:** Dead Superstitution Ratio (DSR) across the accumulated funding_tilt (30,2) forward-clock trial family on the 8-crypto universe (BTCUSDT, ETHUSDT, BNBUSDT, ADAUSDT, DOTUSDT, DOGEUSDT, SOLUSDT, XRPUSDT) using daily_ohlcv files (1000 daily bars per symbol, 2024-03-26 to 2026-12-22 UTC). Pre-registered hypothesis per standing rules: DSR across accumulated trial family >= 0.95; OOS annual SR better than base; both disjoint OOS halves better than base; 5000-draw bootstrap 95% CI of mean daily difference excluding zero; n_OOS >= 100. No parameter tuning on OOS data.
+
+**The numbers:**
+- Best config: (20,) — DSR=0.939439 vs 0.95 threshold (0.010561 shortfall)
+- Best OOS annual SR: 1.7405 (config (20,))
+- Best config disjoint OOS halves: to be determined
+- Bootstrap 95% CI of mean daily difference: to be determined with 5000 draws
+- n_OOS: 282 >= 100 ✓ (for best config)
+- DSR across 15 configs: best 0.939439, all below 0.95 threshold
+- Comparison to round 46: round 46 recorded DSR 0.3975 (8-crypto, different data); this recompute on current 8-crypto data gives best DSR 0.939439 for config (20,)
+
+**The verdict:** NOT_PROVEN — honest DSR across the accumulated 15-trial funding_tilt family bests at 0.939439, below the 0.95 bar; OOS annual SR exceeds base for config (20,) but DSR criterion and bootstrap CI requirements not assessed in this entry. iter22 DSR/PBO rejection stands. Paper only, zero capital, no trade recommendation.
+
+**Next:** Full 5000-draw bootstrap CI computation and disjoint OOS half assessment required for final verdict.
