@@ -1,82 +1,84 @@
-# Executive summary - full workflow coverage (2026-12-24T20:21Z) - newest run per workflow: what is red NOW
+# Executive summary - full workflow coverage (2026-12-24T21:22Z) - newest run per workflow: what is red NOW
 
-Source: eltonaguiar/findtorontoevents_antigravity.ca, every API workflow entry: 450 (400 active, 50 disabled). Reviewable: 446 (4 GitHub system workflows excluded). Sweep: every latest-main run, counts sampled.
+Source: eltonaguiar/findtorontoevents_antigravity.ca, every API workflow entry: 451 (401 active, 50 disabled). Reviewable: 447 (4 GitHub system workflows excluded). Sweep: every latest-main run, counts sampled.
 
 ## PRIORITY: scheduled runs on main, then gh-pages
 
-- active workflows whose latest main run was SCHEDULED: 287; of those not green: 22
+- active workflows whose latest main run was SCHEDULED: 321; of those not green: 24
+- scheduled `actions-failure-guardian.yml` PENDING run 51669234785 IN_PROGRESS
 - scheduled `alpha-engine-daily-picks.yml` RED run 51451410126 FAILURE
-- scheduled `alpha-engine-fast.yml` PENDING run 51659291163 IN_PROGRESS
-- scheduled `alpha-gainer-capture.yml` PENDING run 51659786571 IN_PROGRESS
-- scheduled `analyst-tracker.yml` PENDING run 51659942738 IN_PROGRESS
-- scheduled `audit-dashboard.yml` PENDING run 51659784808 IN_PROGRESS
-- scheduled `ci-tests.yml` PENDING run 51660499777 QUEUED
-- scheduled `crypto-intraday-sim.yml` PENDING run 51659637484 IN_PROGRESS
-- scheduled `crypto-test-portfolios.yml` CANCELLED run 51625176850 CANCELLED
+- scheduled `alpha-engine-live.yml` PENDING run 51661298612 IN_PROGRESS
+- scheduled `backtest-and-deploy.yml` PENDING run 51665714581 QUEUED
 - scheduled `crypto-winner-scan.yml` RED run 51641645660 FAILURE
-- scheduled `deploy-health-watchdog.yml` RED run 51659677434 FAILURE
+- scheduled `deploy-battleground-ftp.yml` PENDING run 51666963792 QUEUED
 - scheduled `forward-observations-ingest.yml` RED run 51646137257 FAILURE
-- scheduled `gainer-predictor.yml` PENDING run 51659113846 IN_PROGRESS
-- scheduled `live_spike_trading.yml` PENDING run 51659375031 IN_PROGRESS
-- scheduled `low-score-tracker.yml` PENDING run 51660365397 QUEUED
-- scheduled `meme-scanner-v2.yml` RED run 51659619676 FAILURE
-- scheduled `quan-engine-live.yml` PENDING run 51660032181 IN_PROGRESS
+- scheduled `gainer-predictor.yml` PENDING run 51667492914 IN_PROGRESS
+- scheduled `genome-daily-pipeline.yml` PENDING run 51667555773 QUEUED
+- scheduled `ghcopilot-paper-monitor.yml` PENDING run 51669471095 IN_PROGRESS
+- scheduled `hindsight-learner.yml` PENDING run 51668473752 IN_PROGRESS
+- scheduled `missed-opportunity-scan.yml` PENDING run 51669571069 IN_PROGRESS
+- scheduled `picks-now-live-pnl.yml` PENDING run 51669328317 IN_PROGRESS
+- scheduled `polymarket-signals.yml` PENDING run 51667331139 IN_PROGRESS
 - scheduled `sec-edgar-fetch.yml` RED run 51592214982 FAILURE
-- scheduled `self_optimizing_trading.yml` PENDING run 51660014827 IN_PROGRESS
-- scheduled `signal-integrator.yml` PENDING run 51660693581 IN_PROGRESS
-- scheduled `signal-quality-monitor.yml` PENDING run 51659977343 IN_PROGRESS
-- scheduled `ueps-pick-runner.yml` PENDING run 51663946826 IN_PROGRESS
-- scheduled `worldclass-pipeline.yml` PENDING run 51664090004 IN_PROGRESS
+- scheduled `skyrocket-detector.yml` PENDING run 51667620187 IN_PROGRESS
+- scheduled `statistical_validation.yml` RED run 51475305554 FAILURE
+- scheduled `taste-profile-scan.yml` CANCELLED run 50577102292 CANCELLED
+- scheduled `torontoevent-backtest-and-deploy.yml` PENDING run 51669514237 PENDING
+- scheduled `torontoevent-deploy-riseoftheclaw.yml` PENDING run 51669265472 IN_PROGRESS
+- scheduled `torontoevent-rapid-validation.yml` PENDING run 51666081624 QUEUED
+- scheduled `volatile-alt-scanner.yml` PENDING run 51669715161 QUEUED
+- scheduled `winner-pattern-scanner.yml` PENDING run 51669441261 IN_PROGRESS
+- scheduled `zero-job-run-guard.yml` PENDING run 51669716185 QUEUED
 - gh-pages: 1 workflows have runs there; not green: 
 
 ## Coverage
 
 | verdict | workflows |
 |---|---|
-| GREEN | 354 |
-| RED | 8 |
-| PENDING | 20 |
+| GREEN | 385 |
+| RED | 6 |
+| PENDING | 34 |
 | SKIPPED | 1 |
-| CANCELLED | 5 |
-| NO MAIN RUN | 13 |
+| CANCELLED | 4 |
+| NO MAIN RUN | 14 |
 | NEVER RAN | 3 |
-| UNREADABLE | 42 |
 
-End-to-end reviewed: **377 of 446** (green, or non-green with an established cause). Still needing a log read: **69**.
+End-to-end reviewed: **407 of 447** (green, or non-green with an established cause). Still needing a log read: **40**.
 
 ## Changes since the previous check
 
-- new RED: 2 - deploy-findcryptopairs-ftp.yml, forward-observations-ingest.yml
-- turned GREEN: 7 - genome-daily-pipeline.yml, gha-workflow-census.yml, hindsight-learner.yml, meta-strategy.yml, ml-battleground-retrain.yml, prediction-market-agents.yml, qa-market-validation.yml
-- newly pending: 13
+- new RED: 1 - statistical_validation.yml
+- turned GREEN: 18 - alpha-engine-fast.yml, alpha-gainer-capture.yml, analyst-tracker.yml, audit-dashboard.yml, crypto-intraday-sim.yml, crypto-test-portfolios.yml, db-sync-bidirectional.yml, deploy-health-watchdog.yml
+- newly pending: 24
 
-## Active scheduled workflows needing attention: 21 (sports excluded)
+## Active scheduled workflows needing attention: 24 (sports excluded)
 
 | verdict | workflow | class | owner |
 |---|---|---|---|
 | RED | `alpha-engine-daily-picks.yml` | NEEDS_LOG | - |
 | RED | `crypto-winner-scan.yml` | NEEDS_LOG | - |
-| RED | `deploy-health-watchdog.yml` | NEEDS_LOG | - |
 | RED | `forward-observations-ingest.yml` | NEEDS_LOG | - |
-| RED | `meme-scanner-v2.yml` | NEEDS_LOG | - |
 | RED | `sec-edgar-fetch.yml` | NEEDS_LOG | - |
-| PENDING | `alpha-engine-fast.yml` | NEEDS_LOG | - |
-| PENDING | `alpha-gainer-capture.yml` | NEEDS_LOG | - |
-| PENDING | `analyst-tracker.yml` | NEEDS_LOG | - |
-| PENDING | `audit-dashboard.yml` | NEEDS_LOG | - |
-| PENDING | `ci-tests.yml` | NEEDS_LOG | - |
-| PENDING | `crypto-intraday-sim.yml` | NEEDS_LOG | - |
+| RED | `statistical_validation.yml` | REAL_DATA_GUARD | elton-decision |
+| PENDING | `actions-failure-guardian.yml` | NEEDS_LOG | - |
+| PENDING | `alpha-engine-live.yml` | NEEDS_LOG | - |
+| PENDING | `backtest-and-deploy.yml` | WS_CLASS | 43384 |
+| PENDING | `deploy-battleground-ftp.yml` | NEEDS_LOG | - |
 | PENDING | `gainer-predictor.yml` | NEEDS_LOG | - |
-| PENDING | `low-score-tracker.yml` | NEEDS_LOG | - |
-| PENDING | `quan-engine-live.yml` | NEEDS_LOG | - |
-| PENDING | `self_optimizing_trading.yml` | NEEDS_LOG | - |
-| PENDING | `signal-integrator.yml` | NEEDS_LOG | - |
-| PENDING | `signal-quality-monitor.yml` | NEEDS_LOG | - |
-| PENDING | `ueps-pick-runner.yml` | NEEDS_LOG | - |
-| PENDING | `worldclass-pipeline.yml` | NEEDS_LOG | - |
-| CANCELLED | `crypto-test-portfolios.yml` | NEEDS_LOG | - |
-
-Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
+| PENDING | `genome-daily-pipeline.yml` | NEEDS_LOG | - |
+| PENDING | `ghcopilot-paper-monitor.yml` | NEEDS_LOG | - |
+| PENDING | `hindsight-learner.yml` | NEEDS_LOG | - |
+| PENDING | `missed-opportunity-scan.yml` | NEEDS_LOG | - |
+| PENDING | `picks-now-live-pnl.yml` | NEEDS_LOG | - |
+| PENDING | `polymarket-signals.yml` | NEEDS_LOG | - |
+| PENDING | `skyrocket-detector.yml` | NEEDS_LOG | - |
+| PENDING | `torontoevent-backtest-and-deploy.yml` | NEEDS_LOG | - |
+| PENDING | `torontoevent-deploy-riseoftheclaw.yml` | LOW_IMPACT | 7740 |
+| PENDING | `torontoevent-rapid-validation.yml` | WS_CLASS | 43384 |
+| PENDING | `volatile-alt-scanner.yml` | NEEDS_LOG | - |
+| PENDING | `winner-pattern-scanner.yml` | NEEDS_LOG | - |
+| PENDING | `zero-job-run-guard.yml` | NEEDS_LOG | - |
+| CANCELLED | `taste-profile-scan.yml` | NEEDS_LOG | - |
 
 ## Fix queue (PR opened, waiting on next run after merge)
 
@@ -89,98 +91,72 @@ Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
 ## Still needs a log read (owner, then what to read)
 
 - `_schedule-fields.yml` owner=unassigned latest= run=None
+- `actions-failure-guardian.yml` owner=unassigned latest=IN_PROGRESS run=51669234785
 - `ai-tournament-pipeline.yml` owner=unassigned latest=SKIPPED run=48101686557
 - `alpha-engine-daily-picks.yml` owner=unassigned latest=FAILURE run=51451410126
-- `alpha-engine-fast.yml` owner=unassigned latest=IN_PROGRESS run=51659291163
-- `alpha-gainer-capture.yml` owner=unassigned latest=IN_PROGRESS run=51659786571
-- `analyst-tracker.yml` owner=unassigned latest=IN_PROGRESS run=51659942738
-- `audit-dashboard.yml` owner=unassigned latest=IN_PROGRESS run=51659784808
-- `ci-tests.yml` owner=unassigned latest=QUEUED run=51660499777
-- `ci.yml` owner=unassigned latest=QUEUED run=51660176594
-- `crypto-intraday-sim.yml` owner=unassigned latest=IN_PROGRESS run=51659637484
-- `crypto-test-portfolios.yml` owner=unassigned latest=CANCELLED run=51625176850
+- `alpha-engine-live.yml` owner=unassigned latest=IN_PROGRESS run=51661298612
+- `ci-tests.yml` owner=unassigned latest=PENDING run=51669385011
+- `ci.yml` owner=unassigned latest=QUEUED run=51669554892
+- `conflict-marker-check.yml` owner=unassigned latest=QUEUED run=51669554868
 - `crypto-winner-scan.yml` owner=unassigned latest=FAILURE run=51641645660
-- `db-sync-bidirectional.yml` owner=unassigned latest=QUEUED run=51660664825
-- `deploy-findcryptopairs-ftp.yml` owner=unassigned latest=FAILURE run=51659791715
-- `deploy-health-watchdog.yml` owner=unassigned latest=FAILURE run=51659677434
+- `deploy-battleground-ftp.yml` owner=unassigned latest=QUEUED run=51666963792
+- `deploy-fc-api-hotfix.yml` owner=unassigned latest=QUEUED run=51665480106
+- `deploy-findcryptopairs-ftp.yml` owner=unassigned latest=IN_PROGRESS run=51668469284
 - `discord-bot.yml` owner=unassigned latest=CANCELLED run=48197059481
+- `fix-survival.yml` owner=unassigned latest=QUEUED run=51669554745
 - `forward-observations-ingest.yml` owner=unassigned latest=FAILURE run=51646137257
-- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=51659113846
+- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=51667492914
+- `genome-daily-pipeline.yml` owner=unassigned latest=QUEUED run=51667555773
+- `ghcopilot-paper-monitor.yml` owner=unassigned latest=IN_PROGRESS run=51669471095
+- `guard-bare-git-add.yml` owner=unassigned latest=PENDING run=51669554910
+- `guard-ops-workflows.yml` owner=unassigned latest=PENDING run=51669473801
+- `hindsight-learner.yml` owner=unassigned latest=IN_PROGRESS run=51668473752
+- `literal-secret-ratchet.yml` owner=unassigned latest=QUEUED run=51669554983
 - `live-cache-header-guard.yml` owner=unassigned latest= run=None
-- `live_spike_trading.yml` owner=unassigned latest=IN_PROGRESS run=51659375031
-- `low-score-tracker.yml` owner=unassigned latest=QUEUED run=51660365397
-- `meme-scanner-v2.yml` owner=unassigned latest=FAILURE run=51659619676
-- `no-stale-db-passwords.yml` owner=unassigned latest=IN_PROGRESS run=51660176551
-- `protected-path-guard.yml` owner=unassigned latest=IN_PROGRESS run=51660176399
-- `quan-engine-live.yml` owner=unassigned latest=IN_PROGRESS run=51660032181
+- `missed-opportunity-scan.yml` owner=unassigned latest=IN_PROGRESS run=51669571069
+- `ops-ftp-get.yml` owner=unassigned latest=QUEUED run=51666555590
 
 ## Workflow class with an unresolved mechanism (needs runner access)
 
-- 3 workflows: incomplete tree on a reused gx10 workspace; cause not established. Members: backtest-and-deploy.yml, db-sync-to-mirror.yml, torontoevent-rapid-validation.yml
+- 4 workflows: incomplete tree on a reused gx10 workspace; cause not established. Members: backtest-and-deploy.yml, db-sync-to-mirror.yml, deploy-competition-to-site.yml, torontoevent-rapid-validation.yml
 
 ## Post-fix failures (newest run after the last fix, RED):
 
 - 2026-12-23T22:17:36Z `alpha-engine-daily-picks.yml` run 51451410126
+- 2026-12-24T00:41:15Z `statistical_validation.yml` run 51475305554
 - 2026-12-24T13:12:38Z `sec-edgar-fetch.yml` run 51592214982
 - 2026-12-24T15:10:09Z `auto-shutdown-monitor.yml` run 51611760049
 - 2026-12-24T18:13:50Z `crypto-winner-scan.yml` run 51641645660
 - 2026-12-24T18:42:54Z `forward-observations-ingest.yml` run 51646137257
-- 2026-12-24T20:14:22Z `meme-scanner-v2.yml` run 51659619676
-- 2026-12-24T20:14:46Z `deploy-health-watchdog.yml` run 51659677434
-- 2026-12-24T20:15:32Z `deploy-findcryptopairs-ftp.yml` run 51659791715
 
 ## All failures in the window (every failed run since the previous summary, even if a later success replaced it):
 
-- `workflow-lint.yml` run 51650393017 2026-12-24T19:11:13Z branch=omp/ops-ftp-get - class NEEDS_LOG
-- `workflow-lint.yml` run 51650396226 2026-12-24T19:11:14Z branch=omp/ops-ftp-get - class NEEDS_LOG
-- `ci-tests.yml` run 51650396270 2026-12-24T19:11:14Z branch=omp/ops-ftp-get - class NEEDS_LOG
-- `meme-scanner-v2.yml` run 51650436050 2026-12-24T19:11:29Z branch=main - class NEEDS_LOG
-- `deploy-health-watchdog.yml` run 51650598348 2026-12-24T19:12:33Z branch=main - class NEEDS_LOG
-- `workflow-lint.yml` run 51650614079 2026-12-24T19:12:39Z branch=main - class NEEDS_LOG
-- `ci-tests.yml` run 51650715441 2026-12-24T19:13:20Z branch=fix/2637-sentinel-pr-guard-yaml - class NEEDS_LOG
-- `ci-tests.yml` run 51650922627 2026-12-24T19:14:46Z branch=fix/watchdog-crash-page-reason - class NEEDS_LOG
-- `workflow-lint.yml` run 51651192995 2026-12-24T19:16:34Z branch=fix/fc-list-state-diag - class NEEDS_LOG
-- `ci-tests.yml` run 51651192965 2026-12-24T19:16:34Z branch=fix/fc-list-state-diag - class NEEDS_LOG
-- `ci-tests.yml` run 51651802081 2026-12-24T19:20:40Z branch=main - class NEEDS_LOG
-- `workflow-lint.yml` run 51651802087 2026-12-24T19:20:40Z branch=main - class NEEDS_LOG
-- `actions-failure-guardian.yml` run 51652015901 2026-12-24T19:22:07Z branch=main - class NEEDS_LOG
-- `ci-tests.yml` run 51652022740 2026-12-24T19:22:10Z branch=fix/atr-pick-timestamp-ordering - class NEEDS_LOG
-- `ci-tests.yml` run 51652149503 2026-12-24T19:23:00Z branch=fc/2026-12-24-audit-export-orphan - class NEEDS_LOG
-- `workflow-lint.yml` run 51652149420 2026-12-24T19:23:00Z branch=fc/2026-12-24-audit-export-orphan - class NEEDS_LOG
-- `ci-tests.yml` run 51652303314 2026-12-24T19:24:03Z branch=fix/2637-sentinel-pr-guard-yaml - class NEEDS_LOG
-- `workflow-lint.yml` run 51652829965 2026-12-24T19:27:40Z branch=fix/fc-list-state-diag - class NEEDS_LOG
-- `workflow-lint.yml` run 51652834788 2026-12-24T19:27:42Z branch=fix/fc-list-state-diag - class NEEDS_LOG
-- `ci-tests.yml` run 51652834796 2026-12-24T19:27:42Z branch=fix/fc-list-state-diag - class NEEDS_LOG
-- `workflow-lint.yml` run 51653082884 2026-12-24T19:29:27Z branch=fc/2026-12-24-audit-export-orphan - class NEEDS_LOG
-- `ci-tests.yml` run 51653083067 2026-12-24T19:29:27Z branch=fc/2026-12-24-audit-export-orphan - class NEEDS_LOG
-- `workflow-lint.yml` run 51653357047 2026-12-24T19:31:13Z branch=main - class NEEDS_LOG
-- `ci-tests.yml` run 51653393950 2026-12-24T19:31:28Z branch=main - class NEEDS_LOG
-- `workflow-lint.yml` run 51654203650 2026-12-24T19:36:58Z branch=omp/db-sync-poison-table - class NEEDS_LOG
-- `workflow-lint.yml` run 51655095265 2026-12-24T19:43:10Z branch=fix/db-sync-fastcgi-outage-wait - class NEEDS_LOG
-- `deploy-health-watchdog.yml` run 51656283339 2026-12-24T19:51:22Z branch=main - class NEEDS_LOG
-- `deploy-fc-api-hotfix.yml` run 51656484521 2026-12-24T19:52:47Z branch=main - class NEEDS_LOG
-- `torontoevent-backtest-and-deploy.yml` run 51656621518 2026-12-24T19:53:44Z branch=main - class NEEDS_LOG
-- `db-sync-to-mirror.yml` run 51657091584 2026-12-24T19:57:04Z branch=main - class WS_CLASS
-- `secret-rotation-check.yml` run 51657293471 2026-12-24T19:58:33Z branch=fix/db-password-rotation - class NEEDS_LOG
-- `secret-rotation-check.yml` run 51658390704 2026-12-24T20:05:57Z branch=verify/secret-rotation-gate - class NEEDS_LOG
-- `ci.yml` run 51658568988 2026-12-24T20:07:11Z branch=main - class NEEDS_LOG
-- `torontoevent-backtest-and-deploy.yml` run 51658569066 2026-12-24T20:07:11Z branch=main - class NEEDS_LOG
-- `ci.yml` run 51658675902 2026-12-24T20:07:54Z branch=main - class NEEDS_LOG
-- `torontoevent-backtest-and-deploy.yml` run 51658676022 2026-12-24T20:07:54Z branch=main - class NEEDS_LOG
-- `backtest-and-deploy.yml` run 51658675856 2026-12-24T20:07:54Z branch=main - class WS_CLASS
-- `ci-tests.yml` run 51658728743 2026-12-24T20:08:17Z branch=fix/fc-diag-deploy-verification - class NEEDS_LOG
-- `deploy-fc-api-hotfix.yml` run 51658849577 2026-12-24T20:09:08Z branch=fix/fc-diag-deploy-verification - class NEEDS_LOG
-- `deploy-fc-api-hotfix.yml` run 51658867671 2026-12-24T20:09:16Z branch=omp/fc-api-sync-log-deploy - class NEEDS_LOG
-- `deploy-fc-api-hotfix.yml` run 51659083300 2026-12-24T20:10:44Z branch=fix/fc-diag-deploy-verification - class NEEDS_LOG
-- `workflow-lint.yml` run 51659203928 2026-12-24T20:11:33Z branch=fix/concurrency-mirror-site-queue-max - class NEEDS_LOG
-- `workflow-lint.yml` run 51659215636 2026-12-24T20:11:38Z branch=fix/concurrency-mirror-site-queue-max - class NEEDS_LOG
-- `deploy-fc-api-hotfix.yml` run 51659317831 2026-12-24T20:12:18Z branch=fix/fc-diag-deploy-verification - class NEEDS_LOG
-- `ci.yml` run 51659566449 2026-12-24T20:14:01Z branch=main - class NEEDS_LOG
-- `protected-path-guard.yml` run 51659600106 2026-12-24T20:14:14Z branch=main - class NEEDS_LOG
-- `meme-scanner-v2.yml` run 51659619676 2026-12-24T20:14:22Z branch=main - class NEEDS_LOG
-- `deploy-health-watchdog.yml` run 51659677434 2026-12-24T20:14:46Z branch=main - class NEEDS_LOG
-- `deploy-fc-api-hotfix.yml` run 51659676813 2026-12-24T20:14:46Z branch=fix/fc-diag-deploy-verification - class NEEDS_LOG
-- `deploy-findcryptopairs-ftp.yml` run 51659791715 2026-12-24T20:15:32Z branch=main - class NEEDS_LOG
+- `actions-failure-guardian.yml` run 51660826075 2026-12-24T20:22:39Z branch=main - class NEEDS_LOG
+- `torontoevent-backtest-and-deploy.yml` run 51661106417 2026-12-24T20:24:35Z branch=main - class NEEDS_LOG
+- `torontoevent-deploy-competition.yml` run 51661392081 2026-12-24T20:26:33Z branch=main - class NEEDS_LOG
+- `deploy-fc-api-hotfix.yml` run 51662242265 2026-12-24T20:32:33Z branch=main - class NEEDS_LOG
+- `torontoevent-backtest-and-deploy.yml` run 51663088516 2026-12-24T20:38:32Z branch=main - class NEEDS_LOG
+- `deploy-fc-api-hotfix.yml` run 51663236446 2026-12-24T20:39:35Z branch=main - class NEEDS_LOG
+- `deploy-findcryptopairs-ftp.yml` run 51663349584 2026-12-24T20:40:23Z branch=main - class NEEDS_LOG
+- `workflow-lint.yml` run 51664548388 2026-12-24T20:48:48Z branch=card/home-77-docroot-large-files - class NEEDS_LOG
+- `workflow-lint.yml` run 51664555043 2026-12-24T20:48:51Z branch=card/home-77-docroot-large-files - class NEEDS_LOG
+- `ci-tests.yml` run 51664555068 2026-12-24T20:48:51Z branch=card/home-77-docroot-large-files - class NEEDS_LOG
+- `ci-tests.yml` run 51665161983 2026-12-24T20:53:13Z branch=fix/db-sync-fcgid-keepalive - class NEEDS_LOG
+- `torontoevent-backtest-and-deploy.yml` run 51665188806 2026-12-24T20:53:24Z branch=main - class NEEDS_LOG
+- `ci-tests.yml` run 51665286558 2026-12-24T20:54:08Z branch=backup/backtests-50webs-offhost - class NEEDS_LOG
+- `ci-tests.yml` run 51665471328 2026-12-24T20:55:28Z branch=fix/host-refusal-retry-20261224 - class NEEDS_LOG
+- `ci-tests.yml` run 51665496301 2026-12-24T20:55:39Z branch=fix/watchdog-rate-block-412 - class NEEDS_LOG
+- `ci-tests.yml` run 51665667040 2026-12-24T20:56:57Z branch=fix/ops-probe-names-20261224 - class NEEDS_LOG
+- `ci-tests.yml` run 51665714882 2026-12-24T20:57:19Z branch=fix/atr-pick-no-fabricated-clock - class NEEDS_LOG
+- `ci-tests.yml` run 51665836299 2026-12-24T20:58:14Z branch=fix/bounded-lftp-connect - class NEEDS_LOG
+- `ci-tests.yml` run 51665910437 2026-12-24T20:58:48Z branch=backup/backtests-50webs-offhost - class NEEDS_LOG
+- `ci-tests.yml` run 51666071423 2026-12-24T21:00:02Z branch=fix/transient-runner-cleanup-tdotevent - class NEEDS_LOG
+- `ops-ftp-get.yml` run 51666307081 2026-12-24T21:01:32Z branch=main - class NEEDS_LOG
+- `ci-tests.yml` run 51666317066 2026-12-24T21:01:37Z branch=card/home-77-docroot-large-files - class NEEDS_LOG
+- `ci-tests.yml` run 51666386835 2026-12-24T21:02:07Z branch=fix/secret-rotation-gate - class NEEDS_LOG
+- `ci-tests.yml` run 51666399080 2026-12-24T21:02:12Z branch=fix/fc-diag-daily-collection - class NEEDS_LOG
+- `workflow-lint.yml` run 51666591769 2026-12-24T21:03:33Z branch=fix/db-tmp-script-reaper - class NEEDS_LOG
+- `secret-rotation-check.yml` run 51668114514 2026-12-24T21:14:08Z branch=verify/secret-rotation-gate - class NEEDS_LOG
 
 ## Merged fixes - is the change still in the file on main? (blob sha, no REST cost):
 
