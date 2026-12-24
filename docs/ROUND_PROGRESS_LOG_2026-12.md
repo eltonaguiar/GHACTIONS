@@ -150,3 +150,20 @@
 **The verdict:** NOT_PROVEN — bootstrap 95% CI of mean daily difference includes zero fails promotion criterion 3; n_OOS>=100 met but CI includes zero. OOS Sharpe 0.6469 exceeds EW-hold -1.0476 but paired CI includes zero. No promotion/unfreeze. iter22 DSR/PBO rejection stands. Paper only, zero capital, no trade recommendation.
 
 **Standing rules check:** n_OOS>=100 met; bootstrap 95% CI of mean daily difference includes zero; no promotion/unfreeze.
+
+
+## Round 53 - Forward-Clock Funding Tilt Iter88 Data Refresh (2026-12-23 20:10:43 EST)
+
+**What was tested:** forward-clock funding_tilt (fw30,k2) iter88 data refresh on refreshed Binance daily_ohlcv.json (8 crypto symbols, iter88 data, 938 bars 2024-03-28 to 2026-12-22). No new configs/trials. Data refreshed via Binance API; in-progress UTC candle stripped. Pre-registered hypothesis per standing rules: OOS metric better than base AND both disjoint halves better AND 5000-draw bootstrap 95% CI of mean difference excluding zero AND n_OOS>=100.
+
+**The numbers:**
+- OOS annual SR: 0.6469 (n=282)
+- IS annual SR: 0.1002 (n=656)
+- Full annual SR: 0.2261 (n=938)
+- EW-hold OOS annual SR: -0.3426
+- Paired OOS primary minus EW: mean 13.54 bp/day, t=0.758, 95% CI [-21.49, 48.56] bp/day (includes zero), p_le0=0.224
+- n_OOS: 282 >= 100 ✓
+
+**The verdict:** NOT_PROVEN — bootstrap 95% CI of mean daily difference includes zero fails promotion criterion 3; n_OOS>=100 met but CI includes zero. OOS Sharpe 0.6469 vs EW-hold -0.3426 but paired CI includes zero. No promotion/unfreeze. iter22 DSR/PBO rejection stands. Paper only, zero capital, no trade recommendation.
+
+**Standing rules check:** n_OOS>=100 met; bootstrap 95% CI of mean daily difference includes zero; no promotion/unfreeze.
