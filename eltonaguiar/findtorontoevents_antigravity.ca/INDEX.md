@@ -19,12 +19,12 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 51012682643 | ACTIVE_WORK | 51012682643 | - |
-| RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 51008595785 | ACTIVE_WORK | 51008595785 | - |
+| RED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 51586826094 | ACTIVE_WORK | 51012682643 | - |
+| RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 51583220231 | ACTIVE_WORK | 51008595785 | - |
 | RED | Q4 | schedule | `auto-shutdown-monitor` | 1 | 8 | 0 | 51008803307 | ACTIVE_WORK | 51008803307 | - |
 | RED | Q4 | schedule | `db-sync-to-mirror` | 3 | 50 | 0 | 50996454096 | ACTIVE_WORK | 50996454096 | - |
 | RED | Q4 | schedule | `statistical_validation` | 3 | 22 | 0 | 50937291076 | ACTIVE_WORK | 50937291076 | - |
-| RED | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 50936082899 | ACTIVE_WORK | 50936082899 | - |
+| RED | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 51583835560 | ACTIVE_WORK | 50936082899 | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 49087638984 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 50486050997 | ACTIVE_WORK | 50486050997 | - |
 | SILENT_FAILURE | Q4 | schedule | `autonomous_trading` | 6 | 165 | 0 | 49189174737 | ACTIVE_WORK | - | - |
@@ -34,7 +34,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `db-sync-bidirectional` | 6 | 16 | 0 | 48747861868 | ACTIVE_WORK | 49088766979 | - |
 | SILENT_FAILURE | Q? | schedule | `deals-refresh` | 5 | 2 | 0 | 49312769956 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `deploy-vetted-picks` | 7 | 175 | 0 | 50537954039 | ACTIVE_WORK | 50489276994 | - |
-| SILENT_FAILURE | Q4 | schedule | `dna_strategy_pipeline` | 6 | 583 | 0 | 51011394714 | ACTIVE_WORK | 51011394714 | - |
+| SILENT_FAILURE | Q4 | schedule | `dna_strategy_pipeline` | 6 | 583 | 0 | 51585827557 | ACTIVE_WORK | 51585827557 | - |
 | SILENT_FAILURE | Q4 | schedule | `ml-forward-test` | 7 | 93 | 0 | 51016234879 | ACTIVE_WORK | 51016234879 | - |
 | SILENT_FAILURE | Q4 | schedule | `penny-stock-picks` | 7 | 43 | 0 | 48788075167 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q2 | schedule | `signal-quality-monitor` | 5 | 383 | 0 | 51055964608 | ACTIVE_WORK | - | - |

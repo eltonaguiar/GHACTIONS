@@ -34,13 +34,13 @@
  "file": "dna_strategy_pipeline.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-22T08:35:42Z",
+  "at": "2026-12-24T12:37:43Z",
   "branch": "main",
   "conclusion": "success",
-  "id": 51011394714
+  "id": 51585827557
  },
- "last_reviewed_utc": "2026-12-22T10:36:00Z",
- "last_verified_run_id": 51011394714,
+ "last_reviewed_utc": "2026-12-24T16:32:00Z",
+ "last_verified_run_id": 51585827557,
  "metrics_measured": {
   "avg_minutes": 5.52,
   "failure_rate": 0.0,
@@ -112,7 +112,7 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-22",
+ "reviewed_at": "2026-12-24",
  "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -124,6 +124,6 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "SILENT_FAILURE (was RED) — re-evidence 2026-12-22. Run 51011394714 (schedule, created 2026-12-22T08:31:10Z, completed 2026-12-22T08:35:42Z, conclusion success, head f10871acb383): the 2026-12-16 RED is gone (no 'tier-filter produced 0 picks'; 'Generated 3 picks, written to genome/active_picks.json'; 'Successfully generated 3 picks'; 'Validation passed!'; '[main ceea9c88] Update active picks -  [trending_up] [skip ci]', pushed origin/main 1010bfaceb at 2026-12-22T08:34:10Z). But the published artifact is still empty: the log has 'alpha_engine.feed_hygiene - INFO - [feed_hygiene] genome_generate: 0 valid, 3 rejected (no_entry=0, closed=0, has_exit=0, no_symbol=0, dead_symbol=0, duplicate=0, future_ts=0, other=3)' and genome/active_picks.json on main (776 B, generated_at 2026-12-22T08:34:09.676970) has metadata.total_picks 3, audit_trail picks_generated 3 (symbols BTC, ETH, SOL, strategies_evaluated 188) but \"picks\": []. The validation step only asserts that the keys exist (assert 'picks' in data, then a loop over data['picks'] that runs zero times), so an empty list passes. Next run must show >0 entries in genome/active_picks.json picks[] (feed_hygiene accepting the picks instead of rejecting 3/3 with other=3).",
+ "verdict_note": "SILENT_FAILURE — re-evidence 2026-12-24 (run 51585827557, schedule, created 2026-12-24T12:33:09Z, completed 12:37:43Z, conclusion success, head e72310747). Condition NOT met by this workflow: its own commit 5092cce50 (2026-12-24T12:35:24Z, 'Update active picks') carries picks: [] with metadata.total_picks 3, and so do its earlier commits 04ae33b72 (08:34Z) and 4f085af1d (04:33Z). The 'picks: 10' body seen on main at 09:18Z and 15:16Z is written by a DIFFERENT workflow, genome-daily-pipeline ('Update DNA picks', workflow.yml:291), which commits the same path hourly (ab2127af0 12:22Z, 11383abd9 15:21Z) — two producers, one path, and this workflow's 4-hourly run overwrites the sibling's ten picks with an empty list (empty window 12:35Z-15:21Z on 2026-12-24, visible to 397 non-writer readers). Log unchanged: 'Generated 3 picks, written to genome/active_picks.json' then 'Validation passed!' — the validation block is `assert 'picks' in data` plus a for-loop over picks[], which iterates zero times, so an empty list passes. Next run must show >0 entries in the picks[] array of the file committed by THIS workflow's own 'Update active picks' commit (not the file's state at read time, which another workflow writes).",
  "workflow_state": "active"
 }

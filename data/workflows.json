@@ -770,10 +770,10 @@
    "event_type": "schedule",
    "file": "alpha-engine-fast.yml",
    "last_completed_run": {
-    "at": "2026-12-22T08:39:24Z",
+    "at": "2026-12-24T12:46:16Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 51008595785
+    "id": 51583220231
    },
    "path": ".github/workflows/alpha-engine-fast.yml",
    "priority": {
@@ -787,7 +787,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-22",
+   "reviewed_at": "2026-12-24",
    "shard": 3,
    "slug": "alpha-engine-fast",
    "triggers": [
@@ -795,7 +795,7 @@
     "workflow_dispatch"
    ],
    "verdict": "RED",
-   "verdict_note": "RED held — re-evidence 2026-12-22. Run 51008595785 (schedule, created 2026-12-22T08:15:54Z, completed 2026-12-22T08:39:24Z, conclusion success, head 0376a72e7403) still logs '##[error]27 of 453 strategies failed: contrarian_high_trust, ema21_retracement, ema50_retracement, ema_stack_retracement, fear_greed_extreme_dca, gainer_breakout_continuation, gainer_early_momentum_rider, gainer_momentum_portfolio, ichimoku, inverse_forex_zscore_200d_fade (+17 more) -- see per-strategy errors above' (prior run 49108841499: 28 of 453). New finding in the same run: '[AUDIT SYNC] pymysql not installed -- skipping MySQL sync' and '[AUDIT SYNC] Complete: 0 snapshots, 422 trades, 3 ML metrics, 0 MySQL rows (PUSH FAILED - see the MySQL sync line above)' while the job exits 0. Other errors in the log: DataFrames truth-value / 'close' / 'dict' columns errors in ~30 strategies, Binance HTTP 451 geo-blocks, CoinMetrics 403 circuit breaker. The 2026-12-13 RED (28 of 453 strategies failing inside a success run) is unresolved; next run must show 0 strategy errors and a MySQL sync that is not skipped.",
+   "verdict_note": "RED held - re-evidencing 2026-12-24. Run 51583220231 (schedule, created 2026-12-24T12:17Z, conclusion success) still executes '##[error]25 of 451 strategies failed: contrarian_high_trust, ema21_retracement, ema50_retracement, ema_stack_retracement, fear_greed_extreme_dca, gainer_breakout_continuation, gainer_early_momentum_rider, gainer_momentum_portfolio, ichimoku, macd_divergence (+15 more) -- see per-strategy errors above'. 1 executed ##[error] in the log; the run concludes green, so badge monitoring cannot see this class. Next run must show a log with no 'N of M strategies failed' line.",
    "workflow_state": "active"
   },
   {
@@ -1930,10 +1930,10 @@
    "event_type": "schedule",
    "file": "backfill.yml",
    "last_completed_run": {
-    "at": "2026-12-22T08:40:11Z",
+    "at": "2026-12-24T12:41:49Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 51012682643
+    "id": 51586826094
    },
    "path": ".github/workflows/backfill.yml",
    "priority": {
@@ -1947,7 +1947,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-22",
+   "reviewed_at": "2026-12-24",
    "shard": 2,
    "slug": "backfill",
    "triggers": [
@@ -1955,7 +1955,7 @@
     "workflow_dispatch"
    ],
    "verdict": "RED",
-   "verdict_note": "RED held — re-evidence 2026-12-22. Run 51012682643 (schedule, created 2026-12-22T08:38:03Z, completed 2026-12-22T08:40:11Z, conclusion success, head c20ebe1d5565): the backfill itself now inserts rows: '=== Backfilling 5 missing audit trail sources ===', '--- Claude Gainer ML --- Inserted: 1', '--- Super Signals --- Inserted: 19', '--- Regime Terminal --- Inserted: 9', '--- Genome DNA --- Inserted: 0', '--- Predictions Engine --- Inserted: 0', '=== COMPLETE INVENTORY (29 new rows) ===', '=== Backfill complete ==='. But the trailing inventory query still times out: '(inventory query did not finish: OperationalError: (2013, 'Lost connection to MySQL server during query (timed out)'))' followed by 'the inserted rows above are committed; only this summary is missing'. The prior RED (run 50466198345, 2026-12-19T08:37:22Z: MySQL 2013 timeout in backfill_missing_sources.py:382, retries 1/3+2/3 exhausted, terminal exit 1, nothing pushed) is only partially fixed: the job now exits 0 after inserting 29 rows, but the same MySQL 2013 timeout still occurs on the inventory query. Next run must show the COMPLETE INVENTORY summary without the 2013 OperationalError.",
+   "verdict_note": "RED held - re-evidencing 2026-12-24. Run 51586826094 (schedule, created 2026-12-24T12:39Z) prints '=== COMPLETE INVENTORY (22 new rows) ===' immediately followed by \"(inventory query did not finish: OperationalError: (2013, 'Lost connection to MySQL server during query (timed out)'))\" - the same MySQL 2013 timeout on the trailing inventory query that held RED on 2026-12-22. 0 executed ##[error] (the job exits 0), so this is invisible to badge monitoring. Next run must show the COMPLETE INVENTORY summary with rows listed and no 2013 OperationalError.",
    "workflow_state": "active"
   },
   {
@@ -5984,10 +5984,10 @@
    "event_type": "schedule",
    "file": "dna_strategy_pipeline.yml",
    "last_completed_run": {
-    "at": "2026-12-22T08:35:42Z",
+    "at": "2026-12-24T12:37:43Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 51011394714
+    "id": 51585827557
    },
    "path": ".github/workflows/dna_strategy_pipeline.yml",
    "priority": {
@@ -6001,7 +6001,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-22",
+   "reviewed_at": "2026-12-24",
    "shard": 6,
    "slug": "dna_strategy_pipeline",
    "triggers": [
@@ -6010,7 +6010,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "SILENT_FAILURE (was RED) — re-evidence 2026-12-22. Run 51011394714 (schedule, created 2026-12-22T08:31:10Z, completed 2026-12-22T08:35:42Z, conclusion success, head f10871acb383): the 2026-12-16 RED is gone (no 'tier-filter produced 0 picks'; 'Generated 3 picks, written to genome/active_picks.json'; 'Successfully generated 3 picks'; 'Validation passed!'; '[main ceea9c88] Update active picks -  [trending_up] [skip ci]', pushed origin/main 1010bfaceb at 2026-12-22T08:34:10Z). But the published artifact is still empty: the log has 'alpha_engine.feed_hygiene - INFO - [feed_hygiene] genome_generate: 0 valid, 3 rejected (no_entry=0, closed=0, has_exit=0, no_symbol=0, dead_symbol=0, duplicate=0, future_ts=0, other=3)' and genome/active_picks.json on main (776 B, generated_at 2026-12-22T08:34:09.676970) has metadata.total_picks 3, audit_trail picks_generated 3 (symbols BTC, ETH, SOL, strategies_evaluated 188) but \"picks\": []. The validation step only asserts that the keys exist (assert 'picks' in data, then a loop over data['picks'] that runs zero times), so an empty list passes. Next run must show >0 entries in genome/active_picks.json picks[] (feed_hygiene accepting the picks instead of rejecting 3/3 with other=3).",
+   "verdict_note": "SILENT_FAILURE — re-evidence 2026-12-24 (run 51585827557, schedule, created 2026-12-24T12:33:09Z, completed 12:37:43Z, conclusion success, head e72310747). Condition NOT met by this workflow: its own commit 5092cce50 (2026-12-24T12:35:24Z, 'Update active picks') carries picks: [] with metadata.total_picks 3, and so do its earlier commits 04ae33b72 (08:34Z) and 4f085af1d (04:33Z). The 'picks: 10' body seen on main at 09:18Z and 15:16Z is written by a DIFFERENT workflow, genome-daily-pipeline ('Update DNA picks', workflow.yml:291), which commits the same path hourly (ab2127af0 12:22Z, 11383abd9 15:21Z) — two producers, one path, and this workflow's 4-hourly run overwrites the sibling's ten picks with an empty list (empty window 12:35Z-15:21Z on 2026-12-24, visible to 397 non-writer readers). Log unchanged: 'Generated 3 picks, written to genome/active_picks.json' then 'Validation passed!' — the validation block is `assert 'picks' in data` plus a for-loop over picks[], which iterates zero times, so an empty list passes. Next run must show >0 entries in the picks[] array of the file committed by THIS workflow's own 'Update active picks' commit (not the file's state at read time, which another workflow writes).",
    "workflow_state": "active"
   },
   {
@@ -14071,7 +14071,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 2026-12-22 run 50804937822 (schedule, run_number 2535, created 2026-12-21T12:53:22Z, completed 2026-12-21T16:00:26Z, conclusion success, head bf9d4acb0d): GREEN_VERIFIED - log: '2026-12-21T15:54:46.5964407Z [BeatenMajors] Scanning 12 blue-chip symbols...'; '2026-12-21T15:54:46.5971274Z [BeatenMajors] Scan complete: 12 scanned, 0 signals, 0 errors'. Supersedes badge-only note (prior verdict GREEN_VERIFIED, last_completed_run 49175263078 at 2026-12-13T22:53:36Z). Source: WORKFLOWS/findtorontoevents_antigravity.ca/reviews/2026-12-21-tick-T289-badge-batch-32-GREENVERIFIED.md; evidence: WORKFLOWS/proven-strategies-scanner/reviews/REVIEW-EVIDENCE-2026-12-22-badge-recheck.md",
+   "verdict_note": "re-verified 2026-12-22 run 50804937822 (schedule, run_number 2535, created 2026-12-21T12:53:22Z, completed 2026-12-21T16:00:26Z, conclusion success, head bf9d4acb0d): GREEN_VERIFIED - log: '2026-12-21T15:54:46.5964407Z [BeatenMajors] Scanning 12 blue-chip symbols...'; '2026-12-21T15:54:46.5971274Z [BeatenMajors] Scan complete: 12 scanned, 0 signals, 0 errors'. Supersedes badge-only note (prior verdict GREEN_VERIFIED, last_completed_run 49175263078 at 2026-12-13T22:53:36Z). Source: WORKFLOWS/findtorontoevents_antigravity.ca/reviews/2026-12-21-tick-T289-badge-batch-32-GREENVERIFIED.md; evidence: WORKFLOWS/proven-strategies-scanner/reviews/REVIEW-EVIDENCE-2026-12-22-badge-recheck.md 2026-12-24 note: tick run 51589079686 (schedule, 2026-12-24T12:53Z) FAILED - step 'Run Relative Strength Recovery Scanner' hit '##[error]The action ... has timed out after 5 minutes'; last 5 ticks = 2 success / 1 failure / 2 cancelled. Verdict left GREEN_VERIFIED (one step-timeout, not a data failure); recurrence would be a COST_DEFECT candidate.",
    "workflow_state": "active"
   },
   {
@@ -16789,11 +16789,10 @@
    "event_type": "schedule",
    "file": "strategy-exploration.yml",
    "last_completed_run": {
-    "at": "2026-12-22T02:54:56Z",
+    "at": "2026-12-24T12:48:18Z",
     "branch": "main",
-    "conclusion": "failure",
-    "head_sha": "7db24a631c9be42e856d9db6e7da50a714af24da",
-    "id": 50936082899
+    "conclusion": "success",
+    "id": 51583835560
    },
    "path": ".github/workflows/strategy-exploration.yml",
    "priority": {
@@ -16807,7 +16806,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-22",
+   "reviewed_at": "2026-12-24",
    "shard": 3,
    "slug": "strategy-exploration",
    "triggers": [
@@ -16815,7 +16814,7 @@
     "workflow_dispatch"
    ],
    "verdict": "RED",
-   "verdict_note": "RED (reclassified from PROVISIONAL_GREEN) 2026-12-22. Run 50936082899 (schedule, attempt 3, run_number 188, created 2026-12-22T00:33:01Z, completed 2026-12-22T02:54:56Z, conclusion failure, head 7db24a631c). Log: 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger', 'FAILED (exit 2)', 'REGRESSION row=CR-08 symbol=BTCUSDT kind=symbol latest_exit 2026-12-08 -> 2026-11-24 (n 21 -> 217)', 'data incident: 19 closed trade(s) lost, 0 re-dated backwards, 14 re-dated forwards (panel advanced), rows CR-08', 'FAIL: 1 latest-exit regression(s) across 1 row(s) [CR-08] - a regen may not publish a shorter history (see docs/strategy_hub/panel_freshness.json)', '**RUN FAILED — panel freshness: a row's latest exit moved backwards. This regen must not be published as a fresh hub; see docs/strategy_hub/panel_freshness.json and the section above.**', '##[error]Process completed with exit code 1.'. The later 'Freshness + anchor gates' step carries an allowlist entry ('ALLOWED   REGRESSION row=CR-08 symbol=BTCUSDT kind=symbol latest_exit 2026-12-08 -> 2026-11-24 (n 21 -> 217)  # previous row was built from the truncated funding cache fixed 2026-12-18; the Vision archive ends with the last complete month, n 21 -> 217'), passes ('PASS: every row's latest exit is >= the previous regen's', 'Anchor gate PASS — hub is canonical') and commits: 'Pushed 4f49c32bc on index-only attempt 1'. The hub on main has generated_at 2026-12-22T02:53:12.759272+00:00 (296 rows), so a failing run still published. Prior PROVISIONAL_GREEN run: 50799403450 (2026-12-21T12:20:58Z success); prior RED was 49684862119 (2026-12-16, hub-gate/Binance-451). Whole-log scan: 1081 lines, 26 pattern hits; the executed failure lines are the cited ones (the other hits are OOS_FAILS/OOS_WEAK result lines and echoed script source).",
+   "verdict_note": "RED held - re-evidencing 2026-12-24. Run 51583835560 (schedule, created 2026-12-24T12:19Z, conclusion success) executes 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger' - the same 38 DRIFT count as the 2026-12-22 RED. The later freshness/anchor step passes ('Anchor gate PASS - hub is canonical') and the run pushes (Pushed 5414330a8), so a failed canary still publishes; 0 executed ##[error]. Next run must show a canary pass (0 DRIFT) before this can be promoted.",
    "workflow_state": "active"
   },
   {
