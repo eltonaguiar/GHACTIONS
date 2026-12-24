@@ -275,3 +275,37 @@ OOS annual SR at 70/30, by cost (base is cost-free EW hold and constant within a
 **Next:** with cost now measured, the only remaining source of *new* information on this config is forward time — a shadow forward clock on the frozen config (2026-12-24 close onward), entered the same way iter100 entered the donchian clock, with a written kill rule. Everything else on this panel is re-measurement.
 
 Paper only, zero capital, no trade recommendation.
+
+## 2026-12-24 15:01 EST — Round 59: selection accounting under the honest trial count (DSR ladder + CSCV PBO)
+
+**Question.** Round 55 reported DSR((20,)) = 0.926398 with N = 15 — the sign-vote momentum family on core-8 only. That N is the narrow family, not the accumulated search, and it was never re-run under an honest trial count. Pre-registered 2026-12-24 15:01 EST in `PREREG_round59_selection_accounting.md` (commit `396a34eb`, first draft `2bec37d0`) **before any number of this round**; only pre-declared statistics, no sweep, no tuning, no new strategy trials (trial ledger **+0**, pure accounting).
+
+**Harness reproduction first.** Frozen rule, 6bp: core-8 OOS ann SR **1.7201** (exactly round 55), NEAR-group iter94 **1.3688** (round 56), APT-group iter93 **0.7247** (round 57). DSR at N=15 reproduced to the last digit: 0.926398.
+
+**DSR ladder, config (20,), var_trial pinned at each panel's own 15-config IS-SR variance (round-55 convention):**
+
+| universe | OOS ann SR | n_OOS | DSR N=15 | N=21 | N=835 | N=119,879 | PSR (N=1, no deflation) | N* for DSR≥0.95 |
+|---|---|---|---|---|---|---|---|---|
+| core-8 | 1.7201 | 298 | 0.926398 | 0.923732 | **0.898165** | 0.868325 | 0.952524 | **none** |
+| NEAR iter94 | 1.3688 | 250 | 0.809259 | 0.802723 | **0.742206** | 0.676356 | 0.875593 | **none** |
+| APT iter93 | 0.7247 | 300 | 0.625646 | 0.614374 | **0.516040** | 0.420897 | 0.747463 | **none** |
+
+N = 15 (round-55 family), 21 (full single/double-leg grid), 835 (rows enumerated in `docs/trial_registry.jsonl`), 119,879 (sum of `trials_total` in `data/edge_rounds/results.jsonl`, 34 families / 305 rounds). Secondary, descriptive: re-estimating var_trial from the accumulated registry (289 numeric per-round best Sharpe values, var 0.2116 annualised → 5.80e-4 daily) collapses DSR at N=835 to 0.5945 / 0.4648 / 0.2455.
+
+**N\* inversion (largest N with DSR ≥ 0.95):** none on any universe. Core-8 never reaches 0.95 at any N ≥ 2 — its ceiling is the undeflated PSR 0.9525 at N=1, so criterion 5 fails on core-8 **before any deflation at all**; the NEAR and APT universes fail even undeflated (0.8756 / 0.7475).
+
+**CSCV PBO (S=16 contiguous blocks, all C(16,8)=12,870 splits, 15-config family, full sample per universe):**
+
+| universe | bars used | PBO | mean relative rank λ | IS-best freq (top) | median OOS SR of IS-best | share splits IS-best OOS < 0 |
+|---|---|---|---|---|---|---|
+| core-8 | 992 | **0.7555** | 0.3285 | (40,)×3840, (50,)×2845, (20,)×2700 | +0.036 | 0.3553 |
+| NEAR iter94 | 816 | **0.8870** | 0.2625 | (50,)×3270, (30,)×2655, (20,)×2329 | +0.062 | 0.2110 |
+| APT iter93 | 992 | **0.5428** | 0.4300 | (30,)×3622, (40,)×3538, (30,40)×1366, (20,)×743 | +0.040 | 0.2824 |
+
+**Verdict (pre-registered):** R1 **fails** (criterion 5 does not hold at the honest N=835 on any universe), R2 **fails** on all three universes (PBO > 0.5 everywhere) → label **SELECTION_OVERFIT_FLAGGED**, overall **NOT_PROVEN**. No promotion, no unfreeze; iter22 DSR/PBO rejection stands; paper only, zero capital, no trade recommendation.
+
+**What is actually new here.** (1) Criterion 5 was never close, and round 55's 0.926 was the *most favourable* possible reading: it is the N=15 value with the family's own tiny var_trial, and the honest accumulated trial count (835 enumerated / 119,879 reported) drops it only marginally because the binding constraint is not N — it is the undeflated PSR itself (0.9525 on core-8, 0.8756 NEAR, 0.7475 APT). (2) The family's *selection* is measurably overfit in-sample: the IS-best config ranks in the worse half OOS in 75.6% / 88.7% / 54.3% of splits, and (20,) — round 55's "best-DSR" pick, which won its family by 0.0016 — is the most frequent IS-best in only one universe and never the OOS-best. (3) The high-frequency IS-best configs are the slow single legs (40,)/(50,)/(30,), i.e. the 15-config family's apparent in-sample winner is unstable across blocks, which is exactly the failure mode PBO is designed to expose.
+
+**Caveats carried.** PBO over 15 highly-correlated variants of one rule is a *selection* diagnostic, not a test of the rule's economics — it says the family ranking does not generalise, not that the frozen (20,) book is worthless out of sample (its OOS SR is still 1.7201 / 1.3688 / 0.7247 vs negative bases). CSCV is computed on the full sample by design (that is what PBO measures), so it is not an OOS number. Registry var_trial mixes families and data lengths and is reported as descriptive only. Survivorship remains unresolved; no forward days exist yet (last complete bar 2026-12-23 UTC).
+
+**Next:** forward time is now the only remaining source of new information on the frozen config — a shadow forward clock entered at the 2026-12-24 close with a written kill rule; on the selection side, the only open question is whether a *lower-N* selection story exists (pick the rule family before looking at returns, e.g. a single pre-specified leg), which is a new hypothesis and would need its own pre-registration and would consume trials.
