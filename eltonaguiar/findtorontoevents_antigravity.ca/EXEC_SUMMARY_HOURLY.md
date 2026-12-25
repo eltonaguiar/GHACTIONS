@@ -1,65 +1,83 @@
-# Executive summary - full workflow coverage (2026-12-25T05:21Z) - newest run per workflow: what is red NOW
+# Executive summary - full workflow coverage (2026-12-25T06:21Z) - newest run per workflow: what is red NOW
 
 Source: eltonaguiar/findtorontoevents_antigravity.ca, every API workflow entry: 461 (411 active, 50 disabled). Reviewable: 457 (4 GitHub system workflows excluded). Sweep: every latest-main run, counts sampled.
 
 ## PRIORITY: scheduled runs on main, then gh-pages
 
-- active workflows whose latest main run was SCHEDULED: 327; of those not green: 14
-- scheduled `ab_analysis.yml` PENDING run 51731078681 IN_PROGRESS
-- scheduled `alpha-engine-live.yml` PENDING run 51724608358 IN_PROGRESS
-- scheduled `copy-trader-intelligence.yml` PENDING run 51728089618 IN_PROGRESS
+- active workflows whose latest main run was SCHEDULED: 326; of those not green: 24
+- scheduled `alpha-engine-fast.yml` PENDING run 51738621501 IN_PROGRESS
+- scheduled `cross-db-audit.yml` PENDING run 51738714539 IN_PROGRESS
+- scheduled `data-pipeline-test.yml` PENDING run 51738719260 IN_PROGRESS
 - scheduled `db-backup-email.yml` PENDING run 51725671208 IN_PROGRESS
-- scheduled `gainer-predictor.yml` PENDING run 51729960053 IN_PROGRESS
+- scheduled `deploy-battleground-ftp.yml` RED run 51737563417 FAILURE
+- scheduled `deploy-riseoftheclaw.yml` PENDING run 51738600164 IN_PROGRESS
+- scheduled `gainer-predictor.yml` PENDING run 51738490554 IN_PROGRESS
+- scheduled `genome-daily-pipeline.yml` PENDING run 51738578196 IN_PROGRESS
 - scheduled `gha-quality-framework.yml` RED run 51694786220 FAILURE
-- scheduled `qa-market-validation.yml` PENDING run 51729655654 IN_PROGRESS
+- scheduled `hub-sync.yml` PENDING run 51738685082 IN_PROGRESS
+- scheduled `kimi-goldmine-collector.yml` PENDING run 51738773890 QUEUED
+- scheduled `live_spike_trading.yml` PENDING run 51738750928 IN_PROGRESS
+- scheduled `meta-strategy.yml` PENDING run 51735667291 IN_PROGRESS
+- scheduled `now-scanner.yml` PENDING run 51738608547 IN_PROGRESS
+- scheduled `polymarket-signals.yml` PENDING run 51738162875 IN_PROGRESS
+- scheduled `qa-market-validation.yml` PENDING run 51737952413 IN_PROGRESS
+- scheduled `quick-guess-ml.yml` PENDING run 51738590399 IN_PROGRESS
+- scheduled `regime-terminal.yml` PENDING run 51738698993 IN_PROGRESS
 - scheduled `sec-edgar-fetch.yml` RED run 51592214982 FAILURE
-- scheduled `signal-integrator.yml` PENDING run 51731258995 QUEUED
-- scheduled `sports-clv-closing-capture.yml` RED run 51730124112 FAILURE
+- scheduled `skyrocket-detector.yml` PENDING run 51738623175 IN_PROGRESS
+- scheduled `sports-clv-closing-capture.yml` RED run 51738606736 FAILURE
 - scheduled `statistical_validation.yml` RED run 51695814779 FAILURE
 - scheduled `taste-profile-scan.yml` CANCELLED run 50577102292 CANCELLED
-- scheduled `test-portfolios.yml` PENDING run 51731159835 IN_PROGRESS
-- scheduled `torontoevent-rapid-validation.yml` RED run 51728483937 FAILURE
+- scheduled `torontoevent-spike-scanner.yml` PENDING run 51737355668 IN_PROGRESS
 - gh-pages: 1 workflows have runs there; not green: 
 
 ## Coverage
 
 | verdict | workflows |
 |---|---|
-| GREEN | 410 |
-| RED | 11 |
-| PENDING | 8 |
+| GREEN | 403 |
+| RED | 8 |
+| PENDING | 18 |
 | SKIPPED | 1 |
 | CANCELLED | 4 |
-| NO MAIN RUN | 20 |
-| NEVER RAN | 3 |
+| NO MAIN RUN | 21 |
+| NEVER RAN | 2 |
 
-End-to-end reviewed: **432 of 457** (green, or non-green with an established cause). Still needing a log read: **25**.
+End-to-end reviewed: **425 of 457** (green, or non-green with an established cause). Still needing a log read: **32**.
 
 ## Changes since the previous check
 
-- new RED: 2 - sports-clv-closing-capture.yml, torontoevent-rapid-validation.yml
-- turned GREEN: 7 - alpha-engine-fast.yml, analyst-tracker.yml, audit-dashboard.yml, claude-gainer-tracker.yml, gha-queue-audit.yml, hindsight-learner.yml, live_spike_trading.yml
-- newly pending: 7
+- new RED: 1 - deploy-battleground-ftp.yml
+- turned GREEN: 9 - ab_analysis.yml, alpha-engine-live.yml, copy-trader-intelligence.yml, deploy-fc-api-hotfix.yml, ops-ftp-get.yml, signal-integrator.yml, test-portfolios.yml, torontoevent-deploy-live-monitor.yml
+- newly pending: 15
 
-## Active scheduled workflows needing attention: 13 (sports excluded)
+## Active scheduled workflows needing attention: 21 (sports excluded)
 
 | verdict | workflow | class | owner |
 |---|---|---|---|
+| RED | `deploy-battleground-ftp.yml` | NEEDS_LOG | - |
 | RED | `gha-quality-framework.yml` | FIXED_MERGED | 43384 |
 | RED | `sec-edgar-fetch.yml` | NEEDS_LOG | - |
 | RED | `statistical_validation.yml` | REAL_DATA_GUARD | elton-decision |
-| RED | `torontoevent-rapid-validation.yml` | WS_CLASS | 43384 |
-| PENDING | `ab_analysis.yml` | NEEDS_LOG | - |
-| PENDING | `alpha-engine-live.yml` | NEEDS_LOG | - |
-| PENDING | `copy-trader-intelligence.yml` | NEEDS_LOG | - |
+| PENDING | `alpha-engine-fast.yml` | NEEDS_LOG | - |
+| PENDING | `cross-db-audit.yml` | NEEDS_LOG | - |
+| PENDING | `data-pipeline-test.yml` | NEEDS_LOG | - |
 | PENDING | `db-backup-email.yml` | NEEDS_SECRET | user (secret only they can supply) |
+| PENDING | `deploy-riseoftheclaw.yml` | NEEDS_LOG | - |
 | PENDING | `gainer-predictor.yml` | NEEDS_LOG | - |
+| PENDING | `genome-daily-pipeline.yml` | NEEDS_LOG | - |
+| PENDING | `hub-sync.yml` | NEEDS_LOG | - |
+| PENDING | `kimi-goldmine-collector.yml` | NEEDS_LOG | - |
+| PENDING | `meta-strategy.yml` | NEEDS_LOG | - |
+| PENDING | `now-scanner.yml` | NEEDS_LOG | - |
+| PENDING | `polymarket-signals.yml` | NEEDS_LOG | - |
 | PENDING | `qa-market-validation.yml` | NEEDS_LOG | - |
-| PENDING | `signal-integrator.yml` | NEEDS_LOG | - |
-| PENDING | `test-portfolios.yml` | NEEDS_LOG | - |
+| PENDING | `quick-guess-ml.yml` | NEEDS_LOG | - |
+| PENDING | `regime-terminal.yml` | NEEDS_LOG | - |
+| PENDING | `skyrocket-detector.yml` | NEEDS_LOG | - |
 | CANCELLED | `taste-profile-scan.yml` | NEEDS_LOG | - |
 
-Parked (sports bet workflows, lowest priority): 1 - `sports-clv-closing-capture.yml`
+Parked (sports bet workflows, lowest priority): 3 - `live_spike_trading.yml`, `sports-clv-closing-capture.yml`, `torontoevent-spike-scanner.yml`
 
 ## Fix queue (PR opened, waiting on next run after merge)
 
@@ -73,33 +91,33 @@ Parked (sports bet workflows, lowest priority): 1 - `sports-clv-closing-capture.
 
 - `_dynamic-runner-template.yml` owner=unassigned latest=FAILURE run=48568263125
 - `_schedule-fields.yml` owner=unassigned latest= run=None
-- `ab_analysis.yml` owner=unassigned latest=IN_PROGRESS run=51731078681
 - `ai-tournament-pipeline.yml` owner=unassigned latest=SKIPPED run=48101686557
-- `alpha-engine-live.yml` owner=unassigned latest=IN_PROGRESS run=51724608358
-- `copy-trader-intelligence.yml` owner=unassigned latest=IN_PROGRESS run=51728089618
-- `deploy-fc-api-hotfix.yml` owner=unassigned latest=FAILURE run=51720931836
+- `alpha-engine-fast.yml` owner=unassigned latest=IN_PROGRESS run=51738621501
+- `cross-db-audit.yml` owner=unassigned latest=IN_PROGRESS run=51738714539
+- `data-pipeline-test.yml` owner=unassigned latest=IN_PROGRESS run=51738719260
+- `deploy-battleground-ftp.yml` owner=unassigned latest=FAILURE run=51737563417
+- `deploy-riseoftheclaw.yml` owner=unassigned latest=IN_PROGRESS run=51738600164
 - `discord-bot.yml` owner=unassigned latest=CANCELLED run=48197059481
 - `docroot-retire.yml` owner=unassigned latest= run=None
-- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=51729960053
-- `ops-ftp-get.yml` owner=unassigned latest=FAILURE run=51719850362
-- `qa-market-validation.yml` owner=unassigned latest=IN_PROGRESS run=51729655654
+- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=51738490554
+- `genome-daily-pipeline.yml` owner=unassigned latest=IN_PROGRESS run=51738578196
+- `hub-sync.yml` owner=unassigned latest=IN_PROGRESS run=51738685082
+- `kimi-goldmine-collector.yml` owner=unassigned latest=QUEUED run=51738773890
+- `live_spike_trading.yml` owner=unassigned latest=IN_PROGRESS run=51738750928
+- `meta-strategy.yml` owner=unassigned latest=IN_PROGRESS run=51735667291
+- `now-scanner.yml` owner=unassigned latest=IN_PROGRESS run=51738608547
+- `polymarket-signals.yml` owner=unassigned latest=IN_PROGRESS run=51738162875
+- `qa-market-validation.yml` owner=unassigned latest=IN_PROGRESS run=51737952413
 - `queue-reaper-selftest.yml` owner=unassigned latest=CANCELLED run=47993546618
+- `quick-guess-ml.yml` owner=unassigned latest=IN_PROGRESS run=51738590399
 - `real_2hour_challenge.yml` owner=unassigned latest=CANCELLED run=48223425766
+- `regime-terminal.yml` owner=unassigned latest=IN_PROGRESS run=51738698993
 - `sec-edgar-fetch.yml` owner=unassigned latest=FAILURE run=51592214982
-- `signal-integrator.yml` owner=unassigned latest=QUEUED run=51731258995
-- `taste-profile-scan.yml` owner=unassigned latest=CANCELLED run=50577102292
-- `test-portfolios.yml` owner=unassigned latest=IN_PROGRESS run=51731159835
-- `torontoevent-deploy-live-monitor.yml` owner=unassigned latest=FAILURE run=51720931777
-- `zz-h148-probe-tmp.yml` owner=unassigned latest= run=None
-- `zz-h148-probe2-tmp.yml` owner=unassigned latest= run=None
-- `zz_tmp_home113_fix_htaccess.yml` owner=unassigned latest= run=None
-- `zz_tmp_home113_ftp_list.yml` owner=unassigned latest= run=None
-- `zz_tmp_home113_http_probe.yml` owner=unassigned latest= run=None
-- `zz_tmp_home113_verify.yml` owner=unassigned latest= run=None
+- `skyrocket-detector.yml` owner=unassigned latest=IN_PROGRESS run=51738623175
 
 ## Workflow class with an unresolved mechanism (needs runner access)
 
-- 2 workflows: incomplete tree on a reused gx10 workspace; cause not established. Members: db-sync-to-mirror.yml, torontoevent-rapid-validation.yml
+- 1 workflows: incomplete tree on a reused gx10 workspace; cause not established. Members: db-sync-to-mirror.yml
 
 ## Post-fix failures (newest run after the last fix, RED):
 
@@ -108,20 +126,24 @@ Parked (sports bet workflows, lowest priority): 1 - `sports-clv-closing-capture.
 - 2026-12-24T21:54:45Z `db-sync-to-mirror.yml` run 51673757121
 - 2026-12-25T00:33:43Z `gha-quality-framework.yml` run 51694786220
 - 2026-12-25T00:41:38Z `statistical_validation.yml` run 51695814779
-- 2026-12-25T03:50:09Z `ops-ftp-get.yml` run 51719850362
-- 2026-12-25T03:59:22Z `deploy-fc-api-hotfix.yml` run 51720931836
-- 2026-12-25T03:59:22Z `torontoevent-deploy-live-monitor.yml` run 51720931777
-- 2026-12-25T05:00:18Z `torontoevent-rapid-validation.yml` run 51728483937
-- 2026-12-25T05:13:08Z `sports-clv-closing-capture.yml` run 51730124112
+- 2026-12-25T06:12:08Z `deploy-battleground-ftp.yml` run 51737563417
+- 2026-12-25T06:20:11Z `sports-clv-closing-capture.yml` run 51738606736
 
 ## All failures in the window (every failed run since the previous summary, even if a later success replaced it):
 
-- `ci-tests.yml` run 51725218847 2026-12-25T04:33:25Z branch=eltonaguiar/h148-ensure-tables-collation - class NEEDS_LOG
-- `sports-clv-closing-capture.yml` run 51725895737 2026-12-25T04:38:55Z branch=main - class RECURRING_BY_DESIGN
-- `sports-clv-closing-capture.yml` run 51727100087 2026-12-25T04:48:41Z branch=main - class RECURRING_BY_DESIGN
-- `sports-clv-closing-capture.yml` run 51728201446 2026-12-25T04:57:53Z branch=main - class RECURRING_BY_DESIGN
-- `torontoevent-rapid-validation.yml` run 51728483937 2026-12-25T05:00:18Z branch=main - class WS_CLASS
-- `sports-clv-closing-capture.yml` run 51730124112 2026-12-25T05:13:08Z branch=main - class RECURRING_BY_DESIGN
+- `sports-clv-closing-capture.yml` run 51731928011 2026-12-25T05:27:21Z branch=main - class RECURRING_BY_DESIGN
+- `sports-clv-closing-capture.yml` run 51733223066 2026-12-25T05:37:35Z branch=main - class RECURRING_BY_DESIGN
+- `sports-clv-closing-capture.yml` run 51734362808 2026-12-25T05:46:46Z branch=main - class RECURRING_BY_DESIGN
+- `ops-ftp-get.yml` run 51734650907 2026-12-25T05:49:09Z branch=main - class NEEDS_LOG
+- `sports-clv-closing-capture.yml` run 51735532152 2026-12-25T05:56:17Z branch=main - class RECURRING_BY_DESIGN
+- `deploy-battleground-ftp.yml` run 51737563417 2026-12-25T06:12:08Z branch=main - class NEEDS_LOG
+- `ops-htaccess-audit.yml` run 51737820388 2026-12-25T06:14:09Z branch=fix/lftp-ops-workflows-hosted - class NEEDS_LOG
+- `deploy-fte-index.yml` run 51737821959 2026-12-25T06:14:10Z branch=fix/lftp-ops-workflows-hosted - class NEEDS_LOG
+- `docroot-retire.yml` run 51737824075 2026-12-25T06:14:11Z branch=fix/lftp-ops-workflows-hosted - class NEEDS_LOG
+- `workflow-lint.yml` run 51737826616 2026-12-25T06:14:12Z branch=fix/lftp-ops-workflows-hosted - class NEEDS_LOG
+- `workflow-lint.yml` run 51737860384 2026-12-25T06:14:28Z branch=fix/lftp-ops-workflows-hosted - class NEEDS_LOG
+- `workflow-lint.yml` run 51738039223 2026-12-25T06:15:48Z branch=fix/clv-freshness-no-event-grace - class NEEDS_LOG
+- `workflow-lint.yml` run 51738096313 2026-12-25T06:16:14Z branch=fix/clv-freshness-no-event-grace - class NEEDS_LOG
 
 ## Merged fixes - is the change still in the file on main? (blob sha, no REST cost):
 
