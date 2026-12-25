@@ -1,7 +1,7 @@
 # Tick T351 - badge batch 51 (8 scheduled rows adjudicated)
 
 - Repo: eltonaguiar/findtorontoevents_antigravity.ca
-- Time: 2026-12-25 09:35 EST (14:35Z)
+- Time: 2026-12-25 09:23 EST (14:23Z)
 - Queue at start: 1 open PR (#2762); issues #2757, #2741, #2576.
 - Method: the REST quota for the account was exhausted when the tick started (every call `403 API rate limit exceeded`, reset 09:20 EST), so the batch waited for the reset and then ran. Run ids are resolved from each workflow's OWN runs endpoint (`repos/<repo>/actions/workflows/<file>/runs?per_page=5`), then job logs pulled from `/actions/jobs/<id>/logs` with `gh api --allow-escape-sequences`. Quoted lines are runtime output outside `##[group]Run ... ##[endgroup]` blocks (source echoed into the log is excluded). A green badge alone was never accepted. Rows walked alphabetically, continuing after beta-portfolio-refresh from batch 50.
 
