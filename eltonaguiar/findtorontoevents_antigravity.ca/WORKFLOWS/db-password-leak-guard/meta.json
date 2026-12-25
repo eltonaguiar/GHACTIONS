@@ -18,7 +18,7 @@
   "branch": "perf/gha-longrun-pip-cache-v2"
  },
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "runs green; real side effect verified (blocks new hardcoded DB passwords via DB_PASSWORDS_JSON secret). run 48220419955 success, scan of PR #1726 found no new DB password literals.",
+ "verdict_note": "Run 51821544469 (pull_request, success, 2026-12-25 17:24:56Z). The workflow only triggers on pull_request, so there is no main run; this PR run scanned a real diff range ('Scanning additions between 051e5af0... and 46033224...') and printed 'OK - no new hardcoded DB password literals.' Caveat: DB_PASSWORDS_JSON was unavailable, so it ran the weak-suffix fallback pattern rather than the exact-literal scan. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md.",
  "evidence": {
   "log": {
    "run_id": 48169718837,
@@ -39,7 +39,7 @@
   }
  },
  "claimed_by": null,
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-25",
  "cost": {
   "window": "2026-12 export (windows A+B)",
   "minutes": 598.0,
@@ -76,5 +76,8 @@
   "runs_per_day": 0,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ },
+ "reviewed_by": "hermes-deepseek-flash",
+ "last_reviewed_utc": "2026-12-25T19:25:00Z",
+ "last_verified_run_id": 51821544469
 }

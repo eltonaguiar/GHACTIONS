@@ -39,8 +39,8 @@
     "conclusion": "success",
     "id": 50989456194
   },
-  "last_reviewed_utc": "2026-12-22T07:15:00Z",
-  "last_verified_run_id": 50989456194,
+  "last_reviewed_utc": "2026-12-25T19:25:00Z",
+  "last_verified_run_id": 51827682967,
   "metrics_measured": {
     "avg_minutes": 4.31,
     "failure_rate": 0.0,
@@ -79,7 +79,7 @@
     "source": "usage-export"
   },
   "priority_quadrant": "Q4",
-  "reviewed_at": "2026-12-22",
+  "reviewed_at": "2026-12-25",
   "reviewed_by": "hermes-deepseek-flash",
   "runtime_verified": true,
   "schema": "gha-workflow/v1",
@@ -90,7 +90,7 @@
     "workflow_dispatch"
   ],
   "verdict": "GREEN_VERIFIED",
-  "verdict_note": "Post-fix re-review 2026-12-22. Run 50989456194 (schedule, created 2026-12-22T06:21:31Z, completed 2026-12-22T06:26:32Z, conclusion success, head 7c7dc0a1aa). Log: '=== DATA SOURCE HEALTH ===', 'OK BTC/USDT: 300 rows', 'OK ETH/USDT: 300 rows', 'OK EUR/USD: 41 rows', 'Pushed successfully on attempt 4'. Health report committed ff79b45e2dd7 (data_source_health.json tested_at 2026-12-22T06:22:47, BTC/USDT and ETH/USDT success rows 300 latest 2026-12-22 06:00:00, EUR/USD success rows 41). The prior SILENT_FAILURE (run 49186843286, 2026-12-14: green while BTC/USDT and ETH/USDT were 0 rows because tools/data_pipeline_healthcheck.py exited on any()) was fixed by PR #2520 (merged 2026-12-22T01:53:53Z, merge commit 8d356fec5c7e30df5b21d85b359f81e97bbe5961): the healthcheck now exits 1 if ANY expected source fails, and data_fetcher_enhanced.validate_data_freshness is interval-aware (interval + 15 min = 75 min for 1h candles). Pre-merge run 50935588453 (00:30:11Z) was still green with FAIL BTC/USDT: 0 rows / FAIL ETH/USDT: 0 rows / OK EUR/USD: 41 rows; the post-merge run shows 300 rows for both crypto pairs via OKX (binance remains HTTP 451 geo-blocked on the runner). Evidence: reviews/REVIEW-EVIDENCE-2026-12-22-postfix.md and latest/REVIEW.md.",
+  "verdict_note": "Run 51827682967 (schedule, success, 2026-12-25 18:15:32Z). Healthcheck printed 'OK BTC/USDT: 300 rows', 'OK ETH/USDT: 300 rows', 'OK EUR/USD: 43 rows' (Binance geo-blocked, okx fallback served the crypto rows) and the report commit pushed successfully on attempt 2 after a fetch-first rejection on attempt 1 (2c9b3ae9d..d445019b6 HEAD -> main). Review: reviews/2026-12-25-tick-T360-badge-batch-56.md.",
   "workflow_state": "active",
   "output_chain": {
     "writes": "data_source_health.json",

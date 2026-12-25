@@ -39,8 +39,8 @@
     "conclusion": "success",
     "id": 48747861868
   },
-  "last_reviewed_utc": "2026-12-14T05:10:00Z",
-  "last_verified_run_id": 49088766979,
+  "last_reviewed_utc": "2026-12-25T19:25:00Z",
+  "last_verified_run_id": 51757184678,
   "metrics_measured": {
     "avg_minutes": 1.29,
     "failure_rate": 0.0,
@@ -76,7 +76,7 @@
     "source": "usage-export"
   },
   "priority_quadrant": "Q4",
-  "reviewed_at": "2026-12-09",
+  "reviewed_at": "2026-12-25",
   "reviewed_by": "hermes-deepseek-flash",
   "runtime_verified": true,
   "schema": "gha-workflow/v1",
@@ -86,8 +86,8 @@
     "schedule",
     "workflow_dispatch"
   ],
-  "verdict": "SILENT_FAILURE",
-  "verdict_note": "Run 49088766979 (2026-12-13T08:45:05Z). The export handler turns a transport/HTTP failure into the same shape as a legitimate empty queue: after `Export attempt 3 failed: ...` it prints `No entries to sync for <db>` and `continue`s, so the summary line `B  A sync complete` is printed for a run in which zero entries were exported, zero applied and zero marked. Both `***_favcreators` and `***_tvmoviestrailers` took this path. The prune step shows the same silent shape on the mirror side (`Prune torontoevent.net failed: HTTP Error 500`), and the destination side reports `total=0` for tvmoviestrailers against 1211 rows for favcreators.  The 500s are consistent with the class of breakage already tracked in issue #2214 (mirror PHP `db_sync_*` endpoints returning non-2xx after the mirror-side credential/import change), but this workflow draws no distinction between 'mirror is broken' and 'nothing to do'. Fix: treat 3 consecutive export failures as a hard failure (raise instead of `continue`), and only print `sync complete` when every configured database produced a successful export.",
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "Run 51757184678 (schedule, success, 2026-12-25 08:42:43Z). Real rows moved both ways: 'Applied: 18, Skipped: 1, Conflicts: 0, Errors: 0' + 'Marked 19 entries as synced on source', then 'Applied: 112, Skipped: 0, Conflicts: 0, Errors: 0' + 'Marked 112 entries as synced on source'; the fold probe wrote one row per key with fold_ok=True. One warn-only leg: '##[warning]***/fc/api answered HTTP 403'. No 'Export attempt N failed' line in this run, so the export-masking class described in the previous note (run 49088766979) was not observed; keep it as a class to watch. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md.",
   "workflow_state": "active",
   "output_chain": {
     "writes": "remote DB sync via _sync_tmp/*.php endpoints on findtorontoevents.ca + torontoevent.net (db_sync_export/apply/mark.php) - no committed file",

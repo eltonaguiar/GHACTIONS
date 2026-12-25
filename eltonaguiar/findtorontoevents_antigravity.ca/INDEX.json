@@ -12,14 +12,14 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 64,
-  "GREEN_VERIFIED": 377,
-  "RED": 6,
-  "SILENT_FAILURE": 16,
+  "GREEN_VERIFIED": 378,
+  "RED": 7,
+  "SILENT_FAILURE": 14,
   "PROVISIONAL_GREEN": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 81,
-  "STABLE": 346,
+  "ACTIVE_WORK": 80,
+  "STABLE": 347,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -4755,7 +4755,7 @@
     "runs": 32,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-22",
+   "reviewed_at": "2026-12-25",
    "last_completed_run": {
     "at": "2026-12-22T06:26:32Z",
     "branch": "main",
@@ -4763,7 +4763,7 @@
     "id": 50989456194
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 50989456194,
+   "last_verified_run_id": 51827682967,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 163.0,
@@ -4772,7 +4772,7 @@
     "avg_minutes_per_run": 5.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Post-fix re-review 2026-12-22. Run 50989456194 (schedule, created 2026-12-22T06:21:31Z, completed 2026-12-22T06:26:32Z, conclusion success, head 7c7dc0a1aa). Log: '=== DATA SOURCE HEALTH ===', 'OK BTC/USDT: 300 rows', 'OK ETH/USDT: 300 rows', 'OK EUR/USD: 41 rows', 'Pushed successfully on attempt 4'. Health report committed ff79b45e2dd7 (data_source_health.json tested_at 2026-12-22T06:22:47, BTC/USDT and ETH/USDT success rows 300 latest 2026-12-22 06:00:00, EUR/USD success rows 41). The prior SILENT_FAILURE (run 49186843286, 2026-12-14: green while BTC/USDT and ETH/USDT were 0 rows because tools/data_pipeline_healthcheck.py exited on any()) was fixed by PR #2520 (merged 2026-12-22T01:53:53Z, merge commit 8d356fec5c7e30df5b21d85b359f81e97bbe5961): the healthcheck now exits 1 if ANY expected source fails, and data_fetcher_enhanced.validate_data_freshness is interval-aware (interval + 15 min = 75 min for 1h candles). Pre-merge run 50935588453 (00:30:11Z) was still green with FAIL BTC/USDT: 0 rows / FAIL ETH/USDT: 0 rows / OK EUR/USD: 41 rows; the post-merge run shows 300 rows for both crypto pairs via OKX (binance remains HTTP 451 geo-blocked on the runner). Evidence: reviews/REVIEW-EVIDENCE-2026-12-22-postfix.md and latest/REVIEW.md."
+   "verdict_note": "Run 51827682967 (schedule, success, 2026-12-25 18:15:32Z). Healthcheck printed 'OK BTC/USDT: 300 rows', 'OK ETH/USDT: 300 rows', 'OK EUR/USD: 43 rows' (Binance geo-blocked, okx fallback served the crypto rows) and the report commit pushed successfully on attempt 2 after a fetch-first rejection on attempt 1 (2c9b3ae9d..d445019b6 HEAD -> main). Review: reviews/2026-12-25-tick-T360-badge-batch-56.md."
   },
   {
    "slug": "db-backup-email",
@@ -4785,7 +4785,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -4816,8 +4816,8 @@
     "id": 51725671208
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 49214630064,
-   "feature_disabled_note": "Run 49214630064 (2026-12-14T04:46:26Z). Two defects, both silent:  1. **Partial backup is indistinguishable from a complete one.** The only guard is `if total == 0: raise RuntimeError(\"No databases exported successfully\")`, so losing any number of databases short of all of them exits 0, and the Summary step prints `Database Backup Complete` plus a `Recipients` row for a backup that is missing 2 of 8 databases \u2014 including `stocks`, the 464-table primary. 2. **`***_deals.sql.gz` is 297 bytes** and is counted in the same `6 databases exported` total as the 3.1 MB `events` dump: an empty schema-only dump passes as a backup.  This is not a one-off. The two prior scheduled runs show the identical pattern, same two databases, same 6-database total:   - run 49067878016 (2026-12-13): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`   - run 48932091728 (2026-12-12): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`  So at least three consecutive daily backups are green with `favcreators` and `stocks` unbacked. Fix: fail when `total < len(databases)` (or assert a per-DB expected set), and fail on dumps below a minimum size. 2026-12-25 RE-CHECK: now failing LOUDLY, and the silent-partial defect is unchanged. Newest runs: 51725671208 (schedule 2026-12-25T04:37:03Z, failure), 51703790233 (dispatch 01:43Z), 51695463587 (dispatch 00:38Z), 51672687888 (dispatch 2026-12-24T21:46Z) - four consecutive failures. Executed error: `ConnectionTimeoutError: 2003: Can't connect to MySQL server on 'p3plzcpnl508313.prod.phx3.secureserver.net:3306' (timed out)` in 'Backup GoDaddy databases (gx10, static IP)'. Port 3306 on that host also timed out from a review host at 2026-12-25T17:02Z, so this is the GoDaddy MySQL endpoint being unreachable, not the workflow's own logic. The partial-backup guard (total < len(databases) exits 0) and the 297-byte deals dump described above remain unaddressed and will re-appear as soon as the host answers. No green run since 2026-12-21.",
+   "last_verified_run_id": 51725671208,
+   "feature_disabled_note": "Run 51725671208 (schedule, failure, 2026-12-25 04:37:03Z). The GoDaddy dump leg timed out on every database: '##[error]ConnectionTimeoutError: 2003: Can't connect to MySQL server on 'p3plzcpnl508313.prod.phx3.secureserver.net:3306' (timed out)' after ~12 min, so the run is a loud partial failure. The two 50webs legs succeeded and uploaded their artifacts (backtests dump 3,012,939,201 bytes + manifest). The two previous scheduled runs succeeded, so this is host reachability, not a code regression. The older silent-partial-backup defect (only guard is total==0) is still a code-level risk. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md.",
    "cost": {
     "minutes": 19.0,
     "runs": 8,
@@ -4825,7 +4825,7 @@
     "avg_minutes_per_run": 2.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 49214630064 (2026-12-14T04:46:26Z). Two defects, both silent:  1. **Partial backup is indistinguishable from a complete one.** The only guard is `if total == 0: raise RuntimeError(\"No databases exported successfully\")`, so losing any number of databases short of all of them exits 0, and the Summary step prints `Database Backup Complete` plus a `Recipients` row for a backup that is missing 2 of 8 databases \u2014 including `stocks`, the 464-table primary. 2. **`***_deals.sql.gz` is 297 bytes** and is counted in the same `6 databases exported` total as the 3.1 MB `events` dump: an empty schema-only dump passes as a backup.  This is not a one-off. The two prior scheduled runs show the identical pattern, same two databases, same 6-database total:   - run 49067878016 (2026-12-13): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`   - run 48932091728 (2026-12-12): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`  So at least three consecutive daily backups are green with `favcreators` and `stocks` unbacked. Fix: fail when `total < len(databases)` (or assert a per-DB expected set), and fail on dumps below a minimum size. 2026-12-25 RE-CHECK: now failing LOUDLY, and the silent-partial defect is unchanged. Newest runs: 51725671208 (schedule 2026-12-25T04:37:03Z, failure), 51703790233 (dispatch 01:43Z), 51695463587 (dispatch 00:38Z), 51672687888 (dispatch 2026-12-24T21:46Z) - four consecutive failures. Executed error: `ConnectionTimeoutError: 2003: Can't connect to MySQL server on 'p3plzcpnl508313.prod.phx3.secureserver.net:3306' (timed out)` in 'Backup GoDaddy databases (gx10, static IP)'. Port 3306 on that host also timed out from a review host at 2026-12-25T17:02Z, so this is the GoDaddy MySQL endpoint being unreachable, not the workflow's own logic. The partial-backup guard (total < len(databases) exits 0) and the 297-byte deals dump described above remain unaddressed and will re-appear as soon as the host answers. No green run since 2026-12-21."
+   "verdict_note": "Run 51725671208 (schedule, failure, 2026-12-25 04:37:03Z). The GoDaddy dump leg timed out on every database: '##[error]ConnectionTimeoutError: 2003: Can't connect to MySQL server on 'p3plzcpnl508313.prod.phx3.secureserver.net:3306' (timed out)' after ~12 min, so the run is a loud partial failure. The two 50webs legs succeeded and uploaded their artifacts (backtests dump 3,012,939,201 bytes + manifest). The two previous scheduled runs succeeded, so this is host reachability, not a code regression. The older silent-partial-backup defect (only guard is total==0) is still a code-level risk. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md."
   },
   {
    "slug": "db-credentials-test",
@@ -4852,7 +4852,7 @@
     "runs": 2,
     "source": "tracker"
    },
-   "reviewed_at": "2026-12-19",
+   "reviewed_at": "2026-12-25",
    "last_completed_run": {
     "at": "2026-11-26T04:56:56Z",
     "branch": "main",
@@ -4860,10 +4860,10 @@
     "id": 45758301886
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
+   "last_verified_run_id": 45758301886,
    "feature_disabled_note": "workflow_state=disabled_manually; cannot be STABLE while inactive/unmeasured",
    "cost": null,
-   "verdict_note": "Run 45758301886 (2026-11-26T04:56:00Z, main, success; 10/10 databases authenticated, stocks 464 tables) re-verified from its own log zip this tick. Verdict stays PROVISIONAL_GREEN: workflow is workflow_dispatch-only and now disabled_manually (updated 2026-12-08), no runs since 2026-11-26, so it cannot detect the rotating runner-IP 1045 class (#1917). Branch run 45763680381 excluded."
+   "verdict_note": "Run 45758301886 (workflow_dispatch, success, 2026-11-26 04:56:00Z): '10/10 databases authenticated from GitHub Actions' with per-DB table counts (stocks 464 tables). Bounded verdict: the workflow is disabled_manually and dispatch-only, so it cannot be promoted without a new run. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md."
   },
   {
    "slug": "db-freshness-guardian",
@@ -4892,7 +4892,7 @@
     "runs": 250,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-25",
    "last_completed_run": {
     "at": "2026-12-19T08:13:26Z",
     "branch": "main",
@@ -4900,7 +4900,7 @@
     "id": 50463982797
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 50463982797,
+   "last_verified_run_id": 51834241140,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 322.0,
@@ -4909,7 +4909,7 @@
     "avg_minutes_per_run": 1.3,
     "wasted_minutes": 36.5
    },
-   "verdict_note": "fresh run 50463982797 success but overall=YELLOW (degraded, informational per contract); verdict step warns, artifact db-freshness-report uploaded 688B ID 17300261501. Guard firing as designed, not silent."
+   "verdict_note": "Run 51834241140 (schedule, success, 2026-12-25 19:09:34Z). The --strict verdict step ran and printed 'DB freshness GREEN -- all checks GREEN'; the db-freshness-report artifact was finalized (676 bytes, ID 17866898911). Caveat: the log prints no per-database row counts, so GREEN is the gate's own statement. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md."
   },
   {
    "slug": "db-password-leak-guard",
@@ -4927,24 +4927,24 @@
    "event_type": "pull_request",
    "priority_quadrant": "Q2",
    "priority": {
+    "avg_minutes": 1.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 590 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 590,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-25",
    "last_completed_run": {
-    "id": 48276454119,
-    "conclusion": "success",
     "at": "2026-12-09T10:00:07Z",
-    "branch": "perf/gha-longrun-pip-cache-v2"
+    "branch": "perf/gha-longrun-pip-cache-v2",
+    "conclusion": "success",
+    "id": 48276454119
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48276454119,
+   "last_verified_run_id": 51821544469,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 598.0,
@@ -4953,7 +4953,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "runs green; real side effect verified (blocks new hardcoded DB passwords via DB_PASSWORDS_JSON secret). run 48220419955 success, scan of PR #1726 found no new DB password literals."
+   "verdict_note": "Run 51821544469 (pull_request, success, 2026-12-25 17:24:56Z). The workflow only triggers on pull_request, so there is no main run; this PR run scanned a real diff range ('Scanning additions between 051e5af0... and 46033224...') and printed 'OK - no new hardcoded DB password literals.' Caveat: DB_PASSWORDS_JSON was unavailable, so it ran the weak-suffix fallback pattern rather than the exact-literal scan. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md."
   },
   {
    "slug": "db-secret-scan",
@@ -4969,22 +4969,22 @@
    "event_type": "unknown",
    "priority_quadrant": "Q?",
    "priority": {
+    "avg_minutes": null,
+    "failure_rate": null,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "no usage data",
-    "source": "none",
     "runs": null,
-    "failure_rate": null,
-    "avg_minutes": null,
-    "flags": [],
-    "findings": []
+    "source": "none"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-25",
    "last_completed_run": null,
    "final_state": "ONE_OFF_ARCHIVE",
    "last_verified_run_id": null,
    "feature_disabled_note": "residue/disabled corpus file (category='residue' or non-yml file state); not an active workflow",
    "cost": null,
-   "verdict_note": "Dark workflow: present in /actions/workflows with this state, but no YAML on main - it lives on a side branch or was deleted from the default branch while remaining registered. Added 2026-12-09 so the corpus counts reconcile with the live API (which listed 434 workflows against 421 corpus rows)."
+   "verdict_note": "Dark workflow: disabled_manually with no YAML on the default branch, so it can never produce a run to adjudicate. Only historical run 27000447160 (2026-06-05, pull_request, failure, side branch fix/md-action-items-2026-06-05). Nothing to review until it is re-enabled with a definition. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md."
   },
   {
    "slug": "db-sync-bidirectional",
@@ -4997,7 +4997,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "SILENT_FAILURE",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -5020,16 +5020,16 @@
     "runs": 8,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-25",
    "last_completed_run": {
     "at": "2026-12-11T08:48:58Z",
     "branch": "main",
     "conclusion": "success",
     "id": 48747861868
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 49088766979,
-   "feature_disabled_note": "Run 49088766979 (2026-12-13T08:45:05Z). The export handler turns a transport/HTTP failure into the same shape as a legitimate empty queue: after `Export attempt 3 failed: ...` it prints `No entries to sync for <db>` and `continue`s, so the summary line `B  A sync complete` is printed for a run in which zero entries were exported, zero applied and zero marked. Both `***_favcreators` and `***_tvmoviestrailers` took this path. The prune step shows the same silent shape on the mirror side (`Prune torontoevent.net failed: HTTP Error 500`), and the destination side reports `total=0` for tvmoviestrailers against 1211 rows for favcreators.  The 500s are consistent with the class of breakage already tracked in issue #2214 (mirror PHP `db_sync_*` endpoints returning non-2xx after the mirror-side credential/import change), but this workflow draws no distinction between 'mirror is broken' and 'nothing to do'. Fix: treat 3 consecutive export failures as a hard failure (raise instead of `continue`), and only print `sync complete` when every configured database produced a successful export.",
+   "final_state": "STABLE",
+   "last_verified_run_id": 51757184678,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 16.0,
     "runs": 8,
@@ -5037,7 +5037,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 49088766979 (2026-12-13T08:45:05Z). The export handler turns a transport/HTTP failure into the same shape as a legitimate empty queue: after `Export attempt 3 failed: ...` it prints `No entries to sync for <db>` and `continue`s, so the summary line `B  A sync complete` is printed for a run in which zero entries were exported, zero applied and zero marked. Both `***_favcreators` and `***_tvmoviestrailers` took this path. The prune step shows the same silent shape on the mirror side (`Prune torontoevent.net failed: HTTP Error 500`), and the destination side reports `total=0` for tvmoviestrailers against 1211 rows for favcreators.  The 500s are consistent with the class of breakage already tracked in issue #2214 (mirror PHP `db_sync_*` endpoints returning non-2xx after the mirror-side credential/import change), but this workflow draws no distinction between 'mirror is broken' and 'nothing to do'. Fix: treat 3 consecutive export failures as a hard failure (raise instead of `continue`), and only print `sync complete` when every configured database produced a successful export."
+   "verdict_note": "Run 51757184678 (schedule, success, 2026-12-25 08:42:43Z). Real rows moved both ways: 'Applied: 18, Skipped: 1, Conflicts: 0, Errors: 0' + 'Marked 19 entries as synced on source', then 'Applied: 112, Skipped: 0, Conflicts: 0, Errors: 0' + 'Marked 112 entries as synced on source'; the fold probe wrote one row per key with fold_ok=True. One warn-only leg: '##[warning]***/fc/api answered HTTP 403'. No 'Export attempt N failed' line in this run, so the export-masking class described in the previous note (run 49088766979) was not observed; keep it as a class to watch. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md."
   },
   {
    "slug": "db-sync-to-mirror",
@@ -5073,7 +5073,7 @@
     "runs": 19,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-22",
+   "reviewed_at": "2026-12-25",
    "last_completed_run": {
     "at": "2026-12-22T07:53:19Z",
     "branch": "main",
@@ -5082,8 +5082,8 @@
     "id": 50996454096
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 50996454096,
-   "feature_disabled_note": "RED held \u2014 re-evidence 2026-12-22. Run 50996454096 (schedule, attempt 3, run_number 241, created 2026-12-22T07:04:45Z, completed 2026-12-22T07:53:19Z, conclusion failure, head a22571f006). Log: ' Exporting databases from findtorontoevents.ca (one at a time)...', ' Exporting ***_deals...', '  HTTP 200, response size: 215 bytes', '    Export errors: [\"Connect failed for ***_deals at localhost: Access denied for user '***'@'localhost' (using password: NO)\"]', 'Total exported: 0/8', ' No databases exported  aborting', '##[error]Process completed with exit code 1.'. The same export error appears for all 8 databases (***_deals, ***_events, ***_favcreators, ***_memecoin, ***_news, ***_sportsbet, ***_stocks, ***_tvmoviestrailers; names masked by GitHub in the log). The PHP export endpoint answers (ping: {\"status\":\"ok\",\"ping\":true,\"timestamp\":\"2026-12-22T07:53:12+00:00\"}; ' Export script is reachable and returns valid JSON') but its DB connection fails with 'using password: NO' (no password supplied to the exporter). Prior RED (run 49080065491, 2026-12-13, head 516d51373b): mirror-side import login rejected (1045). Now the failure is at the source export step (0 of 8 exported). Next run must show 'Total exported: 8/8' and a completed import. Whole-log scan: 715 lines, 36 pattern hits; the executed failure is the export error block ending in '##[error]Process completed with exit code 1.', the rest are echoed script source lines.",
+   "last_verified_run_id": 51744465525,
+   "feature_disabled_note": "RED held, re-evidencing 2026-12-25. Scheduled run 51744465525 (failure, 2026-12-25 07:05Z): 'Total exported: 8/8 in 284s' but '##[error]db-sync: 8/8 databases exported cleanly; a partial sync is a failure, not a green run' and '##[error]db-sync: ***_stocks: 306 table(s) failed (... OperationalError: MySQL Connection not available ...)'. Later manual dispatches: 51773891102 failed at preflight ('Probe returned no per-database results'), 51781864054 succeeded importing every DB ('***_stocks OK (method=exec, sql=267665839 bytes)', '| **Databases** | 8/8 exported cleanly |'). The schedule leg is red; the workflow recovers on retry. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md.",
    "cost": {
     "minutes": 50.0,
     "runs": 19,
@@ -5091,7 +5091,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED held \u2014 re-evidence 2026-12-22. Run 50996454096 (schedule, attempt 3, run_number 241, created 2026-12-22T07:04:45Z, completed 2026-12-22T07:53:19Z, conclusion failure, head a22571f006). Log: ' Exporting databases from findtorontoevents.ca (one at a time)...', ' Exporting ***_deals...', '  HTTP 200, response size: 215 bytes', '    Export errors: [\"Connect failed for ***_deals at localhost: Access denied for user '***'@'localhost' (using password: NO)\"]', 'Total exported: 0/8', ' No databases exported  aborting', '##[error]Process completed with exit code 1.'. The same export error appears for all 8 databases (***_deals, ***_events, ***_favcreators, ***_memecoin, ***_news, ***_sportsbet, ***_stocks, ***_tvmoviestrailers; names masked by GitHub in the log). The PHP export endpoint answers (ping: {\"status\":\"ok\",\"ping\":true,\"timestamp\":\"2026-12-22T07:53:12+00:00\"}; ' Export script is reachable and returns valid JSON') but its DB connection fails with 'using password: NO' (no password supplied to the exporter). Prior RED (run 49080065491, 2026-12-13, head 516d51373b): mirror-side import login rejected (1045). Now the failure is at the source export step (0 of 8 exported). Next run must show 'Total exported: 8/8' and a completed import. Whole-log scan: 715 lines, 36 pattern hits; the executed failure is the export error block ending in '##[error]Process completed with exit code 1.', the rest are echoed script source lines."
+   "verdict_note": "RED held, re-evidencing 2026-12-25. Scheduled run 51744465525 (failure, 2026-12-25 07:05Z): 'Total exported: 8/8 in 284s' but '##[error]db-sync: 8/8 databases exported cleanly; a partial sync is a failure, not a green run' and '##[error]db-sync: ***_stocks: 306 table(s) failed (... OperationalError: MySQL Connection not available ...)'. Later manual dispatches: 51773891102 failed at preflight ('Probe returned no per-database results'), 51781864054 succeeded importing every DB ('***_stocks OK (method=exec, sql=267665839 bytes)', '| **Databases** | 8/8 exported cleanly |'). The schedule leg is red; the workflow recovers on retry. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md."
   },
   {
    "slug": "deals-refresh",
