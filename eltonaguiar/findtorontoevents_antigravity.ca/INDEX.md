@@ -30,7 +30,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `autonomous_trading` | 6 | 165 | 0 | 49189174737 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `check-streamer-status` | 2 | 320 | 0 | 49201740953 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `crypto-test-portfolios` | 2 | 398 | 0 | 49188407309 | ACTIVE_WORK | 49188407309 | - |
-| SILENT_FAILURE | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 48715217283 | ACTIVE_WORK | 49214630064 | - |
+| SILENT_FAILURE | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 51725671208 | ACTIVE_WORK | 49214630064 | - |
 | SILENT_FAILURE | Q4 | schedule | `db-sync-bidirectional` | 6 | 16 | 0 | 48747861868 | ACTIVE_WORK | 49088766979 | - |
 | SILENT_FAILURE | Q? | schedule | `deals-refresh` | 5 | 2 | 0 | 49312769956 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `deploy-vetted-picks` | 7 | 175 | 0 | 50537954039 | ACTIVE_WORK | 50489276994 | - |

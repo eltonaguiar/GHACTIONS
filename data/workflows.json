@@ -4467,10 +4467,10 @@
    "event_type": "schedule",
    "file": "db-backup-email.yml",
    "last_completed_run": {
-    "at": "2026-12-11T04:44:22Z",
+    "at": "2026-12-25T04:37:03Z",
     "branch": "main",
-    "conclusion": "success",
-    "id": 48715217283
+    "conclusion": "failure",
+    "id": 51725671208
    },
    "path": ".github/workflows/db-backup-email.yml",
    "priority": {
@@ -4492,7 +4492,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-25",
    "shard": 3,
    "slug": "db-backup-email",
    "triggers": [
@@ -4500,7 +4500,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "Run 49214630064 (2026-12-14T04:46:26Z). Two defects, both silent:  1. **Partial backup is indistinguishable from a complete one.** The only guard is `if total == 0: raise RuntimeError(\"No databases exported successfully\")`, so losing any number of databases short of all of them exits 0, and the Summary step prints `Database Backup Complete` plus a `Recipients` row for a backup that is missing 2 of 8 databases — including `stocks`, the 464-table primary. 2. **`***_deals.sql.gz` is 297 bytes** and is counted in the same `6 databases exported` total as the 3.1 MB `events` dump: an empty schema-only dump passes as a backup.  This is not a one-off. The two prior scheduled runs show the identical pattern, same two databases, same 6-database total:   - run 49067878016 (2026-12-13): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`   - run 48932091728 (2026-12-12): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`  So at least three consecutive daily backups are green with `favcreators` and `stocks` unbacked. Fix: fail when `total < len(databases)` (or assert a per-DB expected set), and fail on dumps below a minimum size.",
+   "verdict_note": "Run 49214630064 (2026-12-14T04:46:26Z). Two defects, both silent:  1. **Partial backup is indistinguishable from a complete one.** The only guard is `if total == 0: raise RuntimeError(\"No databases exported successfully\")`, so losing any number of databases short of all of them exits 0, and the Summary step prints `Database Backup Complete` plus a `Recipients` row for a backup that is missing 2 of 8 databases — including `stocks`, the 464-table primary. 2. **`***_deals.sql.gz` is 297 bytes** and is counted in the same `6 databases exported` total as the 3.1 MB `events` dump: an empty schema-only dump passes as a backup.  This is not a one-off. The two prior scheduled runs show the identical pattern, same two databases, same 6-database total:   - run 49067878016 (2026-12-13): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`   - run 48932091728 (2026-12-12): `Skipping ***_favcreators after 3 failures` / `Skipping ***_stocks after 3 failures` / `6 databases exported`  So at least three consecutive daily backups are green with `favcreators` and `stocks` unbacked. Fix: fail when `total < len(databases)` (or assert a per-DB expected set), and fail on dumps below a minimum size. 2026-12-25 RE-CHECK: now failing LOUDLY, and the silent-partial defect is unchanged. Newest runs: 51725671208 (schedule 2026-12-25T04:37:03Z, failure), 51703790233 (dispatch 01:43Z), 51695463587 (dispatch 00:38Z), 51672687888 (dispatch 2026-12-24T21:46Z) - four consecutive failures. Executed error: `ConnectionTimeoutError: 2003: Can't connect to MySQL server on 'p3plzcpnl508313.prod.phx3.secureserver.net:3306' (timed out)` in 'Backup GoDaddy databases (gx10, static IP)'. Port 3306 on that host also timed out from a review host at 2026-12-25T17:02Z, so this is the GoDaddy MySQL endpoint being unreachable, not the workflow's own logic. The partial-backup guard (total < len(databases) exits 0) and the 297-byte deals dump described above remain unaddressed and will re-appear as soon as the host answers. No green run since 2026-12-21.",
    "workflow_state": "active"
   },
   {
