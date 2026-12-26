@@ -12,7 +12,7 @@
 
 ## What happened
 
-The hourly schedule run failed: the Python step could not resolve `mysql.50webs.com` and exited 1. The five runs before it (10:32-14:32 EST) all concluded success, and `strategy-hub-db-publish` failed the same minute with the same DNS error, so this looks like a runner-wide name-resolution hiccup rather than a code change - but the latest run is a real failure and the row's `GREEN_VERIFIED` is stale until a green run lands.
+The hourly schedule run failed: the Python step could not resolve `mysql.50webs.com` and exited 1. The five schedule runs before it (05:32-09:32 EST) all concluded success, and `strategy-hub-db-publish` failed within the same minute with the same DNS error, so this looks like a runner-wide name-resolution hiccup rather than a code change - but the latest run is a real failure and the row's `GREEN_VERIFIED` is stale until a green run lands.
 
 ## Next run must show
 

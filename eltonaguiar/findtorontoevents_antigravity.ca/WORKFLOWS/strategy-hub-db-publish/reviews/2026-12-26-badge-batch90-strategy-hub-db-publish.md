@@ -13,7 +13,7 @@
 
 ## What happened
 
-Two consecutive hourly runs failed (15:27Z and the one before it), both on MySQL name resolution for `mysql.50webs.com` - the same minute as `strategy-funnel-hourly`'s failure. The 13:27Z run succeeded. The step wrote `prereg_forward.json` before dying, so the working tree is half-updated when it fails. The row's `GREEN_VERIFIED` is stale.
+Two consecutive hourly runs failed - 10:27 EST (51968082909) and 09:26 EST (51961070379), both on MySQL name resolution for `mysql.50webs.com`, within the same minute as `strategy-funnel-hourly`'s failure. The 08:27 EST run succeeded. The step wrote `prereg_forward.json` before dying, so the working tree is half-updated when it fails. The row's `GREEN_VERIFIED` is stale.
 
 ## Next run must show
 
