@@ -61,5 +61,14 @@
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
- "last_reviewed_utc": "2026-12-26T09:18:00Z"
+ "last_reviewed_utc": "2026-12-26T09:18:00Z",
+ "output_chain": {
+  "writes": "reports/peer_claude-master_paper_pilot_status_<date>.json (committed to main) + per-strategy picks JSON sidecars; status also uploaded as artifact paper-pilot-status",
+  "on_main": false,
+  "non_writer_readers": 4,
+  "state": "uncommitted",
+  "measured_utc": "2026-12-26T14:40Z",
+  "method": "gh contents reports/?ref=main (no paper_pilot status file), gh search/code 'master_paper_pilot_status' (5 hits, 4 non-writer: docs/PAPER_PILOT_HARNESS.md, reports/SESSION_SUMMARY_KILO_2026-06-01.md, reports/peer_claude-FRESH_STRATEGY_BUILD_FINAL_LAUNCH_PLAN_2026-05-31.md, reports/GHA_LATEST_RUN_LOG_AUDIT.json)",
+  "note": "broken link is the producer: run 51793379501 failed with \"can't open file '/tmp/strategy_builds_2026-05-31/master_paper_pilot_harness.py'\" and the commit step then logged 'no status file'; the file has never been written, so nothing could be committed. The 4 references are docs/reports, not verified programmatic readers."
+ }
 }
