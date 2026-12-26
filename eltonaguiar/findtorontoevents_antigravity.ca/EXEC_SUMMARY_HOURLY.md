@@ -1,46 +1,47 @@
-# Executive summary - full workflow coverage (2026-12-26T10:21Z) - newest run per workflow: what is red NOW
+# Executive summary - full workflow coverage (2026-12-26T11:21Z) - newest run per workflow: what is red NOW
 
 Source: eltonaguiar/findtorontoevents_antigravity.ca, every API workflow entry: 462 (412 active, 50 disabled). Reviewable: 458 (4 GitHub system workflows excluded). Sweep: every latest-main run, counts sampled.
 
 ## PRIORITY: scheduled runs on main, then gh-pages
 
-- active workflows whose latest main run was SCHEDULED: 332; of those not green: 13
-- scheduled `alpha-engine-fast.yml` PENDING run 51932789752 IN_PROGRESS
+- active workflows whose latest main run was SCHEDULED: 332; of those not green: 14
+- scheduled `alpha-engine-live.yml` PENDING run 51934469890 IN_PROGRESS
 - scheduled `auto-shutdown-monitor.yml` RED run 51920456018 FAILURE
+- scheduled `claudes-test-portfolios.yml` PENDING run 51940405907 IN_PROGRESS
+- scheduled `copy-trader-intelligence.yml` PENDING run 51937787625 IN_PROGRESS
 - scheduled `db-backup-email.yml` RED run 51897673672 FAILURE
-- scheduled `gainer-predictor.yml` PENDING run 51932726793 IN_PROGRESS
-- scheduled `gha-log-archive.yml` PENDING run 51933962307 IN_PROGRESS
-- scheduled `live_spike_trading.yml` PENDING run 51932894291 IN_PROGRESS
+- scheduled `gainer-predictor.yml` PENDING run 51939059847 IN_PROGRESS
+- scheduled `gha-log-archive.yml` PENDING run 51940440808 QUEUED
 - scheduled `overnight-mutations.yml` RED run 51887016019 FAILURE
 - scheduled `secret-rotation-check.yml` RED run 51914259278 FAILURE
-- scheduled `signal-integrator.yml` PENDING run 51933948171 IN_PROGRESS
-- scheduled `sports-clv-closing-capture.yml` PENDING run 51933931488 IN_PROGRESS
+- scheduled `signal-integrator.yml` PENDING run 51940393452 IN_PROGRESS
 - scheduled `statistical_validation.yml` RED run 51872309194 FAILURE
 - scheduled `strategy-exploration.yml` RED run 51871433625 FAILURE
 - scheduled `taste-profile-scan.yml` CANCELLED run 50577102292 CANCELLED
+- scheduled `torontoevent-deploy-riseoftheclaw.yml` PENDING run 51940488375 IN_PROGRESS
 - gh-pages: 1 workflows have runs there; not green: 
 
 ## Coverage
 
 | verdict | workflows |
 |---|---|
-| GREEN | 417 |
+| GREEN | 416 |
 | RED | 7 |
-| PENDING | 6 |
+| PENDING | 7 |
 | SKIPPED | 1 |
 | CANCELLED | 4 |
 | NO MAIN RUN | 21 |
 | NEVER RAN | 2 |
 
-End-to-end reviewed: **437 of 458** (green, or non-green with an established cause). Still needing a log read: **21**.
+End-to-end reviewed: **436 of 458** (green, or non-green with an established cause). Still needing a log read: **22**.
 
 ## Changes since the previous check
 
 - new RED: 0
-- turned GREEN: 4 - alpha-engine-live.yml, fetch-movies-v3.yml, genome-daily-pipeline.yml, qa-market-validation.yml
+- turned GREEN: 3 - alpha-engine-fast.yml, live_spike_trading.yml, sports-clv-closing-capture.yml
 - newly pending: 4
 
-## Active scheduled workflows needing attention: 11 (sports excluded)
+## Active scheduled workflows needing attention: 14 (sports excluded)
 
 | verdict | workflow | class | owner |
 |---|---|---|---|
@@ -50,13 +51,14 @@ End-to-end reviewed: **437 of 458** (green, or non-green with an established cau
 | RED | `secret-rotation-check.yml` | NEEDS_LOG | - |
 | RED | `statistical_validation.yml` | REAL_DATA_GUARD | elton-decision |
 | RED | `strategy-exploration.yml` | NEEDS_LOG | - |
-| PENDING | `alpha-engine-fast.yml` | NEEDS_LOG | - |
+| PENDING | `alpha-engine-live.yml` | NEEDS_LOG | - |
+| PENDING | `claudes-test-portfolios.yml` | NEEDS_LOG | - |
+| PENDING | `copy-trader-intelligence.yml` | NEEDS_LOG | - |
 | PENDING | `gainer-predictor.yml` | NEEDS_LOG | - |
 | PENDING | `gha-log-archive.yml` | RESTORED | 43384 |
 | PENDING | `signal-integrator.yml` | NEEDS_LOG | - |
+| PENDING | `torontoevent-deploy-riseoftheclaw.yml` | LOW_IMPACT | 7740 |
 | CANCELLED | `taste-profile-scan.yml` | NEEDS_LOG | - |
-
-Parked (sports bet workflows, lowest priority): 2 - `live_spike_trading.yml`, `sports-clv-closing-capture.yml`
 
 ## Fix queue (PR opened, waiting on next run after merge)
 
@@ -71,16 +73,17 @@ Parked (sports bet workflows, lowest priority): 2 - `live_spike_trading.yml`, `s
 - `_dynamic-runner-template.yml` owner=unassigned latest=FAILURE run=48568263125
 - `_schedule-fields.yml` owner=unassigned latest= run=None
 - `ai-tournament-pipeline.yml` owner=unassigned latest=SKIPPED run=48101686557
-- `alpha-engine-fast.yml` owner=unassigned latest=IN_PROGRESS run=51932789752
+- `alpha-engine-live.yml` owner=unassigned latest=IN_PROGRESS run=51934469890
+- `claudes-test-portfolios.yml` owner=unassigned latest=IN_PROGRESS run=51940405907
+- `copy-trader-intelligence.yml` owner=unassigned latest=IN_PROGRESS run=51937787625
 - `discord-bot.yml` owner=unassigned latest=CANCELLED run=48197059481
 - `docroot-retire.yml` owner=unassigned latest= run=None
-- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=51932726793
-- `live_spike_trading.yml` owner=unassigned latest=IN_PROGRESS run=51932894291
+- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=51939059847
 - `overnight-mutations.yml` owner=unassigned latest=FAILURE run=51887016019
 - `queue-reaper-selftest.yml` owner=unassigned latest=CANCELLED run=47993546618
 - `real_2hour_challenge.yml` owner=unassigned latest=CANCELLED run=48223425766
 - `secret-rotation-check.yml` owner=unassigned latest=FAILURE run=51914259278
-- `signal-integrator.yml` owner=unassigned latest=IN_PROGRESS run=51933948171
+- `signal-integrator.yml` owner=unassigned latest=IN_PROGRESS run=51940393452
 - `strategy-exploration.yml` owner=unassigned latest=FAILURE run=51871433625
 - `taste-profile-scan.yml` owner=unassigned latest=CANCELLED run=50577102292
 - `zz-h148-probe-tmp.yml` owner=unassigned latest= run=None
