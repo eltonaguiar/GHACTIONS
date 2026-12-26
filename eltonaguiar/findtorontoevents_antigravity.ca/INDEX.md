@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=64, COST_DEFECT=2, GREEN_VERIFIED=378, PROVISIONAL_GREEN=1, RED=7, SILENT_FAILURE=14
+Verdicts: BY_DESIGN=64, COST_DEFECT=2, GREEN_VERIFIED=377, PROVISIONAL_GREEN=1, RED=7, SILENT_FAILURE=15
 
-Final states: ACTIVE_WORK=80, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=347 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=81, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=346 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -35,6 +35,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `deploy-vetted-picks` | 7 | 175 | 0 | 50537954039 | ACTIVE_WORK | 50489276994 | - |
 | SILENT_FAILURE | Q4 | schedule | `dna_strategy_pipeline` | 6 | 583 | 0 | 51585827557 | ACTIVE_WORK | 51585827557 | - |
 | SILENT_FAILURE | Q4 | schedule | `ml-forward-test` | 7 | 93 | 0 | 51016234879 | ACTIVE_WORK | 51016234879 | - |
+| SILENT_FAILURE | Q4 | schedule | `paper-pilot-daily` | 0 | 8 | 0 | 48794172247 | ACTIVE_WORK | - | hermes-deepseek-flash |
 | SILENT_FAILURE | Q4 | schedule | `penny-stock-picks` | 7 | 43 | 0 | 48788075167 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q2 | schedule | `signal-quality-monitor` | 5 | 383 | 0 | 51055964608 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q2 | schedule | `swarm-sync-v2` | 5 | 379 | 0 | 51055175515 | ACTIVE_WORK | - | - |
@@ -261,7 +262,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `optimize-score-thresholds` | 4 | 26 | 0 | 48704994765 | STABLE | 48704994765 | - |
 | GREEN_VERIFIED | Q2 | schedule | `outcome-resolver` | 0 | 1,210 | 0 | 48795782898 | STABLE | 48795782898 | - |
 | GREEN_VERIFIED | Q? | schedule | `overnight-mutations` | 4 | 4 | 0 | 47470436966 | STABLE | 47470436966 | - |
-| GREEN_VERIFIED | Q4 | schedule | `paper-pilot-daily` | 0 | 8 | 0 | 48794172247 | STABLE | 48794172247 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `pead-shadow-collector` | 5 | 44 | 0 | 48174052135 | STABLE | 48174052135 | - |
 | GREEN_VERIFIED | Q? | schedule | `peer-claim-verification` | 7 | 3 | 0 | 47766262727 | STABLE | 47766262727 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `penny-skyrocket-runner` | 6 | 11 | 0 | 48326814371 | STABLE | 48326814371 | - |

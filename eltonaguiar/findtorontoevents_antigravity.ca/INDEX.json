@@ -12,14 +12,14 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 64,
-  "GREEN_VERIFIED": 378,
+  "GREEN_VERIFIED": 377,
   "RED": 7,
-  "SILENT_FAILURE": 14,
+  "SILENT_FAILURE": 15,
   "PROVISIONAL_GREEN": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 80,
-  "STABLE": 347,
+  "ACTIVE_WORK": 81,
+  "STABLE": 346,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -4927,21 +4927,21 @@
    "event_type": "pull_request",
    "priority_quadrant": "Q2",
    "priority": {
-    "avg_minutes": 1.0,
-    "failure_rate": 0.0,
-    "findings": [],
-    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 590 >= 192 (p75 of source)",
+    "source": "usage-export",
     "runs": 590,
-    "source": "usage-export"
+    "failure_rate": 0.0,
+    "avg_minutes": 1.0,
+    "flags": [],
+    "findings": []
    },
    "reviewed_at": "2026-12-25",
    "last_completed_run": {
-    "at": "2026-12-09T10:00:07Z",
-    "branch": "perf/gha-longrun-pip-cache-v2",
+    "id": 48276454119,
     "conclusion": "success",
-    "id": 48276454119
+    "at": "2026-12-09T10:00:07Z",
+    "branch": "perf/gha-longrun-pip-cache-v2"
    },
    "final_state": "STABLE",
    "last_verified_run_id": 51821544469,
@@ -4969,14 +4969,14 @@
    "event_type": "unknown",
    "priority_quadrant": "Q?",
    "priority": {
-    "avg_minutes": null,
-    "failure_rate": null,
-    "findings": [],
-    "flags": [],
     "quadrant": "Q?",
     "reason": "no usage data",
+    "source": "none",
     "runs": null,
-    "source": "none"
+    "failure_rate": null,
+    "avg_minutes": null,
+    "flags": [],
+    "findings": []
    },
    "reviewed_at": "2026-12-25",
    "last_completed_run": null,
@@ -13730,7 +13730,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
@@ -13745,16 +13745,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-26",
    "last_completed_run": {
     "id": 48794172247,
     "conclusion": "success",
     "at": "2026-12-11T13:40:19Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48794172247,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "SILENT_FAILURE verified 2026-12-26 from run 51793379501 (schedule, success badge): \"python: can't open file '/tmp/strategy_builds_2026-05-31/master_paper_pilot_harness.py': [Errno 2] No such file or directory\" then \"##[warning]harness returned non-zero\" and \"##[warning]no status file at reports/peer_claude-master_paper_pilot_status_2026-12-25.json\"; artifact upload found no files. Harness step is masked with || echo, so the job is green while nothing ran. See reviews/2026-12-26-tick-T383-badge-batch-78.md",
    "cost": {
     "minutes": 8.0,
     "runs": 8,
@@ -13762,7 +13762,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "WITHIN_BUDGET on runtime: max 0.8 min, median 0.7 min against cap 25 min over 8 scheduled runs; 0 failures, 0 cancels. UI-level evidence only - run log not pulled, so not marked done."
+   "verdict_note": "SILENT_FAILURE verified 2026-12-26 from run 51793379501 (schedule, success badge): \"python: can't open file '/tmp/strategy_builds_2026-05-31/master_paper_pilot_harness.py': [Errno 2] No such file or directory\" then \"##[warning]harness returned non-zero\" and \"##[warning]no status file at reports/peer_claude-master_paper_pilot_status_2026-12-25.json\"; artifact upload found no files. Harness step is masked with || echo, so the job is green while nothing ran. See reviews/2026-12-26-tick-T383-badge-batch-78.md"
   },
   {
    "slug": "paper-trading",
@@ -13846,7 +13846,7 @@
     "avg_minutes_per_run": 1.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "BY_DESIGN (reclassified from GREEN_VERIFIED) 2026-12-22. The workflow file parquet-ingest.yml is NOT on main: commit 2ade5c1c49 (2026-12-15T15:39:17Z) 'fix: resolve open issues (dead workflows, commit outputs, credit meter)' removed .github/workflows/parquet-ingest.yml ('Retire prune-strategy-performance and parquet-ingest workflows (dead targets)', refs #2330 #2336 #2339 #2303 #2316 #2313 #2315; updates/2026-12-15-open-issues-fixes.md #2313: 'The workflow wrote data/parquet/ (ignored by .gitignore via data/parquet/ and *.parquet), then git add data/parquet/ || true silently did nothing; no artifact upload and no consumer exists'). The Actions API workflow record for workflow_id 281986095 ('Parquet Data Ingestion', .github/workflows/parquet-ingest.yml) has state 'deleted' (updated 2026-12-15T16:11:10Z) and /actions/workflows (447 entries) lists no parquet workflow. Last run: 49543520030 (schedule, 2026-12-15T12:47:52Z, success, run_number 1241, head 16d99f4f02); its log: 'Ingestion complete: 15000 new bars across 15 pairs x 2 intervals', 'Total new bars ingested: 15000', 'The following paths are ignored by one of your .gitignore files:', 'Nothing to push \u2014 local HEAD matches origin/main'. Prior badge review T187 (reviews/2026-12-14-badge-only-T187-parquet-ingest.md, run 49337808154) found SILENT_FAILURE: 15,000 bars written to gitignored data/parquet/ and discarded every cycle; issue #2313 was resolved by retiring the workflow. Whole-log scan: 366 lines, no '##[error]' lines. Retired file, not a defect - kept as history with workflow_state not_in_api."
+   "verdict_note": "BY_DESIGN (reclassified from GREEN_VERIFIED) 2026-12-22. The workflow file parquet-ingest.yml is NOT on main: commit 2ade5c1c49 (2026-12-15T15:39:17Z) 'fix: resolve open issues (dead workflows, commit outputs, credit meter)' removed .github/workflows/parquet-ingest.yml ('Retire prune-strategy-performance and parquet-ingest workflows (dead targets)', refs #2330 #2336 #2339 #2303 #2316 #2313 #2315; updates/2026-12-15-open-issues-fixes.md #2313: 'The workflow wrote data/parquet/ (ignored by .gitignore via data/parquet/ and *.parquet), then git add data/parquet/ || true silently did nothing; no artifact upload and no consumer exists'). The Actions API workflow record for workflow_id 281986095 ('Parquet Data Ingestion', .github/workflows/parquet-ingest.yml) has state 'deleted' (updated 2026-12-15T16:11:10Z) and /actions/workflows (447 entries) lists no parquet workflow. Last run: 49543520030 (schedule, 2026-12-15T12:47:52Z, success, run_number 1241, head 16d99f4f02); its log: 'Ingestion complete: 15000 new bars across 15 pairs x 2 intervals', 'Total new bars ingested: 15000', 'The following paths are ignored by one of your .gitignore files:', 'Nothing to push \u2014 local HEAD matches origin/main'. Prior badge review T187 (reviews/2026-12-14-badge-only-T187-parquet-ingest.md, run 49337808154) found SILENT_FAILURE: 15,000 bars written to gitignored data/parquet/ and discarded every cycle; issue #2313 was resolved by retiring the workflow. Whole-log scan: 366 lines, no '##[error]' lines. Retired file, not a defect - kept as history with workflow_state not_in_api. Registry entry still reads active as of 2026-12-26 while the file is 404 on main (GitHub-side residue)."
   },
   {
    "slug": "pead-shadow-collector",
@@ -13874,7 +13874,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-26",
    "last_completed_run": {
     "id": 48174052135,
     "conclusion": "success",
@@ -13891,7 +13891,7 @@
     "avg_minutes_per_run": 7.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "GREEN_VERIFIED verified 2026-12-26 from run 51855913120: \"{\\\"ok\\\": true, \\\"ticker_count\\\": 498, \\\"completed\\\": 498, \\\"missing\\\": 0}\" + earnings-cache commit pushed (\"Pushed successfully on attempt 1\"). See reviews/2026-12-26-tick-T383-badge-batch-78.md"
   },
   {
    "slug": "peer-claim-verification",
@@ -13919,7 +13919,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-26",
    "last_completed_run": {
     "id": 47766262727,
     "conclusion": "success",
@@ -13936,7 +13936,7 @@
     "avg_minutes_per_run": 3.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "WITHIN_BUDGET on runtime: max 3.0 min, median 3.0 min against cap 10 min over 2 scheduled runs; 0 failures, 0 cancels. UI-level evidence only - run log not pulled, so not marked done."
+   "verdict_note": "GREEN_VERIFIED verified 2026-12-26 from run 50744817252: \"[verify_peer_claims] 18 claims: 17 active (10 agree, 7 disagree (5 non-manual), 5 manual), 1 retired (B11); strict violations: 5\" then \"Pushed 9eb6d01332f on index-only attempt 2\". The 5 strict violations are annotated ::warning by design (run stays green). See reviews/2026-12-26-tick-T383-badge-batch-78.md"
   },
   {
    "slug": "penny-skyrocket-runner",
@@ -13964,7 +13964,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-26",
    "last_completed_run": {
     "id": 48326814371,
     "conclusion": "success",
@@ -13981,7 +13981,7 @@
     "avg_minutes_per_run": 1.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "GREEN_VERIFIED verified 2026-12-26 from run 51800879059: \"Scan complete: 0 picks from 41 symbols\" then commit \"data: skyrocket_picks refresh - 0 picks\" pushed on attempt 1. 0 picks is a real scan result, not a failure. See reviews/2026-12-26-tick-T383-badge-batch-78.md"
   },
   {
    "slug": "penny-stock-picks",
@@ -14009,7 +14009,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-26",
    "last_completed_run": {
     "id": 48788075167,
     "conclusion": "success",
@@ -14026,7 +14026,7 @@
     "avg_minutes_per_run": 7.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "verified 2026-12-14T01:40Z from run 48788075167 (workflow_dispatch, attempt 1): 2026-12-11T13:11:42.3709097Z 2026-12-11 13:11:42 [penny_picks] ERROR: store_picks: API returned no usable JSON \u2014 local report retained"
+   "verdict_note": "SILENT_FAILURE confirmed 2026-12-26 from run 51783889451: \"[penny_picks] ERROR: store_picks: API returned no usable JSON \u2014 local report retained\" / \"API: FAILED\". Root cause measured by direct probe: penny_stock_picks.php returns HTTP 200 + 335 bytes \"mysqli ... (28000/1045): Access denied for user 'ejaguiar1_stocks'@'198.23.52.86'\" then {\"ok\":false,\"error\":\"DB connection failed\"} \u2014 same MySQL 1045 class as #1917, not IP-specific. See reviews/2026-12-26-tick-T383-badge-batch-78.md"
   },
   {
    "slug": "php52-compat-lint",
@@ -14055,7 +14055,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-26",
    "last_completed_run": {
     "id": 47504200965,
     "conclusion": "success",
@@ -14072,7 +14072,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "GREEN_VERIFIED verified 2026-12-26 from run 51735578547: \"php52 lint: 150 file(s) scanned, 0 new finding(s), 0 baselined\" + \"18 passed in 0.96s\". See reviews/2026-12-26-tick-T383-badge-batch-78.md"
   },
   {
    "slug": "php52-gate",

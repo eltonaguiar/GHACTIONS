@@ -19,28 +19,10 @@
   "branch": "main"
  },
  "verdict": "SILENT_FAILURE",
- "verdict_note": "verified 2026-12-14T01:40Z from run 48788075167 (workflow_dispatch, attempt 1): 2026-12-11T13:11:42.3709097Z 2026-12-11 13:11:42 [penny_picks] ERROR: store_picks: API returned no usable JSON — local report retained",
- "evidence": {
-  "log": {
-   "run_id": 48058768199,
-   "files": 2,
-   "path": "runs/penny-stock-picks/logs/"
-  },
-  "run_json": {
-   "run_id": 48058768199,
-   "jobs": 2,
-   "path": "runs/penny-stock-picks/jobs_48058768199.json"
-  },
-  "workflow_yml": {
-   "sha256": "4699e5c8c05fb5457e54876811ce13feb2b1f2470035d237bf3338e0d510653b",
-   "bytes": 6664,
-   "git_blob_sha": "c42bad33cb8180cd3c1edfd9c715656907eaf137",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
+ "verdict_note": "SILENT_FAILURE confirmed 2026-12-26 from run 51783889451: \"[penny_picks] ERROR: store_picks: API returned no usable JSON — local report retained\" / \"API: FAILED\". Root cause measured by direct probe: penny_stock_picks.php returns HTTP 200 + 335 bytes \"mysqli ... (28000/1045): Access denied for user 'ejaguiar1_stocks'@'198.23.52.86'\" then {\"ok\":false,\"error\":\"DB connection failed\"} — same MySQL 1045 class as #1917, not IP-specific. See reviews/2026-12-26-tick-T383-badge-batch-78.md",
+ "evidence": "reviews/2026-12-26-tick-T383-badge-batch-78.md",
  "claimed_by": null,
- "reviewed_at": "2026-12-14",
+ "reviewed_at": "2026-12-26",
  "cost": {
   "window": "2026-12 export (windows A+B)",
   "minutes": 43.0,
@@ -102,5 +84,7 @@
   "note": "the local link is intact (git add of the report, file present on main at 15257 B) but the remote link is dead: store_picks reports 'API returned no usable JSON' against /penny_stock_picks.php, so the local report is retained rather than refreshed.",
   "measured_utc": "2026-12-14",
   "method": "git add path from the stored workflow.yml; readers by GitHub code search 2026-12-14 (4 py refs - scripts/penny_stock_picks.py is the writer, 2 reference snapshots + tests/test_penny_picks_wireup.py are readers = 3). output_chain_auto's 5 is the 2026-12-10 git-grep snapshot and is not contradicted by this count, only re-measured."
- }
+ },
+ "last_reviewed_utc": "2026-12-26T09:18:00Z",
+ "reviewed_by": "hermes-deepseek-flash"
 }
