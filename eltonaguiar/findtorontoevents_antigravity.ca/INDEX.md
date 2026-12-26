@@ -19,13 +19,13 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 51586826094 | ACTIVE_WORK | 51012682643 | - |
+| RED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 51948746060 | ACTIVE_WORK | 51012682643 | - |
 | RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 51583220231 | ACTIVE_WORK | 51008595785 | - |
 | RED | Q4 | schedule | `auto-shutdown-monitor` | 1 | 8 | 0 | 51008803307 | ACTIVE_WORK | 51008803307 | - |
 | RED | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 51725671208 | ACTIVE_WORK | 51725671208 | - |
 | RED | Q4 | schedule | `db-sync-to-mirror` | 3 | 50 | 0 | 50996454096 | ACTIVE_WORK | 51744465525 | - |
 | RED | Q4 | schedule | `statistical_validation` | 3 | 22 | 0 | 50937291076 | ACTIVE_WORK | 50937291076 | - |
-| RED | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 51583835560 | ACTIVE_WORK | 50936082899 | - |
+| RED | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 51946676636 | ACTIVE_WORK | 50936082899 | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 49087638984 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 50486050997 | ACTIVE_WORK | 50486050997 | - |
 | SILENT_FAILURE | Q4 | schedule | `autonomous_trading` | 6 | 165 | 0 | 49189174737 | ACTIVE_WORK | - | - |

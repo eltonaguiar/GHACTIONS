@@ -2080,16 +2080,16 @@
     "runs": 106,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-24",
+   "reviewed_at": "2026-12-26",
    "last_completed_run": {
-    "at": "2026-12-24T12:41:49Z",
+    "at": "2026-12-26T12:39:21Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 51586826094
+    "id": 51948746060
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": 51012682643,
-   "feature_disabled_note": "RED held - re-evidencing 2026-12-24. Run 51586826094 (schedule, created 2026-12-24T12:39Z) prints '=== COMPLETE INVENTORY (22 new rows) ===' immediately followed by \"(inventory query did not finish: OperationalError: (2013, 'Lost connection to MySQL server during query (timed out)'))\" - the same MySQL 2013 timeout on the trailing inventory query that held RED on 2026-12-22. 0 executed ##[error] (the job exits 0), so this is invisible to badge monitoring. Next run must show the COMPLETE INVENTORY summary with rows listed and no 2013 OperationalError.",
+   "feature_disabled_note": "RED held - re-evidencing 2026-12-26. Run 51948746060 (schedule, created 2026-12-26T12:37Z, conclusion success) prints '=== COMPLETE INVENTORY (39 new rows) ===' immediately followed by \"(inventory query did not finish: OperationalError: (2013, 'Lost connection to MySQL server during query (timed out)'))\" - the same MySQL inventory timeout as 2026-12-24, so the green conclusion still masks an incomplete inventory. Next run must show the inventory query finishing without a 2013 timeout before this can be promoted.",
    "cost": {
     "minutes": 409.0,
     "runs": 106,
@@ -2097,7 +2097,7 @@
     "avg_minutes_per_run": 3.9,
     "wasted_minutes": 63.9
    },
-   "verdict_note": "RED held - re-evidencing 2026-12-24. Run 51586826094 (schedule, created 2026-12-24T12:39Z) prints '=== COMPLETE INVENTORY (22 new rows) ===' immediately followed by \"(inventory query did not finish: OperationalError: (2013, 'Lost connection to MySQL server during query (timed out)'))\" - the same MySQL 2013 timeout on the trailing inventory query that held RED on 2026-12-22. 0 executed ##[error] (the job exits 0), so this is invisible to badge monitoring. Next run must show the COMPLETE INVENTORY summary with rows listed and no 2013 OperationalError."
+   "verdict_note": "RED held - re-evidencing 2026-12-26. Run 51948746060 (schedule, created 2026-12-26T12:37Z, conclusion success) prints '=== COMPLETE INVENTORY (39 new rows) ===' immediately followed by \"(inventory query did not finish: OperationalError: (2013, 'Lost connection to MySQL server during query (timed out)'))\" - the same MySQL inventory timeout as 2026-12-24, so the green conclusion still masks an incomplete inventory. Next run must show the inventory query finishing without a 2013 timeout before this can be promoted."
   },
   {
    "slug": "backfill-features",
@@ -18022,16 +18022,16 @@
     "runs": 20,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-24",
+   "reviewed_at": "2026-12-26",
    "last_completed_run": {
-    "at": "2026-12-24T12:48:18Z",
+    "at": "2026-12-26T13:50:23Z",
     "branch": "main",
-    "conclusion": "success",
-    "id": 51583835560
+    "conclusion": "failure",
+    "id": 51946676636
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": 50936082899,
-   "feature_disabled_note": "RED held - re-evidencing 2026-12-24. Run 51583835560 (schedule, created 2026-12-24T12:19Z, conclusion success) executes 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger' - the same 38 DRIFT count as the 2026-12-22 RED. The later freshness/anchor step passes ('Anchor gate PASS - hub is canonical') and the run pushes (Pushed 5414330a8), so a failed canary still publishes; 0 executed ##[error]. Next run must show a canary pass (0 DRIFT) before this can be promoted.",
+   "feature_disabled_note": "RED held - re-evidencing 2026-12-26. Run 51946676636 (schedule, created 2026-12-26T12:18Z, conclusion failure) executes 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger' (same 38 DRIFT as 12-22/12-24) AND the run-level verdict step now fails with '##[error]regen moved a row's latest exit backwards; previous hub kept, incident in docs/strategy_hub/panel_freshness.json and updates/strategy_exploration_2026-12-26.md'. Next run must show the DRIFT canary reconciling AND no panel-freshness regression.",
    "cost": {
     "minutes": 753.0,
     "runs": 20,
@@ -18039,7 +18039,7 @@
     "avg_minutes_per_run": 37.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED held - re-evidencing 2026-12-24. Run 51583835560 (schedule, created 2026-12-24T12:19Z, conclusion success) executes 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger' - the same 38 DRIFT count as the 2026-12-22 RED. The later freshness/anchor step passes ('Anchor gate PASS - hub is canonical') and the run pushes (Pushed 5414330a8), so a failed canary still publishes; 0 executed ##[error]. Next run must show a canary pass (0 DRIFT) before this can be promoted."
+   "verdict_note": "RED held - re-evidencing 2026-12-26. Run 51946676636 (schedule, created 2026-12-26T12:18Z, conclusion failure) executes 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger' (same 38 DRIFT as 12-22/12-24) AND the run-level verdict step now fails with '##[error]regen moved a row's latest exit backwards; previous hub kept, incident in docs/strategy_hub/panel_freshness.json and updates/strategy_exploration_2026-12-26.md'. Next run must show the DRIFT canary reconciling AND no panel-freshness regression."
   },
   {
    "slug": "strategy-forward-tester",

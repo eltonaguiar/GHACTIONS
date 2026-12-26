@@ -34,12 +34,12 @@
  "file": "strategy-exploration.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-24T12:48:18Z",
+  "at": "2026-12-26T13:50:23Z",
   "branch": "main",
-  "conclusion": "success",
-  "id": 51583835560
+  "conclusion": "failure",
+  "id": 51946676636
  },
- "last_reviewed_utc": "2026-12-24T13:10:00Z",
+ "last_reviewed_utc": "2026-12-26T14:36:02Z",
  "last_verified_run_id": 50936082899,
  "metrics_measured": {
   "avg_minutes": 26.23,
@@ -77,7 +77,7 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-24",
+ "reviewed_at": "2026-12-26",
  "reviewed_by": "hermes-fleet-review",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -88,6 +88,6 @@
   "workflow_dispatch"
  ],
  "verdict": "RED",
- "verdict_note": "RED held - re-evidencing 2026-12-24. Run 51583835560 (schedule, created 2026-12-24T12:19Z, conclusion success) executes 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger' - the same 38 DRIFT count as the 2026-12-22 RED. The later freshness/anchor step passes ('Anchor gate PASS - hub is canonical') and the run pushes (Pushed 5414330a8), so a failed canary still publishes; 0 executed ##[error]. Next run must show a canary pass (0 DRIFT) before this can be promoted.",
+ "verdict_note": "RED held - re-evidencing 2026-12-26. Run 51946676636 (schedule, created 2026-12-26T12:18Z, conclusion failure) executes 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger' (same 38 DRIFT as 12-22/12-24) AND the run-level verdict step now fails with '##[error]regen moved a row's latest exit backwards; previous hub kept, incident in docs/strategy_hub/panel_freshness.json and updates/strategy_exploration_2026-12-26.md'. Next run must show the DRIFT canary reconciling AND no panel-freshness regression.",
  "workflow_state": "active"
 }
