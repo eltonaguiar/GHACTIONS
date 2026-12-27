@@ -15,3 +15,13 @@
 **Real finding produced** — `stocks_competition`: blacklisted, but live PF 1.41 / WR 45.9 / n=1421, silent since 2026-12-04T16:15:53Z → `MUTATE_FIRST`.
 
 **Still missing live data** (correctly `NO_LIVE_DATA`): `quan_engine_scalp`, `futures_momentum`, `cta_golden_cross_200`, `approach_b_ml_breakout`, `copy_trader_bybit` — not present in the payload's `systems` block.
+
+## 2026-12-27 batch-105 re-verification
+
+Verdict stays `GREEN_VERIFIED`; this is now backed by run id + runtime log, not the badge. Run **52056357881** resolved from this workflow's own runs endpoint: event `schedule`, head branch `main`, head sha `7c60e22a456f0b813c8ae314d1672c619aa0cabb`, created 2026-12-27T04:23:49Z, conclusion `success`.
+
+- `2026-12-27T04:25:58.4681281Z source-reversion-guard: OK no protected source path is stale vs origin/main`
+- `2026-12-27T04:25:59.6167277Z Pushed successfully on attempt 1`
+- `2026-12-27T04:25:59.6399948Z NO_LIVE_DATA 10/32`
+
+Note: NO_LIVE_DATA 10/32 (31%) is under the 50% vacuous threshold but not zero; the gate passes on a non-vacuous reconciliation.

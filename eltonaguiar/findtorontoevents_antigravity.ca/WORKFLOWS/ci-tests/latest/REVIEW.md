@@ -34,3 +34,11 @@ See `latest/LOG_MISSING.md`. The two assertions are quoted verbatim in #1685's d
 
 - Does `ci-tests.yml` still run two matrix legs for the same commit? If so, that is 2x
   runner cost for identical results on a queued fleet.
+
+## 2026-12-27 batch-105 re-verification
+
+Verdict stays `GREEN_VERIFIED`; this is now backed by run id + runtime log, not the badge. Run **52056087445** resolved from this workflow's own runs endpoint: event `schedule`, head branch `main`, head sha `164c316526824b71f2e8d3f4535a40b00ea1a08b`, created 2026-12-27T04:21:11Z, conclusion `success`.
+
+- `2026-12-27T04:22:05.6976645Z 103 passed in 0.61s`
+
+Note: Quoted line is from the 3.11 interpreter-sentinel job; the 3.12 shard jobs also completed and uploaded coverage artifacts.
