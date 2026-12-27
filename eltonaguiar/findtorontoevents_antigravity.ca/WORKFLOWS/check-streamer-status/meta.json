@@ -1,91 +1,91 @@
 {
-  "category": "scheduled",
-  "claimed_by": null,
-  "cost": {
-    "avg_minutes_per_run": 3.3,
-    "failure_pct": 0.0,
-    "minutes": 320.0,
-    "runs": 96,
-    "source": "actions usage export (workflow minutes + failure rate)",
-    "wasted_minutes": 0.0,
-    "window": "2026-12 export (windows A+B)"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 3.3,
+  "failure_pct": 0.0,
+  "minutes": 320.0,
+  "runs": 96,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/check-streamer-status/logs/",
+   "run_id": 48159111353
   },
-  "crons": 1,
-  "event_type": "schedule",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "runs/check-streamer-status/logs/",
-      "run_id": 48159111353
-    },
-    "run_json": {
-      "jobs": 1,
-      "path": "runs/check-streamer-status/jobs_48159111353.json",
-      "run_id": 48159111353
-    },
-    "workflow_yml": {
-      "sha256": "cadf9434f88d03cbaf3e3a1f890a6d7c8913100cc6b337a0c58d5606a97ddf36",
-      "bytes": 1335,
-      "git_blob_sha": "61b2f907117583c27858cd21792470b2005c439b",
-      "captured_at": "2026-12-22T12:26:30Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/check-streamer-status/jobs_48159111353.json",
+   "run_id": 48159111353
   },
-  "file": "check-streamer-status.yml",
-  "kind": "active",
-  "last_completed_run": {
-    "id": 49201740953,
-    "conclusion": "success",
-    "at": "2026-12-14T02:55:38Z",
-    "branch": "main"
-  },
-  "path": ".github/workflows/check-streamer-status.yml",
-  "priority_quadrant": "Q4",
-  "reviewed_at": "2026-12-14",
-  "runtime_verified": true,
-  "schema": "gha-workflow/v1",
-  "shard": 2,
-  "slug": "check-streamer-status",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
-  ],
-  "verdict": "SILENT_FAILURE",
-  "verdict_note": "SILENT_FAILURE: run 49201740953 (schedule, attempt 1) exits 0 and prints 'Success: Checked 50 streamers' while the database write path failed for 12 of 50. Batch update 500'd three times, the individual fallback logged 11 'API error: Insert failed:' plus 'Missing required field: is_live', and the summary still printed 'Errors: 0 / Updated: 38'. check_streamer_status.py increments summary.errors only when the status CHECK throws (line 316), never when update_last_seen() returns False (line 359), and exits non-zero only when errors == total (line 380).",
-  "workflow_state": "active",
-  "metrics_measured": {
-    "runs": 14,
-    "failures": 0,
-    "failure_rate": 0.0,
-    "avg_minutes": 2.45,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 96 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 96,
-    "failure_rate": 0.0,
-    "avg_minutes": 3.3,
-    "flags": [],
-    "findings": []
-  },
-  "output_chain_auto": {
-    "derived_state": "none",
-    "writes": [],
-    "note": "no concrete data path in any 'git add'",
-    "runs_per_day": 12,
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
-  },
-  "last_verified_run_id": null,
-  "output_chain": {
-    "writes": "streamer live status via remote API (per-streamer insert/update across 50 streamers) + streamer_check_results.json uploaded as an Actions artifact (not committed)",
-    "on_main": false,
-    "non_writer_readers": 0,
-    "state": "partial-api",
-    "note": "the DB write is the real output; 11-12 of 50 API writes failed (batch HTTP 500 then individual insert errors / missing is_live) while the script prints Errors: 0 - the hard-fail run now exits 1, but the write loss is invisible in the log's own summary.",
-    "measured_utc": "2026-12-14",
-    "method": "read of WORKFLOWS/check-streamer-status/workflow.yml (upload-artifact path streamer_check_results.json; insert API in .github/scripts/check_streamer_status.py) + cited runs 49201740953 and 49215785576; git grep origin/main (writer only)"
+  "workflow_yml": {
+   "sha256": "cadf9434f88d03cbaf3e3a1f890a6d7c8913100cc6b337a0c58d5606a97ddf36",
+   "bytes": 1335,
+   "git_blob_sha": "61b2f907117583c27858cd21792470b2005c439b",
+   "captured_at": "2026-12-22T12:26:30Z",
+   "source": "origin/main sparse clone (.github/workflows)"
   }
+ },
+ "file": "check-streamer-status.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "id": 52059409536,
+  "conclusion": "success",
+  "at": "2026-12-27T04:54:18Z",
+  "branch": "main"
+ },
+ "path": ".github/workflows/check-streamer-status.yml",
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-27",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 2,
+ "slug": "check-streamer-status",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "SILENT_FAILURE: run 49201740953 (schedule, attempt 1) exits 0 and prints 'Success: Checked 50 streamers' while the database write path failed for 12 of 50. Batch update 500'd three times, the individual fallback logged 11 'API error: Insert failed:' plus 'Missing required field: is_live', and the summary still printed 'Errors: 0 / Updated: 38'. check_streamer_status.py increments summary.errors only when the status CHECK throws (line 316), never when update_last_seen() returns False (line 359), and exits non-zero only when errors == total (line 380). | 2026-12-27 batch-107: run 52059409536 (schedule, success, 2026-12-27T04:54:18Z) log: 'Batch update successful: 18 streamers updated in one call', 'Errors: 0', 'Updated: 18', 'Success: Checked 50 streamers, 0 currently live'. The prior write-failure path did not recur, but one clean run does not prove the errors-counter bug fixed; held SILENT_FAILURE.",
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 14,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_minutes": 2.45,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 96 < 192 (p75 of source)",
+  "source": "usage-export",
+  "runs": 96,
+  "failure_rate": 0.0,
+  "avg_minutes": 3.3,
+  "flags": [],
+  "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "writes": [],
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 12,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "last_verified_run_id": 52059409536,
+ "output_chain": {
+  "writes": "streamer live status via remote API (per-streamer insert/update across 50 streamers) + streamer_check_results.json uploaded as an Actions artifact (not committed)",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "partial-api",
+  "note": "the DB write is the real output; 11-12 of 50 API writes failed (batch HTTP 500 then individual insert errors / missing is_live) while the script prints Errors: 0 - the hard-fail run now exits 1, but the write loss is invisible in the log's own summary.",
+  "measured_utc": "2026-12-14",
+  "method": "read of WORKFLOWS/check-streamer-status/workflow.yml (upload-artifact path streamer_check_results.json; insert API in .github/scripts/check_streamer_status.py) + cited runs 49201740953 and 49215785576; git grep origin/main (writer only)"
+ }
 }

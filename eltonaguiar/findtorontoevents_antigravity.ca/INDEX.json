@@ -2945,16 +2945,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
-    "id": 49201740953,
+    "id": 52059409536,
     "conclusion": "success",
-    "at": "2026-12-14T02:55:38Z",
+    "at": "2026-12-27T04:54:18Z",
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "SILENT_FAILURE: run 49201740953 (schedule, attempt 1) exits 0 and prints 'Success: Checked 50 streamers' while the database write path failed for 12 of 50. Batch update 500'd three times, the individual fallback logged 11 'API error: Insert failed:' plus 'Missing required field: is_live', and the summary still printed 'Errors: 0 / Updated: 38'. check_streamer_status.py increments summary.errors only when the status CHECK throws (line 316), never when update_last_seen() returns False (line 359), and exits non-zero only when errors == total (line 380).",
+   "last_verified_run_id": 52059409536,
+   "feature_disabled_note": "SILENT_FAILURE: run 49201740953 (schedule, attempt 1) exits 0 and prints 'Success: Checked 50 streamers' while the database write path failed for 12 of 50. Batch update 500'd three times, the individual fallback logged 11 'API error: Insert failed:' plus 'Missing required field: is_live', and the summary still printed 'Errors: 0 / Updated: 38'. check_streamer_status.py increments summary.errors only when the status CHECK throws (line 316), never when update_last_seen() returns False (line 359), and exits non-zero only when errors == total (line 380). | 2026-12-27 batch-107: run 52059409536 (schedule, success, 2026-12-27T04:54:18Z) log: 'Batch update successful: 18 streamers updated in one call', 'Errors: 0', 'Updated: 18', 'Success: Checked 50 streamers, 0 currently live'. The prior write-failure path did not recur, but one clean run does not prove the errors-counter bug fixed; held SILENT_FAILURE.",
    "cost": {
     "minutes": 320.0,
     "runs": 96,
@@ -2962,7 +2962,7 @@
     "avg_minutes_per_run": 3.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "SILENT_FAILURE: run 49201740953 (schedule, attempt 1) exits 0 and prints 'Success: Checked 50 streamers' while the database write path failed for 12 of 50. Batch update 500'd three times, the individual fallback logged 11 'API error: Insert failed:' plus 'Missing required field: is_live', and the summary still printed 'Errors: 0 / Updated: 38'. check_streamer_status.py increments summary.errors only when the status CHECK throws (line 316), never when update_last_seen() returns False (line 359), and exits non-zero only when errors == total (line 380)."
+   "verdict_note": "SILENT_FAILURE: run 49201740953 (schedule, attempt 1) exits 0 and prints 'Success: Checked 50 streamers' while the database write path failed for 12 of 50. Batch update 500'd three times, the individual fallback logged 11 'API error: Insert failed:' plus 'Missing required field: is_live', and the summary still printed 'Errors: 0 / Updated: 38'. check_streamer_status.py increments summary.errors only when the status CHECK throws (line 316), never when update_last_seen() returns False (line 359), and exits non-zero only when errors == total (line 380). | 2026-12-27 batch-107: run 52059409536 (schedule, success, 2026-12-27T04:54:18Z) log: 'Batch update successful: 18 streamers updated in one call', 'Errors: 0', 'Updated: 18', 'Success: Checked 50 streamers, 0 currently live'. The prior write-failure path did not recur, but one clean run does not prove the errors-counter bug fixed; held SILENT_FAILURE."
   },
   {
    "slug": "ci",
@@ -5119,16 +5119,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-19",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
-    "id": 49312769956,
+    "id": 50825024935,
     "conclusion": "success",
-    "at": "2026-12-14T14:45:13Z",
+    "at": "2026-12-21T14:42:06Z",
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "Re-checked 2026-12-19 on own-endpoint run 49312769956 (schedule, success, 2026-12-14T14:45:13Z): runtime 'Last updated: 2026-02-10T22:00:00-05:00' (308 days old) and 'WARNING: 5 deal(s) may have expired!' (5 EXPIRED lines, 2026-02-10..2026-03-01) yet job exits 0; ##[error] 0, log zip 5,341 B. Expired branch prints WARNING without sys.exit(1); live main has no git add/upload-artifact (read-only probe). Held SILENT_FAILURE. Corpus workflow.yml archive stale vs live main (sha256 76cbf2e7\u2026, 7360 B).",
+   "last_verified_run_id": 50825024935,
+   "feature_disabled_note": "Re-checked 2026-12-19 on own-endpoint run 49312769956 (schedule, success, 2026-12-14T14:45:13Z): runtime 'Last updated: 2026-02-10T22:00:00-05:00' (308 days old) and 'WARNING: 5 deal(s) may have expired!' (5 EXPIRED lines, 2026-02-10..2026-03-01) yet job exits 0; ##[error] 0, log zip 5,341 B. Expired branch prints WARNING without sys.exit(1); live main has no git add/upload-artifact (read-only probe). Held SILENT_FAILURE. Corpus workflow.yml archive stale vs live main (sha256 76cbf2e7\u2026, 7360 B). | 2026-12-27 batch-107: re-verified from own runs endpoint on run 50825024935 (schedule, success, 2026-12-21T14:42:06Z) - log: 'food: 29 deals', 'Deal sites: 10', 'Deals page: HTTP 200 OK', yet 'WARNING: 5 deal(s) may have expired!' and job exit 0; defect unchanged. Newest run 51675942163 (push on fix/worktree-rm-guard, 2026-12-24) failed on a workflow-file issue on that branch and its log is gone ('failed to get run log: log not found') - not a main-branch verdict.",
    "cost": {
     "minutes": 2.0,
     "runs": 2,
@@ -5136,7 +5136,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Re-checked 2026-12-19 on own-endpoint run 49312769956 (schedule, success, 2026-12-14T14:45:13Z): runtime 'Last updated: 2026-02-10T22:00:00-05:00' (308 days old) and 'WARNING: 5 deal(s) may have expired!' (5 EXPIRED lines, 2026-02-10..2026-03-01) yet job exits 0; ##[error] 0, log zip 5,341 B. Expired branch prints WARNING without sys.exit(1); live main has no git add/upload-artifact (read-only probe). Held SILENT_FAILURE. Corpus workflow.yml archive stale vs live main (sha256 76cbf2e7\u2026, 7360 B)."
+   "verdict_note": "Re-checked 2026-12-19 on own-endpoint run 49312769956 (schedule, success, 2026-12-14T14:45:13Z): runtime 'Last updated: 2026-02-10T22:00:00-05:00' (308 days old) and 'WARNING: 5 deal(s) may have expired!' (5 EXPIRED lines, 2026-02-10..2026-03-01) yet job exits 0; ##[error] 0, log zip 5,341 B. Expired branch prints WARNING without sys.exit(1); live main has no git add/upload-artifact (read-only probe). Held SILENT_FAILURE. Corpus workflow.yml archive stale vs live main (sha256 76cbf2e7\u2026, 7360 B). | 2026-12-27 batch-107: re-verified from own runs endpoint on run 50825024935 (schedule, success, 2026-12-21T14:42:06Z) - log: 'food: 29 deals', 'Deal sites: 10', 'Deals page: HTTP 200 OK', yet 'WARNING: 5 deal(s) may have expired!' and job exit 0; defect unchanged. Newest run 51675942163 (push on fix/worktree-rm-guard, 2026-12-24) failed on a workflow-file issue on that branch and its log is gone ('failed to get run log: log not found') - not a main-branch verdict."
   },
   {
    "slug": "decile-separation-test",
@@ -14008,15 +14008,15 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-26",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
-    "id": 48788075167,
+    "id": 51783889451,
     "conclusion": "success",
-    "at": "2026-12-11T13:02:24Z",
+    "at": "2026-12-25T12:18:34Z",
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
+   "last_verified_run_id": 51783889451,
    "feature_disabled_note": "green badge, deliverable failed: store_picks API 404 -> API: FAILED; track-picks got HTTP 404 (run 48788075167). Not STABLE.",
    "cost": {
     "minutes": 43.0,
@@ -14025,7 +14025,7 @@
     "avg_minutes_per_run": 7.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "SILENT_FAILURE confirmed 2026-12-26 from run 51783889451: \"[penny_picks] ERROR: store_picks: API returned no usable JSON \u2014 local report retained\" / \"API: FAILED\". Root cause measured by direct probe: penny_stock_picks.php returns HTTP 200 + 335 bytes \"mysqli ... (28000/1045): Access denied for user 'ejaguiar1_stocks'@'198.23.52.86'\" then {\"ok\":false,\"error\":\"DB connection failed\"} \u2014 same MySQL 1045 class as #1917, not IP-specific. See reviews/2026-12-26-tick-T383-badge-batch-78.md"
+   "verdict_note": "SILENT_FAILURE confirmed 2026-12-26 from run 51783889451: \"[penny_picks] ERROR: store_picks: API returned no usable JSON \u2014 local report retained\" / \"API: FAILED\". Root cause measured by direct probe: penny_stock_picks.php returns HTTP 200 + 335 bytes \"mysqli ... (28000/1045): Access denied for user 'ejaguiar1_stocks'@'198.23.52.86'\" then {\"ok\":false,\"error\":\"DB connection failed\"} \u2014 same MySQL 1045 class as #1917, not IP-specific. See reviews/2026-12-26-tick-T383-badge-batch-78.md | 2026-12-27 batch-107: re-confirmed on run 51783889451 (schedule, success, 2026-12-25T12:18:34Z): '[penny_picks] ERROR: store_picks: API returned no usable JSON - local report retained', 'API: FAILED', 'Scoring complete: 45 scored, 84 rejected, 1 errors'; track-picks job: 'picks: non-JSON response (335 bytes) - skipping' then 'No active picks to track'."
   },
   {
    "slug": "php52-compat-lint",

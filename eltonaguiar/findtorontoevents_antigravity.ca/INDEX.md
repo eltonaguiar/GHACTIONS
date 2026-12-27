@@ -28,14 +28,14 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 49087638984 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 50486050997 | ACTIVE_WORK | 50486050997 | - |
 | SILENT_FAILURE | Q4 | schedule | `autonomous_trading` | 6 | 165 | 0 | 49189174737 | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q4 | schedule | `check-streamer-status` | 2 | 320 | 0 | 49201740953 | ACTIVE_WORK | - | - |
+| SILENT_FAILURE | Q4 | schedule | `check-streamer-status` | 2 | 320 | 0 | 52059409536 | ACTIVE_WORK | 52059409536 | - |
 | SILENT_FAILURE | Q4 | schedule | `crypto-test-portfolios` | 2 | 398 | 0 | 49188407309 | ACTIVE_WORK | 49188407309 | - |
-| SILENT_FAILURE | Q? | schedule | `deals-refresh` | 5 | 2 | 0 | 49312769956 | ACTIVE_WORK | - | - |
+| SILENT_FAILURE | Q? | schedule | `deals-refresh` | 5 | 2 | 0 | 50825024935 | ACTIVE_WORK | 50825024935 | - |
 | SILENT_FAILURE | Q4 | schedule | `deploy-vetted-picks` | 7 | 175 | 0 | 50537954039 | ACTIVE_WORK | 50489276994 | - |
 | SILENT_FAILURE | Q4 | schedule | `dna_strategy_pipeline` | 6 | 583 | 0 | 51585827557 | ACTIVE_WORK | 51585827557 | - |
 | SILENT_FAILURE | Q4 | schedule | `ml-forward-test` | 7 | 93 | 0 | 51016234879 | ACTIVE_WORK | 51016234879 | - |
 | SILENT_FAILURE | Q4 | schedule | `paper-pilot-daily` | 0 | 8 | 0 | 48794172247 | ACTIVE_WORK | - | hermes-deepseek-flash |
-| SILENT_FAILURE | Q4 | schedule | `penny-stock-picks` | 7 | 43 | 0 | 48788075167 | ACTIVE_WORK | - | - |
+| SILENT_FAILURE | Q4 | schedule | `penny-stock-picks` | 7 | 43 | 0 | 51783889451 | ACTIVE_WORK | 51783889451 | - |
 | SILENT_FAILURE | Q2 | schedule | `signal-quality-monitor` | 5 | 383 | 0 | 51055964608 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q2 | schedule | `swarm-sync-v2` | 5 | 379 | 0 | 51055175515 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `update-creator-news` | 7 | 452 | 0 | 51059421270 | ACTIVE_WORK | - | - |

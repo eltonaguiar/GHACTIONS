@@ -13,13 +13,13 @@
  "crons": 2,
  "runtime_verified": true,
  "last_completed_run": {
-  "id": 49312769956,
+  "id": 50825024935,
   "conclusion": "success",
-  "at": "2026-12-14T14:45:13Z",
+  "at": "2026-12-21T14:42:06Z",
   "branch": "main"
  },
  "verdict": "SILENT_FAILURE",
- "verdict_note": "Re-checked 2026-12-19 on own-endpoint run 49312769956 (schedule, success, 2026-12-14T14:45:13Z): runtime 'Last updated: 2026-02-10T22:00:00-05:00' (308 days old) and 'WARNING: 5 deal(s) may have expired!' (5 EXPIRED lines, 2026-02-10..2026-03-01) yet job exits 0; ##[error] 0, log zip 5,341 B. Expired branch prints WARNING without sys.exit(1); live main has no git add/upload-artifact (read-only probe). Held SILENT_FAILURE. Corpus workflow.yml archive stale vs live main (sha256 76cbf2e7…, 7360 B).",
+ "verdict_note": "Re-checked 2026-12-19 on own-endpoint run 49312769956 (schedule, success, 2026-12-14T14:45:13Z): runtime 'Last updated: 2026-02-10T22:00:00-05:00' (308 days old) and 'WARNING: 5 deal(s) may have expired!' (5 EXPIRED lines, 2026-02-10..2026-03-01) yet job exits 0; ##[error] 0, log zip 5,341 B. Expired branch prints WARNING without sys.exit(1); live main has no git add/upload-artifact (read-only probe). Held SILENT_FAILURE. Corpus workflow.yml archive stale vs live main (sha256 76cbf2e7…, 7360 B). | 2026-12-27 batch-107: re-verified from own runs endpoint on run 50825024935 (schedule, success, 2026-12-21T14:42:06Z) - log: 'food: 29 deals', 'Deal sites: 10', 'Deals page: HTTP 200 OK', yet 'WARNING: 5 deal(s) may have expired!' and job exit 0; defect unchanged. Newest run 51675942163 (push on fix/worktree-rm-guard, 2026-12-24) failed on a workflow-file issue on that branch and its log is gone ('failed to get run log: log not found') - not a main-branch verdict.",
  "evidence": {
   "log": {
    "run_id": 47844994805,
@@ -40,7 +40,7 @@
   }
  },
  "claimed_by": null,
- "reviewed_at": "2026-12-19",
+ "reviewed_at": "2026-12-27",
  "cost": {
   "window": "2026-12 export (windows A+B)",
   "minutes": 2.0,
@@ -86,5 +86,6 @@
   "note": "validator only: the 5 'deal(s) may have expired' warnings exist solely in the run log, and the job exits 0. Nothing is written, so the defect cannot be seen downstream.",
   "measured_utc": "2026-12-14",
   "method": "read of WORKFLOWS/deals-refresh/latest/workflow.yml; every step is curl + grep, no git add and no API POST"
- }
+ },
+ "last_verified_run_id": 50825024935
 }
