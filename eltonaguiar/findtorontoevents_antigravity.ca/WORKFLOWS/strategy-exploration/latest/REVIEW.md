@@ -33,3 +33,7 @@ Two open PRs target this red. Measured on this host: EURUSD=X `period='max'` = 5
 
 - **#2847 - reject as-is.** Its premise (series ended 12-23) is contradicted by the census; its Date-only comparison is a no-op when both fetches end 12-25, and its cache repair would mask a dead feed.
 - **#2848 - request changes.** Null-close diagnosis is right, but the hint compares the row date (12-25) to the previous exit (12-25), so the causal suffix never prints; its test uses a 12-24 last_date the census cannot produce. Fix: record the last non-null close date in the census.
+
+## PR adjudication 2026-12-27 13:55Z (see reviews/2026-12-27-PR2849-forward-staleness-relative.md)
+
+**#2849 - APPROVE** (test-only, +9 -2). The nine-month staleness test pinned its "fresh" pick to `2026-12-24T13:00:26Z`; the executor's 72h expiry window (forward_trade_executor_v2.py:825-837) makes that stale ~72h later. Measured on this host, main `2e1e53f99d2`, Python 3.14.9: main = 1 failed, PR head = 1 passed (full file 10 passed). Imports already present. No merge from this seat.
