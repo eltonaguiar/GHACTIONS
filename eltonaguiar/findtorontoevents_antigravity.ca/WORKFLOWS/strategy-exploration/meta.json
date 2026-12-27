@@ -34,13 +34,13 @@
  "file": "strategy-exploration.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-27T12:46:35Z",
+  "at": "2026-12-27T16:44:13Z",
   "branch": "main",
-  "conclusion": "failure",
-  "id": 52107489114
+  "conclusion": "success",
+  "id": 52137601913
  },
- "last_reviewed_utc": "2026-12-27T13:55:58Z",
- "last_verified_run_id": 52107489114,
+ "last_reviewed_utc": "2026-12-27T18:26:38Z",
+ "last_verified_run_id": 52137601913,
  "metrics_measured": {
   "avg_minutes": 26.23,
   "failure_rate": 30.0,
@@ -88,6 +88,6 @@
   "workflow_dispatch"
  ],
  "verdict": "RED",
- "verdict_note": "RED held - re-evidencing 2026-12-27 on run 52107489114 (schedule, created 2026-12-27T12:19:23Z, attempt 1, completed 12:46:35Z, conclusion failure). Two red findings in one run: (1) 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger' then 'FAILED (exit 2)' - the same 38 DRIFT count appears in the 2026-12-15 run 49431555628 and in 52032346754; (2) panel freshness 'REGRESSION row=FX-02/FX-09/FX-10 symbol=EURUSD=X latest_exit 2026-12-25 -> 2026-12-23/24' with 'data incident: 1 closed trade(s) lost, 2 re-dated backwards, 3 re-dated forwards (panel advanced)'. The EURUSD=X panel was NOT truncated (5986 rows, last bar 2026-12-25, same as the 12-25 PASS table), so the defect is in the hub's trade re-derivation, not the panel. Hub on main stayed at generated_at 2026-12-25T12:39:42Z (296 rows). Next run must show 0 DRIFT AND no panel-freshness regression AND an advanced hub generated_at. See reviews/2026-12-27-run-52107489114-issue2846-adjudication.md.",
+ "verdict_note": "RED held - re-evidencing 2026-12-27. Newest schedule run 52107489114 (created 2026-12-27T12:19:23Z, conclusion failure) fails BOTH 'Run exploration' (exit 1) and the run-level verdict: '##[error]regen moved a row's latest exit backwards; previous hub kept, incident in docs/strategy_hub/panel_freshness.json and updates/strategy_exploration_2026-12-27.md'. The newest run overall is a workflow_dispatch 52137601913 (success, completed 16:44:13Z) which still logs 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger' - the standing 38-DRIFT issue is unchanged. Fix in flight: PR #2847 (open; its shard 2/3 red is inherited - tests/test_forward_signal_resolution_floor.py on the branch still hardcodes 2026-12-24 timestamps, which main fixed today with a relative-time version, and the coverage ratchet only failed because the shard-2 download was skipped). Next run must show no panel-freshness regression AND the DRIFT canary reconciling.",
  "workflow_state": "active"
 }

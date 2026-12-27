@@ -34,13 +34,13 @@
   "file": "db-backup-email.yml",
   "kind": "active",
   "last_completed_run": {
-    "at": "2026-12-25T04:37:03Z",
+    "at": "2026-12-27T07:30:46Z",
     "branch": "main",
-    "conclusion": "failure",
-    "id": 51725671208
+    "conclusion": "success",
+    "id": 52057693852
   },
-  "last_reviewed_utc": "2026-12-25T19:25:00Z",
-  "last_verified_run_id": 51725671208,
+  "last_reviewed_utc": "2026-12-27T18:26:38Z",
+  "last_verified_run_id": 52057693852,
   "metrics_measured": {
     "avg_minutes": 2.01,
     "failure_rate": 0.0,
@@ -76,7 +76,7 @@
     "source": "usage-export"
   },
   "priority_quadrant": "Q4",
-  "reviewed_at": "2026-12-25",
+  "reviewed_at": "2026-12-27",
   "reviewed_by": "hermes-deepseek-flash",
   "runtime_verified": true,
   "schema": "gha-workflow/v1",
@@ -87,7 +87,7 @@
     "workflow_dispatch"
   ],
   "verdict": "RED",
-  "verdict_note": "Run 51725671208 (schedule, failure, 2026-12-25 04:37:03Z). The GoDaddy dump leg timed out on every database: '##[error]ConnectionTimeoutError: 2003: Can't connect to MySQL server on 'p3plzcpnl508313.prod.phx3.secureserver.net:3306' (timed out)' after ~12 min, so the run is a loud partial failure. The two 50webs legs succeeded and uploaded their artifacts (backtests dump 3,012,939,201 bytes + manifest). The two previous scheduled runs succeeded, so this is host reachability, not a code regression. The older silent-partial-backup defect (only guard is total==0) is still a code-level risk. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md.",
+  "verdict_note": "RED held - re-evidencing 2026-12-27. Run 52057693852 (schedule, attempt 3, run_number 228, completed 2026-12-27T07:30:46Z, conclusion success, head f7c46a203): the GoDaddy job concluded SUCCESS while its dump log reads 'EXPORTED 8/9 databases', 'NOT EXPORTED: ejaguiar1_stocks', '##[error]InterfaceError: 2013: Lost connection to MySQL server during query', '##[warning]1 database(s) not dumped' - and the artifact db-backup-2026-12-27.zip (13,977,083 bytes) was uploaded anyway. ejaguiar1_deals also dumped '0 table(s), 0 rows'. This is the known silent-partial defect (the only guard is total==0) actually materializing: one database missing from a green run. Earlier 12-25/12-26 runs failed loudly with a 2003 timeout to p3plzcpnl508313.prod.phx3.secureserver.net. Next run must export 9/9 (or ejaguiar1_deals non-empty) or the run must turn red on a partial export.",
   "workflow_state": "active",
   "output_chain": {
     "writes": "/tmp/db_backups/*.sql.gz combined archive - uploaded as an Actions artifact (90-day) and emailed; not committed to main",

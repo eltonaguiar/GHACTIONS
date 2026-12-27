@@ -34,14 +34,13 @@
  "file": "statistical_validation.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-22T02:29:56Z",
+  "at": "2026-12-27T01:26:02Z",
   "branch": "main",
   "conclusion": "failure",
-  "head_sha": "e21933e6512dba59e4b2b90dd895018e633ba076",
-  "id": 50937291076
+  "id": 52033214750
  },
- "last_reviewed_utc": "2026-12-22T11:26:00Z",
- "last_verified_run_id": 50937291076,
+ "last_reviewed_utc": "2026-12-27T18:26:38Z",
+ "last_verified_run_id": 52033214750,
  "metrics_measured": {
   "avg_minutes": 2.57,
   "failure_rate": 0.0,
@@ -78,7 +77,7 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-22",
+ "reviewed_at": "2026-12-27",
  "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -89,6 +88,6 @@
   "workflow_dispatch"
  ],
  "verdict": "RED",
- "verdict_note": "RED held — re-evidence 2026-12-22. Run 50937291076 (schedule, attempt 3, run_number 218, created 2026-12-22T00:40:26Z, completed 2026-12-22T02:29:56Z, conclusion failure, head e21933e651). Log: '##[error]returns failed statistical validation (1/4 checks)', 'Loaded 2244 closed trades with pnl_pct from alpha_engine/data/closed_picks.json', '  Sample size: 2244', '  Sharpe ratio: -4.244', '  Monte Carlo percentile: 52.2%', '  Bootstrap 95% CI: [-4.700, -3.794]', '  PSR (prob SR > 0): 0.000', '  Validated: False', 'statistical_validator: wrote STATISTICAL_VALIDATION_REPORT.md and alpha_engine/data/statistical_validation_result.json', '##[error]Process completed with exit code 1.'. Prior RED (run 49686038303, 2026-12-16): 2252 closed trades, Sharpe -2.714, PSR 0.000, 1/4 checks. Now 2244 trades, Sharpe -4.244 (worse), PSR 0.000, still 1/4 checks. The validation step fails, so the later commit step does not run (no if: always()); the files never reach main (output_chain.state uncommitted). Consecutive scheduled runs: 50419598383 (12-19 cancelled), 50560583311 (12-20 failure), 50703299306 (12-21 cancelled), 50937291076 (12-22 failure). Whole-log scan: 423 lines, 2 pattern hits (the two ##[error] lines).",
+ "verdict_note": "RED held - re-evidencing 2026-12-27. Run 52033214750 (schedule, attempt 3, run_number 225, completed 2026-12-27T01:26:02Z, conclusion failure, head 53ce29241) now fails with '##[error]only 502 signals, need 1000 (pass --min-signals to lower, not recommended)'. The sample-size red is back (12-25 re-evidence had it cleared and failing 'returns failed statistical validation (1/4 checks)'); neither is a gate to relax - 12-22 measured 2244 closed trades, Sharpe -4.244, PSR 0.000. Next run must clear 1000 signals with real data and then pass the 4 validation checks.",
  "workflow_state": "active"
 }

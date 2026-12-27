@@ -34,14 +34,13 @@
  "file": "auto-shutdown-monitor.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-22T08:54:26Z",
+  "at": "2026-12-27T08:54:16Z",
   "branch": "main",
   "conclusion": "failure",
-  "head_sha": "ea761e6a6739d34e4dc53f969ee9dbb50c7ce252",
-  "id": 51008803307
+  "id": 52080112806
  },
- "last_reviewed_utc": "2026-12-22T11:26:00Z",
- "last_verified_run_id": 51008803307,
+ "last_reviewed_utc": "2026-12-27T18:26:38Z",
+ "last_verified_run_id": 52080112806,
  "metrics_measured": {
   "avg_minutes": 0.93,
   "failure_rate": 0.0,
@@ -78,7 +77,7 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-22",
+ "reviewed_at": "2026-12-27",
  "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -89,6 +88,6 @@
   "workflow_dispatch"
  ],
  "verdict": "RED",
- "verdict_note": "RED held — re-evidence 2026-12-22. Run 51008803307 (schedule, attempt 3, run_number 234, created 2026-12-22T08:17:04Z, completed 2026-12-22T08:54:26Z, conclusion failure, head ea761e6a67). Log: 'Auto-Shutdown Monitor — 47 sources checked', 'Problems: 37', '  🔴 etf_scanner                         n=  30 WR=3% last10_WR=0% Sharpe=-3.57 [HARD_STOP] | drawdown=240% of cumulative profits>20%', '##[error]HARD_STOP sources detected - review the monitor output above', '##[error]Process completed with exit code 1.'. Counts in the report: HARD_STOP 28, DEMOTE_TO_PAPER 4, OK 10, NO_DATA 5 (47 sources). Prior recorded run 49243912867 (2026-12-14) had 40 sources, 31 problems, 23 HARD_STOP, 4 DEMOTE_TO_PAPER: now +7 sources, +6 problems, +5 HARD_STOP. Consecutive failing main runs: 50464109451 (12-19), 50600703203 (12-20), 50759094361 (12-21), 51008803307 (12-22). The second job backfill-pnl succeeded: 'Found 413 rows with NULL pnl_pct and valid entry/exit prices', 'Fixed: 331 rows | Skipped (no valid prices): 54 | Sign violations: 28', 'closed_at backfill: 403 rows'. Whole-log scan: 722 lines, 3 pattern hits (the two ##[error] lines above plus one echoed echo line in the backfill-pnl script).",
+ "verdict_note": "RED held - re-evidencing 2026-12-27. Run 52080112806 (schedule, attempt 3, run_number 247, completed 2026-12-27T08:54:16Z, conclusion failure, head b42ce6bdf) still fails on 'HARD_STOP sources detected'. Live rows: alpha_engine n=100 WR=22% Sharpe=-3.28 dd=16.3% path_sigma=1.73 [HARD_STOP] '-50% loss of notional on 2026-12-21'; QuanEngine n=63 path_sigma=3.42 [HARD_STOP] 'drawdown=3.4 path-sigma>3.0'; bond_scanner n=100 WR=0% Sharpe=-8.99 dd=27.0% path_sigma=3.09 [HARD_STOP]. The drawdown fix from #2594 holds but path_sigma>3.0 and negative-Sharpe sources remain, plus many DEMOTE_TO_PAPER rows at rolling_sharpe<0.5. Next run must show no HARD_STOP sources.",
  "workflow_state": "active"
 }
