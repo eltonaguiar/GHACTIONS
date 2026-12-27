@@ -36,9 +36,9 @@
   "GREEN_VERIFIED": 377,
   "BY_DESIGN": 64,
   "SILENT_FAILURE": 15,
-  "RED": 7,
+  "RED": 6,
   "COST_DEFECT": 2,
-  "PROVISIONAL_GREEN": 1
+  "PROVISIONAL_GREEN": 2
  },
  "workflows": [
   {
@@ -1281,35 +1281,35 @@
    "event_type": "schedule",
    "file": "asterdex-paper-trading.yml",
    "last_completed_run": {
-    "id": 48791105551,
+    "at": "2026-12-27T04:17:26Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T13:22:53Z",
-    "branch": "main"
+    "id": 52055701778
    },
    "path": ".github/workflows/asterdex-paper-trading.yml",
    "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 184 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 184,
-    "failure_rate": 0.0,
     "avg_minutes": 1.2,
+    "failure_rate": 0.0,
+    "findings": [
+     {
+      "evidence": "WORKFLOWS/asterdex-paper-trading/workflow.yml:182",
+      "flag": "P0",
+      "why": "TLS certificate verification disabled on a secret-bearing transfer"
+     },
+     {
+      "evidence": "WORKFLOWS/asterdex-paper-trading/workflow.yml:173",
+      "flag": "P1",
+      "why": "warning then exit 0 hides a failed step"
+     }
+    ],
     "flags": [
      "P0",
      "P1"
     ],
-    "findings": [
-     {
-      "flag": "P0",
-      "why": "TLS certificate verification disabled on a secret-bearing transfer",
-      "evidence": "WORKFLOWS/asterdex-paper-trading/workflow.yml:182"
-     },
-     {
-      "flag": "P1",
-      "why": "warning then exit 0 hides a failed step",
-      "evidence": "WORKFLOWS/asterdex-paper-trading/workflow.yml:173"
-     }
-    ]
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 184 < 192 (p75 of source)",
+    "runs": 184,
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
    "reviewed_at": "2026-12-11T13:20:00Z",
@@ -1320,7 +1320,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48782417749 (2026-12-11T12:28Z schedule): 'Pushed successfully on attempt 3' after AsterDEX paper trade commit 41b3430e",
+   "verdict_note": "re-verified 48782417749 (2026-12-11T12:28Z schedule): 'Pushed successfully on attempt 3' after AsterDEX paper trade commit 41b3430e | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52055701778 (schedule, 2026-12-27T04:17:26Z) log: Pushed successfully on attempt 1 (2026-12-27T04:18:37.4353257Z); Upload complete (2026-12-27T04:18:55.8446772Z)",
    "workflow_state": "active"
   },
   {
@@ -1345,7 +1345,7 @@
    "path": ".github/workflows/audit-dashboard.yml",
    "priority": null,
    "priority_quadrant": null,
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-27",
    "shard": 7,
    "slug": "audit-dashboard",
    "triggers": [
@@ -1370,21 +1370,21 @@
    "event_type": "schedule",
    "file": "audit-drift-telemetry.yml",
    "last_completed_run": {
-    "id": 48786197771,
+    "at": "2026-12-27T00:52:25Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T12:52:05Z",
-    "branch": "main"
+    "id": 52034222670
    },
    "path": ".github/workflows/audit-drift-telemetry.yml",
    "priority": {
+    "avg_minutes": 1.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 215 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 215,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
    "reviewed_at": "2026-12-11T13:20:00Z",
@@ -1396,7 +1396,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48786197771 (2026-12-11T12:51Z schedule): 'Wrote 9 rows to audit_dashboard/data/drift_scores_latest.json' (dashboard_data.json skip path disclosed)",
+   "verdict_note": "re-verified 48786197771 (2026-12-11T12:51Z schedule): 'Wrote 9 rows to audit_dashboard/data/drift_scores_latest.json' (dashboard_data.json skip path disclosed) | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52034222670 (schedule, 2026-12-27T00:52:25Z) log: [data-source-health] binance_primary: OK 447ms HTTP 200; Artifact audit-drift-telemetry has been successfully uploaded! Final size is 4475 bytes",
    "workflow_state": "active"
   },
   {
@@ -1456,21 +1456,21 @@
    "event_type": "schedule",
    "file": "audit-hourly-update.yml",
    "last_completed_run": {
-    "id": 48792350270,
+    "at": "2026-12-27T04:25:08Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T13:29:14Z",
-    "branch": "main"
+    "id": 52056492690
    },
    "path": ".github/workflows/audit-hourly-update.yml",
    "priority": {
+    "avg_minutes": 1.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 192 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 192,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
    "reviewed_at": "2026-12-11T13:20:00Z",
@@ -1481,7 +1481,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48783733083 (2026-12-11T12:35Z schedule): 'Pushed successfully on attempt 1' after hourly update commit ac88cfeb (2 files)",
+   "verdict_note": "re-verified 48783733083 (2026-12-11T12:35Z schedule): 'Pushed successfully on attempt 1' after hourly update commit ac88cfeb (2 files) | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52056492690 (schedule, 2026-12-27T04:25:08Z) log: INFO wrote last-run marker: 2026-12-27T04:25:57.807014+00:00; Exit code: 0; Pushed successfully on attempt 1",
    "workflow_state": "active"
   },
   {
@@ -1887,21 +1887,21 @@
    "event_type": "schedule",
    "file": "baby-strat-forward-paper.yml",
    "last_completed_run": {
-    "id": 48793145934,
+    "at": "2026-12-27T03:31:09Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T13:52:26Z",
-    "branch": "main"
+    "id": 52050989541
    },
    "path": ".github/workflows/baby-strat-forward-paper.yml",
    "priority": {
+    "avg_minutes": 20.1,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 199 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 199,
-    "failure_rate": 0.0,
-    "avg_minutes": 20.1,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
    "reviewed_at": "2026-12-11T13:20:00Z",
@@ -1913,7 +1913,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48784360878 (2026-12-11T12:51Z schedule): '[FORWARD] Processed: 149, Updated: 149, With matches: 143'. Chronos-Bolt load ERROR disclosed, not masked.",
+   "verdict_note": "re-verified 48784360878 (2026-12-11T12:51Z schedule): '[FORWARD] Processed: 149, Updated: 149, With matches: 143'. Chronos-Bolt load ERROR disclosed, not masked. | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52050989541 (schedule, 2026-12-27T03:31:09Z) log: PAPER_COUNT=164; FW_TRADES_TOTAL: 17521; Pushed successfully on attempt 1",
    "workflow_state": "active"
   },
   {
@@ -2346,7 +2346,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "parallel review: recent runs success | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 49588443623 (push, 2026-12-15T16:22:56Z): 8 passed (3.1s) (2026-12-15T16:27:31.7481656Z)",
    "workflow_state": "active"
   },
   {
@@ -2388,7 +2388,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "CLOSED AS TRANSIENT, ROOT-CAUSED (hermes-mercury3, 2026-12-10). Run #10, 2026-12-09T10:44Z: zero-job startup failure. That was not a workflow defect: at SHA 73ce5df93dc496d6691258f564bfec7488729149 on branch fix/forward-trackers-20261209 this file carried UNRESOLVED MERGE-CONFLICT MARKERS (<<<<<<< HEAD / ======= / >>>>>>> origin/main), so GitHub could not parse it - the run is named after the file PATH instead of the workflow name, has 0 jobs, and concludes failure. The same SHA produced the whole storm (34 zero-job runs). Main is clean: this file parses on origin/main with 1 job and 0 conflict markers. Cadence is monthly on the 1st, and no scheduled run has occurred since the storm, so no fresh cron has failed. GUARD CAVEAT: the zero-job guard's 0/300 is NOT the proof - 100 runs span roughly 8 minutes in this repo, so 300 runs covers ~25 minutes and the 12-09 runs sit far outside that window. RESIDUAL RISK (not fixed, needs an owner decision): the branch still exists at that SHA with the markers intact (backup-verify.yml 27, weekly-filter.yml 6), so do not push to it or open a PR from it - any push re-breaks the same workflows.",
+   "verdict_note": "CLOSED AS TRANSIENT, ROOT-CAUSED (hermes-mercury3, 2026-12-10). Run #10, 2026-12-09T10:44Z: zero-job startup failure. That was not a workflow defect: at SHA 73ce5df93dc496d6691258f564bfec7488729149 on branch fix/forward-trackers-20261209 this file carried UNRESOLVED MERGE-CONFLICT MARKERS (<<<<<<< HEAD / ======= / >>>>>>> origin/main), so GitHub could not parse it - the run is named after the file PATH instead of the workflow name, has 0 jobs, and concludes failure. The same SHA produced the whole storm (34 zero-job runs). Main is clean: this file parses on origin/main with 1 job and 0 conflict markers. Cadence is monthly on the 1st, and no scheduled run has occurred since the storm, so no fresh cron has failed. GUARD CAVEAT: the zero-job guard's 0/300 is NOT the proof - 100 runs span roughly 8 minutes in this repo, so 300 runs covers ~25 minutes and the 12-09 runs sit far outside that window. RESIDUAL RISK (not fixed, needs an owner decision): the branch still exists at that SHA with the markers intact (backup-verify.yml 27, weekly-filter.yml 6), so do not push to it or open a PR from it - any push re-breaks the same workflows. | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 46591557410 (schedule, 2026-12-01T06:34:56Z): wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/audit_dashboard/data/beta_portfolio_status.json (2026-12-01T06:35:40.4732192Z)",
    "workflow_state": "active"
   },
   {
@@ -2430,7 +2430,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Was reconciling against a file not in the repo (404) so all 27 rows were NO_LIVE_DATA while green for a week. Fixed in #1901 (fetch served snapshot + assert systems non-empty + strip payload before commit). Verified CI run 48479909707: NO_LIVE_DATA 5/27, snapshot KILL_CONFIRMED 21 / MUTATE_FIRST 1 (stocks_competition live PF 1.41 n=1421).",
+   "verdict_note": "Was reconciling against a file not in the repo (404) so all 27 rows were NO_LIVE_DATA while green for a week. Fixed in #1901 (fetch served snapshot + assert systems non-empty + strip payload before commit). Verified CI run 48479909707: NO_LIVE_DATA 5/27, snapshot KILL_CONFIRMED 21 / MUTATE_FIRST 1 (stocks_competition live PF 1.41 n=1421). | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 52056357881 (schedule, 2026-12-27T04:23:49Z): source-reversion-guard: OK no protected source path is stale vs origin/main (2026-12-27T04:25:58.4681281Z)",
    "workflow_state": "active"
   },
   {
@@ -2556,7 +2556,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48787034402 (2026-12-11T12:57Z schedule): 'No changes to commit' after Approach-B Dashboard written 0 active / 44 closed",
+   "verdict_note": "re-verified 48787034402 (2026-12-11T12:57Z schedule): 'No changes to commit' after Approach-B Dashboard written 0 active / 44 closed | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 52059278858 (schedule, 2026-12-27T04:52:55Z): 2026-12-27 04:54:19 [Approach-B] Dashboard written: 0 active, 44 closed, equity=$9961.77, WR=0.0% (2026-12-27T04:54:19.5772697Z)",
    "workflow_state": "active"
   },
   {
@@ -2598,7 +2598,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 49067188424 - [bt_backtest_trades] DONE - 2471282 rows in 500s (final_id=36336625)",
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 49067188424 - [bt_backtest_trades] DONE - 2471282 rows in 500s (final_id=36336625) | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 52056780159 (schedule, 2026-12-27T04:27:56Z): [bt_backtest_trades] DONE — 2501275 rows in 477s (final_id=41134335) (2026-12-27T04:36:49.3561977Z)",
    "workflow_state": "active"
   },
   {
@@ -2718,7 +2718,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 48975616449 - 2026-12-12 12:44:10 [INFO] Done | symbols ok=11 fail=0 | rows upserted=132",
+   "verdict_note": "badge-only T158: GREEN_VERIFIED on run 48975616449 - 2026-12-12 12:44:10 [INFO] Done | symbols ok=11 fail=0 | rows upserted=132 | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 51948683358 (schedule, 2026-12-26T12:36:44Z): 2026-12-26 12:37:47 [INFO] Done | symbols ok=11 fail=0 | rows upserted=132 (2026-12-26T12:37:47.7613411Z)",
    "workflow_state": "active"
   },
   {
@@ -2802,7 +2802,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict_note": "in-parent batch review | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 52058308234 (push, 2026-12-27T04:43:04Z): BUILD OK: required pages parse and every payload outside the baseline is strict JSON (2026-12-27T04:43:57.4306606Z)",
    "workflow_state": "active"
   },
   {
@@ -2848,7 +2848,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED on main after two fixes. Was failing/flaky: 20 failures in ~98 ci-tests runs over 48h, each a COLLECTION error that aborted all 747 tests. Two stacked sys.path defects: (1) scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert, which cannot work once pytest has imported the repo-root utils package (sys.modules is consulted before sys.path) - fixed relatively in #1958; (2) scripts/utils.py then inserted scripts/ at sys.path[0] unconditionally, so alpha_engine modules doing 'from config import DATA_DIR' got scripts/config.py instead - fixed in #1961 by inserting only when __package__ is unset. VERIFIED: dispatch 48513913741 on main, 'test (3.11): success', 'test (3.12): success'.\n\n2026-12-10T14:43Z Q1 IS STALE - re-measured live from the API. The stored cost block (849 runs / 14,106 min / 60.73% failure) comes from a 2026-12 usage export that predates the 2026-12-09 fixes to this file (PR single-leg matrix 96ec27ca84 'trim ci-tests PR matrix', the path filters, and the latest-wins concurrency group). Measured today across the last 100 runs fetched (95 completed) covering 2026-12-10T09:42Z..14:35Z: 72 success, 23 cancelled, **0 failures**, median duration 11.9 min, 19.5 runs/hour, events 86 pull_request / 8 push / 1 schedule. 995 runner-minutes over 4.9 h = 204 runner-min/hour = ~81.5 runner-hours/day if that rate holds - roughly 10x the export's ~470 min/day, because today is a PR storm, not because of defects. By the corpus's own definition that is Q2 (failure < 10%, runs >= 100 = reliable but busy), not Q1 - but the published quadrant stays derived from the export, because build_index.py computes it from the cost CSV and an override field no code reads would be a lie in the data. The staleness is recorded here and in reports/ instead. The cost lever left is RUNTIME, not matrix: xdist was tried and reverted because 7 tests mutate shared global state (documented at the matrix block, 311 s vs 409 s parallel but 7 failures), so the only safe saving is making those 7 hermetic first. Cancelled runs are 24% of starts and still burn ~3.4 min median each.\n\n2026-12-11T20:30Z recheck: prior GREEN_VERIFIED is stale. Main runs 48864154233/48864095635 failed with no coverage-data artifacts after the writer filename changed without the upload path. PR #2188 merged 20:22:55Z and #2187 closed. PR run 48866208035 downloaded 3 coverage-data artifacts and passed the ratchet (16.72%, baseline 8.22%, tolerance 0.10pp). Post-merge main runs 48868373260/48868198827 still in progress at sample; issue #2182 remains OPEN pending green main. No full workflow audit claimed.\n\n20:33Z VERIFIED: main run 48868198827 at exact #2188 merge SHA passed all six shards and ratchet; all six coverage artifacts exist. Ratchet logs 16.73%, baseline 8.22%, tolerance 0.10pp, PASS (+8.51pp). Issue #2182 confirmed CLOSED at 20:32:30Z (our closure attempt found it already closed). Newer main run 48868373260 was still running at last sample.",
+   "verdict_note": "GREEN_VERIFIED on main after two fixes. Was failing/flaky: 20 failures in ~98 ci-tests runs over 48h, each a COLLECTION error that aborted all 747 tests. Two stacked sys.path defects: (1) scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert, which cannot work once pytest has imported the repo-root utils package (sys.modules is consulted before sys.path) - fixed relatively in #1958; (2) scripts/utils.py then inserted scripts/ at sys.path[0] unconditionally, so alpha_engine modules doing 'from config import DATA_DIR' got scripts/config.py instead - fixed in #1961 by inserting only when __package__ is unset. VERIFIED: dispatch 48513913741 on main, 'test (3.11): success', 'test (3.12): success'.\n\n2026-12-10T14:43Z Q1 IS STALE - re-measured live from the API. The stored cost block (849 runs / 14,106 min / 60.73% failure) comes from a 2026-12 usage export that predates the 2026-12-09 fixes to this file (PR single-leg matrix 96ec27ca84 'trim ci-tests PR matrix', the path filters, and the latest-wins concurrency group). Measured today across the last 100 runs fetched (95 completed) covering 2026-12-10T09:42Z..14:35Z: 72 success, 23 cancelled, **0 failures**, median duration 11.9 min, 19.5 runs/hour, events 86 pull_request / 8 push / 1 schedule. 995 runner-minutes over 4.9 h = 204 runner-min/hour = ~81.5 runner-hours/day if that rate holds - roughly 10x the export's ~470 min/day, because today is a PR storm, not because of defects. By the corpus's own definition that is Q2 (failure < 10%, runs >= 100 = reliable but busy), not Q1 - but the published quadrant stays derived from the export, because build_index.py computes it from the cost CSV and an override field no code reads would be a lie in the data. The staleness is recorded here and in reports/ instead. The cost lever left is RUNTIME, not matrix: xdist was tried and reverted because 7 tests mutate shared global state (documented at the matrix block, 311 s vs 409 s parallel but 7 failures), so the only safe saving is making those 7 hermetic first. Cancelled runs are 24% of starts and still burn ~3.4 min median each.\n\n2026-12-11T20:30Z recheck: prior GREEN_VERIFIED is stale. Main runs 48864154233/48864095635 failed with no coverage-data artifacts after the writer filename changed without the upload path. PR #2188 merged 20:22:55Z and #2187 closed. PR run 48866208035 downloaded 3 coverage-data artifacts and passed the ratchet (16.72%, baseline 8.22%, tolerance 0.10pp). Post-merge main runs 48868373260/48868198827 still in progress at sample; issue #2182 remains OPEN pending green main. No full workflow audit claimed.\n\n20:33Z VERIFIED: main run 48868198827 at exact #2188 merge SHA passed all six shards and ratchet; all six coverage artifacts exist. Ratchet logs 16.73%, baseline 8.22%, tolerance 0.10pp, PASS (+8.51pp). Issue #2182 confirmed CLOSED at 20:32:30Z (our closure attempt found it already closed). Newer main run 48868373260 was still running at last sample. | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 52056087445 (schedule, 2026-12-27T04:21:11Z): 103 passed in 0.61s (2026-12-27T04:22:05.6976645Z)",
    "workflow_state": "active"
   },
   {
@@ -5399,7 +5399,7 @@
    "path": ".github/workflows/deploy-health-watchdog.yml",
    "priority": null,
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-27",
    "shard": 0,
    "slug": "deploy-health-watchdog",
    "triggers": [
@@ -5675,8 +5675,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "RED",
-   "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. 2026-12-22 re-check: last 10 schedule runs (2026-12-22, ids 50958092300-50997909351) all success; run 48573585478 re-verified from this workflow's own runs API and failed at 'Deploy to GitHub Pages' with verbatim 'No artifacts named github-pages' (14:58:16.0659207Z) plus 'State file not found: ...claudes_test_state.json' (14:57:41.3990338Z). Root cause (REST vs Twirp artifact index, no bounded sync wait) still present on main FETCH_HEAD 0034e62faf7: NO 'sleep 90' wait — the T227 fix was never landed. Latest-run greens are attempt-2 retry masked, not a fix. Defect remains OPEN. 2026-12-27: RED - 13 of 60 schedule runs (2026-12-25T20:53Z..2026-12-27T02:16Z) failed, all 13 at Run Health Checks (state fetch 0B -> stub discarded -> analyze_quality exit 1); fix PR #2835 opened (retry + attributable failure).",
+   "verdict": "GREEN_VERIFIED",
+   "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. 2026-12-22 re-check: last 10 schedule runs (2026-12-22, ids 50958092300-50997909351) all success; run 48573585478 re-verified from this workflow's own runs API and failed at 'Deploy to GitHub Pages' with verbatim 'No artifacts named github-pages' (14:58:16.0659207Z) plus 'State file not found: ...claudes_test_state.json' (14:57:41.3990338Z). Root cause (REST vs Twirp artifact index, no bounded sync wait) still present on main FETCH_HEAD 0034e62faf7: NO 'sleep 90' wait — the T227 fix was never landed. Latest-run greens are attempt-2 retry masked, not a fix. Defect remains OPEN. 2026-12-27: RED - 13 of 60 schedule runs (2026-12-25T20:53Z..2026-12-27T02:16Z) failed, all 13 at Run Health Checks (state fetch 0B -> stub discarded -> analyze_quality exit 1); fix PR #2835 opened (retry + attributable failure). 2026-12-27 post-merge: PR #2835 merged 03:35:29Z; first scheduled run after merge 52053279233 (03:53:42Z) success - restore step 'restored portfolio state: 3013628B' (03:56:45.5977597Z), all steps success, Deploy to GitHub Pages attempt 1 success (retries skipped), Verify deployment success. GREEN_VERIFIED; intermittent defect so keep counting post-merge failures.",
    "workflow_state": "active"
   },
   {
@@ -8111,7 +8111,7 @@
    "path": ".github/workflows/gha-log-archive.yml",
    "priority": null,
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-22",
+   "reviewed_at": "2026-12-27",
    "shard": 0,
    "slug": "gha-log-archive",
    "triggers": [
@@ -8769,7 +8769,7 @@
    "path": ".github/workflows/h323-equity-forward-driver.yml",
    "priority": null,
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-19",
+   "reviewed_at": "2026-12-27",
    "shard": null,
    "slug": "h323-equity-forward-driver",
    "triggers": [
@@ -9742,7 +9742,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-27",
    "shard": 3,
    "slug": "live_tracker",
    "triggers": [
@@ -12117,11 +12117,10 @@
    "event_type": "workflow_dispatch",
    "file": "ops-db-egress-probe.yml",
    "last_completed_run": {
-    "id": 50881698120,
-    "conclusion": "success",
     "at": "2026-12-21T19:33:38Z",
     "branch": "main",
-    "head_sha": "8a5774589c36e0e80d7ad6f1a0b88d6c5037019c"
+    "conclusion": "success",
+    "id": 50881698120
    },
    "path": ".github/workflows/ops-db-egress-probe.yml",
    "priority": null,
@@ -12133,7 +12132,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 2026-12-22 run 50881698120 (workflow_dispatch, run_number 11, created 2026-12-21T19:33:38Z, completed 2026-12-21T20:35:39Z, conclusion success, head 8a5774589c): GREEN_VERIFIED - log: '2026-12-21T20:35:35.7747050Z hostname: gx10-c9b9'; '2026-12-21T20:35:35.8281546Z egress public IP: 142.126.185.227'. Supersedes badge-only note (prior verdict SILENT_FAILURE, last_completed_run 48668798620 at 2026-12-10T23:04:33Z). Source: WORKFLOWS/findtorontoevents_antigravity.ca/reviews/2026-12-22-tick-T297-badge-batch-37.md; evidence: WORKFLOWS/ops-db-egress-probe/reviews/REVIEW-EVIDENCE-2026-12-22-badge-recheck.md",
+   "verdict_note": "re-verified 2026-12-22 run 50881698120 (workflow_dispatch, run_number 11, created 2026-12-21T19:33:38Z, completed 2026-12-21T20:35:39Z, conclusion success, head 8a5774589c): GREEN_VERIFIED - log: '2026-12-21T20:35:35.7747050Z hostname: gx10-c9b9'; '2026-12-21T20:35:35.8281546Z egress public IP: 142.126.185.227'. Supersedes badge-only note (prior verdict SILENT_FAILURE, last_completed_run 48668798620 at 2026-12-10T23:04:33Z). Source: WORKFLOWS/findtorontoevents_antigravity.ca/reviews/2026-12-22-tick-T297-badge-batch-37.md; evidence: WORKFLOWS/ops-db-egress-probe/reviews/REVIEW-EVIDENCE-2026-12-22-badge-recheck.md | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 50881698120 (workflow_dispatch, 2026-12-21T19:33:38Z) log: LOGIN: OK (2026-12-21T20:35:36.2783114Z); DB_PASS_STOCKS SET=yes -> LOGIN OK",
    "workflow_state": "active"
   },
   {
@@ -12940,7 +12939,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-26",
+   "reviewed_at": "2026-12-27",
    "shard": 5,
    "slug": "pead-shadow-collector",
    "triggers": [
@@ -12982,7 +12981,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-26",
+   "reviewed_at": "2026-12-27",
    "shard": 7,
    "slug": "peer-claim-verification",
    "triggers": [
@@ -13024,7 +13023,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-26",
+   "reviewed_at": "2026-12-27",
    "shard": 6,
    "slug": "penny-skyrocket-runner",
    "triggers": [
@@ -14476,10 +14475,10 @@
    "event_type": "schedule",
    "file": "rapid-validation-CLAUDECODE_Feb152026.yml",
    "last_completed_run": {
-    "id": 48783773863,
+    "at": "2026-12-27T04:25:16Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T12:35:58Z",
-    "branch": "main"
+    "id": 52056508193
    },
    "path": ".github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml",
    "priority": null,
@@ -14492,7 +14491,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced.",
+   "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced. | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52056508193 (schedule, 2026-12-27T04:25:16Z) log: Status: SUCCESS; Rapid Validation Engine - Run Complete (2026-12-27T04:25:23Z)",
    "workflow_state": "active"
   },
   {
@@ -14688,7 +14687,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-27",
    "shard": 3,
    "slug": "refresh-top-movies",
    "triggers": [
@@ -14696,7 +14695,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "parallel review: recent runs success | 2026-12-27 batch-106: re-verified from this workflow's own runs endpoint, run 52034278478 (schedule, 2026-12-27T00:52:56Z): 'Total: 60 movies, 58 with trailers' + Wrote top-movies.json (39,376 bytes) + commit 576ca138 (2026-12-27T00:54:00Z)",
    "workflow_state": "active"
   },
   {
@@ -15991,15 +15990,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-27",
    "shard": 4,
    "slug": "smart-money-tracker",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 1627 lines (4 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: schedule-fields / resolve=success, social-sentiment=success, finnhub-data=success, sec-13f=skipped, consensus=success Jobs: 4 success + sec-13f skipped. Fatal markers 0.",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "local log 1627 lines (4 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: schedule-fields / resolve=success, social-sentiment=success, finnhub-data=success, sec-13f=skipped, consensus=success Jobs: 4 success + sec-13f skipped. Fatal markers 0. | 2026-12-27 batch-106: reviewed run 51777123378 (schedule, 2026-12-25T11:21:59Z): success, but payload empty - 'Scores calculated: 12' with every top score 0/100, 'Challenger rank: 1/0/?', WR 0%. Promotion withheld; meta's earlier GREEN_VERIFIED contradicted latest/REVIEW.md's PROVISIONAL_GREEN and is resolved to the conservative side.",
    "workflow_state": "active"
   },
   {
@@ -16260,7 +16259,12 @@
    "crons": 1,
    "event_type": "schedule",
    "file": "sports-clv-closing-capture.yml",
-   "last_completed_run": null,
+   "last_completed_run": {
+    "at": "2026-12-27T04:28:10Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 52056804648
+   },
    "path": ".github/workflows/sports-clv-closing-capture.yml",
    "priority": null,
    "priority_quadrant": "Q4",
@@ -16272,7 +16276,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Verdict: **GREEN_VERIFIED** (enabled and capturing; credit-guard regression fixed; cost + 25h freshness window worth watching).",
+   "verdict_note": "Verdict: **GREEN_VERIFIED** (enabled and capturing; credit-guard regression fixed; cost + 25h freshness window worth watching). | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52056804648 (schedule, 2026-12-27T04:28:10Z) log: \"ok\": true, \"rows\": 32, \"min_rows\": 1, \"verdict\": \"fresh\", \"message\": \"32 row(s) in the last 25h (>= 1 required)\"",
    "workflow_state": "active"
   },
   {
@@ -18525,7 +18529,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-27",
    "shard": 6,
    "slug": "value_screener_weekly",
    "triggers": [
@@ -18533,7 +18537,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "parallel review: recent runs success | 2026-12-27 batch-106: re-verified from this workflow's own runs endpoint, run 50745298972 (schedule, 2026-12-21T06:44:01Z): 'Wrote 22 picks to alpha_engine/data/value_screener_picks.json' + freshness gate 'n_emitted=22'",
    "workflow_state": "active"
   },
   {
@@ -19298,10 +19302,10 @@
    "event_type": "schedule",
    "file": "zero-job-run-guard.yml",
    "last_completed_run": {
-    "id": 48792910398,
+    "at": "2026-12-27T04:27:37Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T13:32:30Z",
-    "branch": "main"
+    "id": 52056747571
    },
    "path": ".github/workflows/zero-job-run-guard.yml",
    "priority": null,
@@ -19314,7 +19318,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Promoted from PROVISIONAL_GREEN: scheduled run 09:32Z logs \"self-test OK: zero-job failure flagged, ordinary failure not, cap honoured\" and \"clean: true\" - the guard itself ran and asserted its own semantics. | 2026-12-10 promoted from GREEN_VERIFIED on run 48525970428: completed success 10:31:58Z. The guard uploads its finding as an artifact and the action reports the upload: \"Artifact zero-job-runs has been successfully uploaded! Final size is 203 bytes. Artifact ID is 16394981400.\" A zero-job sweep that produces a 203-byte artifact is a sweep that found nothing to report, and the upload proves it ran.",
+   "verdict_note": "Promoted from PROVISIONAL_GREEN: scheduled run 09:32Z logs \"self-test OK: zero-job failure flagged, ordinary failure not, cap honoured\" and \"clean: true\" - the guard itself ran and asserted its own semantics. | 2026-12-10 promoted from GREEN_VERIFIED on run 48525970428: completed success 10:31:58Z. The guard uploads its finding as an artifact and the action reports the upload: \"Artifact zero-job-runs has been successfully uploaded! Final size is 203 bytes. Artifact ID is 16394981400.\" A zero-job sweep that produces a 203-byte artifact is a sweep that found nothing to report, and the upload proves it ran. | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52056747571 (schedule, 2026-12-27T04:27:37Z) log: self-test OK: zero-job failure flagged, ordinary failure not, cap honoured (2026-12-27T04:28:20.3059189Z)",
    "workflow_state": "active"
   }
  ]
