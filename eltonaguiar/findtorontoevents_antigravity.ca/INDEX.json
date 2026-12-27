@@ -12,14 +12,14 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 64,
-  "GREEN_VERIFIED": 377,
-  "RED": 7,
+  "GREEN_VERIFIED": 378,
+  "RED": 6,
   "SILENT_FAILURE": 15,
   "PROVISIONAL_GREEN": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 81,
-  "STABLE": 346,
+  "ACTIVE_WORK": 80,
+  "STABLE": 347,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -1436,7 +1436,7 @@
    "event_type": null,
    "priority_quadrant": null,
    "priority": null,
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 48782261639,
     "conclusion": "success",
@@ -1444,7 +1444,7 @@
     "branch": "main"
    },
    "final_state": "COST_ONLY",
-   "last_verified_run_id": 48782261639,
+   "last_verified_run_id": 52032308267,
    "feature_disabled_note": "avg 74.3 min/run over 76 runs (5649.0 min total) is a cost defect, not a failure (verdict=GREEN_VERIFIED, last conclusion='success')",
    "cost": {
     "minutes": 5649.0,
@@ -5787,7 +5787,7 @@
    "event_type": "schedule",
    "priority_quadrant": "Q?",
    "priority": null,
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 49244121916,
     "conclusion": "success",
@@ -5795,7 +5795,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 49244121916,
+   "last_verified_run_id": 52049583781,
    "feature_disabled_note": "",
    "cost": null,
    "verdict_note": "GREEN_VERIFIED on scheduled main run 49244121916 (2026-12-14T08:26Z): all probes PASS. 07:58Z run 49239750684 failed UPSTREAM-only \u2014 net_pair_fingerprint/net_goldmine_maintenance returned an HTML bot/rate interstitial instead of JSON; cleared 28 min later with no code change. Last 8 runs 7 success / 1 flake. Open owner item: endpoint_watchdog_baseline.json still has pre-rotation TORONTOEVENT_DB_USER/PASS timestamps (baseline 12-10 vs rotated 12-11) so every run warns."
@@ -6043,7 +6043,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -6078,9 +6078,9 @@
     "at": "2026-12-19T06:17:23Z",
     "branch": "main"
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. 2026-12-22 re-check: last 10 schedule runs (2026-12-22, ids 50958092300-50997909351) all success; run 48573585478 re-verified from this workflow's own runs API and failed at 'Deploy to GitHub Pages' with verbatim 'No artifacts named github-pages' (14:58:16.0659207Z) plus 'State file not found: ...claudes_test_state.json' (14:57:41.3990338Z). Root cause (REST vs Twirp artifact index, no bounded sync wait) still present on main FETCH_HEAD 0034e62faf7: NO 'sleep 90' wait \u2014 the T227 fix was never landed. Latest-run greens are attempt-2 retry masked, not a fix. Defect remains OPEN. 2026-12-27: RED - 13 of 60 schedule runs (2026-12-25T20:53Z..2026-12-27T02:16Z) failed, all 13 at Run Health Checks (state fetch 0B -> stub discarded -> analyze_quality exit 1); fix PR #2835 opened (retry + attributable failure).",
+   "final_state": "STABLE",
+   "last_verified_run_id": 52053279233,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 1693.0,
     "runs": 393,
@@ -6088,7 +6088,7 @@
     "avg_minutes_per_run": 4.3,
     "wasted_minutes": 18.3
    },
-   "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. 2026-12-22 re-check: last 10 schedule runs (2026-12-22, ids 50958092300-50997909351) all success; run 48573585478 re-verified from this workflow's own runs API and failed at 'Deploy to GitHub Pages' with verbatim 'No artifacts named github-pages' (14:58:16.0659207Z) plus 'State file not found: ...claudes_test_state.json' (14:57:41.3990338Z). Root cause (REST vs Twirp artifact index, no bounded sync wait) still present on main FETCH_HEAD 0034e62faf7: NO 'sleep 90' wait \u2014 the T227 fix was never landed. Latest-run greens are attempt-2 retry masked, not a fix. Defect remains OPEN. 2026-12-27: RED - 13 of 60 schedule runs (2026-12-25T20:53Z..2026-12-27T02:16Z) failed, all 13 at Run Health Checks (state fetch 0B -> stub discarded -> analyze_quality exit 1); fix PR #2835 opened (retry + attributable failure)."
+   "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. 2026-12-22 re-check: last 10 schedule runs (2026-12-22, ids 50958092300-50997909351) all success; run 48573585478 re-verified from this workflow's own runs API and failed at 'Deploy to GitHub Pages' with verbatim 'No artifacts named github-pages' (14:58:16.0659207Z) plus 'State file not found: ...claudes_test_state.json' (14:57:41.3990338Z). Root cause (REST vs Twirp artifact index, no bounded sync wait) still present on main FETCH_HEAD 0034e62faf7: NO 'sleep 90' wait \u2014 the T227 fix was never landed. Latest-run greens are attempt-2 retry masked, not a fix. Defect remains OPEN. 2026-12-27: RED - 13 of 60 schedule runs (2026-12-25T20:53Z..2026-12-27T02:16Z) failed, all 13 at Run Health Checks (state fetch 0B -> stub discarded -> analyze_quality exit 1); fix PR #2835 opened (retry + attributable failure). 2026-12-27 post-merge: PR #2835 merged 03:35:29Z; first scheduled run after merge 52053279233 (03:53:42Z) success - restore step 'restored portfolio state: 3013628B' (03:56:45.5977597Z), all steps success, Deploy to GitHub Pages attempt 1 success (retries skipped), Verify deployment success. GREEN_VERIFIED; intermittent defect so keep counting post-merge failures."
   },
   {
    "slug": "deploy-vetted-picks",
@@ -8696,7 +8696,7 @@
    "event_type": "schedule",
    "priority_quadrant": "Q?",
    "priority": null,
-   "reviewed_at": "2026-12-22",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 51050121734,
     "conclusion": "success",
@@ -8705,7 +8705,7 @@
     "head_sha": "d746f7eb406eecd99944f98fc44f85d7737889c9"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 51050121734,
+   "last_verified_run_id": 52046729049,
    "feature_disabled_note": "",
    "cost": null,
    "verdict_note": "re-verified 2026-12-22 run 51050121734 (schedule, run_number 565, created 2026-12-22T11:50:32Z, completed 2026-12-22T11:51:34Z, conclusion success, head d746f7eb40): GREEN_VERIFIED - log: '2026-12-22T11:51:30.5688351Z 600 runs in the last 3d, 0 not archived yet'; '2026-12-22T11:51:30.5689039Z archived 0 new run(s); 0 failed; index has 3614 entries'. Supersedes badge-only note (prior verdict GREEN_VERIFIED, last_completed_run 49187855982 at 2026-12-14T00:52:13Z). Source: WORKFLOWS/findtorontoevents_antigravity.ca/reviews/2026-12-22-tick-T296-badge-batch-36.md; evidence: WORKFLOWS/gha-log-archive/reviews/REVIEW-EVIDENCE-2026-12-22-badge-recheck.md"
@@ -9397,7 +9397,7 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": null,
-   "reviewed_at": "2026-12-19",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 50393239996,
     "conclusion": "success",
@@ -9405,7 +9405,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 50393239996,
+   "last_verified_run_id": 51851302650,
    "feature_disabled_note": "",
    "cost": {
     "minutes": null,
@@ -10440,7 +10440,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 48792780443,
     "conclusion": "success",
@@ -10448,7 +10448,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48792780443,
+   "last_verified_run_id": 52044462425,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 354.0,
@@ -13874,7 +13874,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-26",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 48174052135,
     "conclusion": "success",
@@ -13882,7 +13882,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48174052135,
+   "last_verified_run_id": 51855913120,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 44.0,
@@ -13919,7 +13919,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-26",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 47766262727,
     "conclusion": "success",
@@ -13927,7 +13927,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 47766262727,
+   "last_verified_run_id": 50744817252,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 3.0,
@@ -13964,7 +13964,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-26",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 48326814371,
     "conclusion": "success",
@@ -13972,7 +13972,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48326814371,
+   "last_verified_run_id": 51800879059,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 11.0,
