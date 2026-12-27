@@ -25,3 +25,10 @@
 2026-12-21T20:35:36.5926791Z DB_PASS_STOCKS   SET=yes  -> LOGIN OK
 2026-12-21T20:35:36.5927480Z MYSQL_PASSWORD   SET=yes  -> LOGIN OK
 ```
+
+## 2026-12-27 batch-104 re-verification
+
+Verdict stays `GREEN_VERIFIED`; this is now backed by run id + runtime log, not the badge. Run **50881698120** resolved from this workflow's own runs endpoint: event `workflow_dispatch`, head branch `main`, created 2026-12-21T19:33:38Z, conclusion `success`.
+
+- `2026-12-21T20:35:36.2783114Z LOGIN: OK`
+- `2026-12-21T20:35:36.5926791Z DB_PASS_STOCKS   SET=yes  -> LOGIN OK`

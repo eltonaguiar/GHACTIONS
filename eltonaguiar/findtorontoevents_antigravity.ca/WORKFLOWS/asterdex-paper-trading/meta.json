@@ -24,72 +24,33 @@
    "run_id": 48163292535
   },
   "workflow_yml": {
-   "sha256": "178c9f97738019946e7190b239370770a83098b4e3a46e1144f31a16a2a2abc7",
    "bytes": 11687,
-   "git_blob_sha": "8b685d3dd827df6e20b845da0311ca8c8111a0eb",
    "captured_at": "2026-12-22T12:26:29Z",
+   "git_blob_sha": "8b685d3dd827df6e20b845da0311ca8c8111a0eb",
+   "sha256": "178c9f97738019946e7190b239370770a83098b4e3a46e1144f31a16a2a2abc7",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "asterdex-paper-trading.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48791105551,
+  "at": "2026-12-27T04:17:26Z",
+  "branch": "main",
   "conclusion": "success",
-  "at": "2026-12-11T13:22:53Z",
-  "branch": "main"
+  "id": 52055701778
  },
- "path": ".github/workflows/asterdex-paper-trading.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-11T13:20:00Z",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 7,
- "slug": "asterdex-paper-trading",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "re-verified 48782417749 (2026-12-11T12:28Z schedule): 'Pushed successfully on attempt 3' after AsterDEX paper trade commit 41b3430e",
- "workflow_state": "active",
+ "last_verified_run_id": 52055701778,
  "metrics_measured": {
-  "runs": 20,
-  "failures": 0,
-  "failure_rate": 0.0,
   "avg_minutes": 1.07,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 184 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 184,
   "failure_rate": 0.0,
-  "avg_minutes": 1.2,
-  "flags": [
-   "P0",
-   "P1"
-  ],
-  "findings": [
-   {
-    "flag": "P0",
-    "why": "TLS certificate verification disabled on a secret-bearing transfer",
-    "evidence": "WORKFLOWS/asterdex-paper-trading/workflow.yml:182"
-   },
-   {
-    "flag": "P1",
-    "why": "warning then exit 0 hides a failed step",
-    "evidence": "WORKFLOWS/asterdex-paper-trading/workflow.yml:173"
-   }
-  ]
+  "failures": 0,
+  "runs": 20,
+  "source": "gha_job_tracker.sqlite3"
  },
  "output_chain_auto": {
   "derived_state": "wired",
-  "writes": [
-   "trading/data/dashboard_data.json",
-   "trading/data/positions.db"
-  ],
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
   "missing_on_main": [
    "trading/data/last_run.txt",
    "trading/data/signals_log.json"
@@ -119,7 +80,47 @@
    }
   },
   "runs_per_day": 25,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "writes": [
+   "trading/data/dashboard_data.json",
+   "trading/data/positions.db"
+  ]
+ },
+ "path": ".github/workflows/asterdex-paper-trading.yml",
+ "priority": {
+  "avg_minutes": 1.2,
+  "failure_rate": 0.0,
+  "findings": [
+   {
+    "evidence": "WORKFLOWS/asterdex-paper-trading/workflow.yml:182",
+    "flag": "P0",
+    "why": "TLS certificate verification disabled on a secret-bearing transfer"
+   },
+   {
+    "evidence": "WORKFLOWS/asterdex-paper-trading/workflow.yml:173",
+    "flag": "P1",
+    "why": "warning then exit 0 hides a failed step"
+   }
+  ],
+  "flags": [
+   "P0",
+   "P1"
+  ],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 184 < 192 (p75 of source)",
+  "runs": 184,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-11T13:20:00Z",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 7,
+ "slug": "asterdex-paper-trading",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "re-verified 48782417749 (2026-12-11T12:28Z schedule): 'Pushed successfully on attempt 3' after AsterDEX paper trade commit 41b3430e | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52055701778 (schedule, 2026-12-27T04:17:26Z) log: Pushed successfully on attempt 1 (2026-12-27T04:18:37.4353257Z); Upload complete (2026-12-27T04:18:55.8446772Z)",
+ "workflow_state": "active"
 }

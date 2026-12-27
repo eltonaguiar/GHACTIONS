@@ -5,7 +5,7 @@ Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
 Verdicts: BY_DESIGN=64, COST_DEFECT=2, GREEN_VERIFIED=378, PROVISIONAL_GREEN=1, RED=6, SILENT_FAILURE=15
 
-Final states: ACTIVE_WORK=80, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=347 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=79, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=348 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -95,10 +95,10 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | schedule | `alpha-weekly-validation` | 6 | 2 | 0 | 49230723960 | STABLE | 49230723960 | - |
 | GREEN_VERIFIED | Q2 | schedule | `analyst-tracker` | 5 | 541 | 0 | 50534725449 | STABLE | 50534725449 | - |
 | GREEN_VERIFIED | Q4 | schedule | `asset-class-freshness-watchdog` | 7 | 19 | 0 | 50630488764 | STABLE | 50630488764 | - |
-| GREEN_VERIFIED | Q4 | schedule | `asterdex-paper-trading` | 7 | 226 | 0 | 48791105551 | STABLE | 48791105551 | - |
-| GREEN_VERIFIED | Q2 | schedule | `audit-drift-telemetry` | 6 | 222 | 0 | 48786197771 | STABLE | 48786197771 | - |
+| GREEN_VERIFIED | Q4 | schedule | `asterdex-paper-trading` | 7 | 226 | 0 | 52055701778 | STABLE | 52055701778 | - |
+| GREEN_VERIFIED | Q2 | schedule | `audit-drift-telemetry` | 6 | 222 | 0 | 52034222670 | STABLE | 52034222670 | - |
 | GREEN_VERIFIED | Q4 | schedule | `audit-frontend-manifest` | 3 | 74 | 0 | 49082933693 | STABLE | 49082933693 | - |
-| GREEN_VERIFIED | Q2 | schedule | `audit-hourly-update` | 6 | 198 | 0 | 48792350270 | STABLE | 48792350270 | - |
+| GREEN_VERIFIED | Q2 | schedule | `audit-hourly-update` | 6 | 198 | 0 | 52056492690 | STABLE | 52056492690 | - |
 | GREEN_VERIFIED | Q4 | schedule | `audit-impact-tracker` | 4 | 55 | 0 | 49146028128 | STABLE | 49146028128 | - |
 | GREEN_VERIFIED | Q2 | schedule | `audit3-denylist-watchdog` | 4 | 202 | 0 | 48796009990 | STABLE | 48609148967 | - |
 | GREEN_VERIFIED | Q? | schedule | `audit3-evidence` | 7 | 1 | 0 | 47758436650 | STABLE | 47758436650 | - |
@@ -106,7 +106,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `audit3-ledger` | 0 | 129 | 0 | 49188354861 | STABLE | 49188354861 | - |
 | GREEN_VERIFIED | Q4 | schedule | `auto-retire-daily` | 4 | 8 | 0 | 49091588739 | STABLE | 49091588739 | - |
 | GREEN_VERIFIED | Q4 | schedule | `automated-reporting` | 0 | 30 | 0 | 50013012185 | STABLE | 50013012185 | - |
-| GREEN_VERIFIED | Q2 | schedule | `baby-strat-forward-paper` | 2 | 4,009 | 0 | 48793145934 | STABLE | 48793145934 | - |
+| GREEN_VERIFIED | Q2 | schedule | `baby-strat-forward-paper` | 2 | 4,009 | 0 | 52050989541 | STABLE | 52050989541 | - |
 | GREEN_VERIFIED | Q4 | schedule | `backfill-features` | 7 | 16 | 0 | 49067950155 | STABLE | 49067950155 | - |
 | GREEN_VERIFIED | Q4 | schedule | `backtest-and-deploy` | 7 | 235 | 0 | 49162705747 | STABLE | 49162705747 | - |
 | GREEN_VERIFIED | Q4 | schedule | `backtest-trades-import` | 3 | 40 | 0 | 49070654358 | STABLE | 49070654358 | - |
@@ -283,7 +283,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `provenance-verify` | 6 | 281 | 0 | 48797158075 | STABLE | 48797158075 | - |
 | GREEN_VERIFIED | Q4 | schedule | `quant-auditor-deep-nightly` | 4 | 8 | 0 | 48732106753 | STABLE | 48732106753 | - |
 | GREEN_VERIFIED | Q4 | schedule | `quick-guess-ml` | 6 | 441 | 0 | 48790351910 | STABLE | 48790351910 | - |
-| GREEN_VERIFIED | Q4 | schedule | `rapid-validation-claudecode_feb152026` | 0 | - | - | 48783773863 | STABLE | 48783773863 | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q4 | schedule | `rapid-validation-claudecode_feb152026` | 0 | - | - | 52056508193 | STABLE | 52056508193 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q2 | schedule | `realtime-challenge` | 7 | 747 | 0 | 48798113263 | STABLE | 48798113263 | - |
 | GREEN_VERIFIED | Q2 | schedule | `recommended-portfolio` | 0 | 327 | 0 | 50782837638 | STABLE | 50782837638 | - |
 | GREEN_VERIFIED | Q4 | schedule | `refresh-creator-updates` | 4 | 125 | 0 | 48700765332 | STABLE | 48700765332 | hermes-deepseek-flash |
@@ -315,7 +315,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `social_investigation` | 5 | 8 | 0 | 48784262304 | STABLE | 48784262304 | - |
 | GREEN_VERIFIED | Q4 | schedule | `specialized-scanners` | 2 | 184 | 0 | 48793846820 | STABLE | 48793846820 | - |
 | GREEN_VERIFIED | Q4 | schedule | `spike-scanner` | 0 | 98 | 0 | 48784219503 | STABLE | 48784219503 | - |
-| GREEN_VERIFIED | Q4 | schedule | `sports-clv-closing-capture` | None | - | - | - | ACTIVE_WORK | - | MausBot-EltonsDesktop |
+| GREEN_VERIFIED | Q4 | schedule | `sports-clv-closing-capture` | None | - | - | 52056804648 | STABLE | 52056804648 | MausBot-EltonsDesktop |
 | GREEN_VERIFIED | Q4 | schedule | `spy-data-refresh` | 1 | 9 | 0 | 48732226412 | STABLE | 48732226412 | - |
 | GREEN_VERIFIED | Q? | schedule | `stale-branch-cleanup` | 3 | 9 | 0 | 47767203345 | STABLE | 47767203345 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `stock-picks-writer` | 4 | 8 | 0 | 48793914022 | STABLE | 48793914022 | - |
@@ -361,7 +361,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `winner-pattern-scanner` | 5 | 777 | 0 | 48796521601 | STABLE | 48796521601 | - |
 | GREEN_VERIFIED | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48773817337 | STABLE | 48773817337 | - |
 | GREEN_VERIFIED | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48643622286 | STABLE | 48643622286 | - |
-| GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 48792910398 | STABLE | 48792910398 | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 52056747571 | STABLE | 52056747571 | hermes-deepseek-flash |
 
 ## main (43)
 
