@@ -12,14 +12,14 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 64,
-  "GREEN_VERIFIED": 376,
-  "RED": 8,
+  "GREEN_VERIFIED": 377,
+  "RED": 7,
   "SILENT_FAILURE": 15,
   "PROVISIONAL_GREEN": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 82,
-  "STABLE": 345,
+  "ACTIVE_WORK": 81,
+  "STABLE": 346,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -5050,7 +5050,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -5073,17 +5073,17 @@
     "runs": 19,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-25",
+   "reviewed_at": "2026-12-26",
    "last_completed_run": {
-    "at": "2026-12-22T07:53:19Z",
+    "at": "2026-12-26T07:05:03Z",
     "branch": "main",
-    "conclusion": "failure",
-    "head_sha": "a22571f00635bdaea46ecd6ffbcfad1edf25d40e",
-    "id": 50996454096
+    "conclusion": "success",
+    "head_sha": "7c1af57a46afa70e5d7e1e9d6fd9ad4c31037c3d",
+    "id": 51913084598
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 51744465525,
-   "feature_disabled_note": "RED held, re-evidencing 2026-12-25. Scheduled run 51744465525 (failure, 2026-12-25 07:05Z): 'Total exported: 8/8 in 284s' but '##[error]db-sync: 8/8 databases exported cleanly; a partial sync is a failure, not a green run' and '##[error]db-sync: ***_stocks: 306 table(s) failed (... OperationalError: MySQL Connection not available ...)'. Later manual dispatches: 51773891102 failed at preflight ('Probe returned no per-database results'), 51781864054 succeeded importing every DB ('***_stocks OK (method=exec, sql=267665839 bytes)', '| **Databases** | 8/8 exported cleanly |'). The schedule leg is red; the workflow recovers on retry. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md.",
+   "final_state": "STABLE",
+   "last_verified_run_id": 51913084598,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 50.0,
     "runs": 19,
@@ -5091,7 +5091,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED held, re-evidencing 2026-12-25. Scheduled run 51744465525 (failure, 2026-12-25 07:05Z): 'Total exported: 8/8 in 284s' but '##[error]db-sync: 8/8 databases exported cleanly; a partial sync is a failure, not a green run' and '##[error]db-sync: ***_stocks: 306 table(s) failed (... OperationalError: MySQL Connection not available ...)'. Later manual dispatches: 51773891102 failed at preflight ('Probe returned no per-database results'), 51781864054 succeeded importing every DB ('***_stocks OK (method=exec, sql=267665839 bytes)', '| **Databases** | 8/8 exported cleanly |'). The schedule leg is red; the workflow recovers on retry. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md."
+   "verdict_note": "PROMOTED 2026-12-26 from RED after the SCHEDULE leg came back clean. Run 51913084598 (schedule, main, success, run_number 281, created 2026-12-26T07:05:03Z, completed 07:40:44Z, head 7c1af57a): 0 executed '##[error]' lines in the whole log; 'Total exported: 8/8 in 329s'; every import OK ('***_stocks chunk 1..4 OK' then '***_stocks OK (method=exec, sql=269207373 bytes)', '***_tvmoviestrailers OK'); summary '| **Databases** | 8/8 exported cleanly |' and 'db-sync clean: 8/8 databases'. Preceded by green 51774908476 (12-25 11:04Z) and 51781864054 (12-25 12:01Z) after the last red 51744465525 (12-25 07:05Z, partial: 306 stocks tables failed). Next run must show 8/8 exported and every import OK with no executed error; a partial sync demotes this row again. Underlying host reachability is #2741 and the P0 TLS-verification finding at workflow.yml:91 is still open. Review: reviews/2026-12-26-db-sync-to-mirror-promotion.md."
   },
   {
    "slug": "deals-refresh",

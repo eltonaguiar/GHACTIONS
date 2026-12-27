@@ -1,23 +1,38 @@
-# db-sync-to-mirror — RED (re-evidenced 2026-12-22)
+# db-sync-to-mirror — GREEN_VERIFIED (promoted 2026-12-26)
 
-**Verdict: RED**
+**Verdict: GREEN_VERIFIED**
 
-**Run:** 50996454096 (schedule, created 2026-12-22T07:04:45Z, completed 2026-12-22T07:53:19Z, conclusion failure, head `a22571f006`)
-**Reviewer:** hermes-deepseek-flash, 2026-12-22T11:26:00Z
+**Run:** 51913084598 (schedule, main, created 2026-12-26T07:05:03Z, completed 2026-12-26T07:40:44Z, conclusion success, run_number 281, head `7c1af57a`)
+**Reviewer:** hermes-subq-savant-1.4, 2026-12-27T03:10:00Z
 
 ## Cited log lines
 
 ```
-Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:12.3892755Z [36;1mecho " Exporting databases from findtorontoevents.ca (one at a time)..."[0m
-Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:13.3107300Z  Exporting ***_deals...
-Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:13.3107512Z   HTTP 200, response size: 215 bytes
-Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:13.3107938Z     Export errors: ["Connect failed for ***_deals at localhost: Access denied for user '***'@'localhost' (using password: NO)"]
-Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:13.3114729Z Total exported: 0/8
-Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:12.3927734Z [36;1m    print(" No databases exported  aborting")[0m
-Sync databases to torontoevent.net	UNKNOWN STEP	2026-12-22T07:53:13.3175286Z ##[error]Process completed with exit code 1.
+Sync databases to torontoevent.net	Export databases from mysql.50webs.com	2026-12-26T07:30:24.8349215Z Total exported: 8/8 in 329s
+Sync databases to torontoevent.net	Import databases into ***	2026-12-26T07:30:42.5839128Z    ***_events  OK (method=exec, sql=16353781 bytes)
+Sync databases to torontoevent.net	Import databases into ***	2026-12-26T07:32:51.5583774Z    ***_stocks  chunk 1 OK (offset 0 -> 362470684)
+Sync databases to torontoevent.net	Import databases into ***	2026-12-26T07:38:59.9714635Z    ***_stocks  chunk 4 OK (offset 1155874425 -> 1494225755)
+Sync databases to torontoevent.net	Import databases into ***	2026-12-26T07:40:34.1475125Z    ***_stocks  OK (method=exec, sql=269207373 bytes)
+Sync databases to torontoevent.net	Import databases into ***	2026-12-26T07:40:36.4657889Z    ***_tvmoviestrailers  OK (method=exec, sql=8037862 bytes)
+Sync databases to torontoevent.net	Summary	2026-12-26T07:40:42.2648349Z | **Databases** | 8/8 exported cleanly |
+Sync databases to torontoevent.net	Summary	2026-12-26T07:40:42.2648863Z db-sync clean: 8/8 databases
 ```
+
+Executed `##[error]` lines in the whole 258,495-byte log: **0** (`grep -c 'Z ##\[error\]'`).
 
 ## What this establishes
 
-All 8 database exports failed with `Access denied for user '***'@'localhost' (using password: NO)` at the source export step (`Total exported: 0/8`, ` No databases exported  aborting`, exit 1), although the PHP export endpoint itself is reachable.
-Prior 2026-12-13 run failed at the mirror import login (1045). Full evidence in `reviews/REVIEW-EVIDENCE-2026-12-22-db-sync-to-mirror.md`.
+The schedule leg (not a manual retry) exported 8/8 databases and imported every one of them, including
+`***_stocks` in four chunks, and the summary step reported `db-sync clean: 8/8 databases`. Two earlier
+runs on the same branch were also green (51774908476 at 2026-12-25 11:04Z, 51781864054 at 12:01Z), so
+this is three consecutive clean runs after the last red one (51744465525, 2026-12-25 07:05Z, partial:
+306 stocks tables failed).
+
+## What remains open
+
+- Host reachability of torontoevent.net: issue #2741. If the host flaps the schedule leg will red again
+  and this row must be demoted on that evidence.
+- P0 finding still recorded in `priority.findings`: TLS certificate verification disabled on a
+  secret-bearing transfer (`WORKFLOWS/db-sync-to-mirror/workflow.yml:91`).
+
+Full evidence: `reviews/REVIEW-EVIDENCE-2026-12-26-db-sync-to-mirror-promotion.md`.
