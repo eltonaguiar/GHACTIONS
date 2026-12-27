@@ -41,7 +41,7 @@
  },
  "path": ".github/workflows/deploy-riseoftheclaw.yml",
  "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-19",
+ "reviewed_at": "2026-12-27",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 6,
@@ -50,8 +50,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. 2026-12-22 re-check: last 10 schedule runs (2026-12-22, ids 50958092300-50997909351) all success; run 48573585478 re-verified from this workflow's own runs API and failed at 'Deploy to GitHub Pages' with verbatim 'No artifacts named github-pages' (14:58:16.0659207Z) plus 'State file not found: ...claudes_test_state.json' (14:57:41.3990338Z). Root cause (REST vs Twirp artifact index, no bounded sync wait) still present on main FETCH_HEAD 0034e62faf7: NO 'sleep 90' wait — the T227 fix was never landed. Latest-run greens are attempt-2 retry masked, not a fix. Defect remains OPEN.",
+ "verdict": "RED",
+ "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. 2026-12-22 re-check: last 10 schedule runs (2026-12-22, ids 50958092300-50997909351) all success; run 48573585478 re-verified from this workflow's own runs API and failed at 'Deploy to GitHub Pages' with verbatim 'No artifacts named github-pages' (14:58:16.0659207Z) plus 'State file not found: ...claudes_test_state.json' (14:57:41.3990338Z). Root cause (REST vs Twirp artifact index, no bounded sync wait) still present on main FETCH_HEAD 0034e62faf7: NO 'sleep 90' wait — the T227 fix was never landed. Latest-run greens are attempt-2 retry masked, not a fix. Defect remains OPEN. 2026-12-27: RED - 13 of 60 schedule runs (2026-12-25T20:53Z..2026-12-27T02:16Z) failed, all 13 at Run Health Checks (state fetch 0B -> stub discarded -> analyze_quality exit 1); fix PR #2835 opened (retry + attributable failure).",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 29,
