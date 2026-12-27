@@ -26,3 +26,10 @@ The regen re-derives the FX rows from the same panel (EURUSD=X 5986 rows, last b
 ## Next run must show
 
 0 DRIFT on the canary, panel freshness PASS on a new hub (> 2026-12-25T12:39:42Z), and strategies_hub.json generated_at advancing on main.
+
+## PR adjudication 2026-12-27 (see reviews/2026-12-27-PR2847-2848-fx-panel-close-null-adjudication.md)
+
+Two open PRs target this red. Measured on this host: EURUSD=X `period='max'` = 5986 rows ending **2026-12-25 with a NaN close**, last usable close **2026-12-24**; 1mo agrees. The census reads the last *row* date, so the panel is not shortened - it ends on a null close.
+
+- **#2847 - reject as-is.** Its premise (series ended 12-23) is contradicted by the census; its Date-only comparison is a no-op when both fetches end 12-25, and its cache repair would mask a dead feed.
+- **#2848 - request changes.** Null-close diagnosis is right, but the hint compares the row date (12-25) to the previous exit (12-25), so the causal suffix never prints; its test uses a 12-24 last_date the census cannot produce. Fix: record the last non-null close date in the census.
