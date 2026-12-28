@@ -79,5 +79,12 @@
  ],
  "verdict": "SILENT_FAILURE",
  "verdict_note": "Run 52257482093 (schedule, main, 2026-12-28T08:32:25Z): green run while one incubator strategy crashed with a TypeError. Caveat: push failed attempt 1 then succeeded; OI/L-S fetches got HTTP 451 for 10 symbols; Chronos-Bolt failed to load; incubator_runner printed Failed: 1. Review: reviews/2026-12-28-run-evidence-52257482093.md",
- "workflow_state": "active"
+ "workflow_state": "active",
+ "output_chain": {
+  "writes": "battleground/data/{active_picks,closed_picks,incubator_signals,incubator_ledger}.json, incubator/agents/**/*.py.meta.json, incubator/backtest_results/forward_matches_*.json, audit_dashboard/data/picks_now_{live_pnl,track_record}.json",
+  "on_main": true,
+  "non_writer_readers": 7,
+  "state": "partial-api",
+  "note": "Measured 2026-12-28: battleground data files exist on main; 8 code-search hits for incubator_ledger.json minus the producing workflow = 7. Run 52257482093 was green while one incubator strategy crashed (TypeError), OI/L-S fetches got HTTP 451 for 10 symbols, and the push needed a retry."
+ }
 }

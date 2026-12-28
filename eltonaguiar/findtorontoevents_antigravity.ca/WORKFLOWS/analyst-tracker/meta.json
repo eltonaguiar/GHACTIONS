@@ -81,5 +81,12 @@
  "workflow_state": "active",
  "derived": {
   "triggers_from_yaml_at": "2026-12-09"
+ },
+ "output_chain": {
+  "writes": "predictions/data/*.json, predictions/data/*.csv, predictions/data/predictions.db",
+  "on_main": true,
+  "non_writer_readers": 27,
+  "state": "empty-producer",
+  "note": "Measured 2026-12-28: every listed path exists on main (contents API); 28 code-search file hits for predictions.db, minus the producing workflow = 27. The 2026-12-28 green run pushed while the scrape logged Reddit 403/Pushshift 429 and 'Done. 0 predictions scraped'."
  }
 }

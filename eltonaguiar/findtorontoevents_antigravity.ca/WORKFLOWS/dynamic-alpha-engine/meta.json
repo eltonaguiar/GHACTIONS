@@ -53,7 +53,7 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "Run 52257351831 (schedule, main, 2026-12-28T08:31:34Z): 2026-12-28T08:40:51.6563383Z   [4-TIER-CB] T4 HALT: clearing all 0 active picks \u2014 manual review required to resume. Caveat: run is green while the engine wrote 0 signals under a T4 circuit-breaker HALT and its MySQL audit-sync half printed PUSH FAILED (credentials absent) - a failed sink did not fail the run. Review: reviews/2026-12-28-run-evidence-52257351831.md",
+ "verdict_note": "Run 52257351831 (schedule, main, 2026-12-28T08:31:34Z): 2026-12-28T08:40:51.6563383Z   [4-TIER-CB] T4 HALT: clearing all 0 active picks — manual review required to resume. Caveat: run is green while the engine wrote 0 signals under a T4 circuit-breaker HALT and its MySQL audit-sync half printed PUSH FAILED (credentials absent) - a failed sink did not fail the run. Review: reviews/2026-12-28-run-evidence-52257351831.md",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 13,
@@ -80,5 +80,12 @@
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
- "last_verified_run_id": 52257351831
+ "last_verified_run_id": 52257351831,
+ "output_chain": {
+  "writes": "alpha_engine/data/ (signal and audit JSON pushed by the engine's commit step; 9800 tracked files on main)",
+  "on_main": true,
+  "non_writer_readers": 1858,
+  "state": "empty-producer",
+  "note": "Measured 2026-12-28: alpha_engine/data/ is tracked on main (9800 files in the git tree); 1858 code-search file hits for 'alpha_engine/data' is an upper bound on readers. Run 52257351831 was green while the 4-TIER circuit breaker halted and cleared all picks (0 signals written)."
+ }
 }

@@ -56,7 +56,7 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "Run 52259677401 (schedule, main, 2026-12-28T08:46:54Z): 2026-12-28T09:00:43.8352324Z SCAN COMPLETE \u2014 147 new signals recorded. Caveat: the green run swallowed 344 per-strategy 'signal error' lines across 8 distinct exception causes and 10 symbols (e.g. a strategy interface mismatch, dict-vs-float arithmetic, missing generate_signals) while still reporting 147 new signals and pushing. Review: reviews/2026-12-28-run-evidence-52259677401.md",
+ "verdict_note": "Run 52259677401 (schedule, main, 2026-12-28T08:46:54Z): 2026-12-28T09:00:43.8352324Z SCAN COMPLETE — 147 new signals recorded. Caveat: the green run swallowed 344 per-strategy 'signal error' lines across 8 distinct exception causes and 10 symbols (e.g. a strategy interface mismatch, dict-vs-float arithmetic, missing generate_signals) while still reporting 147 new signals and pushing. Review: reviews/2026-12-28-run-evidence-52259677401.md",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 14,
@@ -111,5 +111,12 @@
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
- "last_verified_run_id": 52259677401
+ "last_verified_run_id": 52259677401,
+ "output_chain": {
+  "writes": "incubator/backtest_results/forward_signals.json, incubator/forward_test.db",
+  "on_main": true,
+  "non_writer_readers": 29,
+  "state": "partial-api",
+  "note": "Measured 2026-12-28: both files exist on main; 29 non-writer readers measured against origin/main. Run 52259677401 recorded 147 signals but swallowed 344 per-strategy 'signal error' lines across 8 exception causes."
+ }
 }
