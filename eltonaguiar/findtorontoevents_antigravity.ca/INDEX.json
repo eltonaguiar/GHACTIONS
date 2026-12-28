@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 64,
-  "GREEN_VERIFIED": 368,
+  "GREEN_VERIFIED": 367,
   "RED": 7,
-  "SILENT_FAILURE": 22,
+  "SILENT_FAILURE": 23,
   "PROVISIONAL_GREEN": 2,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 88,
-  "STABLE": 339,
+  "ACTIVE_WORK": 89,
+  "STABLE": 338,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -1233,7 +1233,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -1248,16 +1248,16 @@
     "runs": 241,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-19T19:24:00Z",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "at": "2026-12-19T20:16:23Z",
     "branch": "main",
     "conclusion": "success",
     "id": 50534725449
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 50534725449,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": 52256004256,
+   "feature_disabled_note": "2026-12-28 run 52256004256: green and pushed, but the scrape logged Reddit 403 + Pushshift 429 for every subreddit and ended with \"Done. 0 predictions scraped\" - empty data leg, nothing fails on it.",
    "cost": {
     "minutes": 541.0,
     "runs": 241,
@@ -1265,7 +1265,7 @@
     "avg_minutes_per_run": 2.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "2026-12-19 promotion: next scheduled main run 50534725449 (20:16:23Z, head b99119b1) cleared the two conditions the RED required \u2014 'Install dependencies' success (prior failure was a checkout anomaly: predictions/requirements.txt present on main, 542B) and 'Pushed successfully on attempt 1' after 'staged 7 artefact(s)' / '4 files changed, 3 insertions(+), 3 deletions(-)' at 2026-12-19T22:40:41.5086272Z."
+   "verdict_note": "2026-12-28 run 52256004256: green and pushed, but the scrape logged Reddit 403 + Pushshift 429 for every subreddit and ended with \"Done. 0 predictions scraped\" - empty data leg, nothing fails on it."
   },
   {
    "slug": "anti-overfit-gate",
@@ -1401,7 +1401,7 @@
     "runs": 184,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-11T13:20:00Z",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "at": "2026-12-27T04:17:26Z",
     "branch": "main",
@@ -1409,7 +1409,7 @@
     "id": 52055701778
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 52055701778,
+   "last_verified_run_id": 52274031747,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 226.0,
@@ -1418,7 +1418,7 @@
     "avg_minutes_per_run": 1.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-verified 48782417749 (2026-12-11T12:28Z schedule): 'Pushed successfully on attempt 3' after AsterDEX paper trade commit 41b3430e | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52055701778 (schedule, 2026-12-27T04:17:26Z) log: Pushed successfully on attempt 1 (2026-12-27T04:18:37.4353257Z); Upload complete (2026-12-27T04:18:55.8446772Z)"
+   "verdict_note": "2026-12-28 run 52274031747: strategy scan completed, pushed on attempt 2 after a non-FF retry, FTP upload done (mkdir 550 = dirs already exist). 0 new signals."
   },
   {
    "slug": "audit-dashboard",
@@ -1437,7 +1437,7 @@
    "event_type": null,
    "priority_quadrant": null,
    "priority": null,
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 48782261639,
     "conclusion": "success",
@@ -1445,7 +1445,7 @@
     "branch": "main"
    },
    "final_state": "COST_ONLY",
-   "last_verified_run_id": 52032308267,
+   "last_verified_run_id": 52255873361,
    "feature_disabled_note": "avg 74.3 min/run over 76 runs (5649.0 min total) is a cost defect, not a failure (verdict=GREEN_VERIFIED, last conclusion='success')",
    "cost": {
     "minutes": 5649.0,
@@ -1454,7 +1454,7 @@
     "avg_minutes_per_run": 74.3,
     "wasted_minutes": 1540.5
    },
-   "verdict_note": "2026-12-10: pp_price UnboundLocalError (line 1980) fixed on main at 15:26Z by commit 3b93569f (added `pp_price=None` initialiser before the intrabar branch). Confirmed in full 15:16Z run 48091576125 traceback; the 16:10Z+ runs carry the fix. Remaining failure classes (FTP 50webs timeout, promisor fetch then post-merge gate refuse) are instrumented/fail-loud, not silent."
+   "verdict_note": "2026-12-28 run 52255873361: FTP deploy 3/3 targets OK, live audit URLs 200."
   },
   {
    "slug": "audit-drift-telemetry",
@@ -1483,7 +1483,7 @@
     "runs": 215,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-11T13:20:00Z",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "at": "2026-12-27T00:52:25Z",
     "branch": "main",
@@ -1491,7 +1491,7 @@
     "id": 52034222670
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 52034222670,
+   "last_verified_run_id": 52245064341,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 222.0,
@@ -1500,7 +1500,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-verified 48786197771 (2026-12-11T12:51Z schedule): 'Wrote 9 rows to audit_dashboard/data/drift_scores_latest.json' (dashboard_data.json skip path disclosed) | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52034222670 (schedule, 2026-12-27T00:52:25Z) log: [data-source-health] binance_primary: OK 447ms HTTP 200; Artifact audit-drift-telemetry has been successfully uploaded! Final size is 4475 bytes"
+   "verdict_note": "2026-12-28 run 52245064341: drift-score leg wrote 9 rows + artifact 18028089475; backtest-drift leg permanently skipped because dashboard_data.json is 404 on main."
   },
   {
    "slug": "audit-frontend-manifest",
@@ -1529,7 +1529,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-13",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 49082933693,
     "conclusion": "success",
@@ -1537,7 +1537,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 49082933693,
+   "last_verified_run_id": 52249401345,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 74.0,
@@ -1546,7 +1546,7 @@
     "avg_minutes_per_run": 1.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "badge-only T160: GREEN_VERIFIED on run 49082933693 - manifest regenerated (buttons=46 tabs=17 filters=28) and matched committed copy"
+   "verdict_note": "2026-12-28 run 52249401345: manifest regenerated (46 buttons/17 tabs/28 filters), no change to commit."
   },
   {
    "slug": "audit-hourly-update",
@@ -1574,7 +1574,7 @@
     "runs": 192,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-11T13:20:00Z",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "at": "2026-12-27T04:25:08Z",
     "branch": "main",
@@ -1582,7 +1582,7 @@
     "id": 52056492690
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 52056492690,
+   "last_verified_run_id": 52275131028,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 198.0,
@@ -1591,7 +1591,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-verified 48783733083 (2026-12-11T12:35Z schedule): 'Pushed successfully on attempt 1' after hourly update commit ac88cfeb (2 files) | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52056492690 (schedule, 2026-12-27T04:25:08Z) log: INFO wrote last-run marker: 2026-12-27T04:25:57.807014+00:00; Exit code: 0; Pushed successfully on attempt 1"
+   "verdict_note": "2026-12-28 run 52275131028: hourly entry patched, marker written, commit 3143fedb pushed on attempt 1."
   },
   {
    "slug": "audit-impact-tracker",
@@ -1619,7 +1619,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-13",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 49146028128,
     "conclusion": "success",
@@ -1627,7 +1627,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 49146028128,
+   "last_verified_run_id": 52239831767,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 55.0,
@@ -1636,7 +1636,7 @@
     "avg_minutes_per_run": 1.7,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "badge-only T160: GREEN_VERIFIED on run 49146028128 - impact tracker commit 94bfe2ce, 3 files changed, pushed"
+   "verdict_note": "2026-12-28 run 52239831767: both guards OK, pushed 682b18b7a..1f140ae3b on attempt 1."
   },
   {
    "slug": "audit3-denylist-watchdog",
@@ -1665,7 +1665,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 48796009990,
     "conclusion": "success",
@@ -1673,7 +1673,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48609148967,
+   "last_verified_run_id": 52269610876,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 202.0,
@@ -1682,7 +1682,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-verified 48609148967 (2026-12-10T17:51Z): 'denylist healthy: armed, recent, and carrying kills' with max_age_days_checked 3.0; armed+recent+non-empty all asserted in one terminal line."
+   "verdict_note": "2026-12-28 run 52269610876: ledger armed/recent with kills, \"denylist healthy\"."
   },
   {
    "slug": "audit3-evidence",

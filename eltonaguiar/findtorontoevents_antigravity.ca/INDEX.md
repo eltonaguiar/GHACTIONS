@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=64, COST_DEFECT=2, GREEN_VERIFIED=368, PROVISIONAL_GREEN=2, RED=7, SILENT_FAILURE=22, SKIPPED=1
+Verdicts: BY_DESIGN=64, COST_DEFECT=2, GREEN_VERIFIED=367, PROVISIONAL_GREEN=2, RED=7, SILENT_FAILURE=23, SKIPPED=1
 
-Final states: ACTIVE_WORK=88, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=339 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=89, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=338 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -28,6 +28,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | RED | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 52137601913 | ACTIVE_WORK | 52137601913 | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 49087638984 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 50486050997 | ACTIVE_WORK | 50486050997 | - |
+| SILENT_FAILURE | Q2 | schedule | `analyst-tracker` | 5 | 541 | 0 | 50534725449 | ACTIVE_WORK | 52256004256 | - |
 | SILENT_FAILURE | Q4 | schedule | `audit3-ledger` | 0 | 129 | 0 | 49188354861 | ACTIVE_WORK | 52242070635 | - |
 | SILENT_FAILURE | Q4 | schedule | `autonomous_trading` | 6 | 165 | 0 | 49189174737 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q2 | schedule | `baby-strat-forward-paper` | 2 | 4,009 | 0 | 52050989541 | ACTIVE_WORK | 52257482093 | - |
@@ -62,7 +63,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q4 | schedule | `parquet-ingest` | 6 | 91 | 0 | 49543520030 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q4 | schedule | `prune-strategy-performance` | 7 | 8 | 0 | 49454239887 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q2 | schedule | `tv-paper-tpsl-watchdog` | 2 | 701 | 0 | 48790952429 | STABLE | 52208797403 | - |
-| GREEN_VERIFIED | Q? | ? | `audit-dashboard` | 7 | 5,649 | 1,540 | 48782261639 | COST_ONLY | 52032308267 | - |
+| GREEN_VERIFIED | Q? | ? | `audit-dashboard` | 7 | 5,649 | 1,540 | 48782261639 | COST_ONLY | 52255873361 | - |
 | GREEN_VERIFIED | Q3 | schedule | `genome-daily-pipeline` | 0 | 1,947 | 254 | 49186677931 | STABLE | 49186677931 | - |
 | GREEN_VERIFIED | Q2 | schedule | `qa-market-validation` | 2 | 2,177 | 242 | 48789624517 | STABLE | 48789624517 | - |
 | GREEN_VERIFIED | Q2 | schedule | `copy-trader-intelligence` | 0 | 6,750 | 144 | 49189719551 | STABLE | 49189719551 | - |
@@ -102,14 +103,13 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `alpha-quant-stack` | 4 | 402 | 0 | 48738128679 | STABLE | 48741205261 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-verify-predictions` | 5 | 100 | 0 | 50798954264 | STABLE | 50798954264 | - |
 | GREEN_VERIFIED | Q? | schedule | `alpha-weekly-validation` | 6 | 2 | 0 | 49230723960 | STABLE | 49230723960 | - |
-| GREEN_VERIFIED | Q2 | schedule | `analyst-tracker` | 5 | 541 | 0 | 50534725449 | STABLE | 50534725449 | - |
 | GREEN_VERIFIED | Q4 | schedule | `asset-class-freshness-watchdog` | 7 | 19 | 0 | 50630488764 | STABLE | 50630488764 | - |
-| GREEN_VERIFIED | Q4 | schedule | `asterdex-paper-trading` | 7 | 226 | 0 | 52055701778 | STABLE | 52055701778 | - |
-| GREEN_VERIFIED | Q2 | schedule | `audit-drift-telemetry` | 6 | 222 | 0 | 52034222670 | STABLE | 52034222670 | - |
-| GREEN_VERIFIED | Q4 | schedule | `audit-frontend-manifest` | 3 | 74 | 0 | 49082933693 | STABLE | 49082933693 | - |
-| GREEN_VERIFIED | Q2 | schedule | `audit-hourly-update` | 6 | 198 | 0 | 52056492690 | STABLE | 52056492690 | - |
-| GREEN_VERIFIED | Q4 | schedule | `audit-impact-tracker` | 4 | 55 | 0 | 49146028128 | STABLE | 49146028128 | - |
-| GREEN_VERIFIED | Q2 | schedule | `audit3-denylist-watchdog` | 4 | 202 | 0 | 48796009990 | STABLE | 48609148967 | - |
+| GREEN_VERIFIED | Q4 | schedule | `asterdex-paper-trading` | 7 | 226 | 0 | 52055701778 | STABLE | 52274031747 | - |
+| GREEN_VERIFIED | Q2 | schedule | `audit-drift-telemetry` | 6 | 222 | 0 | 52034222670 | STABLE | 52245064341 | - |
+| GREEN_VERIFIED | Q4 | schedule | `audit-frontend-manifest` | 3 | 74 | 0 | 49082933693 | STABLE | 52249401345 | - |
+| GREEN_VERIFIED | Q2 | schedule | `audit-hourly-update` | 6 | 198 | 0 | 52056492690 | STABLE | 52275131028 | - |
+| GREEN_VERIFIED | Q4 | schedule | `audit-impact-tracker` | 4 | 55 | 0 | 49146028128 | STABLE | 52239831767 | - |
+| GREEN_VERIFIED | Q2 | schedule | `audit3-denylist-watchdog` | 4 | 202 | 0 | 48796009990 | STABLE | 52269610876 | - |
 | GREEN_VERIFIED | Q? | schedule | `audit3-evidence` | 7 | 1 | 0 | 47758436650 | STABLE | 52233859966 | - |
 | GREEN_VERIFIED | Q4 | schedule | `audit3-health` | 7 | 16 | 0 | 49140375795 | STABLE | 52231618230 | - |
 | GREEN_VERIFIED | Q4 | schedule | `auto-retire-daily` | 4 | 8 | 0 | 49091588739 | STABLE | 52264384753 | - |

@@ -1,5 +1,17 @@
-# analyst-tracker — GREEN_VERIFIED
+# Run evidence re-check - analyst-tracker - run 52256004256
 
-**Review:** 2026-12-19 19:24 EST (promotion; prior RED from `reviews/2026-12-19-run-50509933894-recheck.md`)
-**Verdict:** GREEN_VERIFIED — next scheduled main run 50534725449 (2026-12-19T20:16:23Z, head b99119b1) satisfied both clearance conditions the RED required: `Install dependencies` succeeded (the prior failure was `Could not open requirements file: 'predictions/requirements.txt'`, and that file was present on main at 542 B, so it was a checkout anomaly) and the commit step logged `staged 7 artefact(s)`, `4 files changed, 3 insertions(+), 3 deletions(-)`, `Pushed successfully on attempt 1` (2026-12-19T22:40:41.5086272Z). Full evidence: `reviews/2026-12-19-run-50534725449-recheck.md`.
-**Next run must show:** `Install dependencies` passing and `Pushed successfully on attempt N` (or an explicit nothing-to-persist line). Any recurrence of `Could not open requirements file` reopens this verdict.
+- Verdict: **SILENT_FAILURE**
+- Run: `52256004256` (schedule, main, 2026-12-28T08:22:43Z) resolved from this workflow's own `/actions/workflows/analyst-tracker.yml/runs` endpoint
+- Mechanism: re-read the run's own log and quote verbatim timestamped runtime lines; source lines echoed into the log were rejected.
+
+```
+2026-12-28T08:39:16.8001809Z   Reddit JSON API error for r/CryptoCanada: 403 Client Error: Blocked for url: https://www.reddit.com/r/CryptoCanada/new/.json?limit=50
+2026-12-28T08:39:16.8002683Z   Pushshift error for r/CryptoCanada: 429 Client Error: Too Many Requests for url: https://api.pullpush.io/reddit/search/submission?subreddit=CryptoCanada&since=1798360751&size=50&sort=desc&sort_type=created_utc
+2026-12-28T08:39:16.8010859Z Done. 0 predictions scraped, data exported to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/predictions/data
+2026-12-28T08:39:26.9958553Z Pushed successfully on attempt 1
+```
+
+- Note: the run is green and pushed, but its own summary says `0 predictions scraped`: every subreddit failed on both sources (Reddit JSON 403 Blocked, Pushshift 429), so the scrape step completed with an empty result. Nothing in the workflow fails on an empty scrape — the `predictions.db` guard only fires when the DB is missing, not when it is unchanged.
+- Next run must show: next scheduled run logs a non-zero scraped-prediction count, or the scrape step exits non-zero when every source is blocked instead of committing an empty export
+
+- reviewer: hermes-deepseek-flash / badge batch 101 2026-12-28T10:46Z

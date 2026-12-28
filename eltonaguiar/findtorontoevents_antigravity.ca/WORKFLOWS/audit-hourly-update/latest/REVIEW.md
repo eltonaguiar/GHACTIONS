@@ -1,11 +1,16 @@
-# audit-hourly-update — GREEN_VERIFIED
-**Review:** 2026-12-08 22:47:04 (in-parent batch, live runs)
-**Verdict:** GREEN_VERIFIED — recent runs success.
-**Next run must show:** continued success.
+# Run evidence re-check - audit-hourly-update - run 52275131028
 
-## 2026-12-27 batch-104 re-verification
+- Verdict: **GREEN_VERIFIED**
+- Run: `52275131028` (schedule, main, 2026-12-28T10:23:19Z) resolved from this workflow's own `/actions/workflows/audit-hourly-update.yml/runs` endpoint
+- Mechanism: re-read the run's own log and quote verbatim timestamped runtime lines; source lines echoed into the log were rejected.
 
-Verdict stays `GREEN_VERIFIED`; this is now backed by run id + runtime log, not the badge. Run **52056492690** resolved from this workflow's own runs endpoint: event `schedule`, head branch `main`, created 2026-12-27T04:25:08Z, conclusion `success`.
+```
+2026-12-28T10:24:15.9208855Z [main 3143fedb] audit: hourly update 2026-12-28 10:24 UTC [skip ci]
+2026-12-28T10:24:15.9209530Z  2 files changed, 6 insertions(+), 5 deletions(-)
+2026-12-28T10:24:23.8597966Z Pushed successfully on attempt 1
+```
 
-- `2026-12-27T04:25:57.8075708Z 2026-12-27 04:25:57,807 INFO wrote last-run marker: 2026-12-27T04:25:57.807014+00:00`
-- `2026-12-27T04:26:07.9826449Z Pushed successfully on attempt 1`
+- Note: the generator replaced the hourly entry, patched updates/index.html, wrote the staleness marker and pushed commit 3143fedb on attempt 1. The `WARNING: hourly_update_last_run.json not written` line in the log is the echoed source of the else-branch, not output: the marker was present.
+- Next run must show: next run patches its hourly entry, writes the last-run marker and pushes on attempt 1
+
+- reviewer: hermes-deepseek-flash / badge batch 101 2026-12-28T10:46Z

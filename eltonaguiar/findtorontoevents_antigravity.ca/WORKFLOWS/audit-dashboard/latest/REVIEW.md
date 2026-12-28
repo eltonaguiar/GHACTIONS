@@ -1,6 +1,16 @@
-# audit-dashboard — GREEN_VERIFIED (intermittent /audit 404 upstream)
-**Review:** 2026-12-08 22:36:10 (in-parent, live runs)
-**Verdict:** GREEN_VERIFIED — latest 3 schedule runs success (48128876395, 48163039009, 48197484764); 1 in_progress.
-**Known failure class:** runs 48064266803 / 48091576125 failed on /audit/data/dashboard_data.json HTTP 404 / resolve-active-picks — root cause is live_tracker.yml keep_files=false hourly publish wiping /audit (blocked card t_e795051e). Not this workflow's own defect.
-**Evidence:** 48197484764 success; 48091576125 failure on 'Resolve active picks' step.
-**Next run must show:** success; /audit restored once t_e795051e resolved.
+# Run evidence re-check - audit-dashboard - run 52255873361
+
+- Verdict: **GREEN_VERIFIED**
+- Run: `52255873361` (schedule, main, 2026-12-28T08:21:52Z) resolved from this workflow's own `/actions/workflows/audit-dashboard.yml/runs` endpoint
+- Mechanism: re-read the run's own log and quote verbatim timestamped runtime lines; source lines echoed into the log were rejected.
+
+```
+2026-12-28T09:21:06.2972094Z [findtorontoevents.ca] findtorontoevents.ca: OK (84s, files uploaded so far=415, unchanged run_<ts> files not re-sent=98)
+2026-12-28T09:23:44.4331856Z FTP deploy: 3/3 targets OK — every surface serves this run's payload
+2026-12-28T09:23:55.5415620Z findtorontoevents.ca/audit: 200
+```
+
+- Note: all three FTP targets verified their surface, and the post-deploy live-URL check returned 200 for the audit pages.
+- Next run must show: next run keeps 3/3 targets OK and the live-URL probe at 200
+
+- reviewer: hermes-deepseek-flash / badge batch 101 2026-12-28T10:46Z

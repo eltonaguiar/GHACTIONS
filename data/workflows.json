@@ -33,10 +33,10 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 369,
+  "GREEN_VERIFIED": 367,
   "BY_DESIGN": 64,
-  "SILENT_FAILURE": 22,
-  "RED": 6,
+  "SILENT_FAILURE": 23,
+  "RED": 7,
   "COST_DEFECT": 2,
   "PROVISIONAL_GREEN": 2,
   "SKIPPED": 1
@@ -1169,15 +1169,15 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-19T19:24:00Z",
+   "reviewed_at": "2026-12-28",
    "shard": 5,
    "slug": "analyst-tracker",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "2026-12-19 promotion: next scheduled main run 50534725449 (20:16:23Z, head b99119b1) cleared the two conditions the RED required — 'Install dependencies' success (prior failure was a checkout anomaly: predictions/requirements.txt present on main, 542B) and 'Pushed successfully on attempt 1' after 'staged 7 artefact(s)' / '4 files changed, 3 insertions(+), 3 deletions(-)' at 2026-12-19T22:40:41.5086272Z.",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "2026-12-28 run 52256004256: green and pushed, but the scrape logged Reddit 403 + Pushshift 429 for every subreddit and ended with \"Done. 0 predictions scraped\" - empty data leg, nothing fails on it.",
    "workflow_state": "active"
   },
   {
@@ -1313,7 +1313,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-11T13:20:00Z",
+   "reviewed_at": "2026-12-28",
    "shard": 7,
    "slug": "asterdex-paper-trading",
    "triggers": [
@@ -1321,7 +1321,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48782417749 (2026-12-11T12:28Z schedule): 'Pushed successfully on attempt 3' after AsterDEX paper trade commit 41b3430e | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52055701778 (schedule, 2026-12-27T04:17:26Z) log: Pushed successfully on attempt 1 (2026-12-27T04:18:37.4353257Z); Upload complete (2026-12-27T04:18:55.8446772Z)",
+   "verdict_note": "2026-12-28 run 52274031747: strategy scan completed, pushed on attempt 2 after a non-FF retry, FTP upload done (mkdir 550 = dirs already exist). 0 new signals.",
    "workflow_state": "active"
   },
   {
@@ -1346,7 +1346,7 @@
    "path": ".github/workflows/audit-dashboard.yml",
    "priority": null,
    "priority_quadrant": null,
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2026-12-28",
    "shard": 7,
    "slug": "audit-dashboard",
    "triggers": [
@@ -1354,7 +1354,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "2026-12-10: pp_price UnboundLocalError (line 1980) fixed on main at 15:26Z by commit 3b93569f (added `pp_price=None` initialiser before the intrabar branch). Confirmed in full 15:16Z run 48091576125 traceback; the 16:10Z+ runs carry the fix. Remaining failure classes (FTP 50webs timeout, promisor fetch then post-merge gate refuse) are instrumented/fail-loud, not silent.",
+   "verdict_note": "2026-12-28 run 52255873361: FTP deploy 3/3 targets OK, live audit URLs 200.",
    "workflow_state": "active"
   },
   {
@@ -1388,7 +1388,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-11T13:20:00Z",
+   "reviewed_at": "2026-12-28",
    "shard": 6,
    "slug": "audit-drift-telemetry",
    "triggers": [
@@ -1397,7 +1397,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48786197771 (2026-12-11T12:51Z schedule): 'Wrote 9 rows to audit_dashboard/data/drift_scores_latest.json' (dashboard_data.json skip path disclosed) | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52034222670 (schedule, 2026-12-27T00:52:25Z) log: [data-source-health] binance_primary: OK 447ms HTTP 200; Artifact audit-drift-telemetry has been successfully uploaded! Final size is 4475 bytes",
+   "verdict_note": "2026-12-28 run 52245064341: drift-score leg wrote 9 rows + artifact 18028089475; backtest-drift leg permanently skipped because dashboard_data.json is 404 on main.",
    "workflow_state": "active"
   },
   {
@@ -1431,7 +1431,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-13",
+   "reviewed_at": "2026-12-28",
    "shard": 3,
    "slug": "audit-frontend-manifest",
    "triggers": [
@@ -1440,7 +1440,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "badge-only T160: GREEN_VERIFIED on run 49082933693 - manifest regenerated (buttons=46 tabs=17 filters=28) and matched committed copy",
+   "verdict_note": "2026-12-28 run 52249401345: manifest regenerated (46 buttons/17 tabs/28 filters), no change to commit.",
    "workflow_state": "active"
   },
   {
@@ -1474,7 +1474,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-11T13:20:00Z",
+   "reviewed_at": "2026-12-28",
    "shard": 6,
    "slug": "audit-hourly-update",
    "triggers": [
@@ -1482,7 +1482,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48783733083 (2026-12-11T12:35Z schedule): 'Pushed successfully on attempt 1' after hourly update commit ac88cfeb (2 files) | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52056492690 (schedule, 2026-12-27T04:25:08Z) log: INFO wrote last-run marker: 2026-12-27T04:25:57.807014+00:00; Exit code: 0; Pushed successfully on attempt 1",
+   "verdict_note": "2026-12-28 run 52275131028: hourly entry patched, marker written, commit 3143fedb pushed on attempt 1.",
    "workflow_state": "active"
   },
   {
@@ -1516,7 +1516,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-13",
+   "reviewed_at": "2026-12-28",
    "shard": 4,
    "slug": "audit-impact-tracker",
    "triggers": [
@@ -1524,7 +1524,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "badge-only T160: GREEN_VERIFIED on run 49146028128 - impact tracker commit 94bfe2ce, 3 files changed, pushed",
+   "verdict_note": "2026-12-28 run 52239831767: both guards OK, pushed 682b18b7a..1f140ae3b on attempt 1.",
    "workflow_state": "active"
   },
   {
@@ -1558,7 +1558,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-28",
    "shard": 4,
    "slug": "audit3-denylist-watchdog",
    "triggers": [
@@ -1567,7 +1567,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48609148967 (2026-12-10T17:51Z): 'denylist healthy: armed, recent, and carrying kills' with max_age_days_checked 3.0; armed+recent+non-empty all asserted in one terminal line.",
+   "verdict_note": "2026-12-28 run 52269610876: ledger armed/recent with kills, \"denylist healthy\".",
    "workflow_state": "active"
   },
   {
@@ -2422,7 +2422,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-28",
    "shard": 1,
    "slug": "blacklist-reconciler",
    "triggers": [
@@ -2430,7 +2430,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Was reconciling against a file not in the repo (404) so all 27 rows were NO_LIVE_DATA while green for a week. Fixed in #1901 (fetch served snapshot + assert systems non-empty + strip payload before commit). Verified CI run 48479909707: NO_LIVE_DATA 5/27, snapshot KILL_CONFIRMED 21 / MUTATE_FIRST 1 (stocks_competition live PF 1.41 n=1421). | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 52056357881 (schedule, 2026-12-27T04:23:49Z): source-reversion-guard: OK no protected source path is stale vs origin/main (2026-12-27T04:25:58.4681281Z)",
+   "verdict_note": "2026-12-28 re-evidenced from run 52224210540 (success); see reviews/2026-12-28-run-evidence-52224210540.md",
    "workflow_state": "active"
   },
   {
@@ -6171,7 +6171,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28T06:13Z",
+   "reviewed_at": "2026-12-28",
    "shard": 0,
    "slug": "edge-decay-check",
    "triggers": [
@@ -6179,7 +6179,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 51745547822: Wrote audit_trail/data/edge_decay_report.json; bf8911966..af8104546 HEAD -> main; Pushed successfully on attempt 1",
+   "verdict_note": "2026-12-28 re-evidenced from run 52246322850 (success); see reviews/2026-12-28-run-evidence-52246322850.md",
    "workflow_state": "active"
   },
   {
@@ -7104,7 +7104,7 @@
    "path": ".github/workflows/fix-survival.yml",
    "priority": null,
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-28",
    "shard": 0,
    "slug": "fix-survival",
    "triggers": [
@@ -7112,7 +7112,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Promoted from PROVISIONAL_GREEN with positive evidence in run 10:07Z: check_fix_survivals.py --self-test passes and the check prints per-fix \"ok\" lines including genome-ftp-single-retry, which my #1971 re-pointed at the superseding deploy. It also caught a genuine supersession today, so it is not merely quiet. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48529741435: the job runs 'python3 tools/check_fix_survivals.py --self-test' which printed 'self-test OK: intact passes; reverted, regressed and deleted are all caught', then the real check printed 12 'ok' rows (polymarket-push-fails-loudly, genome-ftp-single-retry, scanner-empty-book-reason, tracker-unmasked, multi-asset-push-fails-loudly, variation-portfolio-null-confidence, zero-job-run-guard, audit-duplicates-report, meme-scanner-freshness-scoped, literal-secret-ratchet, ...). A self-test that proves the checker can fail, beside 12 passing rows, is the strongest evidence shape in this corpus.",
+   "verdict_note": "2026-12-28 re-evidenced from run 52269232989 (success); see reviews/2026-12-28-run-evidence-52269232989.md",
    "workflow_state": "active"
   },
   {
@@ -15347,15 +15347,15 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 1,
    "slug": "secret-rotation-check",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "RED",
+   "verdict_note": "2026-12-28 re-evidenced from run 52246856388 (failure); see reviews/2026-12-28-run-evidence-52246856388.md",
    "workflow_state": "active"
   },
   {
@@ -16473,7 +16473,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 1,
    "slug": "spy-data-refresh",
    "triggers": [
@@ -16481,7 +16481,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "2026-12-28 re-evidenced from run 52243596675 (success); see reviews/2026-12-28-run-evidence-52243596675.md",
    "workflow_state": "active"
   },
   {
@@ -19149,7 +19149,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2026-12-28",
    "shard": 3,
    "slug": "workflow-pythonpath-guard",
    "triggers": [
@@ -19157,7 +19157,7 @@
     "pull_request"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52147104049: \"repo-package-as-script guard: 686 invocation(s) checked, 0 violation(s)\".",
+   "verdict_note": "2026-12-28 re-evidenced from run 52269233010 (success); see reviews/2026-12-28-run-evidence-52269233010.md",
    "workflow_state": "active"
   },
   {
