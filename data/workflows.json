@@ -33,9 +33,9 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 373,
+  "GREEN_VERIFIED": 369,
   "BY_DESIGN": 64,
-  "SILENT_FAILURE": 18,
+  "SILENT_FAILURE": 22,
   "RED": 6,
   "COST_DEFECT": 2,
   "PROVISIONAL_GREEN": 2,
@@ -1601,7 +1601,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-28",
    "shard": 7,
    "slug": "audit3-evidence",
    "triggers": [
@@ -1609,7 +1609,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "verified 2026-12-14T02:50Z from run 47758436650 (schedule, attempt 1, 2026-12-07T05:43:44Z): 'wrote audit_dashboard/data/audit3_evidence.json: 3856 records, 240 strategies, 58 class mismatches, db=up'. Weekly Monday 05:41Z cron; next run due 2026-12-14T05:41Z. Newer reds 48284277758/48265941756 are branch push runs, not schedule evidence.",
+   "verdict_note": "Run 52233859966 (schedule, main, 2026-12-28T05:44:04Z): wrote audit3_evidence.json (4658 records) then pushed and FTP-deployed it. Caveat: the run reports 111 class mismatches in its own summary with no threshold or alert attached. Review: reviews/2026-12-28-run-evidence-52233859966.md",
    "workflow_state": "active"
   },
   {
@@ -1651,7 +1651,7 @@
     ]
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-28",
    "shard": 7,
    "slug": "audit3-health",
    "triggers": [
@@ -1659,7 +1659,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "verified 2026-12-14T02:50Z from run 49140375795 (schedule, attempt 1): 'forward rows=491 ... benchmark_leg=362/491 intrabar=491/491' and 'denial rows: 4928 | first 2026-11-19T21:04:52Z | last 2026-12-13T17:09:57Z'; caveat: E13 at_issue_* stamp present on only 215/3500 rows (report-only, exits 0)",
+   "verdict_note": "Run 52231618230 (schedule, main, 2026-12-28T05:27:01Z): ledger health check ran (scored=8745, ledger age 4.7h) and reported the P0 freeze. Caveat: read-only by design, so no push line is expected; P0 items E11/E13/E14 remain open. Review: reviews/2026-12-28-run-evidence-52231618230.md",
    "workflow_state": "active"
   },
   {
@@ -1693,15 +1693,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-28",
    "shard": 0,
    "slug": "audit3-ledger",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "verified 2026-12-14T02:50Z from run 49188354861 (schedule, attempt 1): 'canonical view: audit.canonical.v1 rows: 9744 sha: 5af859c760eb' and '[APPLY] wrote 30 rows across 15 pairs.'; caveat: audit2_forward reports pods_without_rows=4",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "Run 52242070635 (schedule, main, 2026-12-28T06:45:49Z): green run despite a failed fx backfill and a MySQL NaN error. Caveat: push lost the race on attempt 1 then succeeded on attempt 2 and FTP uploads succeeded, but 5 crypto symbols had no bars (HTTPError) and fx backfill raised. Review: reviews/2026-12-28-run-evidence-52242070635.md",
    "workflow_state": "active"
   },
   {
@@ -1735,7 +1735,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-28",
    "shard": 4,
    "slug": "auto-retire-daily",
    "triggers": [
@@ -1743,7 +1743,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "verified 2026-12-14T02:50Z from run 49091588739 (schedule, attempt 1): 'Strategies evaluated: 134' + 'Quarantine candidates (10):'; dry-run by design (AUTO_RETIRE_APPLY=0), so the 10 candidates are reported, not applied",
+   "verdict_note": "Run 52264384753 (schedule, main, 2026-12-28T09:17:06Z): evaluated 135 systems and listed 10 quarantine/skip candidates. Caveat: the log ends with no commit/push line for quarantine_manifest.json, so manifest publication is unverified from this run. Review: reviews/2026-12-28-run-evidence-52264384753.md",
    "workflow_state": "active"
   },
   {
@@ -1819,7 +1819,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-19",
+   "reviewed_at": "2026-12-28",
    "shard": 0,
    "slug": "automated-reporting",
    "triggers": [
@@ -1827,7 +1827,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-evidenced 2026-12-19 from run 50013012185 (schedule, 2026-12-17 03:43:56 EST): '=== Daily Report Generated ==='; 'HTML report saved: reports/daily/latest.html'; commit a97bf2d5ade (3 files, 47 insertions/5 deletions, new report_20261217_0845.json); 'Pushed successfully on attempt 2' after attempt-1 non-fast-forward; artifact daily-report-249 (126670 bytes). Newer 50259480091 cancelled and 50466793744 queued/zero-jobs excluded.",
+   "verdict_note": "Run 52259210566 (schedule, main, 2026-12-28T08:43:52Z): generated the daily report, pushed it and uploaded the artifact. Caveat: `Health: WARNING` is printed and the run is still green. Review: reviews/2026-12-28-run-evidence-52259210566.md",
    "workflow_state": "active"
   },
   {
@@ -1904,7 +1904,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-11T13:20:00Z",
+   "reviewed_at": "2026-12-28",
    "shard": 2,
    "slug": "baby-strat-forward-paper",
    "triggers": [
@@ -1912,8 +1912,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48784360878 (2026-12-11T12:51Z schedule): '[FORWARD] Processed: 149, Updated: 149, With matches: 143'. Chronos-Bolt load ERROR disclosed, not masked. | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52050989541 (schedule, 2026-12-27T03:31:09Z) log: PAPER_COUNT=164; FW_TRADES_TOTAL: 17521; Pushed successfully on attempt 1",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "Run 52257482093 (schedule, main, 2026-12-28T08:32:25Z): green run while one incubator strategy crashed with a TypeError. Caveat: push failed attempt 1 then succeeded; OI/L-S fetches got HTTP 451 for 10 symbols; Chronos-Bolt failed to load; incubator_runner printed Failed: 1. Review: reviews/2026-12-28-run-evidence-52257482093.md",
    "workflow_state": "active"
   },
   {
@@ -1989,7 +1989,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-28",
    "shard": 7,
    "slug": "backfill-features",
    "triggers": [
@@ -1997,7 +1997,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "verified 2026-12-14T02:50Z from run 49067950155 (schedule, attempt 1): 'Candidates: 2218 / Processed: 7 / Features populated: 36' and 'Backfilled 7 picks, 36 features populated'; caveat: 2081 candidates skipped for no timestamp (upstream record defect)",
+   "verdict_note": "Run 52225846067 (schedule, main, 2026-12-28T04:40:18Z): backfilled features and pushed, with Binance geo-block skips. Caveat: Binance Futures disabled and 5 symbol-dates skipped on HTTP 451; also 71 non-Binance and 395 no-timestamp rows skipped. Review: reviews/2026-12-28-run-evidence-52225846067.md",
    "workflow_state": "active"
   },
   {
@@ -2031,7 +2031,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-28",
    "shard": 7,
    "slug": "backtest-and-deploy",
    "triggers": [
@@ -2040,7 +2040,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "verified 2026-12-14T03:45Z from run 49162705747 (schedule, attempt 1): deploy real — 'Deployed 18 files to kimi-claw/' and https://torontoevent.net/riseoftheclaw.html (200); scan wrote 39 raw picks / 94 algos. CAVEAT: 6 scouts are 100% dead — 59/59 symbol invocations raise TypeError because live_scanner.py:9041 calls func(symbol, df, data) for 2-argument signal functions.",
+   "verdict_note": "Run 52244082362 (schedule, main, 2026-12-28T07:00:21Z): backtest ran, pushed and deployed 60 files. Caveat: kucoin/okx/coincap breakers tripped, 3 symbols skipped, 31 pairs tested -> 0 validated and only 1 signal passed confluence. Review: reviews/2026-12-28-run-evidence-52244082362.md",
    "workflow_state": "active"
   },
   {
@@ -2777,10 +2777,10 @@
    "event_type": "push",
    "file": "ci.yml",
    "last_completed_run": {
-    "at": "2026-12-09T14:34:22Z",
-    "branch": "main",
+    "id": 52250158718,
     "conclusion": "success",
-    "id": 48325246506
+    "at": "2026-12-28T07:42:56Z",
+    "branch": "main"
    },
    "path": ".github/workflows/ci.yml",
    "priority": {
@@ -2794,7 +2794,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 6,
    "slug": "ci",
    "triggers": [
@@ -2802,7 +2802,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 52058308234 (push, 2026-12-27T04:43:04Z): BUILD OK: required pages parse and every payload outside the baseline is strict JSON (2026-12-27T04:43:57.4306606Z)",
+   "verdict_note": "Run 52250158718 (push, main, 2026-12-28T07:42:56Z): 2026-12-28T07:43:56.5674409Z BUILD OK: required pages parse and every payload outside the baseline is strict JSON. Caveat: none observed: run success, no ##[error] annotation, no masked step in the log. Review: reviews/2026-12-28-run-evidence-52250158718.md",
    "workflow_state": "active"
   },
   {
@@ -4273,7 +4273,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 0,
    "slug": "daily-top-picks-filter",
    "triggers": [
@@ -4281,7 +4281,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 49213167776 (2026-12-14T04:33:47Z). The published pick list is empty (`n_returned: 0`) on a run where `panel_empty` is false, so the log alone cannot distinguish 'no qualifying picks' from 'the panel feed returned nothing'; nothing alerts on either. The FTP deploy step is also unverifiable from this run: its output is piped through `grep -E \"daily_top_picks|OK.*daily\" || true` and printed no matching line, so whether the site copy was updated is unproven.",
+   "verdict_note": "Run 52256831999 (schedule, main, 2026-12-28T08:28:11Z): 2026-12-28T08:29:41.9098744Z wrote audit_dashboard/data/daily_top_picks_filter.json. Caveat: the FTP deploy half is unverifiable: step 6_FTP deploy runs `python tools/deploy_audit_files.py --only audit_data 2>&1 | grep -E \"daily_top_picks|OK.*daily\" || true` and printed no matching line, so a failed upload would still exit 0; the log also prints no pick count, so output quality is not visible from the log. Review: reviews/2026-12-28-run-evidence-52256831999.md",
    "workflow_state": "active"
   },
   {
@@ -4595,10 +4595,10 @@
    "event_type": "pull_request",
    "file": "db-password-leak-guard.yml",
    "last_completed_run": {
-    "id": 48276454119,
+    "id": 52245032701,
     "conclusion": "success",
-    "at": "2026-12-09T10:00:07Z",
-    "branch": "perf/gha-longrun-pip-cache-v2"
+    "at": "2026-12-28T07:07:03Z",
+    "branch": "chore/runner-fetch-depth-1-20261228"
    },
    "path": ".github/workflows/db-password-leak-guard.yml",
    "priority": {
@@ -4612,14 +4612,14 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-25",
+   "reviewed_at": "2026-12-28",
    "shard": 5,
    "slug": "db-password-leak-guard",
    "triggers": [
     "pull_request"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 51821544469 (pull_request, success, 2026-12-25 17:24:56Z). The workflow only triggers on pull_request, so there is no main run; this PR run scanned a real diff range ('Scanning additions between 051e5af0... and 46033224...') and printed 'OK - no new hardcoded DB password literals.' Caveat: DB_PASSWORDS_JSON was unavailable, so it ran the weak-suffix fallback pattern rather than the exact-literal scan. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md.",
+   "verdict_note": "Run 52245032701 (pull_request, chore/runner-fetch-depth-1-20261228, 2026-12-28T07:07:03Z): 2026-12-28T07:07:44.4205102Z OK - no new hardcoded DB password literals.. Caveat: DB_PASSWORDS_JSON unavailable, so the weak-suffix fallback ran instead of the exact-literal scan; workflow is pull_request-only, so there is no main run. Review: reviews/2026-12-28-run-evidence-52245032701.md",
    "workflow_state": "active"
   },
   {
@@ -4824,7 +4824,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 7,
    "slug": "decile-separation-test",
    "triggers": [
@@ -4832,7 +4832,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 49079161932 (2026-12-13T06:56:04Z). The computed result is bad and the workflow does not care: `Verdict: INVERTED`, top-minus-bottom win-rate gap `-40.9%`, monotonicity `-0.0061`, information ratio `-2.64`, top decile PF `0.05` against bottom decile PF `1.25` and 117 picks. The top of the ranking is worse than the bottom, i.e. the scoring inverts. This is a report generator with `exit 0` and no gate, so an inverted ranking publishes as a green badge every day. The deflation finding belongs to the model owners (`alpha_engine/data/closed_picks.json` scoring), not to this workflow's plumbing.",
+   "verdict_note": "Run 52243850841 (schedule, main, 2026-12-28T06:58:45Z): 2026-12-28T06:59:46.8773064Z Decile separation report saved to alpha_engine/data/decile_test.json. Caveat: the log prints only the scored-pick count, no decile spread or verdict line, so separation quality is not re-checked by this evidence (an earlier review of this row saw `Verdict: INVERTED`). Review: reviews/2026-12-28-run-evidence-52243850841.md",
    "workflow_state": "active"
   },
   {
@@ -4877,10 +4877,10 @@
    "event_type": "push",
    "file": "deploy-alpha-dashboard.yml",
    "last_completed_run": {
-    "at": "2026-12-09T13:11:29Z",
-    "branch": "main",
+    "id": 52245065055,
     "conclusion": "success",
-    "id": 48309416591
+    "at": "2026-12-28T07:07:15Z",
+    "branch": "main"
    },
    "path": ".github/workflows/deploy-alpha-dashboard.yml",
    "priority": {
@@ -4894,7 +4894,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 4,
    "slug": "deploy-alpha-dashboard",
    "triggers": [
@@ -4902,7 +4902,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 48552786656 (2026-12-10T13:07:22Z) uploaded the dashboard to both FTP targets: `Uploaded index.html (191291 bytes)` on findtorontoevents.ca and again on torontoevent.net, then `findtorontoevents.ca/alpha/:  200` and `torontoevent.net/alpha/:      200`. Gate weakness recorded, not a pass: the live check is `[ \"$s1\" = \"200\" ] || [ \"$s2\" = \"200\" ] || { echo \" BOTH DEAD\"; exit 1; }`, so either host can be down with the badge green. Only one run exists since 2026-12-10 (push-triggered, path-filtered); no scheduled run to re-check.",
+   "verdict_note": "Run 52245065055 (push, main, 2026-12-28T07:07:15Z): 2026-12-28T07:08:48.7516172Z ***/alpha/:      200. Caveat: live check is an OR over two hosts (`[ s1 = 200 ] || [ s2 = 200 ]`), so either host can be down with the badge green; the second hostname is masked as *** in the log. Review: reviews/2026-12-28-run-evidence-52245065055.md",
    "workflow_state": "active"
   },
   {
@@ -5142,9 +5142,9 @@
    "event_type": "push",
    "file": "deploy-fc-frontend.yml",
    "last_completed_run": {
-    "id": 48164839189,
+    "id": 52245065210,
     "conclusion": "success",
-    "at": "2026-12-08T21:25:29Z",
+    "at": "2026-12-28T07:07:15Z",
     "branch": "main"
    },
    "path": ".github/workflows/deploy-fc-frontend.yml",
@@ -5159,7 +5159,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 6,
    "slug": "deploy-fc-frontend",
    "triggers": [
@@ -5167,7 +5167,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 48552786599 (2026-12-10T13:07:22Z) listed the full file set on both targets - `fc/index.html, fc/.htaccess, fc/assets/main-Dj7zX0ln.js, fc/assets/main-C7753Yxi.css ...` - ending `Deployed 16 files to torontoevent.net/fc/` and `Deployed 16 files to findtorontoevents.ca/fc/`, then `https://torontoevent.net/fc/ -> HTTP 200` and `https://findtorontoevents.ca/fc/ -> HTTP 200`. Caveat: the verification is status-code only (no hash/content compare), so a stale index would still pass; the upload log is what carries this verdict. The static shell is 200 on torontoevent.net at review time even though its DB API is down - see #2214 blast radius.",
+   "verdict_note": "Run 52245065210 (push, main, 2026-12-28T07:07:15Z): 2026-12-28T07:09:38.8148064Z https://findtorontoevents.ca/fc/ -> HTTP 200. Caveat: verification is status-code only (no hash/content compare), so a stale index would still pass; one hostname is masked. Review: reviews/2026-12-28-run-evidence-52245065210.md",
    "workflow_state": "active"
   },
   {
@@ -5228,9 +5228,9 @@
    "event_type": "push",
    "file": "deploy-friendtracker.yml",
    "last_completed_run": {
-    "id": 48164839518,
+    "id": 52245064467,
     "conclusion": "success",
-    "at": "2026-12-08T21:26:43Z",
+    "at": "2026-12-28T07:07:15Z",
     "branch": "main"
    },
    "path": ".github/workflows/deploy-friendtracker.yml",
@@ -5245,7 +5245,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 3,
    "slug": "deploy-friendtracker",
    "triggers": [
@@ -5253,7 +5253,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 48551403427 (2026-12-10T12:59:44Z): `Deployed 3 files to torontoevent.net/friendtracker/`, `Deployed 3 files to findtorontoevents.ca/friendtracker/`, `Deployed 11 API files` + `Deployed 11 API files to torontoevent.net`, then 200 on /friendtracker/, /friendtracker/styles.css, /friendtracker/script.js and torontoevent.net/friendtracker/. The immediately preceding run 48493891603 (07:14:04Z) is `failure`; the retry loop added 2026-12-10 is what turned it, so the badge on this run reflects a real re-deploy, not a masked error.",
+   "verdict_note": "Run 52245064467 (push, main, 2026-12-28T07:07:15Z): 2026-12-28T07:08:42.4114794Z https://findtorontoevents.ca/friendtracker/script.js -> HTTP 200. Caveat: second host masked as ***; earlier retry loop is what keeps this deploy green on a stalled shared host. Review: reviews/2026-12-28-run-evidence-52245064467.md",
    "workflow_state": "active"
   },
   {
@@ -5270,9 +5270,9 @@
    "event_type": "workflow_run",
    "file": "deploy-fte-events-json.yml",
    "last_completed_run": {
-    "id": 48233853192,
+    "id": 52229558848,
     "conclusion": "success",
-    "at": "2026-12-09T05:10:47Z",
+    "at": "2026-12-28T05:11:11Z",
     "branch": "main"
    },
    "path": ".github/workflows/deploy-fte-events-json.yml",
@@ -5287,7 +5287,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 2,
    "slug": "deploy-fte-events-json",
    "triggers": [
@@ -5295,7 +5295,7 @@
     "workflow_run"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 49217442547 (2026-12-14T05:10:46Z, workflow_run): `Live totalEvents: 16153 lastUpdated: 2026-12-14T05:10:13Z` vs `Repo totalEvents: 16153 lastUpdated: 2026-12-14T05:10:13Z`, plus `OK data/metadata.json lastUpdated 2026-12-14T05:10:13Z` and `OK TORONTOEVENTS_ANTIGRAVITY/metadata.json lastUpdated 2026-12-14T05:10:13Z`. Three independent live paths agree with the repo payload; newest of 267 runs.",
+   "verdict_note": "Run 52229558848 (workflow_run, main, 2026-12-28T05:11:11Z): 2026-12-28T05:12:25.1064246Z ✓ TORONTOEVENTS_ANTIGRAVITY/metadata.json lastUpdated 2026-12-28T05:09:15Z. Caveat: a count/lastUpdated mismatch only prints ::warning (cache-lag tolerant), so a stale CDN would stay green. Review: reviews/2026-12-28-run-evidence-52229558848.md",
    "workflow_state": "active"
   },
   {
@@ -5312,9 +5312,9 @@
    "event_type": "workflow_run",
    "file": "deploy-fte-index.yml",
    "last_completed_run": {
-    "id": 48233853222,
+    "id": 52229558864,
     "conclusion": "success",
-    "at": "2026-12-09T05:10:06Z",
+    "at": "2026-12-28T05:11:11Z",
     "branch": "main"
    },
    "path": ".github/workflows/deploy-fte-index.yml",
@@ -5329,7 +5329,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 6,
    "slug": "deploy-fte-index",
    "triggers": [
@@ -5338,7 +5338,7 @@
     "workflow_run"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 49217442453 (2026-12-14T05:10:46Z, workflow_run): `index.html sha256 local=c664818309ba79ac602214788ad904186fbaabae826da1b483f2b4ccd3edebc2 remote=c664818309ba79ac602214788ad904186fbaabae826da1b483f2b4ccd3edebc2`, `events.json sha256 local=a6e3c368e89ace81c859ab817a373ed30c3165f3f72532e7e2688dadc1f7f8cd remote=<same>`, `events.json local_count=16153 remote_count=16153`, `findtorontoevents.ca core site matches repo payload`. Strongest evidence shape in the corpus so far: byte-identical hash comparison, not a status code.",
+   "verdict_note": "Run 52229558864 (workflow_run, main, 2026-12-28T05:11:11Z): 2026-12-28T05:11:58.3964222Z findtorontoevents.ca core site matches repo payload. Caveat: none observed: byte-identical sha256 comparison on both payloads. Review: reviews/2026-12-28-run-evidence-52229558864.md",
    "workflow_state": "active"
   },
   {
@@ -5355,10 +5355,10 @@
    "event_type": "push",
    "file": "deploy-fte-integrations.yml",
    "last_completed_run": {
-    "at": "2026-12-08T21:25:10Z",
-    "branch": "main",
+    "id": 52245065011,
     "conclusion": "success",
-    "id": 48164839486
+    "at": "2026-12-28T07:07:15Z",
+    "branch": "main"
    },
    "path": ".github/workflows/deploy-fte-integrations.yml",
    "priority": {
@@ -5372,7 +5372,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 2,
    "slug": "deploy-fte-integrations",
    "triggers": [
@@ -5380,7 +5380,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 617 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: deploy=success Latest main is push run 2026-12-08; Dec 9 push failures are on fix/forward-trackers-20261209, excluded by branch=main.",
+   "verdict_note": "Run 52245065011 (push, main, 2026-12-28T07:07:15Z): 2026-12-28T07:08:59.0250931Z Uploaded integrations/index.html (50058B) -> findtorontoevents.ca/integrations/. Caveat: single upload line is the whole evidence: no post-deploy HTTP/hash check in this workflow. Review: reviews/2026-12-28-run-evidence-52245065011.md",
    "workflow_state": "active"
   },
   {
@@ -5959,7 +5959,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:30Z",
    "shard": 1,
    "slug": "dna-mutation-cycle",
    "triggers": [
@@ -5967,7 +5967,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "run 52230439156: mutation engine wrote and pushed dna_mutations.json (241 insertions)",
    "workflow_state": "active"
   },
   {
@@ -6086,15 +6086,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 2,
    "slug": "dynamic-alpha-engine",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Cost defect remediated in PR #1727 (*/4 cadence + deps); latest scheduled run 48262150868 succeeded",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "Run 52257351831 (schedule, main, 2026-12-28T08:31:34Z): 2026-12-28T08:40:51.6563383Z   [4-TIER-CB] T4 HALT: clearing all 0 active picks — manual review required to resume. Caveat: run is green while the engine wrote 0 signals under a T4 circuit-breaker HALT and its MySQL audit-sync half printed PUSH FAILED (credentials absent) - a failed sink did not fail the run. Review: reviews/2026-12-28-run-evidence-52257351831.md",
    "workflow_state": "active"
   },
   {
@@ -6788,7 +6788,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:30Z",
    "shard": 1,
    "slug": "fc-crypto-pro",
    "triggers": [
@@ -6796,7 +6796,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "run 52244100894: 6 qualifying picks written+committed; caveat Bybit 403 and no Discord webhook",
    "workflow_state": "active"
   },
   {
@@ -6830,7 +6830,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:30Z",
    "shard": 6,
    "slug": "feature-signals-hourly",
    "triggers": [
@@ -6838,7 +6838,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "run 52197180409: feature_signals.json picks=28 committed and pushed",
    "workflow_state": "active"
   },
   {
@@ -6992,7 +6992,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:30Z",
    "shard": 3,
    "slug": "fetch-movies-v3",
    "triggers": [
@@ -7000,7 +7000,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 604 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: refresh=success",
+   "verdict_note": "run 52085719374: DB side effect VERIFIED on both findtorontoevents.ca and torontoevent.net (total_records 11402); no commit step",
    "workflow_state": "active"
   },
   {
@@ -7146,7 +7146,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:30Z",
    "shard": 3,
    "slug": "forex-agent",
    "triggers": [
@@ -7154,7 +7154,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "run 52197186526: scan committed+pushed; caveat 0 quality picks from 10 raw, Binance Futures disabled",
    "workflow_state": "active"
   },
   {
@@ -7230,7 +7230,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:30Z",
    "shard": 5,
    "slug": "forward-benchmark-ledger",
    "triggers": [
@@ -7238,7 +7238,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 1958 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: refresh=success",
+   "verdict_note": "run 52084100634: pick_excess_returns.json + benchmark ledger committed and pushed",
    "workflow_state": "active"
   },
   {
@@ -7272,7 +7272,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:30Z",
    "shard": 6,
    "slug": "forward-ledger-sync",
    "triggers": [
@@ -7280,7 +7280,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "run 52233256024: forward_clock.json written, ledger sync 13 rows committed and pushed; caveat 0 new entries, 5 anomalies",
    "workflow_state": "active"
   },
   {
@@ -7322,7 +7322,7 @@
     ]
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:30Z",
    "shard": 5,
    "slug": "forward-observations-ingest",
    "triggers": [
@@ -7330,7 +7330,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "run 52243459266: read endpoint HTTP 200, 5 admissible rows added (ledger 539), index-only push 61ce1b21d",
    "workflow_state": "active"
   },
   {
@@ -7364,15 +7364,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 3,
    "slug": "forward-signal-scanner",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Post-merge verified after PR #1671; latest scheduled run 48264338732 succeeded",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "Run 52259677401 (schedule, main, 2026-12-28T08:46:54Z): 2026-12-28T09:00:43.8352324Z SCAN COMPLETE — 147 new signals recorded. Caveat: the green run swallowed 344 per-strategy 'signal error' lines across 8 distinct exception causes and 10 symbols (e.g. a strategy interface mismatch, dict-vs-float arithmetic, missing generate_signals) while still reporting 147 new signals and pushing. Review: reviews/2026-12-28-run-evidence-52259677401.md",
    "workflow_state": "active"
   },
   {
@@ -7483,7 +7483,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 0,
    "slug": "forward-tracking-v2",
    "triggers": [
@@ -7491,7 +7491,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md",
+   "verdict_note": "Run 52258134086 (schedule, main, 2026-12-28T08:36:41Z): 2026-12-28T08:40:38.7324636Z 2026-12-28 08:40:38,732 - __main__ - INFO - Total Signals: 106. Caveat: only 8 of 106 signals resolved; non-crypto sources are mapped to *USDT tickers (CL=FUSDT, EURUSD=XUSDT, GC=FUSDT ...) that all fail 'No data found', and the reported Avg P&L -374.63% is not plausible - the stats are pushed regardless. Review: reviews/2026-12-28-run-evidence-52258134086.md",
    "workflow_state": "active"
   },
   {
@@ -7567,7 +7567,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 0,
    "slug": "fred-macro-refresh",
    "triggers": [
@@ -7575,7 +7575,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 52244591876 (schedule, main, 2026-12-28T07:03:54Z): 2026-12-28T07:05:30.8600608Z   Fetching DFF (Fed Funds Rate) … OK  (4.14 on 2026-12-22). Caveat: none observed: 7 series fetched OK with values, file written and pushed (the 1-line diff is just small value moves). Review: reviews/2026-12-28-run-evidence-52244591876.md",
    "workflow_state": "active"
   },
   {
@@ -7609,7 +7609,7 @@
     "findings": []
    },
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 5,
    "slug": "full-site-js-errors",
    "triggers": [
@@ -7619,7 +7619,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 52260392271 (push, main, 2026-12-28T08:51:40Z): 2026-12-28T08:54:11.6224389Z PASS | VR Weather Zone | HTTP 200 | 2714ms | 0 error(s). Caveat: 1 test skipped; an earlier same-day run of this workflow (52245064902, 2026-12-28T07:07Z) concluded failure, and this later run is green. Review: reviews/2026-12-28-run-evidence-52260392271.md",
    "workflow_state": "active"
   },
   {
@@ -7653,7 +7653,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "shard": 4,
    "slug": "full-suite-timing",
    "triggers": [
@@ -7661,7 +7661,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "Run 52089490809 (schedule, main, 2026-12-27T09:40:17Z): 2026-12-27T09:47:55.9907478Z | pytest summary | `12738 passed, 536 skipped, 2 xfailed, 1 xpassed, 14 warnings in 379.42s (0:06:19)` |. Caveat: non-blocking by design (continue-on-error), so a regression here cannot fail the repo gate; the evidence run is the 2026-12-27 daily run. Review: reviews/2026-12-28-run-evidence-52089490809.md",
    "workflow_state": "active"
   },
   {
@@ -8041,7 +8041,7 @@
     "findings": []
    },
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:56Z",
    "shard": 5,
    "slug": "gha-health-audit",
    "triggers": [
@@ -8049,7 +8049,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "run 52225961098: gha_health.json+summary written and pushed; audit reports recovered=1 broken=2, 4 phantom queued",
    "workflow_state": "active"
   },
   {
@@ -8195,7 +8195,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:56Z",
    "shard": 3,
    "slug": "gha-queue-audit",
    "triggers": [
@@ -8203,7 +8203,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "run 52223693256: reaped queue (queued=4, 2 orphaned non-cancellable), report pushed",
    "workflow_state": "active"
   },
   {
@@ -8272,7 +8272,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-28T07:56Z",
    "shard": 3,
    "slug": "gha-skipped-run-gate",
    "triggers": [
@@ -8280,7 +8280,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "hourly-ish schedule; all six sampled runs on 2026-12-10 succeeded (latest 48662713232 @22:28Z); gate still reports skipped runs, which is its purpose",
+   "verdict_note": "run 52241789309: gate PASS (343 scheduled on disk, 402 latest runs resolved), artifact uploaded; PASS scoped to scheduled subset",
    "workflow_state": "active"
   },
   {
@@ -8314,7 +8314,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:56Z",
    "shard": 5,
    "slug": "gha-stale-workflows-audit",
    "triggers": [
@@ -8322,7 +8322,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "run 52230295252: 463 workflows, 34 stale >=30d + 2 never run listed, sparse-safe-push OK; read-only audit",
    "workflow_state": "active"
   },
   {
@@ -8482,7 +8482,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:56Z",
    "shard": 7,
    "slug": "ghcopilot-paper-monitor",
    "triggers": [
@@ -8490,7 +8490,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md",
+   "verdict_note": "run 52247993746: 2 observations, 0 errors, ledger pushed, artifact uploaded",
    "workflow_state": "active"
   },
   {
@@ -8524,7 +8524,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:56Z",
    "shard": 0,
    "slug": "goldmine-tracker",
    "triggers": [
@@ -8532,7 +8532,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "run 52245066430: archive/health/maintenance ok; caveat meme+sports+horizon+top_picks sub-DB errors, 11 active alerts",
    "workflow_state": "active"
   },
   {
@@ -8652,7 +8652,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:56Z",
    "shard": 6,
    "slug": "guard-ops-workflows",
    "triggers": [
@@ -8660,7 +8660,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "run 51743098474 (push 2026-12-25): guard tests OK (skipped=3), no protected workflow deleted",
    "workflow_state": "active"
   },
   {
@@ -9065,7 +9065,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28T07:56Z",
    "shard": 1,
    "slug": "hub-sync",
    "triggers": [
@@ -9073,7 +9073,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md",
+   "verdict_note": "run 52246325949: hub exported 0 combos, pushed successfully",
    "workflow_state": "active"
   },
   {
