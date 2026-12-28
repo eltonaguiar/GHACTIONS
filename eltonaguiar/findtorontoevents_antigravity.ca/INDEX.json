@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 64,
-  "GREEN_VERIFIED": 373,
+  "GREEN_VERIFIED": 371,
   "RED": 6,
-  "SILENT_FAILURE": 18,
+  "SILENT_FAILURE": 20,
   "PROVISIONAL_GREEN": 2,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 83,
-  "STABLE": 344,
+  "ACTIVE_WORK": 85,
+  "STABLE": 342,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -4574,7 +4574,7 @@
     "runs": 48,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "at": "2026-12-11T12:38:12Z",
     "branch": "main",
@@ -4582,7 +4582,7 @@
     "id": 48783718512
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 49213167776,
+   "last_verified_run_id": 52256831999,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 208.0,
@@ -4591,7 +4591,7 @@
     "avg_minutes_per_run": 4.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 49213167776 (2026-12-14T04:33:47Z). The published pick list is empty (`n_returned: 0`) on a run where `panel_empty` is false, so the log alone cannot distinguish 'no qualifying picks' from 'the panel feed returned nothing'; nothing alerts on either. The FTP deploy step is also unverifiable from this run: its output is piped through `grep -E \"daily_top_picks|OK.*daily\" || true` and printed no matching line, so whether the site copy was updated is unproven."
+   "verdict_note": "Run 52256831999 (schedule, main, 2026-12-28T08:28:11Z): 2026-12-28T08:29:41.9098744Z wrote audit_dashboard/data/daily_top_picks_filter.json. Caveat: the FTP deploy half is unverifiable: step 6_FTP deploy runs `python tools/deploy_audit_files.py --only audit_data 2>&1 | grep -E \"daily_top_picks|OK.*daily\" || true` and printed no matching line, so a failed upload would still exit 0; the log also prints no pick count, so output quality is not visible from the log. Review: reviews/2026-12-28-run-evidence-52256831999.md"
   },
   {
    "slug": "daily_runs",
@@ -5164,7 +5164,7 @@
     "runs": 8,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "at": "2026-12-11T07:00:31Z",
     "branch": "main",
@@ -5172,7 +5172,7 @@
     "id": 48732668099
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 49079161932,
+   "last_verified_run_id": 52243850841,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 8.0,
@@ -5181,7 +5181,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 49079161932 (2026-12-13T06:56:04Z). The computed result is bad and the workflow does not care: `Verdict: INVERTED`, top-minus-bottom win-rate gap `-40.9%`, monotonicity `-0.0061`, information ratio `-2.64`, top decile PF `0.05` against bottom decile PF `1.25` and 117 picks. The top of the ranking is worse than the bottom, i.e. the scoring inverts. This is a report generator with `exit 0` and no gate, so an inverted ranking publishes as a green badge every day. The deflation finding belongs to the model owners (`alpha_engine/data/closed_picks.json` scoring), not to this workflow's plumbing."
+   "verdict_note": "Run 52243850841 (schedule, main, 2026-12-28T06:58:45Z): 2026-12-28T06:59:46.8773064Z Decile separation report saved to alpha_engine/data/decile_test.json. Caveat: the log prints only the scored-pick count, no decile spread or verdict line, so separation quality is not re-checked by this evidence (an earlier review of this row saw `Verdict: INVERTED`). Review: reviews/2026-12-28-run-evidence-52243850841.md"
   },
   {
    "slug": "dependabot-updates",
@@ -6504,31 +6504,31 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 33.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 97,
-    "failure_rate": 0.0,
-    "avg_minutes": 33.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "id": 48784187630,
-    "conclusion": "success",
     "at": "2026-12-11T13:13:22Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48784187630
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48784187630,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": 52257351831,
+   "feature_disabled_note": "Run 52257351831 (schedule, main, 2026-12-28T08:31:34Z): 2026-12-28T08:40:51.6563383Z   [4-TIER-CB] T4 HALT: clearing all 0 active picks \u2014 manual review required to resume. Caveat: run is green while the engine wrote 0 signals under a T4 circuit-breaker HALT and its MySQL audit-sync half printed PUSH FAILED (credentials absent) - a failed sink did not fail the run. Review: reviews/2026-12-28-run-evidence-52257351831.md",
    "cost": {
     "minutes": 3205.0,
     "runs": 97,
@@ -6536,7 +6536,7 @@
     "avg_minutes_per_run": 33.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Cost defect remediated in PR #1727 (*/4 cadence + deps); latest scheduled run 48262150868 succeeded"
+   "verdict_note": "Run 52257351831 (schedule, main, 2026-12-28T08:31:34Z): 2026-12-28T08:40:51.6563383Z   [4-TIER-CB] T4 HALT: clearing all 0 active picks \u2014 manual review required to resume. Caveat: run is green while the engine wrote 0 signals under a T4 circuit-breaker HALT and its MySQL audit-sync half printed PUSH FAILED (credentials absent) - a failed sink did not fail the run. Review: reviews/2026-12-28-run-evidence-52257351831.md"
   },
   {
    "slug": "dynamic-universe",
@@ -7875,31 +7875,31 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 6.3,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 98 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 98,
-    "failure_rate": 0.0,
-    "avg_minutes": 6.3,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "id": 48786421368,
-    "conclusion": "success",
     "at": "2026-12-11T13:12:52Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48786421368
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48786421368,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": 52259677401,
+   "feature_disabled_note": "Run 52259677401 (schedule, main, 2026-12-28T08:46:54Z): 2026-12-28T09:00:43.8352324Z SCAN COMPLETE \u2014 147 new signals recorded. Caveat: the green run swallowed 344 per-strategy 'signal error' lines across 8 distinct exception causes and 10 symbols (e.g. a strategy interface mismatch, dict-vs-float arithmetic, missing generate_signals) while still reporting 147 new signals and pushing. Review: reviews/2026-12-28-run-evidence-52259677401.md",
    "cost": {
     "minutes": 616.0,
     "runs": 98,
@@ -7907,7 +7907,7 @@
     "avg_minutes_per_run": 6.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Post-merge verified after PR #1671; latest scheduled run 48264338732 succeeded"
+   "verdict_note": "Run 52259677401 (schedule, main, 2026-12-28T08:46:54Z): 2026-12-28T09:00:43.8352324Z SCAN COMPLETE \u2014 147 new signals recorded. Caveat: the green run swallowed 344 per-strategy 'signal error' lines across 8 distinct exception causes and 10 symbols (e.g. a strategy interface mismatch, dict-vs-float arithmetic, missing generate_signals) while still reporting 147 new signals and pushing. Review: reviews/2026-12-28-run-evidence-52259677401.md"
   },
   {
    "slug": "forward-test-daily",
@@ -8009,24 +8009,24 @@
    "event_type": "schedule",
    "priority_quadrant": "Q2",
    "priority": {
+    "avg_minutes": 2.5,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 194 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 194,
-    "failure_rate": 0.0,
-    "avg_minutes": 2.5,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "id": 48793916359,
-    "conclusion": "success",
     "at": "2026-12-11T13:40:48Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48793916359
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48793916359,
+   "last_verified_run_id": 52258134086,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 494.0,
@@ -8035,7 +8035,7 @@
     "avg_minutes_per_run": 2.5,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md"
+   "verdict_note": "Run 52258134086 (schedule, main, 2026-12-28T08:36:41Z): 2026-12-28T08:40:38.7324636Z 2026-12-28 08:40:38,732 - __main__ - INFO - Total Signals: 106. Caveat: only 8 of 106 signals resolved; non-crypto sources are mapped to *USDT tickers (CL=FUSDT, EURUSD=XUSDT, GC=FUSDT ...) that all fail 'No data found', and the reported Avg P&L -374.63% is not plausible - the stats are pushed regardless. Review: reviews/2026-12-28-run-evidence-52258134086.md"
   },
   {
    "slug": "forward_test",
@@ -8099,24 +8099,24 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.6,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 32,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.6,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "id": 48788239970,
-    "conclusion": "success",
     "at": "2026-12-11T13:04:18Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48788239970
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48788239970,
+   "last_verified_run_id": 52244591876,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 50.0,
@@ -8125,7 +8125,7 @@
     "avg_minutes_per_run": 1.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "Run 52244591876 (schedule, main, 2026-12-28T07:03:54Z): 2026-12-28T07:05:30.8600608Z   Fetching DFF (Fed Funds Rate) \u2026 OK  (4.14 on 2026-12-22). Caveat: none observed: 7 series fetched OK with values, file written and pushed (the 1-line diff is just small value moves). Review: reviews/2026-12-28-run-evidence-52244591876.md"
   },
   {
    "slug": "full-site-js-errors",
@@ -8146,24 +8146,24 @@
    "event_type": "schedule",
    "priority_quadrant": "Q3",
    "priority": {
+    "avg_minutes": 6.2,
+    "failure_rate": 16.67,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q3",
     "reason": "failure 16.7% >= 10.0% on runs 12 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 12,
-    "failure_rate": 16.67,
-    "avg_minutes": 6.2,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "id": 48179939846,
-    "conclusion": "success",
     "at": "2026-12-08T22:50:54Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48179939846
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48179939846,
+   "last_verified_run_id": 52260392271,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 74.0,
@@ -8172,7 +8172,7 @@
     "avg_minutes_per_run": 6.2,
     "wasted_minutes": 12.3
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "Run 52260392271 (push, main, 2026-12-28T08:51:40Z): 2026-12-28T08:54:11.6224389Z PASS | VR Weather Zone | HTTP 200 | 2714ms | 0 error(s). Caveat: 1 test skipped; an earlier same-day run of this workflow (52245064902, 2026-12-28T07:07Z) concluded failure, and this later run is green. Review: reviews/2026-12-28-run-evidence-52260392271.md"
   },
   {
    "slug": "full-suite-timing",
@@ -8191,24 +8191,24 @@
    "event_type": "schedule",
    "priority_quadrant": "Q?",
    "priority": {
+    "avg_minutes": 6.33,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "sample too small (n=4 < 5) - not evidence of low value",
-    "source": "tracker",
     "runs": 4,
-    "failure_rate": 0.0,
-    "avg_minutes": 6.33,
-    "flags": [],
-    "findings": []
+    "source": "tracker"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "id": 48756721915,
-    "conclusion": "success",
     "at": "2026-12-11T09:49:38Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48756721915
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48756721915,
+   "last_verified_run_id": 52089490809,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 24.0,
@@ -8217,7 +8217,7 @@
     "avg_minutes_per_run": 6.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "Run 52089490809 (schedule, main, 2026-12-27T09:40:17Z): 2026-12-27T09:47:55.9907478Z | pytest summary | `12738 passed, 536 skipped, 2 xfailed, 1 xpassed, 14 warnings in 379.42s (0:06:19)` |. Caveat: non-blocking by design (continue-on-error), so a regression here cannot fail the repo gate; the evidence run is the 2026-12-27 daily run. Review: reviews/2026-12-28-run-evidence-52089490809.md"
   },
   {
    "slug": "funding-rate-collector",
