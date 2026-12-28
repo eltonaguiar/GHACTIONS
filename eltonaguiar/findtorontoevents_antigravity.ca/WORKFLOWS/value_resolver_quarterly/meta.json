@@ -69,5 +69,14 @@
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
- "last_verified_run_id": 45783540507
+ "last_verified_run_id": 45783540507,
+ "output_chain": {
+  "writes": "(none produced) the closures JSON (alpha_engine/data/value_resolver_closures.json or the long_term/audit_dashboard variants) is only uploaded as an Actions artifact, never committed",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "none",
+  "measured_utc": "2026-12-28",
+  "method": "stored workflow.yml run/upload paths; contents API on main; gh search code; run 45783540507 log",
+  "note": "alpha_engine/value_resolver_runner.py is 404 on main, so the opt-in sidecar guard skips the resolver. Run 45783540507 (2026-11-26, dispatch) logged 'value_resolver_runner not found - skipping' and 'No files were found with the provided path: alpha_engine/data/value_resolver_closures.json'. All three candidate closure paths are 404 on main (contents API 2026-12-28) and upload-artifact is if-no-files-found: warn, so no output reaches the repo or a reader."
+ }
 }

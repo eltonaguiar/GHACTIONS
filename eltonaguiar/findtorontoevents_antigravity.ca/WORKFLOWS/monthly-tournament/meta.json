@@ -77,5 +77,14 @@
   "runs_per_day": 1,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "output_chain": {
+  "writes": "genome/data/tournament_results.json, genome/data/symbol_predictability.json, genome/data/tournament_summary.md",
+  "on_main": true,
+  "non_writer_readers": 0,
+  "state": "orphaned",
+  "measured_utc": "2026-12-28",
+  "method": "stored workflow.yml git add paths; contents API on main; gh search code per basename; run 46595792290 log",
+  "note": "Run 46595792290 (2026-12-01T07:07Z, schedule, success) ended with 'No changes to commit' - the tournament produced no new output. All three files exist on main (93,866 / 4,915 / 6,977 B via contents API 2026-12-28). Code search for each basename returns only the writer (genome/mega_mutation_tournament.py), so no non-writer reader was found in the paths searched."
  }
 }
