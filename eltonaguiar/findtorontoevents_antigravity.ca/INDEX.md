@@ -69,7 +69,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `db-freshness-guardian` | 6 | 322 | 36 | 50463982797 | STABLE | 51834241140 | - |
 | GREEN_VERIFIED | Q3 | schedule | `gha-health-audit` | 5 | 160 | 32 | 48785730103 | STABLE | 48785730103 | - |
 | GREEN_VERIFIED | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | 48794853968 | STABLE | 48441890802 | hermes-deepseek-flash |
-| GREEN_VERIFIED | Q2 | schedule | `portfolio-trackers` | 0 | 681 | 28 | 48796078241 | STABLE | 48796078241 | - |
+| GREEN_VERIFIED | Q2 | schedule | `portfolio-trackers` | 0 | 681 | 28 | 48796078241 | STABLE | 52227096954 | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-riseoftheclaw` | 6 | 1,693 | 18 | 50453447539 | STABLE | 52053279233 | - |
 | GREEN_VERIFIED | Q3 | schedule | `eq-forward-tracker` | 5 | 37 | 16 | 50984305387 | STABLE | 50984305387 | - |
 | GREEN_VERIFIED | Q2 | schedule | `coinglass-scanner` | 2 | 674 | 14 | 51047150565 | STABLE | 51047150565 | - |
@@ -132,7 +132,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `consensus-outcome-tracker` | 1 | 432 | 0 | 48794173985 | STABLE | 48794173985 | - |
 | GREEN_VERIFIED | Q2 | schedule | `contested-pick-checker` | 5 | 225 | 0 | 48793441538 | STABLE | 48793441538 | - |
 | GREEN_VERIFIED | Q4 | schedule | `continuous-improvement-monitor` | 4 | 222 | 0 | 51055654265 | STABLE | 51055654265 | - |
-| GREEN_VERIFIED | Q2 | schedule | `conviction-picks` | 2 | 211 | 0 | 48797012070 | STABLE | 48797012070 | - |
+| GREEN_VERIFIED | Q2 | schedule | `conviction-picks` | 2 | 211 | 0 | 48797012070 | STABLE | 52227661019 | - |
 | GREEN_VERIFIED | Q2 | schedule | `copy-trader-forward-test` | 6 | 1,384 | 0 | 49116502005 | STABLE | 49116502005 | - |
 | GREEN_VERIFIED | Q4 | schedule | `copytrader-tracker` | 6 | 131 | 0 | 49200854737 | STABLE | 49200854737 | - |
 | GREEN_VERIFIED | Q4 | schedule | `correlation-monitor` | 1 | 75 | 0 | 49189151564 | STABLE | 49189151564 | hermes-deepseek-flash |
@@ -149,7 +149,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `daily-scrutiny-engine` | 0 | 25 | 0 | 50461078319 | STABLE | 50461078319 | - |
 | GREEN_VERIFIED | Q4 | schedule | `daily-top-picks-filter` | 0 | 208 | 0 | 48783718512 | STABLE | 49213167776 | - |
 | GREEN_VERIFIED | Q4 | schedule | `daily_runs` | 3 | 16 | 0 | 50936012582 | STABLE | 50936012582 | - |
-| GREEN_VERIFIED | Q2 | schedule | `darwin-evolution` | 3 | 1,800 | 0 | 48796101648 | STABLE | 48796101648 | - |
+| GREEN_VERIFIED | Q2 | schedule | `darwin-evolution` | 3 | 1,800 | 0 | 48796101648 | STABLE | 52227031020 | - |
 | GREEN_VERIFIED | Q2 | schedule | `dashboard-pick-trader` | 3 | 224 | 0 | 48794842517 | STABLE | 48794842517 | - |
 | GREEN_VERIFIED | Q4 | schedule | `data-pipeline-test` | 7 | 163 | 0 | 50989456194 | STABLE | 51827682967 | - |
 | GREEN_VERIFIED | Q4 | schedule | `db-sync-bidirectional` | 6 | 16 | 0 | 48747861868 | STABLE | 51757184678 | - |
@@ -248,7 +248,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `ml-strategy-reviver` | 0 | 130 | 0 | 48781511617 | STABLE | 48781511617 | - |
 | GREEN_VERIFIED | Q2 | schedule | `momentum-catcher` | 6 | 623 | 0 | 48795146541 | STABLE | 48620293520 | - |
 | GREEN_VERIFIED | Q4 | schedule | `momentum-scanner` | 0 | 75 | 0 | 51013718221 | STABLE | 51013718221 | - |
-| GREEN_VERIFIED | Q2 | schedule | `momentum-tracker` | 4 | 230 | 0 | 48797141077 | STABLE | 48797141077 | - |
+| GREEN_VERIFIED | Q2 | schedule | `momentum-tracker` | 4 | 230 | 0 | 48797141077 | STABLE | 52227769060 | - |
 | GREEN_VERIFIED | Q? | schedule | `monthly-calibrator-refit` | 3 | 1 | 0 | 48268953966 | STABLE | 48268953966 | - |
 | GREEN_VERIFIED | Q? | schedule | `monthly-tournament` | 3 | 1 | 0 | 46595792290 | STABLE | 46595792290 | - |
 | GREEN_VERIFIED | Q2 | schedule | `multi-asset-scanner` | 5 | 1,016 | 0 | 48795444623 | STABLE | 48454058935 | hermes-deepseek-flash |
@@ -256,7 +256,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `mutation-lab` | 6 | 899 | 0 | 48785376315 | STABLE | 48785376315 | - |
 | GREEN_VERIFIED | Q4 | schedule | `mutation-lifecycle-runner` | 3 | 8 | 0 | 48720231300 | STABLE | 48720231300 | - |
 | GREEN_VERIFIED | Q4 | schedule | `mysql-stale-picks-resolver` | 7 | 19 | 0 | 48714300363 | STABLE | 48714300363 | - |
-| GREEN_VERIFIED | Q4 | schedule | `mysql-trading-sync` | 0 | 711 | 0 | 48797394823 | STABLE | 48797394823 | - |
+| GREEN_VERIFIED | Q4 | schedule | `mysql-trading-sync` | 0 | 711 | 0 | 48797394823 | STABLE | 52227991525 | - |
 | GREEN_VERIFIED | Q? | schedule | `news-video-healthcheck` | 3 | 2 | 0 | 47851454656 | STABLE | 47851454656 | - |
 | GREEN_VERIFIED | Q4 | schedule | `non-crypto-ab-test` | 3 | 45 | 0 | 48788795603 | STABLE | 48788795603 | - |
 | GREEN_VERIFIED | Q2 | schedule | `now-scanner` | 3 | 1,588 | 0 | 48794317947 | STABLE | 48794317947 | - |
@@ -264,7 +264,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `operator-review-today` | 5 | 21 | 0 | 48736737301 | STABLE | 48736737301 | - |
 | GREEN_VERIFIED | Q2 | schedule | `ops-log-audit` | 3 | 1,130 | 0 | 48794531393 | STABLE | 48794531393 | - |
 | GREEN_VERIFIED | Q4 | schedule | `optimize-score-thresholds` | 4 | 26 | 0 | 48704994765 | STABLE | 48704994765 | - |
-| GREEN_VERIFIED | Q2 | schedule | `outcome-resolver` | 0 | 1,210 | 0 | 48795782898 | STABLE | 48795782898 | - |
+| GREEN_VERIFIED | Q2 | schedule | `outcome-resolver` | 0 | 1,210 | 0 | 48795782898 | STABLE | 52226795135 | - |
 | GREEN_VERIFIED | Q? | schedule | `overnight-mutations` | 4 | 4 | 0 | 47470436966 | STABLE | 47470436966 | - |
 | GREEN_VERIFIED | Q4 | schedule | `pead-shadow-collector` | 5 | 44 | 0 | 48174052135 | STABLE | 51855913120 | - |
 | GREEN_VERIFIED | Q? | schedule | `peer-claim-verification` | 7 | 3 | 0 | 47766262727 | STABLE | 50744817252 | hermes-deepseek-flash |
@@ -284,11 +284,11 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `prediction-market-agents` | 5 | 356 | 0 | 48782391808 | STABLE | 48782391808 | - |
 | GREEN_VERIFIED | Q2 | schedule | `prediction-quality-tracker` | 4 | 216 | 0 | 48785837275 | STABLE | 48785837275 | - |
 | GREEN_VERIFIED | Q4 | schedule | `proven-strategies-scanner` | 2 | 424 | 0 | 50804937822 | STABLE | 50804937822 | - |
-| GREEN_VERIFIED | Q2 | schedule | `provenance-verify` | 6 | 281 | 0 | 48797158075 | STABLE | 48797158075 | - |
+| GREEN_VERIFIED | Q2 | schedule | `provenance-verify` | 6 | 281 | 0 | 48797158075 | STABLE | 52227805432 | - |
 | GREEN_VERIFIED | Q4 | schedule | `quant-auditor-deep-nightly` | 4 | 8 | 0 | 48732106753 | STABLE | 48732106753 | - |
 | GREEN_VERIFIED | Q4 | schedule | `quick-guess-ml` | 6 | 441 | 0 | 48790351910 | STABLE | 48790351910 | - |
 | GREEN_VERIFIED | Q4 | schedule | `rapid-validation-claudecode_feb152026` | 0 | - | - | 52056508193 | STABLE | 52056508193 | hermes-deepseek-flash |
-| GREEN_VERIFIED | Q2 | schedule | `realtime-challenge` | 7 | 747 | 0 | 48798113263 | STABLE | 48798113263 | - |
+| GREEN_VERIFIED | Q2 | schedule | `realtime-challenge` | 7 | 747 | 0 | 48798113263 | STABLE | 52232250536 | - |
 | GREEN_VERIFIED | Q2 | schedule | `recommended-portfolio` | 0 | 327 | 0 | 50782837638 | STABLE | 50782837638 | - |
 | GREEN_VERIFIED | Q4 | schedule | `refresh-creator-updates` | 4 | 125 | 0 | 48700765332 | STABLE | 48700765332 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `refresh-top-movies` | 3 | 36 | 0 | 48786328871 | ACTIVE_WORK | 52034278478 | - |
