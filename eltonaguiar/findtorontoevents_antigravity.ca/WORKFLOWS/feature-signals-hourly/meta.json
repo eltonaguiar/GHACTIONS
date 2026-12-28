@@ -1,97 +1,97 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 2.3,
-  "failure_pct": 0.0,
-  "minutes": 56.0,
-  "runs": 24,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/feature-signals-hourly/logs/",
-   "run_id": 48106629431
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 2.3,
+    "failure_pct": 0.0,
+    "minutes": 56.0,
+    "runs": 24,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/feature-signals-hourly/jobs_48106629431.json",
-   "run_id": 48106629431
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/feature-signals-hourly/logs/",
+      "run_id": 48106629431
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/feature-signals-hourly/jobs_48106629431.json",
+      "run_id": 48106629431
+    },
+    "workflow_yml": {
+      "sha256": "c9c0bc0c8e1d8ea1e6247e79a84bf755e7e87088f3c8ba325f284f8278dca3f4",
+      "bytes": 2072,
+      "git_blob_sha": "fa848617b1c5522f7f7641e3b40a8413410400ae",
+      "captured_at": "2026-12-22T12:26:30Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "c9c0bc0c8e1d8ea1e6247e79a84bf755e7e87088f3c8ba325f284f8278dca3f4",
-   "bytes": 2072,
-   "git_blob_sha": "fa848617b1c5522f7f7641e3b40a8413410400ae",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "feature-signals-hourly.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48745999693,
-  "conclusion": "success",
-  "at": "2026-12-11T08:36:59Z",
-  "branch": "main"
- },
- "path": ".github/workflows/feature-signals-hourly.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 6,
- "slug": "feature-signals-hourly",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 5,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.89,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 24 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 24,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.3,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "audit_dashboard/data/feature_signals_latest.json"
+  "file": "feature-signals-hourly.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48745999693,
+    "conclusion": "success",
+    "at": "2026-12-11T08:36:59Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/feature-signals-hourly.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-28T07:30Z",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 6,
+  "slug": "feature-signals-hourly",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [
-   "alpha_engine/data/feature_signals.json"
-  ],
-  "non_writer_readers": 4,
-  "per_path": {
-   "audit_dashboard/data/feature_signals_latest.json": {
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "run 52197180409: feature_signals.json picks=28 committed and pushed",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 5,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.89,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 24 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 24,
+    "failure_rate": 0.0,
+    "avg_minutes": 2.3,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "audit_dashboard/data/feature_signals_latest.json"
+    ],
+    "missing_on_main": [
+      "alpha_engine/data/feature_signals.json"
+    ],
     "non_writer_readers": 4,
-    "sample": [
-     "tests/test_feature_signals_json_strict.py",
-     "tools/deploy_audit_files.py",
-     "tools/feature_signals/orchestrator.py",
-     "tools/sanitize_json_nan.py"
-    ]
-   }
-  },
-  "runs_per_day": 3,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+    "per_path": {
+      "audit_dashboard/data/feature_signals_latest.json": {
+        "non_writer_readers": 4,
+        "sample": [
+          "tests/test_feature_signals_json_strict.py",
+          "tools/deploy_audit_files.py",
+          "tools/feature_signals/orchestrator.py",
+          "tools/sanitize_json_nan.py"
+        ]
+      }
+    },
+    "runs_per_day": 3,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  }
 }

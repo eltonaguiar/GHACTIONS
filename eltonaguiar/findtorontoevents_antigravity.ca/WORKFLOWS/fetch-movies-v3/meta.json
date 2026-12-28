@@ -1,83 +1,83 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.1,
-  "failure_pct": 0.0,
-  "minutes": 31.0,
-  "runs": 27,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/fetch-movies-v3/logs/",
-   "run_id": 48027584399
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.1,
+    "failure_pct": 0.0,
+    "minutes": 31.0,
+    "runs": 27,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/fetch-movies-v3/jobs_48027584399.json",
-   "run_id": 48027584399
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/fetch-movies-v3/logs/",
+      "run_id": 48027584399
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/fetch-movies-v3/jobs_48027584399.json",
+      "run_id": 48027584399
+    },
+    "workflow_yml": {
+      "sha256": "e62fd403bfca7db545d1d4d5ff5ad22b5d786c46e76ee072e7776c8c2356fed5",
+      "bytes": 3538,
+      "git_blob_sha": "c0b87763547ef9e36a3ce4320a85081b4ba91788",
+      "captured_at": "2026-12-22T12:26:30Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "e62fd403bfca7db545d1d4d5ff5ad22b5d786c46e76ee072e7776c8c2356fed5",
-   "bytes": 3538,
-   "git_blob_sha": "c0b87763547ef9e36a3ce4320a85081b4ba91788",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "fetch-movies-v3.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48751601582,
+    "conclusion": "success",
+    "at": "2026-12-11T09:11:27Z",
+    "branch": "main"
+  },
+  "last_reviewed_utc": "2026-12-09T12:50:00Z",
+  "path": ".github/workflows/fetch-movies-v3.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-28T07:30Z",
+  "reviewed_by": "opencode-gemini-4-neon",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 3,
+  "slug": "fetch-movies-v3",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "run 52085719374: DB side effect VERIFIED on both findtorontoevents.ca and torontoevent.net (total_records 11402); no commit step",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 3,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 0.69,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 27 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 27,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.1,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 1,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
   }
- },
- "file": "fetch-movies-v3.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48751601582,
-  "conclusion": "success",
-  "at": "2026-12-11T09:11:27Z",
-  "branch": "main"
- },
- "last_reviewed_utc": "2026-12-09T12:50:00Z",
- "path": ".github/workflows/fetch-movies-v3.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "reviewed_by": "opencode-gemini-4-neon",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 3,
- "slug": "fetch-movies-v3",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "local log 604 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: refresh=success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.69,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 27 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 27,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.1,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }
