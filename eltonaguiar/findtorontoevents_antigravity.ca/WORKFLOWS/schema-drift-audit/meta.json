@@ -34,13 +34,13 @@
  "file": "schema-drift-audit.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-28T03:43:48Z",
+  "at": "2026-12-28T06:52:29Z",
   "branch": "main",
-  "conclusion": "failure",
-  "id": 52218886922
+  "conclusion": "success",
+  "id": 52242849408
  },
- "last_reviewed_utc": "2026-12-28T03:45:00Z",
- "last_verified_run_id": 52218886922,
+ "last_reviewed_utc": "2026-12-28T07:00:00Z",
+ "last_verified_run_id": 52242849408,
  "metrics_measured": {
   "avg_minutes": 0.61,
   "failure_rate": 0.0,
@@ -78,7 +78,7 @@
  },
  "priority_quadrant": "Q4",
  "reviewed_at": "2026-12-28",
- "reviewed_by": "hermes-deepseek-flash",
+ "reviewed_by": "hermes-subq-savant-1.4",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 5,
@@ -87,7 +87,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "RED",
- "verdict_note": "RED 2026-12-28 - run 52218886922 (schedule, attempt 1, run_number 231, completed 2026-12-28T03:43:48Z, conclusion failure, head 5d61ebc36) exits 1 after 'Schema drift detected - 1 item(s):' '[TABLE ADDED]   lm_nhl_stats_cache' against ejaguiar1_stocks. The 12-22 green (run 50965487875, 'No schema drift detected.') no longer holds; 12-24 run 51675945445 also failed. Next run must show either the table curated into tools/data/schema_baseline.json or the table dropped - then re-review to GREEN. Do NOT just regenerate the baseline blindly: the added table is lm_nhl_stats_cache (sports cache), decide whether it belongs.",
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "GREEN_VERIFIED 2026-12-28 - run 52242849408 (workflow_dispatch on main, head 06ab4e862, success) logs 'Fetching current schema for ejaguiar1_stocks ...' then 'No schema drift detected.'. The 12-28 RED (run 52218886922, '[TABLE ADDED] lm_nhl_stats_cache') was closed by PR #2858, which added that table to tools/data/schema_baseline.json (regenerated with tools/db_schema_snapshot.py --snapshot; merged as 06ab4e862). Next run must still show 'No schema drift detected.'; if a new TABLE ADDED appears, curate it deliberately rather than blind-regenerating.",
  "workflow_state": "active"
 }

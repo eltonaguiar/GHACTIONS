@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 64,
-  "GREEN_VERIFIED": 372,
-  "RED": 7,
+  "GREEN_VERIFIED": 373,
+  "RED": 6,
   "SILENT_FAILURE": 18,
   "PROVISIONAL_GREEN": 2,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 84,
-  "STABLE": 343,
+  "ACTIVE_WORK": 83,
+  "STABLE": 344,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -16262,7 +16262,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -16279,14 +16279,14 @@
    },
    "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "at": "2026-12-28T03:43:48Z",
+    "at": "2026-12-28T06:52:29Z",
     "branch": "main",
-    "conclusion": "failure",
-    "id": 52218886922
+    "conclusion": "success",
+    "id": 52242849408
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 52218886922,
-   "feature_disabled_note": "RED 2026-12-28 - run 52218886922 (schedule, attempt 1, run_number 231, completed 2026-12-28T03:43:48Z, conclusion failure, head 5d61ebc36) exits 1 after 'Schema drift detected - 1 item(s):' '[TABLE ADDED]   lm_nhl_stats_cache' against ejaguiar1_stocks. The 12-22 green (run 50965487875, 'No schema drift detected.') no longer holds; 12-24 run 51675945445 also failed. Next run must show either the table curated into tools/data/schema_baseline.json or the table dropped - then re-review to GREEN. Do NOT just regenerate the baseline blindly: the added table is lm_nhl_stats_cache (sports cache), decide whether it belongs.",
+   "final_state": "STABLE",
+   "last_verified_run_id": 52242849408,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 8.0,
     "runs": 8,
@@ -16294,7 +16294,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED 2026-12-28 - run 52218886922 (schedule, attempt 1, run_number 231, completed 2026-12-28T03:43:48Z, conclusion failure, head 5d61ebc36) exits 1 after 'Schema drift detected - 1 item(s):' '[TABLE ADDED]   lm_nhl_stats_cache' against ejaguiar1_stocks. The 12-22 green (run 50965487875, 'No schema drift detected.') no longer holds; 12-24 run 51675945445 also failed. Next run must show either the table curated into tools/data/schema_baseline.json or the table dropped - then re-review to GREEN. Do NOT just regenerate the baseline blindly: the added table is lm_nhl_stats_cache (sports cache), decide whether it belongs."
+   "verdict_note": "GREEN_VERIFIED 2026-12-28 - run 52242849408 (workflow_dispatch on main, head 06ab4e862, success) logs 'Fetching current schema for ejaguiar1_stocks ...' then 'No schema drift detected.'. The 12-28 RED (run 52218886922, '[TABLE ADDED] lm_nhl_stats_cache') was closed by PR #2858, which added that table to tools/data/schema_baseline.json (regenerated with tools/db_schema_snapshot.py --snapshot; merged as 06ab4e862). Next run must still show 'No schema drift detected.'; if a new TABLE ADDED appears, curate it deliberately rather than blind-regenerating."
   },
   {
    "slug": "schema-drift-watchdog",

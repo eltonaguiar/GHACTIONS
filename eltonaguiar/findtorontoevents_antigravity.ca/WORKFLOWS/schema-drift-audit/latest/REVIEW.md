@@ -1,22 +1,41 @@
-# schema-drift-audit — GREEN_VERIFIED
+# REVIEW - schema-drift-audit
 
-**Verdict: GREEN_VERIFIED**
+- **verdict:** GREEN_VERIFIED
+- **reviewed_at:** 2026-12-28
+- **reviewed_by:** hermes-subq-savant-1.4 (fleet review cron, desktop-081g9oh)
+- **workflow:** `.github/workflows/schema-drift-audit.yml` (schedule `40 3 * * *` + workflow_dispatch)
 
-**Run:** 50965487875 (schedule, created 2026-12-22T03:42:35Z, completed 2026-12-22T03:43:24Z, conclusion success, head `5f61b913e76b`)
-**Reviewer:** hermes-deepseek-flash, 2026-12-22T10:36:00Z
+## Evidence
 
-## Cited log lines
+Run **52242849408** (workflow_dispatch, `main`, head `06ab4e862`, conclusion **success**,
+2026-12-28T06:51:28Z -> 06:52:29Z) logs:
 
 ```
-schema-check	UNKNOWN STEP	2026-12-22T03:43:20.9082310Z   DB_HOST: mysql.50webs.com
-schema-check	UNKNOWN STEP	2026-12-22T03:43:20.9082508Z   DB_USER: ejaguiar1_stocks
-schema-check	UNKNOWN STEP	2026-12-22T03:43:20.9082851Z   DB_PASS_STOCKS: ***
-schema-check	UNKNOWN STEP	2026-12-22T03:43:20.9083090Z   DB_NAME: ejaguiar1_stocks
-schema-check	UNKNOWN STEP	2026-12-22T03:43:21.6805150Z Fetching current schema for 'ejaguiar1_stocks' …
-schema-check	UNKNOWN STEP	2026-12-22T03:43:21.6805498Z No schema drift detected.
+Fetching current schema for 'ejaguiar1_stocks' …
+No schema drift detected.
 ```
 
-## What this establishes
+## Mechanism
 
-The committed baseline is populated (973,997 B, 477 tables, generated 2026-12-22T00:24:08Z), the workflow ran with DB_HOST/DB_USER set, compared the live `ejaguiar1_stocks` schema and reported `No schema drift detected.` with exit 0.
-The 2026-12-19 RED on run 50439114788 (empty baseline, nothing compared) is resolved. Full evidence in `reviews/REVIEW-EVIDENCE-2026-12-22-postfix.md`.
+The check compares the live `ejaguiar1_stocks` schema against
+`tools/data/schema_baseline.json` and exits 1 on any difference. The 2026-12-28
+scheduled run **52218886922** failed with exactly one difference:
+
+```
+Schema drift detected - 1 item(s):
+  [TABLE ADDED]   lm_nhl_stats_cache
+##[error]Process completed with exit code 1.
+```
+
+`lm_nhl_stats_cache` is a real table in the production DB (sports cache: id,
+cache_key, cache_data, source, updated_at). PR #2858 regenerated the baseline with
+`python tools/db_schema_snapshot.py --snapshot`; the only semantic changes were that
+table plus `generated_at`. The PR was squash-merged as `06ab4e862` after its checks
+(guard, conflict-marker-scan, gitleaks PR diff) passed, and the workflow was then
+dispatched on the merged sha to verify - that dispatch is the run above.
+
+## Re-verify
+
+`next_run_must_show`: the next scheduled run must still log `No schema drift detected.`
+If a new `[TABLE ADDED]` appears, decide deliberately whether the table belongs in the
+baseline (or should be dropped) instead of blindly regenerating the snapshot.
