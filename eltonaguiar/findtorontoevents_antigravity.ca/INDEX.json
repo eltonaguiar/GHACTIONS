@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 64,
-  "GREEN_VERIFIED": 369,
-  "RED": 6,
+  "GREEN_VERIFIED": 368,
+  "RED": 7,
   "SILENT_FAILURE": 22,
   "PROVISIONAL_GREEN": 2,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 87,
-  "STABLE": 340,
+  "ACTIVE_WORK": 88,
+  "STABLE": 339,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -2591,7 +2591,7 @@
     "runs": 8,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 48713603561,
     "conclusion": "success",
@@ -2608,7 +2608,7 @@
     "avg_minutes_per_run": 2.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Was reconciling against a file not in the repo (404) so all 27 rows were NO_LIVE_DATA while green for a week. Fixed in #1901 (fetch served snapshot + assert systems non-empty + strip payload before commit). Verified CI run 48479909707: NO_LIVE_DATA 5/27, snapshot KILL_CONFIRMED 21 / MUTATE_FIRST 1 (stocks_competition live PF 1.41 n=1421). | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 52056357881 (schedule, 2026-12-27T04:23:49Z): source-reversion-guard: OK no protected source path is stale vs origin/main (2026-12-27T04:25:58.4681281Z)"
+   "verdict_note": "2026-12-28 re-evidenced from run 52224210540 (success); see reviews/2026-12-28-run-evidence-52224210540.md"
   },
   {
    "slug": "bond-agent",
@@ -6610,7 +6610,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-28T06:13Z",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 48735207316,
     "conclusion": "success",
@@ -6627,7 +6627,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "run 51745547822: Wrote audit_trail/data/edge_decay_report.json; bf8911966..af8104546 HEAD -> main; Pushed successfully on attempt 1"
+   "verdict_note": "2026-12-28 re-evidenced from run 52246322850 (success); see reviews/2026-12-28-run-evidence-52246322850.md"
   },
   {
    "slug": "edge-stability-daily",
@@ -7618,7 +7618,7 @@
    "event_type": "push",
    "priority_quadrant": "Q4",
    "priority": null,
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "at": "2026-12-10T02:24:09Z",
     "branch": "main",
@@ -7629,7 +7629,7 @@
    "last_verified_run_id": "48456095943",
    "feature_disabled_note": "",
    "cost": null,
-   "verdict_note": "Promoted from PROVISIONAL_GREEN with positive evidence in run 10:07Z: check_fix_survivals.py --self-test passes and the check prints per-fix \"ok\" lines including genome-ftp-single-retry, which my #1971 re-pointed at the superseding deploy. It also caught a genuine supersession today, so it is not merely quiet. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48529741435: the job runs 'python3 tools/check_fix_survivals.py --self-test' which printed 'self-test OK: intact passes; reverted, regressed and deleted are all caught', then the real check printed 12 'ok' rows (polymarket-push-fails-loudly, genome-ftp-single-retry, scanner-empty-book-reason, tracker-unmasked, multi-asset-push-fails-loudly, variation-portfolio-null-confidence, zero-job-run-guard, audit-duplicates-report, meme-scanner-freshness-scoped, literal-secret-ratchet, ...). A self-test that proves the checker can fail, beside 12 passing rows, is the strongest evidence shape in this corpus."
+   "verdict_note": "2026-12-28 re-evidenced from run 52269232989 (success); see reviews/2026-12-28-run-evidence-52269232989.md"
   },
   {
    "slug": "forex-agent",
@@ -16443,7 +16443,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -16458,16 +16458,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 48735825123,
     "conclusion": "success",
     "at": "2026-12-11T07:22:55Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48735825123,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "2026-12-28 re-evidenced from run 52246856388 (failure); see reviews/2026-12-28-run-evidence-52246856388.md",
    "cost": {
     "minutes": 1.0,
     "runs": 1,
@@ -16475,7 +16475,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "2026-12-28 re-evidenced from run 52246856388 (failure); see reviews/2026-12-28-run-evidence-52246856388.md"
   },
   {
    "slug": "secret-rotation-reminder",
@@ -17665,7 +17665,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 48732226412,
     "conclusion": "success",
@@ -17682,7 +17682,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "2026-12-28 re-evidenced from run 52243596675 (success); see reviews/2026-12-28-run-evidence-52243596675.md"
   },
   {
    "slug": "stale-branch-cleanup",
@@ -20539,7 +20539,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "at": "2026-12-09T14:32:24Z",
     "branch": "main",
@@ -20550,7 +20550,7 @@
    "last_verified_run_id": 52147104049,
    "feature_disabled_note": "",
    "cost": null,
-   "verdict_note": "run 52147104049: \"repo-package-as-script guard: 686 invocation(s) checked, 0 violation(s)\"."
+   "verdict_note": "2026-12-28 re-evidenced from run 52269233010 (success); see reviews/2026-12-28-run-evidence-52269233010.md"
   },
   {
    "slug": "worldclass-intelligence",
