@@ -12,14 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 64,
-  "GREEN_VERIFIED": 374,
+  "GREEN_VERIFIED": 373,
   "RED": 7,
   "SILENT_FAILURE": 17,
-  "PROVISIONAL_GREEN": 2
+  "PROVISIONAL_GREEN": 2,
+  "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 82,
-  "STABLE": 345,
+  "ACTIVE_WORK": 83,
+  "STABLE": 344,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -20184,7 +20185,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 47765395069,
     "conclusion": "success",
@@ -20192,7 +20193,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 47765395069,
+   "last_verified_run_id": 50744000288,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 1.0,
@@ -20201,7 +20202,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "run 50744000288: wrote reports/weekly_scorecard/scorecard.md; commit 0406ccef pushed (e97d3a55d..0406ccef3 HEAD -> main, attempt 1). Caveat: the scorecard itself prints several rows \"NOT RUN | artifact absent\" (Harness certification, Integrity lint, Live ledger net expectancy, Funding carry, Vol risk premium, Prediction market calibration) - a disclosed gap, not a silent one."
   },
   {
    "slug": "weekly-stock-simulation",
@@ -20268,7 +20269,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 47588823239,
     "conclusion": "success",
@@ -20276,7 +20277,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 47588823239,
+   "last_verified_run_id": 52032280145,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 6.0,
@@ -20285,7 +20286,7 @@
     "avg_minutes_per_run": 6.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "run 52032280145: commit 8ad55dae rebased and pushed (9da6fb643..4d66b44f9 HEAD -> main, attempt 1). Caveat: safe_push.sh then emitted \"##[warning]...8ad55dae... is not an ancestor of origin/main (4d66b44f...)\" - a false alarm: it compares the PRE-rebase sha; the rebased commit is on main."
   },
   {
    "slug": "weekly_score_quartile_spread",
@@ -20313,7 +20314,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 47846940429,
     "conclusion": "success",
@@ -20321,7 +20322,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 47846940429,
+   "last_verified_run_id": 51095054286,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 2.0,
@@ -20330,7 +20331,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "run 51095054286 (workflow_dispatch): wrote tools/data/score_pnl_analysis.json; commit 230f0e498 pushed (attempt 1). Caveat: 6 runtime warnings \"|spearman| below floor 0.10000\" incl. confidence slice=-0.09544 (higher score predicted worse PnL). Previous run 50966311159 (2026-12-22) concluded failure."
   },
   {
    "slug": "what-worked-insights",
@@ -20358,7 +20359,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 48786839438,
     "conclusion": "success",
@@ -20366,7 +20367,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48786839438,
+   "last_verified_run_id": 52198630258,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 53.0,
@@ -20375,7 +20376,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "run 52198630258: analyzer wrote alpha_engine/data/what_worked.json (\"Overall WR: 66.7% | Winners: 4 | Losers: 2\"); commit 2fb8218d rebased and pushed, \"Pushed successfully on attempt 1\"."
   },
   {
    "slug": "winner-pattern-scanner",
@@ -20388,7 +20389,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SKIPPED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -20403,16 +20404,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 48796521601,
     "conclusion": "success",
     "at": "2026-12-11T13:55:51Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48796521601,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": 52224386514,
+   "feature_disabled_note": "last_completed_run conclusion='success' (verdict=SKIPPED); not STABLE",
    "cost": {
     "minutes": 777.0,
     "runs": 379,
@@ -20420,7 +20421,7 @@
     "avg_minutes_per_run": 2.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "run 52224386514: scan ran 50/50 symbols, 2 candidates, then \"[WARNING] REGIME GATE: bearish regime detected (BTC 4h: -1.85%) -- skipping all LONG/BUY picks\" -> \"Total candidates: 2 | New picks: 0 | Merged to active: 0\", 0 picks saved. Green by design with zero side effect, so not GREEN_VERIFIED."
   },
   {
    "slug": "won-pnl-contradiction-backfill",
@@ -20493,7 +20494,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "at": "2026-12-09T14:32:35Z",
     "branch": "main",
@@ -20501,7 +20502,7 @@
     "id": 48324910855
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48324910855,
+   "last_verified_run_id": 52147104015,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 818.0,
@@ -20510,7 +20511,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 125.6
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "run 52147104015: \"actionlint: 1.7.7\", \"workflow files matched: 436 (minimum 300)\", \"actionlint OK on 436 files\". Caveat: advisory \"##[warning]One or more scheduled workflows still use cancel-in-progress: true\", and its own silent-continue-on-error count 180 (129 silent, 51 annotating) is above baseline 136."
   },
   {
    "slug": "workflow-pythonpath-guard",
@@ -20538,7 +20539,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "at": "2026-12-09T14:32:24Z",
     "branch": "main",
@@ -20546,10 +20547,10 @@
     "id": 48324911029
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48324911029,
+   "last_verified_run_id": 52147104049,
    "feature_disabled_note": "",
    "cost": null,
-   "verdict_note": "re-read 48367252514 (2026-12-09T17:54Z, push, main): 'repo-package-as-script guard: 642 invocation(s) checked, 0 violation(s)'. The tool exits 1 on violations (return 1 if result['violations'] else 0) and tests/test_workflow_pythonpath.py proves the failure path on the real repo (test_real_repository_guard_fails_when_pythonpath_is_stripped). A counted population plus a demonstrated failure mode = GREEN_VERIFIED. Watch: if the invocation count falls to 0 the enumeration broke, not the repo."
+   "verdict_note": "run 52147104049: \"repo-package-as-script guard: 686 invocation(s) checked, 0 violation(s)\"."
   },
   {
    "slug": "worldclass-intelligence",
@@ -20577,7 +20578,7 @@
     "runs": 8,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-27",
    "last_completed_run": {
     "id": 48773817337,
     "conclusion": "success",
@@ -20585,7 +20586,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48773817337,
+   "last_verified_run_id": 52126304686,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 39.0,
@@ -20594,7 +20595,7 @@
     "avg_minutes_per_run": 4.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "PROMOTED on a real run, not on the PR. Run 48536307687 (2026-12-10 11:31Z, first cron after #1979 merged) shows the new step working: 'Enrichment: 8 ok, 0 failed (of 8 recorded)' - so each of the ten optional steps records its outcome and the run reports the tally once. Annotations from the same run also show onchain now failing safe instead of crashing: 'skipping ETH: no contract address configured (placeholder 0x...)' plus 'onchain summary written=0 skipped=1'. Remaining design note: a failed enrichment still only warns (run stays green), but it is now counted and named in one place rather than buried in the log.\n\n2026-12-10T14:47:08Z SECURITY: this file carried 10 literals incl. 2 inside curl URLs - the admin key was hardcoded in a public repo. PR #2064 replaces every occurrence with ${{ secrets.SM_ADMIN_KEY }}, adds an env block + skip-guard to the curl steps in worldclass-intelligence, and removes the literal default from scripts/config.py. ROTATION STILL REQUIRED: the value is in public history, so removing it stops further exposure but does not undo it."
+   "verdict_note": "run 52126304686: \"Required steps: 8/8 succeeded\", \"Optional enrichment: 9 ok, 0 failed (of 9 recorded)\"; Kelly fractions and alpha-decay computed server-side. Caveats (disclosed): walk-forward step \"##[warning]SM_ADMIN_KEY is not set\" + \"Insufficient trade history (20 trades, need 30+)\"; on-chain ETH \"##[warning]skipping ETH: no contract address configured (placeholder '0x...')\" written=0 skipped=1; congress_tracker got 403 from both house/senate S3 feeds -> 0 transactions."
   },
   {
    "slug": "worldclass-pipeline",

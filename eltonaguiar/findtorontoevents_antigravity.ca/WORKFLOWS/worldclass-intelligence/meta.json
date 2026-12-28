@@ -67,7 +67,7 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-10",
+ "reviewed_at": "2026-12-27",
  "reviewed_by": "opencode-gemini-4-neon",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -78,7 +78,7 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "PROMOTED on a real run, not on the PR. Run 48536307687 (2026-12-10 11:31Z, first cron after #1979 merged) shows the new step working: 'Enrichment: 8 ok, 0 failed (of 8 recorded)' - so each of the ten optional steps records its outcome and the run reports the tally once. Annotations from the same run also show onchain now failing safe instead of crashing: 'skipping ETH: no contract address configured (placeholder 0x...)' plus 'onchain summary written=0 skipped=1'. Remaining design note: a failed enrichment still only warns (run stays green), but it is now counted and named in one place rather than buried in the log.\n\n2026-12-10T14:47:08Z SECURITY: this file carried 10 literals incl. 2 inside curl URLs - the admin key was hardcoded in a public repo. PR #2064 replaces every occurrence with ${{ secrets.SM_ADMIN_KEY }}, adds an env block + skip-guard to the curl steps in worldclass-intelligence, and removes the literal default from scripts/config.py. ROTATION STILL REQUIRED: the value is in public history, so removing it stops further exposure but does not undo it.",
+ "verdict_note": "run 52126304686: \"Required steps: 8/8 succeeded\", \"Optional enrichment: 9 ok, 0 failed (of 9 recorded)\"; Kelly fractions and alpha-decay computed server-side. Caveats (disclosed): walk-forward step \"##[warning]SM_ADMIN_KEY is not set\" + \"Insufficient trade history (20 trades, need 30+)\"; on-chain ETH \"##[warning]skipping ETH: no contract address configured (placeholder '0x...')\" written=0 skipped=1; congress_tracker got 403 from both house/senate S3 feeds -> 0 transactions.",
  "workflow_state": "active",
  "output_chain_auto": {
   "derived_state": "none",
@@ -87,5 +87,6 @@
   "runs_per_day": 2,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ },
+ "last_verified_run_id": 52126304686
 }
