@@ -41,7 +41,7 @@
  },
  "path": ".github/workflows/audit3-ledger.yml",
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-14",
+ "reviewed_at": "2026-12-28",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 0,
@@ -50,8 +50,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "verified 2026-12-14T02:50Z from run 49188354861 (schedule, attempt 1): 'canonical view: audit.canonical.v1 rows: 9744 sha: 5af859c760eb' and '[APPLY] wrote 30 rows across 15 pairs.'; caveat: audit2_forward reports pods_without_rows=4",
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "Run 52242070635 (schedule, main, 2026-12-28T06:45:49Z): green run despite a failed fx backfill and a MySQL NaN error. Caveat: push lost the race on attempt 1 then succeeded on attempt 2 and FTP uploads succeeded, but 5 crypto symbols had no bars (HTTPError) and fx backfill raised. Review: reviews/2026-12-28-run-evidence-52242070635.md",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 6,
@@ -110,5 +110,5 @@
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
- "last_verified_run_id": 49188354861
+ "last_verified_run_id": 52242070635
 }

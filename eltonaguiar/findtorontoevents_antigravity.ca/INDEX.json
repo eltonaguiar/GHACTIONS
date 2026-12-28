@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 64,
-  "GREEN_VERIFIED": 371,
+  "GREEN_VERIFIED": 369,
   "RED": 6,
-  "SILENT_FAILURE": 20,
+  "SILENT_FAILURE": 22,
   "PROVISIONAL_GREEN": 2,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 85,
-  "STABLE": 342,
+  "ACTIVE_WORK": 87,
+  "STABLE": 340,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -1710,7 +1710,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 47758436650,
     "conclusion": "success",
@@ -1718,7 +1718,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 47758436650,
+   "last_verified_run_id": 52233859966,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 1.0,
@@ -1727,7 +1727,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "verified 2026-12-14T02:50Z from run 47758436650 (schedule, attempt 1, 2026-12-07T05:43:44Z): 'wrote audit_dashboard/data/audit3_evidence.json: 3856 records, 240 strategies, 58 class mismatches, db=up'. Weekly Monday 05:41Z cron; next run due 2026-12-14T05:41Z. Newer reds 48284277758/48265941756 are branch push runs, not schedule evidence."
+   "verdict_note": "Run 52233859966 (schedule, main, 2026-12-28T05:44:04Z): wrote audit3_evidence.json (4658 records) then pushed and FTP-deployed it. Caveat: the run reports 111 class mismatches in its own summary with no threshold or alert attached. Review: reviews/2026-12-28-run-evidence-52233859966.md"
   },
   {
    "slug": "audit3-health",
@@ -1763,7 +1763,7 @@
      }
     ]
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 49140375795,
     "conclusion": "success",
@@ -1771,7 +1771,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 49140375795,
+   "last_verified_run_id": 52231618230,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 16.0,
@@ -1780,7 +1780,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "verified 2026-12-14T02:50Z from run 49140375795 (schedule, attempt 1): 'forward rows=491 ... benchmark_leg=362/491 intrabar=491/491' and 'denial rows: 4928 | first 2026-11-19T21:04:52Z | last 2026-12-13T17:09:57Z'; caveat: E13 at_issue_* stamp present on only 215/3500 rows (report-only, exits 0)"
+   "verdict_note": "Run 52231618230 (schedule, main, 2026-12-28T05:27:01Z): ledger health check ran (scored=8745, ledger age 4.7h) and reported the P0 freeze. Caveat: read-only by design, so no push line is expected; P0 items E11/E13/E14 remain open. Review: reviews/2026-12-28-run-evidence-52231618230.md"
   },
   {
    "slug": "audit3-ledger",
@@ -1793,7 +1793,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -1808,16 +1808,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 49188354861,
     "conclusion": "success",
     "at": "2026-12-14T00:56:51Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 49188354861,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": 52242070635,
+   "feature_disabled_note": "Run 52242070635 (schedule, main, 2026-12-28T06:45:49Z): green run despite a failed fx backfill and a MySQL NaN error. Caveat: push lost the race on attempt 1 then succeeded on attempt 2 and FTP uploads succeeded, but 5 crypto symbols had no bars (HTTPError) and fx backfill raised. Review: reviews/2026-12-28-run-evidence-52242070635.md",
    "cost": {
     "minutes": 129.0,
     "runs": 32,
@@ -1825,7 +1825,7 @@
     "avg_minutes_per_run": 4.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "verified 2026-12-14T02:50Z from run 49188354861 (schedule, attempt 1): 'canonical view: audit.canonical.v1 rows: 9744 sha: 5af859c760eb' and '[APPLY] wrote 30 rows across 15 pairs.'; caveat: audit2_forward reports pods_without_rows=4"
+   "verdict_note": "Run 52242070635 (schedule, main, 2026-12-28T06:45:49Z): green run despite a failed fx backfill and a MySQL NaN error. Caveat: push lost the race on attempt 1 then succeeded on attempt 2 and FTP uploads succeeded, but 5 crypto symbols had no bars (HTTPError) and fx backfill raised. Review: reviews/2026-12-28-run-evidence-52242070635.md"
   },
   {
    "slug": "auto-retire-daily",
@@ -1853,7 +1853,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 49091588739,
     "conclusion": "success",
@@ -1861,7 +1861,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 49091588739,
+   "last_verified_run_id": 52264384753,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 8.0,
@@ -1870,7 +1870,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "verified 2026-12-14T02:50Z from run 49091588739 (schedule, attempt 1): 'Strategies evaluated: 134' + 'Quarantine candidates (10):'; dry-run by design (AUTO_RETIRE_APPLY=0), so the 10 candidates are reported, not applied"
+   "verdict_note": "Run 52264384753 (schedule, main, 2026-12-28T09:17:06Z): evaluated 135 systems and listed 10 quarantine/skip candidates. Caveat: the log ends with no commit/push line for quarantine_manifest.json, so manifest publication is unverified from this run. Review: reviews/2026-12-28-run-evidence-52264384753.md"
   },
   {
    "slug": "auto-shutdown-monitor",
@@ -1943,7 +1943,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-19",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 50013012185,
     "conclusion": "success",
@@ -1951,7 +1951,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 50013012185,
+   "last_verified_run_id": 52259210566,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 30.0,
@@ -1960,7 +1960,7 @@
     "avg_minutes_per_run": 2.7,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-evidenced 2026-12-19 from run 50013012185 (schedule, 2026-12-17 03:43:56 EST): '=== Daily Report Generated ==='; 'HTML report saved: reports/daily/latest.html'; commit a97bf2d5ade (3 files, 47 insertions/5 deletions, new report_20261217_0845.json); 'Pushed successfully on attempt 2' after attempt-1 non-fast-forward; artifact daily-report-249 (126670 bytes). Newer 50259480091 cancelled and 50466793744 queued/zero-jobs excluded."
+   "verdict_note": "Run 52259210566 (schedule, main, 2026-12-28T08:43:52Z): generated the daily report, pushed it and uploaded the artifact. Caveat: `Health: WARNING` is printed and the run is still green. Review: reviews/2026-12-28-run-evidence-52259210566.md"
   },
   {
    "slug": "autonomous_trading",
@@ -2020,7 +2020,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -2035,16 +2035,16 @@
     "runs": 199,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-11T13:20:00Z",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "at": "2026-12-27T03:31:09Z",
     "branch": "main",
     "conclusion": "success",
     "id": 52050989541
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 52050989541,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": 52257482093,
+   "feature_disabled_note": "Run 52257482093 (schedule, main, 2026-12-28T08:32:25Z): green run while one incubator strategy crashed with a TypeError. Caveat: push failed attempt 1 then succeeded; OI/L-S fetches got HTTP 451 for 10 symbols; Chronos-Bolt failed to load; incubator_runner printed Failed: 1. Review: reviews/2026-12-28-run-evidence-52257482093.md",
    "cost": {
     "minutes": 4009.0,
     "runs": 199,
@@ -2052,7 +2052,7 @@
     "avg_minutes_per_run": 20.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-verified 48784360878 (2026-12-11T12:51Z schedule): '[FORWARD] Processed: 149, Updated: 149, With matches: 143'. Chronos-Bolt load ERROR disclosed, not masked. | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52050989541 (schedule, 2026-12-27T03:31:09Z) log: PAPER_COUNT=164; FW_TRADES_TOTAL: 17521; Pushed successfully on attempt 1"
+   "verdict_note": "Run 52257482093 (schedule, main, 2026-12-28T08:32:25Z): green run while one incubator strategy crashed with a TypeError. Caveat: push failed attempt 1 then succeeded; OI/L-S fetches got HTTP 451 for 10 symbols; Chronos-Bolt failed to load; incubator_runner printed Failed: 1. Review: reviews/2026-12-28-run-evidence-52257482093.md"
   },
   {
    "slug": "backfill",
@@ -2125,7 +2125,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 49067950155,
     "conclusion": "success",
@@ -2133,7 +2133,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 49067950155,
+   "last_verified_run_id": 52225846067,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 16.0,
@@ -2142,7 +2142,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "verified 2026-12-14T02:50Z from run 49067950155 (schedule, attempt 1): 'Candidates: 2218 / Processed: 7 / Features populated: 36' and 'Backfilled 7 picks, 36 features populated'; caveat: 2081 candidates skipped for no timestamp (upstream record defect)"
+   "verdict_note": "Run 52225846067 (schedule, main, 2026-12-28T04:40:18Z): backfilled features and pushed, with Binance geo-block skips. Caveat: Binance Futures disabled and 5 symbol-dates skipped on HTTP 451; also 71 non-Binance and 395 no-timestamp rows skipped. Review: reviews/2026-12-28-run-evidence-52225846067.md"
   },
   {
    "slug": "backtest-and-deploy",
@@ -2171,7 +2171,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
     "id": 49162705747,
     "conclusion": "success",
@@ -2179,7 +2179,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 49162705747,
+   "last_verified_run_id": 52244082362,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 235.0,
@@ -2188,7 +2188,7 @@
     "avg_minutes_per_run": 4.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "verified 2026-12-14T03:45Z from run 49162705747 (schedule, attempt 1): deploy real \u2014 'Deployed 18 files to kimi-claw/' and https://torontoevent.net/riseoftheclaw.html (200); scan wrote 39 raw picks / 94 algos. CAVEAT: 6 scouts are 100% dead \u2014 59/59 symbol invocations raise TypeError because live_scanner.py:9041 calls func(symbol, df, data) for 2-argument signal functions."
+   "verdict_note": "Run 52244082362 (schedule, main, 2026-12-28T07:00:21Z): backtest ran, pushed and deployed 60 files. Caveat: kucoin/okx/coincap breakers tripped, 3 symbols skipped, 31 pairs tested -> 0 validated and only 1 signal passed confluence. Review: reviews/2026-12-28-run-evidence-52244082362.md"
   },
   {
    "slug": "backtest-trades-import",
