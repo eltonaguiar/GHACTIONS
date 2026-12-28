@@ -1,22 +1,21 @@
-# Executive summary - full workflow coverage (2026-12-28T20:21Z) - newest run per workflow: what is red NOW
+# Executive summary - full workflow coverage (2026-12-28T21:21Z) - newest run per workflow: what is red NOW
 
 Source: eltonaguiar/findtorontoevents_antigravity.ca, every API workflow entry: 463 (413 active, 50 disabled). Reviewable: 459 (4 GitHub system workflows excluded). Sweep: every latest-main run, counts sampled.
 
 ## PRIORITY: scheduled runs on main, then gh-pages
 
-- active workflows whose latest main run was SCHEDULED: 332; of those not green: 13
-- scheduled `alpha-engine-fast.yml` PENDING run 52376229292 IN_PROGRESS
-- scheduled `alpha-gainer-capture.yml` PENDING run 52376728339 IN_PROGRESS
-- scheduled `analyst-tracker.yml` PENDING run 52377117927 IN_PROGRESS
-- scheduled `audit-dashboard.yml` PENDING run 52376756672 IN_PROGRESS
+- active workflows whose latest main run was SCHEDULED: 332; of those not green: 12
+- scheduled `alpha-engine-live.yml` PENDING run 52378883036 IN_PROGRESS
 - scheduled `auto-shutdown-monitor.yml` RED run 52255538448 FAILURE
 - scheduled `branch-large-file-dup-guard.yml` RED run 52069163562 FAILURE
-- scheduled `ci-tests.yml` PENDING run 52377788535 IN_PROGRESS
-- scheduled `gainer-predictor.yml` PENDING run 52376000451 IN_PROGRESS
-- scheduled `live_spike_trading.yml` PENDING run 52376445932 IN_PROGRESS
+- scheduled `copy-trader-intelligence.yml` PENDING run 52383990086 IN_PROGRESS
+- scheduled `gainer-predictor.yml` PENDING run 52386176967 IN_PROGRESS
+- scheduled `genome-daily-pipeline.yml` PENDING run 52386271818 IN_PROGRESS
+- scheduled `gha-log-archive.yml` PENDING run 52388171351 IN_PROGRESS
 - scheduled `overnight-mutations.yml` RED run 51887016019 FAILURE
 - scheduled `secret-rotation-check.yml` RED run 52246856388 FAILURE
-- scheduled `signal-integrator.yml` PENDING run 52378067549 IN_PROGRESS
+- scheduled `signal-integrator.yml` PENDING run 52388149931 IN_PROGRESS
+- scheduled `sports-clv-closing-capture.yml` PENDING run 52388104994 IN_PROGRESS
 - scheduled `statistical_validation.yml` RED run 52197148389 FAILURE
 - gh-pages: 1 workflows have runs there; not green: 
 
@@ -24,23 +23,23 @@ Source: eltonaguiar/findtorontoevents_antigravity.ca, every API workflow entry: 
 
 | verdict | workflows |
 |---|---|
-| GREEN | 418 |
+| GREEN | 419 |
 | RED | 6 |
-| PENDING | 8 |
+| PENDING | 7 |
 | SKIPPED | 1 |
 | CANCELLED | 3 |
 | NO MAIN RUN | 21 |
 | NEVER RAN | 2 |
 
-End-to-end reviewed: **436 of 459** (green, or non-green with an established cause). Still needing a log read: **23**.
+End-to-end reviewed: **439 of 459** (green, or non-green with an established cause). Still needing a log read: **20**.
 
 ## Changes since the previous check
 
 - new RED: 0
-- turned GREEN: 6 - claudes-test-portfolios.yml, copy-trader-intelligence.yml, gha-log-archive.yml, sports-clv-closing-capture.yml, torontoevent-deploy-riseoftheclaw.yml, torontoevent-rapid-validation.yml
-- newly pending: 6
+- turned GREEN: 6 - alpha-engine-fast.yml, alpha-gainer-capture.yml, analyst-tracker.yml, audit-dashboard.yml, ci-tests.yml, live_spike_trading.yml
+- newly pending: 5
 
-## Active scheduled workflows needing attention: 12 (sports excluded)
+## Active scheduled workflows needing attention: 11 (sports excluded)
 
 | verdict | workflow | class | owner |
 |---|---|---|---|
@@ -49,15 +48,14 @@ End-to-end reviewed: **436 of 459** (green, or non-green with an established cau
 | RED | `overnight-mutations.yml` | NEEDS_LOG | - |
 | RED | `secret-rotation-check.yml` | NEEDS_LOG | - |
 | RED | `statistical_validation.yml` | REAL_DATA_GUARD | elton-decision |
-| PENDING | `alpha-engine-fast.yml` | NEEDS_LOG | - |
-| PENDING | `alpha-gainer-capture.yml` | NEEDS_LOG | - |
-| PENDING | `analyst-tracker.yml` | NEEDS_LOG | - |
-| PENDING | `audit-dashboard.yml` | NEEDS_LOG | - |
-| PENDING | `ci-tests.yml` | NEEDS_LOG | - |
+| PENDING | `alpha-engine-live.yml` | NEEDS_LOG | - |
+| PENDING | `copy-trader-intelligence.yml` | NEEDS_LOG | - |
 | PENDING | `gainer-predictor.yml` | NEEDS_LOG | - |
+| PENDING | `genome-daily-pipeline.yml` | NEEDS_LOG | - |
+| PENDING | `gha-log-archive.yml` | RESTORED | 43384 |
 | PENDING | `signal-integrator.yml` | NEEDS_LOG | - |
 
-Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
+Parked (sports bet workflows, lowest priority): 1 - `sports-clv-closing-capture.yml`
 
 ## Fix queue (PR opened, waiting on next run after merge)
 
@@ -72,20 +70,17 @@ Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
 - `_dynamic-runner-template.yml` owner=unassigned latest=FAILURE run=48568263125
 - `_schedule-fields.yml` owner=unassigned latest= run=None
 - `ai-tournament-pipeline.yml` owner=unassigned latest=SKIPPED run=48101686557
-- `alpha-engine-fast.yml` owner=unassigned latest=IN_PROGRESS run=52376229292
-- `alpha-gainer-capture.yml` owner=unassigned latest=IN_PROGRESS run=52376728339
-- `analyst-tracker.yml` owner=unassigned latest=IN_PROGRESS run=52377117927
-- `audit-dashboard.yml` owner=unassigned latest=IN_PROGRESS run=52376756672
-- `ci-tests.yml` owner=unassigned latest=IN_PROGRESS run=52377788535
+- `alpha-engine-live.yml` owner=unassigned latest=IN_PROGRESS run=52378883036
+- `copy-trader-intelligence.yml` owner=unassigned latest=IN_PROGRESS run=52383990086
 - `discord-bot.yml` owner=unassigned latest=CANCELLED run=48197059481
 - `docroot-retire.yml` owner=unassigned latest= run=None
-- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=52376000451
-- `live_spike_trading.yml` owner=unassigned latest=IN_PROGRESS run=52376445932
+- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=52386176967
+- `genome-daily-pipeline.yml` owner=unassigned latest=IN_PROGRESS run=52386271818
 - `overnight-mutations.yml` owner=unassigned latest=FAILURE run=51887016019
 - `queue-reaper-selftest.yml` owner=unassigned latest=CANCELLED run=47993546618
 - `real_2hour_challenge.yml` owner=unassigned latest=CANCELLED run=48223425766
 - `secret-rotation-check.yml` owner=unassigned latest=FAILURE run=52246856388
-- `signal-integrator.yml` owner=unassigned latest=IN_PROGRESS run=52378067549
+- `signal-integrator.yml` owner=unassigned latest=IN_PROGRESS run=52388149931
 - `zz-h148-probe-tmp.yml` owner=unassigned latest= run=None
 - `zz-h148-probe2-tmp.yml` owner=unassigned latest= run=None
 - `zz_tmp_home113_fix_htaccess.yml` owner=unassigned latest= run=None
