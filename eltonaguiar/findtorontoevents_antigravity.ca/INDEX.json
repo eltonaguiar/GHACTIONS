@@ -2990,12 +2990,12 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "at": "2026-12-09T14:34:22Z",
-    "branch": "main",
+    "id": 52250158718,
     "conclusion": "success",
-    "id": 48325246506
+    "at": "2026-12-28T07:42:56Z",
+    "branch": "main"
    },
    "final_state": "STABLE",
    "last_verified_run_id": 52058308234,
@@ -3007,7 +3007,7 @@
     "avg_minutes_per_run": 2.3,
     "wasted_minutes": 11.4
    },
-   "verdict_note": "in-parent batch review | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 52058308234 (push, 2026-12-27T04:43:04Z): BUILD OK: required pages parse and every payload outside the baseline is strict JSON (2026-12-27T04:43:57.4306606Z)"
+   "verdict_note": "Run 52250158718 (push, main, 2026-12-28T07:42:56Z): 2026-12-28T07:43:56.5674409Z BUILD OK: required pages parse and every payload outside the baseline is strict JSON. Caveat: none observed: run success, no ##[error] annotation, no masked step in the log. Review: reviews/2026-12-28-run-evidence-52250158718.md"
   },
   {
    "slug": "ci-tests",
@@ -4936,12 +4936,12 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-25",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "id": 48276454119,
+    "id": 52245032701,
     "conclusion": "success",
-    "at": "2026-12-09T10:00:07Z",
-    "branch": "perf/gha-longrun-pip-cache-v2"
+    "at": "2026-12-28T07:07:03Z",
+    "branch": "chore/runner-fetch-depth-1-20261228"
    },
    "final_state": "STABLE",
    "last_verified_run_id": 51821544469,
@@ -4953,7 +4953,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 51821544469 (pull_request, success, 2026-12-25 17:24:56Z). The workflow only triggers on pull_request, so there is no main run; this PR run scanned a real diff range ('Scanning additions between 051e5af0... and 46033224...') and printed 'OK - no new hardcoded DB password literals.' Caveat: DB_PASSWORDS_JSON was unavailable, so it ran the weak-suffix fallback pattern rather than the exact-literal scan. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md."
+   "verdict_note": "Run 52245032701 (pull_request, chore/runner-fetch-depth-1-20261228, 2026-12-28T07:07:03Z): 2026-12-28T07:07:44.4205102Z OK - no new hardcoded DB password literals.. Caveat: DB_PASSWORDS_JSON unavailable, so the weak-suffix fallback ran instead of the exact-literal scan; workflow is pull_request-only, so there is no main run. Review: reviews/2026-12-28-run-evidence-52245032701.md"
   },
   {
    "slug": "db-secret-scan",
@@ -5240,12 +5240,12 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "at": "2026-12-09T13:11:29Z",
-    "branch": "main",
+    "id": 52245065055,
     "conclusion": "success",
-    "id": 48309416591
+    "at": "2026-12-28T07:07:15Z",
+    "branch": "main"
    },
    "final_state": "STABLE",
    "last_verified_run_id": 48552786656,
@@ -5257,7 +5257,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 48552786656 (2026-12-10T13:07:22Z) uploaded the dashboard to both FTP targets: `Uploaded index.html (191291 bytes)` on findtorontoevents.ca and again on torontoevent.net, then `findtorontoevents.ca/alpha/:  200` and `torontoevent.net/alpha/:      200`. Gate weakness recorded, not a pass: the live check is `[ \"$s1\" = \"200\" ] || [ \"$s2\" = \"200\" ] || { echo \" BOTH DEAD\"; exit 1; }`, so either host can be down with the badge green. Only one run exists since 2026-12-10 (push-triggered, path-filtered); no scheduled run to re-check."
+   "verdict_note": "Run 52245065055 (push, main, 2026-12-28T07:07:15Z): 2026-12-28T07:08:48.7516172Z ***/alpha/:      200. Caveat: live check is an OR over two hosts (`[ s1 = 200 ] || [ s2 = 200 ]`), so either host can be down with the badge green; the second hostname is masked as *** in the log. Review: reviews/2026-12-28-run-evidence-52245065055.md"
   },
   {
    "slug": "deploy-battleground-ftp",
@@ -5523,11 +5523,11 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "id": 48164839189,
+    "id": 52245065210,
     "conclusion": "success",
-    "at": "2026-12-08T21:25:29Z",
+    "at": "2026-12-28T07:07:15Z",
     "branch": "main"
    },
    "final_state": "STABLE",
@@ -5540,7 +5540,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 48552786599 (2026-12-10T13:07:22Z) listed the full file set on both targets - `fc/index.html, fc/.htaccess, fc/assets/main-Dj7zX0ln.js, fc/assets/main-C7753Yxi.css ...` - ending `Deployed 16 files to torontoevent.net/fc/` and `Deployed 16 files to findtorontoevents.ca/fc/`, then `https://torontoevent.net/fc/ -> HTTP 200` and `https://findtorontoevents.ca/fc/ -> HTTP 200`. Caveat: the verification is status-code only (no hash/content compare), so a stale index would still pass; the upload log is what carries this verdict. The static shell is 200 on torontoevent.net at review time even though its DB API is down - see #2214 blast radius."
+   "verdict_note": "Run 52245065210 (push, main, 2026-12-28T07:07:15Z): 2026-12-28T07:09:38.8148064Z https://findtorontoevents.ca/fc/ -> HTTP 200. Caveat: verification is status-code only (no hash/content compare), so a stale index would still pass; one hostname is masked. Review: reviews/2026-12-28-run-evidence-52245065210.md"
   },
   {
    "slug": "deploy-findcryptopairs-ftp",
@@ -5615,11 +5615,11 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "id": 48164839518,
+    "id": 52245064467,
     "conclusion": "success",
-    "at": "2026-12-08T21:26:43Z",
+    "at": "2026-12-28T07:07:15Z",
     "branch": "main"
    },
    "final_state": "STABLE",
@@ -5632,7 +5632,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 48551403427 (2026-12-10T12:59:44Z): `Deployed 3 files to torontoevent.net/friendtracker/`, `Deployed 3 files to findtorontoevents.ca/friendtracker/`, `Deployed 11 API files` + `Deployed 11 API files to torontoevent.net`, then 200 on /friendtracker/, /friendtracker/styles.css, /friendtracker/script.js and torontoevent.net/friendtracker/. The immediately preceding run 48493891603 (07:14:04Z) is `failure`; the retry loop added 2026-12-10 is what turned it, so the badge on this run reflects a real re-deploy, not a masked error."
+   "verdict_note": "Run 52245064467 (push, main, 2026-12-28T07:07:15Z): 2026-12-28T07:08:42.4114794Z https://findtorontoevents.ca/friendtracker/script.js -> HTTP 200. Caveat: second host masked as ***; earlier retry loop is what keeps this deploy green on a stalled shared host. Review: reviews/2026-12-28-run-evidence-52245064467.md"
   },
   {
    "slug": "deploy-fte-events-json",
@@ -5660,11 +5660,11 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "id": 48233853192,
+    "id": 52229558848,
     "conclusion": "success",
-    "at": "2026-12-09T05:10:47Z",
+    "at": "2026-12-28T05:11:11Z",
     "branch": "main"
    },
    "final_state": "STABLE",
@@ -5677,7 +5677,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 49217442547 (2026-12-14T05:10:46Z, workflow_run): `Live totalEvents: 16153 lastUpdated: 2026-12-14T05:10:13Z` vs `Repo totalEvents: 16153 lastUpdated: 2026-12-14T05:10:13Z`, plus `OK data/metadata.json lastUpdated 2026-12-14T05:10:13Z` and `OK TORONTOEVENTS_ANTIGRAVITY/metadata.json lastUpdated 2026-12-14T05:10:13Z`. Three independent live paths agree with the repo payload; newest of 267 runs."
+   "verdict_note": "Run 52229558848 (workflow_run, main, 2026-12-28T05:11:11Z): 2026-12-28T05:12:25.1064246Z \u2713 TORONTOEVENTS_ANTIGRAVITY/metadata.json lastUpdated 2026-12-28T05:09:15Z. Caveat: a count/lastUpdated mismatch only prints ::warning (cache-lag tolerant), so a stale CDN would stay green. Review: reviews/2026-12-28-run-evidence-52229558848.md"
   },
   {
    "slug": "deploy-fte-index",
@@ -5706,11 +5706,11 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "id": 48233853222,
+    "id": 52229558864,
     "conclusion": "success",
-    "at": "2026-12-09T05:10:06Z",
+    "at": "2026-12-28T05:11:11Z",
     "branch": "main"
    },
    "final_state": "STABLE",
@@ -5723,7 +5723,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 49217442453 (2026-12-14T05:10:46Z, workflow_run): `index.html sha256 local=c664818309ba79ac602214788ad904186fbaabae826da1b483f2b4ccd3edebc2 remote=c664818309ba79ac602214788ad904186fbaabae826da1b483f2b4ccd3edebc2`, `events.json sha256 local=a6e3c368e89ace81c859ab817a373ed30c3165f3f72532e7e2688dadc1f7f8cd remote=<same>`, `events.json local_count=16153 remote_count=16153`, `findtorontoevents.ca core site matches repo payload`. Strongest evidence shape in the corpus so far: byte-identical hash comparison, not a status code."
+   "verdict_note": "Run 52229558864 (workflow_run, main, 2026-12-28T05:11:11Z): 2026-12-28T05:11:58.3964222Z findtorontoevents.ca core site matches repo payload. Caveat: none observed: byte-identical sha256 comparison on both payloads. Review: reviews/2026-12-28-run-evidence-52229558864.md"
   },
   {
    "slug": "deploy-fte-integrations",
@@ -5751,15 +5751,15 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-28",
    "last_completed_run": {
-    "at": "2026-12-08T21:25:10Z",
-    "branch": "main",
+    "id": 52245065011,
     "conclusion": "success",
-    "id": 48164839486
+    "at": "2026-12-28T07:07:15Z",
+    "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48164839486,
+   "last_verified_run_id": 52245065011,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 2.0,
@@ -5768,7 +5768,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "local log 617 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: deploy=success Latest main is push run 2026-12-08; Dec 9 push failures are on fix/forward-trackers-20261209, excluded by branch=main."
+   "verdict_note": "Run 52245065011 (push, main, 2026-12-28T07:07:15Z): 2026-12-28T07:08:59.0250931Z Uploaded integrations/index.html (50058B) -> findtorontoevents.ca/integrations/. Caveat: single upload line is the whole evidence: no post-deploy HTTP/hash check in this workflow. Review: reviews/2026-12-28-run-evidence-52245065011.md"
   },
   {
    "slug": "deploy-health-watchdog",
