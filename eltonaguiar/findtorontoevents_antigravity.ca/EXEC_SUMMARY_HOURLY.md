@@ -1,65 +1,68 @@
-# Executive summary - full workflow coverage (2026-12-29T20:21Z) - newest run per workflow: what is red NOW
+# Executive summary - full workflow coverage (2026-12-29T21:21Z) - newest run per workflow: what is red NOW
 
 Source: eltonaguiar/findtorontoevents_antigravity.ca, every API workflow entry: 464 (414 active, 50 disabled). Reviewable: 460 (4 GitHub system workflows excluded). Sweep: every latest-main run, counts sampled.
 
 ## PRIORITY: scheduled runs on main, then gh-pages
 
-- active workflows whose latest main run was SCHEDULED: 332; of those not green: 14
-- scheduled `alpha-engine-fast.yml` PENDING run 52604435031 IN_PROGRESS
-- scheduled `analyst-tracker.yml` PENDING run 52605233843 IN_PROGRESS
-- scheduled `audit-dashboard.yml` PENDING run 52605000955 IN_PROGRESS
+- active workflows whose latest main run was SCHEDULED: 332; of those not green: 16
+- scheduled `alpha-engine-live.yml` PENDING run 52606862939 IN_PROGRESS
+- scheduled `audit-dashboard.yml` RED run 52605000955 FAILURE
 - scheduled `branch-large-file-dup-guard.yml` RED run 52069163562 FAILURE
-- scheduled `ci-tests.yml` PENDING run 52605895521 IN_PROGRESS
-- scheduled `db-sync-tmp-reaper.yml` RED run 52605495837 FAILURE
-- scheduled `gainer-predictor.yml` PENDING run 52604191426 IN_PROGRESS
-- scheduled `hindsight-learner.yml` PENDING run 52605304151 IN_PROGRESS
-- scheduled `live_spike_trading.yml` PENDING run 52604593845 IN_PROGRESS
+- scheduled `claudes-test-portfolios.yml` PENDING run 52616406830 IN_PROGRESS
+- scheduled `copy-trader-intelligence.yml` PENDING run 52612136198 IN_PROGRESS
+- scheduled `deploy-battleground-ftp.yml` RED run 52613793797 FAILURE
+- scheduled `gainer-predictor.yml` PENDING run 52614463056 IN_PROGRESS
+- scheduled `genome-daily-pipeline.yml` PENDING run 52614518047 IN_PROGRESS
+- scheduled `gha-log-archive.yml` PENDING run 52616471667 QUEUED
 - scheduled `overnight-mutations.yml` RED run 51887016019 FAILURE
+- scheduled `qa-market-validation.yml` PENDING run 52614084009 IN_PROGRESS
 - scheduled `secret-rotation-check.yml` RED run 52471585408 FAILURE
-- scheduled `signal-integrator.yml` PENDING run 52606039920 IN_PROGRESS
+- scheduled `signal-integrator.yml` PENDING run 52616421102 IN_PROGRESS
+- scheduled `sports-clv-closing-capture.yml` PENDING run 52616370086 IN_PROGRESS
 - scheduled `statistical_validation.yml` RED run 52420269631 FAILURE
-- scheduled `test-portfolios.yml` PENDING run 52605914636 IN_PROGRESS
+- scheduled `torontoevent-spike-scanner.yml` RED run 52613709449 FAILURE
 - gh-pages: 1 workflows have runs there; not green: 
 
 ## Coverage
 
 | verdict | workflows |
 |---|---|
-| GREEN | 418 |
-| RED | 6 |
+| GREEN | 415 |
+| RED | 8 |
 | PENDING | 9 |
-| SKIPPED | 1 |
+| SKIPPED | 2 |
 | CANCELLED | 3 |
 | NO MAIN RUN | 21 |
 | NEVER RAN | 2 |
 
-End-to-end reviewed: **435 of 460** (green, or non-green with an established cause). Still needing a log read: **25**.
+End-to-end reviewed: **436 of 460** (green, or non-green with an established cause). Still needing a log read: **24**.
 
 ## Changes since the previous check
 
-- new RED: 1 - db-sync-tmp-reaper.yml
-- turned GREEN: 5 - backtest-and-deploy.yml, claudes-test-portfolios.yml, copy-trader-intelligence.yml, gha-log-archive.yml, sports-clv-closing-capture.yml
-- newly pending: 8
+- new RED: 3 - audit-dashboard.yml, deploy-battleground-ftp.yml, torontoevent-spike-scanner.yml
+- turned GREEN: 7 - alpha-engine-fast.yml, analyst-tracker.yml, ci-tests.yml, db-sync-tmp-reaper.yml, hindsight-learner.yml, live_spike_trading.yml, test-portfolios.yml
+- newly pending: 7
 
-## Active scheduled workflows needing attention: 13 (sports excluded)
+## Active scheduled workflows needing attention: 14 (sports excluded)
 
 | verdict | workflow | class | owner |
 |---|---|---|---|
+| RED | `audit-dashboard.yml` | NEEDS_LOG | - |
 | RED | `branch-large-file-dup-guard.yml` | DEFECT | omp |
-| RED | `db-sync-tmp-reaper.yml` | NEEDS_LOG | - |
+| RED | `deploy-battleground-ftp.yml` | NEEDS_LOG | - |
 | RED | `overnight-mutations.yml` | NEEDS_LOG | - |
 | RED | `secret-rotation-check.yml` | NEEDS_LOG | - |
 | RED | `statistical_validation.yml` | REAL_DATA_GUARD | elton-decision |
-| PENDING | `alpha-engine-fast.yml` | NEEDS_LOG | - |
-| PENDING | `analyst-tracker.yml` | NEEDS_LOG | - |
-| PENDING | `audit-dashboard.yml` | NEEDS_LOG | - |
-| PENDING | `ci-tests.yml` | NEEDS_LOG | - |
+| PENDING | `alpha-engine-live.yml` | NEEDS_LOG | - |
+| PENDING | `claudes-test-portfolios.yml` | NEEDS_LOG | - |
+| PENDING | `copy-trader-intelligence.yml` | NEEDS_LOG | - |
 | PENDING | `gainer-predictor.yml` | NEEDS_LOG | - |
-| PENDING | `hindsight-learner.yml` | NEEDS_LOG | - |
+| PENDING | `genome-daily-pipeline.yml` | NEEDS_LOG | - |
+| PENDING | `gha-log-archive.yml` | RESTORED | 43384 |
+| PENDING | `qa-market-validation.yml` | NEEDS_LOG | - |
 | PENDING | `signal-integrator.yml` | NEEDS_LOG | - |
-| PENDING | `test-portfolios.yml` | NEEDS_LOG | - |
 
-Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
+Parked (sports bet workflows, lowest priority): 2 - `sports-clv-closing-capture.yml`, `torontoevent-spike-scanner.yml`
 
 ## Fix queue (PR opened, waiting on next run after merge)
 
@@ -74,22 +77,21 @@ Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
 - `_dynamic-runner-template.yml` owner=unassigned latest=FAILURE run=48568263125
 - `_schedule-fields.yml` owner=unassigned latest= run=None
 - `ai-tournament-pipeline.yml` owner=unassigned latest=SKIPPED run=48101686557
-- `alpha-engine-fast.yml` owner=unassigned latest=IN_PROGRESS run=52604435031
-- `analyst-tracker.yml` owner=unassigned latest=IN_PROGRESS run=52605233843
-- `audit-dashboard.yml` owner=unassigned latest=IN_PROGRESS run=52605000955
-- `ci-tests.yml` owner=unassigned latest=IN_PROGRESS run=52605895521
-- `db-sync-tmp-reaper.yml` owner=unassigned latest=FAILURE run=52605495837
+- `alpha-engine-live.yml` owner=unassigned latest=IN_PROGRESS run=52606862939
+- `audit-dashboard.yml` owner=unassigned latest=FAILURE run=52605000955
+- `claudes-test-portfolios.yml` owner=unassigned latest=IN_PROGRESS run=52616406830
+- `copy-trader-intelligence.yml` owner=unassigned latest=IN_PROGRESS run=52612136198
+- `deploy-battleground-ftp.yml` owner=unassigned latest=FAILURE run=52613793797
 - `discord-bot.yml` owner=unassigned latest=CANCELLED run=48197059481
 - `docroot-retire.yml` owner=unassigned latest= run=None
-- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=52604191426
-- `hindsight-learner.yml` owner=unassigned latest=IN_PROGRESS run=52605304151
-- `live_spike_trading.yml` owner=unassigned latest=IN_PROGRESS run=52604593845
+- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=52614463056
+- `genome-daily-pipeline.yml` owner=unassigned latest=IN_PROGRESS run=52614518047
 - `overnight-mutations.yml` owner=unassigned latest=FAILURE run=51887016019
+- `qa-market-validation.yml` owner=unassigned latest=IN_PROGRESS run=52614084009
 - `queue-reaper-selftest.yml` owner=unassigned latest=CANCELLED run=47993546618
 - `real_2hour_challenge.yml` owner=unassigned latest=CANCELLED run=48223425766
 - `secret-rotation-check.yml` owner=unassigned latest=FAILURE run=52471585408
-- `signal-integrator.yml` owner=unassigned latest=IN_PROGRESS run=52606039920
-- `test-portfolios.yml` owner=unassigned latest=IN_PROGRESS run=52605914636
+- `signal-integrator.yml` owner=unassigned latest=IN_PROGRESS run=52616421102
 - `zz-h148-probe-tmp.yml` owner=unassigned latest= run=None
 - `zz-h148-probe2-tmp.yml` owner=unassigned latest= run=None
 - `zz_tmp_home113_fix_htaccess.yml` owner=unassigned latest= run=None
@@ -99,7 +101,7 @@ Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
 
 ## Workflow class with an unresolved mechanism (needs runner access)
 
-- 0 workflows: incomplete tree on a reused gx10 workspace; cause not established. Members: 
+- 1 workflows: incomplete tree on a reused gx10 workspace; cause not established. Members: deploy-competition-to-site.yml
 
 ## Post-fix failures (newest run after the last fix, RED):
 
@@ -107,12 +109,15 @@ Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
 - 2026-12-27T06:30:33Z `branch-large-file-dup-guard.yml` run 52069163562
 - 2026-12-29T00:51:18Z `statistical_validation.yml` run 52420269631
 - 2026-12-29T07:18:13Z `secret-rotation-check.yml` run 52471585408
-- 2026-12-29T20:18:46Z `db-sync-tmp-reaper.yml` run 52605495837
+- 2026-12-29T20:15:59Z `audit-dashboard.yml` run 52605000955
+- 2026-12-29T21:05:46Z `torontoevent-spike-scanner.yml` run 52613709449
+- 2026-12-29T21:06:14Z `deploy-battleground-ftp.yml` run 52613793797
 
 ## All failures in the window (every failed run since the previous summary, even if a later success replaced it):
 
-- `quan-engine-live.yml` run 52599814458 2026-12-29T19:46:31Z branch=main - class NEEDS_LOG
-- `db-sync-tmp-reaper.yml` run 52605495837 2026-12-29T20:18:46Z branch=main - class NEEDS_LOG
+- `deploy-competition-to-site.yml` run 52612092780 2026-12-29T20:56:27Z branch=main - class WS_CLASS
+- `deploy-battleground-ftp.yml` run 52613793797 2026-12-29T21:06:14Z branch=main - class NEEDS_LOG
+- `deploy-competition-to-site.yml` run 52613918968 2026-12-29T21:06:58Z branch=main - class WS_CLASS
 
 ## Merged fixes - is the change still in the file on main? (blob sha, no REST cost):
 
