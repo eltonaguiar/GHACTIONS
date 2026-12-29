@@ -1,76 +1,56 @@
-# Executive summary - full workflow coverage (2026-12-29T03:21Z) - newest run per workflow: what is red NOW
+# Executive summary - full workflow coverage (2026-12-29T04:21Z) - newest run per workflow: what is red NOW
 
 Source: eltonaguiar/findtorontoevents_antigravity.ca, every API workflow entry: 463 (413 active, 50 disabled). Reviewable: 459 (4 GitHub system workflows excluded). Sweep: every latest-main run, counts sampled.
 
 ## PRIORITY: scheduled runs on main, then gh-pages
 
-- active workflows whose latest main run was SCHEDULED: 330; of those not green: 20
-- scheduled `alpha-engine-live.yml` PENDING run 52434918869 IN_PROGRESS
-- scheduled `audit-dashboard.yml` PENDING run 52418507366 IN_PROGRESS
+- active workflows whose latest main run was SCHEDULED: 331; of those not green: 10
+- scheduled `audit-dashboard.yml` RED run 52418507366 FAILURE
 - scheduled `auto-shutdown-monitor.yml` RED run 52255538448 FAILURE
 - scheduled `branch-large-file-dup-guard.yml` RED run 52069163562 FAILURE
-- scheduled `copy-trader-intelligence.yml` PENDING run 52437368540 IN_PROGRESS
-- scheduled `gainer-predictor.yml` PENDING run 52439937160 IN_PROGRESS
-- scheduled `genome-daily-pipeline.yml` PENDING run 52440277202 IN_PROGRESS
-- scheduled `hub-sync.yml` PENDING run 52440293887 IN_PROGRESS
-- scheduled `now-scanner.yml` PENDING run 52440314364 IN_PROGRESS
-- scheduled `ops-log-audit.yml` PENDING run 52440312806 QUEUED
-- scheduled `optimize-score-thresholds.yml` PENDING run 52440306253 IN_PROGRESS
+- scheduled `mysql-trading-sync.yml` CANCELLED run 52445728854 CANCELLED
 - scheduled `overnight-mutations.yml` RED run 51887016019 FAILURE
-- scheduled `polymarket-signals.yml` PENDING run 52439534297 IN_PROGRESS
-- scheduled `qa-market-validation.yml` PENDING run 52439378095 IN_PROGRESS
-- scheduled `quick-guess-ml.yml` PENDING run 52440304674 IN_PROGRESS
-- scheduled `regime-terminal.yml` PENDING run 52440312872 IN_PROGRESS
+- scheduled `pick-monitor-30min.yml` PENDING run 52448013639 IN_PROGRESS
+- scheduled `polymarket-signals.yml` PENDING run 52447961647 IN_PROGRESS
+- scheduled `qa-market-validation.yml` PENDING run 52447803132 IN_PROGRESS
 - scheduled `secret-rotation-check.yml` RED run 52246856388 FAILURE
-- scheduled `skyrocket-detector.yml` PENDING run 52440298484 IN_PROGRESS
 - scheduled `statistical_validation.yml` RED run 52420269631 FAILURE
-- scheduled `swarm-sync-v2.yml` PENDING run 52440313417 IN_PROGRESS
 - gh-pages: 1 workflows have runs there; not green: 
 
 ## Coverage
 
 | verdict | workflows |
 |---|---|
-| GREEN | 411 |
-| RED | 6 |
-| PENDING | 15 |
+| GREEN | 421 |
+| RED | 7 |
+| PENDING | 3 |
 | SKIPPED | 1 |
-| CANCELLED | 3 |
+| CANCELLED | 4 |
 | NO MAIN RUN | 21 |
 | NEVER RAN | 2 |
 
-End-to-end reviewed: **429 of 459** (green, or non-green with an established cause). Still needing a log read: **30**.
+End-to-end reviewed: **439 of 459** (green, or non-green with an established cause). Still needing a log read: **20**.
 
 ## Changes since the previous check
 
-- new RED: 0
-- turned GREEN: 0
-- newly pending: 12
+- new RED: 1 - audit-dashboard.yml
+- turned GREEN: 12 - alpha-engine-live.yml, copy-trader-intelligence.yml, gainer-predictor.yml, genome-daily-pipeline.yml, hub-sync.yml, now-scanner.yml, ops-log-audit.yml, optimize-score-thresholds.yml
+- newly pending: 1
 
-## Active scheduled workflows needing attention: 20 (sports excluded)
+## Active scheduled workflows needing attention: 10 (sports excluded)
 
 | verdict | workflow | class | owner |
 |---|---|---|---|
+| RED | `audit-dashboard.yml` | NEEDS_LOG | - |
 | RED | `auto-shutdown-monitor.yml` | GUARD_OK | none |
 | RED | `branch-large-file-dup-guard.yml` | DEFECT | omp |
 | RED | `overnight-mutations.yml` | NEEDS_LOG | - |
 | RED | `secret-rotation-check.yml` | NEEDS_LOG | - |
 | RED | `statistical_validation.yml` | REAL_DATA_GUARD | elton-decision |
-| PENDING | `alpha-engine-live.yml` | NEEDS_LOG | - |
-| PENDING | `audit-dashboard.yml` | NEEDS_LOG | - |
-| PENDING | `copy-trader-intelligence.yml` | NEEDS_LOG | - |
-| PENDING | `gainer-predictor.yml` | NEEDS_LOG | - |
-| PENDING | `genome-daily-pipeline.yml` | NEEDS_LOG | - |
-| PENDING | `hub-sync.yml` | NEEDS_LOG | - |
-| PENDING | `now-scanner.yml` | NEEDS_LOG | - |
-| PENDING | `ops-log-audit.yml` | NEEDS_LOG | - |
-| PENDING | `optimize-score-thresholds.yml` | NEEDS_LOG | - |
+| PENDING | `pick-monitor-30min.yml` | NEEDS_LOG | - |
 | PENDING | `polymarket-signals.yml` | NEEDS_LOG | - |
 | PENDING | `qa-market-validation.yml` | NEEDS_LOG | - |
-| PENDING | `quick-guess-ml.yml` | NEEDS_LOG | - |
-| PENDING | `regime-terminal.yml` | NEEDS_LOG | - |
-| PENDING | `skyrocket-detector.yml` | NEEDS_LOG | - |
-| PENDING | `swarm-sync-v2.yml` | NEEDS_LOG | - |
+| CANCELLED | `mysql-trading-sync.yml` | NEEDS_LOG | - |
 
 ## Fix queue (PR opened, waiting on next run after merge)
 
@@ -85,28 +65,23 @@ End-to-end reviewed: **429 of 459** (green, or non-green with an established cau
 - `_dynamic-runner-template.yml` owner=unassigned latest=FAILURE run=48568263125
 - `_schedule-fields.yml` owner=unassigned latest= run=None
 - `ai-tournament-pipeline.yml` owner=unassigned latest=SKIPPED run=48101686557
-- `alpha-engine-live.yml` owner=unassigned latest=IN_PROGRESS run=52434918869
-- `audit-dashboard.yml` owner=unassigned latest=IN_PROGRESS run=52418507366
-- `copy-trader-intelligence.yml` owner=unassigned latest=IN_PROGRESS run=52437368540
+- `audit-dashboard.yml` owner=unassigned latest=FAILURE run=52418507366
 - `discord-bot.yml` owner=unassigned latest=CANCELLED run=48197059481
 - `docroot-retire.yml` owner=unassigned latest= run=None
-- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=52439937160
-- `genome-daily-pipeline.yml` owner=unassigned latest=IN_PROGRESS run=52440277202
-- `hub-sync.yml` owner=unassigned latest=IN_PROGRESS run=52440293887
-- `now-scanner.yml` owner=unassigned latest=IN_PROGRESS run=52440314364
-- `ops-log-audit.yml` owner=unassigned latest=QUEUED run=52440312806
-- `optimize-score-thresholds.yml` owner=unassigned latest=IN_PROGRESS run=52440306253
+- `mysql-trading-sync.yml` owner=unassigned latest=CANCELLED run=52445728854
 - `overnight-mutations.yml` owner=unassigned latest=FAILURE run=51887016019
-- `polymarket-signals.yml` owner=unassigned latest=IN_PROGRESS run=52439534297
-- `qa-market-validation.yml` owner=unassigned latest=IN_PROGRESS run=52439378095
+- `pick-monitor-30min.yml` owner=unassigned latest=IN_PROGRESS run=52448013639
+- `polymarket-signals.yml` owner=unassigned latest=IN_PROGRESS run=52447961647
+- `qa-market-validation.yml` owner=unassigned latest=IN_PROGRESS run=52447803132
 - `queue-reaper-selftest.yml` owner=unassigned latest=CANCELLED run=47993546618
-- `quick-guess-ml.yml` owner=unassigned latest=IN_PROGRESS run=52440304674
 - `real_2hour_challenge.yml` owner=unassigned latest=CANCELLED run=48223425766
-- `regime-terminal.yml` owner=unassigned latest=IN_PROGRESS run=52440312872
 - `secret-rotation-check.yml` owner=unassigned latest=FAILURE run=52246856388
-- `skyrocket-detector.yml` owner=unassigned latest=IN_PROGRESS run=52440298484
-- `swarm-sync-v2.yml` owner=unassigned latest=IN_PROGRESS run=52440313417
 - `zz-h148-probe-tmp.yml` owner=unassigned latest= run=None
+- `zz-h148-probe2-tmp.yml` owner=unassigned latest= run=None
+- `zz_tmp_home113_fix_htaccess.yml` owner=unassigned latest= run=None
+- `zz_tmp_home113_ftp_list.yml` owner=unassigned latest= run=None
+- `zz_tmp_home113_http_probe.yml` owner=unassigned latest= run=None
+- `zz_tmp_home113_verify.yml` owner=unassigned latest= run=None
 
 ## Workflow class with an unresolved mechanism (needs runner access)
 
@@ -118,11 +93,12 @@ End-to-end reviewed: **429 of 459** (green, or non-green with an established cau
 - 2026-12-27T06:30:33Z `branch-large-file-dup-guard.yml` run 52069163562
 - 2026-12-28T07:19:56Z `secret-rotation-check.yml` run 52246856388
 - 2026-12-28T08:19:45Z `auto-shutdown-monitor.yml` run 52255538448
+- 2026-12-29T00:38:20Z `audit-dashboard.yml` run 52418507366
 - 2026-12-29T00:51:18Z `statistical_validation.yml` run 52420269631
 
 ## All failures in the window (every failed run since the previous summary, even if a later success replaced it):
 
-- `torontoevent-spike-scanner.yml` run 52435879981 2026-12-29T02:48:06Z branch=main - class RESTORED
+- none
 
 ## Merged fixes - is the change still in the file on main? (blob sha, no REST cost):
 
