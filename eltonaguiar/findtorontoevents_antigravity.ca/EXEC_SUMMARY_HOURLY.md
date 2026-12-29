@@ -1,21 +1,17 @@
-# Executive summary - full workflow coverage (2026-12-29T13:21Z) - newest run per workflow: what is red NOW
+# Executive summary - full workflow coverage (2026-12-29T14:21Z) - newest run per workflow: what is red NOW
 
 Source: eltonaguiar/findtorontoevents_antigravity.ca, every API workflow entry: 464 (414 active, 50 disabled). Reviewable: 460 (4 GitHub system workflows excluded). Sweep: every latest-main run, counts sampled.
 
 ## PRIORITY: scheduled runs on main, then gh-pages
 
-- active workflows whose latest main run was SCHEDULED: 332; of those not green: 12
-- scheduled `2hour_challenge.yml` PENDING run 52518810225 IN_PROGRESS
-- scheduled `academic-strategies-daily.yml` PENDING run 52528637985 IN_PROGRESS
-- scheduled `alpha-engine-live.yml` PENDING run 52521107460 IN_PROGRESS
+- active workflows whose latest main run was SCHEDULED: 332; of those not green: 8
+- scheduled `alpha-engine-fast.yml` PENDING run 52538501099 IN_PROGRESS
 - scheduled `branch-large-file-dup-guard.yml` RED run 52069163562 FAILURE
-- scheduled `copy-trader-intelligence.yml` PENDING run 52525339328 IN_PROGRESS
-- scheduled `gainer-predictor.yml` PENDING run 52527753908 IN_PROGRESS
-- scheduled `hindsight-learner.yml` PENDING run 52528861846 IN_PROGRESS
+- scheduled `gainer-predictor.yml` PENDING run 52538429286 IN_PROGRESS
+- scheduled `live_spike_trading.yml` PENDING run 52538748786 IN_PROGRESS
 - scheduled `overnight-mutations.yml` RED run 51887016019 FAILURE
-- scheduled `qa-market-validation.yml` PENDING run 52527421041 IN_PROGRESS
 - scheduled `secret-rotation-check.yml` RED run 52471585408 FAILURE
-- scheduled `signal-integrator.yml` PENDING run 52529602591 IN_PROGRESS
+- scheduled `signal-integrator.yml` PENDING run 52540180394 IN_PROGRESS
 - scheduled `statistical_validation.yml` RED run 52420269631 FAILURE
 - gh-pages: 1 workflows have runs there; not green: 
 
@@ -23,23 +19,23 @@ Source: eltonaguiar/findtorontoevents_antigravity.ca, every API workflow entry: 
 
 | verdict | workflows |
 |---|---|
-| GREEN | 419 |
+| GREEN | 424 |
 | RED | 5 |
-| PENDING | 9 |
+| PENDING | 4 |
 | SKIPPED | 1 |
 | CANCELLED | 3 |
 | NO MAIN RUN | 21 |
 | NEVER RAN | 2 |
 
-End-to-end reviewed: **437 of 460** (green, or non-green with an established cause). Still needing a log read: **23**.
+End-to-end reviewed: **441 of 460** (green, or non-green with an established cause). Still needing a log read: **19**.
 
 ## Changes since the previous check
 
 - new RED: 0
-- turned GREEN: 31 - alpha-engine-fast.yml, alpha-gainer-capture.yml, asterdex-paper-trading.yml, audit-dashboard.yml, ci-tests.yml, claude-gainer-tracker.yml, continuous-improvement-monitor.yml, crypto-intraday-sim.yml
-- newly pending: 7
+- turned GREEN: 7 - 2hour_challenge.yml, academic-strategies-daily.yml, alpha-engine-live.yml, copy-trader-intelligence.yml, deploy-competition-to-site.yml, hindsight-learner.yml, qa-market-validation.yml
+- newly pending: 2
 
-## Active scheduled workflows needing attention: 12 (sports excluded)
+## Active scheduled workflows needing attention: 7 (sports excluded)
 
 | verdict | workflow | class | owner |
 |---|---|---|---|
@@ -47,14 +43,11 @@ End-to-end reviewed: **437 of 460** (green, or non-green with an established cau
 | RED | `overnight-mutations.yml` | NEEDS_LOG | - |
 | RED | `secret-rotation-check.yml` | NEEDS_LOG | - |
 | RED | `statistical_validation.yml` | REAL_DATA_GUARD | elton-decision |
-| PENDING | `2hour_challenge.yml` | NEEDS_LOG | - |
-| PENDING | `academic-strategies-daily.yml` | NEEDS_LOG | - |
-| PENDING | `alpha-engine-live.yml` | NEEDS_LOG | - |
-| PENDING | `copy-trader-intelligence.yml` | NEEDS_LOG | - |
+| PENDING | `alpha-engine-fast.yml` | NEEDS_LOG | - |
 | PENDING | `gainer-predictor.yml` | NEEDS_LOG | - |
-| PENDING | `hindsight-learner.yml` | NEEDS_LOG | - |
-| PENDING | `qa-market-validation.yml` | NEEDS_LOG | - |
 | PENDING | `signal-integrator.yml` | NEEDS_LOG | - |
+
+Parked (sports bet workflows, lowest priority): 1 - `live_spike_trading.yml`
 
 ## Fix queue (PR opened, waiting on next run after merge)
 
@@ -66,23 +59,19 @@ End-to-end reviewed: **437 of 460** (green, or non-green with an established cau
 
 ## Still needs a log read (owner, then what to read)
 
-- `2hour_challenge.yml` owner=unassigned latest=IN_PROGRESS run=52518810225
 - `_dynamic-runner-template.yml` owner=unassigned latest=FAILURE run=48568263125
 - `_schedule-fields.yml` owner=unassigned latest= run=None
-- `academic-strategies-daily.yml` owner=unassigned latest=IN_PROGRESS run=52528637985
 - `ai-tournament-pipeline.yml` owner=unassigned latest=SKIPPED run=48101686557
-- `alpha-engine-live.yml` owner=unassigned latest=IN_PROGRESS run=52521107460
-- `copy-trader-intelligence.yml` owner=unassigned latest=IN_PROGRESS run=52525339328
+- `alpha-engine-fast.yml` owner=unassigned latest=IN_PROGRESS run=52538501099
 - `discord-bot.yml` owner=unassigned latest=CANCELLED run=48197059481
 - `docroot-retire.yml` owner=unassigned latest= run=None
-- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=52527753908
-- `hindsight-learner.yml` owner=unassigned latest=IN_PROGRESS run=52528861846
+- `gainer-predictor.yml` owner=unassigned latest=IN_PROGRESS run=52538429286
+- `live_spike_trading.yml` owner=unassigned latest=IN_PROGRESS run=52538748786
 - `overnight-mutations.yml` owner=unassigned latest=FAILURE run=51887016019
-- `qa-market-validation.yml` owner=unassigned latest=IN_PROGRESS run=52527421041
 - `queue-reaper-selftest.yml` owner=unassigned latest=CANCELLED run=47993546618
 - `real_2hour_challenge.yml` owner=unassigned latest=CANCELLED run=48223425766
 - `secret-rotation-check.yml` owner=unassigned latest=FAILURE run=52471585408
-- `signal-integrator.yml` owner=unassigned latest=IN_PROGRESS run=52529602591
+- `signal-integrator.yml` owner=unassigned latest=IN_PROGRESS run=52540180394
 - `zz-h148-probe-tmp.yml` owner=unassigned latest= run=None
 - `zz-h148-probe2-tmp.yml` owner=unassigned latest= run=None
 - `zz_tmp_home113_fix_htaccess.yml` owner=unassigned latest= run=None
@@ -92,7 +81,7 @@ End-to-end reviewed: **437 of 460** (green, or non-green with an established cau
 
 ## Workflow class with an unresolved mechanism (needs runner access)
 
-- 1 workflows: incomplete tree on a reused gx10 workspace; cause not established. Members: deploy-competition-to-site.yml
+- 0 workflows: incomplete tree on a reused gx10 workspace; cause not established. Members: 
 
 ## Post-fix failures (newest run after the last fix, RED):
 
