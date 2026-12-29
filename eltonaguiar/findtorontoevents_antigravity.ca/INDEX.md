@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=64, COST_DEFECT=2, GREEN_VERIFIED=367, PROVISIONAL_GREEN=2, RED=7, SILENT_FAILURE=23, SKIPPED=1
+Verdicts: BY_DESIGN=64, COST_DEFECT=2, GREEN_VERIFIED=366, PROVISIONAL_GREEN=3, RED=7, SILENT_FAILURE=23, SKIPPED=1
 
-Final states: ACTIVE_WORK=89, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=338 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=90, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=337 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -96,7 +96,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `ai-leaderboard-freshness` | 4 | 28 | 0 | 50731124098 | STABLE | 50731124098 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ai-model-portfolios-daily` | 4 | 30 | 0 | 49668745402 | STABLE | 49668745402 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ai-tournament-price-tracker` | 0 | 155 | 0 | 50412531989 | STABLE | 50412531989 | - |
-| GREEN_VERIFIED | Q4 | schedule | `alpha-engine-daily-picks` | 7 | 22 | 0 | 48174734009 | STABLE | 48661436943 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-engine-etf` | 4 | 125 | 0 | 48784321704 | STABLE | 48730759029 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-equity-breakout` | 6 | 11 | 0 | 48181497298 | STABLE | 48667296339 | - |
 | GREEN_VERIFIED | Q2 | schedule | `alpha-gainer-capture` | 3 | 789 | 0 | 48795002291 | STABLE | 48738857420 | - |
@@ -361,6 +360,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48773817337 | STABLE | 52126304686 | - |
 | GREEN_VERIFIED | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48643622286 | STABLE | 48643622286 | - |
 | GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 52056747571 | STABLE | 52056747571 | hermes-deepseek-flash |
+| PROVISIONAL_GREEN | Q4 | schedule | `alpha-engine-daily-picks` | 7 | 22 | 0 | 48174734009 | ACTIVE_WORK | 52397432316 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `smart-money-tracker` | 4 | 28 | 0 | 48773005802 | ACTIVE_WORK | 51777123378 | - |
 
 ## main (43)

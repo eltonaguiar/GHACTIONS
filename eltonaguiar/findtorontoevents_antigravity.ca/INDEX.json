@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 64,
-  "GREEN_VERIFIED": 367,
+  "GREEN_VERIFIED": 366,
+  "PROVISIONAL_GREEN": 3,
   "RED": 7,
   "SILENT_FAILURE": 23,
-  "PROVISIONAL_GREEN": 2,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 89,
-  "STABLE": 338,
+  "ACTIVE_WORK": 90,
+  "STABLE": 337,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -721,7 +721,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -750,16 +750,16 @@
      }
     ]
    },
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-29",
    "last_completed_run": {
     "id": 48174734009,
     "conclusion": "success",
     "at": "2026-12-08T22:20:29Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48661436943,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": 52397432316,
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 22.0,
     "runs": 7,
@@ -767,7 +767,7 @@
     "avg_minutes_per_run": 3.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "19 picks generated, report written to alpha_engine/output, picks deployed to the live URL findstocks/alpha/latest_picks.json (deploy step printed the target and exited 0). Real side effect on a published surface."
+   "verdict_note": "Badge-evidence review 2026-12-29 (run 52397432316, schedule on main, success): deploy verified - 'Deployed to: https://findtorontoevents.ca/findstocks/alpha/' - BUT 19/19 picks lacked proof-protocol keys pf/sharpe/n/wr/oos_pf and the gate only warns ('##[warning]Proof-protocol metadata incomplete - candidates not money-ready'): green while not money-ready. Held at PROVISIONAL_GREEN."
   },
   {
    "slug": "alpha-engine-etf",
