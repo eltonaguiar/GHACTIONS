@@ -63,3 +63,29 @@ Scan step 8-16 s on all 15. A 25-minute cap therefore leaves large headroom even
 
 No merge, no branch push, no workflow change from this seat. The pip-cache de-duplication remains
 open with its owner.
+
+## Update 2026-12-28 19:12 EST - the residual risk above is superseded
+
+PR #2872 (commit `58b53bc41`, merged 2026-12-28 17:49:55 EST / 22:49:55Z) removed the duplicate
+`cache: 'pip'` from `setup-python` in this workflow (+5 -3, one file). It landed 12 minutes BEFORE
+this review was pushed, so the "duplicate restore ... remains" bullet above was stale when written.
+Measured from `/actions/runs/{id}/jobs`, same method as the table above:
+
+| run | started EST | job | Set up Python | Cache pip wheels | scan |
+|---|---|---|---|---|---|
+| `52376728339` | 15:14:14 | 723 s cancelled | 644 s | 61 s cancelled | skipped |
+| `52397007402` | 17:14:53 | 722 s cancelled | 619 s | 39 s | 16 s |
+| `52401769373` | 17:44:43 | 137 s success | 53 s | 2 s | 11 s |
+| `52406477450` | 18:15:11 | 109 s success | **0 s** | 40 s | 20 s |
+| `52410858440` | 18:44:42 | 103 s success | **0 s** | 42 s | 16 s |
+
+The last two are the first runs after `58b53bc41`: setup-python 0 s, whole job ~105 s. The
+silent-cancel mode is no longer reproducible from the cache restore.
+
+Verdict unchanged (APPROVE as a mitigation; not merged by this seat), with two caveats:
+
+1. The premise "setup-python alone took 10m19s" is now historical, not current.
+2. 15 (setup) + 8 (scan) = 23 min of step caps inside a 25 min job cap leaves ~2 min for
+   install + commit + push retries - if both steps hit their caps the job is still cancelled.
+
+Recorded on the PR as `#issuecomment-8168789725`.
