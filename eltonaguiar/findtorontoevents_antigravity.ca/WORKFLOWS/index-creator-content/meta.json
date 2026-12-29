@@ -42,7 +42,7 @@
  "last_reviewed_utc": "2026-12-09T12:50:00Z",
  "path": ".github/workflows/index-creator-content.yml",
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-28",
  "reviewed_by": "opencode-gemini-4-neon",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -52,8 +52,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "local log 3576 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: index-content=success Error hits are echoed ::error:: curl-failure template lines, actual markers 0.",
+ "verdict": "PROVISIONAL_GREEN",
+ "verdict_note": "Badge-evidence review 2026-12-29 (run 52445215770, schedule on main, success): all 5 batches returned HTTP 200 (accounts checked 23/15/67/72/72) but every batch reported content_added 0 and errors 0, and the summary step hit '0: arithmetic syntax error in expression' while adding the per-batch counts. A green badge over an all-zero payload plus a broken counter is not evidence of a working indexer. Downgraded GREEN_VERIFIED -> PROVISIONAL_GREEN.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 3,
@@ -79,5 +79,6 @@
   "runs_per_day": 1,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ },
+ "last_verified_run_id": 52445215770
 }
