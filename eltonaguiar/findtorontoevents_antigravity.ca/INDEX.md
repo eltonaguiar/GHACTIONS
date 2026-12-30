@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=64, COST_DEFECT=2, GREEN_VERIFIED=365, PROVISIONAL_GREEN=4, RED=7, SILENT_FAILURE=23, SKIPPED=1
+Verdicts: BY_DESIGN=64, COST_DEFECT=2, GREEN_VERIFIED=362, PROVISIONAL_GREEN=7, RED=7, SILENT_FAILURE=23, SKIPPED=1
 
-Final states: ACTIVE_WORK=91, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=336 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=94, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=333 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -226,7 +226,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `live_trading_canada` | 3 | 90 | 0 | 48782317080 | STABLE | 48782317080 | - |
 | GREEN_VERIFIED | Q2 | schedule | `low-score-tracker` | 7 | 289 | 0 | 48791600404 | STABLE | 48791600404 | - |
 | GREEN_VERIFIED | Q2 | schedule | `luxalgo-signals` | 1 | 403 | 0 | 48794945280 | STABLE | 48794945280 | - |
-| GREEN_VERIFIED | Q4 | schedule | `macd-rsi-m048-shadow-daily` | 1 | 16 | 0 | 48186290771 | STABLE | 48186290771 | - |
 | GREEN_VERIFIED | Q4 | schedule | `market_beating` | 0 | 313 | 0 | 48786624120 | STABLE | 48786624120 | - |
 | GREEN_VERIFIED | Q2 | schedule | `mega-mutation-tracker` | 0 | 311 | 0 | 49189002733 | STABLE | 49189002733 | - |
 | GREEN_VERIFIED | Q4 | schedule | `meme-scanner` | 7 | 172 | 0 | 49188937509 | STABLE | 49188937509 | - |
@@ -241,9 +240,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `ml-feedback-loop` | 3 | 39 | 0 | 48782837454 | STABLE | 48782837454 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ml-feedback-retrain` | 2 | 26 | 0 | 48782388953 | STABLE | 48782388953 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ml-gatekeeper-train-ab` | 2 | 45 | 0 | 48389252793 | STABLE | 48389252793 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ml-health-monitor` | 4 | 37 | 0 | 48780926151 | STABLE | 48780926151 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ml-model-autotraining` | 5 | 156 | 0 | 48785820094 | STABLE | 48785820094 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ml-staleness-watchdog` | 3 | 26 | 0 | 48794540617 | STABLE | 48794540617 | - |
 | GREEN_VERIFIED | Q4 | schedule | `ml-strategy-reviver` | 0 | 130 | 0 | 48781511617 | STABLE | 48781511617 | - |
 | GREEN_VERIFIED | Q2 | schedule | `momentum-catcher` | 6 | 623 | 0 | 48795146541 | STABLE | 48620293520 | - |
 | GREEN_VERIFIED | Q4 | schedule | `momentum-scanner` | 0 | 75 | 0 | 51013718221 | STABLE | 51013718221 | - |
@@ -361,6 +358,9 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 52056747571 | STABLE | 52056747571 | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q4 | schedule | `alpha-engine-daily-picks` | 7 | 22 | 0 | 48174734009 | ACTIVE_WORK | 52397432316 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `index-creator-content` | 5 | 49 | 0 | 48709110845 | ACTIVE_WORK | 52445215770 | - |
+| PROVISIONAL_GREEN | Q4 | schedule | `macd-rsi-m048-shadow-daily` | 1 | 16 | 0 | 48186290771 | ACTIVE_WORK | - | - |
+| PROVISIONAL_GREEN | Q4 | schedule | `ml-health-monitor` | 4 | 37 | 0 | 48780926151 | ACTIVE_WORK | - | - |
+| PROVISIONAL_GREEN | Q4 | schedule | `ml-staleness-watchdog` | 3 | 26 | 0 | 48794540617 | ACTIVE_WORK | - | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `smart-money-tracker` | 4 | 28 | 0 | 48773005802 | ACTIVE_WORK | 51777123378 | - |
 
 ## main (43)

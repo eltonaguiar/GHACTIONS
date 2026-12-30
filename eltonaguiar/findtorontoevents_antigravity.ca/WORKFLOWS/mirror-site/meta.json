@@ -1,89 +1,90 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 30.0,
-  "failure_pct": 0.0,
-  "minutes": 959.0,
-  "runs": 32,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/mirror-site/logs/",
-   "run_id": 48130960373
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 30.0,
+    "failure_pct": 0.0,
+    "minutes": 959.0,
+    "runs": 32,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/mirror-site/jobs_48130960373.json",
-   "run_id": 48130960373
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/mirror-site/logs/",
+      "run_id": 48130960373
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/mirror-site/jobs_48130960373.json",
+      "run_id": 48130960373
+    },
+    "workflow_yml": {
+      "sha256": "b753f88a9bf030955b7de23554b5bbbb0b00f23752d5ccfa9d2bcc33837053ec",
+      "bytes": 14209,
+      "git_blob_sha": "e13ff2294a474dbe9dd0276499aff9d2c011087d",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "b753f88a9bf030955b7de23554b5bbbb0b00f23752d5ccfa9d2bcc33837053ec",
-   "bytes": 14209,
-   "git_blob_sha": "e13ff2294a474dbe9dd0276499aff9d2c011087d",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "mirror-site.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48784078508,
-  "conclusion": "success",
-  "at": "2026-12-11T13:05:33Z",
-  "branch": "main"
- },
- "path": ".github/workflows/mirror-site.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 5,
- "slug": "mirror-site",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 6,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 26.04,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 32,
-  "failure_rate": 0.0,
-  "avg_minutes": 30.0,
-  "flags": [
-   "P0"
+  "file": "mirror-site.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48784078508,
+    "conclusion": "success",
+    "at": "2026-12-11T13:05:33Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/mirror-site.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-30T01:10:00Z",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 5,
+  "slug": "mirror-site",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "findings": [
-   {
-    "flag": "P0",
-    "why": "TLS certificate verification disabled on a secret-bearing transfer",
-    "evidence": "WORKFLOWS/mirror-site/workflow.yml:73"
-   }
-  ]
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 4,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "batch 133: run 52648001327 log-reviewed; promoted from badge to verified.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 6,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 26.04,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 32,
+    "failure_rate": 0.0,
+    "avg_minutes": 30.0,
+    "flags": [
+      "P0"
+    ],
+    "findings": [
+      {
+        "flag": "P0",
+        "why": "TLS certificate verification disabled on a secret-bearing transfer",
+        "evidence": "WORKFLOWS/mirror-site/workflow.yml:73"
+      }
+    ]
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 4,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "reviewed_by": "hermes-deepseek-flash"
 }

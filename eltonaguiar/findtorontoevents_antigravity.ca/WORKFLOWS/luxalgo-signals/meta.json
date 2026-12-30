@@ -1,115 +1,116 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 2.1,
-  "failure_pct": 0.0,
-  "minutes": 403.0,
-  "runs": 193,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/luxalgo-signals/logs/",
-   "run_id": 48168176476
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 2.1,
+    "failure_pct": 0.0,
+    "minutes": 403.0,
+    "runs": 193,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/luxalgo-signals/jobs_48168176476.json",
-   "run_id": 48168176476
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/luxalgo-signals/logs/",
+      "run_id": 48168176476
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/luxalgo-signals/jobs_48168176476.json",
+      "run_id": 48168176476
+    },
+    "workflow_yml": {
+      "sha256": "8003faf2ec5131eb1733e6fbb6881a98e35ba92252cf970bcc892330cb310b2b",
+      "bytes": 4401,
+      "git_blob_sha": "f26980e1e6fa1e2569b06f560c22bf35d7a93e74",
+      "captured_at": "2026-12-22T12:26:30Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "8003faf2ec5131eb1733e6fbb6881a98e35ba92252cf970bcc892330cb310b2b",
-   "bytes": 4401,
-   "git_blob_sha": "f26980e1e6fa1e2569b06f560c22bf35d7a93e74",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "luxalgo-signals.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48794945280,
-  "conclusion": "success",
-  "at": "2026-12-11T13:46:00Z",
-  "branch": "main"
- },
- "path": ".github/workflows/luxalgo-signals.yml",
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 1,
- "slug": "luxalgo-signals",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "in-parent batch review",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 23,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.19,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 193 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 193,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.1,
-  "flags": [
-   "P1"
+  "file": "luxalgo-signals.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48794945280,
+    "conclusion": "success",
+    "at": "2026-12-11T13:46:00Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/luxalgo-signals.yml",
+  "priority_quadrant": "Q2",
+  "reviewed_at": "2026-12-30T01:10:00Z",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 1,
+  "slug": "luxalgo-signals",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "findings": [
-   {
-    "flag": "P1",
-    "why": "warning then exit 0 hides a failed step",
-    "evidence": "WORKFLOWS/luxalgo-signals/workflow.yml:54"
-   }
-  ]
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "battleground/data/luxalgo_active_picks.json",
-   "battleground/data/luxalgo_closed_picks.json"
-  ],
-  "missing_on_main": [],
-  "non_writer_readers": 11,
-  "per_path": {
-   "battleground/data/luxalgo_active_picks.json": {
-    "non_writer_readers": 7,
-    "sample": [
-     "alpha_engine/feed_health_monitor.py",
-     "alpha_engine/isolated_signal_integrator.py",
-     "audit_trail/dashboard_generator.py",
-     "audit_trail/universal_pick_resolver.py",
-     "battleground/institutional_signal_resolver.py",
-     "battleground/luxalgo_signal_generator.py"
-    ]
-   },
-   "battleground/data/luxalgo_closed_picks.json": {
-    "non_writer_readers": 4,
-    "sample": [
-     "alpha_engine/elite_scorer.py",
-     "audit_trail/dashboard_generator.py",
-     "battleground/luxalgo_signal_generator.py",
-     "verified_strategies/paper_pilot/luxalgo_confluence_forward_pilot.py"
-    ]
-   }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "batch 133: run 52649279141 log-reviewed; promoted from badge to verified.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 23,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 2.19,
+    "source": "gha_job_tracker.sqlite3"
   },
-  "runs_per_day": 24,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "priority": {
+    "quadrant": "Q2",
+    "reason": "failure 0.0% < 10.0% but runs 193 >= 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 193,
+    "failure_rate": 0.0,
+    "avg_minutes": 2.1,
+    "flags": [
+      "P1"
+    ],
+    "findings": [
+      {
+        "flag": "P1",
+        "why": "warning then exit 0 hides a failed step",
+        "evidence": "WORKFLOWS/luxalgo-signals/workflow.yml:54"
+      }
+    ]
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "battleground/data/luxalgo_active_picks.json",
+      "battleground/data/luxalgo_closed_picks.json"
+    ],
+    "missing_on_main": [],
+    "non_writer_readers": 11,
+    "per_path": {
+      "battleground/data/luxalgo_active_picks.json": {
+        "non_writer_readers": 7,
+        "sample": [
+          "alpha_engine/feed_health_monitor.py",
+          "alpha_engine/isolated_signal_integrator.py",
+          "audit_trail/dashboard_generator.py",
+          "audit_trail/universal_pick_resolver.py",
+          "battleground/institutional_signal_resolver.py",
+          "battleground/luxalgo_signal_generator.py"
+        ]
+      },
+      "battleground/data/luxalgo_closed_picks.json": {
+        "non_writer_readers": 4,
+        "sample": [
+          "alpha_engine/elite_scorer.py",
+          "audit_trail/dashboard_generator.py",
+          "battleground/luxalgo_signal_generator.py",
+          "verified_strategies/paper_pilot/luxalgo_confluence_forward_pilot.py"
+        ]
+      }
+    },
+    "runs_per_day": 24,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "reviewed_by": "hermes-deepseek-flash"
 }
