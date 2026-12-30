@@ -81,5 +81,13 @@
   "runs_per_day": 24,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "output_chain": {
+  "measured_utc": "2026-12-30T20:42Z",
+  "writes": "audit_dashboard/data/qa_market_validation.json",
+  "on_main": true,
+  "non_writer_readers": 0,
+  "state": "orphaned",
+  "note": "Measured 2026-12-30 against origin/main of eltonaguiar/findtorontoevents_antigravity.ca: the workflow runs tools/qa_ledger.py and pushes audit_dashboard/data/qa_market_validation.json (present on main, 2008 bytes, generated 20:18Z with 183 picks and 0 flags). Code search on the source repo finds the path only in the writer tools/qa_ledger.py, the workflow YAML, gha_logs/*.jsonl and docs - no dashboard or other code reads it by name, so the QA verdict is published but orphaned (a glob-based dashboard reader would not show in a literal search)."
  }
 }

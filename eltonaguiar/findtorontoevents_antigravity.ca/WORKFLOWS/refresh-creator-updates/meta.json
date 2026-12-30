@@ -78,5 +78,13 @@
   "runs_per_day": 1,
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "output_chain": {
+  "measured_utc": "2026-12-30T20:42Z",
+  "writes": "https://findtorontoevents.ca/fc/api/refresh_all_creators.php (server-side creator content; no repo artifact)",
+  "on_main": false,
+  "non_writer_readers": 0,
+  "state": "partial-api",
+  "note": "Measured 2026-12-30 from the workflow YAML and run 52664784714: the workflow calls the remote refresh endpoint and writes no repo file (no git add, no artifact upload), so there is nothing on main to check and no in-repo reader. The newest run was green while the endpoint returned curl_rc=0 http_code=500 text/html after ~18 min, and the script treats transport failure, HTTP 5xx, a mod_fcgid page embedded in a 200 and non-JSON bodies as ::warning:: + exit 0 - a green badge can mean the refresh did nothing. State partial-api."
  }
 }

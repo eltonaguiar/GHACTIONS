@@ -91,5 +91,13 @@
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
- "reviewed_by": "hermes-deepseek-flash"
+ "reviewed_by": "hermes-deepseek-flash",
+ "output_chain": {
+  "measured_utc": "2026-12-30T20:42Z",
+  "writes": "alpha_engine/data/massive_mutation_results.json",
+  "on_main": true,
+  "non_writer_readers": 2,
+  "state": "empty-producer",
+  "note": "Measured 2026-12-30 against origin/main: the tracked file is present on main (564 bytes); code search finds non-writer readers alpha_engine/mutation_forward_scanner.py and run_massive_mutations.py (docs excluded). The newest scheduled run 51887016019 (2026-12-26) failed: all Binance mirrors HTTP 451 geo-blocked and the CoinGecko fallback 400/429, 0 symbols fetched, fail-closed exit 1 - the producer aborts before writing, so the committed results are stale from an earlier run. State empty-producer: writer exists, readers exist, fresh content absent."
+ }
 }
