@@ -11,16 +11,16 @@
  },
  "verdicts": {
   "COST_DEFECT": 2,
-  "BY_DESIGN": 64,
-  "GREEN_VERIFIED": 362,
+  "BY_DESIGN": 65,
+  "GREEN_VERIFIED": 359,
   "PROVISIONAL_GREEN": 7,
   "RED": 7,
-  "SILENT_FAILURE": 23,
+  "SILENT_FAILURE": 25,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 94,
-  "STABLE": 333,
+  "ACTIVE_WORK": 96,
+  "STABLE": 331,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -14945,7 +14945,7 @@
     "runs": 192,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-30T02:25:00Z",
    "last_completed_run": {
     "id": 48785837275,
     "conclusion": "success",
@@ -14962,7 +14962,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Wheel cache added (#1982) but the first post-merge run 48537865790 (11:41Z) was a COLD MISS - 'Cache not found for input keys: pip-...-wheel-v1'. Expected: the cache is saved at the end of that run. Next scheduled run must show a restore before this becomes GREEN_VERIFIED; do not treat merge as proof. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48537865790 (11:41Z, all 11 steps success): 'python alpha_engine/prediction_quality_tracker.py' then '[main 00dfd3f9] Auto-update prediction quality metrics 2026-12-10 11:42 UTC [skip ci]' with '1 file changed, 32 insertions(+), 32 deletions(-)'. The side effect is real. TWO FINDINGS worth more than the verdict: (a) NOTHING READS IT - a grep of origin/main for prediction_quality_history returns the workflow, the script, .gitignore and six prose documents; no audit_trail/, audit_dashboard/ or alpha_engine/ consumer, so the output chain is orphaned; (b) it commits TWICE AN HOUR (cron '37 * * * *') a file that .gitignore lists, force-added with 'git add -f', i.e. a gitignore written for bloat control is being defeated 24x/day by 32-line diffs nobody consumes. Left running because granularity is a product decision, not a repo defect; recommended fix in reports/. || 2026-12-10 OPTIMISED (#2003, merged cb05d64c): cron '37 * * * *' -> '37 */6 * * *', 24 commits/day -> 4. Verified counts: the committed file is 707,980 bytes, 16 commits touched it on 2026-12-10 alone, .gitignore lists it, and the workflow force-adds it with 'git add -f'. The commit step was deliberately kept - retention is a product decision - but the 4x reduction is reversible in one line. If the series turns out to have no consumer at all, replacing the commit with actions/upload-artifact is the next step. || 2026-12-10 CORRECTION TO MY OWN CLAIM: I wrote that 'nothing reads it' and labelled the chain orphaned. That is wrong. alpha_engine/prediction_quality_tracker.py line 496 does _load_json(HISTORY_PATH, {'history': []}), appends one entry, and _save_json()s - so the file is STATE PERSISTENCE and committing it is REQUIRED, because GitHub runners are ephemeral. Line 35 is MAX_HISTORY_ENTRIES = 720  # 30 days hourly, i.e. the file is size-bounded at ~692 KB regardless. The correct statement of the finding is: no consumer OUTSIDE its own writer (a grep finds only the script, the workflow, .gitignore and prose docs), and the file is a 720-entry ring buffer that was sized for hourly sampling. #2003's 24->4 commits/day therefore lowers commit volume 4x at a FIXED file size, and it coarsens the series 4x: 720 entries at 6-hourly covers 180 days, not the 30 the comment documents. Whether that is right depends on whether the series is for a dashboard (granularity matters) or for git history (volume matters); it is one line to revert. Recorded rather than quietly kept."
+   "verdict_note": "batch 135: run 52649114322 log-reviewed; held GREEN_VERIFIED"
   },
   {
    "slug": "prereg-denominator-guard",
@@ -15200,7 +15200,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -15215,16 +15215,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T02:25:00Z",
    "last_completed_run": {
     "id": 48789624517,
     "conclusion": "success",
     "at": "2026-12-11T13:20:32Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48789624517,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "batch 135: run 52652095666 log-reviewed; demoted GREEN_VERIFIED -> SILENT_FAILURE",
    "cost": {
     "minutes": 2177.0,
     "runs": 222,
@@ -15232,7 +15232,7 @@
     "avg_minutes_per_run": 9.8,
     "wasted_minutes": 241.9
    },
-   "verdict_note": "gh jobs: QA Market Validation=success, steps_failed=0 gh log 913 lines, ##[error]=0 exit-fail=0 traceback=0 gh fallback: tracker ingest had in_progress placeholder (job conclusion None, no log) at 12:42Z check; gh jobs+log show completed success clean."
+   "verdict_note": "batch 135: run 52652095666 log-reviewed; demoted GREEN_VERIFIED -> SILENT_FAILURE"
   },
   {
    "slug": "quan-engine-live",
@@ -15501,7 +15501,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T02:25:00Z",
    "last_completed_run": {
     "id": 48790351910,
     "conclusion": "success",
@@ -15518,7 +15518,7 @@
     "avg_minutes_per_run": 2.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md"
+   "verdict_note": "batch 135: run 52661333907 log-reviewed; held GREEN_VERIFIED"
   },
   {
    "slug": "rapid-validation-claudecode_feb152026",
@@ -15690,7 +15690,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
@@ -15705,16 +15705,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T02:25:00Z",
    "last_completed_run": {
     "id": 48700765332,
     "conclusion": "success",
     "at": "2026-12-11T03:04:52Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48700765332,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "batch 135: run 52436558762 log-reviewed; demoted GREEN_VERIFIED -> SILENT_FAILURE",
    "cost": {
     "minutes": 125.0,
     "runs": 8,
@@ -15722,7 +15722,7 @@
     "avg_minutes_per_run": 15.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "WITHIN_BUDGET on runtime: max 18.3 min, median 18.3 min against cap 30 min over 8 scheduled runs; 0 failures, 0 cancels. UI-level evidence only - run log not pulled, so not marked done."
+   "verdict_note": "batch 135: run 52436558762 log-reviewed; demoted GREEN_VERIFIED -> SILENT_FAILURE"
   },
   {
    "slug": "refresh-top-movies",
@@ -15840,7 +15840,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T02:25:00Z",
    "last_completed_run": {
     "id": 48794499924,
     "conclusion": "success",
@@ -15857,7 +15857,7 @@
     "avg_minutes_per_run": 3.2,
     "wasted_minutes": 117.1
    },
-   "verdict_note": "10 recent schedule runs all success; SAFE_PUSH_BUDGET_SEC=240 fix confirmed in yaml. P3."
+   "verdict_note": "batch 135: run 52656457899 log-reviewed; held GREEN_VERIFIED"
   },
   {
    "slug": "research-orchestrator",
@@ -16625,7 +16625,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "BY_DESIGN",
    "claimed_by": null,
    "workflow_state": "disabled_manually",
    "event_type": "schedule",
@@ -16648,7 +16648,7 @@
      }
     ]
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T02:25:00Z",
    "last_completed_run": {
     "at": "2026-12-09T03:23:00Z",
     "branch": "main",
@@ -16665,7 +16665,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: 5/5 success runs; evidence REVIEW.md"
+   "verdict_note": "batch 135: run 48220431863 log-reviewed; demoted GREEN_VERIFIED -> BY_DESIGN (disabled_manually)"
   },
   {
    "slug": "sidecar-status-update",
@@ -16783,7 +16783,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T02:25:00Z",
    "last_completed_run": {
     "id": 48794800879,
     "conclusion": "success",
@@ -16800,7 +16800,7 @@
     "avg_minutes_per_run": 3.5,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "batch 135: run 52656591757 log-reviewed; held GREEN_VERIFIED"
   },
   {
    "slug": "signal-integrator",
@@ -16828,7 +16828,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T02:25:00Z",
    "last_completed_run": {
     "id": 48792019913,
     "conclusion": "success",
@@ -16845,7 +16845,7 @@
     "avg_minutes_per_run": 2.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "batch 135: run 52653802337 log-reviewed; held GREEN_VERIFIED"
   },
   {
    "slug": "signal-quality-monitor",
