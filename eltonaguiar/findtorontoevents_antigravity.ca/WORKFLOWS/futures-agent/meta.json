@@ -1,97 +1,99 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.2,
-  "failure_pct": 0.0,
-  "minutes": 16.0,
-  "runs": 13,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 3,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/futures-agent/logs/",
-   "run_id": 48088043759
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.2,
+    "failure_pct": 0.0,
+    "minutes": 16.0,
+    "runs": 13,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/futures-agent/jobs_48088043759.json",
-   "run_id": 48088043759
+  "crons": 3,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/futures-agent/logs/",
+      "run_id": 48088043759
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/futures-agent/jobs_48088043759.json",
+      "run_id": 48088043759
+    },
+    "workflow_yml": {
+      "sha256": "4db3cb81ebd067460e332ffe681e8c6a3525b81aef9112c5ed0153618b75f15b",
+      "bytes": 8922,
+      "git_blob_sha": "ba0459c52aeb59a09ac3a2886cb248b6e1883980",
+      "captured_at": "2026-12-22T12:26:30Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "4db3cb81ebd067460e332ffe681e8c6a3525b81aef9112c5ed0153618b75f15b",
-   "bytes": 8922,
-   "git_blob_sha": "ba0459c52aeb59a09ac3a2886cb248b6e1883980",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "futures-agent.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48330770747,
-  "conclusion": "success",
-  "at": "2026-12-09T15:01:16Z",
-  "branch": "main"
- },
- "path": ".github/workflows/futures-agent.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-28T06:13Z",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 1,
- "slug": "futures-agent",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "run 52184791348: caveat - BINANCE_FUTURES_DISABLED=True this session; FUTURES AGENT SUMMARY printed; 6ee514c29..ee8cbd603 HEAD -> main; Pushed successfully on attempt 1",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 5,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.99,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 13 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 13,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.2,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "non_crypto_agent/data/futures_picks.json"
+  "file": "futures-agent.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48330770747,
+    "conclusion": "success",
+    "at": "2026-12-09T15:01:16Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/futures-agent.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-30T01:45:00Z",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 1,
+  "slug": "futures-agent",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 14,
-  "per_path": {
-   "non_crypto_agent/data/futures_picks.json": {
-    "non_writer_readers": 14,
-    "sample": [
-     "alpha_engine/outcome_resolver.py",
-     "audit_trail/dashboard_generator.py",
-     "audit_trail/universal_pick_resolver.py",
-     "copy_trader_intel/asset_class_analysis_forex.py",
-     "copy_trader_intel/cme_futures_bridge.py",
-     "copy_trader_intel/hourly_pick_health_check.py"
-    ]
-   }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "batch 134: run 52632448813 log-reviewed; 15/15 symbols loaded, 2 raw picks, 0 quality picks (explicit warning), pushed.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 5,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 0.99,
+    "source": "gha_job_tracker.sqlite3"
   },
-  "runs_per_day": 3,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 13 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 13,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.2,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "non_crypto_agent/data/futures_picks.json"
+    ],
+    "missing_on_main": [],
+    "non_writer_readers": 14,
+    "per_path": {
+      "non_crypto_agent/data/futures_picks.json": {
+        "non_writer_readers": 14,
+        "sample": [
+          "alpha_engine/outcome_resolver.py",
+          "audit_trail/dashboard_generator.py",
+          "audit_trail/universal_pick_resolver.py",
+          "copy_trader_intel/asset_class_analysis_forex.py",
+          "copy_trader_intel/cme_futures_bridge.py",
+          "copy_trader_intel/hourly_pick_health_check.py"
+        ]
+      }
+    },
+    "runs_per_day": 3,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "reviewed_by": "hermes-deepseek-flash",
+  "last_verified_run_id": 52632448813
 }

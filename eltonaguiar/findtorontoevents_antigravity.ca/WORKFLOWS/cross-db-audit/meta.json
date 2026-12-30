@@ -1,91 +1,92 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.0,
-  "failure_pct": 0.0,
-  "minutes": 10.0,
-  "runs": 10,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/cross-db-audit/logs/",
-   "run_id": 48168663546
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.0,
+    "failure_pct": 0.0,
+    "minutes": 10.0,
+    "runs": 10,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/cross-db-audit/jobs_48168663546.json",
-   "run_id": 48168663546
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/cross-db-audit/logs/",
+      "run_id": 48168663546
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/cross-db-audit/jobs_48168663546.json",
+      "run_id": 48168663546
+    },
+    "workflow_yml": {
+      "sha256": "0f962b030f0238b17d48d3f67eafdbde816f17211f5e6903ff0a1cf03a78162c",
+      "bytes": 2778,
+      "git_blob_sha": "416b52c08cda5412818c93fae9786b8bcb37c33b",
+      "captured_at": "2026-12-22T12:26:30Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "0f962b030f0238b17d48d3f67eafdbde816f17211f5e6903ff0a1cf03a78162c",
-   "bytes": 2778,
-   "git_blob_sha": "416b52c08cda5412818c93fae9786b8bcb37c33b",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "cross-db-audit.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48728419020,
-  "conclusion": "success",
-  "at": "2026-12-11T06:28:16Z",
-  "branch": "main"
- },
- "path": ".github/workflows/cross-db-audit.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-10",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 3,
- "slug": "cross-db-audit",
- "triggers": [
-  "push",
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "green run but a large inconsistency is only reported: 'Orphaned live strategies: 668' at INFO, exit 0 (run 48285387294, 2026-12-09T10:51Z). The earlier mechanism ('WARNING No strategy column' matched=0) is fixed and no longer occurs. | Fixed 2026-12-10 (#1945): emit_orphan_annotation() now prints ::warning title=cross-db audit: N orphaned live strategies:: on every run with orphans, so the finding is visible on the run page instead of one INFO line. Validated on main run 48507155070: '##[warning]724 production strategies have no backtest coverage (matched=419, generated 2026-12-10T08:43:23Z)'. Verdict stays SILENT_FAILURE for the run's exit code (still 0 by design - missing coverage is a backlog, not a runtime failure; --max-orphans opts into failing), but the silence is gone. The count itself rose 668 -> 724. || 2026-12-10 promoted to GREEN_VERIFIED: the mechanism this row was filed under is gone. Run 48507155070 (08:42Z, success) emits '##[warning]724 production strategies have no backtest coverage (matched=419, generated 2026-12-10T08:43:23.524078+00:00) - see cross_db_audit.json' as a real annotation, which is exactly what #1945 (emit_orphan_annotation) was for, and the job wrote its JSON artefact. Reclassified because the remaining signal is a finding ABOUT THE REPO (724 strategies with no backtest coverage), not a defect in the workflow: an audit that runs, writes its output and annotates its own finding is doing its job. The row's defect - a large inconsistency reported only at INFO and exiting 0 - is fixed and now visible.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 5,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.47,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 10 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 10,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain": {
-  "writes": "audit_dashboard/data/cross_db_audit.json",
-  "on_main": false,
-  "bytes": 0,
-  "non_writer_readers": 0,
-  "state": "uncommitted",
-  "detail": "404 on main; nothing commits it and nothing but its writer names the path, so its 'Orphaned live strategies: 668' exists only in a log that expires."
- },
- "reviewed_by": "hermes-deepseek-flash",
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "file": "cross-db-audit.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48728419020,
+    "conclusion": "success",
+    "at": "2026-12-11T06:28:16Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/cross-db-audit.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-30T01:45:00Z",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 3,
+  "slug": "cross-db-audit",
+  "triggers": [
+    "push",
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "batch 134: run 52463597489 log-reviewed; matched=446, orphaned=780 (real 689), 19,776 B artifact uploaded.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 5,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.47,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 10 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 10,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.0,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain": {
+    "writes": "audit_dashboard/data/cross_db_audit.json",
+    "on_main": false,
+    "bytes": 0,
+    "non_writer_readers": 0,
+    "state": "uncommitted",
+    "detail": "404 on main; nothing commits it and nothing but its writer names the path, so its 'Orphaned live strategies: 668' exists only in a log that expires."
+  },
+  "reviewed_by": "hermes-deepseek-flash",
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 1,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 52463597489
 }
