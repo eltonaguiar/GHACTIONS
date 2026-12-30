@@ -33,11 +33,11 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 365,
+  "GREEN_VERIFIED": 362,
   "BY_DESIGN": 64,
   "SILENT_FAILURE": 23,
+  "PROVISIONAL_GREEN": 7,
   "RED": 7,
-  "PROVISIONAL_GREEN": 4,
   "COST_DEFECT": 2,
   "SKIPPED": 1
  },
@@ -185,7 +185,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-19",
+   "reviewed_at": "2026-12-30T01:45:00Z",
    "shard": 6,
    "slug": "ab_analysis",
    "triggers": [
@@ -194,7 +194,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-evidence 2026-12-19: GREEN_VERIFIED held on run 50448306744 - [main a8bbca7c] 19 files changed, 546 insertions(+)/510 deletions(-), Pushed successfully on attempt 1, 86 zero-PnL candidates",
+   "verdict_note": "batch 134: run 52456744213 log-reviewed; 7/7 steps wrote real artifacts, 3 picks emitted; A/B comparison still vacuous (no tagged picks).",
    "workflow_state": "active"
   },
   {
@@ -470,7 +470,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-30T01:45:00Z",
    "shard": 4,
    "slug": "ai-model-portfolios-daily",
    "triggers": [
@@ -478,7 +478,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "RED demoted to GREEN_VERIFIED 2026-12-16: last 5 schedule runs all success (newest 49668745402, 2026-12-15T22:57:47Z). Stale RED cited MySQL 2013 failure run 48667670019 (2026-12-10) which has not recurred. Run 49668745402 job 152986857645 success, zero ##[error], 123 portfolios applied/exported, per-portfolio JSON uploaded to /findtorontoevents.ca/audit/data/. Verbatim: '[run_daily] mode=APPLY asof=2026-12-15 models=46 picks=7099 net=True' (2026-12-15T23:01:50Z). See latest/REVIEW.md.",
+   "verdict_note": "batch 134: run 52632111331 log-reviewed; [run_daily] APPLY 46 models/7099 picks, 123 portfolio files exported and pushed.",
    "workflow_state": "active"
   },
   {
@@ -2422,7 +2422,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-30T01:45:00Z",
    "shard": 1,
    "slug": "blacklist-reconciler",
    "triggers": [
@@ -2430,7 +2430,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "2026-12-28 re-evidenced from run 52224210540 (success); see reviews/2026-12-28-run-evidence-52224210540.md",
+   "verdict_note": "batch 134: run 52449607584 log-reviewed; 32 entries reconciled, NO_LIVE_DATA 10/32 under the vacuity threshold, pushed on attempt 1.",
    "workflow_state": "active"
   },
   {
@@ -2548,7 +2548,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-11T13:20:00Z",
+   "reviewed_at": "2026-12-30T01:45:00Z",
    "shard": 2,
    "slug": "breakout-arena",
    "triggers": [
@@ -2556,7 +2556,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48787034402 (2026-12-11T12:57Z schedule): 'No changes to commit' after Approach-B Dashboard written 0 active / 44 closed | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 52059278858 (schedule, 2026-12-27T04:52:55Z): 2026-12-27 04:54:19 [Approach-B] Dashboard written: 0 active, 44 closed, equity=$9961.77, WR=0.0% (2026-12-27T04:54:19.5772697Z)",
+   "verdict_note": "batch 134: run 52649994083 log-reviewed; 3 scanners ran on live data, 0 signals from ATR/volume filters, no commit; Approach B WR 0.0% over 44 closed picks needs operator attention.",
    "workflow_state": "active"
   },
   {
@@ -3721,7 +3721,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-30T01:45:00Z",
    "shard": 3,
    "slug": "cross-db-audit",
    "triggers": [
@@ -3730,7 +3730,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "green run but a large inconsistency is only reported: 'Orphaned live strategies: 668' at INFO, exit 0 (run 48285387294, 2026-12-09T10:51Z). The earlier mechanism ('WARNING No strategy column' matched=0) is fixed and no longer occurs. | Fixed 2026-12-10 (#1945): emit_orphan_annotation() now prints ::warning title=cross-db audit: N orphaned live strategies:: on every run with orphans, so the finding is visible on the run page instead of one INFO line. Validated on main run 48507155070: '##[warning]724 production strategies have no backtest coverage (matched=419, generated 2026-12-10T08:43:23Z)'. Verdict stays SILENT_FAILURE for the run's exit code (still 0 by design - missing coverage is a backlog, not a runtime failure; --max-orphans opts into failing), but the silence is gone. The count itself rose 668 -> 724. || 2026-12-10 promoted to GREEN_VERIFIED: the mechanism this row was filed under is gone. Run 48507155070 (08:42Z, success) emits '##[warning]724 production strategies have no backtest coverage (matched=419, generated 2026-12-10T08:43:23.524078+00:00) - see cross_db_audit.json' as a real annotation, which is exactly what #1945 (emit_orphan_annotation) was for, and the job wrote its JSON artefact. Reclassified because the remaining signal is a finding ABOUT THE REPO (724 strategies with no backtest coverage), not a defect in the workflow: an audit that runs, writes its output and annotates its own finding is doing its job. The row's defect - a large inconsistency reported only at INFO and exiting 0 - is fixed and now visible.",
+   "verdict_note": "batch 134: run 52463597489 log-reviewed; matched=446, orphaned=780 (real 689), 19,776 B artifact uploaded.",
    "workflow_state": "active"
   },
   {
@@ -4400,7 +4400,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-30T01:45:00Z",
    "shard": 3,
    "slug": "dashboard-pick-trader",
    "triggers": [
@@ -4408,7 +4408,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Pip wheel cache PROVEN to restore: run 48538212440 (11:43Z) logs 'Cache restored from key: pip-Linux-2c82...-wheel-v1' (#1982).",
+   "verdict_note": "batch 134: run 52656649013 log-reviewed; payload gate saw 12 active picks, trader selected 0 under its filters, portfolio update pushed.",
    "workflow_state": "active"
   },
   {
@@ -6171,7 +6171,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-30T01:45:00Z",
    "shard": 0,
    "slug": "edge-decay-check",
    "triggers": [
@@ -6179,7 +6179,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "2026-12-28 re-evidenced from run 52246322850 (success); see reviews/2026-12-28-run-evidence-52246322850.md",
+   "verdict_note": "batch 134: run 52470918280 log-reviewed; UNTIERED OK (recent WR 42.6% vs 17.0% baseline, n=122), A/B INSUFFICIENT_DATA, 403 B artifact, pushed.",
    "workflow_state": "active"
   },
   {
@@ -7737,7 +7737,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28T06:13Z",
+   "reviewed_at": "2026-12-30T01:45:00Z",
    "shard": 1,
    "slug": "futures-agent",
    "triggers": [
@@ -7745,7 +7745,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52184791348: caveat - BINANCE_FUTURES_DISABLED=True this session; FUTURES AGENT SUMMARY printed; 6ee514c29..ee8cbd603 HEAD -> main; Pushed successfully on attempt 1",
+   "verdict_note": "batch 134: run 52632448813 log-reviewed; 15/15 symbols loaded, 2 raw picks, 0 quality picks (explicit warning), pushed.",
    "workflow_state": "active"
   },
   {
@@ -8398,7 +8398,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T01:10:00Z",
    "shard": 3,
    "slug": "gha-workflow-audit",
    "triggers": [
@@ -8406,7 +8406,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "batch 133: run 52464403364 log-reviewed; promoted from badge to verified.",
    "workflow_state": "active"
   },
   {
@@ -9827,7 +9827,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T01:10:00Z",
    "shard": 3,
    "slug": "live_trading_canada",
    "triggers": [
@@ -9835,7 +9835,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "batch 133: run 52646780579 log-reviewed; promoted from badge to verified.",
    "workflow_state": "active"
   },
   {
@@ -9919,7 +9919,7 @@
     ]
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T01:10:00Z",
    "shard": 1,
    "slug": "luxalgo-signals",
    "triggers": [
@@ -9927,7 +9927,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict_note": "batch 133: run 52649279141 log-reviewed; promoted from badge to verified.",
    "workflow_state": "active"
   },
   {
@@ -9961,15 +9961,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T01:10:00Z",
    "shard": 1,
    "slug": "macd-rsi-m048-shadow-daily",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "batch 133: run 52636153380 log-reviewed; demoted from GREEN_VERIFIED - green badge covers a no-op/warn-only/unhealthy signal.",
    "workflow_state": "active"
   },
   {
@@ -10480,7 +10480,7 @@
     ]
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T01:10:00Z",
    "shard": 5,
    "slug": "mirror-site",
    "triggers": [
@@ -10488,7 +10488,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "batch 133: run 52648001327 log-reviewed; promoted from badge to verified.",
    "workflow_state": "active"
   },
   {
@@ -10789,7 +10789,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T01:10:00Z",
    "shard": 3,
    "slug": "ml-feedback-loop",
    "triggers": [
@@ -10797,7 +10797,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "batch 133: run 52647108826 log-reviewed; promoted from badge to verified.",
    "workflow_state": "active"
   },
   {
@@ -10991,15 +10991,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T01:10:00Z",
    "shard": 4,
    "slug": "ml-health-monitor",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "batch 133: run 52645246965 log-reviewed; demoted from GREEN_VERIFIED - green badge covers a no-op/warn-only/unhealthy signal.",
    "workflow_state": "active"
   },
   {
@@ -11117,7 +11117,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-30T01:10:00Z",
    "shard": 3,
    "slug": "ml-staleness-watchdog",
    "triggers": [
@@ -11125,8 +11125,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "batch 133: run 52532559638 log-reviewed; demoted from GREEN_VERIFIED - green badge covers a no-op/warn-only/unhealthy signal.",
    "workflow_state": "active"
   },
   {
