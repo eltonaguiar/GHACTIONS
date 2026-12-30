@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=65, COST_DEFECT=2, GREEN_VERIFIED=359, PROVISIONAL_GREEN=7, RED=7, SILENT_FAILURE=25, SKIPPED=1
+Verdicts: BY_DESIGN=66, COST_DEFECT=2, GREEN_VERIFIED=358, PROVISIONAL_GREEN=7, RED=7, SILENT_FAILURE=25, SKIPPED=1
 
 Final states: ACTIVE_WORK=96, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=331 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -206,7 +206,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `growth-stock-screener-daily` | 6 | 20 | 0 | 48804239548 | STABLE | 48804239548 | - |
 | GREEN_VERIFIED | Q? | schedule | `h004-backtest` | 0 | 3 | 0 | 47764827921 | STABLE | 47764827921 | - |
 | GREEN_VERIFIED | Q? | schedule | `h103-forward-logger` | 6 | 2 | 0 | 46668893278 | STABLE | 46668893278 | - |
-| GREEN_VERIFIED | Q4 | schedule | `h323-equity-forward-driver` | None | - | - | 50393239996 | STABLE | 51851302650 | MausBot-EltonsDesktop |
+| GREEN_VERIFIED | Q4 | schedule | `h323-equity-forward-driver` | None | - | - | 52618646547 | STABLE | 51851302650 | MausBot-EltonsDesktop |
 | GREEN_VERIFIED | Q4 | schedule | `hindsight-learner` | 4 | 755 | 0 | 48791200422 | STABLE | 48791200422 | - |
 | GREEN_VERIFIED | Q4 | schedule | `hoffman-tracker` | 0 | 34 | 0 | 48782504011 | STABLE | 48782504011 | - |
 | GREEN_VERIFIED | Q4 | schedule | `honest-kill-switch` | 1 | 18 | 0 | 48786769743 | STABLE | 52422057630 | - |
@@ -312,7 +312,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `social_investigation` | 5 | 8 | 0 | 48784262304 | STABLE | 48784262304 | - |
 | GREEN_VERIFIED | Q4 | schedule | `specialized-scanners` | 2 | 184 | 0 | 48793846820 | STABLE | 48793846820 | - |
 | GREEN_VERIFIED | Q4 | schedule | `spike-scanner` | 0 | 98 | 0 | 48784219503 | STABLE | 48784219503 | - |
-| GREEN_VERIFIED | Q4 | schedule | `sports-clv-closing-capture` | None | - | - | 52056804648 | STABLE | 52227738083 | MausBot-EltonsDesktop |
+| GREEN_VERIFIED | Q4 | schedule | `sports-clv-closing-capture` | None | - | - | 52665972829 | STABLE | 52227738083 | MausBot-EltonsDesktop |
 | GREEN_VERIFIED | Q4 | schedule | `spy-data-refresh` | 1 | 9 | 0 | 48732226412 | STABLE | 48732226412 | - |
 | GREEN_VERIFIED | Q? | schedule | `stale-branch-cleanup` | 3 | 9 | 0 | 47767203345 | STABLE | 50745674471 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `stock-picks-writer` | 4 | 8 | 0 | 48793914022 | STABLE | 48793914022 | - |
@@ -417,6 +417,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 |---|---|---|---|---|---|---|---|---|---|---|
 | SILENT_FAILURE | Q? | workflow_dispatch | `deploy-fc-api-env-godaddy` | 6 | - | - | 45782984062 | ACTIVE_WORK | 45782984062 | - |
 | BY_DESIGN | Q3 | workflow_dispatch | `wsl-runner-manager` | 2 | 6 | 4 | 48165216814 | STABLE | 48165216814 | - |
+| BY_DESIGN | Q3 | workflow_dispatch | `clear-channel-command` | 1 | 6 | 3 | 48174926668 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_call | `_dynamic-runner-template` | 4 | - | - | 48266133011 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_call | `_schedule-fields` | 5 | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `ai-leaderboard-refresh` | 7 | - | - | 45782798864 | ACTIVE_WORK | 45782798864 | - |
@@ -432,7 +433,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | workflow_dispatch | `queue-reaper-selftest` | 4 | 8 | 0 | 47993339051 | STABLE | 47993339051 | - |
 | BY_DESIGN | Q? | workflow_dispatch | `resolver-step7-apply` | 3 | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `won-pnl-contradiction-backfill` | 1 | 2 | 0 | 47817781673 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q3 | workflow_dispatch | `clear-channel-command` | 1 | 6 | 3 | 48174926668 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `closed-picks-command` | 2 | - | - | 45875901667 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-bestiejob-page` | 3 | - | - | 45782977682 | ACTIVE_WORK | 45782977682 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-fc-api-hotfix` | 7 | - | - | 45782990674 | ACTIVE_WORK | 45782990674 | - |
