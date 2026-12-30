@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=66, COST_DEFECT=2, GREEN_VERIFIED=357, PROVISIONAL_GREEN=7, RED=8, SILENT_FAILURE=25, SKIPPED=1
+Verdicts: BY_DESIGN=66, COST_DEFECT=2, GREEN_VERIFIED=358, PROVISIONAL_GREEN=7, RED=7, SILENT_FAILURE=25, SKIPPED=1
 
-Final states: ACTIVE_WORK=97, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=330 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=96, COST_ONLY=1, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=331 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -21,7 +21,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 |---|---|---|---|---|---|---|---|---|---|---|
 | RED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 52138808588 | ACTIVE_WORK | 52138808588 | - |
 | RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 52208437533 | ACTIVE_WORK | 52208437533 | - |
-| RED | Q4 | schedule | `auto-shutdown-monitor` | 1 | 8 | 0 | 52080112806 | ACTIVE_WORK | 52080112806 | - |
 | RED | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 52057693852 | ACTIVE_WORK | 52057693852 | - |
 | RED | Q? | schedule | `overnight-mutations` | 4 | 4 | 0 | 51887016019 | ACTIVE_WORK | - | - |
 | RED | Q? | schedule | `secret-rotation-check` | 1 | 1 | 0 | 48735825123 | ACTIVE_WORK | - | - |
@@ -115,6 +114,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | schedule | `audit3-evidence` | 7 | 1 | 0 | 47758436650 | STABLE | 52233859966 | - |
 | GREEN_VERIFIED | Q4 | schedule | `audit3-health` | 7 | 16 | 0 | 49140375795 | STABLE | 52231618230 | - |
 | GREEN_VERIFIED | Q4 | schedule | `auto-retire-daily` | 4 | 8 | 0 | 49091588739 | STABLE | 52264384753 | - |
+| GREEN_VERIFIED | Q4 | schedule | `auto-shutdown-monitor` | 1 | 8 | 0 | 52710363872 | STABLE | 52710363872 | - |
 | GREEN_VERIFIED | Q4 | schedule | `automated-reporting` | 0 | 30 | 0 | 50013012185 | STABLE | 52268440508 | - |
 | GREEN_VERIFIED | Q4 | schedule | `backfill-features` | 7 | 16 | 0 | 49067950155 | STABLE | 52225846067 | - |
 | GREEN_VERIFIED | Q4 | schedule | `backtest-and-deploy` | 7 | 235 | 0 | 49162705747 | STABLE | 52244082362 | - |

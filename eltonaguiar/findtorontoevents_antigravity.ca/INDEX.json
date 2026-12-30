@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 66,
-  "GREEN_VERIFIED": 357,
+  "GREEN_VERIFIED": 358,
   "PROVISIONAL_GREEN": 7,
-  "RED": 8,
+  "RED": 7,
   "SILENT_FAILURE": 25,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 97,
-  "STABLE": 330,
+  "ACTIVE_WORK": 96,
+  "STABLE": 331,
   "ONE_OFF_ARCHIVE": 35,
   "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
@@ -1883,7 +1883,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "GREEN_VERIFIED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -1898,16 +1898,16 @@
     "runs": 8,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2026-12-30",
    "last_completed_run": {
-    "at": "2026-12-27T08:54:16Z",
+    "at": "2026-12-30T08:20:18Z",
     "branch": "main",
-    "conclusion": "failure",
-    "id": 52080112806
+    "conclusion": "success",
+    "id": 52710363872
    },
-   "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 52080112806,
-   "feature_disabled_note": "RED held - re-evidencing 2026-12-27. Run 52080112806 (schedule, attempt 3, run_number 247, completed 2026-12-27T08:54:16Z, conclusion failure, head b42ce6bdf) still fails on 'HARD_STOP sources detected'. Live rows: alpha_engine n=100 WR=22% Sharpe=-3.28 dd=16.3% path_sigma=1.73 [HARD_STOP] '-50% loss of notional on 2026-12-21'; QuanEngine n=63 path_sigma=3.42 [HARD_STOP] 'drawdown=3.4 path-sigma>3.0'; bond_scanner n=100 WR=0% Sharpe=-8.99 dd=27.0% path_sigma=3.09 [HARD_STOP]. The drawdown fix from #2594 holds but path_sigma>3.0 and negative-Sharpe sources remain, plus many DEMOTE_TO_PAPER rows at rolling_sharpe<0.5. Next run must show no HARD_STOP sources.",
+   "final_state": "STABLE",
+   "last_verified_run_id": 52710363872,
+   "feature_disabled_note": "",
    "cost": {
     "minutes": 8.0,
     "runs": 8,
@@ -1915,7 +1915,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED held - re-evidencing 2026-12-27. Run 52080112806 (schedule, attempt 3, run_number 247, completed 2026-12-27T08:54:16Z, conclusion failure, head b42ce6bdf) still fails on 'HARD_STOP sources detected'. Live rows: alpha_engine n=100 WR=22% Sharpe=-3.28 dd=16.3% path_sigma=1.73 [HARD_STOP] '-50% loss of notional on 2026-12-21'; QuanEngine n=63 path_sigma=3.42 [HARD_STOP] 'drawdown=3.4 path-sigma>3.0'; bond_scanner n=100 WR=0% Sharpe=-8.99 dd=27.0% path_sigma=3.09 [HARD_STOP]. The drawdown fix from #2594 holds but path_sigma>3.0 and negative-Sharpe sources remain, plus many DEMOTE_TO_PAPER rows at rolling_sharpe<0.5. Next run must show no HARD_STOP sources."
+   "verdict_note": "GREEN_VERIFIED - promotion 2026-12-30. The acceptance test set by the 2026-12-30 badge-batch review ('the next scheduled run must complete without HARD_STOP') is met by run 52710363872 (schedule, attempt 1, run_number 251, created 2026-12-30T08:17:56Z, completed 2026-12-30T08:20:18Z, conclusion success, head 63f4ff93): 0 executed '##[error]' lines in the whole log, every job step success, and the HARD_STOP grep gate on /tmp/monitor_report.txt did not fire. The monitor printed its per-source rows ([OK] rows such as luxalgo_filters n=100 WR=25% Sharpe=10.06 [OK]) through to 'by strategy: bond_yield_momentum n=79 ...', so the report was non-empty and the gate was meaningful. Prior RED (run 52080112806, 12-27) failed on HARD_STOP sources; the 12-29 dispatch run classified the two remaining rows BLOCKED non-gating. Next run must stay free of HARD_STOP; a renewed HARD_STOP reopens RED."
   },
   {
    "slug": "automated-reporting",
