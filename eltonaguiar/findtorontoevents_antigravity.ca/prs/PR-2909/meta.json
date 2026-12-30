@@ -1,0 +1,61 @@
+{
+  "pr": 2909,
+  "repo": "eltonaguiar/findtorontoevents_antigravity.ca",
+  "title": "fix(qa): a real >100% winner is reported, not critical",
+  "head_sha": "c060f6e2d8b710f4f47a9f5a6f6045803ec3e398",
+  "base_ref": "main",
+  "head_ref": "fix/qa-pnl-bound-warn-20261230",
+  "author": "eltonaguiar",
+  "changed_files": 2,
+  "additions": 24,
+  "deletions": 4,
+  "mergeable": "MERGEABLE",
+  "merge_state_status": "CLEAN",
+  "checks": {
+    "total": 15,
+    "success": 14,
+    "skipped": 1
+  },
+  "verdict": "merge",
+  "reviewer": "hermes-deepseek-flash",
+  "reviewed_at": "2026-12-30T13:04-05:00",
+  "merged_by_this_seat": false,
+  "merge_blocked_reason": "PR opened outside this seat (rule 6); owner's merge call",
+  "evidence": {
+    "panw_row_main_snapshot": {
+      "generated_at": "2026-12-30T17:43:48Z",
+      "symbol": "PANW",
+      "asset_class": "EQUITY",
+      "entry_price": 263.22,
+      "current_price": 529.24,
+      "pnl_pct": 101.06,
+      "price_source": "yfinance",
+      "split_factor": 1.0,
+      "split_adjusted": false
+    },
+    "cited_run": {
+      "id": 52798916115,
+      "conclusion": "failure",
+      "event": "schedule",
+      "head_sha": "d07b62ee95"
+    },
+    "cited_run_flags_committed_artifact": [
+      {
+        "symbol": "PANW",
+        "asset_class": "EQUITY",
+        "verdict": "PNL_OUT_OF_BOUNDS",
+        "detail": "|pnl|=101.1% > 100%"
+      },
+      {
+        "symbol": "PLTR",
+        "asset_class": "EQUITY",
+        "verdict": "MISMATCH",
+        "detail": "published 2.56% vs external 1.79% (diff 0.77pp > tol 0.5pp), src=finnhub, snapshot 11 min old"
+      }
+    ],
+    "flags_source": "audit_dashboard/data/qa_market_validation.json on main, generated_at 2026-12-30T18:02:33Z",
+    "mechanism": "tools/qa_ledger.py:324-327 critical set excludes PNL_ABOVE_100_WARN; line 352 returns 1 only if critical",
+    "correction_to_premise": "the cited run had 2 critical flags, not 1 - PLTR MISMATCH remains critical after this PR, so the gate stays red",
+    "not_verified": "the PR's full test file run locally (GitHub shards reported success on the PR head)"
+  }
+}
