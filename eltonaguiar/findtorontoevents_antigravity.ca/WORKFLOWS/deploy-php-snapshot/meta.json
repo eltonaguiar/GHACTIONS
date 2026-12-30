@@ -1,54 +1,54 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "deploy-php-snapshot",
- "file": "deploy-php-snapshot.yml",
- "path": ".github/workflows/deploy-php-snapshot.yml",
- "kind": "active",
- "workflow_state": "active",
  "category": "dispatch",
- "event_type": "workflow_dispatch",
- "triggers": [
-  "workflow_dispatch"
- ],
- "crons": 0,
- "priority_quadrant": "Q?",
- "shard": 0,
  "claimed_by": null,
- "reviewed_at": "2026-12-10T01:25Z",
- "runtime_verified": true,
- "last_completed_run": {
-  "at": "2026-12-09T22:03:40Z",
-  "run_id": "48416044579",
-  "conclusion": "success",
-  "note_2026_12_10": "corrected from None (failure) - that field lagged the run this row's own note cites as its proof"
- },
+ "crons": 0,
+ "event_type": "workflow_dispatch",
  "evidence": {
   "workflow_yml": {
-   "sha256": "0f2f5de9e93bc3ed62a6d3333d8079d70f9ed07bf07775a6efdfbf3c2f14d3b2",
    "bytes": 5005,
-   "git_blob_sha": "b8ef29961b45c49723aee79de051495bf5ad07d2",
    "captured_at": "2026-12-22T12:26:30Z",
+   "git_blob_sha": "b8ef29961b45c49723aee79de051495bf5ad07d2",
+   "sha256": "0f2f5de9e93bc3ed62a6d3333d8079d70f9ed07bf07775a6efdfbf3c2f14d3b2",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "RED was run 48330703533 (2026-12-09T14:59); the workflow has since run successfully at 48416044579 (2026-12-09T22:03). Recovery is NOT reviewed - no log of 48416044579 was read - so this is PROVISIONAL_GREEN, not a fix claim. | 2026-12-10 promoted from PROVISIONAL_GREEN on run 48416044579: completed success 22:03:40Z. The snapshot step names the files it deployed: deployed_snapshot/findstocks2_global/api/picks2.php, .../resolve_picks2.php and deployed_snapshot/live-monitor/api/daily_picks.php. Cited: 'deployed_snapshot/live-monitor/api/daily_picks.php'",
- "output_chain": {
-  "writes": "deployed_snapshot/**/*.php -> FTP to the host",
-  "on_main": true,
-  "bytes": 0,
-  "non_writer_readers": 0,
-  "state": "none",
-  "detail": "The deploy step is refused before anything is published: run 48330703533 fails at 'Refuse credentials and lint every file' with 'refusing to deploy deployed_snapshot/findstocks2_global/api/db_config2.sample.php - configuration stays on the host'. One minute earlier the same manual trigger succeeded, so the payload decides. No repo artifact and no reader - the output is the remote file tree."
+ "file": "deploy-php-snapshot.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-09T22:03:40Z",
+  "conclusion": "success",
+  "note_2026_12_10": "corrected from None (failure) - that field lagged the run this row's own note cites as its proof",
+  "run_id": "48416044579"
  },
- "reviewed_by": "hermes-deepseek-flash",
- "last_verified_run_id": "48416044579",
+ "last_verified_run_id": 48416044579,
+ "output_chain": {
+  "bytes": 0,
+  "detail": "The deploy step is refused before anything is published: run 48330703533 fails at 'Refuse credentials and lint every file' with 'refusing to deploy deployed_snapshot/findstocks2_global/api/db_config2.sample.php - configuration stays on the host'. One minute earlier the same manual trigger succeeded, so the payload decides. No repo artifact and no reader - the output is the remote file tree.",
+  "non_writer_readers": 0,
+  "on_main": true,
+  "state": "none",
+  "writes": "deployed_snapshot/**/*.php -> FTP to the host"
+ },
  "output_chain_auto": {
   "derived_state": "none",
-  "writes": [],
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
   "note": "no concrete data path in any 'git add'",
   "runs_per_day": 0,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "writes": []
+ },
+ "path": ".github/workflows/deploy-php-snapshot.yml",
+ "priority_quadrant": "Q?",
+ "reviewed_at": "2026-12-30T03:30:00Z",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 0,
+ "slug": "deploy-php-snapshot",
+ "triggers": [
+  "workflow_dispatch"
+ ],
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "RED was run 48330703533 (2026-12-09T14:59); the workflow has since run successfully at 48416044579 (2026-12-09T22:03). Recovery is NOT reviewed - no log of 48416044579 was read - so this is PROVISIONAL_GREEN, not a fix claim. | 2026-12-10 promoted from PROVISIONAL_GREEN on run 48416044579: completed success 22:03:40Z. The snapshot step names the files it deployed: deployed_snapshot/findstocks2_global/api/picks2.php, .../resolve_picks2.php and deployed_snapshot/live-monitor/api/daily_picks.php. Cited: 'deployed_snapshot/live-monitor/api/daily_picks.php'\n\nbatch 137 (2026-12-30): run 48416044579 log-reviewed -> GREEN_VERIFIED (caveat: Manual dispatch; the newest run is 2026-12-09, so the evidence is 3 weeks old and covers a snapshot, not a live deploy)",
+ "workflow_state": "active"
 }

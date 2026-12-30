@@ -161,7 +161,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `decile-separation-test` | 7 | 8 | 0 | 48732668099 | STABLE | 52243850841 | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-battleground-ftp` | 2 | 265 | 0 | 49190668580 | STABLE | 49190668580 | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-findcryptopairs-ftp` | 0 | 433 | 0 | 48783849536 | STABLE | 52283354807 | - |
-| GREEN_VERIFIED | Q? | schedule | `deploy-health-watchdog` | 0 | - | - | 49244121916 | STABLE | 52049583781 | - |
+| GREEN_VERIFIED | Q? | schedule | `deploy-health-watchdog` | 0 | - | - | 49244121916 | STABLE | 52669670820 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dna-mutation-cycle` | 1 | 8 | 0 | 48720005393 | STABLE | 52230439156 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dxy-state-update` | 5 | 13 | 0 | 50309758384 | STABLE | 50309758384 | - |
 | GREEN_VERIFIED | Q4 | schedule | `dynamic-universe` | 0 | 113 | 0 | 50727114420 | STABLE | 50727114420 | - |
@@ -196,7 +196,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `gate-config-emit` | 7 | 12 | 0 | 48718763057 | STABLE | 52229268389 | - |
 | GREEN_VERIFIED | Q? | schedule | `genome-evolution` | 4 | 19 | 0 | 47619831989 | STABLE | 52071121140 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `gha-failure-digest` | 5 | 124 | 0 | 48871289281 | STABLE | 48871289281 | - |
-| GREEN_VERIFIED | Q? | schedule | `gha-log-archive` | 0 | - | - | 51050121734 | STABLE | 52046729049 | - |
+| GREEN_VERIFIED | Q? | schedule | `gha-log-archive` | 0 | - | - | 51050121734 | STABLE | 52670651502 | - |
 | GREEN_VERIFIED | Q4 | schedule | `gha-queue-audit` | 3 | 647 | 0 | 48782774864 | STABLE | 48782774864 | - |
 | GREEN_VERIFIED | Q4 | schedule | `gha-stale-workflows-audit` | 5 | 28 | 0 | 48719929201 | STABLE | 48719929201 | - |
 | GREEN_VERIFIED | Q4 | schedule | `gha-workflow-audit` | 3 | 59 | 0 | 48729321583 | STABLE | 48729321583 | - |
@@ -355,7 +355,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `what-worked-insights` | 1 | 53 | 0 | 48786839438 | STABLE | 52198630258 | - |
 | GREEN_VERIFIED | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48773817337 | STABLE | 52126304686 | - |
 | GREEN_VERIFIED | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48643622286 | STABLE | 48643622286 | - |
-| GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 52056747571 | STABLE | 52056747571 | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 52056747571 | STABLE | 52663181719 | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q4 | schedule | `alpha-engine-daily-picks` | 7 | 22 | 0 | 48174734009 | ACTIVE_WORK | 52397432316 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `index-creator-content` | 5 | 49 | 0 | 48709110845 | ACTIVE_WORK | 52445215770 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `macd-rsi-m048-shadow-daily` | 1 | 16 | 0 | 48186290771 | ACTIVE_WORK | - | - |
@@ -392,7 +392,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | push | `dispatch-registry-changed` | 5 | 3 | 0 | 48157061140 | STABLE | 48157061140 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `f821-gate` | 1 | 173 | 0 | 50987804040 | STABLE | 50987804040 | - |
 | GREEN_VERIFIED | Q? | push | `fix-battleground` | 6 | 9 | 0 | 48164839223 | STABLE | 48164839223 | - |
-| GREEN_VERIFIED | Q4 | push | `fix-survival` | 0 | - | - | 48456095943 | STABLE | 48456095943 | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q4 | push | `fix-survival` | 0 | - | - | 48456095943 | STABLE | 52660615786 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q? | push | `guard-ops-workflows` | 6 | 6 | 0 | 46935675646 | STABLE | 46935675646 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `hypothesis-registry-guard` | 4 | 44 | 0 | 48168663759 | STABLE | 48168663759 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `masking-policy-lint` | 4 | 349 | 0 | 48276454298 | STABLE | 48276454298 | - |
@@ -409,7 +409,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | pull_request | `ueps_smoke_tests` | 1 | 36 | 0 | 45783534142 | STABLE | 45783534142 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `validation-gates` | 4 | 371 | 0 | 48321305102 | STABLE | 48321305102 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `walkforward-gate` | 5 | 173 | 0 | 45750630635 | STABLE | 45750630635 | - |
-| GREEN_VERIFIED | Q? | pull_request | `workflow-pythonpath-guard` | 3 | - | - | 48324911029 | STABLE | 52147104049 | - |
+| GREEN_VERIFIED | Q? | pull_request | `workflow-pythonpath-guard` | 3 | - | - | 48324911029 | STABLE | 52660615575 | - |
 
 ## dispatch (50)
 
@@ -444,7 +444,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fast-stocks-competition` | 2 | - | - | 45875933546 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fetch-movies` | 0 | - | - | 45777474930 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fix-ghost-cards` | 2 | - | - | 45783171827 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | push | `literal-secret-ratchet` | 0 | - | - | 48939955933 | STABLE | 48939955933 | - |
+| GREEN_VERIFIED | Q? | push | `literal-secret-ratchet` | 0 | - | - | 48939955933 | STABLE | 52660615795 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `mysql_dedup_fix` | 4 | - | - | 45783239438 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ops-db-egress-probe` | 0 | - | - | 50881698120 | STABLE | 50881698120 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-docroot-probe` | 4 | - | - | 45793728964 | ONE_OFF_ARCHIVE | 45793728964 | - |
