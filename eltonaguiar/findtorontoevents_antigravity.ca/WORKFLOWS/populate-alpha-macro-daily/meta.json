@@ -1,81 +1,82 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "populate-alpha-macro-daily",
- "file": "populate-alpha-macro-daily.yml",
- "path": ".github/workflows/populate-alpha-macro-daily.yml",
  "category": "scheduled",
- "shard": 6,
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 1.5,
+  "failure_pct": 0.0,
+  "minutes": 12.0,
+  "runs": 8,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/populate-alpha-macro-daily/logs/",
+   "run_id": 48162490043
+  },
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/populate-alpha-macro-daily/jobs_48162490043.json",
+   "run_id": 48162490043
+  },
+  "workflow_yml": {
+   "bytes": 1136,
+   "captured_at": "2026-12-22T12:26:31Z",
+   "git_blob_sha": "2bc3e907a813ab382e0f05c6fb8a6174edcc5ebd",
+   "sha256": "3648f36d839e4ff68c4db16224ab6419978728119c6bc06b5c986dda56a4b16f",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "file": "populate-alpha-macro-daily.yml",
  "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-30T21:10:56Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 52840723147
+ },
+ "metrics_measured": {
+  "avg_minutes": 1.23,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 4,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "writes": []
+ },
+ "path": ".github/workflows/populate-alpha-macro-daily.yml",
+ "priority": {
+  "avg_minutes": 1.5,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+  "runs": 8,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 6,
+ "slug": "populate-alpha-macro-daily",
  "triggers": [
   "schedule",
   "workflow_dispatch"
  ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 48406757447,
-  "conclusion": "success",
-  "at": "2026-12-09T21:15:04Z",
-  "branch": "main"
- },
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "evidence": {
-  "log": {
-   "run_id": 48162490043,
-   "files": 1,
-   "path": "runs/populate-alpha-macro-daily/logs/"
-  },
-  "run_json": {
-   "run_id": 48162490043,
-   "jobs": 1,
-   "path": "runs/populate-alpha-macro-daily/jobs_48162490043.json"
-  },
-  "workflow_yml": {
-   "sha256": "3648f36d839e4ff68c4db16224ab6419978728119c6bc06b5c986dda56a4b16f",
-   "bytes": 1136,
-   "git_blob_sha": "2bc3e907a813ab382e0f05c6fb8a6174edcc5ebd",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-09",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 12.0,
-  "runs": 8,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 1.5,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q4",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 4,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.23,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 8,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.5,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict_note": "GREEN_VERIFIED confirmed 2026-12-31 from run 52840723147 (schedule, main, success, 2026-12-30T21:10:56Z):   SPY: 310 rows (2025-10-06 \u2192 2026-12-29) | Daily yfinance macro pull (450d lookback) fetched VIX/SPY/TNX/FVX/DXY, computed 310 common trading dates and upserted 310 rows into the alpha_macro MySQL table. Run success with a ",
+ "workflow_state": "active"
 }

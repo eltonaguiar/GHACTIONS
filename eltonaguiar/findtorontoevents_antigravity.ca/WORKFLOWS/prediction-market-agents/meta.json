@@ -24,68 +24,32 @@
    "run_id": 48151982972
   },
   "workflow_yml": {
-   "sha256": "c8340474ff5e5975e1d0ad666be71dd52a101845a4efe3ee5e5e0494193b9694",
    "bytes": 3373,
-   "git_blob_sha": "52a12eb175e6c28867f6e6c0ace4f115c95009d9",
    "captured_at": "2026-12-22T12:26:31Z",
+   "git_blob_sha": "52a12eb175e6c28867f6e6c0ace4f115c95009d9",
+   "sha256": "c8340474ff5e5975e1d0ad666be71dd52a101845a4efe3ee5e5e0494193b9694",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "prediction-market-agents.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48782391808,
+  "at": "2026-12-31T16:16:50Z",
+  "branch": "main",
   "conclusion": "success",
-  "at": "2026-12-11T12:29:25Z",
-  "branch": "main"
+  "id": 52997929376
  },
- "path": ".github/workflows/prediction-market-agents.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 5,
- "slug": "prediction-market-agents",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
  "metrics_measured": {
-  "runs": 13,
-  "failures": 0,
-  "failure_rate": 0.0,
   "avg_minutes": 3.55,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 97,
   "failure_rate": 0.0,
-  "avg_minutes": 3.7,
-  "flags": [
-   "P1"
-  ],
-  "findings": [
-   {
-    "flag": "P1",
-    "why": "warning then exit 0 hides a failed step",
-    "evidence": "WORKFLOWS/prediction-market-agents/workflow.yml:62"
-   }
-  ]
+  "failures": 0,
+  "runs": 13,
+  "source": "gha_job_tracker.sqlite3"
  },
  "output_chain_auto": {
   "derived_state": "wired",
-  "writes": [
-   "alpha_engine/data/active_picks.json",
-   "alpha_engine/data/pm_macro_expansion_picks.json",
-   "copy_trader_intel/data/polymarket_picks.json",
-   "copy_trader_intel/data/polymarket_trader_profiles.json"
-  ],
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
   "missing_on_main": [],
   "non_writer_readers": 409,
   "per_path": {
@@ -129,7 +93,44 @@
    }
   },
   "runs_per_day": 12,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "writes": [
+   "alpha_engine/data/active_picks.json",
+   "alpha_engine/data/pm_macro_expansion_picks.json",
+   "copy_trader_intel/data/polymarket_picks.json",
+   "copy_trader_intel/data/polymarket_trader_profiles.json"
+  ]
+ },
+ "path": ".github/workflows/prediction-market-agents.yml",
+ "priority": {
+  "avg_minutes": 3.7,
+  "failure_rate": 0.0,
+  "findings": [
+   {
+    "evidence": "WORKFLOWS/prediction-market-agents/workflow.yml:62",
+    "flag": "P1",
+    "why": "warning then exit 0 hides a failed step"
+   }
+  ],
+  "flags": [
+   "P1"
+  ],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
+  "runs": 97,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 5,
+ "slug": "prediction-market-agents",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "SILENT_FAILURE 2026-12-31 from run 52997929376 (schedule, main, success, 2026-12-31T16:16:50Z): 2026-12-31 16:18:02,443 WARNING HTTP 410 for https://data-api.polymarket.com/positions?user=0x3080337f1c2a3a7a4ead1d7f42 | All 10 wallet-position calls to data-api.polymarket.com/positions returned HTTP 410 (Gone) and each was logged as a warning while the run stayed green - the wallet leg is dead, not",
+ "workflow_state": "active"
 }

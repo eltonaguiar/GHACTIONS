@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 67,
-  "GREEN_VERIFIED": 331,
-  "SILENT_FAILURE": 34,
+  "GREEN_VERIFIED": 327,
+  "SILENT_FAILURE": 37,
   "PROVISIONAL_GREEN": 5,
-  "RED": 26,
+  "RED": 27,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 122,
-  "STABLE": 306,
+  "ACTIVE_WORK": 126,
+  "STABLE": 302,
   "ONE_OFF_ARCHIVE": 35,
   "DISABLED_FEATURE_RESIDUAL": 3
  },
@@ -14744,24 +14744,24 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.5,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 8,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.5,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48406757447,
+    "at": "2026-12-30T21:10:56Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-09T21:15:04Z",
-    "branch": "main"
+    "id": 52840723147
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48406757447,
+   "last_verified_run_id": 52840723147,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 12.0,
@@ -14770,7 +14770,7 @@
     "avg_minutes_per_run": 1.5,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "GREEN_VERIFIED confirmed 2026-12-31 from run 52840723147 (schedule, main, success, 2026-12-30T21:10:56Z):   SPY: 310 rows (2025-10-06 \u2192 2026-12-29) | Daily yfinance macro pull (450d lookback) fetched VIX/SPY/TNX/FVX/DXY, computed 310 common trading dates and upserted 310 rows into the alpha_macro MySQL table. Run success with a "
   },
   {
    "slug": "portfolio-tracker",
@@ -14879,24 +14879,24 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.7,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 18 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 18,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.7,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48793138476,
+    "at": "2026-12-31T14:28:46Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T13:34:13Z",
-    "branch": "main"
+    "id": 52981866020
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48793138476,
+   "last_verified_run_id": 52981866020,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 30.0,
@@ -14905,7 +14905,7 @@
     "avg_minutes_per_run": 1.7,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "GREEN_VERIFIED confirmed 2026-12-31 from run 52981866020 (schedule, main, success, 2026-12-31T14:28:46Z): Pre-spike scan | stage=PRE_SPIKE | 27 tickers | min_score=60 | 27 tickers were fetched with 0 fetch failures; none crossed min_score=60 so 0 picks were saved and committed, and the push succeeded on attempt 1. A quiet feed, not a broken one - "
   },
   {
    "slug": "prediction-market-agents",
@@ -14918,39 +14918,39 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 97,
-    "failure_rate": 0.0,
     "avg_minutes": 3.7,
+    "failure_rate": 0.0,
+    "findings": [
+     {
+      "evidence": "WORKFLOWS/prediction-market-agents/workflow.yml:62",
+      "flag": "P1",
+      "why": "warning then exit 0 hides a failed step"
+     }
+    ],
     "flags": [
      "P1"
     ],
-    "findings": [
-     {
-      "flag": "P1",
-      "why": "warning then exit 0 hides a failed step",
-      "evidence": "WORKFLOWS/prediction-market-agents/workflow.yml:62"
-     }
-    ]
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
+    "runs": 97,
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48782391808,
+    "at": "2026-12-31T16:16:50Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T12:29:25Z",
-    "branch": "main"
+    "id": 52997929376
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48782391808,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "SILENT_FAILURE 2026-12-31 from run 52997929376 (schedule, main, success, 2026-12-31T16:16:50Z): 2026-12-31 16:18:02,443 WARNING HTTP 410 for https://data-api.polymarket.com/positions?user=0x3080337f1c2a3a7a4ead1d7f42 | All 10 wallet-position calls to data-api.polymarket.com/positions returned HTTP 410 (Gone) and each was logged as a warning while the run stayed green - the wallet leg is dead, not",
    "cost": {
     "minutes": 356.0,
     "runs": 97,
@@ -14958,7 +14958,7 @@
     "avg_minutes_per_run": 3.7,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "SILENT_FAILURE 2026-12-31 from run 52997929376 (schedule, main, success, 2026-12-31T16:16:50Z): 2026-12-31 16:18:02,443 WARNING HTTP 410 for https://data-api.polymarket.com/positions?user=0x3080337f1c2a3a7a4ead1d7f42 | All 10 wallet-position calls to data-api.polymarket.com/positions returned HTTP 410 (Gone) and each was logged as a warning while the run stayed green - the wallet leg is dead, not"
   },
   {
    "slug": "prediction-quality-tracker",
@@ -15331,31 +15331,31 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 8,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48732106753,
+    "at": "2026-12-31T06:47:09Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T06:56:15Z",
-    "branch": "main"
+    "id": 52918366086
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48732106753,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "SILENT_FAILURE 2026-12-31 from run 52918366086 (schedule, main, success, 2026-12-31T06:47:09Z): ##[warning]installed claude CLI has no 'code' subcommand (it cannot run 'claude code agent ... --input ...') - deep audi | The npm-installed claude CLI no longer exposes a `code` subcommand, so the deep audit never executes and only a `::warning::` is emitted while the job stays green. The same warning",
    "cost": {
     "minutes": 8.0,
     "runs": 8,
@@ -15363,7 +15363,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "SILENT_FAILURE 2026-12-31 from run 52918366086 (schedule, main, success, 2026-12-31T06:47:09Z): ##[warning]installed claude CLI has no 'code' subcommand (it cannot run 'claude code agent ... --input ...') - deep audi | The npm-installed claude CLI no longer exposes a `code` subcommand, so the deep audit never executes and only a `::warning::` is emitted while the job stays green. The same warning"
   },
   {
    "slug": "quant-auditor-fast-pr",
@@ -15792,21 +15792,21 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.1,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 32,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.1,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48786328871,
+    "at": "2026-12-31T12:46:12Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T12:53:35Z",
-    "branch": "main"
+    "id": 52967160369
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": 52034278478,
@@ -15818,7 +15818,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success | 2026-12-27 batch-106: re-verified from this workflow's own runs endpoint, run 52034278478 (schedule, 2026-12-27T00:52:56Z): 'Total: 60 movies, 58 with trailers' + Wrote top-movies.json (39,376 bytes) + commit 576ca138 (2026-12-27T00:54:00Z)"
+   "verdict_note": "GREEN_VERIFIED confirmed 2026-12-31 from run 52967160369 (schedule, main, success, 2026-12-31T12:46:12Z):   Now Playing: resolved 15/15 trailers | TMDB now-playing/trending/top-rated/popular each returned 15 movies, 30/30 trailers resolved, and a 39,483-byte top-movies.json was written, committed (110/110 lines) and pushed on"
   },
   {
    "slug": "regime-detector",
@@ -15837,24 +15837,24 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 1.1,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 7,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.1,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48399421995,
+    "at": "2026-12-30T20:33:49Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-09T20:36:30Z",
-    "branch": "main"
+    "id": 52834650429
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48399421995,
+   "last_verified_run_id": 52834650429,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 8.0,
@@ -15863,7 +15863,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success\n\n2026-12-10T14:47:08Z SECURITY: this file carried 3 'secrets.X || literal' fallbacks - the admin key was hardcoded in a public repo. PR #2064 replaces every occurrence with ${{ secrets.SM_ADMIN_KEY }}, adds an env block + skip-guard to the curl steps in worldclass-intelligence, and removes the literal default from scripts/config.py. ROTATION STILL REQUIRED: the value is in public history, so removing it stops further exposure but does not undo it."
+   "verdict_note": "GREEN_VERIFIED confirmed 2026-12-31 from run 52834650429 (schedule, main, success, 2026-12-30T20:33:49Z): 2026-12-30 20:35:04 [regime_detector] INFO: HMM regime: bull (confidence=0.96, persistence=0.01) [cfg=full try=1] | HMM fitted on SPY, Hurst computed, VIX/macro overlay read, 12 tickers analyzed, and the regime payload was posted to the live-monitor ingest endpoint which acknowledged ok:true. De"
   },
   {
    "slug": "regime-terminal",
@@ -15921,31 +15921,31 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q?",
    "priority": {
+    "avg_minutes": 1.75,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "sample too small (n=2 < 5) - not evidence of low value",
-    "source": "tracker",
     "runs": 2,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.75,
-    "flags": [],
-    "findings": []
+    "source": "tracker"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 47489801687,
+    "at": "2026-12-26T06:35:45Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-05T06:38:07Z",
-    "branch": "main"
+    "id": 51910054853
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 47489801687,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "SILENT_FAILURE 2026-12-31 from run 51910054853 (schedule, main, success, 2026-12-26T06:35:45Z): [swarm-run] all engines skipped; nothing to run. | Every LLM engine is skipped for missing API keys, P1 fails per asset class (warned, not fatal), and the pipeline re-synthesizes from cached May-2026 phase outputs (research_*_p1_20",
    "cost": {
     "minutes": 2.0,
     "runs": 1,
@@ -15953,7 +15953,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "SILENT_FAILURE 2026-12-31 from run 51910054853 (schedule, main, success, 2026-12-26T06:35:45Z): [swarm-run] all engines skipped; nothing to run. | Every LLM engine is skipped for missing API keys, P1 fails per asset class (warned, not fatal), and the pipeline re-synthesizes from cached May-2026 phase outputs (research_*_p1_20"
   },
   {
    "slug": "resolver-step5-6-backfill",
@@ -16095,31 +16095,31 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": {
+    "avg_minutes": 2.2,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 16 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 16,
-    "failure_rate": 0.0,
-    "avg_minutes": 2.2,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48786077443,
-    "conclusion": "success",
-    "at": "2026-12-11T12:52:53Z",
-    "branch": "main"
+    "at": "2026-12-31T12:43:48Z",
+    "branch": "main",
+    "conclusion": "failure",
+    "id": 52966823977
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48786077443,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "RED (badge was green) 2026-12-31 from run 52966823977 (schedule, main, failure, 2026-12-31T12:43:48Z): ##[warning]miner exited 1 \u2014 see summary | The newest two runs on main (52966823977, 52873481616) both failed; the green badge came from the older 52752522071 success. The miner exits 1 without parseable JSON, so reports/en",
    "cost": {
     "minutes": 36.0,
     "runs": 16,
@@ -16127,7 +16127,7 @@
     "avg_minutes_per_run": 2.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "RED (badge was green) 2026-12-31 from run 52966823977 (schedule, main, failure, 2026-12-31T12:43:48Z): ##[warning]miner exited 1 \u2014 see summary | The newest two runs on main (52966823977, 52873481616) both failed; the green badge came from the older 52752522071 success. The miner exits 1 without parseable JSON, so reports/en"
   },
   {
    "slug": "rsi5070-forward-snapshot",

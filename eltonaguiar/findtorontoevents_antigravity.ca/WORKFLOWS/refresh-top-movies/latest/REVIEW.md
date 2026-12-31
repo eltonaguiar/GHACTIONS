@@ -1,14 +1,23 @@
-# refresh-top-movies — GREEN_VERIFIED
-**Review:** 2026-12-08 22:55:16 (in-parent batch)
-**Verdict:** GREEN_VERIFIED — parallel review: recent runs success.
-**Next run must show:** success.
+# Badge batch 4 - refresh-top-movies - 2026-12-31
 
-## 2026-12-27 batch-106 re-verification
+- **Verdict:** GREEN_VERIFIED
+- **Run:** 52967160369 (newest on main; conclusion success, created 2026-12-31T12:46:12Z)
+- **Reviewed:** 2026-12-31 by hermes-deepseek-flash
+- **Method:** run id from `gh run list --workflow refresh-top-movies.yml --branch main`; log read with `gh run view 52967160369 --log`; quoted lines asserted verbatim as substrings of that log.
 
-Verdict stays `GREEN_VERIFIED`; this is now backed by run id + runtime log, not the badge. Run **52034278478** resolved from this workflow's own runs endpoint: event `schedule`, head branch `main`, head sha `9f837d6a5c743f94643c3b93de5f3a9a0d72a2c5`, created 2026-12-27T00:52:56Z, conclusion `success` (job `refresh` 160887848550, success).
+## Cited runtime evidence (verbatim)
 
-- `2026-12-27T00:54:00.6535476Z   Total:        60 movies, 58 with trailers`
-- `2026-12-27T00:54:00.6536380Z Wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/TORONTOEVENTS_ANTIGRAVITY/shared/top-movies.json (39,376 bytes)`
-- `2026-12-27T00:54:00.9717746Z [main 576ca138] Auto-refresh top movies data (2026-12-27 00:54 UTC) [skip ci]`
+```log
+  Now Playing: resolved 15/15 trailers
+  [WARN] Failed to fetch https://www.the-numbers.com/weekend-box-office-chart: <urlopen error timed out>
+Wrote /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/TORONTOEVENTS_ANTIGRAVITY/shared/top-movies.json (39,483 bytes)
+##[warning]deploy-movieshows-all.yml is 'disabled_manually', not active - top-movies data was committed, but no MovieShows deploy was triggered. Re-enable that workflow in Actions if the deploy should run.
+```
 
-Note: the only warning in the run is downstream saturation, not a failure of this workflow: `deploy-movieshows-all.yml is 'disabled_manually', not active - top-movies data was committed, but no MovieShows deploy was triggered`.
+## Mechanism
+
+TMDB now-playing/trending/top-rated/popular each returned 15 movies, 30/30 trailers resolved, and a 39,483-byte top-movies.json was written, committed (110/110 lines) and pushed on attempt 1. Two degraded legs, both warned rather than masked: The Numbers box-office scrape timed out so the Box Office section is 0 movies, and the downstream MovieShows deploy is skipped because deploy-movieshows-all.yml is disabled_manually (owner action).
+
+## Next run must show
+
+Box Office > 0 (or that leg removed) once the-numbers.com is reachable; if the MovieShows deploy is wanted, re-enable deploy-movieshows-all.yml and expect the dispatch line instead of the disabled warning.

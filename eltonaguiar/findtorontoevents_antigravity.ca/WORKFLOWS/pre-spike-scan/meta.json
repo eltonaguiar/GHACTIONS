@@ -24,58 +24,32 @@
    "run_id": 48082022565
   },
   "workflow_yml": {
-   "sha256": "ff1e25e87be05842410998386c046239fd8b3306a90eb26d7743dc9a9ee50f50",
    "bytes": 1637,
-   "git_blob_sha": "07c66f14cada0348107cb1e07e1a307d101f619a",
    "captured_at": "2026-12-22T12:26:31Z",
+   "git_blob_sha": "07c66f14cada0348107cb1e07e1a307d101f619a",
+   "sha256": "ff1e25e87be05842410998386c046239fd8b3306a90eb26d7743dc9a9ee50f50",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "pre-spike-scan.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48793138476,
+  "at": "2026-12-31T14:28:46Z",
+  "branch": "main",
   "conclusion": "success",
-  "at": "2026-12-11T13:34:13Z",
-  "branch": "main"
+  "id": 52981866020
  },
- "path": ".github/workflows/pre-spike-scan.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 3,
- "slug": "pre-spike-scan",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
  "metrics_measured": {
-  "runs": 5,
-  "failures": 0,
-  "failure_rate": 0.0,
   "avg_minutes": 1.17,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 18 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 18,
   "failure_rate": 0.0,
-  "avg_minutes": 1.7,
-  "flags": [],
-  "findings": []
+  "failures": 0,
+  "runs": 5,
+  "source": "gha_job_tracker.sqlite3"
  },
  "output_chain_auto": {
   "derived_state": "wired",
-  "writes": [
-   "STOCKS/competition/forward_picks.json",
-   "STOCKS/scanners/data/pre_spike_picks.json"
-  ],
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
   "missing_on_main": [],
   "non_writer_readers": 14,
   "per_path": {
@@ -98,7 +72,34 @@
    }
   },
   "runs_per_day": 3,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "writes": [
+   "STOCKS/competition/forward_picks.json",
+   "STOCKS/scanners/data/pre_spike_picks.json"
+  ]
+ },
+ "path": ".github/workflows/pre-spike-scan.yml",
+ "priority": {
+  "avg_minutes": 1.7,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 18 < 192 (p75 of source)",
+  "runs": 18,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 3,
+ "slug": "pre-spike-scan",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "GREEN_VERIFIED confirmed 2026-12-31 from run 52981866020 (schedule, main, success, 2026-12-31T14:28:46Z): Pre-spike scan | stage=PRE_SPIKE | 27 tickers | min_score=60 | 27 tickers were fetched with 0 fetch failures; none crossed min_score=60 so 0 picks were saved and committed, and the push succeeded on attempt 1. A quiet feed, not a broken one - ",
+ "workflow_state": "active"
 }

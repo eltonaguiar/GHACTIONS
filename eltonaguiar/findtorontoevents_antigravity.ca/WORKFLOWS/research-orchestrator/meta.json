@@ -1,81 +1,82 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "research-orchestrator",
- "file": "research-orchestrator.yml",
- "path": ".github/workflows/research-orchestrator.yml",
  "category": "scheduled",
- "shard": 6,
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 2.0,
+  "failure_pct": 0.0,
+  "minutes": 2.0,
+  "runs": 1,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/research-orchestrator/logs/",
+   "run_id": 47489801687
+  },
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/research-orchestrator/jobs_47489801687.json",
+   "run_id": 47489801687
+  },
+  "workflow_yml": {
+   "bytes": 6248,
+   "captured_at": "2026-12-22T12:26:31Z",
+   "git_blob_sha": "c418e060e41a0b8c341f2f950d968036ae695a48",
+   "sha256": "07c0781be0dc41743a9df726515078156e07bd1207196b87e10e8b1e918a55e7",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "file": "research-orchestrator.yml",
  "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-26T06:35:45Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 51910054853
+ },
+ "metrics_measured": {
+  "avg_minutes": 1.75,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 2,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "writes": []
+ },
+ "path": ".github/workflows/research-orchestrator.yml",
+ "priority": {
+  "avg_minutes": 1.75,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q?",
+  "reason": "sample too small (n=2 < 5) - not evidence of low value",
+  "runs": 2,
+  "source": "tracker"
+ },
+ "priority_quadrant": "Q?",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 6,
+ "slug": "research-orchestrator",
  "triggers": [
   "schedule",
   "workflow_dispatch"
  ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 47489801687,
-  "conclusion": "success",
-  "at": "2026-12-05T06:38:07Z",
-  "branch": "main"
- },
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "evidence": {
-  "log": {
-   "run_id": 47489801687,
-   "files": 1,
-   "path": "runs/research-orchestrator/logs/"
-  },
-  "run_json": {
-   "run_id": 47489801687,
-   "jobs": 1,
-   "path": "runs/research-orchestrator/jobs_47489801687.json"
-  },
-  "workflow_yml": {
-   "sha256": "07c0781be0dc41743a9df726515078156e07bd1207196b87e10e8b1e918a55e7",
-   "bytes": 6248,
-   "git_blob_sha": "c418e060e41a0b8c341f2f950d968036ae695a48",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-09",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 2.0,
-  "runs": 1,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 2.0,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q?",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 2,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.75,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q?",
-  "reason": "sample too small (n=2 < 5) - not evidence of low value",
-  "source": "tracker",
-  "runs": 2,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.75,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "SILENT_FAILURE 2026-12-31 from run 51910054853 (schedule, main, success, 2026-12-26T06:35:45Z): [swarm-run] all engines skipped; nothing to run. | Every LLM engine is skipped for missing API keys, P1 fails per asset class (warned, not fatal), and the pipeline re-synthesizes from cached May-2026 phase outputs (research_*_p1_20",
+ "workflow_state": "active"
 }

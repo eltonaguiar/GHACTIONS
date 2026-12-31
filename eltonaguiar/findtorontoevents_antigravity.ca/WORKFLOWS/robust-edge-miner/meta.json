@@ -24,24 +24,50 @@
    "run_id": 48062822965
   },
   "workflow_yml": {
-   "sha256": "d8133c47be8e1c5d8d7496fe93a66183b5173dfd0db24c945e4930a04e7fa027",
    "bytes": 5132,
-   "git_blob_sha": "29ba92d9a8b9f4b6e8b47beedf3618df08edbde0",
    "captured_at": "2026-12-22T12:26:31Z",
+   "git_blob_sha": "29ba92d9a8b9f4b6e8b47beedf3618df08edbde0",
+   "sha256": "d8133c47be8e1c5d8d7496fe93a66183b5173dfd0db24c945e4930a04e7fa027",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "robust-edge-miner.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48786077443,
-  "conclusion": "success",
-  "at": "2026-12-11T12:52:53Z",
-  "branch": "main"
+  "at": "2026-12-31T12:43:48Z",
+  "branch": "main",
+  "conclusion": "failure",
+  "id": 52966823977
+ },
+ "metrics_measured": {
+  "avg_minutes": 2.78,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 4,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 2,
+  "writes": []
  },
  "path": ".github/workflows/robust-edge-miner.yml",
+ "priority": {
+  "avg_minutes": 2.2,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 16 < 192 (p75 of source)",
+  "runs": 16,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 1,
@@ -50,32 +76,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 4,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.78,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 16 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 16,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.2,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 2,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict": "RED",
+ "verdict_note": "RED (badge was green) 2026-12-31 from run 52966823977 (schedule, main, failure, 2026-12-31T12:43:48Z): ##[warning]miner exited 1 \u2014 see summary | The newest two runs on main (52966823977, 52873481616) both failed; the green badge came from the older 52752522071 success. The miner exits 1 without parseable JSON, so reports/en",
+ "workflow_state": "active"
 }

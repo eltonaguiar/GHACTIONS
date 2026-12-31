@@ -1,81 +1,82 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "quant-auditor-deep-nightly",
- "file": "quant-auditor-deep-nightly.yml",
- "path": ".github/workflows/quant-auditor-deep-nightly.yml",
  "category": "scheduled",
- "shard": 4,
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 1.0,
+  "failure_pct": 0.0,
+  "minutes": 8.0,
+  "runs": 8,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/quant-auditor-deep-nightly/logs/",
+   "run_id": 48005017122
+  },
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/quant-auditor-deep-nightly/jobs_48005017122.json",
+   "run_id": 48005017122
+  },
+  "workflow_yml": {
+   "bytes": 9775,
+   "captured_at": "2026-12-22T12:26:31Z",
+   "git_blob_sha": "20628da1326b6e5df7d555013a7dfaeafe83ac90",
+   "sha256": "85afd2660036bfdef93b23794ab9eb89371a5efc4b5fca79a517bc2aa24f60cb",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "file": "quant-auditor-deep-nightly.yml",
  "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-31T06:47:09Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 52918366086
+ },
+ "metrics_measured": {
+  "avg_minutes": 2.3,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 3,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "writes": []
+ },
+ "path": ".github/workflows/quant-auditor-deep-nightly.yml",
+ "priority": {
+  "avg_minutes": 1.0,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+  "runs": 8,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 4,
+ "slug": "quant-auditor-deep-nightly",
  "triggers": [
   "schedule",
   "workflow_dispatch"
  ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 48732106753,
-  "conclusion": "success",
-  "at": "2026-12-11T06:56:15Z",
-  "branch": "main"
- },
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "evidence": {
-  "log": {
-   "run_id": 48005017122,
-   "files": 1,
-   "path": "runs/quant-auditor-deep-nightly/logs/"
-  },
-  "run_json": {
-   "run_id": 48005017122,
-   "jobs": 1,
-   "path": "runs/quant-auditor-deep-nightly/jobs_48005017122.json"
-  },
-  "workflow_yml": {
-   "sha256": "85afd2660036bfdef93b23794ab9eb89371a5efc4b5fca79a517bc2aa24f60cb",
-   "bytes": 9775,
-   "git_blob_sha": "20628da1326b6e5df7d555013a7dfaeafe83ac90",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-09",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 8.0,
-  "runs": 8,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 1.0,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q4",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.3,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 8,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "SILENT_FAILURE 2026-12-31 from run 52918366086 (schedule, main, success, 2026-12-31T06:47:09Z): ##[warning]installed claude CLI has no 'code' subcommand (it cannot run 'claude code agent ... --input ...') - deep audi | The npm-installed claude CLI no longer exposes a `code` subcommand, so the deep audit never executes and only a `::warning::` is emitted while the job stays green. The same warning",
+ "workflow_state": "active"
 }
