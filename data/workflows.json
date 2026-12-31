@@ -33,10 +33,10 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 346,
-  "BY_DESIGN": 66,
+  "GREEN_VERIFIED": 344,
+  "BY_DESIGN": 67,
   "SILENT_FAILURE": 26,
-  "RED": 18,
+  "RED": 19,
   "PROVISIONAL_GREEN": 7,
   "COST_DEFECT": 2,
   "SKIPPED": 1
@@ -9065,7 +9065,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-28T07:56Z",
+   "reviewed_at": "2026-12-31",
    "shard": 1,
    "slug": "hub-sync",
    "triggers": [
@@ -9073,7 +9073,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52246325949: hub exported 0 combos, pushed successfully",
+   "verdict_note": "GREEN_VERIFIED - badge batch 147 (2026-12-31). Run 52937613656 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Runtime lines: Exported 0 winning combos to hub | [main e19f8e3e] Sync hub data 09:13 [skip ci] | 1 file changed, 1 insertion(+), 1 deletion(-) | Pushed successfully on attempt 1",
    "workflow_state": "active"
   },
   {
@@ -9785,7 +9785,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28T06:13Z",
+   "reviewed_at": "2026-12-31",
    "shard": 7,
    "slug": "live_trading",
    "triggers": [
@@ -9793,7 +9793,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52222121151: Results saved to trading_results.json; TRADING BOT COMPLETE; 88094def4..4ca0af695 HEAD -> main; Pushed successfully on attempt 1",
+   "verdict_note": "GREEN_VERIFIED - badge batch 147 (2026-12-31). Run 52928972817 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Runtime lines: Update trading results - 2026-12-31_08:12 [skip ci] | 1 file changed, 1 insertion(+), 2 deletions(-) | Pushed successfully on attempt 1",
    "workflow_state": "active"
   },
   {
@@ -10268,15 +10268,15 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "shard": 7,
    "slug": "meme-scanner-v2",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Scan activity is now measured from the right table. Run 48504254164 failed with 'the scan is writing nothing the stats endpoint can see' because _mc_action_stats derived total_scans/last_scan from mc_winners (the signals table), so a scan that analysed pairs but produced no signal left both frozen. mc_scan_log records every analysed pair. Fixed in #1942 and verified LIVE after deploy: scan_activity_source=mc_scan_log, total_scans 133 -> 212, last_scan 2026-12-10 08:24:44 (i.e. the very run reported as not advancing had written scan_log rows), last_signal_at 06:52:40. Expect total_scans to keep running higher than the signal count - it now means scans, not scans that found something. | 2026-12-10 (#1951): the deployed stats endpoint reported resolved=153, overall_win_rate 4.6 alongside 'significance {is_significant: false, p_value: 0.9995, z_score: -11.24}'. _mc_binomial_significance() mirrored the p-value for negative z and then required z > 0, so \"worse than chance\" was unreachable and a losing system read as indistinguishable from chance. Now two-sided with an explicit direction. VERIFIED on the LIVE endpoint after deploy run 48509154409 (08:54Z): is_significant true, confidence significantly_below_chance, p_value 0.001, direction below_chance, z -11.24, CI [2.2, 9.1]. Also re-checked: last_scan now advances (2026-12-10 08:34:25) and the API emits last_signal_at/scan_activity_source/total_scans_signals, so the W#315 ledger gap is closed upstream. | 2026-12-10 (#1955): 'Print stats' printed 'Win Rate: 4.6%' with no verdict, which was unavoidable before #1951 because the PHP could not report a below-chance rate. Now it emits '::warning title=meme scanner is significantly BELOW chance::WR 4.6% over n=153 resolved signals, z=-11.24 p=0.001, 95% CI 2.2-9.1' when direction=below_chance, a ::notice when above, and a neutral 'not distinguishable from chance yet' line otherwise. VERIFIED on run 48511023109 (success): the warning appears in the job log with the live numbers. Warning not exit - an anti-predictive strategy is a finding about the strategy, not a defect in the run.",
+   "verdict": "RED",
+   "verdict_note": "RED - badge batch 147 (2026-12-31). Run 52937942398 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Runtime lines: Endpoint did not return ok:true (helper rc=0), trying fallback... |  Error: Database connection failed | ##[error]Process completed with exit code 1.",
    "workflow_state": "active"
   },
   {
@@ -10310,7 +10310,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-28T07:10Z",
+   "reviewed_at": "2026-12-31",
    "shard": 4,
    "slug": "mercury2-retrain",
    "triggers": [
@@ -10318,7 +10318,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52045400788: Pushed successfully on attempt 1",
+   "verdict_note": "GREEN_VERIFIED - badge batch 147 (2026-12-31). Run 52045400788 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Runtime lines:  Mercury 2 retrain 2026-12-27T02:48:24Z [skip ci] | 7 files changed, 17 insertions(+), 22 deletions(-) | Pushed successfully on attempt 1",
    "workflow_state": "active"
   },
   {
@@ -10522,7 +10522,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28T06:13Z",
+   "reviewed_at": "2026-12-31",
    "shard": 6,
    "slug": "missed-opportunity-scan",
    "triggers": [
@@ -10530,7 +10530,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52231781509: caveat - all Binance endpoints failed, CoinGecko fallback; report saved; 262b6149e..d47c1cb9c HEAD -> main; Pushed successfully on attempt 1",
+   "verdict_note": "GREEN_VERIFIED - badge batch 147 (2026-12-31). Run 52931466334 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Runtime lines: Missed top gainers this hour: 15 | Recommendations:               103 | [main 0d447116] Missed opportunity scan 2026-12-31 08:29 UTC [skip ci] | 2 files changed, 563 insertions(+), 599 deletions(-) | Pushed successfully on attempt 1",
    "workflow_state": "active"
   },
   {
@@ -11160,15 +11160,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "shard": 0,
    "slug": "ml-strategy-reviver",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "BY_DESIGN - badge batch 147 (2026-12-31). Run 52929683830 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Runtime lines: [ML REVIVER] DISABLED — fabricated WRs + halted ML layer (ML_AUDIT_2026-07-04). No picks emitted. | No picks generated. | ML Reviver is DISABLED (ML_REVIVER_ENABLED != 1); not merging. | No staged changes; nothing to commit or push.",
    "workflow_state": "active"
   },
   {
@@ -11414,7 +11414,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "shard": 7,
    "slug": "money-ready-snapshot",
    "triggers": [
@@ -11422,7 +11422,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "daily schedule; 2026-12-10T07:01Z run 48492164860 success (the two 12-09 failures were push runs on fix/* branches, not main)",
+   "verdict_note": "GREEN_VERIFIED - badge batch 147 (2026-12-31). Run 52919373148 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Runtime lines: [main 1f363d040] money-ready snapshot 2026-12-31 [skip ci] | 3 files changed, 2392 insertions(+), 519 deletions(-) | Pushed successfully on attempt 1",
    "workflow_state": "active"
   },
   {
@@ -13193,7 +13193,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "shard": 7,
    "slug": "pick-data-quality-gate",
    "triggers": [
@@ -13202,7 +13202,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Verdict is deliberately non-blocking (89.62% missing provenance vs a 30% cap). The crash path is closed: the step now captures rc with '|| rc=$?' and prints the JSON report, erroring only when the log lacks a \"checks\" array - previously bash -e aborted before rc was captured, so a crash died as a bare exit 1 (run 48479747827); the next dispatch 48480257720 succeeded.",
+   "verdict_note": "GREEN_VERIFIED - badge batch 147 (2026-12-31). Run 52759558720 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Runtime lines: PASS — pick-data-quality gate (572 rows) | \"source_coverage_after_backfill_pct\": 100.0, | \"signal_ts_coverage_after_backfill_pct\": 33.4,",
    "workflow_state": "active"
   },
   {

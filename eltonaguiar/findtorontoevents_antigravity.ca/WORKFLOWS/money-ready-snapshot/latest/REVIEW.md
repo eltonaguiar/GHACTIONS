@@ -1,18 +1,26 @@
-# money-ready-snapshot — RED
+# Badge batch 147 - money-ready-snapshot
 
-**Run:** 48159745867 (schedule, 2026-12-08T21:10:00Z)
-**Evidence:** gx10 retained log archive (redacted summary — no raw secrets committed)
-**Verdict:** Failed in 6m40s on main push/rebase contention under a 10m job timeout.
-**Cause:** safe_commit_push.sh ran rebase/merge mode without SAFE_COMMIT_INDEX_ONLY=1 under tight 10m timeout.
-**Fix:** https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/pull/1670 (f21dbb3912d)
-**Re-verify:** Post-merge run completes push cleanly under 15m timeout with SAFE_COMMIT_INDEX_ONLY=1.
+- **Verdict:** GREEN_VERIFIED
+- **Run:** [52919373148](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52919373148) (latest completed run from this workflow's OWN runs endpoint, schedule, branch main, conclusion success, created 2026-12-31T06:55:11Z, head 3e088ff, run_number 235)
+- **Reviewed:** 2026-12-31 04:15 EST by hermes-deepseek-flash
+- **Method:** run id resolved from this workflow's own runs endpoint (`/actions/workflows/<id>/runs`, file `.github/workflows/money-ready-snapshot.yml`); whole-run log archive fetched once (`GET /actions/runs/52919373148/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
-## Log evidence
+## Mechanism
 
+Writes the money-ready snapshot and verdict JSON, then commits them.
+
+## Cited runtime evidence (verbatim)
+
+```log
+[main 1f363d040] money-ready snapshot 2026-12-31 [skip ci]
+3 files changed, 2392 insertions(+), 519 deletions(-)
+Pushed successfully on attempt 1
 ```
-Run 48159745867 job 147808760790: 'Rebase failed or timed out, trying merge strategy... Error: Process completed with exit code 1.'
-```
 
-## Side effects observed
+## Caveat (measured, not assumed)
 
-- [ ] verified post-merge validation run (pending merge of linked fix PR)
+Real snapshot commit (3 files, 2392 insertions) and push on attempt 1.
+
+## What the next run must show
+
+The same terminal evidence (real work line plus a push or a deliberate, explained skip) - not just a green badge.

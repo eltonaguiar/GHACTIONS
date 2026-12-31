@@ -1,29 +1,26 @@
-# pick-data-quality-gate — GREEN_VERIFIED (crash guard fixed 2026-12-10)
+# Badge batch 147 - pick-data-quality-gate
 
-**Review:** 2026-12-10 06:10Z (Mercury-3)
+- **Verdict:** GREEN_VERIFIED
+- **Run:** [52759558720](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52759558720) (latest completed run from this workflow's OWN runs endpoint, schedule, branch main, conclusion success, created 2026-12-30T13:26:34Z, head ee1845f, run_number 232)
+- **Reviewed:** 2026-12-31 04:15 EST by hermes-deepseek-flash
+- **Method:** run id resolved from this workflow's own runs endpoint (`/actions/workflows/<id>/runs`, file `.github/workflows/pick-data-quality-gate.yml`); whole-run log archive fetched once (`GET /actions/runs/52759558720/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
-The earlier MASKED verdict was right about the substance and is now obsolete: the gate's *verdict* is
-deliberately non-blocking (measured 89.62% missing provenance against a 30% cap — enforcing it would
-red every run), and the crash path that could make a crash look like "no problems" has been closed.
+## Mechanism
 
-**Evidence on main (`pick-data-quality-gate.yml` step `Run pick-data-quality gate`):**
+Runs the pick-data-quality gate over the picks ledger and prints PASS plus per-metric values.
 
-```bash
-rc=0
-python tools/pick_data_quality_gate.py > /tmp/pdq.log 2>&1 || rc=$?
-cat /tmp/pdq.log
-echo "rc=$rc" >> "$GITHUB_OUTPUT"
-if ! grep -q '"checks"' /tmp/pdq.log; then
-  echo "::error title=pick-data-quality-gate::the gate produced no verdict (rc=$rc) - it crashed instead of reporting"
-  exit 1
-fi
+## Cited runtime evidence (verbatim)
+
+```log
+PASS — pick-data-quality gate (572 rows)
+"source_coverage_after_backfill_pct": 100.0,
+"signal_ts_coverage_after_backfill_pct": 33.4,
 ```
 
-The `|| rc=$?` matters: under Actions' `bash -e`, a non-zero gate previously aborted the script
-before `rc` was captured, so the step died with a bare `exit code 1` and the diagnostic above was
-unreachable. That is exactly what run 48479747827 (05:28Z) shows — command, then
-`##[error]Process completed with exit code 1` with no verdict message. The next dispatch
-(48480257720, 05:31Z) succeeded.
+## Caveat (measured, not assumed)
 
-**Next run must show:** the JSON report printed either way, and an `::error title=pick-data-quality-gate`
-only when the log carries no `"checks"` array (a crash), never for a `passed: false` verdict.
+The gate passes, but signal_ts_coverage_after_backfill_pct is 33.4% - the timestamp coverage remains the weak metric even though the gate is green.
+
+## What the next run must show
+
+The same terminal evidence (real work line plus a push or a deliberate, explained skip) - not just a green badge.
