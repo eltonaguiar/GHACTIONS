@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=66, COST_DEFECT=2, GREEN_VERIFIED=357, PROVISIONAL_GREEN=7, RED=8, SILENT_FAILURE=25, SKIPPED=1
+Verdicts: BY_DESIGN=66, COST_DEFECT=2, GREEN_VERIFIED=356, PROVISIONAL_GREEN=7, RED=9, SILENT_FAILURE=25, SKIPPED=1
 
-Final states: ACTIVE_WORK=97, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=331 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=98, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=330 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -21,6 +21,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 |---|---|---|---|---|---|---|---|---|---|---|
 | RED | Q? | ? | `audit-dashboard` | 7 | 5,649 | 1,540 | 48782261639 | ACTIVE_WORK | 52255873361 | - |
 | RED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 52138808588 | ACTIVE_WORK | 52138808588 | - |
+| RED | Q3 | schedule | `model-picks-emission` | 5 | 31 | 10 | 48204853860 | ACTIVE_WORK | - | - |
 | RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 52208437533 | ACTIVE_WORK | 52208437533 | - |
 | RED | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 52057693852 | ACTIVE_WORK | 52057693852 | - |
 | RED | Q? | schedule | `overnight-mutations` | 4 | 4 | 0 | 51887016019 | ACTIVE_WORK | - | - |
@@ -83,7 +84,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `coinglass-scanner` | 2 | 674 | 14 | 51047150565 | STABLE | 51047150565 | - |
 | GREEN_VERIFIED | Q3 | schedule | `full-site-js-errors` | 5 | 74 | 12 | 48179939846 | STABLE | 52260392271 | - |
 | GREEN_VERIFIED | Q3 | schedule | `money-ready-snapshot` | 7 | 55 | 11 | 48732876300 | STABLE | 48732876300 | - |
-| GREEN_VERIFIED | Q3 | schedule | `model-picks-emission` | 5 | 31 | 10 | 48204853860 | STABLE | 48204853860 | - |
 | GREEN_VERIFIED | Q2 | schedule | `master-automation-scheduler` | 1 | 275 | 9 | 48791057838 | STABLE | 48791057838 | - |
 | GREEN_VERIFIED | Q2 | schedule | `secret-scan` | 0 | 1,627 | 6 | 50730255107 | STABLE | 50730255107 | - |
 | GREEN_VERIFIED | Q4 | schedule | `gha-skipped-run-gate` | 3 | 64 | 6 | 48783931246 | STABLE | 48783931246 | - |

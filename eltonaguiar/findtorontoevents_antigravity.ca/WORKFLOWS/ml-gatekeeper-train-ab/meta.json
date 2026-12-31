@@ -1,81 +1,82 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "ml-gatekeeper-train-ab",
- "file": "ml-gatekeeper-train-ab.yml",
- "path": ".github/workflows/ml-gatekeeper-train-ab.yml",
- "category": "scheduled",
- "shard": 2,
- "kind": "active",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 48389252793,
-  "conclusion": "success",
-  "at": "2026-12-09T19:46:22Z",
-  "branch": "main"
- },
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "evidence": {
-  "log": {
-   "run_id": 48145297760,
-   "files": 2,
-   "path": "runs/ml-gatekeeper-train-ab/logs/"
+  "schema": "gha-workflow/v1",
+  "slug": "ml-gatekeeper-train-ab",
+  "file": "ml-gatekeeper-train-ab.yml",
+  "path": ".github/workflows/ml-gatekeeper-train-ab.yml",
+  "category": "scheduled",
+  "shard": 2,
+  "kind": "active",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "crons": 1,
+  "runtime_verified": true,
+  "last_completed_run": {
+    "id": 48389252793,
+    "conclusion": "success",
+    "at": "2026-12-09T19:46:22Z",
+    "branch": "main"
   },
-  "run_json": {
-   "run_id": 48145297760,
-   "jobs": 2,
-   "path": "runs/ml-gatekeeper-train-ab/jobs_48145297760.json"
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "GREEN_VERIFIED run 52825901366: both A/B legs trained and pushed; OLD leg push failed once then succeeded on attempt 2.",
+  "evidence": {
+    "log": {
+      "run_id": 48145297760,
+      "files": 2,
+      "path": "runs/ml-gatekeeper-train-ab/logs/"
+    },
+    "run_json": {
+      "run_id": 48145297760,
+      "jobs": 2,
+      "path": "runs/ml-gatekeeper-train-ab/jobs_48145297760.json"
+    },
+    "workflow_yml": {
+      "sha256": "e00bc457c44d69ef34c419655dc1c5918ca68f914b23f2a245799d2c4533b95b",
+      "bytes": 8666,
+      "git_blob_sha": "eab6e31779f182f1e4f3baddfa720018c35e5504",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "e00bc457c44d69ef34c419655dc1c5918ca68f914b23f2a245799d2c4533b95b",
-   "bytes": 8666,
-   "git_blob_sha": "eab6e31779f182f1e4f3baddfa720018c35e5504",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-09",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 45.0,
-  "runs": 8,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 5.6,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q4",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 4,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 4.24,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 8,
-  "failure_rate": 0.0,
-  "avg_minutes": 5.6,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "claimed_by": null,
+  "reviewed_at": "2026-12-31",
+  "cost": {
+    "window": "2026-12 export (windows A+B)",
+    "minutes": 45.0,
+    "runs": 8,
+    "failure_pct": 0.0,
+    "avg_minutes_per_run": 5.6,
+    "wasted_minutes": 0.0,
+    "source": "actions usage export (workflow minutes + failure rate)"
+  },
+  "event_type": "schedule",
+  "priority_quadrant": "Q4",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 4,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 4.24,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 8,
+    "failure_rate": 0.0,
+    "avg_minutes": 5.6,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 1,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "reviewed_by": "hermes-deepseek-flash"
 }
