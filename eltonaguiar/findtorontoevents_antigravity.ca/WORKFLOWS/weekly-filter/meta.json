@@ -1,91 +1,91 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.0,
-  "failure_pct": 0.0,
-  "minutes": 1.0,
-  "runs": 1,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/weekly-filter/logs/",
-   "run_id": 47764312717
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.0,
+    "failure_pct": 0.0,
+    "minutes": 1.0,
+    "runs": 1,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/weekly-filter/jobs_47764312717.json",
-   "run_id": 47764312717
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/weekly-filter/logs/",
+      "run_id": 47764312717
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/weekly-filter/jobs_47764312717.json",
+      "run_id": 47764312717
+    },
+    "workflow_yml": {
+      "sha256": "8196440c41ba1abf67c6f702d2ad7af5106f70f2b41379c264f76d7de5d18287",
+      "bytes": 1719,
+      "git_blob_sha": "e57123bf5cbc85b1c1ea32f0cfc9b6a9ada6ef45",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "8196440c41ba1abf67c6f702d2ad7af5106f70f2b41379c264f76d7de5d18287",
-   "bytes": 1719,
-   "git_blob_sha": "e57123bf5cbc85b1c1ea32f0cfc9b6a9ada6ef45",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "weekly-filter.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-07T06:31:23Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 47764312717
+  },
+  "metrics_measured": {
+    "avg_minutes": 0.84,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 2,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "path": ".github/workflows/weekly-filter.yml",
+  "priority": {
+    "avg_minutes": 0.84,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q?",
+    "reason": "sample too small (n=2 < 5) - not evidence of low value",
+    "runs": 2,
+    "source": "tracker"
+  },
+  "priority_quadrant": "Q?",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 3,
+  "slug": "weekly-filter",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "SILENT_FAILURE",
+  "verdict_note": "2026-12-31 badge batch 11: SILENT_FAILURE on run 52239541801 - edge_filter_engine_v3.py skipped because dashboard_data.json and strategy_performance.json are ABSENT in the checkout, then the commit step found nothing to commit.",
+  "workflow_state": "active",
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 1,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 50742944103,
+  "output_chain": {
+    "writes": "reports/weekly_filter_*.md, reports/weekly_filter_*.json",
+    "on_main": false,
+    "non_writer_readers": 0,
+    "state": "empty-producer",
+    "measured_utc": "2026-12-28",
+    "method": "stored workflow.yml safe_commit_push paths; contents API on main; gh search code; run 52239541801 log",
+    "note": "Run 52239541801 (2026-12-28T06:27Z, schedule, success) logged 'weekly filter skipped - missing input .../audit_dashboard/data/dashboard_data.json (ABSENT); missing input .../alpha_engine/data/strategy_performance.json (ABSENT); run the dashboard producer first' then 'No changes to commit'. No reports/weekly_filter_* file exists on main (contents API 2026-12-28) and code search for 'weekly_filter_' returns 0 paths."
   }
- },
- "file": "weekly-filter.yml",
- "kind": "active",
- "last_completed_run": {
-  "at": "2026-12-07T06:31:23Z",
-  "branch": "main",
-  "conclusion": "success",
-  "id": 47764312717
- },
- "metrics_measured": {
-  "avg_minutes": 0.84,
-  "failure_rate": 0.0,
-  "failures": 0,
-  "runs": 2,
-  "source": "gha_job_tracker.sqlite3"
- },
- "path": ".github/workflows/weekly-filter.yml",
- "priority": {
-  "avg_minutes": 0.84,
-  "failure_rate": 0.0,
-  "findings": [],
-  "flags": [],
-  "quadrant": "Q?",
-  "reason": "sample too small (n=2 < 5) - not evidence of low value",
-  "runs": 2,
-  "source": "tracker"
- },
- "priority_quadrant": "Q?",
- "reviewed_at": "2026-12-27",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 3,
- "slug": "weekly-filter",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "SILENT_FAILURE",
- "verdict_note": "run 50742944103: \"##[warning]weekly filter skipped - missing input .../audit_dashboard/data/dashboard_data.json (ABSENT); missing input .../alpha_engine/data/strategy_performance.json (ABSENT); run the dashboard producer first\" then \"No changes to commit\". Both inputs are 404 on main at review time, so the green badge hides that no filtering happened.",
- "workflow_state": "active",
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 50742944103,
- "output_chain": {
-  "writes": "reports/weekly_filter_*.md, reports/weekly_filter_*.json",
-  "on_main": false,
-  "non_writer_readers": 0,
-  "state": "empty-producer",
-  "measured_utc": "2026-12-28",
-  "method": "stored workflow.yml safe_commit_push paths; contents API on main; gh search code; run 52239541801 log",
-  "note": "Run 52239541801 (2026-12-28T06:27Z, schedule, success) logged 'weekly filter skipped - missing input .../audit_dashboard/data/dashboard_data.json (ABSENT); missing input .../alpha_engine/data/strategy_performance.json (ABSENT); run the dashboard producer first' then 'No changes to commit'. No reports/weekly_filter_* file exists on main (contents API 2026-12-28) and code search for 'weekly_filter_' returns 0 paths."
- }
 }

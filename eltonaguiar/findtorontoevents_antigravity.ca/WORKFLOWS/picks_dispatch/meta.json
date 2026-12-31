@@ -1,81 +1,81 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.2,
-  "failure_pct": 0.0,
-  "minutes": 60.0,
-  "runs": 48,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/picks_dispatch/logs/",
-   "run_id": 48154395300
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.2,
+    "failure_pct": 0.0,
+    "minutes": 60.0,
+    "runs": 48,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/picks_dispatch/jobs_48154395300.json",
-   "run_id": 48154395300
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/picks_dispatch/logs/",
+      "run_id": 48154395300
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/picks_dispatch/jobs_48154395300.json",
+      "run_id": 48154395300
+    },
+    "workflow_yml": {
+      "sha256": "bf842e12070c12a7627cfe8e05ec7f3efe3c7e50c22522f78bb8c4b498eae5c5",
+      "bytes": 1358,
+      "git_blob_sha": "86e7364d73ca87f8c98be342f288a2032f76a3ba",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "bf842e12070c12a7627cfe8e05ec7f3efe3c7e50c22522f78bb8c4b498eae5c5",
-   "bytes": 1358,
-   "git_blob_sha": "86e7364d73ca87f8c98be342f288a2032f76a3ba",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "picks_dispatch.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-09T00:43:59Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48196924975
+  },
+  "path": ".github/workflows/picks_dispatch.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 6,
+  "slug": "picks_dispatch",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "2026-12-31 badge batch 11: GREEN_VERIFIED on run 48196924975 - The dispatch script ran with the picks whitelist loaded (8 core, 5 incubator, 11 kill-list), the safety filters removed all 16 candidate signals (low_conf=16), and it posted the explicit no-picks status to master-picks (HTTP 204).",
+  "workflow_state": "disabled_manually",
+  "metrics_measured": {
+    "runs": 9,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.01,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 48 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 48,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.2,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 6,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
   }
- },
- "file": "picks_dispatch.yml",
- "kind": "active",
- "last_completed_run": {
-  "at": "2026-12-09T00:43:59Z",
-  "branch": "main",
-  "conclusion": "success",
-  "id": 48196924975
- },
- "path": ".github/workflows/picks_dispatch.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 6,
- "slug": "picks_dispatch",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "disabled_manually",
- "metrics_measured": {
-  "runs": 9,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.01,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 48 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 48,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.2,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 6,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }

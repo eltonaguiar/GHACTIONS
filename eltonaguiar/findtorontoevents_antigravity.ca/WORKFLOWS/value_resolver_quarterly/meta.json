@@ -1,82 +1,82 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "value_resolver_quarterly",
- "file": "value_resolver_quarterly.yml",
- "path": ".github/workflows/value_resolver_quarterly.yml",
- "category": "scheduled",
- "shard": 4,
- "kind": "active",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 45783540507,
-  "conclusion": "success",
-  "at": "2026-11-26T08:32:55Z",
-  "branch": "main"
- },
- "verdict": "SILENT_FAILURE",
- "verdict_note": "run 45783540507 (2026-11-26, dispatch): \"##[warning]alpha_engine.value_resolver_runner not found - skipping (opt-in sidecar)\" and \"##[warning]No files were found with the provided path: alpha_engine/data/value_resolver_closures.json\". alpha_engine/value_resolver_runner.py is 404 on main, so the workflow is a permanent no-op behind a green badge.",
- "evidence": {
-  "log": {
-   "run_id": 45783540507,
-   "files": 1,
-   "path": "runs/value_resolver_quarterly/logs/"
+  "schema": "gha-workflow/v1",
+  "slug": "value_resolver_quarterly",
+  "file": "value_resolver_quarterly.yml",
+  "path": ".github/workflows/value_resolver_quarterly.yml",
+  "category": "scheduled",
+  "shard": 4,
+  "kind": "active",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "crons": 1,
+  "runtime_verified": true,
+  "last_completed_run": {
+    "id": 45783540507,
+    "conclusion": "success",
+    "at": "2026-11-26T08:32:55Z",
+    "branch": "main"
   },
-  "run_json": {
-   "run_id": 45783540507,
-   "jobs": 1,
-   "path": "runs/value_resolver_quarterly/jobs_45783540507.json"
+  "verdict": "SILENT_FAILURE",
+  "verdict_note": "2026-12-31 badge batch 11: SILENT_FAILURE on run 45783540507 - The runner module is absent so the step skipped (opt-in sidecar), and the closures artifact was not found.",
+  "evidence": {
+    "log": {
+      "run_id": 45783540507,
+      "files": 1,
+      "path": "runs/value_resolver_quarterly/logs/"
+    },
+    "run_json": {
+      "run_id": 45783540507,
+      "jobs": 1,
+      "path": "runs/value_resolver_quarterly/jobs_45783540507.json"
+    },
+    "workflow_yml": {
+      "sha256": "e9f0e8aab017b21523471ef78fa821db00cc26d7b130582231bb6c500beace50",
+      "bytes": 6703,
+      "git_blob_sha": "53fc8565e54d83684fdb2de031515038d3858a14",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "e9f0e8aab017b21523471ef78fa821db00cc26d7b130582231bb6c500beace50",
-   "bytes": 6703,
-   "git_blob_sha": "53fc8565e54d83684fdb2de031515038d3858a14",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "claimed_by": null,
+  "reviewed_at": "2026-12-31",
+  "event_type": "schedule",
+  "priority_quadrant": "Q?",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 2,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 3.18,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q?",
+    "reason": "sample too small (n=2 < 5) - not evidence of low value",
+    "source": "tracker",
+    "runs": 2,
+    "failure_rate": 0.0,
+    "avg_minutes": 3.18,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 1,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 45783540507,
+  "output_chain": {
+    "writes": "(none produced) the closures JSON (alpha_engine/data/value_resolver_closures.json or the long_term/audit_dashboard variants) is only uploaded as an Actions artifact, never committed",
+    "on_main": false,
+    "non_writer_readers": 0,
+    "state": "none",
+    "measured_utc": "2026-12-28",
+    "method": "stored workflow.yml run/upload paths; contents API on main; gh search code; run 45783540507 log",
+    "note": "alpha_engine/value_resolver_runner.py is 404 on main, so the opt-in sidecar guard skips the resolver. Run 45783540507 (2026-11-26, dispatch) logged 'value_resolver_runner not found - skipping' and 'No files were found with the provided path: alpha_engine/data/value_resolver_closures.json'. All three candidate closure paths are 404 on main (contents API 2026-12-28) and upload-artifact is if-no-files-found: warn, so no output reaches the repo or a reader."
   }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-27",
- "event_type": "schedule",
- "priority_quadrant": "Q?",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 2,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 3.18,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q?",
-  "reason": "sample too small (n=2 < 5) - not evidence of low value",
-  "source": "tracker",
-  "runs": 2,
-  "failure_rate": 0.0,
-  "avg_minutes": 3.18,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 45783540507,
- "output_chain": {
-  "writes": "(none produced) the closures JSON (alpha_engine/data/value_resolver_closures.json or the long_term/audit_dashboard variants) is only uploaded as an Actions artifact, never committed",
-  "on_main": false,
-  "non_writer_readers": 0,
-  "state": "none",
-  "measured_utc": "2026-12-28",
-  "method": "stored workflow.yml run/upload paths; contents API on main; gh search code; run 45783540507 log",
-  "note": "alpha_engine/value_resolver_runner.py is 404 on main, so the opt-in sidecar guard skips the resolver. Run 45783540507 (2026-11-26, dispatch) logged 'value_resolver_runner not found - skipping' and 'No files were found with the provided path: alpha_engine/data/value_resolver_closures.json'. All three candidate closure paths are 404 on main (contents API 2026-12-28) and upload-artifact is if-no-files-found: warn, so no output reaches the repo or a reader."
- }
 }
