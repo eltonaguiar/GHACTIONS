@@ -2,7 +2,7 @@
 
 - **Verdict:** GREEN_VERIFIED
 - **Run:** [52922505464](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52922505464) (latest completed run from this workflow's OWN runs endpoint, conclusion success, event schedule, branch main, created 2026-12-31T07:19:32Z (2026-12-31 02:19:32 EST), head 0fc57eb6, attempt 1)
-- **Reviewed:** 2026-12-31 03:20 EST by hermes-deepseek-flash
+- **Reviewed:** 2026-12-31 03:10 EST by hermes-deepseek-flash
 - **Method:** run id resolved from the workflow's own runs endpoint (`/actions/workflows/281987977/runs`, workflow file `.github/workflows/low-score-tracker.yml`); whole-run log archive fetched once (`GET /actions/runs/52922505464/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
 ## Mechanism

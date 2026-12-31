@@ -2,7 +2,7 @@
 
 - **Verdict:** RED
 - **Run:** [52923057138](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52923057138) (latest completed run from this workflow's OWN runs endpoint, conclusion failure, event schedule, branch main, created 2026-12-31T07:23:45Z (2026-12-31 02:23:45 EST), head 28aa9256, attempt 2)
-- **Reviewed:** 2026-12-31 03:20 EST by hermes-deepseek-flash
+- **Reviewed:** 2026-12-31 03:10 EST by hermes-deepseek-flash
 - **Method:** run id resolved from the workflow's own runs endpoint (`/actions/workflows/292611032/runs`, workflow file `.github/workflows/picks-now-live-pnl.yml`); whole-run log archive fetched once (`GET /actions/runs/52923057138/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
 ## Mechanism

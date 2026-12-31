@@ -2,7 +2,7 @@
 
 - **Verdict:** RED
 - **Run:** [51676051230](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/51676051230) (latest completed run from this workflow's OWN runs endpoint, conclusion failure, event push on branch fix/worktree-rm-guard, created 2026-12-24T22:11:15Z (2026-12-24 17:11:15 EST), head eea0ecd2, attempt 1 - ZERO jobs)
-- **Reviewed:** 2026-12-31 03:20 EST by hermes-deepseek-flash
+- **Reviewed:** 2026-12-31 03:10 EST by hermes-deepseek-flash
 - **Method:** run id resolved from the workflow's own runs endpoint (`/actions/workflows/282205698/runs`, workflow file `.github/workflows/monthly-calibrator-refit.yml`); `GET /actions/runs/51676051230/logs` answered **404 Not Found** (the run has zero jobs, so no log exists); the quoted lines below are from run 48268953966 (the last run that executed a job), fetched the same way, ANSI-stripped, and asserted as verbatim substrings of that raw log - they are NOT evidence for the verdict run; source-echo lines rejected.
 
 ## Mechanism

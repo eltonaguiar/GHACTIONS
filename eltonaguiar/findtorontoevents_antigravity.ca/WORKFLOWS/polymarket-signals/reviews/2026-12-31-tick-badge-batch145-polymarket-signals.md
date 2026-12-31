@@ -2,7 +2,7 @@
 
 - **Verdict:** GREEN_VERIFIED
 - **Run:** [52924625966](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52924625966) (latest completed run from this workflow's OWN runs endpoint, conclusion success, event schedule, branch main, created 2026-12-31T07:35:59Z (2026-12-31 02:35:59 EST), head 605cfb5b, attempt 1)
-- **Reviewed:** 2026-12-31 03:20 EST by hermes-deepseek-flash
+- **Reviewed:** 2026-12-31 03:10 EST by hermes-deepseek-flash
 - **Method:** run id resolved from the workflow's own runs endpoint (`/actions/workflows/281981718/runs`, workflow file `.github/workflows/polymarket-signals.yml`); whole-run log archive fetched once (`GET /actions/runs/52924625966/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
 ## Mechanism

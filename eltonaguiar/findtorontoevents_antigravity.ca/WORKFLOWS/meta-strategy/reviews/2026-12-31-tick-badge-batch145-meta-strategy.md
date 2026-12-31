@@ -2,7 +2,7 @@
 
 - **Verdict:** GREEN_VERIFIED
 - **Run:** [52921888835](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52921888835) (latest completed run from this workflow's OWN runs endpoint, conclusion success, event schedule, branch main, created 2026-12-31T07:14:50Z (2026-12-31 02:14:50 EST), head 0bec3767, attempt 1)
-- **Reviewed:** 2026-12-31 03:20 EST by hermes-deepseek-flash
+- **Reviewed:** 2026-12-31 03:10 EST by hermes-deepseek-flash
 - **Method:** run id resolved from the workflow's own runs endpoint (`/actions/workflows/281990545/runs`, workflow file `.github/workflows/meta-strategy.yml`); whole-run log archive fetched once (`GET /actions/runs/52921888835/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
 ## Mechanism

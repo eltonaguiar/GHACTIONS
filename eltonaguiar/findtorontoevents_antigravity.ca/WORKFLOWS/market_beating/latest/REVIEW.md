@@ -2,7 +2,7 @@
 
 - **Verdict:** GREEN_VERIFIED
 - **Run:** [52918925576](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52918925576) (latest completed run from this workflow's OWN runs endpoint, conclusion success, event schedule, branch main, created 2026-12-31T06:51:40Z (2026-12-31 01:51:40 EST), head bdcde75f, attempt 1)
-- **Reviewed:** 2026-12-31 03:20 EST by hermes-deepseek-flash
+- **Reviewed:** 2026-12-31 03:10 EST by hermes-deepseek-flash
 - **Method:** run id resolved from the workflow's own runs endpoint (`/actions/workflows/281986171/runs`, workflow file `.github/workflows/market_beating.yml`); whole-run log archive fetched once (`GET /actions/runs/52918925576/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
 ## Mechanism
