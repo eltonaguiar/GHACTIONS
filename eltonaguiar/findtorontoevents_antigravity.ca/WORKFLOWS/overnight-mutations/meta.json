@@ -1,80 +1,65 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "overnight-mutations",
- "file": "overnight-mutations.yml",
- "path": ".github/workflows/overnight-mutations.yml",
  "category": "scheduled",
- "shard": 4,
- "kind": "active",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 51887016019,
-  "conclusion": "failure",
-  "at": "2026-12-26T02:56:29Z",
-  "branch": "main"
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 4.0,
+  "failure_pct": 0.0,
+  "minutes": 4.0,
+  "runs": 1,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
  },
- "verdict": "RED",
- "verdict_note": "log-reviewed 2026-12-30: newest main run 51887016019 (2026-12-26, schedule) FAILED - all Binance mirrors HTTP 451 geo-blocked and CoinGecko fallback 400/429, 0 symbols fetched, fail-closed exit 1. Prior meta was green from 2026-12-05 run.",
+ "crons": 1,
+ "event_type": "schedule",
  "evidence": {
   "log": {
-   "run_id": 47470436966,
    "files": 1,
-   "path": "runs/overnight-mutations/logs/"
+   "path": "runs/overnight-mutations/logs/",
+   "run_id": 47470436966
   },
   "run_json": {
-   "run_id": 47470436966,
    "jobs": 1,
-   "path": "runs/overnight-mutations/jobs_47470436966.json"
+   "path": "runs/overnight-mutations/jobs_47470436966.json",
+   "run_id": 47470436966
   },
   "workflow_yml": {
-   "sha256": "726cbcf98cac60572ed7a660f792dd79bfaf6a3522a012dc5ef22b5a8f2b3603",
    "bytes": 2133,
-   "git_blob_sha": "ff2329630b4a1e61848544a8f68879944b52e53f",
    "captured_at": "2026-12-22T12:26:31Z",
+   "git_blob_sha": "ff2329630b4a1e61848544a8f68879944b52e53f",
+   "sha256": "726cbcf98cac60572ed7a660f792dd79bfaf6a3522a012dc5ef22b5a8f2b3603",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
- "claimed_by": null,
- "reviewed_at": "2026-12-30",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 4.0,
-  "runs": 1,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 4.0,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
+ "file": "overnight-mutations.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-26T02:56:29Z",
+  "branch": "main",
+  "conclusion": "failure",
+  "id": 51887016019
  },
- "event_type": "schedule",
- "priority_quadrant": "Q?",
- "workflow_state": "active",
+ "last_reviewed_utc": "2026-12-31T09:51:32Z",
+ "last_verified_run_id": 51887016019,
  "metrics_measured": {
-  "runs": 2,
-  "failures": 0,
-  "failure_rate": 0.0,
   "avg_minutes": 3.14,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 2,
   "source": "gha_job_tracker.sqlite3"
  },
- "priority": {
-  "quadrant": "Q?",
-  "reason": "sample too small (n=2 < 5) - not evidence of low value",
-  "source": "tracker",
-  "runs": 2,
-  "failure_rate": 0.0,
-  "avg_minutes": 3.14,
-  "flags": [],
-  "findings": []
+ "output_chain": {
+  "measured_utc": "2026-12-30T20:42Z",
+  "non_writer_readers": 2,
+  "note": "Measured 2026-12-30 against origin/main: the tracked file is present on main (564 bytes); code search finds non-writer readers alpha_engine/mutation_forward_scanner.py and run_massive_mutations.py (docs excluded). The newest scheduled run 51887016019 (2026-12-26) failed: all Binance mirrors HTTP 451 geo-blocked and the CoinGecko fallback 400/429, 0 symbols fetched, fail-closed exit 1 - the producer aborts before writing, so the committed results are stale from an earlier run. State empty-producer: writer exists, readers exist, fresh content absent.",
+  "on_main": true,
+  "state": "empty-producer",
+  "writes": "alpha_engine/data/massive_mutation_results.json"
  },
  "output_chain_auto": {
   "derived_state": "wired",
-  "writes": [
-   "alpha_engine/data/massive_mutation_results.json"
-  ],
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
   "missing_on_main": [],
   "non_writer_readers": 3,
   "per_path": {
@@ -88,16 +73,33 @@
    }
   },
   "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  "writes": [
+   "alpha_engine/data/massive_mutation_results.json"
+  ]
  },
+ "path": ".github/workflows/overnight-mutations.yml",
+ "priority": {
+  "avg_minutes": 3.14,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q?",
+  "reason": "sample too small (n=2 < 5) - not evidence of low value",
+  "runs": 2,
+  "source": "tracker"
+ },
+ "priority_quadrant": "Q?",
+ "reviewed_at": "2026-12-31T09:51:32Z",
  "reviewed_by": "hermes-deepseek-flash",
- "output_chain": {
-  "measured_utc": "2026-12-30T20:42Z",
-  "writes": "alpha_engine/data/massive_mutation_results.json",
-  "on_main": true,
-  "non_writer_readers": 2,
-  "state": "empty-producer",
-  "note": "Measured 2026-12-30 against origin/main: the tracked file is present on main (564 bytes); code search finds non-writer readers alpha_engine/mutation_forward_scanner.py and run_massive_mutations.py (docs excluded). The newest scheduled run 51887016019 (2026-12-26) failed: all Binance mirrors HTTP 451 geo-blocked and the CoinGecko fallback 400/429, 0 symbols fetched, fail-closed exit 1 - the producer aborts before writing, so the committed results are stale from an earlier run. State empty-producer: writer exists, readers exist, fresh content absent."
- }
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 4,
+ "slug": "overnight-mutations",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "RED",
+ "verdict_note": "2026-12-31 re-verify: still RED - newest main run is 51887016019 (2026-12-26), all Binance mirrors 451, fail-closed; no newer run yet",
+ "workflow_state": "active"
 }

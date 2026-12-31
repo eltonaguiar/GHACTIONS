@@ -1,54 +1,54 @@
 {
-  "schema": "gha-workflow/v1",
-  "slug": "audit-dashboard",
-  "file": "audit-dashboard.yml",
-  "path": ".github/workflows/audit-dashboard.yml",
-  "category": "scheduled",
-  "shard": 7,
-  "kind": "active",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
-  ],
-  "crons": 1,
-  "runtime_verified": true,
-  "last_completed_run": {
-    "id": 48782261639,
-    "conclusion": "success",
-    "at": "2026-12-11T13:13:54Z",
-    "branch": "main"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 74.3,
+  "failure_pct": 27.27,
+  "minutes": 5649.0,
+  "runs": 76,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 1540.5,
+  "window": "2026-12"
+ },
+ "crons": 1,
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "reviews/2026-12-27-badge-only-backlog-8rows.md",
+   "run_id": 52032308267,
+   "verified_at": "2026-12-27T03:40Z"
   },
-  "verdict": "RED",
-  "verdict_note": "RED run 52900237275 (attempt 2, latest two scheduled runs both failure): MySQL 1045 Access denied for *_stocks from runner IP -> dashboard_data.json never produced -> recording-stamp exit 2 (1 unverifiable), deploy freshness FAIL 8.3h > 5h, ledger FAILED not found. Previous GREEN_VERIFIED came from 2026-12-28 run 52255873361 and is superseded. See issue #1917.",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "reviews/2026-12-27-badge-only-backlog-8rows.md",
-      "run_id": 52032308267,
-      "verified_at": "2026-12-27T03:40Z"
-    },
-    "run_json": null,
-    "workflow_yml": {
-      "sha256": "b7f5fc244289f9ae36007fdfcef19f46c9c767f7231b71575891ed1cdd745eaa",
-      "bytes": 152014,
-      "git_blob_sha": "7650e4a2936e5d670ea34f2af60d2732836e33e4",
-      "captured_at": "2026-12-22T12:26:29Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
-  },
-  "claimed_by": null,
-  "reviewed_at": "2026-12-31",
-  "cost": {
-    "window": "2026-12",
-    "minutes": 5649.0,
-    "runs": 76,
-    "failure_pct": 27.27,
-    "avg_minutes_per_run": 74.3,
-    "wasted_minutes": 1540.5,
-    "source": "actions usage export (workflow minutes + failure rate)"
-  },
-  "workflow_state": "active",
-  "last_verified_run_id": 52255873361,
-  "last_reviewed_utc": "2026-12-31T05:54:05Z",
-  "reviewed_by": "hermes-deepseek-flash"
+  "run_json": null,
+  "workflow_yml": {
+   "bytes": 152014,
+   "captured_at": "2026-12-22T12:26:29Z",
+   "git_blob_sha": "7650e4a2936e5d670ea34f2af60d2732836e33e4",
+   "sha256": "b7f5fc244289f9ae36007fdfcef19f46c9c767f7231b71575891ed1cdd745eaa",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "file": "audit-dashboard.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-11T13:13:54Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48782261639
+ },
+ "last_reviewed_utc": "2026-12-31T09:51:32Z",
+ "last_verified_run_id": 52900237275,
+ "path": ".github/workflows/audit-dashboard.yml",
+ "reviewed_at": "2026-12-31T09:51:32Z",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 7,
+ "slug": "audit-dashboard",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "RED",
+ "verdict_note": "2026-12-31 re-verify: still RED - newest completed run 52900237275 fails the 5h payload-freshness gate (9.4h old)",
+ "workflow_state": "active"
 }

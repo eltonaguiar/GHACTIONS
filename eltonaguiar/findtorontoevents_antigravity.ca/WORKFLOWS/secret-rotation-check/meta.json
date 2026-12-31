@@ -1,88 +1,91 @@
 {
- "schema": "gha-workflow/v1",
- "slug": "secret-rotation-check",
- "file": "secret-rotation-check.yml",
- "path": ".github/workflows/secret-rotation-check.yml",
  "category": "scheduled",
- "shard": 1,
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 1.0,
+  "failure_pct": 0.0,
+  "minutes": 1.0,
+  "runs": 1,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/secret-rotation-check/logs/",
+   "run_id": 48074735297
+  },
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/secret-rotation-check/jobs_48074735297.json",
+   "run_id": 48074735297
+  },
+  "workflow_yml": {
+   "bytes": 5336,
+   "captured_at": "2026-12-22T12:26:31Z",
+   "git_blob_sha": "98d6d129b9ee6b69e775b9055476293c67ee6ead",
+   "sha256": "4440a186cbe7b938d813ca4c7d85a0469ebdc5a4a54012e2d5622aaef1f6b904",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "file": "secret-rotation-check.yml",
  "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-11T07:22:55Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48735825123
+ },
+ "last_reviewed_utc": "2026-12-31T09:51:21Z",
+ "last_verified_run_id": 52922132823,
+ "metrics_measured": {
+  "avg_minutes": 0.27,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 1,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "non_writer_readers": 8,
+  "note": "Measured 2026-12-28: the workflow uploads diag/secret_rotation_check.json as an artifact only; the path is absent from main (contents API 404), so the 8 code-search references cannot read the run's output. RED is the credential-rotation-due finding (issue #2757), not a lost write.",
+  "on_main": false,
+  "state": "uncommitted",
+  "writes": "diag/secret_rotation_check.json (uploaded as the run artifact; not committed)"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "writes": []
+ },
+ "path": ".github/workflows/secret-rotation-check.yml",
+ "priority": {
+  "avg_minutes": 0.27,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q?",
+  "reason": "sample too small (n=1 < 5) - not evidence of low value",
+  "runs": 1,
+  "source": "tracker"
+ },
+ "priority_quadrant": "Q?",
+ "reviewed_at": "2026-12-31T09:51:21Z",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 1,
+ "slug": "secret-rotation-check",
  "triggers": [
   "schedule",
   "workflow_dispatch"
  ],
- "crons": 1,
- "runtime_verified": true,
- "last_completed_run": {
-  "id": 48735825123,
-  "conclusion": "success",
-  "at": "2026-12-11T07:22:55Z",
-  "branch": "main"
- },
  "verdict": "RED",
- "verdict_note": "2026-12-28 re-evidenced from run 52246856388 (failure); see reviews/2026-12-28-run-evidence-52246856388.md",
- "evidence": {
-  "log": {
-   "run_id": 48074735297,
-   "files": 1,
-   "path": "runs/secret-rotation-check/logs/"
-  },
-  "run_json": {
-   "run_id": 48074735297,
-   "jobs": 1,
-   "path": "runs/secret-rotation-check/jobs_48074735297.json"
-  },
-  "workflow_yml": {
-   "sha256": "4440a186cbe7b938d813ca4c7d85a0469ebdc5a4a54012e2d5622aaef1f6b904",
-   "bytes": 5336,
-   "git_blob_sha": "98d6d129b9ee6b69e775b9055476293c67ee6ead",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "claimed_by": null,
- "reviewed_at": "2026-12-28",
- "cost": {
-  "window": "2026-12 export (windows A+B)",
-  "minutes": 1.0,
-  "runs": 1,
-  "failure_pct": 0.0,
-  "avg_minutes_per_run": 1.0,
-  "wasted_minutes": 0.0,
-  "source": "actions usage export (workflow minutes + failure rate)"
- },
- "event_type": "schedule",
- "priority_quadrant": "Q?",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 1,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.27,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q?",
-  "reason": "sample too small (n=1 < 5) - not evidence of low value",
-  "source": "tracker",
-  "runs": 1,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.27,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "output_chain": {
-  "writes": "diag/secret_rotation_check.json (uploaded as the run artifact; not committed)",
-  "on_main": false,
-  "non_writer_readers": 8,
-  "state": "uncommitted",
-  "note": "Measured 2026-12-28: the workflow uploads diag/secret_rotation_check.json as an artifact only; the path is absent from main (contents API 404), so the 8 code-search references cannot read the run's output. RED is the credential-rotation-due finding (issue #2757), not a lost write."
- }
+ "verdict_note": "2026-12-31 re-verify (newest run on main): still RED - GH_PAT due 2027-01-04, DB_PASS expired 2026-12-17",
+ "workflow_state": "active"
 }

@@ -14,8 +14,8 @@
   "BY_DESIGN": 67,
   "GREEN_VERIFIED": 344,
   "PROVISIONAL_GREEN": 7,
-  "RED": 19,
-  "SILENT_FAILURE": 26,
+  "SILENT_FAILURE": 27,
+  "RED": 18,
   "SKIPPED": 1
  },
  "final_states": {
@@ -824,7 +824,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "RED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -839,7 +839,7 @@
     "runs": 206,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31T09:51:21Z",
    "last_completed_run": {
     "at": "2026-12-28T02:50:00Z",
     "branch": "main",
@@ -847,8 +847,8 @@
     "id": 52208437533
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 52208437533,
-   "feature_disabled_note": "RED held - re-evidencing 2026-12-27. Run 52135661235 (schedule, attempt 1, run_number 7453, completed 2026-12-27T16:41:49Z, conclusion success, head eccb7eca6) still executes '##[error]25 of 451 strategies failed: contrarian_high_trust, ema21_retracement, ema50_retracement, ema_stack_retracement, gainer_breakout_continuation, gainer_early_momentum_rider, gainer_momentum_portfolio, ichimoku, macd_divergence, mean_reversion_atr (+15 more)'. Same 25/451 count as the 12-24 run: a green badge over an executed error. Next run must show 0 of 451 strategies failed. | 2026-12-28 re-check: run 52208437533 (attempt 1, run_number 7458, completed 2026-12-28T02:50:00Z, conclusion success, head 6191a6c86) executes '##[error]26 of 451 strategies failed: contrarian_high_trust, ema21_retracement, ema50_retracement, ema_stack_retracement, fear_greed_extreme_dca, gainer_breakout_continuation, gainer_early_momentum_rider, gainer_momentum_portfolio, ichimoku, macd_divergence (+16 more)' - count rose from 25 to 26.",
+   "last_verified_run_id": 52929826993,
+   "feature_disabled_note": "2026-12-31 re-verify: RED -> SILENT_FAILURE - newest run 52929826993 is green but logs `##[error]27 of 451 strategies failed` (same count at 52915081519)",
    "cost": {
     "minutes": 6103.0,
     "runs": 206,
@@ -856,7 +856,7 @@
     "avg_minutes_per_run": 29.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED held - re-evidencing 2026-12-27. Run 52135661235 (schedule, attempt 1, run_number 7453, completed 2026-12-27T16:41:49Z, conclusion success, head eccb7eca6) still executes '##[error]25 of 451 strategies failed: contrarian_high_trust, ema21_retracement, ema50_retracement, ema_stack_retracement, gainer_breakout_continuation, gainer_early_momentum_rider, gainer_momentum_portfolio, ichimoku, macd_divergence, mean_reversion_atr (+15 more)'. Same 25/451 count as the 12-24 run: a green badge over an executed error. Next run must show 0 of 451 strategies failed. | 2026-12-28 re-check: run 52208437533 (attempt 1, run_number 7458, completed 2026-12-28T02:50:00Z, conclusion success, head 6191a6c86) executes '##[error]26 of 451 strategies failed: contrarian_high_trust, ema21_retracement, ema50_retracement, ema_stack_retracement, fear_greed_extreme_dca, gainer_breakout_continuation, gainer_early_momentum_rider, gainer_momentum_portfolio, ichimoku, macd_divergence (+16 more)' - count rose from 25 to 26."
+   "verdict_note": "2026-12-31 re-verify: RED -> SILENT_FAILURE - newest run 52929826993 is green but logs `##[error]27 of 451 strategies failed` (same count at 52915081519)"
   },
   {
    "slug": "alpha-engine-live",
@@ -1436,16 +1436,16 @@
    "event_type": null,
    "priority_quadrant": null,
    "priority": null,
-   "reviewed_at": "2026-12-31",
+   "reviewed_at": "2026-12-31T09:51:32Z",
    "last_completed_run": {
-    "id": 48782261639,
-    "conclusion": "success",
     "at": "2026-12-11T13:13:54Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48782261639
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 52255873361,
-   "feature_disabled_note": "RED run 52900237275 (attempt 2, latest two scheduled runs both failure): MySQL 1045 Access denied for *_stocks from runner IP -> dashboard_data.json never produced -> recording-stamp exit 2 (1 unverifiable), deploy freshness FAIL 8.3h > 5h, ledger FAILED not found. Previous GREEN_VERIFIED came from 2026-12-28 run 52255873361 and is superseded. See issue #1917.",
+   "last_verified_run_id": 52900237275,
+   "feature_disabled_note": "2026-12-31 re-verify: still RED - newest completed run 52900237275 fails the 5h payload-freshness gate (9.4h old)",
    "cost": {
     "minutes": 5649.0,
     "runs": 76,
@@ -1453,7 +1453,7 @@
     "avg_minutes_per_run": 74.3,
     "wasted_minutes": 1540.5
    },
-   "verdict_note": "RED run 52900237275 (attempt 2, latest two scheduled runs both failure): MySQL 1045 Access denied for *_stocks from runner IP -> dashboard_data.json never produced -> recording-stamp exit 2 (1 unverifiable), deploy freshness FAIL 8.3h > 5h, ledger FAILED not found. Previous GREEN_VERIFIED came from 2026-12-28 run 52255873361 and is superseded. See issue #1917."
+   "verdict_note": "2026-12-31 re-verify: still RED - newest completed run 52900237275 fails the 5h payload-freshness gate (9.4h old)"
   },
   {
    "slug": "audit-drift-telemetry",
@@ -2089,7 +2089,7 @@
     "runs": 106,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2026-12-31T09:51:21Z",
    "last_completed_run": {
     "at": "2026-12-27T16:39:11Z",
     "branch": "main",
@@ -2097,8 +2097,8 @@
     "id": 52138808588
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 52138808588,
-   "feature_disabled_note": "RED held - re-evidencing 2026-12-27. Run 52138808588 (schedule, attempt 1, run_number 2607, completed 2026-12-27T16:39:11Z, conclusion success, head 33ba474fd) prints '=== COMPLETE INVENTORY (43 new rows) ===' followed by '(inventory query did not finish: OperationalError: (2013, 'Lost connection to MySQL server during query (timed out)''. Same MySQL 2013 timeout as 12-26 inside a green run. Next run must show the inventory query completing without the 2013 timeout.",
+   "last_verified_run_id": 52932806468,
+   "feature_disabled_note": "2026-12-31 re-verify (newest run on main): still RED - MySQL 1045 for runner IP 52.225.123.72 (#1917)",
    "cost": {
     "minutes": 409.0,
     "runs": 106,
@@ -2106,7 +2106,7 @@
     "avg_minutes_per_run": 3.9,
     "wasted_minutes": 63.9
    },
-   "verdict_note": "RED held - re-evidencing 2026-12-27. Run 52138808588 (schedule, attempt 1, run_number 2607, completed 2026-12-27T16:39:11Z, conclusion success, head 33ba474fd) prints '=== COMPLETE INVENTORY (43 new rows) ===' followed by '(inventory query did not finish: OperationalError: (2013, 'Lost connection to MySQL server during query (timed out)''. Same MySQL 2013 timeout as 12-26 inside a green run. Next run must show the inventory query completing without the 2013 timeout."
+   "verdict_note": "2026-12-31 re-verify (newest run on main): still RED - MySQL 1045 for runner IP 52.225.123.72 (#1917)"
   },
   {
    "slug": "backfill-features",
@@ -4817,7 +4817,7 @@
     "runs": 8,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2026-12-31T09:51:21Z",
    "last_completed_run": {
     "at": "2026-12-27T07:30:46Z",
     "branch": "main",
@@ -4825,8 +4825,8 @@
     "id": 52057693852
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 52057693852,
-   "feature_disabled_note": "RED held - re-evidencing 2026-12-27. Run 52057693852 (schedule, attempt 3, run_number 228, completed 2026-12-27T07:30:46Z, conclusion success, head f7c46a203): the GoDaddy job concluded SUCCESS while its dump log reads 'EXPORTED 8/9 databases', 'NOT EXPORTED: ejaguiar1_stocks', '##[error]InterfaceError: 2013: Lost connection to MySQL server during query', '##[warning]1 database(s) not dumped' - and the artifact db-backup-2026-12-27.zip (13,977,083 bytes) was uploaded anyway. ejaguiar1_deals also dumped '0 table(s), 0 rows'. This is the known silent-partial defect (the only guard is total==0) actually materializing: one database missing from a green run. Earlier 12-25/12-26 runs failed loudly with a 2003 timeout to p3plzcpnl508313.prod.phx3.secureserver.net. Next run must export 9/9 (or ejaguiar1_deals non-empty) or the run must turn red on a partial export.",
+   "last_verified_run_id": 52902528714,
+   "feature_disabled_note": "2026-12-31 re-verify (newest run on main): still RED - 1045 for runner IP 74.14.80.125, all targets failed (#1917)",
    "cost": {
     "minutes": 19.0,
     "runs": 8,
@@ -4834,7 +4834,7 @@
     "avg_minutes_per_run": 2.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED held - re-evidencing 2026-12-27. Run 52057693852 (schedule, attempt 3, run_number 228, completed 2026-12-27T07:30:46Z, conclusion success, head f7c46a203): the GoDaddy job concluded SUCCESS while its dump log reads 'EXPORTED 8/9 databases', 'NOT EXPORTED: ejaguiar1_stocks', '##[error]InterfaceError: 2013: Lost connection to MySQL server during query', '##[warning]1 database(s) not dumped' - and the artifact db-backup-2026-12-27.zip (13,977,083 bytes) was uploaded anyway. ejaguiar1_deals also dumped '0 table(s), 0 rows'. This is the known silent-partial defect (the only guard is total==0) actually materializing: one database missing from a green run. Earlier 12-25/12-26 runs failed loudly with a 2003 timeout to p3plzcpnl508313.prod.phx3.secureserver.net. Next run must export 9/9 (or ejaguiar1_deals non-empty) or the run must turn red on a partial export."
+   "verdict_note": "2026-12-31 re-verify (newest run on main): still RED - 1045 for runner IP 74.14.80.125, all targets failed (#1917)"
   },
   {
    "slug": "db-credentials-test",
@@ -13642,25 +13642,25 @@
    "event_type": "schedule",
    "priority_quadrant": "Q?",
    "priority": {
+    "avg_minutes": 3.14,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "sample too small (n=2 < 5) - not evidence of low value",
-    "source": "tracker",
     "runs": 2,
-    "failure_rate": 0.0,
-    "avg_minutes": 3.14,
-    "flags": [],
-    "findings": []
+    "source": "tracker"
    },
-   "reviewed_at": "2026-12-30",
+   "reviewed_at": "2026-12-31T09:51:32Z",
    "last_completed_run": {
-    "id": 51887016019,
-    "conclusion": "failure",
     "at": "2026-12-26T02:56:29Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "failure",
+    "id": 51887016019
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "log-reviewed 2026-12-30: newest main run 51887016019 (2026-12-26, schedule) FAILED - all Binance mirrors HTTP 451 geo-blocked and CoinGecko fallback 400/429, 0 symbols fetched, fail-closed exit 1. Prior meta was green from 2026-12-05 run.",
+   "last_verified_run_id": 51887016019,
+   "feature_disabled_note": "2026-12-31 re-verify: still RED - newest main run is 51887016019 (2026-12-26), all Binance mirrors 451, fail-closed; no newer run yet",
    "cost": {
     "minutes": 4.0,
     "runs": 1,
@@ -13668,7 +13668,7 @@
     "avg_minutes_per_run": 4.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "log-reviewed 2026-12-30: newest main run 51887016019 (2026-12-26, schedule) FAILED - all Binance mirrors HTTP 451 geo-blocked and CoinGecko fallback 400/429, 0 symbols fetched, fail-closed exit 1. Prior meta was green from 2026-12-05 run."
+   "verdict_note": "2026-12-31 re-verify: still RED - newest main run is 51887016019 (2026-12-26), all Binance mirrors 451, fail-closed; no newer run yet"
   },
   {
    "slug": "pages-build-deployment",
@@ -16498,25 +16498,25 @@
    "event_type": "schedule",
    "priority_quadrant": "Q?",
    "priority": {
+    "avg_minutes": 0.27,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "sample too small (n=1 < 5) - not evidence of low value",
-    "source": "tracker",
     "runs": 1,
-    "failure_rate": 0.0,
-    "avg_minutes": 0.27,
-    "flags": [],
-    "findings": []
+    "source": "tracker"
    },
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31T09:51:21Z",
    "last_completed_run": {
-    "id": 48735825123,
-    "conclusion": "success",
     "at": "2026-12-11T07:22:55Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48735825123
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": null,
-   "feature_disabled_note": "2026-12-28 re-evidenced from run 52246856388 (failure); see reviews/2026-12-28-run-evidence-52246856388.md",
+   "last_verified_run_id": 52922132823,
+   "feature_disabled_note": "2026-12-31 re-verify (newest run on main): still RED - GH_PAT due 2027-01-04, DB_PASS expired 2026-12-17",
    "cost": {
     "minutes": 1.0,
     "runs": 1,
@@ -16524,7 +16524,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "2026-12-28 re-evidenced from run 52246856388 (failure); see reviews/2026-12-28-run-evidence-52246856388.md"
+   "verdict_note": "2026-12-31 re-verify (newest run on main): still RED - GH_PAT due 2027-01-04, DB_PASS expired 2026-12-17"
   },
   {
    "slug": "secret-rotation-reminder",
@@ -17804,7 +17804,7 @@
     "runs": 8,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31T09:51:21Z",
    "last_completed_run": {
     "at": "2026-12-28T01:27:09Z",
     "branch": "main",
@@ -17812,8 +17812,8 @@
     "id": 52197148389
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 52197148389,
-   "feature_disabled_note": "RED held - re-evidencing 2026-12-27. Run 52033214750 (schedule, attempt 3, run_number 225, completed 2026-12-27T01:26:02Z, conclusion failure, head 53ce29241) now fails with '##[error]only 502 signals, need 1000 (pass --min-signals to lower, not recommended)'. The sample-size red is back (12-25 re-evidence had it cleared and failing 'returns failed statistical validation (1/4 checks)'); neither is a gate to relax - 12-22 measured 2244 closed trades, Sharpe -4.244, PSR 0.000. Next run must clear 1000 signals with real data and then pass the 4 validation checks. | 2026-12-28 re-check: run 52197148389 (attempt 3, run_number 226, completed 2026-12-28T01:27:09Z, conclusion failure, head 43876ab08) still fails: '##[error]only 533 signals, need 1000 (pass --min-signals to lower, not recommended)' - sample-size red persists (533 now, 502 on 12-27).",
+   "last_verified_run_id": 52872279661,
+   "feature_disabled_note": "2026-12-31 re-verify (newest run on main): still RED - 599 signals below the 1000 floor",
    "cost": {
     "minutes": 22.0,
     "runs": 8,
@@ -17821,7 +17821,7 @@
     "avg_minutes_per_run": 2.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED held - re-evidencing 2026-12-27. Run 52033214750 (schedule, attempt 3, run_number 225, completed 2026-12-27T01:26:02Z, conclusion failure, head 53ce29241) now fails with '##[error]only 502 signals, need 1000 (pass --min-signals to lower, not recommended)'. The sample-size red is back (12-25 re-evidence had it cleared and failing 'returns failed statistical validation (1/4 checks)'); neither is a gate to relax - 12-22 measured 2244 closed trades, Sharpe -4.244, PSR 0.000. Next run must clear 1000 signals with real data and then pass the 4 validation checks. | 2026-12-28 re-check: run 52197148389 (attempt 3, run_number 226, completed 2026-12-28T01:27:09Z, conclusion failure, head 43876ab08) still fails: '##[error]only 533 signals, need 1000 (pass --min-signals to lower, not recommended)' - sample-size red persists (533 now, 502 on 12-27)."
+   "verdict_note": "2026-12-31 re-verify (newest run on main): still RED - 599 signals below the 1000 floor"
   },
   {
    "slug": "stock-picks-writer",
@@ -18074,7 +18074,7 @@
     "runs": 20,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2026-12-31T09:51:21Z",
    "last_completed_run": {
     "at": "2026-12-27T16:44:13Z",
     "branch": "main",
@@ -18082,8 +18082,8 @@
     "id": 52137601913
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": 52137601913,
-   "feature_disabled_note": "RED held - re-evidencing 2026-12-27. Newest schedule run 52107489114 (created 2026-12-27T12:19:23Z, conclusion failure) fails BOTH 'Run exploration' (exit 1) and the run-level verdict: '##[error]regen moved a row's latest exit backwards; previous hub kept, incident in docs/strategy_hub/panel_freshness.json and updates/strategy_exploration_2026-12-27.md'. The newest run overall is a workflow_dispatch 52137601913 (success, completed 16:44:13Z) which still logs 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger' - the standing 38-DRIFT issue is unchanged. Fix in flight: PR #2847 (open; its shard 2/3 red is inherited - tests/test_forward_signal_resolution_floor.py on the branch still hardcodes 2026-12-24 timestamps, which main fixed today with a relative-time version, and the coverage ratchet only failed because the shard-2 download was skipped). Next run must show no panel-freshness regression AND the DRIFT canary reconciling.",
+   "last_verified_run_id": 52871192874,
+   "feature_disabled_note": "2026-12-31 re-verify (newest run on main): still RED - hub_canonical false, regen row exited backwards",
    "cost": {
     "minutes": 753.0,
     "runs": 20,
@@ -18091,7 +18091,7 @@
     "avg_minutes_per_run": 37.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED held - re-evidencing 2026-12-27. Newest schedule run 52107489114 (created 2026-12-27T12:19:23Z, conclusion failure) fails BOTH 'Run exploration' (exit 1) and the run-level verdict: '##[error]regen moved a row's latest exit backwards; previous hub kept, incident in docs/strategy_hub/panel_freshness.json and updates/strategy_exploration_2026-12-27.md'. The newest run overall is a workflow_dispatch 52137601913 (success, completed 16:44:13Z) which still logs 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger' - the standing 38-DRIFT issue is unchanged. Fix in flight: PR #2847 (open; its shard 2/3 red is inherited - tests/test_forward_signal_resolution_floor.py on the branch still hardcodes 2026-12-24 timestamps, which main fixed today with a relative-time version, and the coverage ratchet only failed because the shard-2 download was skipped). Next run must show no panel-freshness regression AND the DRIFT canary reconciling."
+   "verdict_note": "2026-12-31 re-verify (newest run on main): still RED - hub_canonical false, regen row exited backwards"
   },
   {
    "slug": "strategy-forward-tester",

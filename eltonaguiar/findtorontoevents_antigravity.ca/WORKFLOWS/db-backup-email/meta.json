@@ -1,101 +1,101 @@
 {
-  "category": "scheduled",
-  "claimed_by": null,
-  "cost": {
-    "avg_minutes_per_run": 2.4,
-    "failure_pct": 0.0,
-    "minutes": 19.0,
-    "runs": 8,
-    "source": "actions usage export (workflow minutes + failure rate)",
-    "wasted_minutes": 0.0,
-    "window": "2026-12 export (windows A+B)"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 2.4,
+  "failure_pct": 0.0,
+  "minutes": 19.0,
+  "runs": 8,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/db-backup-email/logs/",
+   "run_id": 47987921289
   },
-  "crons": 1,
-  "event_type": "schedule",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "runs/db-backup-email/logs/",
-      "run_id": 47987921289
-    },
-    "run_json": {
-      "jobs": 1,
-      "path": "runs/db-backup-email/jobs_47987921289.json",
-      "run_id": 47987921289
-    },
-    "workflow_yml": {
-      "sha256": "68507b5b3028022452ad3cf34d9028b7b431ce711ffc21f3f15b66b752e4eea5",
-      "bytes": 4379,
-      "git_blob_sha": "9416bc70b230375df2e86dadcb5cb78058887600",
-      "captured_at": "2026-12-22T12:26:30Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/db-backup-email/jobs_47987921289.json",
+   "run_id": 47987921289
   },
-  "file": "db-backup-email.yml",
-  "kind": "active",
-  "last_completed_run": {
-    "at": "2026-12-27T07:30:46Z",
-    "branch": "main",
-    "conclusion": "success",
-    "id": 52057693852
-  },
-  "last_reviewed_utc": "2026-12-27T18:26:38Z",
-  "last_verified_run_id": 52057693852,
-  "metrics_measured": {
-    "avg_minutes": 2.01,
-    "failure_rate": 0.0,
-    "failures": 0,
-    "runs": 3,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "output_chain_auto": {
-    "derived_state": "none",
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
-    "note": "no concrete data path in any 'git add'",
-    "runs_per_day": 1,
-    "writes": []
-  },
-  "path": ".github/workflows/db-backup-email.yml",
-  "priority": {
-    "avg_minutes": 2.4,
-    "failure_rate": 0.0,
-    "findings": [
-      {
-        "evidence": "WORKFLOWS/db-backup-email/workflow.yml:80",
-        "flag": "P0",
-        "why": "TLS certificate verification disabled on a secret-bearing transfer"
-      }
-    ],
-    "flags": [
-      "P0"
-    ],
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "runs": 8,
-    "source": "usage-export"
-  },
-  "priority_quadrant": "Q4",
-  "reviewed_at": "2026-12-27",
-  "reviewed_by": "hermes-deepseek-flash",
-  "runtime_verified": true,
-  "schema": "gha-workflow/v1",
-  "shard": 3,
-  "slug": "db-backup-email",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
-  ],
-  "verdict": "RED",
-  "verdict_note": "RED held - re-evidencing 2026-12-27. Run 52057693852 (schedule, attempt 3, run_number 228, completed 2026-12-27T07:30:46Z, conclusion success, head f7c46a203): the GoDaddy job concluded SUCCESS while its dump log reads 'EXPORTED 8/9 databases', 'NOT EXPORTED: ejaguiar1_stocks', '##[error]InterfaceError: 2013: Lost connection to MySQL server during query', '##[warning]1 database(s) not dumped' - and the artifact db-backup-2026-12-27.zip (13,977,083 bytes) was uploaded anyway. ejaguiar1_deals also dumped '0 table(s), 0 rows'. This is the known silent-partial defect (the only guard is total==0) actually materializing: one database missing from a green run. Earlier 12-25/12-26 runs failed loudly with a 2003 timeout to p3plzcpnl508313.prod.phx3.secureserver.net. Next run must export 9/9 (or ejaguiar1_deals non-empty) or the run must turn red on a partial export.",
-  "workflow_state": "active",
-  "output_chain": {
-    "writes": "/tmp/db_backups/*.sql.gz combined archive - uploaded as an Actions artifact (90-day) and emailed; not committed to main",
-    "on_main": false,
-    "non_writer_readers": 0,
-    "state": "partial-api",
-    "note": "6 of 8 declared DBs exported; favcreators and stocks failed 3 attempts each (non-JSON body = PHP error page) yet the step reports Complete and exits 0.",
-    "measured_utc": "2026-12-14",
-    "method": "read of WORKFLOWS/db-backup-email/workflow.yml (upload-artifact path /tmp/db_backups/*.sql.gz, DATABASES list) + cited run 49214630064"
+  "workflow_yml": {
+   "bytes": 4379,
+   "captured_at": "2026-12-22T12:26:30Z",
+   "git_blob_sha": "9416bc70b230375df2e86dadcb5cb78058887600",
+   "sha256": "68507b5b3028022452ad3cf34d9028b7b431ce711ffc21f3f15b66b752e4eea5",
+   "source": "origin/main sparse clone (.github/workflows)"
   }
+ },
+ "file": "db-backup-email.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-27T07:30:46Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 52057693852
+ },
+ "last_reviewed_utc": "2026-12-31T09:51:21Z",
+ "last_verified_run_id": 52902528714,
+ "metrics_measured": {
+  "avg_minutes": 2.01,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 3,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "measured_utc": "2026-12-14",
+  "method": "read of WORKFLOWS/db-backup-email/workflow.yml (upload-artifact path /tmp/db_backups/*.sql.gz, DATABASES list) + cited run 49214630064",
+  "non_writer_readers": 0,
+  "note": "6 of 8 declared DBs exported; favcreators and stocks failed 3 attempts each (non-JSON body = PHP error page) yet the step reports Complete and exits 0.",
+  "on_main": false,
+  "state": "partial-api",
+  "writes": "/tmp/db_backups/*.sql.gz combined archive - uploaded as an Actions artifact (90-day) and emailed; not committed to main"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "writes": []
+ },
+ "path": ".github/workflows/db-backup-email.yml",
+ "priority": {
+  "avg_minutes": 2.4,
+  "failure_rate": 0.0,
+  "findings": [
+   {
+    "evidence": "WORKFLOWS/db-backup-email/workflow.yml:80",
+    "flag": "P0",
+    "why": "TLS certificate verification disabled on a secret-bearing transfer"
+   }
+  ],
+  "flags": [
+   "P0"
+  ],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+  "runs": 8,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-31T09:51:21Z",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 3,
+ "slug": "db-backup-email",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "RED",
+ "verdict_note": "2026-12-31 re-verify (newest run on main): still RED - 1045 for runner IP 74.14.80.125, all targets failed (#1917)",
+ "workflow_state": "active"
 }

@@ -24,10 +24,10 @@
    "run_id": 48165446148
   },
   "workflow_yml": {
-   "sha256": "08ba8dd4ecbc527d51bec9f52f22042e8bd02e2fd443cf4962ab51b3cb001101",
    "bytes": 3628,
-   "git_blob_sha": "274c23e63690ff3326d696b12b053f5c8eb194a8",
    "captured_at": "2026-12-22T12:26:30Z",
+   "git_blob_sha": "274c23e63690ff3326d696b12b053f5c8eb194a8",
+   "sha256": "08ba8dd4ecbc527d51bec9f52f22042e8bd02e2fd443cf4962ab51b3cb001101",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
@@ -39,8 +39,8 @@
   "conclusion": "success",
   "id": 52138808588
  },
- "last_reviewed_utc": "2026-12-27T18:26:38Z",
- "last_verified_run_id": 52138808588,
+ "last_reviewed_utc": "2026-12-31T09:51:21Z",
+ "last_verified_run_id": 52932806468,
  "metrics_measured": {
   "avg_minutes": 13.0,
   "failure_rate": 0.0,
@@ -52,7 +52,7 @@
   "measured_utc": "2026-12-22",
   "method": "git show origin/main:audit_trail/backfill_missing_sources.py; git grep -l at_local_picks origin/main -- *.py *.php *.js; gh run view 51012682643 --log",
   "non_writer_readers": 6,
-  "note": "Run 51012682643 (2026-12-22T08:38:03Z, schedule, success, head c20ebe1d) inserted 29 new rows into at_local_picks: Claude Gainer ML 1, Super Signals 19, Regime Terminal 9, Genome DNA 0, Predictions Engine 0. The trailing COMPLETE INVENTORY query then hit MySQL 2013 ('Lost connection to MySQL server during query (timed out)') and the script printed 'the inserted rows above are committed; only this summary is missing'. Commit step: 'Nothing to push — local HEAD matches origin/main'. The 2026-12-19 RED (run 50466198345, MySQL 2013 in backfill_missing_sources.py:382) is stale. On origin/main 7 *.py files reference at_local_picks, 1 is the writer (audit_trail/backfill_missing_sources.py), so 6 non-writer readers.",
+  "note": "Run 51012682643 (2026-12-22T08:38:03Z, schedule, success, head c20ebe1d) inserted 29 new rows into at_local_picks: Claude Gainer ML 1, Super Signals 19, Regime Terminal 9, Genome DNA 0, Predictions Engine 0. The trailing COMPLETE INVENTORY query then hit MySQL 2013 ('Lost connection to MySQL server during query (timed out)') and the script printed 'the inserted rows above are committed; only this summary is missing'. Commit step: 'Nothing to push \u2014 local HEAD matches origin/main'. The 2026-12-19 RED (run 50466198345, MySQL 2013 in backfill_missing_sources.py:382) is stale. On origin/main 7 *.py files reference at_local_picks, 1 is the writer (audit_trail/backfill_missing_sources.py), so 6 non-writer readers.",
   "on_main": false,
   "state": "none",
   "writes": "(none in repo) INSERT IGNORE into MySQL table at_local_picks (ejaguiar1_stocks on mysql.50webs.com) by audit_trail/backfill_missing_sources.py; the workflow's commit step runs 'git add audit_trail/ data/' but staged nothing"
@@ -77,8 +77,8 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q3",
- "reviewed_at": "2026-12-27",
- "reviewed_by": "hermes-fleet-review",
+ "reviewed_at": "2026-12-31T09:51:21Z",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 2,
@@ -88,6 +88,6 @@
   "workflow_dispatch"
  ],
  "verdict": "RED",
- "verdict_note": "RED held - re-evidencing 2026-12-27. Run 52138808588 (schedule, attempt 1, run_number 2607, completed 2026-12-27T16:39:11Z, conclusion success, head 33ba474fd) prints '=== COMPLETE INVENTORY (43 new rows) ===' followed by '(inventory query did not finish: OperationalError: (2013, 'Lost connection to MySQL server during query (timed out)''. Same MySQL 2013 timeout as 12-26 inside a green run. Next run must show the inventory query completing without the 2013 timeout.",
+ "verdict_note": "2026-12-31 re-verify (newest run on main): still RED - MySQL 1045 for runner IP 52.225.123.72 (#1917)",
  "workflow_state": "active"
 }

@@ -24,10 +24,10 @@
    "run_id": 48129038238
   },
   "workflow_yml": {
-   "sha256": "7dcf80528457717f0c269cd2cd07780b57d4633ffadcaac14fdb2a30ea653e11",
    "bytes": 22851,
-   "git_blob_sha": "57ed4ccf6aaa4b2594017b9ac072341830c16b1a",
    "captured_at": "2026-12-22T12:26:31Z",
+   "git_blob_sha": "57ed4ccf6aaa4b2594017b9ac072341830c16b1a",
+   "sha256": "7dcf80528457717f0c269cd2cd07780b57d4633ffadcaac14fdb2a30ea653e11",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
@@ -39,8 +39,8 @@
   "conclusion": "success",
   "id": 52137601913
  },
- "last_reviewed_utc": "2026-12-27T18:26:38Z",
- "last_verified_run_id": 52137601913,
+ "last_reviewed_utc": "2026-12-31T09:51:21Z",
+ "last_verified_run_id": 52871192874,
  "metrics_measured": {
   "avg_minutes": 26.23,
   "failure_rate": 30.0,
@@ -52,10 +52,10 @@
   "measured_utc": "2026-12-22",
   "method": "gh run view 50936082899 --log; raw.githubusercontent.com main docs/strategy_hub/strategies_hub.json",
   "non_writer_readers": 0,
-  "note": "Run 50936082899 (2026-12-22T00:33:01Z, attempt 3, failure) logged 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger', 'FAILED (exit 2)', 'FAIL: 1 latest-exit regression(s) across 1 row(s) [CR-08]', '**RUN FAILED — panel freshness...**' and '##[error]Process completed with exit code 1.'. The later allowlisted gate step passed ('PASS: every row's latest exit is >= the previous regen's', 'Anchor gate PASS — hub is canonical') and 'Pushed 4f49c32bc on index-only attempt 1'. The hub on main has generated_at 2026-12-22T02:53:12.759272+00:00, 296 rows — a failing run still published.",
+  "note": "Run 50936082899 (2026-12-22T00:33:01Z, attempt 3, failure) logged 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger', 'FAILED (exit 2)', 'FAIL: 1 latest-exit regression(s) across 1 row(s) [CR-08]', '**RUN FAILED \u2014 panel freshness...**' and '##[error]Process completed with exit code 1.'. The later allowlisted gate step passed ('PASS: every row's latest exit is >= the previous regen's', 'Anchor gate PASS \u2014 hub is canonical') and 'Pushed 4f49c32bc on index-only attempt 1'. The hub on main has generated_at 2026-12-22T02:53:12.759272+00:00, 296 rows \u2014 a failing run still published.",
   "on_main": true,
   "state": "none",
-  "writes": "docs/strategy_hub/strategies_hub.json, strategies.html, strategies.json, drilldown_v4.html, all_trades.csv, all_trades.json, trade_log.csv, panel_freshness.json, research/theory_lab/*.json, updates/strategy_exploration_*.md — committed to main by the 'Commit updates' step"
+  "writes": "docs/strategy_hub/strategies_hub.json, strategies.html, strategies.json, drilldown_v4.html, all_trades.csv, all_trades.json, trade_log.csv, panel_freshness.json, research/theory_lab/*.json, updates/strategy_exploration_*.md \u2014 committed to main by the 'Commit updates' step"
  },
  "output_chain_auto": {
   "derived_state": "none",
@@ -77,7 +77,7 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-27",
+ "reviewed_at": "2026-12-31T09:51:21Z",
  "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -88,6 +88,6 @@
   "workflow_dispatch"
  ],
  "verdict": "RED",
- "verdict_note": "RED held - re-evidencing 2026-12-27. Newest schedule run 52107489114 (created 2026-12-27T12:19:23Z, conclusion failure) fails BOTH 'Run exploration' (exit 1) and the run-level verdict: '##[error]regen moved a row's latest exit backwards; previous hub kept, incident in docs/strategy_hub/panel_freshness.json and updates/strategy_exploration_2026-12-27.md'. The newest run overall is a workflow_dispatch 52137601913 (success, completed 16:44:13Z) which still logs 'CANARY FAILED: 38 DRIFT + 0 NO_LEDGER rows do not reconcile with the hub's own ledger' - the standing 38-DRIFT issue is unchanged. Fix in flight: PR #2847 (open; its shard 2/3 red is inherited - tests/test_forward_signal_resolution_floor.py on the branch still hardcodes 2026-12-24 timestamps, which main fixed today with a relative-time version, and the coverage ratchet only failed because the shard-2 download was skipped). Next run must show no panel-freshness regression AND the DRIFT canary reconciling.",
+ "verdict_note": "2026-12-31 re-verify (newest run on main): still RED - hub_canonical false, regen row exited backwards",
  "workflow_state": "active"
 }

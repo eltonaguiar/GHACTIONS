@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=344, PROVISIONAL_GREEN=7, RED=19, SILENT_FAILURE=26, SKIPPED=1
+Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=344, PROVISIONAL_GREEN=7, RED=18, SILENT_FAILURE=27, SKIPPED=1
 
 Final states: ACTIVE_WORK=109, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=319 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -19,27 +19,27 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RED | Q? | ? | `audit-dashboard` | 7 | 5,649 | 1,540 | 48782261639 | ACTIVE_WORK | 52255873361 | - |
-| RED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 52138808588 | ACTIVE_WORK | 52138808588 | - |
+| RED | Q? | ? | `audit-dashboard` | 7 | 5,649 | 1,540 | 48782261639 | ACTIVE_WORK | 52900237275 | - |
+| RED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 52138808588 | ACTIVE_WORK | 52932806468 | - |
 | RED | Q3 | schedule | `model-picks-emission` | 5 | 31 | 10 | 48204853860 | ACTIVE_WORK | - | - |
-| RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 52208437533 | ACTIVE_WORK | 52208437533 | - |
 | RED | Q4 | schedule | `backtest-trades-import` | 3 | 40 | 0 | 49070654358 | ACTIVE_WORK | 49070654358 | - |
 | RED | Q4 | schedule | `clean-ledger-v2-rebuild` | 0 | 102 | 0 | 49185122110 | ACTIVE_WORK | 49185122110 | - |
 | RED | Q4 | schedule | `crypto-ohlcv-refresh` | 7 | 360 | 0 | 49189658239 | ACTIVE_WORK | 49189658239 | - |
 | RED | Q4 | schedule | `daily-top-picks-filter` | 0 | 208 | 0 | 48783718512 | ACTIVE_WORK | 52256831999 | - |
-| RED | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 52057693852 | ACTIVE_WORK | 52057693852 | - |
+| RED | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 52057693852 | ACTIVE_WORK | 52902528714 | - |
 | RED | Q4 | schedule | `db-sync-to-mirror` | 3 | 50 | 0 | 51913084598 | ACTIVE_WORK | {'attempt': 2, 'branch': 'main', 'conclusion': 'failure', 'created_at': '2026-12-31T07:05:12Z', 'event': 'schedule', 'head_sha': '1651103a54ab6f186efd88c096031cb190a6ca22', 'id': 52920639371, 'name': 'DB Sync: findtorontoevents.ca  torontoevent.net', 'path': '.github/workflows/db-sync-to-mirror.yml'} | - |
 | RED | Q2 | schedule | `meme-scanner-v2` | 7 | 1,205 | 0 | 48793339878 | ACTIVE_WORK | 52937942398 | - |
 | RED | Q? | schedule | `monthly-calibrator-refit` | 3 | 1 | 0 | 48268953966 | ACTIVE_WORK | - | - |
-| RED | Q? | schedule | `overnight-mutations` | 4 | 4 | 0 | 51887016019 | ACTIVE_WORK | - | - |
+| RED | Q? | schedule | `overnight-mutations` | 4 | 4 | 0 | 51887016019 | ACTIVE_WORK | 51887016019 | - |
 | RED | Q4 | schedule | `picks-now-live-pnl` | 1 | 775 | 0 | 48792267235 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `rapid-validation-claudecode_feb152026` | 0 | - | - | 52056508193 | ACTIVE_WORK | {'attempt': 3, 'branch': 'main', 'conclusion': 'failure', 'created_at': '2026-12-31T04:26:03Z', 'event': 'schedule', 'head_sha': '3d34a2e64468dfe718463258c185d1d5dccf4d8e', 'id': 52901199011, 'name': 'Rapid Validation Engine', 'path': '.github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml'} | hermes-deepseek-flash |
 | RED | Q4 | schedule | `schema-drift-audit` | 5 | 8 | 0 | 52242849408 | ACTIVE_WORK | {'attempt': 3, 'branch': 'main', 'conclusion': 'failure', 'created_at': '2026-12-31T03:41:47Z', 'event': 'schedule', 'head_sha': '39c10e7c341281c3561022f578f9c4c3f825c24c', 'id': 52895722012, 'name': 'Schema Drift Audit', 'path': '.github/workflows/schema-drift-audit.yml'} | - |
-| RED | Q? | schedule | `secret-rotation-check` | 1 | 1 | 0 | 48735825123 | ACTIVE_WORK | - | - |
-| RED | Q4 | schedule | `statistical_validation` | 3 | 22 | 0 | 52197148389 | ACTIVE_WORK | 52197148389 | - |
-| RED | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 52137601913 | ACTIVE_WORK | 52137601913 | - |
+| RED | Q? | schedule | `secret-rotation-check` | 1 | 1 | 0 | 48735825123 | ACTIVE_WORK | 52922132823 | - |
+| RED | Q4 | schedule | `statistical_validation` | 3 | 22 | 0 | 52197148389 | ACTIVE_WORK | 52872279661 | - |
+| RED | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 52137601913 | ACTIVE_WORK | 52871192874 | - |
 | SILENT_FAILURE | Q2 | schedule | `qa-market-validation` | 2 | 2,177 | 242 | 48789624517 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q2 | schedule | `master-automation-scheduler` | 1 | 275 | 9 | 48791057838 | ACTIVE_WORK | - | - |
+| SILENT_FAILURE | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 52208437533 | ACTIVE_WORK | 52929826993 | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-engine-live` | 3 | 5,620 | 0 | 49087638984 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `alpha-trend-catcher` | 3 | 67 | 0 | 50486050997 | ACTIVE_WORK | 50486050997 | - |
 | SILENT_FAILURE | Q2 | schedule | `analyst-tracker` | 5 | 541 | 0 | 50534725449 | ACTIVE_WORK | 52256004256 | - |
