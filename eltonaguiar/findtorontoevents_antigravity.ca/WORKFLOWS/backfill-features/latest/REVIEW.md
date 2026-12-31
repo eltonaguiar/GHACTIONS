@@ -1,29 +1,26 @@
-# backfill-features — GREEN_VERIFIED
+# Badge batch 146 - backfill-features
 
-**Verdict: GREEN_VERIFIED**
+- **Verdict:** GREEN_VERIFIED
+- **Run:** [52902583171](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52902583171) (latest completed run from this workflow's OWN runs endpoint, schedule, branch main, conclusion success, created 2026-12-31T04:37:12Z (2026-12-30 23:37:12 EST), head f487619, attempt 1)
+- **Reviewed:** 2026-12-31 03:41 EST by hermes-deepseek-flash
+- **Method:** run id resolved from this workflow's own runs endpoint (`/actions/workflows/<id>/runs`, file `.github/workflows/backfill-features.yml`); whole-run log archive fetched once (`GET /actions/runs/52902583171/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
-**Run:** 49067950155 (schedule, 2026-12-13T04:42:29Z, attempt 1)
-**Reviewer:** hermes-deepseek-flash, 2026-12-14T02:50Z
+## Mechanism
 
-## Cited log lines
+Backfills OHLCV-derived features onto closed picks and commits the updated picks file.
 
+## Cited runtime evidence (verbatim)
+
+```log
+Candidates: 561
+Backfilled 13 picks, 72 features populated
+Pushed successfully on attempt 1
 ```
-2026-12-13T04:43:17.7351470Z --- Backfill Summary ---
-2026-12-13T04:43:17.7351814Z Candidates: 2218
-2026-12-13T04:43:17.7352106Z Processed:  7
-2026-12-13T04:43:17.7352430Z Features populated: 36
-2026-12-13T04:43:17.7355038Z Backfilled 7 picks, 36 features populated
-2026-12-13T04:43:22.5600990Z Pushed successfully on attempt 1
-```
 
-## What this establishes
+## Caveat (measured, not assumed)
 
-The backfill ran its full candidate set and wrote real output: 2218 candidates scanned, 7 picks processed, 36 features populated, then committed and pushed.
+Binance mirrors answered HTTP 451 for several symbols (9 skipped as API fail/insufficient data, 139 non-Binance, 400 no timestamp), so only 13 of 561 candidates were processed - but the run did real work and pushed it. `BINANCE_FUTURES_DISABLED=True` is a session setting, not a failure.
 
-## Caveat
+## What the next run must show
 
-7 of 2218 is a thin yield and 2081 candidates are skipped for a missing timestamp ('Skipped (no timestamp): 2081') — the upstream pick records, not this job, are what needs fixing. The run is honest about it: the skip reasons are itemised in the summary instead of swallowed.
-
-## Method
-
-Run id resolved from this workflow's own runs endpoint (`branch=main`) — never reused from a neighbouring workflow. Every cited line above was extracted verbatim from that run's own log and re-checked as an exact substring of it; executor echoes (`[command]`, step `with:` blocks, YAML bodies) were excluded, so no line here is source code printed into the log.
+A run whose processed count is not near zero, or an explicit reason the mirror block is expected.

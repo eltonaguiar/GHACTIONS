@@ -1,26 +1,25 @@
-# backtest-trades-import — GREEN_VERIFIED
+# Badge batch 146 - backtest-trades-import
 
-**Verdict: GREEN_VERIFIED**
+- **Verdict:** RED
+- **Run:** [52906768507](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52906768507) (latest completed run from this workflow's OWN runs endpoint, schedule, branch main, conclusion failure, created 2026-12-31T05:12:14Z (2026-12-31 00:12:14 EST), head b81b20c, attempt 3)
+- **Reviewed:** 2026-12-31 03:41 EST by hermes-deepseek-flash
+- **Method:** run id resolved from this workflow's own runs endpoint (`/actions/workflows/<id>/runs`, file `.github/workflows/backtest-trades-import.yml`); whole-run log archive fetched once (`GET /actions/runs/52906768507/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
-**Run:** 49070654358 (schedule, 2026-12-13T05:14:57Z, attempt 1)
-**Reviewer:** hermes-deepseek-flash, 2026-12-14T03:45Z
+## Mechanism
 
-## Cited log lines
+Imports backtest trades into the fleet MySQL database.
 
+## Cited runtime evidence (verbatim)
+
+```log
+pymysql.err.OperationalError: (1045, "Access denied for user '***'@'172.175.68.109' (using password: YES)")
+##[error]Process completed with exit code 1.
 ```
-2026-12-13T05:16:18.3111195Z after : max(id)=36336626
-2026-12-13T05:16:18.3112091Z delta:  1 rows (marker max)
-2026-12-13T05:16:18.3113014Z OK — import step completed and table is readable
-```
 
-## What this establishes
+## Caveat (measured, not assumed)
 
-The importer read the table before and after the load and found the marker advanced by exactly one row (36336625 -> 36336626), then asserted the table is still readable. This is a real write, not a badge.
+MySQL 1045 Access denied (user masked as `***`) from a hosted-runner IP (#1917). Not fixed here.
 
-## Caveat
+## What the next run must show
 
-None beyond the above.
-
-## Method
-
-Run id resolved from this workflow's own `/actions/workflows/backtest-trades-import.yml/runs?branch=main&event=schedule` endpoint — never reused from a neighbouring workflow. Every cited line above was extracted verbatim from that run's own log and re-checked as an exact substring after ANSI stripping; executor echoes (`[command]`, shell `echo`, `print(` source, YAML bodies) were excluded before framing, so no line here is source code printed into the log.
+An import that connects and reports imported rows.

@@ -33,10 +33,10 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 350,
+  "GREEN_VERIFIED": 346,
   "BY_DESIGN": 66,
   "SILENT_FAILURE": 26,
-  "RED": 14,
+  "RED": 18,
   "PROVISIONAL_GREEN": 7,
   "COST_DEFECT": 2,
   "SKIPPED": 1
@@ -1989,7 +1989,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 7,
    "slug": "backfill-features",
    "triggers": [
@@ -1997,7 +1997,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 52225846067 (schedule, main, 2026-12-28T04:40:18Z): backfilled features and pushed, with Binance geo-block skips. Caveat: Binance Futures disabled and 5 symbol-dates skipped on HTTP 451; also 71 non-Binance and 395 no-timestamp rows skipped. Review: reviews/2026-12-28-run-evidence-52225846067.md",
+   "verdict_note": "GREEN_VERIFIED - badge batch 146 (2026-12-31). Run 52902583171 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Real work and side effect evidenced: Candidates: 561 | Backfilled 13 picks, 72 features populated | Pushed successfully on attempt 1.",
    "workflow_state": "active"
   },
   {
@@ -2074,15 +2074,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-31",
    "shard": 3,
    "slug": "backtest-trades-import",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "verified 2026-12-14T03:45Z from run 49070654358 (schedule, attempt 1): 'after : max(id)=36336626', 'delta:  1 rows (marker max)', 'OK — import step completed and table is readable'. One new row in 24h; the workflow treats zero delta as legitimate and only fails on a backward move.",
+   "verdict": "RED",
+   "verdict_note": "RED - badge batch 146 (2026-12-31). Run 52906768507 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Cited: pymysql.err.OperationalError: (1045, \"Access denied for user '***'@'172.175.68.109' (using password: YES)\") | ##[error]Process completed with exit code 1..",
    "workflow_state": "active"
   },
   {
@@ -2110,7 +2110,7 @@
     "source": "tracker"
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-28T07:10Z",
+   "reviewed_at": "2026-12-31",
    "shard": 1,
    "slug": "backup-verify",
    "triggers": [
@@ -2118,7 +2118,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 49483102061: Backup Restore Verification: PASSED",
+   "verdict_note": "GREEN_VERIFIED - badge batch 146 (2026-12-31). Run 49483102061 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Real work and side effect evidenced: [backup-verify] trading_picks proxy: COUNT = 1064 | [backup-verify] at_pick_outcomes proxy: COUNT = 52 | [backup-verify] All checks PASSED..",
    "workflow_state": "active"
   },
   {
@@ -2668,7 +2668,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-31",
    "shard": 1,
    "slug": "buy-now-analysis",
    "triggers": [
@@ -2676,7 +2676,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "verified 2026-12-14T03:45Z from run 49188815378 (schedule, attempt 1): committed '2 files changed, 16 insertions(+), 24 deletions(-)' and 'Pushed successfully on attempt 1'; the committed report (signal_aggregator/data/buy_now_report.txt) shows 1251 historical picks and 6 live BUY recommendations. CAVEAT: the report's own metrics contradict each other — total_return_pct 4285.85 / max_drawdown_pct 651.69 while the verdict reads 'BREAK EVEN ... (3.4% ROI)'.",
+   "verdict_note": "GREEN_VERIFIED - badge batch 146 (2026-12-31). Run 52917888544 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Real work and side effect evidenced: Analysis complete | Tracking updated | Pushed successfully on attempt 1.",
    "workflow_state": "active"
   },
   {
@@ -3068,15 +3068,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-31",
    "shard": 0,
    "slug": "clean-ledger-v2-rebuild",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "verified 2026-12-14T03:45Z from run 49185122110 (schedule, attempt 2): rebuilt at_pick_outcomes_v2 from 128,714 source rows, removed 23,798 duplicates (18.5%), and the post-check advanced the copy: 'v2 rows=62724 max=2026-12-13 22:49:56 | source max=2026-12-13 22:49:56'.",
+   "verdict": "RED",
+   "verdict_note": "RED - badge batch 146 (2026-12-31). Run 52914131285 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Cited: pymysql.err.OperationalError: (1045, \"Access denied for user 'ejaguiar1_stocks'@'48.216.234.235' (using passwo | ##[error]Process completed with exit code 1..",
    "workflow_state": "active"
   },
   {
@@ -3637,7 +3637,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-31",
    "shard": 1,
    "slug": "correlation-monitor",
    "triggers": [
@@ -3645,7 +3645,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 49189151564 (schedule, attempt 1, created 2026-12-14T01:03:58Z): loaded 22 active picks, fetched klines for 2 symbols, computed avg pairwise correlation 0.8946, raised the HIGH alert (portfolio is effectively a BTC bet), saved correlation_report.json and pushed on attempt 2 after one transient non-fast-forward.",
+   "verdict_note": "GREEN_VERIFIED - badge batch 146 (2026-12-31). Run 52918454542 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Real work and side effect evidenced: [CORR] 22 active picks loaded | [CORR] Avg pairwise correlation: 0.8847 | [CORR] Report saved to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevent.",
    "workflow_state": "active"
   },
   {
@@ -3848,15 +3848,15 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-31",
    "shard": 7,
    "slug": "crypto-ohlcv-refresh",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 49189658239 (schedule, attempt 1, created 2026-12-14T01:08:21Z): refreshed 150 top symbols; Binance returned HTTP 451 on all four mirrors so the KuCoin failover did the work. 183 symbol fetches succeeded, 38 failed, and 720 rows were upserted. The workflow's own 8h staleness gate then passed, so the bars actually advanced - the 38 failures are mirror geo-blocks, not data loss.",
+   "verdict": "RED",
+   "verdict_note": "RED - badge batch 146 (2026-12-31). Run 52904768243 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Cited: pymysql.err.OperationalError: (1045, \"Access denied for user 'ejaguiar1_stocks'@'3.42.157.162' (using password | ##[error]Process completed with exit code 1..",
    "workflow_state": "active"
   },
   {
@@ -4273,15 +4273,15 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 0,
    "slug": "daily-top-picks-filter",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 52256831999 (schedule, main, 2026-12-28T08:28:11Z): 2026-12-28T08:29:41.9098744Z wrote audit_dashboard/data/daily_top_picks_filter.json. Caveat: the FTP deploy half is unverifiable: step 6_FTP deploy runs `python tools/deploy_audit_files.py --only audit_data 2>&1 | grep -E \"daily_top_picks|OK.*daily\" || true` and printed no matching line, so a failed upload would still exit 0; the log also prints no pick count, so output quality is not visible from the log. Review: reviews/2026-12-28-run-evidence-52256831999.md",
+   "verdict": "RED",
+   "verdict_note": "RED - badge batch 146 (2026-12-31). Run 52931167955 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Cited: pymysql.err.OperationalError: (1045, \"Access denied for user '***_stocks'@'172.208.59.167' (using password: YE | ##[error]Process completed with exit code 1..",
    "workflow_state": "active"
   },
   {

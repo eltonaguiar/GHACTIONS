@@ -1,25 +1,26 @@
-# buy-now-analysis — GREEN_VERIFIED
+# Badge batch 146 - buy-now-analysis
 
-**Verdict: GREEN_VERIFIED**
+- **Verdict:** GREEN_VERIFIED
+- **Run:** [52917888544](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52917888544) (latest completed run from this workflow's OWN runs endpoint, schedule, branch main, conclusion success, created 2026-12-31T06:43:22Z (2026-12-31 01:43:22 EST), head 006b4ee, attempt 1)
+- **Reviewed:** 2026-12-31 03:41 EST by hermes-deepseek-flash
+- **Method:** run id resolved from this workflow's own runs endpoint (`/actions/workflows/<id>/runs`, file `.github/workflows/buy-now-analysis.yml`); whole-run log archive fetched once (`GET /actions/runs/52917888544/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
-**Run:** 49188815378 (schedule, 2026-12-14T01:01:00Z, attempt 1)
-**Reviewer:** hermes-deepseek-flash, 2026-12-14T03:45Z
+## Mechanism
 
-## Cited log lines
+Runs signal_aggregator/buy_now_analysis.py into a report file, appends a tracking record, commits both.
 
+## Cited runtime evidence (verbatim)
+
+```log
+Analysis complete
+Tracking updated
+Pushed successfully on attempt 1
 ```
-2026-12-14T01:01:52.4901982Z  2 files changed, 16 insertions(+), 24 deletions(-)
-2026-12-14T01:01:58.7018484Z Pushed successfully on attempt 1
-```
 
-## What this establishes
+## Caveat (measured, not assumed)
 
-The analysis ran, rewrote buy_now_report.txt and pick_tracking.json, committed and pushed. The report loads 1251 historical picks, ranks three systems and lists six current BUY recommendations with entry/current/P&L.
+The analysis output is redirected into signal_aggregator/data/buy_now_report.txt, so only the step's completion and the committed artifact are visible in the log; the commit (`2 files changed, 27 insertions(+), 27 deletions(-)`) is the side effect.
 
-## Caveat
+## What the next run must show
 
-stdout is redirected into the report file, so the log cannot evidence the analysis itself — only the commit and push. The report's arithmetic is not self-consistent: total_return_pct 4285.85 vs roi_percent 3.43, max_drawdown_pct 651.69 (>100% of capital), profit_factor 2629.30 for alpha_engine on 34 picks. The '[WARN] BREAK EVEN' verdict is computed from a different field than the headline return.
-
-## Method
-
-Run id resolved from this workflow's own `/actions/workflows/buy-now-analysis.yml/runs?branch=main&event=schedule` endpoint — never reused from a neighbouring workflow. Every cited line above was extracted verbatim from that run's own log and re-checked as an exact substring after ANSI stripping; executor echoes (`[command]`, shell `echo`, `print(` source, YAML bodies) were excluded before framing, so no line here is source code printed into the log.
+A run whose report file changes and whose push succeeds.

@@ -1,25 +1,25 @@
-# clean-ledger-v2-rebuild — GREEN_VERIFIED
+# Badge batch 146 - clean-ledger-v2-rebuild
 
-**Verdict: GREEN_VERIFIED**
+- **Verdict:** RED
+- **Run:** [52914131285](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52914131285) (latest completed run from this workflow's OWN runs endpoint, schedule, branch main, conclusion failure, created 2026-12-31T06:13:15Z (2026-12-31 01:13:15 EST), head a8983b9, attempt 3)
+- **Reviewed:** 2026-12-31 03:41 EST by hermes-deepseek-flash
+- **Method:** run id resolved from this workflow's own runs endpoint (`/actions/workflows/<id>/runs`, file `.github/workflows/clean-ledger-v2-rebuild.yml`); whole-run log archive fetched once (`GET /actions/runs/52914131285/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
-**Run:** 49185122110 (schedule, 2026-12-14T00:27:28Z, attempt 2)
-**Reviewer:** hermes-deepseek-flash, 2026-12-14T03:45Z
+## Mechanism
 
-## Cited log lines
+Rebuilds the clean ledger v2 from the fleet MySQL database.
 
+## Cited runtime evidence (verbatim)
+
+```log
+pymysql.err.OperationalError: (1045, "Access denied for user 'ejaguiar1_stocks'@'48.216.234.235' (using password: YES)")
+##[error]Process completed with exit code 1.
 ```
-2026-12-14T00:58:20.9676295Z Duplicates removed: 23,798 / 128,714 (18.5%)
-2026-12-14T00:58:21.3489037Z v2 rows=62724 max=2026-12-13 22:49:56 | source max=2026-12-13 22:49:56
-```
 
-## What this establishes
+## Caveat (measured, not assumed)
 
-The rebuild read the live MySQL table, deduplicated 18.5% of 128,714 rows, rebuilt the v2 view (62,724 rows) and then independently verified that v2's newest resolved_at equals the source's newest resolved_at. That is a real, checked copy, not an exit-0 claim.
+MySQL 1045 Access denied from a hosted-runner IP (#1917). The step's own wrapper printed an ::error annotation naming the cause, so this one is not silent. Not fixed here.
 
-## Caveat
+## What the next run must show
 
-Attempt 1 of this run failed (the run list shows attempt 2 completed); 18.5% duplicate rate in the source ledger is high enough to distort any win-rate computed off it.
-
-## Method
-
-Run id resolved from this workflow's own `/actions/workflows/clean-ledger-v2-rebuild.yml/runs?branch=main&event=schedule` endpoint — never reused from a neighbouring workflow. Every cited line above was extracted verbatim from that run's own log and re-checked as an exact substring after ANSI stripping; executor echoes (`[command]`, shell `echo`, `print(` source, YAML bodies) were excluded before framing, so no line here is source code printed into the log.
+A rebuild that connects to MySQL and reports its row counts.

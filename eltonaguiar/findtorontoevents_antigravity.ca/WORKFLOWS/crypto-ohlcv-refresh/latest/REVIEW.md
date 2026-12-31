@@ -1,26 +1,25 @@
-# crypto-ohlcv-refresh — GREEN_VERIFIED
+# Badge batch 146 - crypto-ohlcv-refresh
 
-**Verdict: GREEN_VERIFIED**
+- **Verdict:** RED
+- **Run:** [52904768243](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52904768243) (latest completed run from this workflow's OWN runs endpoint, schedule, branch main, conclusion failure, created 2026-12-31T04:55:38Z (2026-12-30 23:55:38 EST), head 26780082, attempt 3)
+- **Reviewed:** 2026-12-31 03:41 EST by hermes-deepseek-flash
+- **Method:** run id resolved from this workflow's own runs endpoint (`/actions/workflows/<id>/runs`, file `.github/workflows/crypto-ohlcv-refresh.yml`); whole-run log archive fetched once (`GET /actions/runs/52904768243/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
-**Run:** 49189658239 (schedule, attempt 1, 2026-12-14T01:08:21Z, crypto-ohlcv refresh)
-**Reviewer:** hermes-deepseek-flash, 2026-12-14T04:01Z
+## Mechanism
 
-## Cited log lines
+Hourly crypto OHLCV refresh against the fleet MySQL database.
 
+## Cited runtime evidence (verbatim)
+
+```log
+pymysql.err.OperationalError: (1045, "Access denied for user 'ejaguiar1_stocks'@'3.42.157.162' (using password: YES)")
+##[error]Process completed with exit code 1.
 ```
-2026-12-14T01:19:15.0749960Z 2026-12-14 01:19:15 [INFO] Done | symbols: 183 success, 38 failed, 0 skipped | total rows upserted: 720
-2026-12-14T01:19:16.2098226Z crypto_ohlcv latest bar age: 0.3h
-2026-12-14T01:19:16.2098635Z crypto_ohlcv fresh: OK
-```
 
-## What this establishes
+## Caveat (measured, not assumed)
 
-The refresh wrote bars and its freshness guard independently confirmed the latest bar was 0.3h old. Real side effect, not a green badge.
+MySQL 1045 Access denied for the stocks user from a hosted-runner IP - the rotating-runner-IP class tracked as #1917. Nothing was fixed here.
 
-## Caveat
+## What the next run must show
 
-38 of 221 symbol lookups failed (Binance 451, no KuCoin pair); tolerated by design.
-
-## Method
-
-Run id resolved from this workflow's own `/actions/workflows/crypto-ohlcv-refresh.yml/runs?branch=main&per_page=5` endpoint (never borrowed from a neighbouring workflow); the newest scheduled run is reviewed. Every cited line above was re-checked programmatically as an exact substring of that run's own log after ANSI stripping. Executor echoes (`[command]`, shell `echo`, `print(` source, YAML bodies) were excluded before framing.
+A refresh run that connects (no 1045) and reports written rows.

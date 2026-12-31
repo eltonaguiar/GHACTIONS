@@ -1,98 +1,100 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 2.0,
-  "failure_pct": 0.0,
-  "minutes": 16.0,
-  "runs": 8,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/backfill-features/logs/",
-   "run_id": 47987987535
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 2.0,
+    "failure_pct": 0.0,
+    "minutes": 16.0,
+    "runs": 8,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/backfill-features/jobs_47987987535.json",
-   "run_id": 47987987535
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/backfill-features/logs/",
+      "run_id": 47987987535
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/backfill-features/jobs_47987987535.json",
+      "run_id": 47987987535
+    },
+    "workflow_yml": {
+      "sha256": "1dad7999aad7ce5d5453c14d03915e73faae5f78cd9b2c96d40e17327d8f4d03",
+      "bytes": 2171,
+      "git_blob_sha": "e3764d1d13bee0f5fa2b7bc9b8b1ec67b59ff40f",
+      "captured_at": "2026-12-22T12:26:30Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "1dad7999aad7ce5d5453c14d03915e73faae5f78cd9b2c96d40e17327d8f4d03",
-   "bytes": 2171,
-   "git_blob_sha": "e3764d1d13bee0f5fa2b7bc9b8b1ec67b59ff40f",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "backfill-features.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 49067950155,
-  "conclusion": "success",
-  "at": "2026-12-13T04:42:29Z",
-  "branch": "main"
- },
- "path": ".github/workflows/backfill-features.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-28",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 7,
- "slug": "backfill-features",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "Run 52225846067 (schedule, main, 2026-12-28T04:40:18Z): backfilled features and pushed, with Binance geo-block skips. Caveat: Binance Futures disabled and 5 symbol-dates skipped on HTTP 451; also 71 non-Binance and 395 no-timestamp rows skipped. Review: reviews/2026-12-28-run-evidence-52225846067.md",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.37,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 8,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "alpha_engine/data/closed_picks.json"
+  "file": "backfill-features.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 49067950155,
+    "conclusion": "success",
+    "at": "2026-12-13T04:42:29Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/backfill-features.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 7,
+  "slug": "backfill-features",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 371,
-  "per_path": {
-   "alpha_engine/data/closed_picks.json": {
-    "non_writer_readers": 371,
-    "sample": [
-     "KIMI_RISEOFTHECLAW/signal_tracker.py",
-     "alpha_engine/active_picks_sync.py",
-     "alpha_engine/adaptive_stops.py",
-     "alpha_engine/adaptive_tp_sl.py",
-     "alpha_engine/adaptive_trust_tuner.py",
-     "alpha_engine/advanced_risk_system.py"
-    ]
-   }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "GREEN_VERIFIED - badge batch 146 (2026-12-31). Run 52902583171 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Real work and side effect evidenced: Candidates: 561 | Backfilled 13 picks, 72 features populated | Pushed successfully on attempt 1.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 3,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.37,
+    "source": "gha_job_tracker.sqlite3"
   },
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 52225846067
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 8,
+    "failure_rate": 0.0,
+    "avg_minutes": 2.0,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "alpha_engine/data/closed_picks.json"
+    ],
+    "missing_on_main": [],
+    "non_writer_readers": 371,
+    "per_path": {
+      "alpha_engine/data/closed_picks.json": {
+        "non_writer_readers": 371,
+        "sample": [
+          "KIMI_RISEOFTHECLAW/signal_tracker.py",
+          "alpha_engine/active_picks_sync.py",
+          "alpha_engine/adaptive_stops.py",
+          "alpha_engine/adaptive_tp_sl.py",
+          "alpha_engine/adaptive_trust_tuner.py",
+          "alpha_engine/advanced_risk_system.py"
+        ]
+      }
+    },
+    "runs_per_day": 1,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 52902583171,
+  "reviewed_by": "hermes-deepseek-flash",
+  "last_reviewed_utc": "2026-12-31T08:41:00Z"
 }
