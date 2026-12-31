@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 67,
-  "GREEN_VERIFIED": 337,
+  "GREEN_VERIFIED": 334,
   "SILENT_FAILURE": 32,
   "PROVISIONAL_GREEN": 5,
-  "RED": 22,
+  "RED": 25,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 116,
-  "STABLE": 312,
+  "ACTIVE_WORK": 119,
+  "STABLE": 309,
   "ONE_OFF_ARCHIVE": 35,
   "DISABLED_FEATURE_RESIDUAL": 3
  },
@@ -9148,7 +9148,7 @@
     "workflow_dispatch"
    ],
    "crons": 3,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -9163,16 +9163,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-28T07:56Z",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48733902018,
-    "conclusion": "success",
-    "at": "2026-12-11T07:08:46Z",
+    "id": 52920729194,
+    "conclusion": "failure",
+    "at": "2026-12-31T07:05:51Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48733902018,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "RED run 52920729194: CORRECTED from GREEN_VERIFIED: newest main run failed (DB access denied for ejaguiar1_stocks from runner IP, exit 1)",
    "cost": {
     "minutes": 24.0,
     "runs": 24,
@@ -9180,7 +9180,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "run 52245066430: archive/health/maintenance ok; caveat meme+sports+horizon+top_picks sub-DB errors, 11 active alerts"
+   "verdict_note": "RED run 52920729194: CORRECTED from GREEN_VERIFIED: newest main run failed (DB access denied for ejaguiar1_stocks from runner IP, exit 1)"
   },
   {
    "slug": "growth-stock-screener-daily",
@@ -9345,15 +9345,15 @@
     "runs": 2,
     "source": "tracker"
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "at": "2026-12-07T06:36:28Z",
-    "branch": "main",
+    "id": 52240096578,
     "conclusion": "success",
-    "id": 47764827921
+    "at": "2026-12-28T06:31:32Z",
+    "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 47764827921,
+   "last_verified_run_id": 52240096578,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 3.0,
@@ -9362,7 +9362,7 @@
     "avg_minutes_per_run": 3.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "CLOSED AS TRANSIENT, ROOT-CAUSED (hermes-mercury3, 2026-12-10). Run #34, 2026-12-09T10:45Z: zero-job startup failure. That was not a workflow defect: at SHA 73ce5df93dc496d6691258f564bfec7488729149 on branch fix/forward-trackers-20261209 this file carried UNRESOLVED MERGE-CONFLICT MARKERS (<<<<<<< HEAD / ======= / >>>>>>> origin/main), so GitHub could not parse it - the run is named after the file PATH instead of the workflow name, has 0 jobs, and concludes failure. The same SHA produced the whole storm (34 zero-job runs). Main is clean: this file parses on origin/main with 1 job and 0 conflict markers. Cadence is Mondays 06:09Z, and no scheduled run has occurred since the storm, so no fresh cron has failed. GUARD CAVEAT: the zero-job guard's 0/300 is NOT the proof - 100 runs span roughly 8 minutes in this repo, so 300 runs covers ~25 minutes and the 12-09 runs sit far outside that window. RESIDUAL RISK (not fixed, needs an owner decision): the branch still exists at that SHA with the markers intact (backup-verify.yml 27, weekly-filter.yml 6), so do not push to it or open a PR from it - any push re-breaks the same workflows."
+   "verdict_note": "GREEN_VERIFIED run 52240096578: backtest pushed on attempt 1 after both guards passed"
   },
   {
    "slug": "h103-forward-logger",
@@ -9394,7 +9394,7 @@
    "last_completed_run": {
     "id": 46668893278,
     "conclusion": "success",
-    "at": "2026-12-01T14:35:26Z",
+    "at": "2026-12-01T14:34:12Z",
     "branch": "main"
    },
    "final_state": "STABLE",
@@ -9407,7 +9407,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "GREEN_VERIFIED run 46668893278: monthly forward record logged (n=6/100) and pushed (62a8da21)."
+   "verdict_note": "GREEN_VERIFIED run 46668893278: monthly forward record logged (n=6/100) and pushed"
   },
   {
    "slug": "h323-equity-forward-driver",
@@ -9573,15 +9573,15 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-28T06:13Z",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48791200422,
+    "id": 52988883428,
     "conclusion": "success",
-    "at": "2026-12-11T13:25:39Z",
+    "at": "2026-12-31T15:16:10Z",
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48791200422,
+   "last_verified_run_id": 52988883428,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 755.0,
@@ -9590,7 +9590,7 @@
     "avg_minutes_per_run": 4.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "run 52230509580: caveat - Evaluations written: 0; ANALYSIS COMPLETE; 5f80e15bc..6d2f793a4 HEAD -> main; Pushed successfully on attempt 1"
+   "verdict_note": "GREEN_VERIFIED run 52988883428: learner pushed on attempt 2 after a lost race"
   },
   {
    "slug": "hoffman-tracker",
@@ -9603,7 +9603,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -9618,16 +9618,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-28T06:13Z",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48782504011,
-    "conclusion": "success",
-    "at": "2026-12-11T12:28:15Z",
+    "id": 52963696590,
+    "conclusion": "failure",
+    "at": "2026-12-31T12:21:33Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48782504011,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "RED run 52963696590: CORRECTED from GREEN_VERIFIED: newest main run failed (DB access denied for ejaguiar1_stocks from runner IP, exit 1)",
    "cost": {
     "minutes": 34.0,
     "runs": 32,
@@ -9635,7 +9635,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "run 52196216880: caveat - log-only report (OPEN POSITIONS (3)); no commit step and Discord webhooks unset, so nothing persisted"
+   "verdict_note": "RED run 52963696590: CORRECTED from GREEN_VERIFIED: newest main run failed (DB access denied for ejaguiar1_stocks from runner IP, exit 1)"
   },
   {
    "slug": "honest-kill-switch",
@@ -9648,7 +9648,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -9663,16 +9663,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48786769743,
-    "conclusion": "success",
-    "at": "2026-12-11T12:54:56Z",
+    "id": 52967672600,
+    "conclusion": "failure",
+    "at": "2026-12-31T12:49:58Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
+   "final_state": "ACTIVE_WORK",
    "last_verified_run_id": 52422057630,
-   "feature_disabled_note": "",
+   "feature_disabled_note": "RED run 52967672600: CORRECTED from GREEN_VERIFIED: newest main run failed (DB access denied for ejaguiar1_stocks from runner IP, exit 1)",
    "cost": {
     "minutes": 18.0,
     "runs": 16,
@@ -9680,7 +9680,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Badge-evidence review 2026-12-29 (run 52422057630, schedule on main, success): real side effect - re-evaluated 58 killed strategies (77.3% kill rate), committed 'honest-kill-switch: re-evaluate 2026-12-29 01:05 UTC [skip ci]' and pushed on attempt 2 after one ref-lock race. GREEN_VERIFIED held."
+   "verdict_note": "RED run 52967672600: CORRECTED from GREEN_VERIFIED: newest main run failed (DB access denied for ejaguiar1_stocks from runner IP, exit 1)"
   },
   {
    "slug": "hourly-master-picks",
@@ -9708,11 +9708,11 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48795837018,
+    "id": 52993659741,
     "conclusion": "success",
-    "at": "2026-12-11T13:50:17Z",
+    "at": "2026-12-31T15:48:12Z",
     "branch": "main"
    },
    "final_state": "STABLE",
@@ -9725,7 +9725,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-verified 48608908220 (2026-12-10T17:49Z): Active systems 3/10, 40 signals, 35 consensus, committed '1 file changed, 209 insertions(+), 689 deletions(-)' and 'Pushed successfully on attempt 2' after a ref-lock race. Degradation: six sources fail remote fetch with 'unexpected mimetype: text/plain' and fall back to local copies - feed layer 70% broken while the pipeline still reports green."
+   "verdict_note": "GREEN_VERIFIED run 52993659741: master-picks tracker committed and pushed"
   },
   {
    "slug": "hub-sync",
@@ -9860,11 +9860,11 @@
      }
     ]
    },
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48721851970,
+    "id": 52909121220,
     "conclusion": "success",
-    "at": "2026-12-11T05:37:13Z",
+    "at": "2026-12-31T05:31:30Z",
     "branch": "main"
    },
    "final_state": "STABLE",
@@ -9877,7 +9877,7 @@
     "avg_minutes_per_run": 1.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Badge-evidence review 2026-12-29 (run 52232314078, schedule on main, success): regenerated hyro_quan_bridge.json (commit f492f40e, '1 file changed, 303 insertions(+), 305 deletions(-)'), rebased onto a822a9da and pushed b097a716 to main. GREEN_VERIFIED held."
+   "verdict_note": "GREEN_VERIFIED run 52909121220: hyro_quan_bridge.json regenerated, rebased and pushed"
   },
   {
    "slug": "hyro-daily",
