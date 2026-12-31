@@ -1,82 +1,83 @@
 {
-  "schema": "gha-workflow/v1",
-  "slug": "weekly_score_quartile_spread",
-  "file": "weekly_score_quartile_spread.yml",
-  "path": ".github/workflows/weekly_score_quartile_spread.yml",
-  "category": "scheduled",
-  "shard": 5,
-  "kind": "active",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
-  ],
-  "crons": 1,
-  "runtime_verified": true,
-  "last_completed_run": {
-    "id": 47846940429,
-    "conclusion": "success",
-    "at": "2026-12-07T14:52:48Z",
-    "branch": "main"
+ "schema": "gha-workflow/v1",
+ "slug": "weekly_score_quartile_spread",
+ "file": "weekly_score_quartile_spread.yml",
+ "path": ".github/workflows/weekly_score_quartile_spread.yml",
+ "category": "scheduled",
+ "shard": 5,
+ "kind": "active",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "crons": 1,
+ "runtime_verified": true,
+ "last_completed_run": {
+  "id": 47846940429,
+  "conclusion": "success",
+  "at": "2026-12-07T14:52:48Z",
+  "branch": "main"
+ },
+ "verdict": "PROVISIONAL_GREEN",
+ "verdict_note": "batch 13 re-evidencing 2026-12-31 from run 52319449044 (success, schedule, main, 2026-12-28T14:53Z): Score/PnL quartile analysis wrote tools/data/score_pnl_analysis.json with real spearman values and committed 53aa25405 (pushed on attempt 1), but cot_lag_corrector in the same run reported \"DB fetch returned no rows ... ",
+ "evidence": {
+  "log": {
+   "run_id": 47846940429,
+   "files": 1,
+   "path": "runs/weekly_score_quartile_spread/logs/"
   },
-  "verdict": "GREEN_VERIFIED",
-  "verdict_note": "2026-12-31 badge batch 11: GREEN_VERIFIED on run 52319449044 - tools/data/score_pnl_analysis.json was refreshed (429 insertions, 429 deletions) and pushed 2c1de9537..53aa25405 on attempt 1.",
-  "evidence": {
-    "log": {
-      "run_id": 47846940429,
-      "files": 1,
-      "path": "runs/weekly_score_quartile_spread/logs/"
-    },
-    "run_json": {
-      "run_id": 47846940429,
-      "jobs": 1,
-      "path": "runs/weekly_score_quartile_spread/jobs_47846940429.json"
-    },
-    "workflow_yml": {
-      "sha256": "b8ba09cee4d7bdabfee7fc8fa4fc7947a229c421c7b2e09a87f454a1df4a9902",
-      "bytes": 2374,
-      "git_blob_sha": "addffdd98d39cb5047fe79340519df7d6783d2c4",
-      "captured_at": "2026-12-22T12:19:34Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
+  "run_json": {
+   "run_id": 47846940429,
+   "jobs": 1,
+   "path": "runs/weekly_score_quartile_spread/jobs_47846940429.json"
   },
-  "claimed_by": null,
-  "reviewed_at": "2026-12-31",
-  "cost": {
-    "window": "2026-12 export (windows A+B)",
-    "minutes": 2.0,
-    "runs": 1,
-    "failure_pct": 0.0,
-    "avg_minutes_per_run": 2.0,
-    "wasted_minutes": 0.0,
-    "source": "actions usage export (workflow minutes + failure rate)"
-  },
-  "event_type": "schedule",
-  "priority_quadrant": "Q?",
-  "workflow_state": "active",
-  "metrics_measured": {
-    "runs": 2,
-    "failures": 0,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.02,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "priority": {
-    "quadrant": "Q?",
-    "reason": "sample too small (n=2 < 5) - not evidence of low value",
-    "source": "tracker",
-    "runs": 2,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.02,
-    "flags": [],
-    "findings": []
-  },
-  "output_chain_auto": {
-    "derived_state": "none",
-    "writes": [],
-    "note": "no concrete data path in any 'git add'",
-    "runs_per_day": 1,
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
-  },
-  "last_verified_run_id": 51095054286
+  "workflow_yml": {
+   "sha256": "b8ba09cee4d7bdabfee7fc8fa4fc7947a229c421c7b2e09a87f454a1df4a9902",
+   "bytes": 2374,
+   "git_blob_sha": "addffdd98d39cb5047fe79340519df7d6783d2c4",
+   "captured_at": "2026-12-22T12:19:34Z",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "claimed_by": null,
+ "reviewed_at": "2026-12-31T17:49Z",
+ "cost": {
+  "window": "2026-12 export (windows A+B)",
+  "minutes": 2.0,
+  "runs": 1,
+  "failure_pct": 0.0,
+  "avg_minutes_per_run": 2.0,
+  "wasted_minutes": 0.0,
+  "source": "actions usage export (workflow minutes + failure rate)"
+ },
+ "event_type": "schedule",
+ "priority_quadrant": "Q?",
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 2,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_minutes": 1.02,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q?",
+  "reason": "sample too small (n=2 < 5) - not evidence of low value",
+  "source": "tracker",
+  "runs": 2,
+  "failure_rate": 0.0,
+  "avg_minutes": 1.02,
+  "flags": [],
+  "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "writes": [],
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "last_verified_run_id": "52319449044",
+ "reviewed_by": "hermes-deepseek-flash"
 }

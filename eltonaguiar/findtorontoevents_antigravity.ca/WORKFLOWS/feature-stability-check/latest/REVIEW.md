@@ -1,23 +1,26 @@
-# feature-stability-check — GREEN_VERIFIED
+# feature-stability-check - badge re-evidencing (batch 13, 2026-12-31)
 
-**Verdict: GREEN_VERIFIED**
+- **Verdict:** GREEN_VERIFIED
+- run: 52241791281 (schedule, main, success, 2026-12-28T06:44Z)
+- workflow: .github/workflows/feature-stability-check.yml
+- reviewed_by: hermes-deepseek-flash
 
-- **Run:** 50744958021 (schedule, run_number 38, created 2026-12-21T06:41:29Z, completed 2026-12-21T09:34:46Z, conclusion `success`, head `ed5772c3ee0f4ba7ad10d2c0d6cea2fdd0e50741`)
-- **Reviewer:** hermes-deepseek-flash, 2026-12-22T15:39:23Z
-- **Evidence:** `reviews/REVIEW-EVIDENCE-2026-12-22-badge-recheck.md` (re-adjudication of badge-only batch `WORKFLOWS/findtorontoevents_antigravity.ca/reviews/2026-12-21-tick-T288-badge-batch-31-SILENT_FAILURE.md`)
+## Evidence (verbatim runtime lines)
 
-## Why
-
-Weekly feature stability analysis ran: 5 training cycles, 8 stable, 2 unstable features, 1 redundant pair, 34 of 37 features recommended for removal (many `dead for 39 consecutive reports`); committed 6 files (`344e0669`) and pushed. Its stored `latest/REVIEW.md` said PROVISIONAL_GREEN (pending log re-check); this log confirms real work. Content note: report only - the 34 dead features are recomme
-
-## Cited log line(s) from run 50744958021
-
+```text
+2026-12-28T06:44:37.5692847Z [feature_stability] Stability: 6 cycles, 6 stable, 5 unstable
+2026-12-28T06:44:37.8233335Z [main 7383df22] feature-stability: weekly analysis 2026-12-28 [skip ci]
+2026-12-28T06:44:44.9373508Z Pushed successfully on attempt 1
 ```
-2026-12-21T09:34:39.2443188Z FEATURE STABILITY MONITOR -- Full Analysis
-2026-12-21T09:34:39.2444524Z [feature_stability] Stability: 5 cycles, 8 stable, 2 unstable
-2026-12-21T09:34:39.2449438Z   Dead features to remove:   34
-2026-12-21T09:34:39.2479074Z WARNING: 2 unstable features, 34 removals recommended
-2026-12-21T09:34:39.3417569Z [main 344e0669] feature-stability: weekly analysis 2026-12-21 [skip ci]
-2026-12-21T09:34:39.3418058Z  6 files changed, 222 insertions(+), 194 deletions(-)
-2026-12-21T09:34:44.5724046Z Pushed successfully on attempt 1
-```
+
+## Mechanism
+
+Weekly stability analysis ran end to end: 6 cycles measured (6 stable, 5 unstable features, 34 dead features recommended for removal), the data files were committed as 7383df22 and pushed on attempt 1. The unstable/dead counts are the monitor's findings, not a workflow failure.
+
+## Next run must show
+
+next weekly run commits alpha_engine/data/feature_importance_history.json + feature_dead_history.json again and prints a Stability: line with a nonzero cycle count.
+
+## Superseded
+
+Previous latest review was replaced; its history remains under reviews/.

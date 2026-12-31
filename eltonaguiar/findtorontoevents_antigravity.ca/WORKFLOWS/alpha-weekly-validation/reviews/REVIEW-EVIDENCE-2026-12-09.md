@@ -30,3 +30,9 @@ fix the class named above, then confirm the marker is absent from the NEXT run's
 
 - logs read: 2 (526 lines) from `runs/alpha-weekly-validation/logs/`
 - judged from log text, not from the run conclusion (see GHA_REVIEW_PROTOCOL.md)
+
+## Superseded 2026-12-31
+
+**Verdict: GREEN_VERIFIED**
+
+The `module_not_found` marker this review flagged (`No module named 'pymysql'`) is gone. The workflow's install step now installs pymysql, and run **52241807679** (2026-12-28, schedule, main, success) logs `[rolling_wf] Loaded 6073 intrabar-honest rows from DB` and pushes its validation commit. Re-evidencing: `reviews/2026-12-31-tick-badge-batch-13-alpha-weekly-validation.md`.

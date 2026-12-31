@@ -1,14 +1,26 @@
-# value_screener_weekly — GREEN_VERIFIED
-**Review:** 2026-12-08 23:02:21 (in-parent batch)
-**Verdict:** GREEN_VERIFIED — parallel review: recent runs success.
-**Next run must show:** success.
+# value_screener_weekly - badge re-evidencing (batch 13, 2026-12-31)
 
-## 2026-12-27 batch-106 re-verification
+- **Verdict:** GREEN_VERIFIED
+- run: 52242127936 (schedule, main, success, 2026-12-28T07:00Z)
+- workflow: .github/workflows/value_screener_weekly.yml
+- reviewed_by: hermes-deepseek-flash
 
-Verdict stays `GREEN_VERIFIED`; this is now backed by run id + runtime log, not the badge. Run **50745298972** resolved from this workflow's own runs endpoint: event `schedule`, head branch `main`, head sha `9eb6d01332f2902587d959473c3099c09759cedd`, created 2026-12-21T06:44:01Z, conclusion `success` (job `run-value-screener` 156589615550, success).
+## Evidence (verbatim runtime lines)
 
-- `2026-12-21 06:56:17,655 INFO __main__: Wrote 228 picks to alpha_engine/data/active_picks.json`
-- `2026-12-21 06:56:17,659 INFO __main__: Wrote 22 picks to alpha_engine/data/value_screener_picks.json`
-- `Fresh picks: alpha_engine/data/value_screener_picks.json generated_at=2026-12-21T06:56:17.655535+00:00 n_emitted=22`
+```text
+2026-12-28T07:00:03.2049415Z 2026-12-28 07:00:03,204 INFO __main__: Wrote 22 picks to alpha_engine/data/value_screener_picks.json
+2026-12-28T07:00:03.3420144Z Fresh picks: alpha_engine/data/value_screener_picks.json generated_at=2026-12-28T07:00:03.201862+00:00 n_emitted=22
+2026-12-28T07:00:17.4022938Z [main 23c1d3db588] chore(ueps): value screener run 2026-12-28 [skip ci]
+```
 
-Note: the newest run overall for this workflow is a push run on 2026-12-24 (**51675986152**) with **zero jobs** - a startup failure of the pushed tree at sha `eea0ecd2` (shared with many workflows), not a step failure of this workflow. The newest completed scheduled run is the one cited above.
+## Mechanism
+
+Screener built 49 inputs from a 51-ticker universe, wrote 105 picks to active_picks.json and 22 to value_screener_picks.json, passed its own freshness gate (Fresh picks ... n_emitted=22), and committed 23c1d3db588 which was pushed on attempt 1.
+
+## Next run must show
+
+next weekly run prints "Fresh picks: ... n_emitted=<n>" and pushes a chore(ueps) commit.
+
+## Superseded
+
+Previous latest review was replaced; its history remains under reviews/.
