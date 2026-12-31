@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 67,
-  "GREEN_VERIFIED": 315,
-  "SILENT_FAILURE": 39,
+  "GREEN_VERIFIED": 312,
+  "SILENT_FAILURE": 42,
   "PROVISIONAL_GREEN": 5,
   "RED": 37,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 138,
-  "STABLE": 290,
+  "ACTIVE_WORK": 141,
+  "STABLE": 287,
   "ONE_OFF_ARCHIVE": 35,
   "DISABLED_FEATURE_RESIDUAL": 3
  },
@@ -331,13 +331,13 @@
     "runs": 16,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-22",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "at": "2026-12-22T00:35:18Z",
+    "at": "2026-12-31T12:21:56Z",
     "branch": "main",
     "conclusion": "success",
     "head_sha": "f0fa8e9d8da09fbf3106f6aa225872af5b3f40ec",
-    "id": 50936281431
+    "id": 52963748455
    },
    "final_state": "STABLE",
    "last_verified_run_id": 50936281431,
@@ -349,7 +349,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "GREEN_VERIFIED (promoted from PROVISIONAL_GREEN) 2026-12-22. Run 50936281431 (schedule, attempt 1, run_number 430, created 2026-12-22T00:34:12Z, completed 2026-12-22T00:35:18Z, conclusion success, head f0fa8e9d8d). Log: '  ADAPTIVE TRUST TUNER -- Forward Performance Report', '  Closed trades analyzed: 411', '  Strategies analyzed:    65', '  Strategies boosted:     7', '  Strategies penalized:   7', '  Written to: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/alpha_engine/data/trust_adjustments.json', '  Last updated: 2026-12-22T00:35:05.238747+00:00', '[main 63816571] Trust tuner update [skip ci]', ' 1 file changed, 77 insertions(+), 51 deletions(-)', 'Pushed successfully on attempt 1', '   36cb834fd..1e5968f9a  HEAD -> main'. Side effect: commit 1e5968f9a73b230040906a0e57c39723e37a4e48 on findtorontoevents_antigravity.ca main (alpha_engine/data/trust_adjustments.json; meta total_closed_analyzed 411, strategies_analyzed 65, strategies_boosted 7, strategies_penalized 7; verified at the 00:36Z main tip e261240833, blob 1ac3ff13fab4). Caveat: the file on main now carries the 2026-12-21T14:42:25.832491+00:00 content (418 closed, 64 strategies, 4 boosted, 6 penalized): a concurrent bot push 07cf2cd69b (parent db0f0b75ff, 01:29:23Z) and merge 2e2d7bb9913 (01:31:01Z) restored the older version; PR #2563 (00b382865f, 03:33:51Z) 'fix: stop bot data pushes reverting merged fixes, and stop a slow inventory redding a backfill' covers that class. Next scheduled run is 12:16Z. Whole-log scan: 416 lines, 0 lines match ##[error]|ERROR|Traceback|Exception|FAILED|fatal:|error:|failed|FAIL|Error."
+   "verdict_note": "2026-12-31 badge batch 9: GREEN_VERIFIED on run 52963748455 - commit c28df1d0 'Trust tuner update [skip ci]' (12 ins/12 del) rebased and pushed; on main as ec9b73742"
   },
   {
    "slug": "ai-leaderboard-freshness",
@@ -2604,7 +2604,7 @@
     "runs": 8,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-30T01:45:00Z",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "id": 52901070118,
     "conclusion": "success",
@@ -2621,7 +2621,7 @@
     "avg_minutes_per_run": 2.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "GREEN_VERIFIED run 52901070118: reconciliation snapshot written, committed [main 05dbb8d9a6e], pushed attempt 1 after both hub guards OK."
+   "verdict_note": "2026-12-31 badge batch 9: GREEN_VERIFIED on run 52901070118 - Reconciled 32 entries, 638f414c1d8..f545becec3f HEAD -> main, Pushed successfully on attempt 1"
   },
   {
    "slug": "bond-agent",
@@ -2724,7 +2724,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -2741,14 +2741,14 @@
    },
    "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 52968145511,
+    "id": 53028712805,
     "conclusion": "success",
-    "at": "2026-12-31T12:55:01Z",
+    "at": "2026-12-31T19:53:03Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
+   "final_state": "ACTIVE_WORK",
    "last_verified_run_id": 52976658745,
-   "feature_disabled_note": "",
+   "feature_disabled_note": "2026-12-31 badge batch 9: SILENT_FAILURE on run 53028712805 - Approach C added a pick but audit push recorded 0 and commit step found nothing staged (No changes to commit)",
    "cost": {
     "minutes": 303.0,
     "runs": 191,
@@ -2756,7 +2756,7 @@
     "avg_minutes_per_run": 1.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "GREEN_VERIFIED run 52976658745: scan-all ran both scanners: Approach A found 15 S/R levels and no breakout signals, state was saved and unchanged so nothing was committed. No masked failure in the run."
+   "verdict_note": "2026-12-31 badge batch 9: SILENT_FAILURE on run 53028712805 - Approach C added a pick but audit push recorded 0 and commit step found nothing staged (No changes to commit)"
   },
   {
    "slug": "bt-backtest-trades-sync",
@@ -3052,11 +3052,11 @@
    },
    "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "at": "2026-12-31T08:23:44Z",
+    "at": "2026-12-31T20:20:24Z",
     "branch": "main",
     "conclusion": "success",
     "head_sha": "b5abf0763ef01327c9b5f4728566b75598ac4532",
-    "id": 52930854234,
+    "id": 53032358835,
     "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52930854234"
    },
    "final_state": "STABLE",
@@ -3069,7 +3069,7 @@
     "avg_minutes_per_run": 16.6,
     "wasted_minutes": 8566.6
    },
-   "verdict_note": "GREEN_VERIFIED on main after two fixes. Was failing/flaky: 20 failures in ~98 ci-tests runs over 48h, each a COLLECTION error that aborted all 747 tests. Two stacked sys.path defects: (1) scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert, which cannot work once pytest has imported the repo-root utils package (sys.modules is consulted before sys.path) - fixed relatively in #1958; (2) scripts/utils.py then inserted scripts/ at sys.path[0] unconditionally, so alpha_engine modules doing 'from config import DATA_DIR' got scripts/config.py instead - fixed in #1961 by inserting only when __package__ is unset. VERIFIED: dispatch 48513913741 on main, 'test (3.11): success', 'test (3.12): success'.\n\n2026-12-10T14:43Z Q1 IS STALE - re-measured live from the API. The stored cost block (849 runs / 14,106 min / 60.73% failure) comes from a 2026-12 usage export that predates the 2026-12-09 fixes to this file (PR single-leg matrix 96ec27ca84 'trim ci-tests PR matrix', the path filters, and the latest-wins concurrency group). Measured today across the last 100 runs fetched (95 completed) covering 2026-12-10T09:42Z..14:35Z: 72 success, 23 cancelled, **0 failures**, median duration 11.9 min, 19.5 runs/hour, events 86 pull_request / 8 push / 1 schedule. 995 runner-minutes over 4.9 h = 204 runner-min/hour = ~81.5 runner-hours/day if that rate holds - roughly 10x the export's ~470 min/day, because today is a PR storm, not because of defects. By the corpus's own definition that is Q2 (failure < 10%, runs >= 100 = reliable but busy), not Q1 - but the published quadrant stays derived from the export, because build_index.py computes it from the cost CSV and an override field no code reads would be a lie in the data. The staleness is recorded here and in reports/ instead. The cost lever left is RUNTIME, not matrix: xdist was tried and reverted because 7 tests mutate shared global state (documented at the matrix block, 311 s vs 409 s parallel but 7 failures), so the only safe saving is making those 7 hermetic first. Cancelled runs are 24% of starts and still burn ~3.4 min median each.\n\n2026-12-11T20:30Z recheck: prior GREEN_VERIFIED is stale. Main runs 48864154233/48864095635 failed with no coverage-data artifacts after the writer filename changed without the upload path. PR #2188 merged 20:22:55Z and #2187 closed. PR run 48866208035 downloaded 3 coverage-data artifacts and passed the ratchet (16.72%, baseline 8.22%, tolerance 0.10pp). Post-merge main runs 48868373260/48868198827 still in progress at sample; issue #2182 remains OPEN pending green main. No full workflow audit claimed.\n\n20:33Z VERIFIED: main run 48868198827 at exact #2188 merge SHA passed all six shards and ratchet; all six coverage artifacts exist. Ratchet logs 16.73%, baseline 8.22%, tolerance 0.10pp, PASS (+8.51pp). Issue #2182 confirmed CLOSED at 20:32:30Z (our closure attempt found it already closed). Newer main run 48868373260 was still running at last sample. | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 52056087445 (schedule, 2026-12-27T04:21:11Z): 103 passed in 0.61s (2026-12-27T04:22:05.6976645Z)\n\n2026-12-31 review (badge-only backlog): run 52930854234 - 8 test legs all passed (3346/5559/4298 per matrix interpreter, 0 failed/error); no emitted ##[error] in 23912 lines."
+   "verdict_note": "2026-12-31 badge batch 9: GREEN_VERIFIED on run 53032358835 - all shards green (18 passed 0 failed; 12/12 passed)"
   },
   {
    "slug": "claude-gainer-ml-live",
@@ -3082,7 +3082,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -3107,14 +3107,14 @@
    },
    "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 52964859735,
+    "id": 53032990481,
     "conclusion": "success",
-    "at": "2026-12-31T12:36:56Z",
+    "at": "2026-12-31T20:25:09Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
+   "final_state": "ACTIVE_WORK",
    "last_verified_run_id": "48446162076",
-   "feature_disabled_note": "",
+   "feature_disabled_note": "2026-12-31 badge batch 9: SILENT_FAILURE on run 53032990481 - [BRIDGE] Failed to write predictions (data/ missing), step still green",
    "cost": {
     "minutes": 680.0,
     "runs": 378,
@@ -3122,7 +3122,7 @@
     "avg_minutes_per_run": 1.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-evidencing 2026-12-31 from run 52964859735 (schedule, main, success): 'Scorecard synced: 4 picks, 25.0% WR', 8 active picks, 'Wrote 83 resolved picks to updates/data/antigravity_ml_pick_history.json', hub-vintage-guard restored 1 JSON publisher, pushed a6b0fab95 attempt 1. Latent defect noted: backticked comment in the sync step's double-quoted python heredoc makes bash run `scanner` ('command not found'); benign today, would splice output into source if a scanner binary existed."
+   "verdict_note": "2026-12-31 badge batch 9: SILENT_FAILURE on run 53032990481 - [BRIDGE] Failed to write predictions (data/ missing), step still green"
   },
   {
    "slug": "claude-gainer-short-term",
@@ -3206,9 +3206,9 @@
    },
    "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 52962901025,
+    "id": 53031090415,
     "conclusion": "success",
-    "at": "2026-12-31T12:22:57Z",
+    "at": "2026-12-31T20:10:58Z",
     "branch": "main"
    },
    "final_state": "STABLE",
@@ -3221,7 +3221,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "GREEN_VERIFIED run 52970336587: prediction/tracking ran over 200 coins (199 with klines, 1 with no data source) and the results were committed and pushed on attempt 1. The warnings are degraded data, not masked failures."
+   "verdict_note": "2026-12-31 badge batch 9: GREEN_VERIFIED on run 53031090415 - [BRIDGE] Wrote 314 predictions, 7a295e013..daea329fd HEAD -> main pushed; caveat: 0 prices for 9 active picks"
   },
   {
    "slug": "claudes-test-portfolios",
@@ -3252,9 +3252,9 @@
    },
    "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 52967761438,
+    "id": 53032528047,
     "conclusion": "success",
-    "at": "2026-12-31T12:52:45Z",
+    "at": "2026-12-31T20:21:39Z",
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
@@ -3267,7 +3267,7 @@
     "avg_minutes_per_run": 2.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "GREEN_VERIFIED run 52976272773: the portfolio manager wrote a 3.07 MB state and a 1.16 MB dashboard and FTP-uploaded both plus the page. Several symbols had all six price APIs fail (warnings), so their prices are stale, but the deploy side effect is real."
+   "verdict_note": "2026-12-31 badge batch 9: GREEN_VERIFIED on run 53032528047 - commit 86f92948fa0 pushed and FTP uploaded page + state/dashboard JSON"
   },
   {
    "slug": "clean-ledger-v2-rebuild",
@@ -6068,7 +6068,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -6098,14 +6098,14 @@
    },
    "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 52970736658,
+    "id": 53031215348,
     "conclusion": "success",
-    "at": "2026-12-31T13:11:36Z",
+    "at": "2026-12-31T20:11:54Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
+   "final_state": "ACTIVE_WORK",
    "last_verified_run_id": 52970736658,
-   "feature_disabled_note": "",
+   "feature_disabled_note": "2026-12-31 badge batch 9: SILENT_FAILURE on run 53031215348 - MySQL 1045 and 'KIMI: 0/22 picks pushed to audit trail' but the step exited 0",
    "cost": {
     "minutes": 1693.0,
     "runs": 393,
@@ -6113,7 +6113,7 @@
     "avg_minutes_per_run": 4.3,
     "wasted_minutes": 18.3
    },
-   "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. 2026-12-22 re-check: last 10 schedule runs (2026-12-22, ids 50958092300-50997909351) all success; run 48573585478 re-verified from this workflow's own runs API and failed at 'Deploy to GitHub Pages' with verbatim 'No artifacts named github-pages' (14:58:16.0659207Z) plus 'State file not found: ...claudes_test_state.json' (14:57:41.3990338Z). Root cause (REST vs Twirp artifact index, no bounded sync wait) still present on main FETCH_HEAD 0034e62faf7: NO 'sleep 90' wait \u2014 the T227 fix was never landed. Latest-run greens are attempt-2 retry masked, not a fix. Defect remains OPEN. 2026-12-27: RED - 13 of 60 schedule runs (2026-12-25T20:53Z..2026-12-27T02:16Z) failed, all 13 at Run Health Checks (state fetch 0B -> stub discarded -> analyze_quality exit 1); fix PR #2835 opened (retry + attributable failure). 2026-12-27 post-merge: PR #2835 merged 03:35:29Z; first scheduled run after merge 52053279233 (03:53:42Z) success - restore step 'restored portfolio state: 3013628B' (03:56:45.5977597Z), all steps success, Deploy to GitHub Pages attempt 1 success (retries skipped), Verify deployment success. GREEN_VERIFIED; intermittent defect so keep counting post-merge failures. 2026-12-31 re-evidence from the newest completed main run 52970736658 (created 13:11:36Z): success; restore step 'restored portfolio state: 3066622B'; REST artifact index 1 visible on attempt 1; deploy-pages 'Found 1 artifact(s)' and 'Reported success!' on attempt 1 (60s/150s retries skipped); Verify deployment 200 on main page, dashboard.css, audit/index.html and audit payload; scanner data pushed attempt 1; no ##[error] in the log. The 2026-12-22 P1 note that no Twirp sync wait existed is now obsolete: main has bounded 60s/150s back-offs between the three deploy attempts. No review file was previously attached to this row's 2026-12-19/27 runs; this one is at WORKFLOWS/deploy-riseoftheclaw/reviews/2026-12-31-run-52970736658-green.md."
+   "verdict_note": "2026-12-31 badge batch 9: SILENT_FAILURE on run 53031215348 - MySQL 1045 and 'KIMI: 0/22 picks pushed to audit trail' but the step exited 0"
   },
   {
    "slug": "deploy-vetted-picks",

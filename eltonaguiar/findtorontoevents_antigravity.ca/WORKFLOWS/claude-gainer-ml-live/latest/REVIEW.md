@@ -1,33 +1,22 @@
-# claude-gainer-ml-live — GREEN_VERIFIED (supersedes the MASKED verdict)
+# Badge batch 9 - claude-gainer-ml-live - 2026-12-31
 
-**Review:** 2026-12-10 07:30Z (Mercury-3)
+- **Verdict:** SILENT_FAILURE
+- **Run:** 53032990481 (newest completed on main; conclusion success, schedule, created 2026-12-31T20:25:09Z)
+- **Reviewed:** 2026-12-31 by hermes-deepseek-flash
+- **Method:** run id resolved from this workflow's OWN runs endpoint (`gh api repos/eltonaguiar/findtorontoevents_antigravity.ca/actions/workflows/claude-gainer-ml-live.yml/runs?branch=main`); log read with `gh run view 53032990481 --repo eltonaguiar/findtorontoevents_antigravity.ca --log`; every quoted line asserted verbatim as a substring of that log before writing.
 
-The earlier `MASKED` verdict described a 2026-12-08 run where `fatal: pathspec 'claude_gainer_ml/data/'`
-was followed by `Nothing to push`. That specific masked git-add failure was fixed in PR #1857 (merged
-`638f732d4c47`), which also made an empty book explicit: `generate_picks` now emits
-`::warning title=claude-gainer book stays empty::` naming the sell threshold, the relative floor and the
-observed maximum, and `claude_live_picks.json` carries `top_probability` / `relative_floor` /
-`empty_reason`.
+## Cited runtime evidence (verbatim)
 
-**Verified on run 48489613829 (schedule, success, 06:43Z):**
-
-```
-[MODEL] Loaded RF + XGB ensemble
-  Coins: top 200 | Threshold: 0.65 | Max picks: 10
-  Binance primary + 30 features + asymmetric thresholds + BTC filter
-  [v1.5] BTC BEARISH (BTC -12h: -2.21%) — BUY threshold nudged +0.01
+```log
+2026-12-31T20:30:43.8182693Z [PICKS] 0 new picks (92 total)
+2026-12-31T20:30:43.8184200Z [BRIDGE] Failed to write predictions: [Errno 2] No such file or directory: '/home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/claude_gainer_ml/data/gainer_predictions.json'
+2026-12-31T20:30:43.8185758Z [DONE] Scan complete in 261.2s
 ```
 
-The models are present and used: `claude_gainer_ml/models/{claude_rf,claude_scaler,claude_xgb}.joblib`
-(1,167,172 / 1,303 / 1,067,907 bytes, present at the run's own commit `5137dfea`).
+## Mechanism
 
-## Reading this workflow's logs — a trap worth recording
+The scanner ran 200 coins and wrote no predictions: the bridge failed with [Errno 2] No such file or directory for claude_gainer_ml/data/gainer_predictions.json because data/ does not exist in a fresh checkout. The step reported success (no mkdir, no guard), unlike the sibling claude-gainer-tracker which creates data/ and fails when predictions are missing. Downstream consumers of gainer_predictions.json got no file.
 
-The `Run live scanner` step contains an `if ! ls models/*.joblib` fail-open branch whose body echoes
-`::warning::No model .joblib files ... scanner SKIPPED (scanner_ran=false, reason=no_models)`. Actions
-echoes the whole script, so that text appears in **every** log — executed or not. Grepping for
-`no_models` therefore reports a skip that did not happen. Confirm with `[MODEL] Loaded ...` (runtime
-output) instead of the script echo.
+## Next run must show
 
-**Next run must show:** `[MODEL] Loaded` in the runtime output, and — if the book is empty — the
-`book stays empty` warning carrying the threshold diagnostics rather than silence.
+A later run must either create data/ and write gainer_predictions.json (bridge OK), or fail the step when the bridge cannot write.

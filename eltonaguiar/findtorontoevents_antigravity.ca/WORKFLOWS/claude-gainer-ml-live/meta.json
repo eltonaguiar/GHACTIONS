@@ -1,113 +1,113 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.8,
-  "failure_pct": 0.0,
-  "minutes": 680.0,
-  "runs": 378,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/claude-gainer-ml-live/logs/",
-   "run_id": 48164970826
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.8,
+    "failure_pct": 0.0,
+    "minutes": 680.0,
+    "runs": 378,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/claude-gainer-ml-live/jobs_48164970826.json",
-   "run_id": 48164970826
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/claude-gainer-ml-live/logs/",
+      "run_id": 48164970826
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/claude-gainer-ml-live/jobs_48164970826.json",
+      "run_id": 48164970826
+    },
+    "workflow_yml": {
+      "sha256": "d979bc8e1360e95ab3947af95b0f86879e317307a9248285aee7d68218161940",
+      "bytes": 6585,
+      "git_blob_sha": "a24d160d72782cf9079cb168c34b5cff5f6dc591",
+      "captured_at": "2026-12-22T12:26:30Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "d979bc8e1360e95ab3947af95b0f86879e317307a9248285aee7d68218161940",
-   "bytes": 6585,
-   "git_blob_sha": "a24d160d72782cf9079cb168c34b5cff5f6dc591",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "claude-gainer-ml-live.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 53032990481,
+    "conclusion": "success",
+    "at": "2026-12-31T20:25:09Z",
+    "branch": "main"
+  },
+  "last_verified_run_id": "48446162076",
+  "metrics_measured": {
+    "avg_minutes": 2.16,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 30,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain": {
+    "bytes": 148,
+    "detail": "148 bytes holding an empty picks array (total_active 0, picks: []), read by 21 files (shared/active_pick_watchdog.py, alpha_engine/feed_health_monitor.py and others). TIMELINE, because 'empty' is a snapshot and not yet a fault: the last run completed 2026-12-09T22:26Z, and the three .joblib models plus this picks file were committed at 23:16:03Z (528fefed758) - after that run. The skip branch ('No model .joblib files - scanner SKIPPED') may have been correct when it last executed. If the next run still commits picks: [] with the models present, the skip is a real defect; if it fills, this row was stale. 21 readers consume the file either way.",
+    "models_present": {
+      "checked_at": "2026-12-10T00:15Z",
+      "claude_rf.joblib": 1167172,
+      "claude_scaler.joblib": 1303,
+      "claude_xgb.joblib": 1067907,
+      "note": "real binary blobs on main, not LFS pointers; requirements.txt and live_scanner.py both exist"
+    },
+    "non_writer_readers": 21,
+    "on_main": true,
+    "recheck": "first claude-gainer-ml-live run after 2026-12-09T23:16:03Z",
+    "state": "empty-producer",
+    "writer_note": "Three modules in the same package name claude_live_picks.json as LIVE_PICKS_FILE, so the corpus's one-writer-per-database rule does not hold for this file. I did NOT verify lost updates - that needs each writer's use traced - and one of the three (discord_bot) does consult a lock, which is the mitigation this repository already uses elsewhere (alpha_engine/active_picks_store.py: flock + merge-on-write). Recorded as an open question with the settling test below rather than a claim.",
+    "writers": [
+      "claude_gainer_ml/live_scanner.py (the scanner; runs only when models are present)",
+      "claude_gainer_ml/tp_sl_tracker.py (writes pick history + performance beside it)",
+      "claude_gainer_ml/discord_bot.py (reads picks, writes status; consults a lock file)"
+    ],
+    "writes": "claude_gainer_ml/tracker/claude_live_picks.json"
+  },
+  "path": ".github/workflows/claude-gainer-ml-live.yml",
+  "priority": {
+    "avg_minutes": 1.8,
+    "failure_rate": 0.0,
+    "findings": [
+      {
+        "evidence": "WORKFLOWS/claude-gainer-ml-live/workflow.yml:46",
+        "flag": "P1",
+        "why": "warning then exit 0 hides a failed step"
+      }
+    ],
+    "flags": [
+      "P1"
+    ],
+    "quadrant": "Q2",
+    "reason": "failure 0.0% < 10.0% but runs 378 >= 192 (p75 of source)",
+    "runs": 378,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q2",
+  "reviewed_at": "2026-12-31",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 3,
+  "slug": "claude-gainer-ml-live",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "SILENT_FAILURE",
+  "verdict_note": "2026-12-31 badge batch 9: SILENT_FAILURE on run 53032990481 - [BRIDGE] Failed to write predictions (data/ missing), step still green",
+  "workflow_state": "active",
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 48,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
   }
- },
- "file": "claude-gainer-ml-live.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 52964859735,
-  "conclusion": "success",
-  "at": "2026-12-31T12:36:56Z",
-  "branch": "main"
- },
- "last_verified_run_id": "48446162076",
- "metrics_measured": {
-  "avg_minutes": 2.16,
-  "failure_rate": 0.0,
-  "failures": 0,
-  "runs": 30,
-  "source": "gha_job_tracker.sqlite3"
- },
- "output_chain": {
-  "bytes": 148,
-  "detail": "148 bytes holding an empty picks array (total_active 0, picks: []), read by 21 files (shared/active_pick_watchdog.py, alpha_engine/feed_health_monitor.py and others). TIMELINE, because 'empty' is a snapshot and not yet a fault: the last run completed 2026-12-09T22:26Z, and the three .joblib models plus this picks file were committed at 23:16:03Z (528fefed758) - after that run. The skip branch ('No model .joblib files - scanner SKIPPED') may have been correct when it last executed. If the next run still commits picks: [] with the models present, the skip is a real defect; if it fills, this row was stale. 21 readers consume the file either way.",
-  "models_present": {
-   "checked_at": "2026-12-10T00:15Z",
-   "claude_rf.joblib": 1167172,
-   "claude_scaler.joblib": 1303,
-   "claude_xgb.joblib": 1067907,
-   "note": "real binary blobs on main, not LFS pointers; requirements.txt and live_scanner.py both exist"
-  },
-  "non_writer_readers": 21,
-  "on_main": true,
-  "recheck": "first claude-gainer-ml-live run after 2026-12-09T23:16:03Z",
-  "state": "empty-producer",
-  "writer_note": "Three modules in the same package name claude_live_picks.json as LIVE_PICKS_FILE, so the corpus's one-writer-per-database rule does not hold for this file. I did NOT verify lost updates - that needs each writer's use traced - and one of the three (discord_bot) does consult a lock, which is the mitigation this repository already uses elsewhere (alpha_engine/active_picks_store.py: flock + merge-on-write). Recorded as an open question with the settling test below rather than a claim.",
-  "writers": [
-   "claude_gainer_ml/live_scanner.py (the scanner; runs only when models are present)",
-   "claude_gainer_ml/tp_sl_tracker.py (writes pick history + performance beside it)",
-   "claude_gainer_ml/discord_bot.py (reads picks, writes status; consults a lock file)"
-  ],
-  "writes": "claude_gainer_ml/tracker/claude_live_picks.json"
- },
- "path": ".github/workflows/claude-gainer-ml-live.yml",
- "priority": {
-  "avg_minutes": 1.8,
-  "failure_rate": 0.0,
-  "findings": [
-   {
-    "evidence": "WORKFLOWS/claude-gainer-ml-live/workflow.yml:46",
-    "flag": "P1",
-    "why": "warning then exit 0 hides a failed step"
-   }
-  ],
-  "flags": [
-   "P1"
-  ],
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 378 >= 192 (p75 of source)",
-  "runs": 378,
-  "source": "usage-export"
- },
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-31",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 3,
- "slug": "claude-gainer-ml-live",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "re-evidencing 2026-12-31 from run 52964859735 (schedule, main, success): 'Scorecard synced: 4 picks, 25.0% WR', 8 active picks, 'Wrote 83 resolved picks to updates/data/antigravity_ml_pick_history.json', hub-vintage-guard restored 1 JSON publisher, pushed a6b0fab95 attempt 1. Latent defect noted: backticked comment in the sync step's double-quoted python heredoc makes bash run `scanner` ('command not found'); benign today, would splice output into source if a scanner binary existed.",
- "workflow_state": "active",
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 48,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }

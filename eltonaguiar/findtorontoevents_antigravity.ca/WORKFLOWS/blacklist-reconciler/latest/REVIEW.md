@@ -1,20 +1,25 @@
-# blacklist-reconciler - GREEN_VERIFIED
+# Badge batch 9 - blacklist-reconciler - 2026-12-31
 
-**Verdict:** GREEN_VERIFIED
-**Run:** 52224210540 (success, 2026-12-28T04:26:58Z), resolved from this workflow's own /actions/workflows/blacklist-reconciler.yml runs endpoint (branch main)
-**Reviewer:** hermes-deepseek-flash
+- **Verdict:** GREEN_VERIFIED
+- **Run:** 52901070118 (newest completed on main; conclusion success, schedule, created 2026-12-31T04:25:03Z)
+- **Reviewed:** 2026-12-31 by hermes-deepseek-flash
+- **Method:** run id resolved from this workflow's OWN runs endpoint (`gh api repos/eltonaguiar/findtorontoevents_antigravity.ca/actions/workflows/blacklist-reconciler.yml/runs?branch=main`); log read with `gh run view 52901070118 --repo eltonaguiar/findtorontoevents_antigravity.ca --log`; every quoted line asserted verbatim as a substring of that log before writing.
 
-## Cited runtime log lines
+## Cited runtime evidence (verbatim)
 
-```
-04:29:32Z [main 903e0ae2439] chore(blacklist): nightly reconciler snapshot [skip ci]
-04:29:37Z Pushed successfully on attempt 1
+```log
+2026-12-31T04:27:07.6388516Z Reconciled 32 blacklist entries:
+2026-12-31T04:27:07.7232192Z   KILL_CONFIRMED: 21
+2026-12-31T04:27:08.4560107Z [main 05dbb8d9a6e] chore(blacklist): nightly reconciler snapshot [skip ci]
+2026-12-31T04:27:13.6664215Z    638f414c1d8..f545becec3f  HEAD -> main
+2026-12-31T04:27:13.6664705Z Pushed successfully on attempt 1
+2026-12-31T04:27:13.7106354Z NO_LIVE_DATA 10/32
 ```
 
 ## Mechanism
 
-Scheduled nightly reconciler fetched the snapshot and committed it to main (903e0ae2439) on the first push attempt; the 28.8 MB generated payload is deliberately not committed (comment in the step).
+Reconciled 32 entries (21 KILL_CONFIRMED, 1 MUTATE_FIRST stocks_competition, 10 NO_LIVE_DATA), wrote audit_dashboard/data/blacklist_reconciliation.json, committed 05dbb8d9a6e and pushed 638f414c1d8..f545becec3f to main on attempt 1 (f545becec verified via `commits?path=audit_dashboard/data/blacklist_reconciliation.json`). The vacuity guard passed: NO_LIVE_DATA 10/32 is below its 50% threshold.
 
-## What the next run must show
+## Next run must show
 
-A fresh reconciler commit on main with Push attempt 1 success; a run ending on a failed push voids this.
+A later run must again write the reconciliation snapshot, push it, and keep NO_LIVE_DATA at or below 50% of rows.

@@ -1,138 +1,138 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 2.6,
-  "failure_pct": 0.0,
-  "minutes": 155.0,
-  "runs": 59,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 3,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 2,
-   "path": "runs/claude-gainer-tracker/logs/",
-   "run_id": 48152599935
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 2.6,
+    "failure_pct": 0.0,
+    "minutes": 155.0,
+    "runs": 59,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 3,
-   "path": "runs/claude-gainer-tracker/jobs_48152599935.json",
-   "run_id": 48152599935
+  "crons": 3,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 2,
+      "path": "runs/claude-gainer-tracker/logs/",
+      "run_id": 48152599935
+    },
+    "run_json": {
+      "jobs": 3,
+      "path": "runs/claude-gainer-tracker/jobs_48152599935.json",
+      "run_id": 48152599935
+    },
+    "workflow_yml": {
+      "sha256": "c984ccbad57bfef48d9e70b196a9b521db75de084ec6c8d31b33d7435b3c9549",
+      "bytes": 21324,
+      "git_blob_sha": "83ddde4c1abb9208e785efd1b294ab926cd23bdc",
+      "captured_at": "2026-12-22T12:26:30Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "c984ccbad57bfef48d9e70b196a9b521db75de084ec6c8d31b33d7435b3c9549",
-   "bytes": 21324,
-   "git_blob_sha": "83ddde4c1abb9208e785efd1b294ab926cd23bdc",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "claude-gainer-tracker.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 53031090415,
+    "conclusion": "success",
+    "at": "2026-12-31T20:10:58Z",
+    "branch": "main"
+  },
+  "last_verified_run_id": "52970336587",
+  "metrics_measured": {
+    "avg_minutes": 1.56,
+    "failure_rate": 18.18,
+    "failures": 2,
+    "runs": 11,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain": {
+    "bytes": 148,
+    "detail": "picks: [] with total_active 0, total_resolved 0; 20 files read the path (shared/active_pick_watchdog.py, alpha_engine/feed_health_monitor.py, audit_trail/backfill_missing_sources.py among them).",
+    "non_writer_readers": 20,
+    "on_main": true,
+    "state": "empty-producer",
+    "writes": "claude_gainer_ml/tracker/claude_live_picks.json"
+  },
+  "path": ".github/workflows/claude-gainer-tracker.yml",
+  "priority": {
+    "avg_minutes": 2.6,
+    "failure_rate": 0.0,
+    "findings": [
+      {
+        "evidence": "WORKFLOWS/claude-gainer-tracker/workflow.yml:94",
+        "flag": "P1",
+        "why": "warning then exit 0 hides a failed step"
+      }
+    ],
+    "flags": [
+      "P1"
+    ],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 59 < 192 (p75 of source)",
+    "runs": 59,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-31",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 4,
+  "slug": "claude-gainer-tracker",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "2026-12-31 badge batch 9: GREEN_VERIFIED on run 53031090415 - [BRIDGE] Wrote 314 predictions, 7a295e013..daea329fd HEAD -> main pushed; caveat: 0 prices for 9 active picks",
+  "workflow_state": "active",
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "claude_gainer_ml/models/improvement_log.json",
+      "claude_gainer_ml/models/training_meta.json",
+      "data/freshpicks_gate_state.json"
+    ],
+    "missing_on_main": [
+      "claude_gainer_ml/data/augmented_real_data.csv",
+      "claude_gainer_ml/data/gainer_predictions.json",
+      "claude_gainer_ml/data/online_training_data.csv",
+      "claude_gainer_ml/tracker/claude_pick_history.json"
+    ],
+    "non_writer_readers": 13,
+    "per_path": {
+      "claude_gainer_ml/models/improvement_log.json": {
+        "non_writer_readers": 1,
+        "sample": [
+          "claude_gainer_ml/self_improver.py"
+        ]
+      },
+      "claude_gainer_ml/models/training_meta.json": {
+        "non_writer_readers": 7,
+        "sample": [
+          "audit_trail/dashboard_generator.py",
+          "claude_gainer_ml/live_scanner.py",
+          "claude_gainer_ml/self_improver.py",
+          "claude_gainer_ml/train_model.py",
+          "claude_gainer_ml/trigger_retraining.py",
+          "skyrocket_detector/train.py"
+        ]
+      },
+      "data/freshpicks_gate_state.json": {
+        "non_writer_readers": 5,
+        "sample": [
+          "audit_trail/backfill.py",
+          "audit_trail/backfill_discord.py",
+          "cross_aggregation/freshpicks_gate.py",
+          "sync_all_picks_to_mysql.py",
+          "tools/gha_quality_framework.py"
+        ]
+      }
+    },
+    "runs_per_day": 8,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
   }
- },
- "file": "claude-gainer-tracker.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 52962901025,
-  "conclusion": "success",
-  "at": "2026-12-31T12:22:57Z",
-  "branch": "main"
- },
- "last_verified_run_id": "52970336587",
- "metrics_measured": {
-  "avg_minutes": 1.56,
-  "failure_rate": 18.18,
-  "failures": 2,
-  "runs": 11,
-  "source": "gha_job_tracker.sqlite3"
- },
- "output_chain": {
-  "bytes": 148,
-  "detail": "picks: [] with total_active 0, total_resolved 0; 20 files read the path (shared/active_pick_watchdog.py, alpha_engine/feed_health_monitor.py, audit_trail/backfill_missing_sources.py among them).",
-  "non_writer_readers": 20,
-  "on_main": true,
-  "state": "empty-producer",
-  "writes": "claude_gainer_ml/tracker/claude_live_picks.json"
- },
- "path": ".github/workflows/claude-gainer-tracker.yml",
- "priority": {
-  "avg_minutes": 2.6,
-  "failure_rate": 0.0,
-  "findings": [
-   {
-    "evidence": "WORKFLOWS/claude-gainer-tracker/workflow.yml:94",
-    "flag": "P1",
-    "why": "warning then exit 0 hides a failed step"
-   }
-  ],
-  "flags": [
-   "P1"
-  ],
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 59 < 192 (p75 of source)",
-  "runs": 59,
-  "source": "usage-export"
- },
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-31",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 4,
- "slug": "claude-gainer-tracker",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "GREEN_VERIFIED run 52970336587: prediction/tracking ran over 200 coins (199 with klines, 1 with no data source) and the results were committed and pushed on attempt 1. The warnings are degraded data, not masked failures.",
- "workflow_state": "active",
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "claude_gainer_ml/models/improvement_log.json",
-   "claude_gainer_ml/models/training_meta.json",
-   "data/freshpicks_gate_state.json"
-  ],
-  "missing_on_main": [
-   "claude_gainer_ml/data/augmented_real_data.csv",
-   "claude_gainer_ml/data/gainer_predictions.json",
-   "claude_gainer_ml/data/online_training_data.csv",
-   "claude_gainer_ml/tracker/claude_pick_history.json"
-  ],
-  "non_writer_readers": 13,
-  "per_path": {
-   "claude_gainer_ml/models/improvement_log.json": {
-    "non_writer_readers": 1,
-    "sample": [
-     "claude_gainer_ml/self_improver.py"
-    ]
-   },
-   "claude_gainer_ml/models/training_meta.json": {
-    "non_writer_readers": 7,
-    "sample": [
-     "audit_trail/dashboard_generator.py",
-     "claude_gainer_ml/live_scanner.py",
-     "claude_gainer_ml/self_improver.py",
-     "claude_gainer_ml/train_model.py",
-     "claude_gainer_ml/trigger_retraining.py",
-     "skyrocket_detector/train.py"
-    ]
-   },
-   "data/freshpicks_gate_state.json": {
-    "non_writer_readers": 5,
-    "sample": [
-     "audit_trail/backfill.py",
-     "audit_trail/backfill_discord.py",
-     "cross_aggregation/freshpicks_gate.py",
-     "sync_all_picks_to_mysql.py",
-     "tools/gha_quality_framework.py"
-    ]
-   }
-  },
-  "runs_per_day": 8,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }

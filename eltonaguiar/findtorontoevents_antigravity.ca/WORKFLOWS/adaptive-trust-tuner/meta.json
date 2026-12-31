@@ -1,85 +1,85 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.1,
-  "failure_pct": 0.0,
-  "minutes": 17.0,
-  "runs": 16,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/adaptive-trust-tuner/logs/",
-   "run_id": 48059226681
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.1,
+    "failure_pct": 0.0,
+    "minutes": 17.0,
+    "runs": 16,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/adaptive-trust-tuner/jobs_48059226681.json",
-   "run_id": 48059226681
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/adaptive-trust-tuner/logs/",
+      "run_id": 48059226681
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/adaptive-trust-tuner/jobs_48059226681.json",
+      "run_id": 48059226681
+    },
+    "workflow_yml": {
+      "sha256": "d2fc8929df21f9d0ecd00e8622584dc890b9b6911c515814680c1322f256c532",
+      "bytes": 697,
+      "git_blob_sha": "62f519bdc7d7eb181e59f539b0e823627c894773",
+      "captured_at": "2026-12-22T12:26:29Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "d2fc8929df21f9d0ecd00e8622584dc890b9b6911c515814680c1322f256c532",
-   "bytes": 697,
-   "git_blob_sha": "62f519bdc7d7eb181e59f539b0e823627c894773",
-   "captured_at": "2026-12-22T12:26:29Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "adaptive-trust-tuner.yml",
- "kind": "active",
- "last_completed_run": {
-  "at": "2026-12-22T00:35:18Z",
-  "branch": "main",
-  "conclusion": "success",
-  "head_sha": "f0fa8e9d8da09fbf3106f6aa225872af5b3f40ec",
-  "id": 50936281431
- },
- "last_reviewed_utc": "2026-12-22T11:26:00Z",
- "last_verified_run_id": 50936281431,
- "metrics_measured": {
-  "avg_minutes": 0.88,
-  "failure_rate": 0.0,
-  "failures": 0,
-  "runs": 4,
-  "source": "gha_job_tracker.sqlite3"
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 2,
-  "writes": []
- },
- "path": ".github/workflows/adaptive-trust-tuner.yml",
- "priority": {
-  "avg_minutes": 1.1,
-  "failure_rate": 0.0,
-  "findings": [],
-  "flags": [],
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 16 < 192 (p75 of source)",
-  "runs": 16,
-  "source": "usage-export"
- },
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-22",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 1,
- "slug": "adaptive-trust-tuner",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "GREEN_VERIFIED (promoted from PROVISIONAL_GREEN) 2026-12-22. Run 50936281431 (schedule, attempt 1, run_number 430, created 2026-12-22T00:34:12Z, completed 2026-12-22T00:35:18Z, conclusion success, head f0fa8e9d8d). Log: '  ADAPTIVE TRUST TUNER -- Forward Performance Report', '  Closed trades analyzed: 411', '  Strategies analyzed:    65', '  Strategies boosted:     7', '  Strategies penalized:   7', '  Written to: /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/alpha_engine/data/trust_adjustments.json', '  Last updated: 2026-12-22T00:35:05.238747+00:00', '[main 63816571] Trust tuner update [skip ci]', ' 1 file changed, 77 insertions(+), 51 deletions(-)', 'Pushed successfully on attempt 1', '   36cb834fd..1e5968f9a  HEAD -> main'. Side effect: commit 1e5968f9a73b230040906a0e57c39723e37a4e48 on findtorontoevents_antigravity.ca main (alpha_engine/data/trust_adjustments.json; meta total_closed_analyzed 411, strategies_analyzed 65, strategies_boosted 7, strategies_penalized 7; verified at the 00:36Z main tip e261240833, blob 1ac3ff13fab4). Caveat: the file on main now carries the 2026-12-21T14:42:25.832491+00:00 content (418 closed, 64 strategies, 4 boosted, 6 penalized): a concurrent bot push 07cf2cd69b (parent db0f0b75ff, 01:29:23Z) and merge 2e2d7bb9913 (01:31:01Z) restored the older version; PR #2563 (00b382865f, 03:33:51Z) 'fix: stop bot data pushes reverting merged fixes, and stop a slow inventory redding a backfill' covers that class. Next scheduled run is 12:16Z. Whole-log scan: 416 lines, 0 lines match ##[error]|ERROR|Traceback|Exception|FAILED|fatal:|error:|failed|FAIL|Error.",
- "workflow_state": "active"
+  "file": "adaptive-trust-tuner.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-31T12:21:56Z",
+    "branch": "main",
+    "conclusion": "success",
+    "head_sha": "f0fa8e9d8da09fbf3106f6aa225872af5b3f40ec",
+    "id": 52963748455
+  },
+  "last_reviewed_utc": "2026-12-22T11:26:00Z",
+  "last_verified_run_id": 50936281431,
+  "metrics_measured": {
+    "avg_minutes": 0.88,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 4,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 2,
+    "writes": []
+  },
+  "path": ".github/workflows/adaptive-trust-tuner.yml",
+  "priority": {
+    "avg_minutes": 1.1,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 16 < 192 (p75 of source)",
+    "runs": 16,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-31",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 1,
+  "slug": "adaptive-trust-tuner",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "2026-12-31 badge batch 9: GREEN_VERIFIED on run 52963748455 - commit c28df1d0 'Trust tuner update [skip ci]' (12 ins/12 del) rebased and pushed; on main as ec9b73742",
+  "workflow_state": "active"
 }
