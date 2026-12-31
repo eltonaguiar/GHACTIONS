@@ -34,11 +34,14 @@
  "file": "baby-strat-forward-paper.yml",
  "kind": "active",
  "last_completed_run": {
-  "at": "2026-12-27T03:31:09Z",
+  "at": "2026-12-31T11:28:26Z",
   "branch": "main",
   "conclusion": "success",
-  "id": 52050989541
+  "head_sha": "e135951435cb033464721a856abc5eda7a49999f",
+  "id": 52956422987,
+  "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52956422987"
  },
+ "last_reviewed_utc": "2026-12-31T12:05:00Z",
  "last_verified_run_id": 52257482093,
  "metrics_measured": {
   "avg_minutes": 18.38,
@@ -46,6 +49,13 @@
   "failures": 0,
   "runs": 22,
   "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "non_writer_readers": 7,
+  "note": "Measured 2026-12-28: battleground data files exist on main; 8 code-search hits for incubator_ledger.json minus the producing workflow = 7. Run 52257482093 was green while one incubator strategy crashed (TypeError), OI/L-S fetches got HTTP 451 for 10 symbols, and the push needed a retry.",
+  "on_main": true,
+  "state": "partial-api",
+  "writes": "battleground/data/{active_picks,closed_picks,incubator_signals,incubator_ledger}.json, incubator/agents/**/*.py.meta.json, incubator/backtest_results/forward_matches_*.json, audit_dashboard/data/picks_now_{live_pnl,track_record}.json"
  },
  "output_chain_auto": {
   "derived_state": "none",
@@ -67,7 +77,8 @@
   "source": "usage-export"
  },
  "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-28",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 2,
@@ -78,13 +89,6 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "Run 52257482093 (schedule, main, 2026-12-28T08:32:25Z): green run while one incubator strategy crashed with a TypeError. Caveat: push failed attempt 1 then succeeded; OI/L-S fetches got HTTP 451 for 10 symbols; Chronos-Bolt failed to load; incubator_runner printed Failed: 1. Review: reviews/2026-12-28-run-evidence-52257482093.md",
- "workflow_state": "active",
- "output_chain": {
-  "writes": "battleground/data/{active_picks,closed_picks,incubator_signals,incubator_ledger}.json, incubator/agents/**/*.py.meta.json, incubator/backtest_results/forward_matches_*.json, audit_dashboard/data/picks_now_{live_pnl,track_record}.json",
-  "on_main": true,
-  "non_writer_readers": 7,
-  "state": "partial-api",
-  "note": "Measured 2026-12-28: battleground data files exist on main; 8 code-search hits for incubator_ledger.json minus the producing workflow = 7. Run 52257482093 was green while one incubator strategy crashed (TypeError), OI/L-S fetches got HTTP 451 for 10 symbols, and the push needed a retry."
- }
+ "verdict_note": "Run 52257482093 (schedule, main, 2026-12-28T08:32:25Z): green run while one incubator strategy crashed with a TypeError. Caveat: push failed attempt 1 then succeeded; OI/L-S fetches got HTTP 451 for 10 symbols; Chronos-Bolt failed to load; incubator_runner printed Failed: 1. Review: reviews/2026-12-28-run-evidence-52257482093.md\n\n2026-12-31 review (badge-only backlog): run 52956422987 - 5 picks closed; pushed attempt 2 but hub-vintage-guard restored active_picks.json + closed_picks.json from origin/main (this run's rows discarded); repeated Binance 451 warnings.",
+ "workflow_state": "active"
 }

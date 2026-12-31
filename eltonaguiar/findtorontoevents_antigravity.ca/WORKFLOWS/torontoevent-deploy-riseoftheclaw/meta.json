@@ -11,6 +11,9 @@
   "window": "2026-12 export (windows A+B)"
  },
  "crons": 1,
+ "derived": {
+  "triggers_from_yaml_at": "2026-12-09"
+ },
  "event_type": "schedule",
  "evidence": {
   "log": {
@@ -24,24 +27,62 @@
    "run_id": 48168663748
   },
   "workflow_yml": {
-   "sha256": "8f681e1d6f193406bde9d8ff1db089adc53cc70d495b905e0ef646ec5b35e0d6",
    "bytes": 29204,
-   "git_blob_sha": "cb21d63e25b0b85eb53fd7b527a69a8c20bc0130",
    "captured_at": "2026-12-22T12:26:31Z",
+   "git_blob_sha": "cb21d63e25b0b85eb53fd7b527a69a8c20bc0130",
+   "sha256": "8f681e1d6f193406bde9d8ff1db089adc53cc70d495b905e0ef646ec5b35e0d6",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "torontoevent-deploy-riseoftheclaw.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48796324944,
+  "at": "2026-12-31T11:51:21Z",
+  "branch": "main",
   "conclusion": "success",
-  "at": "2026-12-11T13:57:08Z",
-  "branch": "main"
+  "head_sha": "3265ed1408c37ffe71a52e12ea3e037179def1aa",
+  "id": 52959525195,
+  "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52959525195"
+ },
+ "last_reviewed_utc": "2026-12-31T12:05:00Z",
+ "last_verified_run_id": "48443167252",
+ "metrics_measured": {
+  "avg_minutes": 3.66,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 33,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "bytes": 0,
+  "detail": "Builds deploy_riseoftheclaw/ then FTP-uploads ~10 HTML/CSS/JS files plus data/live_competition.json and data/scan_runs.json to two sites; nothing is committed, so the only output is what the FTP transfer put on the web root. The 'Verify deployment' step is continue-on-error, so a 404 after a green run would be reported in prose only.",
+  "non_writer_readers": 0,
+  "on_main": false,
+  "state": "uncommitted",
+  "writes": "(deployed pages) https://findtorontoevents.ca/riseoftheclaw.html and https://torontoevent.net/riseoftheclaw.html"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 24,
+  "writes": []
  },
  "path": ".github/workflows/torontoevent-deploy-riseoftheclaw.yml",
+ "priority": {
+  "avg_minutes": 4.4,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q2",
+  "reason": "failure 0.0% < 10.0% but runs 641 >= 192 (p75 of source)",
+  "runs": 641,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-10",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 5,
@@ -51,44 +92,6 @@
   "workflow_dispatch"
  ],
  "verdict": "GREEN_VERIFIED",
- "verdict_note": "RED predates the sampled window: the last three runs (48443167252, 48434517429, 48430044752) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48529507276: the deploy evidence was two steps past the earlier search window - 'Deployed 67 files to torontoevent.net in 50.6s', 'Deployed 67 files to findtorontoevents.ca (50webs)', then 'torontoevent.net main: 200' and 'findtorontoevents.ca main: 200'. Note the echoed script text contains a '::warning::GoDaddy FTP credentials not set' string that is NOT runtime output - the same run deployed 67 files.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 33,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 3.66,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 641 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 641,
-  "failure_rate": 0.0,
-  "avg_minutes": 4.4,
-  "flags": [],
-  "findings": []
- },
- "derived": {
-  "triggers_from_yaml_at": "2026-12-09"
- },
- "reviewed_by": "hermes-deepseek-flash",
- "output_chain": {
-  "writes": "(deployed pages) https://findtorontoevents.ca/riseoftheclaw.html and https://torontoevent.net/riseoftheclaw.html",
-  "on_main": false,
-  "bytes": 0,
-  "non_writer_readers": 0,
-  "state": "uncommitted",
-  "detail": "Builds deploy_riseoftheclaw/ then FTP-uploads ~10 HTML/CSS/JS files plus data/live_competition.json and data/scan_runs.json to two sites; nothing is committed, so the only output is what the FTP transfer put on the web root. The 'Verify deployment' step is continue-on-error, so a 404 after a green run would be reported in prose only."
- },
- "last_verified_run_id": "48443167252",
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 24,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+ "verdict_note": "RED predates the sampled window: the last three runs (48443167252, 48434517429, 48430044752) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48529507276: the deploy evidence was two steps past the earlier search window - 'Deployed 67 files to torontoevent.net in 50.6s', 'Deployed 67 files to findtorontoevents.ca (50webs)', then 'torontoevent.net main: 200' and 'findtorontoevents.ca main: 200'. Note the echoed script text contains a '::warning::GoDaddy FTP credentials not set' string that is NOT runtime output - the same run deployed 67 files.\n\n2026-12-31 review (badge-only backlog): run 52959525195 - 67 files deployed to both FTP hosts; live probe primary 4/4 and mirror 5/5 dashboards HTTP 200.",
+ "workflow_state": "active"
 }

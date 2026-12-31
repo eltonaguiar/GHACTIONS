@@ -771,10 +771,12 @@
    "event_type": "schedule",
    "file": "alpha-engine-fast.yml",
    "last_completed_run": {
-    "at": "2026-12-28T02:50:00Z",
+    "at": "2026-12-31T10:12:05Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 52208437533
+    "head_sha": "5afdd1d7023cbd17b78b6f7d8881f060fc80a7dc",
+    "id": 52945835675,
+    "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52945835675"
    },
    "path": ".github/workflows/alpha-engine-fast.yml",
    "priority": {
@@ -788,7 +790,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-31T09:51:21Z",
+   "reviewed_at": "2026-12-31",
    "shard": 3,
    "slug": "alpha-engine-fast",
    "triggers": [
@@ -796,7 +798,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "2026-12-31 re-verify: RED -> SILENT_FAILURE - newest run 52929826993 is green but logs `##[error]27 of 451 strategies failed` (same count at 52915081519)",
+   "verdict_note": "2026-12-31 re-verify: RED -> SILENT_FAILURE - newest run 52929826993 is green but logs `##[error]27 of 451 strategies failed` (same count at 52915081519)\n\n2026-12-31 review (badge-only backlog): run 52945835675 - green run emitted ##[error]26 of 451 strategies failed; 7 picks opened, 31 active, only 1 trade-worthy; Binance/funding sources failing with 451.",
    "workflow_state": "active"
   },
   {
@@ -1887,10 +1889,12 @@
    "event_type": "schedule",
    "file": "baby-strat-forward-paper.yml",
    "last_completed_run": {
-    "at": "2026-12-27T03:31:09Z",
+    "at": "2026-12-31T11:28:26Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 52050989541
+    "head_sha": "e135951435cb033464721a856abc5eda7a49999f",
+    "id": 52956422987,
+    "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52956422987"
    },
    "path": ".github/workflows/baby-strat-forward-paper.yml",
    "priority": {
@@ -1904,7 +1908,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 2,
    "slug": "baby-strat-forward-paper",
    "triggers": [
@@ -1913,7 +1917,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "Run 52257482093 (schedule, main, 2026-12-28T08:32:25Z): green run while one incubator strategy crashed with a TypeError. Caveat: push failed attempt 1 then succeeded; OI/L-S fetches got HTTP 451 for 10 symbols; Chronos-Bolt failed to load; incubator_runner printed Failed: 1. Review: reviews/2026-12-28-run-evidence-52257482093.md",
+   "verdict_note": "Run 52257482093 (schedule, main, 2026-12-28T08:32:25Z): green run while one incubator strategy crashed with a TypeError. Caveat: push failed attempt 1 then succeeded; OI/L-S fetches got HTTP 451 for 10 symbols; Chronos-Bolt failed to load; incubator_runner printed Failed: 1. Review: reviews/2026-12-28-run-evidence-52257482093.md\n\n2026-12-31 review (badge-only backlog): run 52956422987 - 5 picks closed; pushed attempt 2 but hub-vintage-guard restored active_picks.json + closed_picks.json from origin/main (this run's rows discarded); repeated Binance 451 warnings.",
    "workflow_state": "active"
   },
   {
@@ -2819,26 +2823,26 @@
    "event_type": "schedule",
    "file": "ci-tests.yml",
    "last_completed_run": {
-    "id": 48868198827,
-    "conclusion": "success",
-    "at": "2026-12-11T20:31:35Z",
+    "at": "2026-12-31T08:23:44Z",
     "branch": "main",
-    "head_sha": "a354f599dca1b9b0f610d5b2a9c1b4801e9df8cc",
-    "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/48868198827"
+    "conclusion": "success",
+    "head_sha": "b5abf0763ef01327c9b5f4728566b75598ac4532",
+    "id": 52930854234,
+    "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52930854234"
    },
    "path": ".github/workflows/ci-tests.yml",
    "priority": {
+    "avg_minutes": 16.6,
+    "failure_rate": 60.73,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q1",
     "reason": "failure 60.7% >= 10.0% and runs 849 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 849,
-    "failure_rate": 60.73,
-    "avg_minutes": 16.6,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q1",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "shard": 4,
    "slug": "ci-tests",
    "triggers": [
@@ -2848,7 +2852,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED on main after two fixes. Was failing/flaky: 20 failures in ~98 ci-tests runs over 48h, each a COLLECTION error that aborted all 747 tests. Two stacked sys.path defects: (1) scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert, which cannot work once pytest has imported the repo-root utils package (sys.modules is consulted before sys.path) - fixed relatively in #1958; (2) scripts/utils.py then inserted scripts/ at sys.path[0] unconditionally, so alpha_engine modules doing 'from config import DATA_DIR' got scripts/config.py instead - fixed in #1961 by inserting only when __package__ is unset. VERIFIED: dispatch 48513913741 on main, 'test (3.11): success', 'test (3.12): success'.\n\n2026-12-10T14:43Z Q1 IS STALE - re-measured live from the API. The stored cost block (849 runs / 14,106 min / 60.73% failure) comes from a 2026-12 usage export that predates the 2026-12-09 fixes to this file (PR single-leg matrix 96ec27ca84 'trim ci-tests PR matrix', the path filters, and the latest-wins concurrency group). Measured today across the last 100 runs fetched (95 completed) covering 2026-12-10T09:42Z..14:35Z: 72 success, 23 cancelled, **0 failures**, median duration 11.9 min, 19.5 runs/hour, events 86 pull_request / 8 push / 1 schedule. 995 runner-minutes over 4.9 h = 204 runner-min/hour = ~81.5 runner-hours/day if that rate holds - roughly 10x the export's ~470 min/day, because today is a PR storm, not because of defects. By the corpus's own definition that is Q2 (failure < 10%, runs >= 100 = reliable but busy), not Q1 - but the published quadrant stays derived from the export, because build_index.py computes it from the cost CSV and an override field no code reads would be a lie in the data. The staleness is recorded here and in reports/ instead. The cost lever left is RUNTIME, not matrix: xdist was tried and reverted because 7 tests mutate shared global state (documented at the matrix block, 311 s vs 409 s parallel but 7 failures), so the only safe saving is making those 7 hermetic first. Cancelled runs are 24% of starts and still burn ~3.4 min median each.\n\n2026-12-11T20:30Z recheck: prior GREEN_VERIFIED is stale. Main runs 48864154233/48864095635 failed with no coverage-data artifacts after the writer filename changed without the upload path. PR #2188 merged 20:22:55Z and #2187 closed. PR run 48866208035 downloaded 3 coverage-data artifacts and passed the ratchet (16.72%, baseline 8.22%, tolerance 0.10pp). Post-merge main runs 48868373260/48868198827 still in progress at sample; issue #2182 remains OPEN pending green main. No full workflow audit claimed.\n\n20:33Z VERIFIED: main run 48868198827 at exact #2188 merge SHA passed all six shards and ratchet; all six coverage artifacts exist. Ratchet logs 16.73%, baseline 8.22%, tolerance 0.10pp, PASS (+8.51pp). Issue #2182 confirmed CLOSED at 20:32:30Z (our closure attempt found it already closed). Newer main run 48868373260 was still running at last sample. | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 52056087445 (schedule, 2026-12-27T04:21:11Z): 103 passed in 0.61s (2026-12-27T04:22:05.6976645Z)",
+   "verdict_note": "GREEN_VERIFIED on main after two fixes. Was failing/flaky: 20 failures in ~98 ci-tests runs over 48h, each a COLLECTION error that aborted all 747 tests. Two stacked sys.path defects: (1) scripts/hmm_regime.py did 'from utils import post_to_api' after a sys.path insert, which cannot work once pytest has imported the repo-root utils package (sys.modules is consulted before sys.path) - fixed relatively in #1958; (2) scripts/utils.py then inserted scripts/ at sys.path[0] unconditionally, so alpha_engine modules doing 'from config import DATA_DIR' got scripts/config.py instead - fixed in #1961 by inserting only when __package__ is unset. VERIFIED: dispatch 48513913741 on main, 'test (3.11): success', 'test (3.12): success'.\n\n2026-12-10T14:43Z Q1 IS STALE - re-measured live from the API. The stored cost block (849 runs / 14,106 min / 60.73% failure) comes from a 2026-12 usage export that predates the 2026-12-09 fixes to this file (PR single-leg matrix 96ec27ca84 'trim ci-tests PR matrix', the path filters, and the latest-wins concurrency group). Measured today across the last 100 runs fetched (95 completed) covering 2026-12-10T09:42Z..14:35Z: 72 success, 23 cancelled, **0 failures**, median duration 11.9 min, 19.5 runs/hour, events 86 pull_request / 8 push / 1 schedule. 995 runner-minutes over 4.9 h = 204 runner-min/hour = ~81.5 runner-hours/day if that rate holds - roughly 10x the export's ~470 min/day, because today is a PR storm, not because of defects. By the corpus's own definition that is Q2 (failure < 10%, runs >= 100 = reliable but busy), not Q1 - but the published quadrant stays derived from the export, because build_index.py computes it from the cost CSV and an override field no code reads would be a lie in the data. The staleness is recorded here and in reports/ instead. The cost lever left is RUNTIME, not matrix: xdist was tried and reverted because 7 tests mutate shared global state (documented at the matrix block, 311 s vs 409 s parallel but 7 failures), so the only safe saving is making those 7 hermetic first. Cancelled runs are 24% of starts and still burn ~3.4 min median each.\n\n2026-12-11T20:30Z recheck: prior GREEN_VERIFIED is stale. Main runs 48864154233/48864095635 failed with no coverage-data artifacts after the writer filename changed without the upload path. PR #2188 merged 20:22:55Z and #2187 closed. PR run 48866208035 downloaded 3 coverage-data artifacts and passed the ratchet (16.72%, baseline 8.22%, tolerance 0.10pp). Post-merge main runs 48868373260/48868198827 still in progress at sample; issue #2182 remains OPEN pending green main. No full workflow audit claimed.\n\n20:33Z VERIFIED: main run 48868198827 at exact #2188 merge SHA passed all six shards and ratchet; all six coverage artifacts exist. Ratchet logs 16.73%, baseline 8.22%, tolerance 0.10pp, PASS (+8.51pp). Issue #2182 confirmed CLOSED at 20:32:30Z (our closure attempt found it already closed). Newer main run 48868373260 was still running at last sample. | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 52056087445 (schedule, 2026-12-27T04:21:11Z): 103 passed in 0.61s (2026-12-27T04:22:05.6976645Z)\n\n2026-12-31 review (badge-only backlog): run 52930854234 - 8 test legs all passed (3346/5559/4298 per matrix interpreter, 0 failed/error); no emitted ##[error] in 23912 lines.",
    "workflow_state": "active"
   },
   {
@@ -3536,24 +3540,26 @@
    "event_type": "schedule",
    "file": "copy-trader-intelligence.yml",
    "last_completed_run": {
-    "id": 49189719551,
+    "at": "2026-12-31T10:56:51Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-14T01:08:53Z",
-    "branch": "main"
+    "head_sha": "2f10f1b3a7c198db40947624126ad9e011a71abd",
+    "id": 52952030016,
+    "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52952030016"
    },
    "path": ".github/workflows/copy-trader-intelligence.yml",
    "priority": {
+    "avg_minutes": 26.8,
+    "failure_rate": 2.13,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 2.1% < 10.0% but runs 252 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 252,
-    "failure_rate": 2.13,
-    "avg_minutes": 26.8,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-31",
    "shard": 0,
    "slug": "copy-trader-intelligence",
    "triggers": [
@@ -3561,7 +3567,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "verified 2026-12-14T01:40Z from run 49189719551 (schedule, attempt 1): 2026-12-14T01:34:27.7944758Z   [AUDIT] Wrote 111 high-score picks to highscore_active_picks.json",
+   "verdict_note": "verified 2026-12-14T01:40Z from run 49189719551 (schedule, attempt 1): 2026-12-14T01:34:27.7944758Z   [AUDIT] Wrote 111 high-score picks to highscore_active_picks.json\n\n2026-12-31 review (badge-only backlog): run 52952030016 - data commit ce34f0a97 pushed on index-only attempt 2; real ##[warning] dex_picks.json is empty (scraper continue-on-error); okx 11 / bybit 4 / polymarket 9 critical picks read OK.",
    "workflow_state": "active"
   },
   {
@@ -6069,24 +6075,26 @@
    "event_type": "schedule",
    "file": "dynamic-alpha-engine.yml",
    "last_completed_run": {
-    "id": 48784187630,
+    "at": "2026-12-31T08:30:03Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T13:13:22Z",
-    "branch": "main"
+    "head_sha": "956faac92764587614169b97e7c27859af106643",
+    "id": 52931699411,
+    "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52931699411"
    },
    "path": ".github/workflows/dynamic-alpha-engine.yml",
    "priority": {
+    "avg_minutes": 33.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 97,
-    "failure_rate": 0.0,
-    "avg_minutes": 33.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 2,
    "slug": "dynamic-alpha-engine",
    "triggers": [
@@ -6094,7 +6102,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "Run 52257351831 (schedule, main, 2026-12-28T08:31:34Z): 2026-12-28T08:40:51.6563383Z   [4-TIER-CB] T4 HALT: clearing all 0 active picks — manual review required to resume. Caveat: run is green while the engine wrote 0 signals under a T4 circuit-breaker HALT and its MySQL audit-sync half printed PUSH FAILED (credentials absent) - a failed sink did not fail the run. Review: reviews/2026-12-28-run-evidence-52257351831.md",
+   "verdict_note": "Run 52257351831 (schedule, main, 2026-12-28T08:31:34Z): 2026-12-28T08:40:51.6563383Z   [4-TIER-CB] T4 HALT: clearing all 0 active picks — manual review required to resume. Caveat: run is green while the engine wrote 0 signals under a T4 circuit-breaker HALT and its MySQL audit-sync half printed PUSH FAILED (credentials absent) - a failed sink did not fail the run. Review: reviews/2026-12-28-run-evidence-52257351831.md\n\n2026-12-31 review (badge-only backlog): run 52931699411 - green run emitted ##[error]27 of 449 strategies failed then committed cccfadef and pushed; Coinmetrics 403 circuit-broken, CoinGecko 429.",
    "workflow_state": "active"
   },
   {
@@ -7804,24 +7812,26 @@
    "event_type": "schedule",
    "file": "gainer-predictor.yml",
    "last_completed_run": {
-    "id": 48790119925,
+    "at": "2026-12-31T11:10:21Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T13:29:28Z",
-    "branch": "main"
+    "head_sha": "02153e7e1030453c79da62db0b514eaff5f63d10",
+    "id": 52953929941,
+    "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52953929941"
    },
    "path": ".github/workflows/gainer-predictor.yml",
    "priority": {
+    "avg_minutes": 14.1,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 374 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 374,
-    "failure_rate": 0.0,
-    "avg_minutes": 14.1,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 7,
    "slug": "gainer-predictor",
    "triggers": [
@@ -7829,7 +7839,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52282662276: pushed 918e49dbf..7df4d3472 on attempt 2 after a push race; caveats pip cache miss and Binance HTTP 451 geo-blocks reduced the universe.",
+   "verdict_note": "run 52282662276: pushed 918e49dbf..7df4d3472 on attempt 2 after a push race; caveats pip cache miss and Binance HTTP 451 geo-blocks reduced the universe.\n\n2026-12-31 review (badge-only backlog): run 52953929941 - found 30 gainers, committed 9930d9d3 and pushed attempt 1; proof-protocol step exited success with no visible verdict line.",
    "workflow_state": "active"
   },
   {
@@ -13662,10 +13672,12 @@
    "event_type": "schedule",
    "file": "polymarket-signals.yml",
    "last_completed_run": {
-    "at": "2026-12-11T13:44:25Z",
+    "at": "2026-12-31T11:35:21Z",
     "branch": "main",
     "conclusion": "success",
-    "id": 48794094334
+    "head_sha": "bb3e0cc8aad8cbfc77504a8d3ef98cb3c3519485",
+    "id": 52957380320,
+    "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52957380320"
    },
    "path": ".github/workflows/polymarket-signals.yml",
    "priority": {
@@ -13687,7 +13699,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED - badge batch 145 (2026-12-31). Run 52924625966 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. The whale step is a no-op right now: 6 whales tracked but 0 positions and 0 whale picks (also 0 momentum signals). Every step still exited cleanly and the results were pushed, so the pipeline is healthy; the zero-yield steps are measured, not assumed.",
+   "verdict_note": "GREEN_VERIFIED - badge batch 145 (2026-12-31). Run 52924625966 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. The whale step is a no-op right now: 6 whales tracked but 0 positions and 0 whale picks (also 0 momentum signals). Every step still exited cleanly and the results were pushed, so the pipeline is healthy; the zero-yield steps are measured, not assumed.\n\n2026-12-31 review (badge-only backlog): run 52957380320 - commit b727ec79 pushed on attempt 2; 3 Polymarket + 7 Kalshi + 10 wallet + 2 consensus picks; whale tracker 0 picks and XAUUSD no price source.",
    "workflow_state": "active"
   },
   {
@@ -17819,24 +17831,26 @@
    "event_type": "schedule",
    "file": "torontoevent-deploy-riseoftheclaw.yml",
    "last_completed_run": {
-    "id": 48796324944,
+    "at": "2026-12-31T11:51:21Z",
+    "branch": "main",
     "conclusion": "success",
-    "at": "2026-12-11T13:57:08Z",
-    "branch": "main"
+    "head_sha": "3265ed1408c37ffe71a52e12ea3e037179def1aa",
+    "id": 52959525195,
+    "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52959525195"
    },
    "path": ".github/workflows/torontoevent-deploy-riseoftheclaw.yml",
    "priority": {
+    "avg_minutes": 4.4,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 641 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 641,
-    "failure_rate": 0.0,
-    "avg_minutes": 4.4,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "shard": 5,
    "slug": "torontoevent-deploy-riseoftheclaw",
    "triggers": [
@@ -17844,7 +17858,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "RED predates the sampled window: the last three runs (48443167252, 48434517429, 48430044752) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48529507276: the deploy evidence was two steps past the earlier search window - 'Deployed 67 files to torontoevent.net in 50.6s', 'Deployed 67 files to findtorontoevents.ca (50webs)', then 'torontoevent.net main: 200' and 'findtorontoevents.ca main: 200'. Note the echoed script text contains a '::warning::GoDaddy FTP credentials not set' string that is NOT runtime output - the same run deployed 67 files.",
+   "verdict_note": "RED predates the sampled window: the last three runs (48443167252, 48434517429, 48430044752) all concluded success, so the failure is not reproducible from current state. Recovery is NOT reviewed - PROVISIONAL_GREEN, not a fix claim. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48529507276: the deploy evidence was two steps past the earlier search window - 'Deployed 67 files to torontoevent.net in 50.6s', 'Deployed 67 files to findtorontoevents.ca (50webs)', then 'torontoevent.net main: 200' and 'findtorontoevents.ca main: 200'. Note the echoed script text contains a '::warning::GoDaddy FTP credentials not set' string that is NOT runtime output - the same run deployed 67 files.\n\n2026-12-31 review (badge-only backlog): run 52959525195 - 67 files deployed to both FTP hosts; live probe primary 4/4 and mirror 5/5 dashboards HTTP 200.",
    "workflow_state": "active"
   },
   {

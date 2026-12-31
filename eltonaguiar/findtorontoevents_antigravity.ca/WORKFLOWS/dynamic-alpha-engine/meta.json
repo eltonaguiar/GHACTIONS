@@ -24,26 +24,61 @@
    "run_id": 48153880280
   },
   "workflow_yml": {
-   "sha256": "332d9cb6cfe0ff8bfb578a0385ac76320aeeb92a5686571d58306cda29c90859",
    "bytes": 9567,
-   "git_blob_sha": "c2505653db192c09255f9df8e9b64ce6722f0967",
    "captured_at": "2026-12-22T12:26:30Z",
+   "git_blob_sha": "c2505653db192c09255f9df8e9b64ce6722f0967",
+   "sha256": "332d9cb6cfe0ff8bfb578a0385ac76320aeeb92a5686571d58306cda29c90859",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "dynamic-alpha-engine.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48784187630,
+  "at": "2026-12-31T08:30:03Z",
+  "branch": "main",
   "conclusion": "success",
-  "at": "2026-12-11T13:13:22Z",
-  "branch": "main"
+  "head_sha": "956faac92764587614169b97e7c27859af106643",
+  "id": 52931699411,
+  "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52931699411"
  },
- "last_reviewed_utc": "2026-12-09T10:05:00Z",
+ "last_reviewed_utc": "2026-12-31T12:05:00Z",
+ "last_verified_run_id": 52257351831,
+ "metrics_measured": {
+  "avg_minutes": 33.12,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 13,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain": {
+  "non_writer_readers": 1858,
+  "note": "Measured 2026-12-28: alpha_engine/data/ is tracked on main (9800 files in the git tree); 1858 code-search file hits for 'alpha_engine/data' is an upper bound on readers. Run 52257351831 was green while the 4-TIER circuit breaker halted and cleared all picks (0 signals written).",
+  "on_main": true,
+  "state": "empty-producer",
+  "writes": "alpha_engine/data/ (signal and audit JSON pushed by the engine's commit step; 9800 tracked files on main)"
+ },
+ "output_chain_auto": {
+  "derived_state": "none",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "note": "no concrete data path in any 'git add'",
+  "runs_per_day": 12,
+  "writes": []
+ },
  "path": ".github/workflows/dynamic-alpha-engine.yml",
+ "priority": {
+  "avg_minutes": 33.0,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
+  "runs": 97,
+  "source": "usage-export"
+ },
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-28",
- "reviewed_by": "opencode-gemini-4-neon",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 2,
@@ -53,39 +88,6 @@
   "workflow_dispatch"
  ],
  "verdict": "SILENT_FAILURE",
- "verdict_note": "Run 52257351831 (schedule, main, 2026-12-28T08:31:34Z): 2026-12-28T08:40:51.6563383Z   [4-TIER-CB] T4 HALT: clearing all 0 active picks — manual review required to resume. Caveat: run is green while the engine wrote 0 signals under a T4 circuit-breaker HALT and its MySQL audit-sync half printed PUSH FAILED (credentials absent) - a failed sink did not fail the run. Review: reviews/2026-12-28-run-evidence-52257351831.md",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 13,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 33.12,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 97,
-  "failure_rate": 0.0,
-  "avg_minutes": 33.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 12,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 52257351831,
- "output_chain": {
-  "writes": "alpha_engine/data/ (signal and audit JSON pushed by the engine's commit step; 9800 tracked files on main)",
-  "on_main": true,
-  "non_writer_readers": 1858,
-  "state": "empty-producer",
-  "note": "Measured 2026-12-28: alpha_engine/data/ is tracked on main (9800 files in the git tree); 1858 code-search file hits for 'alpha_engine/data' is an upper bound on readers. Run 52257351831 was green while the 4-TIER circuit breaker halted and cleared all picks (0 signals written)."
- }
+ "verdict_note": "Run 52257351831 (schedule, main, 2026-12-28T08:31:34Z): 2026-12-28T08:40:51.6563383Z   [4-TIER-CB] T4 HALT: clearing all 0 active picks \u2014 manual review required to resume. Caveat: run is green while the engine wrote 0 signals under a T4 circuit-breaker HALT and its MySQL audit-sync half printed PUSH FAILED (credentials absent) - a failed sink did not fail the run. Review: reviews/2026-12-28-run-evidence-52257351831.md\n\n2026-12-31 review (badge-only backlog): run 52931699411 - green run emitted ##[error]27 of 449 strategies failed then committed cccfadef and pushed; Coinmetrics 403 circuit-broken, CoinGecko 429.",
+ "workflow_state": "active"
 }
