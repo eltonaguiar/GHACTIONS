@@ -1,167 +1,167 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 3.5,
-  "failure_pct": 0.0,
-  "minutes": 56.0,
-  "runs": 16,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 2,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 2,
-   "path": "runs/scrape-events/logs/",
-   "run_id": 47991289500
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 3.5,
+    "failure_pct": 0.0,
+    "minutes": 56.0,
+    "runs": 16,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 2,
-   "path": "runs/scrape-events/jobs_47991289500.json",
-   "run_id": 47991289500
+  "crons": 2,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 2,
+      "path": "runs/scrape-events/logs/",
+      "run_id": 47991289500
+    },
+    "run_json": {
+      "jobs": 2,
+      "path": "runs/scrape-events/jobs_47991289500.json",
+      "run_id": 47991289500
+    },
+    "workflow_yml": {
+      "bytes": 14026,
+      "captured_at": "2026-12-22T12:26:31Z",
+      "git_blob_sha": "415c70d51b597e89d6c0156035094acaf9f88808",
+      "sha256": "3f1d28435067e0f5e396059a010a4864a956b1e09c10943f71b3a78ca44d8490",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "3f1d28435067e0f5e396059a010a4864a956b1e09c10943f71b3a78ca44d8490",
-   "bytes": 14026,
-   "git_blob_sha": "415c70d51b597e89d6c0156035094acaf9f88808",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "scrape-events.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48717984335,
-  "conclusion": "success",
-  "at": "2026-12-11T05:10:38Z",
-  "branch": "main"
- },
- "path": ".github/workflows/scrape-events.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 0,
- "slug": "scrape-events",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 4,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.55,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 16 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 16,
-  "failure_rate": 0.0,
-  "avg_minutes": 3.5,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "TORONTOEVENTS_ANTIGRAVITY/metadata.json",
-   "data/metadata.json",
-   "events.json",
-   "last_update.json",
-   "metadata.json",
-   "next/events.json",
-   "next/metadata.json"
+  "file": "scrape-events.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-11T05:10:38Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48717984335
+  },
+  "metrics_measured": {
+    "avg_minutes": 2.55,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 4,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "missing_on_main": [],
+    "non_writer_readers": 126,
+    "per_path": {
+      "TORONTOEVENTS_ANTIGRAVITY/metadata.json": {
+        "non_writer_readers": 19,
+        "sample": [
+          "WIRED_IN/2026-11-15T0657Z_scratch-hippodraco/spec/mf_screener.py",
+          "alpha_engine/mf_screener.py",
+          "alpha_engine/validation/hierarchical_sharpe.py",
+          "copy_trader_intel/hourly_pick_health_check.py",
+          "copy_trader_intel/main.py",
+          "leak_free_audit.py"
+        ]
+      },
+      "data/metadata.json": {
+        "non_writer_readers": 19,
+        "sample": [
+          "WIRED_IN/2026-11-15T0657Z_scratch-hippodraco/spec/mf_screener.py",
+          "alpha_engine/mf_screener.py",
+          "alpha_engine/validation/hierarchical_sharpe.py",
+          "copy_trader_intel/hourly_pick_health_check.py",
+          "copy_trader_intel/main.py",
+          "leak_free_audit.py"
+        ]
+      },
+      "events.json": {
+        "non_writer_readers": 23,
+        "sample": [
+          "add_missing_events.py",
+          "analyze_event_data.py",
+          "cross_pc_protocol/gateway.py",
+          "fix_event_data.py",
+          "tests/test_cross_pc_protocol.py",
+          "tests/test_pr_triage_2026_04_25_merge_success.py"
+        ]
+      },
+      "last_update.json": {
+        "non_writer_readers": 4,
+        "sample": [
+          "tools/deploy_to_altsite.py",
+          "tools/deploy_to_ftp.py",
+          "tools/regenerate_events_metadata.py",
+          "tools/scrape_and_sync_events.py"
+        ]
+      },
+      "metadata.json": {
+        "non_writer_readers": 19,
+        "sample": [
+          "WIRED_IN/2026-11-15T0657Z_scratch-hippodraco/spec/mf_screener.py",
+          "alpha_engine/mf_screener.py",
+          "alpha_engine/validation/hierarchical_sharpe.py",
+          "copy_trader_intel/hourly_pick_health_check.py",
+          "copy_trader_intel/main.py",
+          "leak_free_audit.py"
+        ]
+      },
+      "next/events.json": {
+        "non_writer_readers": 23,
+        "sample": [
+          "add_missing_events.py",
+          "analyze_event_data.py",
+          "cross_pc_protocol/gateway.py",
+          "fix_event_data.py",
+          "tests/test_cross_pc_protocol.py",
+          "tests/test_pr_triage_2026_04_25_merge_success.py"
+        ]
+      },
+      "next/metadata.json": {
+        "non_writer_readers": 19,
+        "sample": [
+          "WIRED_IN/2026-11-15T0657Z_scratch-hippodraco/spec/mf_screener.py",
+          "alpha_engine/mf_screener.py",
+          "alpha_engine/validation/hierarchical_sharpe.py",
+          "copy_trader_intel/hourly_pick_health_check.py",
+          "copy_trader_intel/main.py",
+          "leak_free_audit.py"
+        ]
+      }
+    },
+    "runs_per_day": 2,
+    "writes": [
+      "TORONTOEVENTS_ANTIGRAVITY/metadata.json",
+      "data/metadata.json",
+      "events.json",
+      "last_update.json",
+      "metadata.json",
+      "next/events.json",
+      "next/metadata.json"
+    ]
+  },
+  "path": ".github/workflows/scrape-events.yml",
+  "priority": {
+    "avg_minutes": 3.5,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 16 < 192 (p75 of source)",
+    "runs": 16,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 0,
+  "slug": "scrape-events",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 126,
-  "per_path": {
-   "TORONTOEVENTS_ANTIGRAVITY/metadata.json": {
-    "non_writer_readers": 19,
-    "sample": [
-     "WIRED_IN/2026-11-15T0657Z_scratch-hippodraco/spec/mf_screener.py",
-     "alpha_engine/mf_screener.py",
-     "alpha_engine/validation/hierarchical_sharpe.py",
-     "copy_trader_intel/hourly_pick_health_check.py",
-     "copy_trader_intel/main.py",
-     "leak_free_audit.py"
-    ]
-   },
-   "data/metadata.json": {
-    "non_writer_readers": 19,
-    "sample": [
-     "WIRED_IN/2026-11-15T0657Z_scratch-hippodraco/spec/mf_screener.py",
-     "alpha_engine/mf_screener.py",
-     "alpha_engine/validation/hierarchical_sharpe.py",
-     "copy_trader_intel/hourly_pick_health_check.py",
-     "copy_trader_intel/main.py",
-     "leak_free_audit.py"
-    ]
-   },
-   "events.json": {
-    "non_writer_readers": 23,
-    "sample": [
-     "add_missing_events.py",
-     "analyze_event_data.py",
-     "cross_pc_protocol/gateway.py",
-     "fix_event_data.py",
-     "tests/test_cross_pc_protocol.py",
-     "tests/test_pr_triage_2026_04_25_merge_success.py"
-    ]
-   },
-   "last_update.json": {
-    "non_writer_readers": 4,
-    "sample": [
-     "tools/deploy_to_altsite.py",
-     "tools/deploy_to_ftp.py",
-     "tools/regenerate_events_metadata.py",
-     "tools/scrape_and_sync_events.py"
-    ]
-   },
-   "metadata.json": {
-    "non_writer_readers": 19,
-    "sample": [
-     "WIRED_IN/2026-11-15T0657Z_scratch-hippodraco/spec/mf_screener.py",
-     "alpha_engine/mf_screener.py",
-     "alpha_engine/validation/hierarchical_sharpe.py",
-     "copy_trader_intel/hourly_pick_health_check.py",
-     "copy_trader_intel/main.py",
-     "leak_free_audit.py"
-    ]
-   },
-   "next/events.json": {
-    "non_writer_readers": 23,
-    "sample": [
-     "add_missing_events.py",
-     "analyze_event_data.py",
-     "cross_pc_protocol/gateway.py",
-     "fix_event_data.py",
-     "tests/test_cross_pc_protocol.py",
-     "tests/test_pr_triage_2026_04_25_merge_success.py"
-    ]
-   },
-   "next/metadata.json": {
-    "non_writer_readers": 19,
-    "sample": [
-     "WIRED_IN/2026-11-15T0657Z_scratch-hippodraco/spec/mf_screener.py",
-     "alpha_engine/mf_screener.py",
-     "alpha_engine/validation/hierarchical_sharpe.py",
-     "copy_trader_intel/hourly_pick_health_check.py",
-     "copy_trader_intel/main.py",
-     "leak_free_audit.py"
-    ]
-   }
-  },
-  "runs_per_day": 2,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "verdict": "RED",
+  "verdict_note": "2026-12-31 badge batch 10: RED on run 52905678806 - events.",
+  "workflow_state": "active"
 }

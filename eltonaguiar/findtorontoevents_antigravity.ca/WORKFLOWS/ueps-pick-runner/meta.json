@@ -1,98 +1,98 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 13.0,
-  "failure_pct": 0.0,
-  "minutes": 636.0,
-  "runs": 49,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/ueps-pick-runner/logs/",
-   "run_id": 48157354112
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 13.0,
+    "failure_pct": 0.0,
+    "minutes": 636.0,
+    "runs": 49,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/ueps-pick-runner/jobs_48157354112.json",
-   "run_id": 48157354112
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/ueps-pick-runner/logs/",
+      "run_id": 48157354112
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/ueps-pick-runner/jobs_48157354112.json",
+      "run_id": 48157354112
+    },
+    "workflow_yml": {
+      "bytes": 6757,
+      "captured_at": "2026-12-22T12:26:31Z",
+      "git_blob_sha": "be5acf66c1ac377722b4af94ebc2a3f96724cee2",
+      "sha256": "837776d152735ce56a29f5279aadeaf90e2ac95f1180e8fa29f5569d985d1c5a",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "837776d152735ce56a29f5279aadeaf90e2ac95f1180e8fa29f5569d985d1c5a",
-   "bytes": 6757,
-   "git_blob_sha": "be5acf66c1ac377722b4af94ebc2a3f96724cee2",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "ueps-pick-runner.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48786149244,
-  "conclusion": "success",
-  "at": "2026-12-11T13:03:10Z",
-  "branch": "main"
- },
- "path": ".github/workflows/ueps-pick-runner.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-27",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 5,
- "slug": "ueps-pick-runner",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "run 52198271450: wrote audit_dashboard/data/ueps_picks.json (long=22 short=0 swing=0); commit f0bf13fb pushed (b698c9c7..bdeff86b HEAD -> main, attempt 1).",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 9,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 13.05,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 49,
-  "failure_rate": 0.0,
-  "avg_minutes": 13.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "audit_dashboard/data/ueps_picks.json"
-  ],
-  "missing_on_main": [],
-  "non_writer_readers": 11,
-  "per_path": {
-   "audit_dashboard/data/ueps_picks.json": {
+  "file": "ueps-pick-runner.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-11T13:03:10Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48786149244
+  },
+  "last_verified_run_id": 52198271450,
+  "metrics_measured": {
+    "avg_minutes": 13.05,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 9,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "missing_on_main": [],
     "non_writer_readers": 11,
-    "sample": [
-     "audit_trail/dashboard_generator.py",
-     "audit_trail/universal_pick_resolver.py",
-     "tests/test_b23_tradingagents_resolver_wireup.py",
-     "tests/test_dashboard_payload_strict_json.py",
-     "tests/test_run_ueps_pickers_active_sync.py",
-     "tests/test_ueps_active_sync_workflow.py"
+    "per_path": {
+      "audit_dashboard/data/ueps_picks.json": {
+        "non_writer_readers": 11,
+        "sample": [
+          "audit_trail/dashboard_generator.py",
+          "audit_trail/universal_pick_resolver.py",
+          "tests/test_b23_tradingagents_resolver_wireup.py",
+          "tests/test_dashboard_payload_strict_json.py",
+          "tests/test_run_ueps_pickers_active_sync.py",
+          "tests/test_ueps_active_sync_workflow.py"
+        ]
+      }
+    },
+    "runs_per_day": 6,
+    "writes": [
+      "audit_dashboard/data/ueps_picks.json"
     ]
-   }
   },
-  "runs_per_day": 6,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 52198271450
+  "path": ".github/workflows/ueps-pick-runner.yml",
+  "priority": {
+    "avg_minutes": 13.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 49 < 192 (p75 of source)",
+    "runs": 49,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 5,
+  "slug": "ueps-pick-runner",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "2026-12-31 badge batch 10: GREEN_VERIFIED on run 53035499690 - Picks were regenerated (long=22.",
+  "workflow_state": "active"
 }
