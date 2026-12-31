@@ -1,98 +1,99 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 2.5,
-  "failure_pct": 0.0,
-  "minutes": 494.0,
-  "runs": 194,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/forward-tracking-v2/logs/",
-   "run_id": 48166051460
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 2.5,
+    "failure_pct": 0.0,
+    "minutes": 494.0,
+    "runs": 194,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/forward-tracking-v2/jobs_48166051460.json",
-   "run_id": 48166051460
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/forward-tracking-v2/logs/",
+      "run_id": 48166051460
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/forward-tracking-v2/jobs_48166051460.json",
+      "run_id": 48166051460
+    },
+    "workflow_yml": {
+      "sha256": "512292df8f7851c50d5df730fd55487a4ecb11e1068c62013441deaa536d4fb0",
+      "bytes": 7246,
+      "git_blob_sha": "dcead7047923bddae68f31a517d6b64df2cac281",
+      "captured_at": "2026-12-22T12:26:30Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "512292df8f7851c50d5df730fd55487a4ecb11e1068c62013441deaa536d4fb0",
-   "bytes": 7246,
-   "git_blob_sha": "dcead7047923bddae68f31a517d6b64df2cac281",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "forward-tracking-v2.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48793916359,
-  "conclusion": "success",
-  "at": "2026-12-11T13:40:48Z",
-  "branch": "main"
- },
- "path": ".github/workflows/forward-tracking-v2.yml",
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-28",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 0,
- "slug": "forward-tracking-v2",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "Run 52258134086 (schedule, main, 2026-12-28T08:36:41Z): 2026-12-28T08:40:38.7324636Z 2026-12-28 08:40:38,732 - __main__ - INFO - Total Signals: 106. Caveat: only 8 of 106 signals resolved; non-crypto sources are mapped to *USDT tickers (CL=FUSDT, EURUSD=XUSDT, GC=FUSDT ...) that all fail 'No data found', and the reported Avg P&L -374.63% is not plausible - the stats are pushed regardless. Review: reviews/2026-12-28-run-evidence-52258134086.md",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 21,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.02,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 194 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 194,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.5,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "forward_stats.json"
+  "file": "forward-tracking-v2.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 52982810241,
+    "conclusion": "success",
+    "at": "2026-12-31T14:35:06Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/forward-tracking-v2.yml",
+  "priority_quadrant": "Q2",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 0,
+  "slug": "forward-tracking-v2",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 7,
-  "per_path": {
-   "forward_stats.json": {
-    "non_writer_readers": 7,
-    "sample": [
-     "ml_crypto_predictor/enhanced_models/discord_antigravity.py",
-     "ml_crypto_predictor/enhanced_models/generate_picks_html.py",
-     "ml_crypto_predictor/enhanced_models/live_picks_tracker.py",
-     "tools/bootstrap_forward_stats.py",
-     "tools/deploy_audit_files.py",
-     "tools/etf_forward_stats.py"
-    ]
-   }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "GREEN_VERIFIED run 52982810241: track-signals imported signals from each source, checked 130 open signals (0 resolved, 0 expired), uploaded the 11 KB tracking DB artifact and pushed the stats commit on attempt 1",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 21,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 2.02,
+    "source": "gha_job_tracker.sqlite3"
   },
-  "runs_per_day": 24,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 52258134086
+  "priority": {
+    "quadrant": "Q2",
+    "reason": "failure 0.0% < 10.0% but runs 194 >= 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 194,
+    "failure_rate": 0.0,
+    "avg_minutes": 2.5,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "forward_stats.json"
+    ],
+    "missing_on_main": [],
+    "non_writer_readers": 7,
+    "per_path": {
+      "forward_stats.json": {
+        "non_writer_readers": 7,
+        "sample": [
+          "ml_crypto_predictor/enhanced_models/discord_antigravity.py",
+          "ml_crypto_predictor/enhanced_models/generate_picks_html.py",
+          "ml_crypto_predictor/enhanced_models/live_picks_tracker.py",
+          "tools/bootstrap_forward_stats.py",
+          "tools/deploy_audit_files.py",
+          "tools/etf_forward_stats.py"
+        ]
+      }
+    },
+    "runs_per_day": 24,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 52258134086,
+  "reviewed_by": "hermes-deepseek-flash"
 }

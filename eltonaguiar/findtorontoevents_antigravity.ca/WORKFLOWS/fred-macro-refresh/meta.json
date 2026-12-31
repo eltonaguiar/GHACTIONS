@@ -1,95 +1,96 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.6,
-  "failure_pct": 0.0,
-  "minutes": 50.0,
-  "runs": 32,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/fred-macro-refresh/logs/",
-   "run_id": 48137180337
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.6,
+    "failure_pct": 0.0,
+    "minutes": 50.0,
+    "runs": 32,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/fred-macro-refresh/jobs_48137180337.json",
-   "run_id": 48137180337
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/fred-macro-refresh/logs/",
+      "run_id": 48137180337
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/fred-macro-refresh/jobs_48137180337.json",
+      "run_id": 48137180337
+    },
+    "workflow_yml": {
+      "sha256": "1b3d5799a20d3951276e960b092c195ae833d28eaf8f8eed1f2e99e9ddaead58",
+      "bytes": 5092,
+      "git_blob_sha": "c4ea1948e1a7595b2dc98f8fd4bb0b45bc0e1e3e",
+      "captured_at": "2026-12-22T12:26:30Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "1b3d5799a20d3951276e960b092c195ae833d28eaf8f8eed1f2e99e9ddaead58",
-   "bytes": 5092,
-   "git_blob_sha": "c4ea1948e1a7595b2dc98f8fd4bb0b45bc0e1e3e",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "fred-macro-refresh.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48788239970,
-  "conclusion": "success",
-  "at": "2026-12-11T13:04:18Z",
-  "branch": "main"
- },
- "path": ".github/workflows/fred-macro-refresh.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-28",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 0,
- "slug": "fred-macro-refresh",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "Run 52244591876 (schedule, main, 2026-12-28T07:03:54Z): 2026-12-28T07:05:30.8600608Z   Fetching DFF (Fed Funds Rate) \u2026 OK  (4.14 on 2026-12-22). Caveat: none observed: 7 series fetched OK with values, file written and pushed (the 1-line diff is just small value moves). Review: reviews/2026-12-28-run-evidence-52244591876.md",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 6,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.62,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 32,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.6,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "tools/data/fred_macro_context.json"
+  "file": "fred-macro-refresh.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 52969399305,
+    "conclusion": "success",
+    "at": "2026-12-31T13:02:21Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/fred-macro-refresh.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 0,
+  "slug": "fred-macro-refresh",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 3,
-  "per_path": {
-   "tools/data/fred_macro_context.json": {
-    "non_writer_readers": 3,
-    "sample": [
-     "tools/ai_tournament/generate_super_secure_picks.py",
-     "tools/ai_tournament/research_generator.py",
-     "tools/fred_macro_sidecar.py"
-    ]
-   }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "GREEN_VERIFIED run 52969399305: The refresh committed one file (`1 file changed, 1 insertion(+), 1 deletion(-)`) and pushed c775e4ebc on attempt 1; hub-vintage and source-reversion guards both reported OK.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 6,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 2.62,
+    "source": "gha_job_tracker.sqlite3"
   },
-  "runs_per_day": 4,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 52244591876
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 32,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.6,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "tools/data/fred_macro_context.json"
+    ],
+    "missing_on_main": [],
+    "non_writer_readers": 3,
+    "per_path": {
+      "tools/data/fred_macro_context.json": {
+        "non_writer_readers": 3,
+        "sample": [
+          "tools/ai_tournament/generate_super_secure_picks.py",
+          "tools/ai_tournament/research_generator.py",
+          "tools/fred_macro_sidecar.py"
+        ]
+      }
+    },
+    "runs_per_day": 4,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 52244591876,
+  "reviewed_by": "hermes-deepseek-flash"
 }

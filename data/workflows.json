@@ -33,10 +33,10 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 339,
+  "GREEN_VERIFIED": 338,
   "BY_DESIGN": 67,
   "SILENT_FAILURE": 32,
-  "RED": 20,
+  "RED": 21,
   "PROVISIONAL_GREEN": 5,
   "COST_DEFECT": 2,
   "SKIPPED": 1
@@ -7263,9 +7263,9 @@
    "event_type": "schedule",
    "file": "forward-ledger-sync.yml",
    "last_completed_run": {
-    "id": 48722756446,
+    "id": 52910051115,
     "conclusion": "success",
-    "at": "2026-12-11T05:44:16Z",
+    "at": "2026-12-31T05:39:21Z",
     "branch": "main"
    },
    "path": ".github/workflows/forward-ledger-sync.yml",
@@ -7280,7 +7280,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28T07:30Z",
+   "reviewed_at": "2026-12-31",
    "shard": 6,
    "slug": "forward-ledger-sync",
    "triggers": [
@@ -7288,7 +7288,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52233256024: forward_clock.json written, ledger sync 13 rows committed and pushed; caveat 0 new entries, 5 anomalies",
+   "verdict_note": "GREEN_VERIFIED run 52910051115: The sync rebased onto origin/main and pushed its ledger update on attempt 1",
    "workflow_state": "active"
   },
   {
@@ -7305,9 +7305,9 @@
    "event_type": "schedule",
    "file": "forward-observations-ingest.yml",
    "last_completed_run": {
-    "id": 48786084949,
-    "conclusion": "success",
-    "at": "2026-12-11T12:57:03Z",
+    "id": 52966747411,
+    "conclusion": "failure",
+    "at": "2026-12-31T12:43:15Z",
     "branch": "main"
    },
    "path": ".github/workflows/forward-observations-ingest.yml",
@@ -7330,15 +7330,15 @@
     ]
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28T07:30Z",
+   "reviewed_at": "2026-12-31",
    "shard": 5,
    "slug": "forward-observations-ingest",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52243459266: read endpoint HTTP 200, 5 admissible rows added (ledger 539), index-only push 61ce1b21d",
+   "verdict": "RED",
+   "verdict_note": "RED run 52966747411: The ingest run failed: the credential directory correctly returned 403 on both probes, but the read endpoint answered HTTP 500 because the DB credentials on the host were rejected (`Access denied for user '***'@'localhos",
    "workflow_state": "active"
   },
   {
@@ -7474,9 +7474,9 @@
    "event_type": "schedule",
    "file": "forward-tracking-v2.yml",
    "last_completed_run": {
-    "id": 48793916359,
+    "id": 52982810241,
     "conclusion": "success",
-    "at": "2026-12-11T13:40:48Z",
+    "at": "2026-12-31T14:35:06Z",
     "branch": "main"
    },
    "path": ".github/workflows/forward-tracking-v2.yml",
@@ -7491,7 +7491,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 0,
    "slug": "forward-tracking-v2",
    "triggers": [
@@ -7499,7 +7499,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 52258134086 (schedule, main, 2026-12-28T08:36:41Z): 2026-12-28T08:40:38.7324636Z 2026-12-28 08:40:38,732 - __main__ - INFO - Total Signals: 106. Caveat: only 8 of 106 signals resolved; non-crypto sources are mapped to *USDT tickers (CL=FUSDT, EURUSD=XUSDT, GC=FUSDT ...) that all fail 'No data found', and the reported Avg P&L -374.63% is not plausible - the stats are pushed regardless. Review: reviews/2026-12-28-run-evidence-52258134086.md",
+   "verdict_note": "GREEN_VERIFIED run 52982810241: track-signals imported signals from each source, checked 130 open signals (0 resolved, 0 expired), uploaded the 11 KB tracking DB artifact and pushed the stats commit on attempt 1",
    "workflow_state": "active"
   },
   {
@@ -7558,9 +7558,9 @@
    "event_type": "schedule",
    "file": "fred-macro-refresh.yml",
    "last_completed_run": {
-    "id": 48788239970,
+    "id": 52969399305,
     "conclusion": "success",
-    "at": "2026-12-11T13:04:18Z",
+    "at": "2026-12-31T13:02:21Z",
     "branch": "main"
    },
    "path": ".github/workflows/fred-macro-refresh.yml",
@@ -7575,7 +7575,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 0,
    "slug": "fred-macro-refresh",
    "triggers": [
@@ -7583,7 +7583,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 52244591876 (schedule, main, 2026-12-28T07:03:54Z): 2026-12-28T07:05:30.8600608Z   Fetching DFF (Fed Funds Rate) … OK  (4.14 on 2026-12-22). Caveat: none observed: 7 series fetched OK with values, file written and pushed (the 1-line diff is just small value moves). Review: reviews/2026-12-28-run-evidence-52244591876.md",
+   "verdict_note": "GREEN_VERIFIED run 52969399305: The refresh committed one file (`1 file changed, 1 insertion(+), 1 deletion(-)`) and pushed c775e4ebc on attempt 1; hub-vintage and source-reversion guards both reported OK.",
    "workflow_state": "active"
   },
   {
@@ -7600,9 +7600,9 @@
    "event_type": "schedule",
    "file": "full-site-js-errors.yml",
    "last_completed_run": {
-    "id": 48179939846,
+    "id": 52260392271,
     "conclusion": "success",
-    "at": "2026-12-08T22:50:54Z",
+    "at": "2026-12-28T08:51:40Z",
     "branch": "main"
    },
    "path": ".github/workflows/full-site-js-errors.yml",
@@ -7617,7 +7617,7 @@
     "findings": []
    },
    "priority_quadrant": "Q3",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 5,
    "slug": "full-site-js-errors",
    "triggers": [
@@ -7627,7 +7627,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 52260392271 (push, main, 2026-12-28T08:51:40Z): 2026-12-28T08:54:11.6224389Z PASS | VR Weather Zone | HTTP 200 | 2714ms | 0 error(s). Caveat: 1 test skipped; an earlier same-day run of this workflow (52245064902, 2026-12-28T07:07Z) concluded failure, and this later run is green. Review: reviews/2026-12-28-run-evidence-52260392271.md",
+   "verdict_note": "GREEN_VERIFIED run 52260392271: Read-only live-site Playwright suite: 57 page checks passed (1 skipped) against the deployed host",
    "workflow_state": "active"
   },
   {
@@ -7644,9 +7644,9 @@
    "event_type": "schedule",
    "file": "full-suite-timing.yml",
    "last_completed_run": {
-    "id": 48756721915,
+    "id": 52941386207,
     "conclusion": "success",
-    "at": "2026-12-11T09:49:38Z",
+    "at": "2026-12-31T09:40:09Z",
     "branch": "main"
    },
    "path": ".github/workflows/full-suite-timing.yml",
@@ -7661,7 +7661,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 4,
    "slug": "full-suite-timing",
    "triggers": [
@@ -7669,7 +7669,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 52089490809 (schedule, main, 2026-12-27T09:40:17Z): 2026-12-27T09:47:55.9907478Z | pytest summary | `12738 passed, 536 skipped, 2 xfailed, 1 xpassed, 14 warnings in 379.42s (0:06:19)` |. Caveat: non-blocking by design (continue-on-error), so a regression here cannot fail the repo gate; the evidence run is the 2026-12-27 daily run. Review: reviews/2026-12-28-run-evidence-52089490809.md",
+   "verdict_note": "GREEN_VERIFIED run 52941386207: The timing job ran the full suite (12856 passed, 397 s) and uploaded its 6.7 KB timing artifact",
    "workflow_state": "active"
   },
   {
@@ -7728,9 +7728,9 @@
    "event_type": "schedule",
    "file": "futures-agent.yml",
    "last_completed_run": {
-    "id": 48330770747,
+    "id": 52857800776,
     "conclusion": "success",
-    "at": "2026-12-09T15:01:16Z",
+    "at": "2026-12-30T22:59:31Z",
     "branch": "main"
    },
    "path": ".github/workflows/futures-agent.yml",
@@ -7745,7 +7745,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-30T01:45:00Z",
+   "reviewed_at": "2026-12-31",
    "shard": 1,
    "slug": "futures-agent",
    "triggers": [
@@ -7753,7 +7753,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "batch 134: run 52632448813 log-reviewed; 15/15 symbols loaded, 2 raw picks, 0 quality picks (explicit warning), pushed.",
+   "verdict_note": "GREEN_VERIFIED run 52857800776: The scan pushed f20ea3a3c..5f4a17541 on attempt 1",
    "workflow_state": "active"
   },
   {
@@ -7984,9 +7984,9 @@
    "event_type": "schedule",
    "file": "gha-failure-digest.yml",
    "last_completed_run": {
-    "id": 48871289281,
+    "id": 52983387236,
     "conclusion": "success",
-    "at": "2026-12-11T20:40:32Z",
+    "at": "2026-12-31T14:39:01Z",
     "branch": "main"
    },
    "path": ".github/workflows/gha-failure-digest.yml",
@@ -8009,7 +8009,7 @@
     ]
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-31",
    "shard": 5,
    "slug": "gha-failure-digest",
    "triggers": [
@@ -8017,7 +8017,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Latest run 48871289281 succeeded; issue #2190 remains open for two upstream workflow failures.",
+   "verdict_note": "GREEN_VERIFIED run 52983387236: The digest swept each workflow's latest run, wrote its raw-log artifacts (540 KB uploaded), and updated open digest issue #2919 in place with 37 live failures",
    "workflow_state": "active"
   },
   {
