@@ -24,58 +24,33 @@
    "run_id": 48163321354
   },
   "workflow_yml": {
-   "sha256": "1d7a5a75c944fb32692db4582c7c3f5f61c7bce957d6f6334f60bca5b29b9a39",
    "bytes": 16795,
-   "git_blob_sha": "37de6dbe6fdb88df9c00fb2f374f6d8c484d678a",
    "captured_at": "2026-12-22T12:26:30Z",
+   "git_blob_sha": "37de6dbe6fdb88df9c00fb2f374f6d8c484d678a",
+   "sha256": "1d7a5a75c944fb32692db4582c7c3f5f61c7bce957d6f6334f60bca5b29b9a39",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "master-automation-scheduler.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48791057838,
-  "conclusion": "success",
   "at": "2026-12-11T13:21:37Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48791057838
  },
- "path": ".github/workflows/master-automation-scheduler.yml",
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 1,
- "slug": "master-automation-scheduler",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "in-parent batch review",
- "workflow_state": "active",
+ "last_reviewed_utc": "2026-12-31T08:20:00Z",
  "metrics_measured": {
-  "runs": 23,
-  "failures": 1,
-  "failure_rate": 4.35,
   "avg_minutes": 1.03,
+  "failure_rate": 4.35,
+  "failures": 1,
+  "runs": 23,
   "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 3.2% < 10.0% but runs 249 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 249,
-  "failure_rate": 3.17,
-  "avg_minutes": 1.1,
-  "flags": [],
-  "findings": []
  },
  "output_chain_auto": {
   "derived_state": "wired",
-  "writes": [
-   "signal_aggregator/consensus_output.json",
-   "signal_aggregator/data/master_picks_tracker.json"
-  ],
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
   "missing_on_main": [
    "signal_aggregator/consensus_filtered.json",
    "signal_aggregator/data/master_picks_history.json"
@@ -106,7 +81,34 @@
    }
   },
   "runs_per_day": 32,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "writes": [
+   "signal_aggregator/consensus_output.json",
+   "signal_aggregator/data/master_picks_tracker.json"
+  ]
+ },
+ "path": ".github/workflows/master-automation-scheduler.yml",
+ "priority": {
+  "avg_minutes": 1.1,
+  "failure_rate": 3.17,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q2",
+  "reason": "failure 3.2% < 10.0% but runs 249 >= 192 (p75 of source)",
+  "runs": 249,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q2",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 1,
+ "slug": "master-automation-scheduler",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "SILENT_FAILURE",
+ "verdict_note": "SILENT_FAILURE - badge batch 145 (2026-12-31). Run 52922152202 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. The badge is green and the data commit pushed, but 53 consensus signals produced 0 deliveries and 56 failed sends. The job exit status does not reflect delivery failure, which is the silent-failure defect: the workflow's purpose (routing picks) failed entirely while reporting success. The missing webhooks for incubator/sandbox may be intentional, but master_picks and freshpicks are also 0, so no channel received anything. Not fixed here; it needs an owner decision (configure webhooks, or make the step fail loudly).",
+ "workflow_state": "active"
 }

@@ -24,60 +24,33 @@
    "run_id": 48164427758
   },
   "workflow_yml": {
-   "sha256": "0122d7cff50a7348e67b951f2aecd8d87fd87973463cb6af00fb577240a10062",
    "bytes": 11664,
-   "git_blob_sha": "eb1f1dd380c7af47332e730b451582f089f2194c",
    "captured_at": "2026-12-22T12:26:31Z",
+   "git_blob_sha": "eb1f1dd380c7af47332e730b451582f089f2194c",
+   "sha256": "0122d7cff50a7348e67b951f2aecd8d87fd87973463cb6af00fb577240a10062",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "meta-strategy.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48790730112,
-  "conclusion": "success",
   "at": "2026-12-11T13:20:50Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48790730112
  },
- "last_reviewed_utc": "2026-12-09T12:50:00Z",
- "path": ".github/workflows/meta-strategy.yml",
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
- "reviewed_by": "opencode-gemini-4-neon",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 2,
- "slug": "meta-strategy",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "Completed green on main (run 48269718667)",
- "workflow_state": "active",
+ "last_reviewed_utc": "2026-12-31T08:20:00Z",
  "metrics_measured": {
-  "runs": 23,
-  "failures": 0,
-  "failure_rate": 0.0,
   "avg_minutes": 3.75,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 223 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 223,
   "failure_rate": 0.0,
-  "avg_minutes": 4.5,
-  "flags": [],
-  "findings": []
+  "failures": 0,
+  "runs": 23,
+  "source": "gha_job_tracker.sqlite3"
  },
  "output_chain_auto": {
   "derived_state": "wired",
-  "writes": [
-   "battleground/data/combo_metrics.json",
-   "genome/data/unified_strategy_catalog.json"
-  ],
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
   "missing_on_main": [],
   "non_writer_readers": 5,
   "per_path": {
@@ -98,7 +71,34 @@
    }
   },
   "runs_per_day": 28,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "writes": [
+   "battleground/data/combo_metrics.json",
+   "genome/data/unified_strategy_catalog.json"
+  ]
+ },
+ "path": ".github/workflows/meta-strategy.yml",
+ "priority": {
+  "avg_minutes": 4.5,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q2",
+  "reason": "failure 0.0% < 10.0% but runs 223 >= 192 (p75 of source)",
+  "runs": 223,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q2",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 2,
+ "slug": "meta-strategy",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "GREEN_VERIFIED - badge batch 145 (2026-12-31). Run 52921888835 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. This 07:14Z run matched the `8 * * * *` cron and therefore ran in validate mode - the full pipeline legitimately did not execute, so `Validated: 0 signals` / `New signals generated: 0` is consistent with an empty open set and does not prove healthy throughput. `Active combos : 0` with `Max Drawdown : 30.67%` is a measured state worth tracking, and the health check auto-repaired a chattering anomaly (688,139 trades over 10 periods) rather than failing.",
+ "workflow_state": "active"
 }

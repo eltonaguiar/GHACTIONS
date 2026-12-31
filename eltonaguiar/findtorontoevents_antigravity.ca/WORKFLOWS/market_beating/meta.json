@@ -24,60 +24,33 @@
    "run_id": 48168663583
   },
   "workflow_yml": {
-   "sha256": "6dd3c532554078fe0fd035ac16d27c7f2cf4a5a671270d0347289843888c4aa6",
    "bytes": 5991,
-   "git_blob_sha": "d7fdde4f28bdefb673bc74a664849e6bc153dbb3",
    "captured_at": "2026-12-22T12:26:30Z",
+   "git_blob_sha": "d7fdde4f28bdefb673bc74a664849e6bc153dbb3",
+   "sha256": "6dd3c532554078fe0fd035ac16d27c7f2cf4a5a671270d0347289843888c4aa6",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "market_beating.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48786624120,
-  "conclusion": "success",
   "at": "2026-12-11T12:56:19Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48786624120
  },
- "path": ".github/workflows/market_beating.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 0,
- "slug": "market_beating",
- "triggers": [
-  "push",
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "in-parent batch review",
- "workflow_state": "active",
+ "last_reviewed_utc": "2026-12-31T08:20:00Z",
  "metrics_measured": {
-  "runs": 16,
-  "failures": 0,
-  "failure_rate": 0.0,
   "avg_minutes": 3.05,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 100 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 100,
   "failure_rate": 0.0,
-  "avg_minutes": 3.1,
-  "flags": [],
-  "findings": []
+  "failures": 0,
+  "runs": 16,
+  "source": "gha_job_tracker.sqlite3"
  },
  "output_chain_auto": {
   "derived_state": "wired",
-  "writes": [
-   "signals_database.json",
-   "tweak_history.json",
-   "validation_results.json"
-  ],
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
   "missing_on_main": [],
   "non_writer_readers": 8,
   "per_path": {
@@ -106,7 +79,36 @@
    }
   },
   "runs_per_day": 12,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "writes": [
+   "signals_database.json",
+   "tweak_history.json",
+   "validation_results.json"
+  ]
+ },
+ "path": ".github/workflows/market_beating.yml",
+ "priority": {
+  "avg_minutes": 3.1,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 100 < 192 (p75 of source)",
+  "runs": 100,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 0,
+ "slug": "market_beating",
+ "triggers": [
+  "push",
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "GREEN_VERIFIED - badge batch 145 (2026-12-31). Run 52918925576 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Attempt 1 was rejected by the remote (`! [rejected] HEAD -> main (fetch first)`); the terminal line is `Pushed successfully on attempt 2`, so the retry message is not the verdict. The contention is shared-main write pressure, not a defect of this workflow, but on a busier main it could exhaust the 8-attempt budget. `Building database` (rather than an accuracy line) means validations were still 0, so the cycle is accumulating signals without validated outcomes yet.",
+ "workflow_state": "active"
 }

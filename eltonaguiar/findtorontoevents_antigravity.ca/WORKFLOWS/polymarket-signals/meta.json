@@ -24,60 +24,33 @@
    "run_id": 48167033950
   },
   "workflow_yml": {
-   "sha256": "278c98007ad170ba20e711ebb27f1ded351374a2092d20d8921224dc5462b6ac",
    "bytes": 4701,
-   "git_blob_sha": "0d2a15ee4c9b2ccfc4e6a6f8f27c1dc5091d835c",
    "captured_at": "2026-12-22T12:26:31Z",
+   "git_blob_sha": "0d2a15ee4c9b2ccfc4e6a6f8f27c1dc5091d835c",
+   "sha256": "278c98007ad170ba20e711ebb27f1ded351374a2092d20d8921224dc5462b6ac",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "polymarket-signals.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48794094334,
-  "conclusion": "success",
   "at": "2026-12-11T13:44:25Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48794094334
  },
- "path": ".github/workflows/polymarket-signals.yml",
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 4,
- "slug": "polymarket-signals",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "in-parent batch review",
- "workflow_state": "active",
+ "last_reviewed_utc": "2026-12-31T08:20:00Z",
  "metrics_measured": {
-  "runs": 29,
-  "failures": 0,
-  "failure_rate": 0.0,
   "avg_minutes": 7.44,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 380 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 380,
   "failure_rate": 0.0,
-  "avg_minutes": 7.3,
-  "flags": [],
-  "findings": []
+  "failures": 0,
+  "runs": 29,
+  "source": "gha_job_tracker.sqlite3"
  },
  "output_chain_auto": {
   "derived_state": "wired",
-  "writes": [
-   "alpha_engine/data/prediction_market_picks.json",
-   "alpha_engine/data/prediction_market_whales.json",
-   "copy_trader_intel/data/polymarket_picks.json",
-   "copy_trader_intel/data/polymarket_trader_profiles.json"
-  ],
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
   "missing_on_main": [],
   "non_writer_readers": 16,
   "per_path": {
@@ -119,7 +92,36 @@
    }
   },
   "runs_per_day": 48,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "writes": [
+   "alpha_engine/data/prediction_market_picks.json",
+   "alpha_engine/data/prediction_market_whales.json",
+   "copy_trader_intel/data/polymarket_picks.json",
+   "copy_trader_intel/data/polymarket_trader_profiles.json"
+  ]
+ },
+ "path": ".github/workflows/polymarket-signals.yml",
+ "priority": {
+  "avg_minutes": 7.3,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q2",
+  "reason": "failure 0.0% < 10.0% but runs 380 >= 192 (p75 of source)",
+  "runs": 380,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q2",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 4,
+ "slug": "polymarket-signals",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "GREEN_VERIFIED - badge batch 145 (2026-12-31). Run 52924625966 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. The whale step is a no-op right now: 6 whales tracked but 0 positions and 0 whale picks (also 0 momentum signals). Every step still exited cleanly and the results were pushed, so the pipeline is healthy; the zero-yield steps are measured, not assumed.",
+ "workflow_state": "active"
 }

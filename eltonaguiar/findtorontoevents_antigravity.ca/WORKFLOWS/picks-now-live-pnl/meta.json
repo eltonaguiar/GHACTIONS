@@ -24,57 +24,33 @@
    "run_id": 48164996249
   },
   "workflow_yml": {
-   "sha256": "d1c575de873f3ff32719b447cb24b572d942e84a05553ea53d86aebd8652eaf3",
    "bytes": 4165,
-   "git_blob_sha": "e30ac8d5c41ad73da4c883cf026c09591e4faad5",
    "captured_at": "2026-12-22T12:26:31Z",
+   "git_blob_sha": "e30ac8d5c41ad73da4c883cf026c09591e4faad5",
+   "sha256": "d1c575de873f3ff32719b447cb24b572d942e84a05553ea53d86aebd8652eaf3",
    "source": "origin/main sparse clone (.github/workflows)"
   }
  },
  "file": "picks-now-live-pnl.yml",
  "kind": "active",
  "last_completed_run": {
-  "id": 48792267235,
-  "conclusion": "success",
   "at": "2026-12-11T13:43:56Z",
-  "branch": "main"
+  "branch": "main",
+  "conclusion": "success",
+  "id": 48792267235
  },
- "path": ".github/workflows/picks-now-live-pnl.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 1,
- "slug": "picks-now-live-pnl",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "in-parent batch review",
- "workflow_state": "active",
+ "last_reviewed_utc": "2026-12-31T08:20:00Z",
  "metrics_measured": {
-  "runs": 21,
-  "failures": 0,
-  "failure_rate": 0.0,
   "avg_minutes": 3.94,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 191 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 191,
   "failure_rate": 0.0,
-  "avg_minutes": 4.1,
-  "flags": [],
-  "findings": []
+  "failures": 0,
+  "runs": 21,
+  "source": "gha_job_tracker.sqlite3"
  },
  "output_chain_auto": {
   "derived_state": "wired",
-  "writes": [
-   "audit_dashboard/data/picks_now_live_pnl.json"
-  ],
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
   "missing_on_main": [],
   "non_writer_readers": 5,
   "per_path": {
@@ -90,7 +66,33 @@
    }
   },
   "runs_per_day": 24,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "writes": [
+   "audit_dashboard/data/picks_now_live_pnl.json"
+  ]
+ },
+ "path": ".github/workflows/picks-now-live-pnl.yml",
+ "priority": {
+  "avg_minutes": 4.1,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 191 < 192 (p75 of source)",
+  "runs": 191,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2026-12-31",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 1,
+ "slug": "picks-now-live-pnl",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "RED",
+ "verdict_note": "RED - badge batch 145 (2026-12-31). Run 52923057138 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. This is the MySQL 1045 rotating-runner-IP class tracked by issue #1917 (the two preceding scheduled runs of this workflow also failed, attempt 2). The mark-to-market refresh never reached SQL, so no picks were updated. Not fixed here.",
+ "workflow_state": "active"
 }

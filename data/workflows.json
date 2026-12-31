@@ -33,10 +33,10 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 353,
+  "GREEN_VERIFIED": 350,
   "BY_DESIGN": 66,
-  "SILENT_FAILURE": 25,
-  "RED": 12,
+  "SILENT_FAILURE": 26,
+  "RED": 14,
   "PROVISIONAL_GREEN": 7,
   "COST_DEFECT": 2,
   "SKIPPED": 1
@@ -9852,24 +9852,24 @@
    "event_type": "schedule",
    "file": "low-score-tracker.yml",
    "last_completed_run": {
-    "id": 48791600404,
-    "conclusion": "success",
     "at": "2026-12-11T13:24:51Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48791600404
    },
    "path": ".github/workflows/low-score-tracker.yml",
    "priority": {
+    "avg_minutes": 1.5,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 192 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 192,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.5,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "shard": 7,
    "slug": "low-score-tracker",
    "triggers": [
@@ -9877,7 +9877,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict_note": "GREEN_VERIFIED - badge batch 145 (2026-12-31). Run 52922505464 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. The tracker is read-only over dashboard state; the only writes are the tracking snapshot and CHATWITHIT.MD. The input payload comes from the external dashboard over FTP, so a green run proves the pipeline executed, not that the payload was fresh. 14 active picks / 4 low-score winners / +3.47% missed PnL is this run's snapshot only.",
    "workflow_state": "active"
   },
   {
@@ -9986,24 +9986,24 @@
    "event_type": "schedule",
    "file": "market_beating.yml",
    "last_completed_run": {
-    "id": 48786624120,
-    "conclusion": "success",
     "at": "2026-12-11T12:56:19Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48786624120
    },
    "path": ".github/workflows/market_beating.yml",
    "priority": {
+    "avg_minutes": 3.1,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 100 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 100,
-    "failure_rate": 0.0,
-    "avg_minutes": 3.1,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "shard": 0,
    "slug": "market_beating",
    "triggers": [
@@ -10012,7 +10012,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict_note": "GREEN_VERIFIED - badge batch 145 (2026-12-31). Run 52918925576 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. Attempt 1 was rejected by the remote (`! [rejected] HEAD -> main (fetch first)`); the terminal line is `Pushed successfully on attempt 2`, so the retry message is not the verdict. The contention is shared-main write pressure, not a defect of this workflow, but on a busier main it could exhaust the 8-attempt budget. `Building database` (rather than an accuracy line) means validations were still 0, so the cycle is accumulating signals without validated outcomes yet.",
    "workflow_state": "active"
   },
   {
@@ -10070,32 +10070,32 @@
    "event_type": "schedule",
    "file": "master-automation-scheduler.yml",
    "last_completed_run": {
-    "id": 48791057838,
-    "conclusion": "success",
     "at": "2026-12-11T13:21:37Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48791057838
    },
    "path": ".github/workflows/master-automation-scheduler.yml",
    "priority": {
+    "avg_minutes": 1.1,
+    "failure_rate": 3.17,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 3.2% < 10.0% but runs 249 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 249,
-    "failure_rate": 3.17,
-    "avg_minutes": 1.1,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "shard": 1,
    "slug": "master-automation-scheduler",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "SILENT_FAILURE - badge batch 145 (2026-12-31). Run 52922152202 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. The badge is green and the data commit pushed, but 53 consensus signals produced 0 deliveries and 56 failed sends. The job exit status does not reflect delivery failure, which is the silent-failure defect: the workflow's purpose (routing picks) failed entirely while reporting success. The missing webhooks for incubator/sandbox may be intentional, but master_picks and freshpicks are also 0, so no channel received anything. Not fixed here; it needs an owner decision (configure webhooks, or make the step fail loudly).",
    "workflow_state": "active"
   },
   {
@@ -10413,24 +10413,24 @@
    "event_type": "schedule",
    "file": "meta-strategy.yml",
    "last_completed_run": {
-    "id": 48790730112,
-    "conclusion": "success",
     "at": "2026-12-11T13:20:50Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48790730112
    },
    "path": ".github/workflows/meta-strategy.yml",
    "priority": {
+    "avg_minutes": 4.5,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 223 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 223,
-    "failure_rate": 0.0,
-    "avg_minutes": 4.5,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "shard": 2,
    "slug": "meta-strategy",
    "triggers": [
@@ -10438,7 +10438,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Completed green on main (run 48269718667)",
+   "verdict_note": "GREEN_VERIFIED - badge batch 145 (2026-12-31). Run 52921888835 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. This 07:14Z run matched the `8 * * * *` cron and therefore ran in validate mode - the full pipeline legitimately did not execute, so `Validated: 0 signals` / `New signals generated: 0` is consistent with an empty open set and does not prove healthy throughput. `Active combos : 0` with `Max Drawdown : 30.67%` is a measured state worth tracking, and the health check auto-repaired a chattering anomaly (688,139 trades over 10 periods) rather than failing.",
    "workflow_state": "active"
   },
   {
@@ -11439,32 +11439,32 @@
    "event_type": "schedule",
    "file": "monthly-calibrator-refit.yml",
    "last_completed_run": {
-    "id": 48268953966,
-    "conclusion": "success",
     "at": "2026-12-09T09:16:59Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48268953966
    },
    "path": ".github/workflows/monthly-calibrator-refit.yml",
    "priority": {
+    "avg_minutes": 1.06,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q?",
     "reason": "sample too small (n=2 < 5) - not evidence of low value",
-    "source": "tracker",
     "runs": 2,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.06,
-    "flags": [],
-    "findings": []
+    "source": "tracker"
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "shard": 3,
    "slug": "monthly-calibrator-refit",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Post-merge verified after PR #1711 (gitignored dashboard_data.json fix); latest run 48268953966 succeeded",
+   "verdict": "RED",
+   "verdict_note": "RED - badge batch 145 (2026-12-31). Run 51676051230 reviewed from this workflow's own runs endpoint with the log 404 (zero-job run) and quoted lines taken from run 48268953966 instead. NO runtime log exists for the verdict run: the jobs endpoint returns an empty list and created_at == updated_at (a zero-job run), and `GET /actions/runs/51676051230/logs` answers 404 Not Found. The RED verdict therefore rests on the runs endpoint (conclusion failure) plus the empty jobs list, not on a log line - recorded explicitly as endpoint-evidenced. The quoted lines above come from the last run that did execute a job, 48268953966 (workflow_dispatch, 2026-12-09, success), and are labelled as such, not as evidence for the verdict run. The zero-job failure happened on a push to a fix branch; whether the monthly cron is affected is unknown.",
    "workflow_state": "active"
   },
   {
@@ -12562,24 +12562,24 @@
    "event_type": "schedule",
    "file": "ops-log-audit.yml",
    "last_completed_run": {
-    "id": 48794531393,
-    "conclusion": "success",
     "at": "2026-12-11T13:41:59Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48794531393
    },
    "path": ".github/workflows/ops-log-audit.yml",
    "priority": {
+    "avg_minutes": 3.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 376 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 376,
-    "failure_rate": 0.0,
-    "avg_minutes": 3.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "shard": 3,
    "slug": "ops-log-audit",
    "triggers": [
@@ -12588,7 +12588,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict_note": "GREEN_VERIFIED - badge batch 145 (2026-12-31). Run 52924975254 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. The 81 FAIL lines (25+26+30) are the audit's findings, not its own failure; they are a runs-feed snapshot and were not individually re-verified here. The audit is read-only (runs feed + artifact upload).",
    "workflow_state": "active"
   },
   {
@@ -13373,32 +13373,32 @@
    "event_type": "schedule",
    "file": "picks-now-live-pnl.yml",
    "last_completed_run": {
-    "id": 48792267235,
-    "conclusion": "success",
     "at": "2026-12-11T13:43:56Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48792267235
    },
    "path": ".github/workflows/picks-now-live-pnl.yml",
    "priority": {
+    "avg_minutes": 4.1,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 191 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 191,
-    "failure_rate": 0.0,
-    "avg_minutes": 4.1,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "shard": 1,
    "slug": "picks-now-live-pnl",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict": "RED",
+   "verdict_note": "RED - badge batch 145 (2026-12-31). Run 52923057138 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. This is the MySQL 1045 rotating-runner-IP class tracked by issue #1917 (the two preceding scheduled runs of this workflow also failed, attempt 2). The mark-to-market refresh never reached SQL, so no picks were updated. Not fixed here.",
    "workflow_state": "active"
   },
   {
@@ -13662,24 +13662,24 @@
    "event_type": "schedule",
    "file": "polymarket-signals.yml",
    "last_completed_run": {
-    "id": 48794094334,
-    "conclusion": "success",
     "at": "2026-12-11T13:44:25Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48794094334
    },
    "path": ".github/workflows/polymarket-signals.yml",
    "priority": {
+    "avg_minutes": 7.3,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q2",
     "reason": "failure 0.0% < 10.0% but runs 380 >= 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 380,
-    "failure_rate": 0.0,
-    "avg_minutes": 7.3,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "shard": 4,
    "slug": "polymarket-signals",
    "triggers": [
@@ -13687,7 +13687,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review",
+   "verdict_note": "GREEN_VERIFIED - badge batch 145 (2026-12-31). Run 52924625966 reviewed from this workflow's own runs endpoint with the whole-run log fetched once. The whale step is a no-op right now: 6 whales tracked but 0 positions and 0 whale picks (also 0 momentum signals). Every step still exited cleanly and the results were pushed, so the pipeline is healthy; the zero-yield steps are measured, not assumed.",
    "workflow_state": "active"
   },
   {

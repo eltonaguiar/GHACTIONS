@@ -1,18 +1,25 @@
-# monthly-calibrator-refit — SILENT_FAILURE
+# Badge batch 145 - monthly-calibrator-refit
 
-**Run:** 46601399642 (schedule, 2026-12-01T07:49:09Z)
-**Evidence:** gx10 retained log archive (redacted summary — no raw secrets committed)
-**Verdict:** Green run hit FileNotFoundError on gitignored audit_dashboard/data/dashboard_data.json and masked exit via '|| echo WARNING'.
-**Cause:** Workflow omitted fetching gitignored dashboard_data.json and swallowed refit failure in pipe without pipefail.
-**Fix:** Branch fix/gha-extracted-logs-wave5-20261208 (9396c00b347)
-**Re-verify:** Post-merge run fetches dashboard_data.json and completes isotonic calibrator refit with set -o pipefail.
+- **Verdict:** RED
+- **Run:** [51676051230](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/51676051230) (latest completed run from this workflow's OWN runs endpoint, conclusion failure, event push on branch fix/worktree-rm-guard, created 2026-12-24T22:11:15Z (2026-12-24 17:11:15 EST), head eea0ecd2, attempt 1 - ZERO jobs)
+- **Reviewed:** 2026-12-31 03:20 EST by hermes-deepseek-flash
+- **Method:** run id resolved from the workflow's own runs endpoint (`/actions/workflows/282205698/runs`, workflow file `.github/workflows/monthly-calibrator-refit.yml`); `GET /actions/runs/51676051230/logs` answered **404 Not Found** (the run has zero jobs, so no log exists); the quoted lines below are from run 48268953966 (the last run that executed a job), fetched the same way, ANSI-stripped, and asserted as verbatim substrings of that raw log - they are NOT evidence for the verdict run; source-echo lines rejected.
 
-## Log evidence
+## Mechanism
 
+Monthly (M-060) refit of the confidence calibrators: `python -m alpha_engine.confidence_calibrator fit`, then writes `alpha_engine/data/confidence_calibrators.json` and `reports/calibrator_refit_<month>.md`, and commits via `.github/scripts/safe_commit_push.sh`.
+
+## Cited runtime evidence (verbatim)
+
+```log
+Fitted calibrators written to /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/alpha_engine/data/confidence_calibrators.json
+[main 31dfb8b2] chore(M-060): monthly confidence calibrator refit 2026-12 [skip ci]
 ```
-Run 46601399642 (extracted from 0_refit-calibrators.txt, 29,433 B): "FileNotFoundError: [Errno 2] No such file or directory: '.../audit_dashboard/data/dashboard_data.json'"
-```
 
-## Side effects observed
+## Caveat (measured, not assumed)
 
-- [ ] verified post-merge validation run (pending merge of linked fix PR)
+NO runtime log exists for the verdict run: the jobs endpoint returns an empty list and created_at == updated_at (a zero-job run), and `GET /actions/runs/51676051230/logs` answers 404 Not Found. The RED verdict therefore rests on the runs endpoint (conclusion failure) plus the empty jobs list, not on a log line - recorded explicitly as endpoint-evidenced. The quoted lines above come from the last run that did execute a job, 48268953966 (workflow_dispatch, 2026-12-09, success), and are labelled as such, not as evidence for the verdict run. The zero-job failure happened on a push to a fix branch; whether the monthly cron is affected is unknown.
+
+## What the next run must show
+
+A scheduled run with at least one job and a fetchable log; if the zero-job condition repeats it is a trigger/workflow-definition defect and should be filed.
