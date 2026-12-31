@@ -1,16 +1,25 @@
-# live-monitor-refresh — GREEN_VERIFIED
+# live-monitor-refresh - badge re-evidencing (batch 14, 2026-12-31)
 
-**Review:** 2026-12-10 05:30Z (Mercury-3, live runs + workflow source)
-**Verdict:** GREEN_VERIFIED — the masked-step gate now actually works.
+- **Verdict:** GREEN_VERIFIED
+- run: 53050589347 (schedule, main, success, 2026-12-31T22:45Z)
+- workflow: .github/workflows/live-monitor-refresh.yml
+- reviewed_by: hermes-deepseek-flash
 
-**Supersedes** the 2026-12-08 SILENT_FAILURE review, which still cited `PR #1703` as a pending fix.
+## Evidence (verbatim runtime lines)
 
-**Evidence**
+```text
+2026-12-31T22:45:56.3290402Z Total:  39 updated
+2026-12-31T22:46:04.9528631Z Signals generated: 9
+```
 
-- `Gate: step outcomes` read `${{ steps.fetch_prices.outcome }}` … `steps.portfolio.outcome`, but of the seven gated steps only `Check circuit breakers` had an `id:`. actionlint flagged 7 undefined properties, and at runtime each reference resolved to an empty string, so the gate failed the job reporting `concluded ''` for all seven (run 48476015030).
-- Fixed in PR #1894 (merged 2026-12-10): ids added to the seven gated steps. Verified twice — actionlint 1.7.7 before: rc 1 with 7 errors; after: rc 0 clean. Runtime on main (run 48476565067): the gate table reads `| Fetch live prices | success |` … `# all 7 masked steps succeeded`.
-- The canary step `Fetch live prices` carries no `continue-on-error:`, so an unreachable API still fails loudly; the other six stay tolerant by design and are covered by the gate.
+## Mechanism
 
-**Next run must show:** the gate table with seven real outcomes and no `concluded ''` rows.
+Refreshed 39 live prices, scanned 9 signals, ran the execute/expire/Kelly/portfolio legs (the gate reports all 7 masked steps succeeded) and applied learned parameters. Three crypto tickers (EOSUSD, FTMUSD, MKRUSD) failed every price source and stocks were skipped because the market was closed; the two runs immediately before this one failed, so the workflow is flaky even though this run did its work.
 
-**Re-verified 2026-12-10 18:55 EST (live runs).** The row's meta verdict had drifted to RED while the review said GREEN: the reviewer's lease (2026-12-09T22:19:04Z, 45 min) expired with no heartbeat. Live runs: 18:48Z failure, then 19:45 / 20:46 / 21:46 / 22:46 UTC all success. Cited run 48665714676 — the gate table again shows all seven steps `success`. `SM_ADMIN_KEY` is present (`SM_ADMIN_KEY: ***`) and the live-monitor API calls returned normally, so issue #2090's condition is no longer current. The 18:48 red was one `Fetch live prices concluded 'failure'` amplified by the fail-closed gate, not a deploy break. Meta verdict corrected back to GREEN_VERIFIED.
+## Next run must show
+
+next hourly run prints "Total:  <n> updated" and the gate line "# all 7 masked steps succeeded".
+
+## Superseded
+
+Previous latest review was replaced; its history remains under reviews/.

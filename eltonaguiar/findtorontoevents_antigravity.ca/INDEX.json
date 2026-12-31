@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 67,
-  "GREEN_VERIFIED": 304,
+  "GREEN_VERIFIED": 301,
   "SILENT_FAILURE": 42,
-  "PROVISIONAL_GREEN": 9,
-  "RED": 40,
+  "PROVISIONAL_GREEN": 10,
+  "RED": 42,
   "SKIPPED": 2
  },
  "final_states": {
-  "ACTIVE_WORK": 149,
-  "STABLE": 279,
+  "ACTIVE_WORK": 152,
+  "STABLE": 276,
   "ONE_OFF_ARCHIVE": 35,
   "DISABLED_FEATURE_RESIDUAL": 3
  },
@@ -10387,7 +10387,7 @@
     "runs": 192,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-31T23:26Z",
    "last_completed_run": {
     "at": "2026-12-11T13:46:11Z",
     "branch": "main",
@@ -10396,7 +10396,7 @@
     "attempt": 2
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48620518706,
+   "last_verified_run_id": "53050589347",
    "feature_disabled_note": "",
    "cost": {
     "minutes": 253.0,
@@ -10405,7 +10405,7 @@
     "avg_minutes_per_run": 1.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "GREEN_VERIFIED: run 48665714676 \u2014 7/7 masked steps success, SM_ADMIN_KEY present (was empty: issue #2090), no 'Invalid admin key' on the learning path. Prior RED note retained: hourly reds at 16:46/17:46/18:48Z were #2090 + one 'Fetch live prices' curl 403; the learning step still only prints on its error path ('Learning:'/'Apply:'), so a silent no-op there would not fail the run \u2014 watch it, it is not covered by the step-outcome gate. | 2026-12-11 14:10Z recheck: scheduled run 48795321824 attempt 1 failed with a live-prices curl timeout and skipped downstream steps; attempt 2 succeeded. Next scheduled run not verified. See reviews/2026-12-11T1410Z-first-attempt-timeout.md."
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 53050589347 (success, schedule, main, 2026-12-31T22:45Z): Refreshed 39 live prices, scanned 9 signals, ran the execute/expire/Kelly/portfolio legs (the gate reports all 7 masked steps succeeded) and applied learned parameters. Three crypto tickers (EOSUSD, FTMUSD, MKRUSD) failed every price source and stocks were skipped because the market was closed; the"
   },
   {
    "slug": "live_spike_trading",
@@ -16965,7 +16965,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -16980,16 +16980,16 @@
     "runs": 202,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31T23:26Z",
    "last_completed_run": {
     "id": 48794483991,
     "conclusion": "success",
     "at": "2026-12-11T13:45:08Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48794483991,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": "53049599358",
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 749.0,
     "runs": 202,
@@ -16997,7 +16997,7 @@
     "avg_minutes_per_run": 3.7,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Cache restores, but note WHICH cache: run 48537853917 (11:41Z) logs 'Cache restored from key: setup-python-Linux-x64-...-pip-...' - that is setup-python's own cache: pip entry (it has a requirements file), not the wheel cache from #1982. Recorded so nobody double-counts the same win."
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 53049599358 (success, schedule, main, 2026-12-31T22:37Z): Recorded 1,710 signals from 17 systems and 80 TradingView signals on 20 symbols, committed e5eba85a and pushed 10ffc3d05 on attempt 1. But the forward-test tracker could not fetch a price for ANY symbol (fetch_price(...): ALL sources failed on SPY, LCID, AMD, MSFT, TSLA...) and outcome tracking rec"
   },
   {
    "slug": "signal_tracking",
@@ -17951,7 +17951,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31T23:26Z",
    "last_completed_run": {
     "id": 48411357968,
     "conclusion": "success",
@@ -17959,7 +17959,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48411357968,
+   "last_verified_run_id": "53042134367",
    "feature_disabled_note": "",
    "cost": {
     "minutes": 12.0,
@@ -17968,7 +17968,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 53042134367 (success, schedule, main, 2026-12-31T21:35Z): Fetched 123 symbols, generated 30 picks (4 STRONG BUY / 26 BUY; CAN SLIM 20, composite 7, momentum 3), saved daily-stocks.json plus the picks archive, committed [main 63956799] and pushed 78e7282dd on attempt 1. Three tickers (NAKD, SQ, SPLK) returned no data from any provider but the run still wro"
   },
   {
    "slug": "stocksunify2-ledger-port",
@@ -17996,7 +17996,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31T23:26Z",
    "last_completed_run": {
     "id": 48409489209,
     "conclusion": "success",
@@ -18004,7 +18004,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48409489209,
+   "last_verified_run_id": "53040971284",
    "feature_disabled_note": "",
    "cost": {
     "minutes": 22.0,
@@ -18013,7 +18013,7 @@
     "avg_minutes_per_run": 3.7,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "local log 753 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: generate-ledger=success"
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 53040971284 (success, schedule, main, 2026-12-31T21:26Z): Wrote the immutable 2026-12-31 ledger, current picks and daily-stocks.json, then pushed 8c5dd74fc..20c7e3971 on attempt 1. (The \"No ledger changes to commit\" text in the log is the step's echoed source, not a runtime outcome.)"
   },
   {
    "slug": "stocksunify2-pull",
@@ -18041,7 +18041,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31T23:26Z",
    "last_completed_run": {
     "id": 48791052464,
     "conclusion": "success",
@@ -18049,7 +18049,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48791052464,
+   "last_verified_run_id": "52971446753",
    "feature_disabled_note": "",
    "cost": {
     "minutes": 24.0,
@@ -18058,7 +18058,7 @@
     "avg_minutes_per_run": 2.7,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 52971446753 (success, schedule, main, 2026-12-31T13:16Z): Checked out 64,059 files, synced 8 picks into audit_dashboard/data/stocksunify2_active_picks.json, committed cf786b91ec7 and pushed efa2ad296a4..cf786b91ec7 on attempt 1."
   },
   {
    "slug": "strategy-exploration",
@@ -18206,7 +18206,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -18221,16 +18221,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31T23:26Z",
    "last_completed_run": {
     "id": 48785496404,
     "conclusion": "success",
     "at": "2026-12-11T12:48:47Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48785496404,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": "53034524480",
+   "feature_disabled_note": "batch 14 re-evidencing 2026-12-31 from run 53034524480 (failure, schedule, main, 2026-12-31T20:36Z): Newest run (and all four runs on 2026-12-31) failed in the MySQL-direct step: pymysql 1045 Access denied for ejaguiar1_stocks from rotating runner IP 20.59.251.68, exit 1. Same rotating-runner-IP family as #1917.",
    "cost": {
     "minutes": 123.0,
     "runs": 48,
@@ -18238,7 +18238,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 53034524480 (failure, schedule, main, 2026-12-31T20:36Z): Newest run (and all four runs on 2026-12-31) failed in the MySQL-direct step: pymysql 1045 Access denied for ejaguiar1_stocks from rotating runner IP 20.59.251.68, exit 1. Same rotating-runner-IP family as #1917."
   },
   {
    "slug": "strategy-health-report",
@@ -18251,7 +18251,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -18266,16 +18266,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31T23:26Z",
    "last_completed_run": {
     "id": 48749015435,
     "conclusion": "success",
     "at": "2026-12-11T08:54:37Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48749015435,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": "52934852746",
+   "feature_disabled_note": "batch 14 re-evidencing 2026-12-31 from run 52934852746 (failure, schedule, main, 2026-12-31T08:53Z): Newest run failed with pymysql 1045 for ejaguiar1_stocks from runner IP 172.190.118.183, exit 1; the three prior daily runs succeeded, so it is intermittent, same family as #1917.",
    "cost": {
     "minutes": 8.0,
     "runs": 8,
@@ -18283,7 +18283,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 52934852746 (failure, schedule, main, 2026-12-31T08:53Z): Newest run failed with pymysql 1045 for ejaguiar1_stocks from runner IP 172.190.118.183, exit 1; the three prior daily runs succeeded, so it is intermittent, same family as #1917."
   },
   {
    "slug": "strategy-hub-db-publish",
@@ -18710,7 +18710,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31T23:26Z",
    "last_completed_run": {
     "id": 48785771857,
     "conclusion": "success",
@@ -18718,7 +18718,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48619919521,
+   "last_verified_run_id": "53049978396",
    "feature_disabled_note": "",
    "cost": {
     "minutes": 117.0,
@@ -18727,7 +18727,7 @@
     "avg_minutes_per_run": 1.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-verified 48619919521 (2026-12-10T18:45Z): data_pipeline/core_modules/imports OK; 'health verdict: status=WARNING critical_count=0'; commit 4cb89c540 pushed on attempt 3; 2003441-byte health artifact uploaded. WARNING, not GREEN - warning source not named in the log."
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 53049978396 (success, schedule, main, 2026-12-31T22:40Z): Health check completed with Overall Status: WARNING (ml_models WARNING; workflows, data_pipeline, core_modules and imports OK; 0 critical), committed its report fa0cfd06 and pushed 667f400ef..950eaf89d on attempt 1. The job stays green on WARNING by design because HEALTH_FAIL_ON_CRITICAL is unset."
   },
   {
    "slug": "taste-profile-scan",

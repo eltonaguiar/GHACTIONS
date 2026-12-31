@@ -33,11 +33,11 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 304,
+  "GREEN_VERIFIED": 301,
   "BY_DESIGN": 67,
+  "RED": 42,
   "SILENT_FAILURE": 42,
-  "RED": 40,
-  "PROVISIONAL_GREEN": 9,
+  "PROVISIONAL_GREEN": 10,
   "COST_DEFECT": 2,
   "SKIPPED": 2
  },
@@ -9668,7 +9668,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-31T23:26Z",
    "shard": 1,
    "slug": "live-monitor-refresh",
    "triggers": [
@@ -9676,7 +9676,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED: run 48665714676 — 7/7 masked steps success, SM_ADMIN_KEY present (was empty: issue #2090), no 'Invalid admin key' on the learning path. Prior RED note retained: hourly reds at 16:46/17:46/18:48Z were #2090 + one 'Fetch live prices' curl 403; the learning step still only prints on its error path ('Learning:'/'Apply:'), so a silent no-op there would not fail the run — watch it, it is not covered by the step-outcome gate. | 2026-12-11 14:10Z recheck: scheduled run 48795321824 attempt 1 failed with a live-prices curl timeout and skipped downstream steps; attempt 2 succeeded. Next scheduled run not verified. See reviews/2026-12-11T1410Z-first-attempt-timeout.md.",
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 53050589347 (success, schedule, main, 2026-12-31T22:45Z): Refreshed 39 live prices, scanned 9 signals, ran the execute/expire/Kelly/portfolio legs (the gate reports all 7 masked steps succeeded) and applied learned parameters. Three crypto tickers (EOSUSD, FTMUSD, MKRUSD) failed every price source and stocks were skipped because the market was closed; the",
    "workflow_state": "active"
   },
   {
@@ -15790,15 +15790,15 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31T23:26Z",
    "shard": 6,
    "slug": "signal-recorder",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Cache restores, but note WHICH cache: run 48537853917 (11:41Z) logs 'Cache restored from key: setup-python-Linux-x64-...-pip-...' - that is setup-python's own cache: pip entry (it has a requirements file), not the wheel cache from #1982. Recorded so nobody double-counts the same win.",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 53049599358 (success, schedule, main, 2026-12-31T22:37Z): Recorded 1,710 signals from 17 systems and 80 TradingView signals on 20 symbols, committed e5eba85a and pushed 10ffc3d05 on attempt 1. But the forward-test tracker could not fetch a price for ANY symbol (fetch_price(...): ALL sources failed on SPY, LCID, AMD, MSFT, TSLA...) and outcome tracking rec",
    "workflow_state": "active"
   },
   {
@@ -16695,7 +16695,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31T23:26Z",
    "shard": 4,
    "slug": "stocks-daily-stocksunify",
    "triggers": [
@@ -16703,7 +16703,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 53042134367 (success, schedule, main, 2026-12-31T21:35Z): Fetched 123 symbols, generated 30 picks (4 STRONG BUY / 26 BUY; CAN SLIM 20, composite 7, momentum 3), saved daily-stocks.json plus the picks archive, committed [main 63956799] and pushed 78e7282dd on attempt 1. Three tickers (NAKD, SQ, SPLK) returned no data from any provider but the run still wro",
    "workflow_state": "active"
   },
   {
@@ -16737,7 +16737,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31T23:26Z",
    "shard": 2,
    "slug": "stocksunify2-ledger-port",
    "triggers": [
@@ -16745,7 +16745,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 753 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: generate-ledger=success",
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 53040971284 (success, schedule, main, 2026-12-31T21:26Z): Wrote the immutable 2026-12-31 ledger, current picks and daily-stocks.json, then pushed 8c5dd74fc..20c7e3971 on attempt 1. (The \"No ledger changes to commit\" text in the log is the step's echoed source, not a runtime outcome.)",
    "workflow_state": "active"
   },
   {
@@ -16779,7 +16779,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31T23:26Z",
    "shard": 0,
    "slug": "stocksunify2-pull",
    "triggers": [
@@ -16787,7 +16787,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 52971446753 (success, schedule, main, 2026-12-31T13:16Z): Checked out 64,059 files, synced 8 picks into audit_dashboard/data/stocksunify2_active_picks.json, committed cf786b91ec7 and pushed efa2ad296a4..cf786b91ec7 on attempt 1.",
    "workflow_state": "active"
   },
   {
@@ -16947,15 +16947,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31T23:26Z",
    "shard": 2,
    "slug": "strategy-health-monitor",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "RED",
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 53034524480 (failure, schedule, main, 2026-12-31T20:36Z): Newest run (and all four runs on 2026-12-31) failed in the MySQL-direct step: pymysql 1045 Access denied for ejaguiar1_stocks from rotating runner IP 20.59.251.68, exit 1. Same rotating-runner-IP family as #1917.",
    "workflow_state": "active"
   },
   {
@@ -16989,15 +16989,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31T23:26Z",
    "shard": 2,
    "slug": "strategy-health-report",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "RED",
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 52934852746 (failure, schedule, main, 2026-12-31T08:53Z): Newest run failed with pymysql 1045 for ejaguiar1_stocks from runner IP 172.190.118.183, exit 1; the three prior daily runs succeeded, so it is intermittent, same family as #1917.",
    "workflow_state": "active"
   },
   {
@@ -17403,7 +17403,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31T23:26Z",
    "shard": 2,
    "slug": "system-health-check",
    "triggers": [
@@ -17411,7 +17411,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48619919521 (2026-12-10T18:45Z): data_pipeline/core_modules/imports OK; 'health verdict: status=WARNING critical_count=0'; commit 4cb89c540 pushed on attempt 3; 2003441-byte health artifact uploaded. WARNING, not GREEN - warning source not named in the log.",
+   "verdict_note": "batch 14 re-evidencing 2026-12-31 from run 53049978396 (success, schedule, main, 2026-12-31T22:40Z): Health check completed with Overall Status: WARNING (ml_models WARNING; workflows, data_pipeline, core_modules and imports OK; 0 critical), committed its report fa0cfd06 and pushed 667f400ef..950eaf89d on attempt 1. The job stays green on WARNING by design because HEALTH_FAIL_ON_CRITICAL is unset.",
    "workflow_state": "active"
   },
   {
