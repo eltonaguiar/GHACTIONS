@@ -33,10 +33,10 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 342,
+  "GREEN_VERIFIED": 339,
   "BY_DESIGN": 67,
-  "SILENT_FAILURE": 30,
-  "RED": 19,
+  "SILENT_FAILURE": 32,
+  "RED": 20,
   "PROVISIONAL_GREEN": 5,
   "COST_DEFECT": 2,
   "SKIPPED": 1
@@ -357,15 +357,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-22",
+   "reviewed_at": "2026-12-31",
    "shard": 4,
    "slug": "ai-leaderboard-freshness",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 2026-12-22 run 50731124098 (schedule, run_number 206, created 2026-12-21T04:52:42Z, completed 2026-12-21T04:56:13Z, conclusion success, head d1af059d29): GREEN_VERIFIED - log: '2026-12-21T04:52:55.9632708Z Complete job name: refresh-and-deploy'. Supersedes badge-only note (prior verdict GREEN_VERIFIED, last_completed_run 49068797257 at 2026-12-13T04:52:40Z). Source: WORKFLOWS/findtorontoevents_antigravity.ca/reviews/2026-12-21-tick-T286-badge-batch-29-GREENVERIFIED.md; evidence: WORKFLOWS/ai-leaderboard-freshness/reviews/REVIEW-EVIDENCE-2026-12-22-badge-recheck.md",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "SILENT_FAILURE run 52904426511: the 'Build audit surface truth panel' step is reported success by the jobs API but its log carries a MySQL 1045 traceback and an error exit; the leaderboard/FTP legs still uploaded files. A masked failure, same 1045 class as issue",
    "workflow_state": "active"
   },
   {
@@ -2392,7 +2392,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED run 46591557410: 6/6 ETF tickers refreshed (400 rows each), beta weights written and pushed (c1001de4).",
+   "verdict_note": "GREEN_VERIFIED run 46591557410: the newest main run (2026-12-01) refreshed and pushed portfolio state on attempt 1. The run is 30 days old and nothing newer exists, so the verdict describes that run only.",
    "workflow_state": "active"
   },
   {
@@ -2560,7 +2560,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-evidencing 2026-12-31 from run 52968145511 (schedule, main, success): hourly scan ran, 'No changes to commit' - manifest working, no error lines.",
+   "verdict_note": "GREEN_VERIFIED run 52976658745: scan-all ran both scanners: Approach A found 15 S/R levels and no breakout signals, state was saved and unchanged so nothing was committed. No masked failure in the run.",
    "workflow_state": "active"
   },
   {
@@ -2995,7 +2995,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-evidencing 2026-12-31 from run 52962901025 (schedule, main, success): '[BRIDGE] Wrote 319 predictions to .../gainer_predictions.json', 'Pushed successfully on attempt 1'. The 'Failed to save: Unable to reserve cache' line is a sibling job creating the cache, not a failure.",
+   "verdict_note": "GREEN_VERIFIED run 52970336587: prediction/tracking ran over 200 coins (199 with klines, 1 with no data source) and the results were committed and pushed on attempt 1. The warnings are degraded data, not masked failures.",
    "workflow_state": "active"
   },
   {
@@ -3038,7 +3038,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-evidencing 2026-12-31 from run 52967761438 (schedule, main, success, gx10 self-hosted runner): 'Uploaded to findtorontoevents.ca/audit/claudes_test.html', 'Uploaded data/claudes_test_state.json (3066622B)', dashboard 1160004B, and the page mirrored to tdotevent.ca. No error lines.",
+   "verdict_note": "GREEN_VERIFIED run 52976272773: the portfolio manager wrote a 3.07 MB state and a 1.16 MB dashboard and FTP-uploaded both plus the page. Several symbols had all six price APIs fail (warnings), so their prices are stale, but the deploy side effect is real.",
    "workflow_state": "active"
   },
   {
@@ -3445,7 +3445,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-28T05:58Z",
+   "reviewed_at": "2026-12-31",
    "shard": 2,
    "slug": "conviction-picks",
    "triggers": [
@@ -3453,7 +3453,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52227661019: [main c4e36a14] Conviction scan 2026-12-28 04:57 UTC [skip ci]; Pushed successfully on attempt 1",
+   "verdict_note": "GREEN_VERIFIED run 52976957599: the scanner ran data-only; Binance and Bybit fetches failed for BTCUSDT (warnings) and results were committed and pushed on attempt 1. Degraded inputs, no masked failure.",
    "workflow_state": "active"
   },
   {
@@ -4575,7 +4575,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-25",
+   "reviewed_at": "2026-12-31",
    "shard": 6,
    "slug": "db-freshness-guardian",
    "triggers": [
@@ -4583,8 +4583,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 51834241140 (schedule, success, 2026-12-25 19:09:34Z). The --strict verdict step ran and printed 'DB freshness GREEN -- all checks GREEN'; the db-freshness-report artifact was finalized (676 bytes, ID 17866898911). Caveat: the log prints no per-database row counts, so GREEN is the gate's own statement. Review: reviews/2026-12-25-tick-T360-badge-batch-56.md.",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "SILENT_FAILURE run 52979367442: the DB freshness check crashed on MySQL 1045 (Access denied for ejaguiar1_stocks from runner IP 20.171.103.34) inside a step the jobs API reports as success; the verdict step deliberately does not gate on it, so the run is green w",
    "workflow_state": "active"
   },
   {
@@ -5405,15 +5405,15 @@
    "path": ".github/workflows/deploy-health-watchdog.yml",
    "priority": null,
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-30T03:30:00Z",
+   "reviewed_at": "2026-12-31",
    "shard": 0,
    "slug": "deploy-health-watchdog",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED on scheduled main run 49244121916 (2026-12-14T08:26Z): all probes PASS. 07:58Z run 49239750684 failed UPSTREAM-only — net_pair_fingerprint/net_goldmine_maintenance returned an HTML bot/rate interstitial instead of JSON; cleared 28 min later with no code change. Last 8 runs 7 success / 1 flake. Open owner item: endpoint_watchdog_baseline.json still has pre-rotation TORONTOEVENT_DB_USER/PASS timestamps (baseline 12-10 vs rotated 12-11) so every run warns.\n\nbatch 137 (2026-12-30): run 52669670820 log-reviewed -> GREEN_VERIFIED (caveat: Credential-drift warnings remain until the baseline is refreshed with --update-baseline)",
+   "verdict": "RED",
+   "verdict_note": "RED run 52979961875: the latest main run is a FAILURE: the endpoint probe got 503 with MySQL error_code 1045 (credentials rejected / secret drift) and the job exited 1. The row's green badge was stale.",
    "workflow_state": "active"
   },
   {
@@ -6050,7 +6050,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-19",
+   "reviewed_at": "2026-12-31",
    "shard": 5,
    "slug": "dxy-state-update",
    "triggers": [
@@ -6058,7 +6058,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-evidence 2026-12-19 run 50309758384: DXY=106.200 SMA20=104.962 trend=STRONG, wrote alpha_engine/data/dxy_state.json, committed+pushed attempt 1",
+   "verdict_note": "GREEN_VERIFIED run 52977106824: fetched DXY and uploaded state artifact dxy-state-166 (374 B, id 18335655125) - the workflow's designed output.",
    "workflow_state": "active"
   },
   {

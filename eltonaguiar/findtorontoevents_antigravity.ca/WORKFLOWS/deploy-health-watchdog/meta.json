@@ -27,10 +27,10 @@
   "id": 49244121916
  },
  "last_reviewed_utc": "2026-12-14T08:45:00Z",
- "last_verified_run_id": 52669670820,
+ "last_verified_run_id": 52979961875,
  "path": ".github/workflows/deploy-health-watchdog.yml",
  "priority_quadrant": "Q?",
- "reviewed_at": "2026-12-30T03:30:00Z",
+ "reviewed_at": "2026-12-31",
  "reviewed_by": "hermes-cron-fleet-review",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -40,7 +40,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "GREEN_VERIFIED on scheduled main run 49244121916 (2026-12-14T08:26Z): all probes PASS. 07:58Z run 49239750684 failed UPSTREAM-only \u2014 net_pair_fingerprint/net_goldmine_maintenance returned an HTML bot/rate interstitial instead of JSON; cleared 28 min later with no code change. Last 8 runs 7 success / 1 flake. Open owner item: endpoint_watchdog_baseline.json still has pre-rotation TORONTOEVENT_DB_USER/PASS timestamps (baseline 12-10 vs rotated 12-11) so every run warns.\n\nbatch 137 (2026-12-30): run 52669670820 log-reviewed -> GREEN_VERIFIED (caveat: Credential-drift warnings remain until the baseline is refreshed with --update-baseline)",
+ "verdict": "RED",
+ "verdict_note": "RED run 52979961875: the latest main run is a FAILURE: the endpoint probe got 503 with MySQL error_code 1045 (credentials rejected / secret drift) and the job exited 1. The row's green badge was stale.",
  "workflow_state": "active"
 }

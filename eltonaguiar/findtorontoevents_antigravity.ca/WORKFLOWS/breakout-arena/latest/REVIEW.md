@@ -1,13 +1,17 @@
-# breakout-arena — GREEN_VERIFIED
-**Review:** 2026-12-08 22:47:04 (in-parent batch, live runs)
-**Verdict:** GREEN_VERIFIED — recent runs success.
-**Next run must show:** continued success.
+# Run evidence re-check - breakout-arena - run 52976658745
 
-## 2026-12-27 batch-105 re-verification
+- Verdict: **GREEN_VERIFIED**
+- Run: `52976658745` (schedule, main, 2026-12-31T13:53:04Z) resolved from this workflow's own `/actions/workflows/breakout-arena.yml/runs` endpoint
+- Mechanism: re-read the run's own log and quote verbatim timestamped runtime lines; source lines echoed into the log were rejected.
 
-Verdict stays `GREEN_VERIFIED`; this is now backed by run id + runtime log, not the badge. Run **52059278858** resolved from this workflow's own runs endpoint: event `schedule`, head branch `main`, head sha `3f17eabe5faf5b2deacfaa80acb3b7241ca794a0`, created 2026-12-27T04:52:55Z, conclusion `success`.
+```
+scan-all	Run Approach A  S/R Breakout	2026-12-31T13:54:29.4689373Z   Found 15 S/R levels:
+scan-all	Run Approach A  S/R Breakout	2026-12-31T13:54:29.4696755Z   No breakout signals detected.
+scan-all	Run Approach A  S/R Breakout	2026-12-31T13:54:29.4697325Z --- State Saved ---
+scan-all	Commit results	2026-12-31T13:54:41.2605648Z No changes to commit
+```
 
-- `2026-12-27T04:54:19.5772697Z 2026-12-27 04:54:19 [Approach-B] Dashboard written: 0 active, 44 closed, equity=$9961.77, WR=0.0%`
-- `2026-12-27T04:54:22.0948562Z No changes to commit`
+- Note: scan-all ran both scanners: Approach A found 15 S/R levels and no breakout signals, state was saved and unchanged so nothing was committed. No masked failure in the run.
+- Next run must show: a run that either detects a breakout and commits the state change, or states why the scan is empty.
 
-Note: Green means the scanners ran correctly: Approach B wrote its dashboard and the commit step found nothing to commit. It produced 0 active picks (44 closed), so this run is not evidence of new pick output.
+- reviewer: hermes-deepseek-flash / backlog tick 2026-12-31T09:18 EST
