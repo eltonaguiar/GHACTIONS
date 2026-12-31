@@ -1,14 +1,31 @@
-# copy-trader-forward-test — GREEN_VERIFIED (run 49116502005)
+# copy-trader-forward-test - SILENT_FAILURE
 
-- **Seat:** hermes-deepseek-flash-psc (cron fleet review) · **Date:** 2026-12-13 09:00 EST
-- **Evidence run:** `49116502005` — `schedule`, `main`, **success**, created 2026-12-13T13:38:31Z, job `forward-test`
-- **Failing step 10 `Commit and push changes`** — now **success**; runtime log lines (2026-12-13T13:48:11Z):
+**Run:** 52949310922 (schedule, 3c491c0a, 2026-12-31T10:36:50Z, attempt 1, conclusion `success`)
+
+**Evidence:** whole-run log zip, ANSI-stripped, 1494 lines across 16 job-log files
+
+**Verdict:** the job is green but nothing was resolved: 422 distinct "Could not fetch price" warnings and "Done: 0/211 picks resolved, 0 stale closed rows migrated, 0 archived entries updated". The only writes are the unchanged pick files, then a push.
+
+**Cause:** every price lookup for every open pick failed (Binance futures disabled for the session: BINANCE_FUTURES_DISABLED=True; the remaining lookups returned no price), and the resolver treats an unresolvable pick as "still open", exiting 0.
+
+**Fix:** none yet - needs a working price source or a non-zero exit when 0/211 resolve because no price was fetchable.
+
+**Re-verify:** resolved count must move above 0, or the step must fail when no price can be fetched.
+
+## Log evidence (verbatim)
 
 ```
-   e9e815466..dbb263657  HEAD -> main
-Pushed successfully on attempt 1
+2026-12-31T10:38:01.1267709Z Binance Futures ping failed — BINANCE_FUTURES_DISABLED=True for this session
+2026-12-31T10:38:04.4296283Z 2026-12-31T10:38:04 [WARNING] Could not fetch price for PENDLEUSDT
+2026-12-31T10:48:00.1161318Z 2026-12-31T10:48:00 [INFO] Done: 0/211 picks resolved, 0 stale closed rows migrated, 0 archived entries updated across 4 files
 ```
 
-- Consecutive green: `49104859124` (11:38Z), `49111064324` (12:44Z), `49116502005` (13:38Z) — three in a row after the 2026-12-12 RED.
-- Prior RED mechanism (`safe_push.sh` deepen-fetch/rebase timeouts under main contention) is not reproducible on these runs.
-- **Next run must show:** `HEAD -> main` plus `Pushed successfully` in the commit step, i.e. the data keeps reaching `main`.
+## Side effects observed
+
+- [x] 0/211 resolved
+- [x] 422 price fetch warnings
+- [x] 4 pick files rewritten unchanged and pushed
+
+## Next run must show
+
+A run with a non-zero resolved count, or an explicit failure instead of a no-op green.

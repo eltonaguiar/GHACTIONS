@@ -1,7 +1,7 @@
 # obi-snapshot - evidence review 2026-12-09
 
-**Verdict: SILENT_FAILURE**  
-**confidence MEDIUM** - run concluded success but the log contains timeout x3 - markers only; confirm the step depends on the failing call
+**Verdict: GREEN_VERIFIED**  
+**Superseded 2026-12-31** by run `52949956488` (schedule, success, attempt 1): the whole-run log shows `Fetched OBI for 20 symbols` and `Pushed 4123a9466 on index-only attempt 1`, with no rebase timeout. The 2026-12-08 markers were rebase timeouts under push contention, not a data failure (original confidence MEDIUM, markers only). Original review text kept below unchanged; the original verdict is in git history.
 
 ## Run under review
 

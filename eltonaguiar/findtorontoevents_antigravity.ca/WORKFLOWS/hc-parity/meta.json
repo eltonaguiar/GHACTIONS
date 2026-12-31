@@ -1,93 +1,93 @@
 {
- "category": "scheduled",
- "claimed_by": "hermes-deepseek-flash",
- "cost": {
-  "avg_minutes_per_run": 1.0,
-  "failure_pct": 60.0,
-  "minutes": 6.0,
-  "runs": 6,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 3.6,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/hc-parity/logs/",
-   "run_id": 47939450497
+  "category": "scheduled",
+  "claimed_by": "hermes-deepseek-flash",
+  "cost": {
+    "avg_minutes_per_run": 1.0,
+    "failure_pct": 60.0,
+    "minutes": 6.0,
+    "runs": 6,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 3.6,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/hc-parity/jobs_47939450497.json",
-   "run_id": 47939450497
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/hc-parity/logs/",
+      "run_id": 47939450497
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/hc-parity/jobs_47939450497.json",
+      "run_id": 47939450497
+    },
+    "workflow_yml": {
+      "sha256": "dfe4e39829ac0bedccbfe862a97df2d576249466face8c790dfe8aaa76d54070",
+      "bytes": 2483,
+      "git_blob_sha": "e887f18359947ed07e12acd9dfc5945942c2f7b2",
+      "captured_at": "2026-12-22T12:26:30Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "dfe4e39829ac0bedccbfe862a97df2d576249466face8c790dfe8aaa76d54070",
-   "bytes": 2483,
-   "git_blob_sha": "e887f18359947ed07e12acd9dfc5945942c2f7b2",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "hc-parity.yml",
- "kind": "active",
- "last_completed_run": {
-  "at": "2026-12-09T23:27:25Z",
-  "branch": "fix/hc-parity-class-floor-drift-20261209",
-  "conclusion": "success",
-  "id": 48430624185
- },
- "last_reviewed_utc": "2026-12-09T12:50:00Z",
- "last_verified_run_id": "48430624185",
- "metrics_measured": {
-  "avg_minutes": 0.71,
-  "failure_rate": 16.67,
-  "failures": 1,
-  "runs": 6,
-  "source": "gha_job_tracker.sqlite3"
- },
- "output_chain": {
-  "bytes": 129,
-  "detail": "Uploaded as an artifact and a 129-byte copy sits on main; one non-writer reads it. Small because it stores a baseline hash rather than rows.",
-  "non_writer_readers": 1,
-  "on_main": true,
-  "state": "none",
-  "writes": "tools/data/hc_parity_baseline.json"
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "writes": []
- },
- "path": ".github/workflows/hc-parity.yml",
- "priority": {
-  "avg_minutes": 0.71,
-  "failure_rate": 16.67,
-  "findings": [],
-  "flags": [],
-  "quadrant": "Q3",
-  "reason": "failure 16.7% >= 10.0% on runs 6 < 22 (p75 of source)",
-  "runs": 6,
-  "source": "tracker"
- },
- "priority_quadrant": "Q3",
- "reviewed_at": "2026-12-10",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 6,
- "slug": "hc-parity",
- "triggers": [
-  "pull_request",
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "claim held verdict RED for the 2026-12-07 divergence (run 47860290193, picks=3500 divergent=1, exit 1). That defect is fixed: PR #1852 (nine drifted class floors in the python gate mirror) MERGED 2026-12-09T23:42Z, and the fixed code ran green in 48430624185 on the fix branch 15 minutes before the merge. Schedule is weekly (Mon 15:57Z), so the next confirming run is 2026-12-14; GREEN_VERIFIED is carried on the fix-branch run, not on the stale 12-07 red.",
- "workflow_state": "active"
+  "file": "hc-parity.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-09T23:27:25Z",
+    "branch": "fix/hc-parity-class-floor-drift-20261209",
+    "conclusion": "success",
+    "id": 48430624185
+  },
+  "last_reviewed_utc": "2026-12-09T12:50:00Z",
+  "last_verified_run_id": 52331223017,
+  "metrics_measured": {
+    "avg_minutes": 0.71,
+    "failure_rate": 16.67,
+    "failures": 1,
+    "runs": 6,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain": {
+    "bytes": 129,
+    "detail": "Uploaded as an artifact and a 129-byte copy sits on main; one non-writer reads it. Small because it stores a baseline hash rather than rows.",
+    "non_writer_readers": 1,
+    "on_main": true,
+    "state": "none",
+    "writes": "tools/data/hc_parity_baseline.json"
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 1,
+    "writes": []
+  },
+  "path": ".github/workflows/hc-parity.yml",
+  "priority": {
+    "avg_minutes": 0.71,
+    "failure_rate": 16.67,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q3",
+    "reason": "failure 16.7% >= 10.0% on runs 6 < 22 (p75 of source)",
+    "runs": 6,
+    "source": "tracker"
+  },
+  "priority_quadrant": "Q3",
+  "reviewed_at": "2026-12-31",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 6,
+  "slug": "hc-parity",
+  "triggers": [
+    "pull_request",
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "the JS and Python health-check implementations agree on real data: 3500 picks evaluated, 0 divergent, baseline written. (run 52331223017)",
+  "workflow_state": "active"
 }

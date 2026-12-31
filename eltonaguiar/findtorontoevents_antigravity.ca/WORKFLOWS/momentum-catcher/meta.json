@@ -1,106 +1,106 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.6,
-  "failure_pct": 0.0,
-  "minutes": 623.0,
-  "runs": 379,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/momentum-catcher/logs/",
-   "run_id": 48168513620
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.6,
+    "failure_pct": 0.0,
+    "minutes": 623.0,
+    "runs": 379,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/momentum-catcher/jobs_48168513620.json",
-   "run_id": 48168513620
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/momentum-catcher/logs/",
+      "run_id": 48168513620
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/momentum-catcher/jobs_48168513620.json",
+      "run_id": 48168513620
+    },
+    "workflow_yml": {
+      "sha256": "b9c05c36304114e1e7e0e5bdfbec75d0a9381272022fd2e1ec34e46d1958086a",
+      "bytes": 4998,
+      "git_blob_sha": "6b7e480ae5c8351eaeab047e44ee58492705e678",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "b9c05c36304114e1e7e0e5bdfbec75d0a9381272022fd2e1ec34e46d1958086a",
-   "bytes": 4998,
-   "git_blob_sha": "6b7e480ae5c8351eaeab047e44ee58492705e678",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "momentum-catcher.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48795146541,
-  "conclusion": "success",
-  "at": "2026-12-11T13:46:21Z",
-  "branch": "main"
- },
- "path": ".github/workflows/momentum-catcher.yml",
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-10",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 6,
- "slug": "momentum-catcher",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "re-verified 48620293520 (2026-12-10T18:47Z): zero picks because the gate fired - '[REGIME GATE] Bearish regime detected (BTC 4h: -1.48%) -- skipping all BUY picks', 'Saved 0 picks' - with a real commit and 'Pushed successfully on attempt 2'. Zero output is regime-driven, not a no-op.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 29,
-  "failures": 1,
-  "failure_rate": 3.45,
-  "avg_minutes": 1.43,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 379 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 379,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.6,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "alpha_engine/data/active_picks.json",
-   "alpha_engine/data/momentum_picks.json"
+  "file": "momentum-catcher.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48795146541,
+    "conclusion": "success",
+    "at": "2026-12-11T13:46:21Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/momentum-catcher.yml",
+  "priority_quadrant": "Q2",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 6,
+  "slug": "momentum-catcher",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 399,
-  "per_path": {
-   "alpha_engine/data/active_picks.json": {
-    "non_writer_readers": 397,
-    "sample": [
-     "2026-11-14/finpredict-v2_20261114-1602/raw/js_dashboard_enhancements.js",
-     "2026-11-14/finpredict-v3/2026-11-14T155500Z/tools/pi_data_hygiene.py",
-     "KIMI_RISEOFTHECLAW/deploy_dashboard_new.py",
-     "KIMI_RISEOFTHECLAW/js/audit-trail.js",
-     "KIMI_RISEOFTHECLAW/js/dashboard.js",
-     "KIMI_RISEOFTHECLAW/live_scanner.py"
-    ]
-   },
-   "alpha_engine/data/momentum_picks.json": {
-    "non_writer_readers": 2,
-    "sample": [
-     "alpha_engine/momentum_catcher.py",
-     "audit_trail/dashboard_generator.py"
-    ]
-   }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "the scan produced real output and it was published: 804 pairs scanned, 57 pumping, 5 picks generated, committed as 1fc1d194 and pushed on attempt 1. (run 52950258666)",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 29,
+    "failures": 1,
+    "failure_rate": 3.45,
+    "avg_minutes": 1.43,
+    "source": "gha_job_tracker.sqlite3"
   },
-  "runs_per_day": 48,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 48620293520
+  "priority": {
+    "quadrant": "Q2",
+    "reason": "failure 0.0% < 10.0% but runs 379 >= 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 379,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.6,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "alpha_engine/data/active_picks.json",
+      "alpha_engine/data/momentum_picks.json"
+    ],
+    "missing_on_main": [],
+    "non_writer_readers": 399,
+    "per_path": {
+      "alpha_engine/data/active_picks.json": {
+        "non_writer_readers": 397,
+        "sample": [
+          "2026-11-14/finpredict-v2_20261114-1602/raw/js_dashboard_enhancements.js",
+          "2026-11-14/finpredict-v3/2026-11-14T155500Z/tools/pi_data_hygiene.py",
+          "KIMI_RISEOFTHECLAW/deploy_dashboard_new.py",
+          "KIMI_RISEOFTHECLAW/js/audit-trail.js",
+          "KIMI_RISEOFTHECLAW/js/dashboard.js",
+          "KIMI_RISEOFTHECLAW/live_scanner.py"
+        ]
+      },
+      "alpha_engine/data/momentum_picks.json": {
+        "non_writer_readers": 2,
+        "sample": [
+          "alpha_engine/momentum_catcher.py",
+          "audit_trail/dashboard_generator.py"
+        ]
+      }
+    },
+    "runs_per_day": 48,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 52950258666
 }

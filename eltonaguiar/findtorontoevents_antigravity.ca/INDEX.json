@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 67,
-  "GREEN_VERIFIED": 344,
+  "GREEN_VERIFIED": 342,
   "PROVISIONAL_GREEN": 5,
-  "SILENT_FAILURE": 28,
+  "SILENT_FAILURE": 30,
   "RED": 19,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 109,
-  "STABLE": 319,
+  "ACTIVE_WORK": 111,
+  "STABLE": 317,
   "ONE_OFF_ARCHIVE": 35,
   "DISABLED_FEATURE_RESIDUAL": 3
  },
@@ -3752,7 +3752,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -3767,16 +3767,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-13T14:00:00Z",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "id": 49116502005,
     "conclusion": "success",
     "at": "2026-12-13T13:38:31Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 49116502005,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": 52949310922,
+   "feature_disabled_note": "the job is green but nothing was resolved: 422 distinct \"Could not fetch price\" warnings and \"Done: 0/211 picks resolved, 0 stale closed rows migrated, 0 archived entries updated\". The only writes are the unchanged pick files, then a push. (run 52949310922)",
    "cost": {
     "minutes": 1384.0,
     "runs": 193,
@@ -3784,7 +3784,7 @@
     "avg_minutes_per_run": 7.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "2026-12-13 fleet review: run 49116502005 (schedule, main, success, 2026-12-13T13:38:31Z) \u2014 commit/audit/deploy side effect verified in-log; see reviews/2026-12-13-run-49116502005-green.md."
+   "verdict_note": "the job is green but nothing was resolved: 422 distinct \"Could not fetch price\" warnings and \"Done: 0/211 picks resolved, 0 stale closed rows migrated, 0 archived entries updated\". The only writes are the unchanged pick files, then a push. (run 52949310922)"
   },
   {
    "slug": "copy-trader-intelligence",
@@ -9245,7 +9245,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "id": 48736209613,
     "conclusion": "success",
@@ -9253,7 +9253,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48618143716,
+   "last_verified_run_id": 52922575840,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 255.0,
@@ -9262,7 +9262,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 2.2
    },
-   "verdict_note": "re-verified 48618143716 (2026-12-10T18:36Z, PR): 'Ran 29 tests in 0.121s / OK' then real-tree scan 'OK: no bare `git add -A` / `git commit -a` in workflows or scripts.'; the '1 violation(s)' line is the bad.yml fixture inside the unit test, not a repo finding."
+   "verdict_note": "the guard self-tests pass (29 tests, OK - the FAIL lines are expected-output assertions inside the tests) and the repo-wide check passes: no bare `git add -A` / `git commit -a`. (run 52922575840)"
   },
   {
    "slug": "guard-ops-workflows",
@@ -9472,7 +9472,7 @@
     "runs": 6,
     "source": "tracker"
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "at": "2026-12-09T23:27:25Z",
     "branch": "fix/hc-parity-class-floor-drift-20261209",
@@ -9480,7 +9480,7 @@
     "id": 48430624185
    },
    "final_state": "STABLE",
-   "last_verified_run_id": "48430624185",
+   "last_verified_run_id": 52331223017,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 6.0,
@@ -9489,7 +9489,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 3.6
    },
-   "verdict_note": "claim held verdict RED for the 2026-12-07 divergence (run 47860290193, picks=3500 divergent=1, exit 1). That defect is fixed: PR #1852 (nine drifted class floors in the python gate mirror) MERGED 2026-12-09T23:42Z, and the fixed code ran green in 48430624185 on the fix branch 15 minutes before the merge. Schedule is weekly (Mon 15:57Z), so the next confirming run is 2026-12-14; GREEN_VERIFIED is carried on the fix-branch run, not on the stale 12-07 red."
+   "verdict_note": "the JS and Python health-check implementations agree on real data: 3500 picks evaluated, 0 divergent, baseline written. (run 52331223017)"
   },
   {
    "slug": "hierarchical-bayes",
@@ -11545,7 +11545,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "id": 48714401445,
     "conclusion": "success",
@@ -11553,7 +11553,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": "48308791351",
+   "last_verified_run_id": 52916076379,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 16.0,
@@ -11562,7 +11562,7 @@
     "avg_minutes_per_run": 2.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "RED was run 48284618928 (2026-12-09T10:46); the workflow has since run successfully at 48308791351 (2026-12-09T13:07). Recovery is NOT reviewed - no log of 48308791351 was read - so this is PROVISIONAL_GREEN, not a fix claim. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48473253379: 'Retrain summary saved to .../retrain_summary.json' and '1 file changed, 1 insertion(+), 1 deletion(-)' after git add of the three models/ dirs - so the retrain ran and committed. Magnitude is one file, consistent with the summary JSON rather than new weights; the workflow's own 'No model changes' guard was not taken, and that distinction is recorded rather than rounded up."
+   "verdict_note": "the retrain ran, wrote its summary and published the models to main: System B was retrained (no prior model on the runner checkout), System C was skipped for insufficient trades, and the commit reached main on push attempt 1. (run 52916076379)"
   },
   {
    "slug": "ml-feedback-loop",
@@ -12078,7 +12078,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "id": 48795146541,
     "conclusion": "success",
@@ -12086,7 +12086,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 48620293520,
+   "last_verified_run_id": 52950258666,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 623.0,
@@ -12095,7 +12095,7 @@
     "avg_minutes_per_run": 1.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "re-verified 48620293520 (2026-12-10T18:47Z): zero picks because the gate fired - '[REGIME GATE] Bearish regime detected (BTC 4h: -1.48%) -- skipping all BUY picks', 'Saved 0 picks' - with a real commit and 'Pushed successfully on attempt 2'. Zero output is regime-driven, not a no-op."
+   "verdict_note": "the scan produced real output and it was published: 804 pairs scanned, 57 pumping, 5 picks generated, committed as 1fc1d194 and pushed on attempt 1. (run 52950258666)"
   },
   {
    "slug": "momentum-scanner",
@@ -12395,7 +12395,7 @@
     "runs": 395,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-10T02:10Z",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "id": 48795444623,
     "conclusion": "success",
@@ -12403,7 +12403,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": "48454058935",
+   "last_verified_run_id": 52950560428,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 1016.0,
@@ -12412,7 +12412,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "MASKED was wrong on the mechanism: every scan step uses continue-on-error, but step 6 reads steps.<id>.outcome (pre-mask) and fails the job naming the failed steps - proven by runs 48451988614 and 48448383876, whose only failed step is 'Fail if any scanner step failed' with '::error::multi-asset scan steps failed: portfolio'. That is the correct pattern, not a mask. The underlying defect was real and is fixed: variation_portfolio_builder.py:176 compared a stored None confidence to 1 (dict.get returns the stored None when the key exists), killing the run while building the FIRST variant so no portfolio was produced - PR #1862 (c80957b8). The push loop also fell through: five failed safe_push.sh attempts ended on 'sleep', status 0, step green with nothing committed - PR #1861 (bcb14c95), negative-tested (old loop rc 0, new rc 1). VERIFIED post-merge on run 48454058935 (main, bcb14c95): all 15 steps success including 'Commit and push changes', step 3 built conservative=27, moderate=46, aggressive=48, scalper=105, swing=18 from 115 picks."
+   "verdict_note": "all scanners ran and their output was saved and pushed: 13 multi-asset picks, 4 CTA picks, a 50-entry leaderboard, then commit a7573f7f pushed on attempt 1. One rebase pull failed on unstaged changes but the script recovered and pushed. (run 52950560428)"
   },
   {
    "slug": "mutation-analysis-report",
@@ -12919,7 +12919,7 @@
     "runs": 194,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "id": 48794920568,
     "conclusion": "success",
@@ -12927,7 +12927,7 @@
     "branch": "main"
    },
    "final_state": "STABLE",
-   "last_verified_run_id": "48444667007",
+   "last_verified_run_id": 52949956488,
    "feature_disabled_note": "",
    "cost": {
     "minutes": 277.0,
@@ -12936,7 +12936,7 @@
     "avg_minutes_per_run": 1.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Pip wheel cache PROVEN to restore: run 48538304155 (11:43Z) logs 'Cache restored from key: pip-Linux-2c82ba415c0d7bd16616a996eb1b884a441af3ef423de2dbb4ea5c68dd2616f0-wheel-v1'. This is the #1982 wheel cache actually working, not merely merged."
+   "verdict_note": "the order-book snapshot was fetched for 20 symbols and the cache was committed and pushed (4123a9466) on index-only attempt 1. (run 52949956488)"
   },
   {
    "slug": "operator-review-today",
@@ -14771,7 +14771,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "SILENT_FAILURE",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -14786,16 +14786,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "id": 48790679638,
     "conclusion": "success",
     "at": "2026-12-11T13:19:22Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48790679638,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": 52946071711,
+   "feature_disabled_note": "the job is green but every price mark failed: 52 mark attempts, all skipped with HTTP 451, none updated. The tracker synced and pushed, but no position was priced in this run. (run 52946071711)",
    "cost": {
     "minutes": 241.0,
     "runs": 191,
@@ -14803,7 +14803,7 @@
     "avg_minutes_per_run": 1.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "in-parent batch review"
+   "verdict_note": "the job is green but every price mark failed: 52 mark attempts, all skipped with HTTP 451, none updated. The tracker synced and pushed, but no position was priced in this run. (run 52946071711)"
   },
   {
    "slug": "portfolio-trackers",

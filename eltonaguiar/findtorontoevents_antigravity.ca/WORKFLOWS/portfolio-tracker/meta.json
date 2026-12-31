@@ -1,81 +1,82 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.3,
-  "failure_pct": 0.0,
-  "minutes": 241.0,
-  "runs": 191,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/portfolio-tracker/logs/",
-   "run_id": 48162724377
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.3,
+    "failure_pct": 0.0,
+    "minutes": 241.0,
+    "runs": 191,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/portfolio-tracker/jobs_48162724377.json",
-   "run_id": 48162724377
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/portfolio-tracker/logs/",
+      "run_id": 48162724377
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/portfolio-tracker/jobs_48162724377.json",
+      "run_id": 48162724377
+    },
+    "workflow_yml": {
+      "sha256": "80e74e06bb71bc748911e741803990618acf7e2eb4eaf1e1f1699d72c2924155",
+      "bytes": 1896,
+      "git_blob_sha": "545a95a6973625cfbd1d77c83eb68942786a839c",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "80e74e06bb71bc748911e741803990618acf7e2eb4eaf1e1f1699d72c2924155",
-   "bytes": 1896,
-   "git_blob_sha": "545a95a6973625cfbd1d77c83eb68942786a839c",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "portfolio-tracker.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48790679638,
-  "conclusion": "success",
-  "at": "2026-12-11T13:19:22Z",
-  "branch": "main"
- },
- "path": ".github/workflows/portfolio-tracker.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 6,
- "slug": "portfolio-tracker",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "in-parent batch review",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 20,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.41,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 191 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 191,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.3,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 24,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "file": "portfolio-tracker.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48790679638,
+    "conclusion": "success",
+    "at": "2026-12-11T13:19:22Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/portfolio-tracker.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 6,
+  "slug": "portfolio-tracker",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "SILENT_FAILURE",
+  "verdict_note": "the job is green but every price mark failed: 52 mark attempts, all skipped with HTTP 451, none updated. The tracker synced and pushed, but no position was priced in this run. (run 52946071711)",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 20,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.41,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 191 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 191,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.3,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 24,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 52946071711
 }

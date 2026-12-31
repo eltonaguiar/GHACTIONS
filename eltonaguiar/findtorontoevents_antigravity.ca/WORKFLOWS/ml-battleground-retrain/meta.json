@@ -1,107 +1,107 @@
 {
- "category": "scheduled",
- "claimed_by": "hermes-deepseek-flash",
- "cost": {
-  "avg_minutes_per_run": 2.0,
-  "failure_pct": 0.0,
-  "minutes": 16.0,
-  "runs": 8,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/ml-battleground-retrain/logs/",
-   "run_id": 47987054565
+  "category": "scheduled",
+  "claimed_by": "hermes-deepseek-flash",
+  "cost": {
+    "avg_minutes_per_run": 2.0,
+    "failure_pct": 0.0,
+    "minutes": 16.0,
+    "runs": 8,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/ml-battleground-retrain/jobs_47987054565.json",
-   "run_id": 47987054565
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/ml-battleground-retrain/logs/",
+      "run_id": 47987054565
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/ml-battleground-retrain/jobs_47987054565.json",
+      "run_id": 47987054565
+    },
+    "workflow_yml": {
+      "sha256": "0e2f10519301aa18b34e763b17968b44327cf7cf7701dc9cf71abd2b43f4cd40",
+      "bytes": 5098,
+      "git_blob_sha": "8aae323aa00644c57265b434f0ac64799c66a835",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "0e2f10519301aa18b34e763b17968b44327cf7cf7701dc9cf71abd2b43f4cd40",
-   "bytes": 5098,
-   "git_blob_sha": "8aae323aa00644c57265b434f0ac64799c66a835",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "ml-battleground-retrain.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48714401445,
-  "conclusion": "success",
-  "at": "2026-12-11T04:37:22Z",
-  "branch": "main"
- },
- "last_reviewed_utc": "2026-12-09T10:05:00Z",
- "path": ".github/workflows/ml-battleground-retrain.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-10",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 0,
- "slug": "ml-battleground-retrain",
- "triggers": [
-  "repository_dispatch",
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "RED was run 48284618928 (2026-12-09T10:46); the workflow has since run successfully at 48308791351 (2026-12-09T13:07). Recovery is NOT reviewed - no log of 48308791351 was read - so this is PROVISIONAL_GREEN, not a fix claim. 2026-12-10 promoted from PROVISIONAL_GREEN on run 48473253379: 'Retrain summary saved to .../retrain_summary.json' and '1 file changed, 1 insertion(+), 1 deletion(-)' after git add of the three models/ dirs - so the retrain ran and committed. Magnitude is one file, consistent with the summary JSON rather than new weights; the workflow's own 'No model changes' guard was not taken, and that distinction is recorded rather than rounded up.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.53,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 8,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain": {
-  "writes": "ml_battleground/retrain_summary.json",
-  "on_main": true,
-  "bytes": 153,
-  "non_writer_readers": 0,
-  "state": "orphaned",
-  "detail": "retrain_summary.json is committed with the retrained model directories (system_a_filter, system_b_regime, system_c_deeplearn) but no tracked code reads the summary: the models are the real output and the summary is a run log nobody consumes."
- },
- "last_verified_run_id": "48308791351",
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "ml_battleground/retrain_summary.json"
+  "file": "ml-battleground-retrain.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48714401445,
+    "conclusion": "success",
+    "at": "2026-12-11T04:37:22Z",
+    "branch": "main"
+  },
+  "last_reviewed_utc": "2026-12-09T10:05:00Z",
+  "path": ".github/workflows/ml-battleground-retrain.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-31",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 0,
+  "slug": "ml-battleground-retrain",
+  "triggers": [
+    "repository_dispatch",
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 1,
-  "per_path": {
-   "ml_battleground/retrain_summary.json": {
-    "non_writer_readers": 1,
-    "sample": [
-     "ml_battleground/retrain_on_live.py"
-    ]
-   }
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "the retrain ran, wrote its summary and published the models to main: System B was retrained (no prior model on the runner checkout), System C was skipped for insufficient trades, and the commit reached main on push attempt 1. (run 52916076379)",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 3,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.53,
+    "source": "gha_job_tracker.sqlite3"
   },
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "derived": {
-  "triggers_from_yaml_at": "2026-12-09"
- }
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 8,
+    "failure_rate": 0.0,
+    "avg_minutes": 2.0,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain": {
+    "writes": "ml_battleground/retrain_summary.json",
+    "on_main": true,
+    "bytes": 153,
+    "non_writer_readers": 0,
+    "state": "orphaned",
+    "detail": "retrain_summary.json is committed with the retrained model directories (system_a_filter, system_b_regime, system_c_deeplearn) but no tracked code reads the summary: the models are the real output and the summary is a run log nobody consumes."
+  },
+  "last_verified_run_id": 52916076379,
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "ml_battleground/retrain_summary.json"
+    ],
+    "missing_on_main": [],
+    "non_writer_readers": 1,
+    "per_path": {
+      "ml_battleground/retrain_summary.json": {
+        "non_writer_readers": 1,
+        "sample": [
+          "ml_battleground/retrain_on_live.py"
+        ]
+      }
+    },
+    "runs_per_day": 1,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "derived": {
+    "triggers_from_yaml_at": "2026-12-09"
+  }
 }

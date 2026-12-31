@@ -1,84 +1,84 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.0,
-  "failure_pct": 0.88,
-  "minutes": 255.0,
-  "runs": 253,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 2.2,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/guard-bare-git-add/logs/",
-   "run_id": 48168899892
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.0,
+    "failure_pct": 0.88,
+    "minutes": 255.0,
+    "runs": 253,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 2.2,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/guard-bare-git-add/jobs_48168899892.json",
-   "run_id": 48168899892
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/guard-bare-git-add/logs/",
+      "run_id": 48168899892
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/guard-bare-git-add/jobs_48168899892.json",
+      "run_id": 48168899892
+    },
+    "workflow_yml": {
+      "sha256": "1f72492218595e4f1faabf9eaa0848f4a2cb400d3154f8be7d06cb89298c81a0",
+      "bytes": 1923,
+      "git_blob_sha": "a4a139f81ca2adc5be902be565538887261a2273",
+      "captured_at": "2026-12-22T12:26:30Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "1f72492218595e4f1faabf9eaa0848f4a2cb400d3154f8be7d06cb89298c81a0",
-   "bytes": 1923,
-   "git_blob_sha": "a4a139f81ca2adc5be902be565538887261a2273",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "guard-bare-git-add.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48736209613,
-  "conclusion": "success",
-  "at": "2026-12-11T07:26:05Z",
-  "branch": "main"
- },
- "path": ".github/workflows/guard-bare-git-add.yml",
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-10",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 3,
- "slug": "guard-bare-git-add",
- "triggers": [
-  "pull_request",
-  "push",
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "re-verified 48618143716 (2026-12-10T18:36Z, PR): 'Ran 29 tests in 0.121s / OK' then real-tree scan 'OK: no bare `git add -A` / `git commit -a` in workflows or scripts.'; the '1 violation(s)' line is the bad.yml fixture inside the unit test, not a repo finding.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 33,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.81,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.9% < 10.0% but runs 253 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 253,
-  "failure_rate": 0.88,
-  "avg_minutes": 1.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 48618143716
+  "file": "guard-bare-git-add.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48736209613,
+    "conclusion": "success",
+    "at": "2026-12-11T07:26:05Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/guard-bare-git-add.yml",
+  "priority_quadrant": "Q2",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 3,
+  "slug": "guard-bare-git-add",
+  "triggers": [
+    "pull_request",
+    "push",
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "the guard self-tests pass (29 tests, OK - the FAIL lines are expected-output assertions inside the tests) and the repo-wide check passes: no bare `git add -A` / `git commit -a`. (run 52922575840)",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 33,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 0.81,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q2",
+    "reason": "failure 0.9% < 10.0% but runs 253 >= 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 253,
+    "failure_rate": 0.88,
+    "avg_minutes": 1.0,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 1,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 52922575840
 }

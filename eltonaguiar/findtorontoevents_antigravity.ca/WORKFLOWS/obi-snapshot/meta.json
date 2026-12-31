@@ -1,91 +1,91 @@
 {
- "category": "scheduled",
- "claimed_by": "hermes-deepseek-flash",
- "cost": {
-  "avg_minutes_per_run": 1.4,
-  "failure_pct": 0.0,
-  "minutes": 277.0,
-  "runs": 194,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/obi-snapshot/logs/",
-   "run_id": 48168255486
+  "category": "scheduled",
+  "claimed_by": "hermes-deepseek-flash",
+  "cost": {
+    "avg_minutes_per_run": 1.4,
+    "failure_pct": 0.0,
+    "minutes": 277.0,
+    "runs": 194,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/obi-snapshot/jobs_48168255486.json",
-   "run_id": 48168255486
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/obi-snapshot/logs/",
+      "run_id": 48168255486
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/obi-snapshot/jobs_48168255486.json",
+      "run_id": 48168255486
+    },
+    "workflow_yml": {
+      "sha256": "db292bd78fcaf82914e5b6dfb54b11f3cd60f8896a0ddd5e7e3bab5a6427a58c",
+      "bytes": 2775,
+      "git_blob_sha": "679b3d630b805a5f02cfbef87c759509e40e2010",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "db292bd78fcaf82914e5b6dfb54b11f3cd60f8896a0ddd5e7e3bab5a6427a58c",
-   "bytes": 2775,
-   "git_blob_sha": "679b3d630b805a5f02cfbef87c759509e40e2010",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "obi-snapshot.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48794920568,
+    "conclusion": "success",
+    "at": "2026-12-11T13:45:41Z",
+    "branch": "main"
+  },
+  "last_verified_run_id": 52949956488,
+  "metrics_measured": {
+    "avg_minutes": 2.5,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 22,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain": {
+    "bytes": 0,
+    "detail": "One file in ml_crypto_predictor/enhanced_models/data/orderbook_cache/ on main and nothing tracked reads the path: the snapshot is collected and committed, and no committed code consumes it.",
+    "non_writer_readers": 0,
+    "on_main": true,
+    "state": "orphaned",
+    "writes": "ml_crypto_predictor/enhanced_models/data/orderbook_cache/"
+  },
+  "path": ".github/workflows/obi-snapshot.yml",
+  "priority": {
+    "avg_minutes": 1.4,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q2",
+    "reason": "failure 0.0% < 10.0% but runs 194 >= 192 (p75 of source)",
+    "runs": 194,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q2",
+  "reviewed_at": "2026-12-31",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 2,
+  "slug": "obi-snapshot",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "the order-book snapshot was fetched for 20 symbols and the cache was committed and pushed (4123a9466) on index-only attempt 1. (run 52949956488)",
+  "workflow_state": "active",
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 24,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
   }
- },
- "file": "obi-snapshot.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48794920568,
-  "conclusion": "success",
-  "at": "2026-12-11T13:45:41Z",
-  "branch": "main"
- },
- "last_verified_run_id": "48444667007",
- "metrics_measured": {
-  "avg_minutes": 2.5,
-  "failure_rate": 0.0,
-  "failures": 0,
-  "runs": 22,
-  "source": "gha_job_tracker.sqlite3"
- },
- "output_chain": {
-  "bytes": 0,
-  "detail": "One file in ml_crypto_predictor/enhanced_models/data/orderbook_cache/ on main and nothing tracked reads the path: the snapshot is collected and committed, and no committed code consumes it.",
-  "non_writer_readers": 0,
-  "on_main": true,
-  "state": "orphaned",
-  "writes": "ml_crypto_predictor/enhanced_models/data/orderbook_cache/"
- },
- "path": ".github/workflows/obi-snapshot.yml",
- "priority": {
-  "avg_minutes": 1.4,
-  "failure_rate": 0.0,
-  "findings": [],
-  "flags": [],
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 194 >= 192 (p75 of source)",
-  "runs": 194,
-  "source": "usage-export"
- },
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-10",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 2,
- "slug": "obi-snapshot",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "Pip wheel cache PROVEN to restore: run 48538304155 (11:43Z) logs 'Cache restored from key: pip-Linux-2c82ba415c0d7bd16616a996eb1b884a441af3ef423de2dbb4ea5c68dd2616f0-wheel-v1'. This is the #1982 wheel cache actually working, not merely merged.",
- "workflow_state": "active",
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 24,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }

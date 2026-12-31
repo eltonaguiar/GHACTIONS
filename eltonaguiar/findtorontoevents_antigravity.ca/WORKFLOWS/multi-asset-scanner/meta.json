@@ -1,91 +1,91 @@
 {
- "category": "scheduled",
- "claimed_by": "hermes-deepseek-flash",
- "cost": {
-  "avg_minutes_per_run": 2.6,
-  "failure_pct": 0.0,
-  "minutes": 1016.0,
-  "runs": 395,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/multi-asset-scanner/logs/",
-   "run_id": 48168954926
+  "category": "scheduled",
+  "claimed_by": "hermes-deepseek-flash",
+  "cost": {
+    "avg_minutes_per_run": 2.6,
+    "failure_pct": 0.0,
+    "minutes": 1016.0,
+    "runs": 395,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/multi-asset-scanner/jobs_48168954926.json",
-   "run_id": 48168954926
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/multi-asset-scanner/logs/",
+      "run_id": 48168954926
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/multi-asset-scanner/jobs_48168954926.json",
+      "run_id": 48168954926
+    },
+    "workflow_yml": {
+      "sha256": "8889613278dfc4f8f62f9a327040937fa01719d19d9c4335486d9decfeb951a1",
+      "bytes": 6677,
+      "git_blob_sha": "1a2341c982a2e00451d4bce573028568c3bf6a17",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "8889613278dfc4f8f62f9a327040937fa01719d19d9c4335486d9decfeb951a1",
-   "bytes": 6677,
-   "git_blob_sha": "1a2341c982a2e00451d4bce573028568c3bf6a17",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "multi-asset-scanner.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 48795444623,
+    "conclusion": "success",
+    "at": "2026-12-11T13:49:55Z",
+    "branch": "main"
+  },
+  "last_verified_run_id": 52950560428,
+  "metrics_measured": {
+    "avg_minutes": 2.27,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 29,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain": {
+    "bytes": 106897,
+    "detail": "107 KB of active picks read by 117 files - the most-read artifact in this corpus. Masked step: 'Build variation portfolios' raised TypeError (float() on None) and the run still concluded success, so the picks publish while the variation layer silently produces nothing.",
+    "non_writer_readers": 117,
+    "on_main": true,
+    "state": "none",
+    "writes": "alpha_engine/data/active_picks.json"
+  },
+  "path": ".github/workflows/multi-asset-scanner.yml",
+  "priority": {
+    "avg_minutes": 2.6,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q2",
+    "reason": "failure 0.0% < 10.0% but runs 395 >= 192 (p75 of source)",
+    "runs": 395,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q2",
+  "reviewed_at": "2026-12-31",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 5,
+  "slug": "multi-asset-scanner",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "all scanners ran and their output was saved and pushed: 13 multi-asset picks, 4 CTA picks, a 50-entry leaderboard, then commit a7573f7f pushed on attempt 1. One rebase pull failed on unstaged changes but the script recovered and pushed. (run 52950560428)",
+  "workflow_state": "active",
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 24,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
   }
- },
- "file": "multi-asset-scanner.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48795444623,
-  "conclusion": "success",
-  "at": "2026-12-11T13:49:55Z",
-  "branch": "main"
- },
- "last_verified_run_id": "48454058935",
- "metrics_measured": {
-  "avg_minutes": 2.27,
-  "failure_rate": 0.0,
-  "failures": 0,
-  "runs": 29,
-  "source": "gha_job_tracker.sqlite3"
- },
- "output_chain": {
-  "bytes": 106897,
-  "detail": "107 KB of active picks read by 117 files - the most-read artifact in this corpus. Masked step: 'Build variation portfolios' raised TypeError (float() on None) and the run still concluded success, so the picks publish while the variation layer silently produces nothing.",
-  "non_writer_readers": 117,
-  "on_main": true,
-  "state": "none",
-  "writes": "alpha_engine/data/active_picks.json"
- },
- "path": ".github/workflows/multi-asset-scanner.yml",
- "priority": {
-  "avg_minutes": 2.6,
-  "failure_rate": 0.0,
-  "findings": [],
-  "flags": [],
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 395 >= 192 (p75 of source)",
-  "runs": 395,
-  "source": "usage-export"
- },
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-10T02:10Z",
- "reviewed_by": "hermes-deepseek-flash",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 5,
- "slug": "multi-asset-scanner",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "MASKED was wrong on the mechanism: every scan step uses continue-on-error, but step 6 reads steps.<id>.outcome (pre-mask) and fails the job naming the failed steps - proven by runs 48451988614 and 48448383876, whose only failed step is 'Fail if any scanner step failed' with '::error::multi-asset scan steps failed: portfolio'. That is the correct pattern, not a mask. The underlying defect was real and is fixed: variation_portfolio_builder.py:176 compared a stored None confidence to 1 (dict.get returns the stored None when the key exists), killing the run while building the FIRST variant so no portfolio was produced - PR #1862 (c80957b8). The push loop also fell through: five failed safe_push.sh attempts ended on 'sleep', status 0, step green with nothing committed - PR #1861 (bcb14c95), negative-tested (old loop rc 0, new rc 1). VERIFIED post-merge on run 48454058935 (main, bcb14c95): all 15 steps success including 'Commit and push changes', step 3 built conservative=27, moderate=46, aggressive=48, scalper=105, swing=18 from 115 picks.",
- "workflow_state": "active",
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 24,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }
