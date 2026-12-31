@@ -20,7 +20,17 @@
   "conclusion": "success",
   "id": 52056508193
  },
- "last_verified_run_id": 52056508193,
+ "last_verified_run_id": {
+  "attempt": 3,
+  "branch": "main",
+  "conclusion": "failure",
+  "created_at": "2026-12-31T04:26:03Z",
+  "event": "schedule",
+  "head_sha": "3d34a2e64468dfe718463258c185d1d5dccf4d8e",
+  "id": 52901199011,
+  "name": "Rapid Validation Engine",
+  "path": ".github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml"
+ },
  "output_chain": {
   "detail": "Run 48505311263 shows the producer side working and the consumer side empty: the deploy step uploaded the dashboard and api files to the webroot, then GET run_validation.php answered {'ok': false, 'error': 'Database connection failed'} and action=status answered 'Initialized: True', 'Last updated: Never', 'Promoted: 0', 'Testing: 0', 'Eliminated: 0'. So the dashboard is reachable but has never had a ranking to show - the chain is broken at the engine's database, not at the page. Nothing in /audit reads it: the audit payload has no rapid_validation source.",
   "measured_utc": "2026-12-10T11:30Z",
@@ -43,7 +53,7 @@
  },
  "path": ".github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml",
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-10",
+ "reviewed_at": "2026-12-31",
  "reviewed_by": "hermes-deepseek-flash",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
@@ -53,7 +63,7 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced. | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52056508193 (schedule, 2026-12-27T04:25:16Z) log: Status: SUCCESS; Rapid Validation Engine - Run Complete (2026-12-27T04:25:23Z)",
+ "verdict": "RED",
+ "verdict_note": "RED run 52901199011 (attempt 3): validation endpoint returned ok=false 'Database connection failed' after a successful FTP deploy (database-access class, issue #1917).",
  "workflow_state": "active"
 }

@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 66,
-  "GREEN_VERIFIED": 356,
+  "GREEN_VERIFIED": 353,
   "PROVISIONAL_GREEN": 7,
-  "RED": 9,
+  "RED": 12,
   "SILENT_FAILURE": 25,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 98,
-  "STABLE": 330,
+  "ACTIVE_WORK": 101,
+  "STABLE": 327,
   "ONE_OFF_ARCHIVE": 35,
   "DISABLED_FEATURE_RESIDUAL": 3
  },
@@ -1897,7 +1897,7 @@
     "runs": 8,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-30",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "at": "2026-12-30T08:20:18Z",
     "branch": "main",
@@ -1905,7 +1905,17 @@
     "id": 52710363872
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 52710363872,
+   "last_verified_run_id": {
+    "attempt": 1,
+    "branch": "main",
+    "conclusion": "success",
+    "created_at": "2026-12-30T08:17:56Z",
+    "event": "schedule",
+    "head_sha": "63f4ff93abce34e13ea844412baa4b9ae72367ee",
+    "id": 52710363872,
+    "name": "Auto-Shutdown Source Monitor",
+    "path": ".github/workflows/auto-shutdown-monitor.yml"
+   },
    "feature_disabled_note": "",
    "cost": {
     "minutes": 8.0,
@@ -1914,7 +1924,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "GREEN_VERIFIED - promotion 2026-12-30. The acceptance test set by the 2026-12-30 badge-batch review ('the next scheduled run must complete without HARD_STOP') is met by run 52710363872 (schedule, attempt 1, run_number 251, created 2026-12-30T08:17:56Z, completed 2026-12-30T08:20:18Z, conclusion success, head 63f4ff93): 0 executed '##[error]' lines in the whole log, every job step success, and the HARD_STOP grep gate on /tmp/monitor_report.txt did not fire. The monitor printed its per-source rows ([OK] rows such as luxalgo_filters n=100 WR=25% Sharpe=10.06 [OK]) through to 'by strategy: bond_yield_momentum n=79 ...', so the report was non-empty and the gate was meaningful. Prior RED (run 52080112806, 12-27) failed on HARD_STOP sources; the 12-29 dispatch run classified the two remaining rows BLOCKED non-gating. Next run must stay free of HARD_STOP; a renewed HARD_STOP reopens RED."
+   "verdict_note": "GREEN_VERIFIED run 52710363872: monitor --diagnose checked 47 sources; backfill-pnl fixed 628 pnl_pct rows and updated 659 closed_at rows."
   },
   {
    "slug": "automated-reporting",
@@ -5049,7 +5059,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -5072,7 +5082,7 @@
     "runs": 19,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-26",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "at": "2026-12-26T07:05:03Z",
     "branch": "main",
@@ -5080,9 +5090,19 @@
     "head_sha": "7c1af57a46afa70e5d7e1e9d6fd9ad4c31037c3d",
     "id": 51913084598
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 51913084598,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": {
+    "attempt": 2,
+    "branch": "main",
+    "conclusion": "failure",
+    "created_at": "2026-12-31T07:05:12Z",
+    "event": "schedule",
+    "head_sha": "1651103a54ab6f186efd88c096031cb190a6ca22",
+    "id": 52920639371,
+    "name": "DB Sync: findtorontoevents.ca  torontoevent.net",
+    "path": ".github/workflows/db-sync-to-mirror.yml"
+   },
+   "feature_disabled_note": "RED run 52920639371 (attempt 2): import of tvmoviestrailers failed with MySQL 1045 from runner IP 52.225.115.32 (issue #1917).",
    "cost": {
     "minutes": 50.0,
     "runs": 19,
@@ -5090,7 +5110,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "PROMOTED 2026-12-26 from RED after the SCHEDULE leg came back clean. Run 51913084598 (schedule, main, success, run_number 281, created 2026-12-26T07:05:03Z, completed 07:40:44Z, head 7c1af57a): 0 executed '##[error]' lines in the whole log; 'Total exported: 8/8 in 329s'; every import OK ('***_stocks chunk 1..4 OK' then '***_stocks OK (method=exec, sql=269207373 bytes)', '***_tvmoviestrailers OK'); summary '| **Databases** | 8/8 exported cleanly |' and 'db-sync clean: 8/8 databases'. Preceded by green 51774908476 (12-25 11:04Z) and 51781864054 (12-25 12:01Z) after the last red 51744465525 (12-25 07:05Z, partial: 306 stocks tables failed). Next run must show 8/8 exported and every import OK with no executed error; a partial sync demotes this row again. Underlying host reachability is #2741 and the P0 TLS-verification finding at workflow.yml:91 is still open. Review: reviews/2026-12-26-db-sync-to-mirror-promotion.md."
+   "verdict_note": "RED run 52920639371 (attempt 2): import of tvmoviestrailers failed with MySQL 1045 from runner IP 52.225.115.32 (issue #1917)."
   },
   {
    "slug": "deals-refresh",
@@ -9396,15 +9416,25 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": null,
-   "reviewed_at": "2026-12-30T02:58:00Z",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 52618646547,
-    "conclusion": "success",
     "at": "2026-12-29T21:36:16Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 52618646547
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 51851302650,
+   "last_verified_run_id": {
+    "attempt": 1,
+    "branch": "main",
+    "conclusion": "success",
+    "created_at": "2026-12-30T21:34:21Z",
+    "event": "schedule",
+    "head_sha": "3dac0140311d730f92f660f4cc56ecfc589e70e8",
+    "id": 52844574429,
+    "name": "H-323 Equity Forward Driver",
+    "path": ".github/workflows/h323-equity-forward-driver.yml"
+   },
    "feature_disabled_note": "",
    "cost": {
     "minutes": null,
@@ -9413,7 +9443,7 @@
     "avg_minutes_per_run": 1.9,
     "wasted_minutes": null
    },
-   "verdict_note": "run 51851302650: fetched 220/226 symbols (##[warning] partial universe); f4e217de1..9e60b6f95 HEAD -> main; Pushed successfully on attempt 1\n\nbatch 136 (2026-12-30): run 52618646547 log-reviewed -> GREEN_VERIFIED"
+   "verdict_note": "GREEN_VERIFIED run 52844574429: screen fetched 221/226 symbols, wrote state/h323/entries_2026-12-30.json (n_entries 0), pushed commit b519658f on attempt 1."
   },
   {
    "slug": "hc-parity",
@@ -15530,24 +15560,34 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": null,
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "at": "2026-12-27T04:25:16Z",
     "branch": "main",
     "conclusion": "success",
     "id": 52056508193
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 52056508193,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": {
+    "attempt": 3,
+    "branch": "main",
+    "conclusion": "failure",
+    "created_at": "2026-12-31T04:26:03Z",
+    "event": "schedule",
+    "head_sha": "3d34a2e64468dfe718463258c185d1d5dccf4d8e",
+    "id": 52901199011,
+    "name": "Rapid Validation Engine",
+    "path": ".github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml"
+   },
+   "feature_disabled_note": "RED run 52901199011 (attempt 3): validation endpoint returned ok=false 'Database connection failed' after a successful FTP deploy (database-access class, issue #1917).",
    "cost": null,
-   "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced. | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52056508193 (schedule, 2026-12-27T04:25:16Z) log: Status: SUCCESS; Rapid Validation Engine - Run Complete (2026-12-27T04:25:23Z)"
+   "verdict_note": "RED run 52901199011 (attempt 3): validation endpoint returned ok=false 'Database connection failed' after a successful FTP deploy (database-access class, issue #1917)."
   },
   {
    "slug": "real_2hour_challenge",
@@ -16261,7 +16301,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -16276,16 +16316,26 @@
     "runs": 8,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "at": "2026-12-28T06:52:29Z",
     "branch": "main",
     "conclusion": "success",
     "id": 52242849408
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 52242849408,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": {
+    "attempt": 3,
+    "branch": "main",
+    "conclusion": "failure",
+    "created_at": "2026-12-31T03:41:47Z",
+    "event": "schedule",
+    "head_sha": "39c10e7c341281c3561022f578f9c4c3f825c24c",
+    "id": 52895722012,
+    "name": "Schema Drift Audit",
+    "path": ".github/workflows/schema-drift-audit.yml"
+   },
+   "feature_disabled_note": "RED run 52895722012 (attempt 3): pymysql 1045 access denied for runner IP 134.138.58.88 (issue #1917); the drift check never ran.",
    "cost": {
     "minutes": 8.0,
     "runs": 8,
@@ -16293,7 +16343,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "GREEN_VERIFIED 2026-12-28 - run 52242849408 (workflow_dispatch on main, head 06ab4e862, success) logs 'Fetching current schema for ejaguiar1_stocks ...' then 'No schema drift detected.'. The 12-28 RED (run 52218886922, '[TABLE ADDED] lm_nhl_stats_cache') was closed by PR #2858, which added that table to tools/data/schema_baseline.json (regenerated with tools/db_schema_snapshot.py --snapshot; merged as 06ab4e862). Next run must still show 'No schema drift detected.'; if a new TABLE ADDED appears, curate it deliberately rather than blind-regenerating."
+   "verdict_note": "RED run 52895722012 (attempt 3): pymysql 1045 access denied for runner IP 134.138.58.88 (issue #1917); the drift check never ran."
   },
   {
    "slug": "schema-drift-watchdog",
@@ -20710,7 +20760,7 @@
    "event_type": "schedule",
    "priority_quadrant": "Q4",
    "priority": null,
-   "reviewed_at": "2026-12-30T03:30:00Z",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "at": "2026-12-27T04:27:37Z",
     "branch": "main",
@@ -20718,10 +20768,20 @@
     "id": 52056747571
    },
    "final_state": "STABLE",
-   "last_verified_run_id": 52663181719,
+   "last_verified_run_id": {
+    "attempt": 1,
+    "branch": "main",
+    "conclusion": "success",
+    "created_at": "2026-12-31T07:26:33Z",
+    "event": "schedule",
+    "head_sha": "502c831fa02385e107ee37ad786b5a1a47f6eb3b",
+    "id": 52923419884,
+    "name": "Zero-Job Run Guard",
+    "path": ".github/workflows/zero-job-run-guard.yml"
+   },
    "feature_disabled_note": "",
    "cost": null,
-   "verdict_note": "Promoted from PROVISIONAL_GREEN: scheduled run 09:32Z logs \"self-test OK: zero-job failure flagged, ordinary failure not, cap honoured\" and \"clean: true\" - the guard itself ran and asserted its own semantics. | 2026-12-10 promoted from GREEN_VERIFIED on run 48525970428: completed success 10:31:58Z. The guard uploads its finding as an artifact and the action reports the upload: \"Artifact zero-job-runs has been successfully uploaded! Final size is 203 bytes. Artifact ID is 16394981400.\" A zero-job sweep that produces a 203-byte artifact is a sweep that found nothing to report, and the upload proves it ran. | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52056747571 (schedule, 2026-12-27T04:27:37Z) log: self-test OK: zero-job failure flagged, ordinary failure not, cap honoured (2026-12-27T04:28:20.3059189Z)\n\nbatch 137 (2026-12-30): run 52663181719 log-reviewed -> GREEN_VERIFIED (caveat: Scope is main branch only, 299 of 300 runs)"
+   "verdict_note": "GREEN_VERIFIED run 52923419884: self-test OK, scanned 299 runs (40 failure job lookups), zero-job runs: 0; artifact 18313320272."
   }
  ]
 }

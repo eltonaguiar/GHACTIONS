@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=66, COST_DEFECT=2, GREEN_VERIFIED=356, PROVISIONAL_GREEN=7, RED=9, SILENT_FAILURE=25, SKIPPED=1
+Verdicts: BY_DESIGN=66, COST_DEFECT=2, GREEN_VERIFIED=353, PROVISIONAL_GREEN=7, RED=12, SILENT_FAILURE=25, SKIPPED=1
 
-Final states: ACTIVE_WORK=98, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=330 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=101, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=327 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -24,7 +24,10 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | RED | Q3 | schedule | `model-picks-emission` | 5 | 31 | 10 | 48204853860 | ACTIVE_WORK | - | - |
 | RED | Q2 | schedule | `alpha-engine-fast` | 3 | 6,103 | 0 | 52208437533 | ACTIVE_WORK | 52208437533 | - |
 | RED | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 52057693852 | ACTIVE_WORK | 52057693852 | - |
+| RED | Q4 | schedule | `db-sync-to-mirror` | 3 | 50 | 0 | 51913084598 | ACTIVE_WORK | {'attempt': 2, 'branch': 'main', 'conclusion': 'failure', 'created_at': '2026-12-31T07:05:12Z', 'event': 'schedule', 'head_sha': '1651103a54ab6f186efd88c096031cb190a6ca22', 'id': 52920639371, 'name': 'DB Sync: findtorontoevents.ca  torontoevent.net', 'path': '.github/workflows/db-sync-to-mirror.yml'} | - |
 | RED | Q? | schedule | `overnight-mutations` | 4 | 4 | 0 | 51887016019 | ACTIVE_WORK | - | - |
+| RED | Q4 | schedule | `rapid-validation-claudecode_feb152026` | 0 | - | - | 52056508193 | ACTIVE_WORK | {'attempt': 3, 'branch': 'main', 'conclusion': 'failure', 'created_at': '2026-12-31T04:26:03Z', 'event': 'schedule', 'head_sha': '3d34a2e64468dfe718463258c185d1d5dccf4d8e', 'id': 52901199011, 'name': 'Rapid Validation Engine', 'path': '.github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml'} | hermes-deepseek-flash |
+| RED | Q4 | schedule | `schema-drift-audit` | 5 | 8 | 0 | 52242849408 | ACTIVE_WORK | {'attempt': 3, 'branch': 'main', 'conclusion': 'failure', 'created_at': '2026-12-31T03:41:47Z', 'event': 'schedule', 'head_sha': '39c10e7c341281c3561022f578f9c4c3f825c24c', 'id': 52895722012, 'name': 'Schema Drift Audit', 'path': '.github/workflows/schema-drift-audit.yml'} | - |
 | RED | Q? | schedule | `secret-rotation-check` | 1 | 1 | 0 | 48735825123 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `statistical_validation` | 3 | 22 | 0 | 52197148389 | ACTIVE_WORK | 52197148389 | - |
 | RED | Q4 | schedule | `strategy-exploration` | 3 | 753 | 0 | 52137601913 | ACTIVE_WORK | 52137601913 | - |
@@ -114,7 +117,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | schedule | `audit3-evidence` | 7 | 1 | 0 | 47758436650 | STABLE | 52233859966 | - |
 | GREEN_VERIFIED | Q4 | schedule | `audit3-health` | 7 | 16 | 0 | 49140375795 | STABLE | 52231618230 | - |
 | GREEN_VERIFIED | Q4 | schedule | `auto-retire-daily` | 4 | 8 | 0 | 49091588739 | STABLE | 52264384753 | - |
-| GREEN_VERIFIED | Q4 | schedule | `auto-shutdown-monitor` | 1 | 8 | 0 | 52710363872 | STABLE | 52710363872 | - |
+| GREEN_VERIFIED | Q4 | schedule | `auto-shutdown-monitor` | 1 | 8 | 0 | 52710363872 | STABLE | {'attempt': 1, 'branch': 'main', 'conclusion': 'success', 'created_at': '2026-12-30T08:17:56Z', 'event': 'schedule', 'head_sha': '63f4ff93abce34e13ea844412baa4b9ae72367ee', 'id': 52710363872, 'name': 'Auto-Shutdown Source Monitor', 'path': '.github/workflows/auto-shutdown-monitor.yml'} | - |
 | GREEN_VERIFIED | Q4 | schedule | `automated-reporting` | 0 | 30 | 0 | 50013012185 | STABLE | 52268440508 | - |
 | GREEN_VERIFIED | Q4 | schedule | `backfill-features` | 7 | 16 | 0 | 49067950155 | STABLE | 52225846067 | - |
 | GREEN_VERIFIED | Q4 | schedule | `backtest-and-deploy` | 7 | 235 | 0 | 49162705747 | STABLE | 52244082362 | - |
@@ -158,7 +161,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `dashboard-pick-trader` | 3 | 224 | 0 | 48794842517 | STABLE | 52656649013 | - |
 | GREEN_VERIFIED | Q4 | schedule | `data-pipeline-test` | 7 | 163 | 0 | 50989456194 | STABLE | 51827682967 | - |
 | GREEN_VERIFIED | Q4 | schedule | `db-sync-bidirectional` | 6 | 16 | 0 | 48747861868 | STABLE | 51757184678 | - |
-| GREEN_VERIFIED | Q4 | schedule | `db-sync-to-mirror` | 3 | 50 | 0 | 51913084598 | STABLE | 51913084598 | - |
 | GREEN_VERIFIED | Q4 | schedule | `decile-separation-test` | 7 | 8 | 0 | 48732668099 | STABLE | 52243850841 | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-battleground-ftp` | 2 | 265 | 0 | 49190668580 | STABLE | 49190668580 | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-findcryptopairs-ftp` | 0 | 433 | 0 | 48783849536 | STABLE | 52283354807 | - |
@@ -207,7 +209,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `growth-stock-screener-daily` | 6 | 20 | 0 | 48804239548 | STABLE | 48804239548 | - |
 | GREEN_VERIFIED | Q? | schedule | `h004-backtest` | 0 | 3 | 0 | 47764827921 | STABLE | 47764827921 | - |
 | GREEN_VERIFIED | Q? | schedule | `h103-forward-logger` | 6 | 2 | 0 | 46668893278 | STABLE | 46668893278 | - |
-| GREEN_VERIFIED | Q4 | schedule | `h323-equity-forward-driver` | None | - | - | 52618646547 | STABLE | 51851302650 | MausBot-EltonsDesktop |
+| GREEN_VERIFIED | Q4 | schedule | `h323-equity-forward-driver` | None | - | - | 52618646547 | STABLE | {'attempt': 1, 'branch': 'main', 'conclusion': 'success', 'created_at': '2026-12-30T21:34:21Z', 'event': 'schedule', 'head_sha': '3dac0140311d730f92f660f4cc56ecfc589e70e8', 'id': 52844574429, 'name': 'H-323 Equity Forward Driver', 'path': '.github/workflows/h323-equity-forward-driver.yml'} | MausBot-EltonsDesktop |
 | GREEN_VERIFIED | Q4 | schedule | `hindsight-learner` | 4 | 755 | 0 | 48791200422 | STABLE | 48791200422 | - |
 | GREEN_VERIFIED | Q4 | schedule | `hoffman-tracker` | 0 | 34 | 0 | 48782504011 | STABLE | 48782504011 | - |
 | GREEN_VERIFIED | Q4 | schedule | `honest-kill-switch` | 1 | 18 | 0 | 48786769743 | STABLE | 52422057630 | - |
@@ -284,7 +286,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `provenance-verify` | 6 | 281 | 0 | 48797158075 | STABLE | 52227805432 | - |
 | GREEN_VERIFIED | Q4 | schedule | `quant-auditor-deep-nightly` | 4 | 8 | 0 | 48732106753 | STABLE | 48732106753 | - |
 | GREEN_VERIFIED | Q4 | schedule | `quick-guess-ml` | 6 | 441 | 0 | 48790351910 | STABLE | 48790351910 | - |
-| GREEN_VERIFIED | Q4 | schedule | `rapid-validation-claudecode_feb152026` | 0 | - | - | 52056508193 | STABLE | 52056508193 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q2 | schedule | `realtime-challenge` | 7 | 747 | 0 | 48798113263 | STABLE | 52232250536 | - |
 | GREEN_VERIFIED | Q2 | schedule | `recommended-portfolio` | 0 | 327 | 0 | 50782837638 | STABLE | 50782837638 | - |
 | GREEN_VERIFIED | Q4 | schedule | `refresh-top-movies` | 3 | 36 | 0 | 48786328871 | ACTIVE_WORK | 52034278478 | - |
@@ -293,7 +294,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | schedule | `riseoftheclaw-weekly-backtest` | 6 | 2 | 0 | 47604582637 | STABLE | 52052074562 | - |
 | GREEN_VERIFIED | Q4 | schedule | `robust-edge-miner` | 1 | 36 | 0 | 48786077443 | STABLE | 48786077443 | - |
 | GREEN_VERIFIED | Q4 | schedule | `rsi5070-forward-snapshot` | 6 | 31 | 0 | 48738934160 | STABLE | 48738934160 | - |
-| GREEN_VERIFIED | Q4 | schedule | `schema-drift-audit` | 5 | 8 | 0 | 52242849408 | STABLE | 52242849408 | - |
 | GREEN_VERIFIED | Q4 | schedule | `schema-drift-watchdog` | 0 | 10 | 0 | 48758551106 | STABLE | 48758551106 | - |
 | GREEN_VERIFIED | Q4 | schedule | `scrape-events` | 0 | 56 | 0 | 48717984335 | STABLE | 48717984335 | - |
 | GREEN_VERIFIED | Q4 | schedule | `sec-edgar-fetch` | 5 | 7 | 0 | 48790561204 | STABLE | 48790561204 | - |
@@ -355,7 +355,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `what-worked-insights` | 1 | 53 | 0 | 48786839438 | STABLE | 52198630258 | - |
 | GREEN_VERIFIED | Q4 | schedule | `worldclass-intelligence` | 0 | 39 | 0 | 48773817337 | STABLE | 52126304686 | - |
 | GREEN_VERIFIED | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48643622286 | STABLE | 48643622286 | - |
-| GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 52056747571 | STABLE | 52663181719 | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q4 | schedule | `zero-job-run-guard` | 0 | - | - | 52056747571 | STABLE | {'attempt': 1, 'branch': 'main', 'conclusion': 'success', 'created_at': '2026-12-31T07:26:33Z', 'event': 'schedule', 'head_sha': '502c831fa02385e107ee37ad786b5a1a47f6eb3b', 'id': 52923419884, 'name': 'Zero-Job Run Guard', 'path': '.github/workflows/zero-job-run-guard.yml'} | hermes-deepseek-flash |
 | PROVISIONAL_GREEN | Q4 | schedule | `alpha-engine-daily-picks` | 7 | 22 | 0 | 48174734009 | ACTIVE_WORK | 52397432316 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `index-creator-content` | 5 | 49 | 0 | 48709110845 | ACTIVE_WORK | 52445215770 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `macd-rsi-m048-shadow-daily` | 1 | 16 | 0 | 48186290771 | ACTIVE_WORK | - | - |

@@ -33,10 +33,10 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 356,
+  "GREEN_VERIFIED": 353,
   "BY_DESIGN": 66,
   "SILENT_FAILURE": 25,
-  "RED": 9,
+  "RED": 12,
   "PROVISIONAL_GREEN": 7,
   "COST_DEFECT": 2,
   "SKIPPED": 1
@@ -1777,7 +1777,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-30",
+   "reviewed_at": "2026-12-31",
    "shard": 1,
    "slug": "auto-shutdown-monitor",
    "triggers": [
@@ -1785,7 +1785,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED - promotion 2026-12-30. The acceptance test set by the 2026-12-30 badge-batch review ('the next scheduled run must complete without HARD_STOP') is met by run 52710363872 (schedule, attempt 1, run_number 251, created 2026-12-30T08:17:56Z, completed 2026-12-30T08:20:18Z, conclusion success, head 63f4ff93): 0 executed '##[error]' lines in the whole log, every job step success, and the HARD_STOP grep gate on /tmp/monitor_report.txt did not fire. The monitor printed its per-source rows ([OK] rows such as luxalgo_filters n=100 WR=25% Sharpe=10.06 [OK]) through to 'by strategy: bond_yield_momentum n=79 ...', so the report was non-empty and the gate was meaningful. Prior RED (run 52080112806, 12-27) failed on HARD_STOP sources; the 12-29 dispatch run classified the two remaining rows BLOCKED non-gating. Next run must stay free of HARD_STOP; a renewed HARD_STOP reopens RED.",
+   "verdict_note": "GREEN_VERIFIED run 52710363872: monitor --diagnose checked 47 sources; backfill-pnl fixed 628 pnl_pct rows and updated 659 closed_at rows.",
    "workflow_state": "active"
   },
   {
@@ -4740,15 +4740,15 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-26",
+   "reviewed_at": "2026-12-31",
    "shard": 3,
    "slug": "db-sync-to-mirror",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "PROMOTED 2026-12-26 from RED after the SCHEDULE leg came back clean. Run 51913084598 (schedule, main, success, run_number 281, created 2026-12-26T07:05:03Z, completed 07:40:44Z, head 7c1af57a): 0 executed '##[error]' lines in the whole log; 'Total exported: 8/8 in 329s'; every import OK ('***_stocks chunk 1..4 OK' then '***_stocks OK (method=exec, sql=269207373 bytes)', '***_tvmoviestrailers OK'); summary '| **Databases** | 8/8 exported cleanly |' and 'db-sync clean: 8/8 databases'. Preceded by green 51774908476 (12-25 11:04Z) and 51781864054 (12-25 12:01Z) after the last red 51744465525 (12-25 07:05Z, partial: 306 stocks tables failed). Next run must show 8/8 exported and every import OK with no executed error; a partial sync demotes this row again. Underlying host reachability is #2741 and the P0 TLS-verification finding at workflow.yml:91 is still open. Review: reviews/2026-12-26-db-sync-to-mirror-promotion.md.",
+   "verdict": "RED",
+   "verdict_note": "RED run 52920639371 (attempt 2): import of tvmoviestrailers failed with MySQL 1045 from runner IP 52.225.115.32 (issue #1917).",
    "workflow_state": "active"
   },
   {
@@ -8761,15 +8761,15 @@
    "event_type": "schedule",
    "file": "h323-equity-forward-driver.yml",
    "last_completed_run": {
-    "id": 52618646547,
-    "conclusion": "success",
     "at": "2026-12-29T21:36:16Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 52618646547
    },
    "path": ".github/workflows/h323-equity-forward-driver.yml",
    "priority": null,
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-30T02:58:00Z",
+   "reviewed_at": "2026-12-31",
    "shard": null,
    "slug": "h323-equity-forward-driver",
    "triggers": [
@@ -8777,7 +8777,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 51851302650: fetched 220/226 symbols (##[warning] partial universe); f4e217de1..9e60b6f95 HEAD -> main; Pushed successfully on attempt 1\n\nbatch 136 (2026-12-30): run 52618646547 log-reviewed -> GREEN_VERIFIED",
+   "verdict_note": "GREEN_VERIFIED run 52844574429: screen fetched 221/226 symbols, wrote state/h323/entries_2026-12-30.json (n_entries 0), pushed commit b519658f on attempt 1.",
    "workflow_state": "active"
   },
   {
@@ -14483,15 +14483,15 @@
    "path": ".github/workflows/rapid-validation-CLAUDECODE_Feb152026.yml",
    "priority": null,
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "shard": 0,
    "slug": "rapid-validation-claudecode_feb152026",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED on BOTH hosts, live-verified 2026-12-10 13:08Z. .net: run 48543035943 success. .ca: run 48552845573 success - endpoint now returns {ok:true, db:'connected', initialized:true, signals:{total:35426,closed:35426}, last_updated:'2026-11-20 19:49:19'}. Chain: #2002 made the endpoints emit JSON instead of an empty 500; #2006 made them load db_config.php at all (it had never been included); #2008 added the DB-derived last_updated the freshness check reads; then .ca needed the ROTATED password (#2021, generated from repository secrets - the committed literal returned 1045 while the current one authenticated, which also disproves #1917's rotating-IP theory) and dirname(__FILE__) instead of __DIR__ because that host behaves like PHP 5.2 (#2027). CAVEAT the freshness gate cannot catch: .ca last_updated is 20 days old and all 35,426 signals are closed (none open); .net last_updated is ~7h old with 12,149 closed and none open. Green means the plumbing works, not that data is being produced. | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52056508193 (schedule, 2026-12-27T04:25:16Z) log: Status: SUCCESS; Rapid Validation Engine - Run Complete (2026-12-27T04:25:23Z)",
+   "verdict": "RED",
+   "verdict_note": "RED run 52901199011 (attempt 3): validation endpoint returned ok=false 'Database connection failed' after a successful FTP deploy (database-access class, issue #1917).",
    "workflow_state": "active"
   },
   {
@@ -15178,15 +15178,15 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 5,
    "slug": "schema-drift-audit",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED 2026-12-28 - run 52242849408 (workflow_dispatch on main, head 06ab4e862, success) logs 'Fetching current schema for ejaguiar1_stocks ...' then 'No schema drift detected.'. The 12-28 RED (run 52218886922, '[TABLE ADDED] lm_nhl_stats_cache') was closed by PR #2858, which added that table to tools/data/schema_baseline.json (regenerated with tools/db_schema_snapshot.py --snapshot; merged as 06ab4e862). Next run must still show 'No schema drift detected.'; if a new TABLE ADDED appears, curate it deliberately rather than blind-regenerating.",
+   "verdict": "RED",
+   "verdict_note": "RED run 52895722012 (attempt 3): pymysql 1045 access denied for runner IP 134.138.58.88 (issue #1917); the drift check never ran.",
    "workflow_state": "active"
   },
   {
@@ -19309,7 +19309,7 @@
    "path": ".github/workflows/zero-job-run-guard.yml",
    "priority": null,
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-30T03:30:00Z",
+   "reviewed_at": "2026-12-31",
    "shard": 0,
    "slug": "zero-job-run-guard",
    "triggers": [
@@ -19317,7 +19317,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Promoted from PROVISIONAL_GREEN: scheduled run 09:32Z logs \"self-test OK: zero-job failure flagged, ordinary failure not, cap honoured\" and \"clean: true\" - the guard itself ran and asserted its own semantics. | 2026-12-10 promoted from GREEN_VERIFIED on run 48525970428: completed success 10:31:58Z. The guard uploads its finding as an artifact and the action reports the upload: \"Artifact zero-job-runs has been successfully uploaded! Final size is 203 bytes. Artifact ID is 16394981400.\" A zero-job sweep that produces a 203-byte artifact is a sweep that found nothing to report, and the upload proves it ran. | 2026-12-27 batch-104: re-verified from this workflow's own runs endpoint, run 52056747571 (schedule, 2026-12-27T04:27:37Z) log: self-test OK: zero-job failure flagged, ordinary failure not, cap honoured (2026-12-27T04:28:20.3059189Z)\n\nbatch 137 (2026-12-30): run 52663181719 log-reviewed -> GREEN_VERIFIED (caveat: Scope is main branch only, 299 of 300 runs)",
+   "verdict_note": "GREEN_VERIFIED run 52923419884: self-test OK, scanned 299 runs (40 failure job lookups), zero-job runs: 0; artifact 18313320272.",
    "workflow_state": "active"
   }
  ]

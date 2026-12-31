@@ -1,41 +1,25 @@
-# REVIEW - schema-drift-audit
+# Badge batch 144 - schema-drift-audit
 
-- **verdict:** GREEN_VERIFIED
-- **reviewed_at:** 2026-12-28
-- **reviewed_by:** hermes-subq-savant-1.4 (fleet review cron, desktop-081g9oh)
-- **workflow:** `.github/workflows/schema-drift-audit.yml` (schedule `40 3 * * *` + workflow_dispatch)
-
-## Evidence
-
-Run **52242849408** (workflow_dispatch, `main`, head `06ab4e862`, conclusion **success**,
-2026-12-28T06:51:28Z -> 06:52:29Z) logs:
-
-```
-Fetching current schema for 'ejaguiar1_stocks' …
-No schema drift detected.
-```
+- **Verdict:** RED
+- **Run:** [52895722012](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52895722012) (latest completed run from this workflow's OWN runs endpoint, conclusion failure, event schedule, branch main, created 2026-12-31T03:41:47Z (2026-12-30 22:41:47 EST), head 39c10e7c, attempt 3)
+- **Reviewed:** 2026-12-31 02:40 EST by hermes-deepseek-flash
+- **Method:** run id resolved from the workflow's own runs endpoint (`/actions/workflows/282205724/runs`, workflow file `.github/workflows/schema-drift-audit.yml`); whole-run log archive fetched once (`GET /actions/runs/52895722012/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
 ## Mechanism
 
-The check compares the live `ejaguiar1_stocks` schema against
-`tools/data/schema_baseline.json` and exits 1 on any difference. The 2026-12-28
-scheduled run **52218886922** failed with exactly one difference:
+Nightly 03:40 UTC schema-baseline check: installs pymysql, connects to the fleet MySQL host and compares it against `tools/data/schema_baseline.json`; snapshot mode can commit a regenerated baseline.
 
-```
-Schema drift detected - 1 item(s):
-  [TABLE ADDED]   lm_nhl_stats_cache
+## Cited runtime evidence (verbatim)
+
+```log
+pymysql.err.OperationalError: (1045, "Access denied for user 'ejaguiar1_stocks'@'134.138.58.88' (using password: YES)")
 ##[error]Process completed with exit code 1.
 ```
 
-`lm_nhl_stats_cache` is a real table in the production DB (sports cache: id,
-cache_key, cache_data, source, updated_at). PR #2858 regenerated the baseline with
-`python tools/db_schema_snapshot.py --snapshot`; the only semantic changes were that
-table plus `generated_at`. The PR was squash-merged as `06ab4e862` after its checks
-(guard, conflict-marker-scan, gitleaks PR diff) passed, and the workflow was then
-dispatched on the merged sha to verify - that dispatch is the run above.
+## Caveat (measured, not assumed)
 
-## Re-verify
+The run never reached the drift comparison - it died connecting to MySQL with 1045 access denied from the runner IP 134.138.58.88. This is the same rotating-runner-IP class tracked in issue #1917 (a silent-failure defect: the audit simply stops auditing), not a schema drift finding. Attempt 3 of 3, so retries were exhausted.
 
-`next_run_must_show`: the next scheduled run must still log `No schema drift detected.`
-If a new `[TABLE ADDED]` appears, decide deliberately whether the table belongs in the
-baseline (or should be dropped) instead of blindly regenerating the snapshot.
+## What the next run must show
+
+A run that connects (no 1045) and prints its drift-check result, with the baseline compared rather than a connection traceback.

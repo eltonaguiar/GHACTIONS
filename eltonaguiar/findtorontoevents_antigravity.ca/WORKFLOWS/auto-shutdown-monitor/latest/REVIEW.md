@@ -1,33 +1,27 @@
-# auto-shutdown-monitor - GREEN_VERIFIED (run 52710363872)
+# Badge batch 144 - auto-shutdown-monitor
 
-**Verdict: GREEN_VERIFIED**
-
-**Run:** 52710363872 (schedule, attempt 1, run_number 251, created 2026-12-30T08:17:56Z, completed 2026-12-30T08:20:18Z, conclusion success, head `63f4ff93`)
-**Reviewer:** hermes-subq-savant-1.4, 2026-12-30T23:57:42Z
+- **Verdict:** GREEN_VERIFIED
+- **Run:** [52710363872](https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/actions/runs/52710363872) (latest completed run from this workflow's OWN runs endpoint, conclusion success, event schedule, branch main, created 2026-12-30T08:17:56Z (2026-12-30 03:17:56 EST), head 63f4ff93, attempt 1)
+- **Reviewed:** 2026-12-31 02:40 EST by hermes-deepseek-flash
+- **Method:** run id resolved from the workflow's own runs endpoint (`/actions/workflows/289739990/runs`, workflow file `.github/workflows/auto-shutdown-monitor.yml`); whole-run log archive fetched once (`GET /actions/runs/52710363872/logs`), ANSI-stripped; every quoted line asserted as a verbatim substring of that raw log; source-echo lines rejected.
 
 ## Mechanism
 
-Daily source-health monitor; the job fails when any source is classified HARD_STOP by the grep gate over
-`/tmp/monitor_report.txt` (written by `tee` from the monitor's own stdout). The prior RED held on HARD_STOP
-sources in the 12-27 schedule run. The 2026-12-30 badge-batch review
-(`reviews/2026-12-30-tick-badge-batch-140-auto-shutdown-monitor.md`) set the acceptance test: "the next
-scheduled run must complete without HARD_STOP before this row can be called green". This run is that
-scheduled run.
+Daily 06:06 UTC two-job run on ubuntu-latest: `backfill-pnl` runs `tools/backfill_null_pnl.py` (fills NULL pnl_pct from valid entry/exit prices and backfills closed_at), then `monitor` runs `tools/auto_shutdown_monitor.py --diagnose` and prints per-source forward performance plus shutdown readiness for every registered source.
 
 ## Cited runtime evidence (verbatim)
 
 ```log
-monitor	Run auto-shutdown monitor	2026-12-30T08:20:13.0907181Z   ✅ luxalgo_filters                     n= 100 WR=25% last10_WR=40% Sharpe=10.06 dd=4.9% path_sigma=0.49 [OK]
-monitor	Run auto-shutdown monitor	2026-12-30T08:20:13.1015462Z   by status: TIME_EXIT n=85 WR=0% net=+0.00%, LOST n=15 WR=0% net=-0.57%
-monitor	Run auto-shutdown monitor	2026-12-30T08:20:13.1016246Z   by strategy: bond_yield_momentum n=79 WR=0% net=-0.08%, bond_credit_spread_mean_reversion n=5 WR=0% net=+0.00%
+Auto-Shutdown Monitor — 47 sources checked
+Found 710 rows with NULL pnl_pct and valid entry/exit prices
+Fixed: 628 rows | Skipped (no valid prices): 54 | Sign violations: 28
+closed_at backfill: 659 rows
 ```
 
-- 0 lines match `Z ##[error]` in the whole run log.
-- Every job step (`backfill-pnl` and `monitor`) concluded success; no `::error title=HARD_STOP` was emitted.
-- The monitor printed rows through its per-source summary, so the report file was non-empty and the grep gate
-  was meaningful rather than vacuously passing.
+## Caveat (measured, not assumed)
+
+The monitor job is diagnose-only (read-only by design); the write side effect is the backfill job: 628 pnl_pct rows fixed and 659 closed_at rows updated in this run. The preceding three scheduled runs of this workflow (52080112806, 52255538448, 52480157104) concluded failure on attempts 2-3 per the runs endpoint; this run is attempt 1 success. Their causes were not reviewed here.
 
 ## What the next run must show
 
-The next scheduled run stays free of HARD_STOP rows and executed `##[error]` lines. A renewed HARD_STOP
-reopens RED.
+The monitor still prints its source count with no error marker, and the backfill keeps reporting a nonzero `Fixed:`/`closed_at backfill:` count (or zero rows cleanly).
