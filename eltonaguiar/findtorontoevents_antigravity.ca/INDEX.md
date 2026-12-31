@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=338, PROVISIONAL_GREEN=5, RED=21, SILENT_FAILURE=32, SKIPPED=1
+Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=337, PROVISIONAL_GREEN=5, RED=22, SILENT_FAILURE=32, SKIPPED=1
 
-Final states: ACTIVE_WORK=115, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=313 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=116, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=312 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -30,6 +30,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | RED | Q4 | schedule | `db-sync-to-mirror` | 3 | 50 | 0 | 51913084598 | ACTIVE_WORK | {'attempt': 2, 'branch': 'main', 'conclusion': 'failure', 'created_at': '2026-12-31T07:05:12Z', 'event': 'schedule', 'head_sha': '1651103a54ab6f186efd88c096031cb190a6ca22', 'id': 52920639371, 'name': 'DB Sync: findtorontoevents.ca  torontoevent.net', 'path': '.github/workflows/db-sync-to-mirror.yml'} | - |
 | RED | Q? | schedule | `deploy-health-watchdog` | 0 | - | - | 49244121916 | ACTIVE_WORK | 52979961875 | - |
 | RED | Q4 | schedule | `forward-observations-ingest` | 5 | 55 | 0 | 52966747411 | ACTIVE_WORK | - | - |
+| RED | Q4 | schedule | `ghcopilot-paper-monitor` | 7 | 224 | 0 | 52990212037 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `index-creator-content` | 5 | 49 | 0 | 48709110845 | ACTIVE_WORK | 52896773188 | - |
 | RED | Q2 | schedule | `meme-scanner-v2` | 7 | 1,205 | 0 | 48793339878 | ACTIVE_WORK | 52937942398 | - |
 | RED | Q? | schedule | `monthly-calibrator-refit` | 3 | 1 | 0 | 48268953966 | ACTIVE_WORK | - | - |
@@ -94,8 +95,8 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q3 | schedule | `gha-summary-report` | 2 | 301 | 109 | 48786843369 | STABLE | 52243962446 | - |
 | GREEN_VERIFIED | Q2 | schedule | `quan-engine-live` | 6 | 1,182 | 95 | 49117402064 | STABLE | 49117402064 | - |
 | GREEN_VERIFIED | Q3 | schedule | `self_optimizing_trading` | 7 | 176 | 50 | 48782503373 | STABLE | 48782503373 | - |
-| GREEN_VERIFIED | Q3 | schedule | `gha-quality-framework` | 5 | 56 | 38 | 48782369441 | STABLE | 48442089579 | hermes-deepseek-flash |
-| GREEN_VERIFIED | Q3 | schedule | `gha-health-audit` | 5 | 160 | 32 | 48785730103 | STABLE | 48785730103 | - |
+| GREEN_VERIFIED | Q3 | schedule | `gha-quality-framework` | 5 | 56 | 38 | 52963564798 | STABLE | 48442089579 | hermes-deepseek-flash |
+| GREEN_VERIFIED | Q3 | schedule | `gha-health-audit` | 5 | 160 | 32 | 52966272906 | STABLE | 52966272906 | - |
 | GREEN_VERIFIED | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | 48794853968 | STABLE | 52918269373 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q2 | schedule | `portfolio-trackers` | 0 | 681 | 28 | 48796078241 | STABLE | 52227096954 | - |
 | GREEN_VERIFIED | Q2 | schedule | `deploy-riseoftheclaw` | 6 | 1,693 | 18 | 52970736658 | STABLE | 52970736658 | - |
@@ -104,7 +105,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q3 | schedule | `full-site-js-errors` | 5 | 74 | 12 | 52260392271 | STABLE | 52260392271 | - |
 | GREEN_VERIFIED | Q3 | schedule | `money-ready-snapshot` | 7 | 55 | 11 | 48732876300 | STABLE | 52919373148 | - |
 | GREEN_VERIFIED | Q2 | schedule | `secret-scan` | 0 | 1,627 | 6 | 50730255107 | STABLE | 50730255107 | - |
-| GREEN_VERIFIED | Q4 | schedule | `gha-skipped-run-gate` | 3 | 64 | 6 | 48783931246 | STABLE | 48783931246 | - |
+| GREEN_VERIFIED | Q4 | schedule | `gha-skipped-run-gate` | 3 | 64 | 6 | 52981396525 | STABLE | 52981396525 | - |
 | GREEN_VERIFIED | Q3 | schedule | `hc-parity` | 6 | 6 | 4 | 48430624185 | STABLE | 52331223017 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q3 | schedule | `etf-forward-tracker` | 2 | 8 | 3 | 50737421937 | STABLE | 50737421937 | - |
 | GREEN_VERIFIED | Q2 | schedule | `guard-bare-git-add` | 3 | 255 | 2 | 48736209613 | STABLE | 52922575840 | - |
@@ -207,11 +208,10 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | schedule | `genome-evolution` | 4 | 19 | 0 | 47619831989 | STABLE | 52071121140 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `gha-failure-digest` | 5 | 124 | 0 | 52983387236 | STABLE | 52983387236 | - |
 | GREEN_VERIFIED | Q? | schedule | `gha-log-archive` | 0 | - | - | 51050121734 | STABLE | 52670651502 | - |
-| GREEN_VERIFIED | Q4 | schedule | `gha-queue-audit` | 3 | 647 | 0 | 48782774864 | STABLE | 48782774864 | - |
-| GREEN_VERIFIED | Q4 | schedule | `gha-stale-workflows-audit` | 5 | 28 | 0 | 48719929201 | STABLE | 48719929201 | - |
-| GREEN_VERIFIED | Q4 | schedule | `gha-workflow-audit` | 3 | 59 | 0 | 48729321583 | STABLE | 48729321583 | - |
-| GREEN_VERIFIED | Q4 | schedule | `gha-workflow-census` | 0 | 53 | 0 | 48783035595 | STABLE | 48783035595 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ghcopilot-paper-monitor` | 7 | 224 | 0 | 48792556121 | STABLE | 48792556121 | - |
+| GREEN_VERIFIED | Q4 | schedule | `gha-queue-audit` | 3 | 647 | 0 | 52963940117 | STABLE | 52963940117 | - |
+| GREEN_VERIFIED | Q4 | schedule | `gha-stale-workflows-audit` | 5 | 28 | 0 | 52907163168 | STABLE | 52907163168 | - |
+| GREEN_VERIFIED | Q4 | schedule | `gha-workflow-audit` | 3 | 59 | 0 | 52915930449 | STABLE | 52915930449 | - |
+| GREEN_VERIFIED | Q4 | schedule | `gha-workflow-census` | 0 | 53 | 0 | 52964096937 | STABLE | 52964096937 | - |
 | GREEN_VERIFIED | Q4 | schedule | `goldmine-tracker` | 0 | 24 | 0 | 48733902018 | STABLE | 48733902018 | - |
 | GREEN_VERIFIED | Q4 | schedule | `growth-stock-screener-daily` | 6 | 20 | 0 | 48804239548 | STABLE | 48804239548 | - |
 | GREEN_VERIFIED | Q? | schedule | `h004-backtest` | 0 | 3 | 0 | 47764827921 | STABLE | 47764827921 | - |
