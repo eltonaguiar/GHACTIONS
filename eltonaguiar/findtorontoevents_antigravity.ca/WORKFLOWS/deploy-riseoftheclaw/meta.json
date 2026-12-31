@@ -1,110 +1,110 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 4.3,
-  "failure_pct": 1.08,
-  "minutes": 1693.0,
-  "runs": 393,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 18.3,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/deploy-riseoftheclaw/logs/",
-   "run_id": 48162439918
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 4.3,
+    "failure_pct": 1.08,
+    "minutes": 1693.0,
+    "runs": 393,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 18.3,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/deploy-riseoftheclaw/jobs_48162439918.json",
-   "run_id": 48162439918
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/deploy-riseoftheclaw/logs/",
+      "run_id": 48162439918
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/deploy-riseoftheclaw/jobs_48162439918.json",
+      "run_id": 48162439918
+    },
+    "workflow_yml": {
+      "sha256": "997d42d307ede84edfeb7fe64032d5c38811b6e36b67a8d50d9e89e38a59ad36",
+      "bytes": 47572,
+      "git_blob_sha": "ddf144d8089ccc899b165a87b817f507091fb3ac",
+      "captured_at": "2026-12-22T12:26:30Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "997d42d307ede84edfeb7fe64032d5c38811b6e36b67a8d50d9e89e38a59ad36",
-   "bytes": 47572,
-   "git_blob_sha": "ddf144d8089ccc899b165a87b817f507091fb3ac",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "deploy-riseoftheclaw.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 50453447539,
-  "conclusion": "success",
-  "at": "2026-12-19T06:17:23Z",
-  "branch": "main"
- },
- "path": ".github/workflows/deploy-riseoftheclaw.yml",
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-27",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 6,
- "slug": "deploy-riseoftheclaw",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. 2026-12-22 re-check: last 10 schedule runs (2026-12-22, ids 50958092300-50997909351) all success; run 48573585478 re-verified from this workflow's own runs API and failed at 'Deploy to GitHub Pages' with verbatim 'No artifacts named github-pages' (14:58:16.0659207Z) plus 'State file not found: ...claudes_test_state.json' (14:57:41.3990338Z). Root cause (REST vs Twirp artifact index, no bounded sync wait) still present on main FETCH_HEAD 0034e62faf7: NO 'sleep 90' wait \u2014 the T227 fix was never landed. Latest-run greens are attempt-2 retry masked, not a fix. Defect remains OPEN. 2026-12-27: RED - 13 of 60 schedule runs (2026-12-25T20:53Z..2026-12-27T02:16Z) failed, all 13 at Run Health Checks (state fetch 0B -> stub discarded -> analyze_quality exit 1); fix PR #2835 opened (retry + attributable failure). 2026-12-27 post-merge: PR #2835 merged 03:35:29Z; first scheduled run after merge 52053279233 (03:53:42Z) success - restore step 'restored portfolio state: 3013628B' (03:56:45.5977597Z), all steps success, Deploy to GitHub Pages attempt 1 success (retries skipped), Verify deployment success. GREEN_VERIFIED; intermittent defect so keep counting post-merge failures.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 29,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 4.18,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 1.1% < 10.0% but runs 393 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 393,
-  "failure_rate": 1.08,
-  "avg_minutes": 4.3,
-  "flags": [
-   "P1"
+  "file": "deploy-riseoftheclaw.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 52970736658,
+    "conclusion": "success",
+    "at": "2026-12-31T13:11:36Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/deploy-riseoftheclaw.yml",
+  "priority_quadrant": "Q2",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 6,
+  "slug": "deploy-riseoftheclaw",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "findings": [
-   {
-    "flag": "P1",
-    "why": "warning then exit 0 hides a failed step",
-    "evidence": "WORKFLOWS/deploy-riseoftheclaw/workflow.yml:707"
-   },
-   {
-    "flag": "P1",
-    "why": "Twirp sync fix (sleep 90) absent from main; artifact race and state-file error re-verified on run 48573585478",
-    "evidence": "WORKFLOWS/deploy-riseoftheclaw/reviews/2026-12-22-tick-T227-deploy-riseoftheclaw-fix-not-landed.md"
-   }
-  ]
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "data/freshpicks_gate_state.json"
-  ],
-  "missing_on_main": [],
-  "non_writer_readers": 5,
-  "per_path": {
-   "data/freshpicks_gate_state.json": {
-    "non_writer_readers": 5,
-    "sample": [
-     "audit_trail/backfill.py",
-     "audit_trail/backfill_discord.py",
-     "cross_aggregation/freshpicks_gate.py",
-     "sync_all_picks_to_mysql.py",
-     "tools/gha_quality_framework.py"
+  "verdict": "GREEN_VERIFIED",
+  "verdict_note": "evidenced review 2026-12-19: own latest 50453447539 schedule success; github-pages artifact 59454809 B id 17295368437; Deployment verified 200 on both assets. 2026-12-22 re-check: last 10 schedule runs (2026-12-22, ids 50958092300-50997909351) all success; run 48573585478 re-verified from this workflow's own runs API and failed at 'Deploy to GitHub Pages' with verbatim 'No artifacts named github-pages' (14:58:16.0659207Z) plus 'State file not found: ...claudes_test_state.json' (14:57:41.3990338Z). Root cause (REST vs Twirp artifact index, no bounded sync wait) still present on main FETCH_HEAD 0034e62faf7: NO 'sleep 90' wait — the T227 fix was never landed. Latest-run greens are attempt-2 retry masked, not a fix. Defect remains OPEN. 2026-12-27: RED - 13 of 60 schedule runs (2026-12-25T20:53Z..2026-12-27T02:16Z) failed, all 13 at Run Health Checks (state fetch 0B -> stub discarded -> analyze_quality exit 1); fix PR #2835 opened (retry + attributable failure). 2026-12-27 post-merge: PR #2835 merged 03:35:29Z; first scheduled run after merge 52053279233 (03:53:42Z) success - restore step 'restored portfolio state: 3013628B' (03:56:45.5977597Z), all steps success, Deploy to GitHub Pages attempt 1 success (retries skipped), Verify deployment success. GREEN_VERIFIED; intermittent defect so keep counting post-merge failures. 2026-12-31 re-evidence from the newest completed main run 52970736658 (created 13:11:36Z): success; restore step 'restored portfolio state: 3066622B'; REST artifact index 1 visible on attempt 1; deploy-pages 'Found 1 artifact(s)' and 'Reported success!' on attempt 1 (60s/150s retries skipped); Verify deployment 200 on main page, dashboard.css, audit/index.html and audit payload; scanner data pushed attempt 1; no ##[error] in the log. The 2026-12-22 P1 note that no Twirp sync wait existed is now obsolete: main has bounded 60s/150s back-offs between the three deploy attempts. No review file was previously attached to this row's 2026-12-19/27 runs; this one is at WORKFLOWS/deploy-riseoftheclaw/reviews/2026-12-31-run-52970736658-green.md.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 29,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 4.18,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q2",
+    "reason": "failure 1.1% < 10.0% but runs 393 >= 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 393,
+    "failure_rate": 1.08,
+    "avg_minutes": 4.3,
+    "flags": [
+      "P1"
+    ],
+    "findings": [
+      {
+        "flag": "P1",
+        "why": "warning then exit 0 hides a failed step",
+        "evidence": "WORKFLOWS/deploy-riseoftheclaw/workflow.yml:707"
+      },
+      {
+        "flag": "P1",
+        "why": "Twirp sync fix (sleep 90) absent from main; artifact race and state-file error re-verified on run 48573585478",
+        "evidence": "WORKFLOWS/deploy-riseoftheclaw/reviews/2026-12-22-tick-T227-deploy-riseoftheclaw-fix-not-landed.md"
+      }
     ]
-   }
   },
-  "runs_per_day": 48,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 52053279233
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "data/freshpicks_gate_state.json"
+    ],
+    "missing_on_main": [],
+    "non_writer_readers": 5,
+    "per_path": {
+      "data/freshpicks_gate_state.json": {
+        "non_writer_readers": 5,
+        "sample": [
+          "audit_trail/backfill.py",
+          "audit_trail/backfill_discord.py",
+          "cross_aggregation/freshpicks_gate.py",
+          "sync_all_picks_to_mysql.py",
+          "tools/gha_quality_framework.py"
+        ]
+      }
+    },
+    "runs_per_day": 48,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "last_verified_run_id": 52970736658
 }

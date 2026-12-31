@@ -95,7 +95,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q3 | schedule | `gha-health-audit` | 5 | 160 | 32 | 48785730103 | STABLE | 48785730103 | - |
 | GREEN_VERIFIED | Q2 | schedule | `crypto-intraday-sim` | 3 | 957 | 31 | 48794853968 | STABLE | 52918269373 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q2 | schedule | `portfolio-trackers` | 0 | 681 | 28 | 48796078241 | STABLE | 52227096954 | - |
-| GREEN_VERIFIED | Q2 | schedule | `deploy-riseoftheclaw` | 6 | 1,693 | 18 | 50453447539 | STABLE | 52053279233 | - |
+| GREEN_VERIFIED | Q2 | schedule | `deploy-riseoftheclaw` | 6 | 1,693 | 18 | 52970736658 | STABLE | 52970736658 | - |
 | GREEN_VERIFIED | Q3 | schedule | `eq-forward-tracker` | 5 | 37 | 16 | 50984305387 | STABLE | 50984305387 | - |
 | GREEN_VERIFIED | Q2 | schedule | `coinglass-scanner` | 2 | 674 | 14 | 51047150565 | STABLE | 51047150565 | - |
 | GREEN_VERIFIED | Q3 | schedule | `full-site-js-errors` | 5 | 74 | 12 | 48179939846 | STABLE | 52260392271 | - |
