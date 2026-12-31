@@ -12,17 +12,16 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 66,
-  "GREEN_VERIFIED": 358,
+  "GREEN_VERIFIED": 357,
   "PROVISIONAL_GREEN": 7,
-  "RED": 7,
+  "RED": 8,
   "SILENT_FAILURE": 25,
   "SKIPPED": 1
  },
  "final_states": {
-  "ACTIVE_WORK": 96,
+  "ACTIVE_WORK": 97,
   "STABLE": 331,
   "ONE_OFF_ARCHIVE": 35,
-  "COST_ONLY": 1,
   "DISABLED_FEATURE_RESIDUAL": 3
  },
  "quadrants": {
@@ -795,7 +794,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "id": 48784321704,
     "conclusion": "success",
@@ -812,7 +811,7 @@
     "avg_minutes_per_run": 3.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "12 ETF picks written, 2 decay-short picks, committed aad4c21f and pushed on attempt 2 after a 'cannot lock ref' rejection on attempt 1. Sector emitter skipped by its own VIX>25 gate, which is the workflow working, not a failure."
+   "verdict_note": "GREEN_VERIFIED run 52872430885: 10 ETF spike picks + 11 sector picks + 3 decay shorts committed as [main 1062a08f]; push attempt 1 failed on ref lock, attempt 2 succeeded. Caveats: futures data disabled, 4/8 sector strategies 0 picks."
   },
   {
    "slug": "alpha-engine-fast",
@@ -938,7 +937,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "id": 48181497298,
     "conclusion": "success",
@@ -955,7 +954,7 @@
     "avg_minutes_per_run": 1.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "scanned 32 symbols in dry_run=False and produced 0 qualifying picks; 'No new picks to commit' is the commit step correctly finding nothing. Zero here is a scan result, not a skipped evaluation (contrast auto-retire-daily, which evaluates 0 strategies)."
+   "verdict_note": "GREEN_VERIFIED run 52857173997: scanner ran 36 symbols (dry_run=False), 0 new picks, honest no-op exit 0 with no commit."
   },
   {
    "slug": "alpha-gainer-capture",
@@ -983,7 +982,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "id": 48795002291,
     "conclusion": "success",
@@ -1000,7 +999,7 @@
     "avg_minutes_per_run": 2.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "3 picks (momentum-portfolio only; the other two strategies returned 0), state + picks committed b71a378 and pushed on attempt 1."
+   "verdict_note": "GREEN_VERIFIED run 52910478726: 3 picks (all from strategy 3), committed c91b36a and pushed attempt 1. Caveats: strategies 1-2 zero picks; paper books B -$8002 and C -$9702."
   },
   {
    "slug": "alpha-quant-stack",
@@ -1401,7 +1400,7 @@
     "runs": 184,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "at": "2026-12-27T04:17:26Z",
     "branch": "main",
@@ -1418,7 +1417,7 @@
     "avg_minutes_per_run": 1.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "2026-12-28 run 52274031747: strategy scan completed, pushed on attempt 2 after a non-FF retry, FTP upload done (mkdir 550 = dirs already exist). 0 new signals."
+   "verdict_note": "GREEN_VERIFIED run 52907321853: 0 signals this scan, dashboard rewritten (15 open/42 closed, $1001.13), pushed attempt 1 and FTP-deployed. mkdir 550 File exists is benign; daily-summary skipped."
   },
   {
    "slug": "audit-dashboard",
@@ -1431,22 +1430,22 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": null,
    "priority_quadrant": null,
    "priority": null,
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "id": 48782261639,
     "conclusion": "success",
     "at": "2026-12-11T13:13:54Z",
     "branch": "main"
    },
-   "final_state": "COST_ONLY",
+   "final_state": "ACTIVE_WORK",
    "last_verified_run_id": 52255873361,
-   "feature_disabled_note": "avg 74.3 min/run over 76 runs (5649.0 min total) is a cost defect, not a failure (verdict=GREEN_VERIFIED, last conclusion='success')",
+   "feature_disabled_note": "RED run 52900237275 (attempt 2, latest two scheduled runs both failure): MySQL 1045 Access denied for *_stocks from runner IP -> dashboard_data.json never produced -> recording-stamp exit 2 (1 unverifiable), deploy freshness FAIL 8.3h > 5h, ledger FAILED not found. Previous GREEN_VERIFIED came from 2026-12-28 run 52255873361 and is superseded. See issue #1917.",
    "cost": {
     "minutes": 5649.0,
     "runs": 76,
@@ -1454,7 +1453,7 @@
     "avg_minutes_per_run": 74.3,
     "wasted_minutes": 1540.5
    },
-   "verdict_note": "2026-12-28 run 52255873361: FTP deploy 3/3 targets OK, live audit URLs 200."
+   "verdict_note": "RED run 52900237275 (attempt 2, latest two scheduled runs both failure): MySQL 1045 Access denied for *_stocks from runner IP -> dashboard_data.json never produced -> recording-stamp exit 2 (1 unverifiable), deploy freshness FAIL 8.3h > 5h, ledger FAILED not found. Previous GREEN_VERIFIED came from 2026-12-28 run 52255873361 and is superseded. See issue #1917."
   },
   {
    "slug": "audit-drift-telemetry",
@@ -1483,7 +1482,7 @@
     "runs": 215,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "at": "2026-12-27T00:52:25Z",
     "branch": "main",
@@ -1500,7 +1499,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "2026-12-28 run 52245064341: drift-score leg wrote 9 rows + artifact 18028089475; backtest-drift leg permanently skipped because dashboard_data.json is 404 on main."
+   "verdict_note": "GREEN_VERIFIED run 52873597063: drift pipeline completed (9 rows, 6 probation actions, artifact uploaded). Caveat: forward-drift input dashboard_data.json missing (audit-dashboard RED) so only a skip artifact was validated; SPA scan 7 low-WR strategies is warn-only."
   },
   {
    "slug": "audit-frontend-manifest",
@@ -1574,7 +1573,7 @@
     "runs": 192,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "at": "2026-12-27T04:25:08Z",
     "branch": "main",
@@ -1591,7 +1590,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "2026-12-28 run 52275131028: hourly entry patched, marker written, commit 3143fedb pushed on attempt 1."
+   "verdict_note": "GREEN_VERIFIED run 52908256616: hourly update regenerated, updates/index.html patched, marker written, pushed attempt 1. Caveat: System metrics n=0 so the published figures are vacuous zeros."
   },
   {
    "slug": "audit-impact-tracker",
@@ -1665,7 +1664,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
     "id": 48796009990,
     "conclusion": "success",
@@ -1682,7 +1681,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "2026-12-28 run 52269610876: ledger armed/recent with kills, \"denylist healthy\"."
+   "verdict_note": "GREEN_VERIFIED run 52911253901: ledger armed/recent (0.2d) with 6 strategy + 8 symbol + 1 class kills; \"denylist healthy\". Read-only watchdog."
   },
   {
    "slug": "audit3-evidence",

@@ -33,11 +33,11 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 358,
+  "GREEN_VERIFIED": 357,
   "BY_DESIGN": 66,
   "SILENT_FAILURE": 25,
+  "RED": 8,
   "PROVISIONAL_GREEN": 7,
-  "RED": 7,
   "COST_DEFECT": 2,
   "SKIPPED": 1
  },
@@ -746,7 +746,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-31",
    "shard": 4,
    "slug": "alpha-engine-etf",
    "triggers": [
@@ -754,7 +754,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "12 ETF picks written, 2 decay-short picks, committed aad4c21f and pushed on attempt 2 after a 'cannot lock ref' rejection on attempt 1. Sector emitter skipped by its own VIX>25 gate, which is the workflow working, not a failure.",
+   "verdict_note": "GREEN_VERIFIED run 52872430885: 10 ETF spike picks + 11 sector picks + 3 decay shorts committed as [main 1062a08f]; push attempt 1 failed on ref lock, attempt 2 succeeded. Caveats: futures data disabled, 4/8 sector strategies 0 picks.",
    "workflow_state": "active"
   },
   {
@@ -880,7 +880,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-31",
    "shard": 6,
    "slug": "alpha-equity-breakout",
    "triggers": [
@@ -888,7 +888,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "scanned 32 symbols in dry_run=False and produced 0 qualifying picks; 'No new picks to commit' is the commit step correctly finding nothing. Zero here is a scan result, not a skipped evaluation (contrast auto-retire-daily, which evaluates 0 strategies).",
+   "verdict_note": "GREEN_VERIFIED run 52857173997: scanner ran 36 symbols (dry_run=False), 0 new picks, honest no-op exit 0 with no commit.",
    "workflow_state": "active"
   },
   {
@@ -922,7 +922,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-31",
    "shard": 3,
    "slug": "alpha-gainer-capture",
    "triggers": [
@@ -930,7 +930,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "3 picks (momentum-portfolio only; the other two strategies returned 0), state + picks committed b71a378 and pushed on attempt 1.",
+   "verdict_note": "GREEN_VERIFIED run 52910478726: 3 picks (all from strategy 3), committed c91b36a and pushed attempt 1. Caveats: strategies 1-2 zero picks; paper books B -$8002 and C -$9702.",
    "workflow_state": "active"
   },
   {
@@ -1313,7 +1313,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 7,
    "slug": "asterdex-paper-trading",
    "triggers": [
@@ -1321,7 +1321,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "2026-12-28 run 52274031747: strategy scan completed, pushed on attempt 2 after a non-FF retry, FTP upload done (mkdir 550 = dirs already exist). 0 new signals.",
+   "verdict_note": "GREEN_VERIFIED run 52907321853: 0 signals this scan, dashboard rewritten (15 open/42 closed, $1001.13), pushed attempt 1 and FTP-deployed. mkdir 550 File exists is benign; daily-summary skipped.",
    "workflow_state": "active"
   },
   {
@@ -1346,15 +1346,15 @@
    "path": ".github/workflows/audit-dashboard.yml",
    "priority": null,
    "priority_quadrant": null,
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 7,
    "slug": "audit-dashboard",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "2026-12-28 run 52255873361: FTP deploy 3/3 targets OK, live audit URLs 200.",
+   "verdict": "RED",
+   "verdict_note": "RED run 52900237275 (attempt 2, latest two scheduled runs both failure): MySQL 1045 Access denied for *_stocks from runner IP -> dashboard_data.json never produced -> recording-stamp exit 2 (1 unverifiable), deploy freshness FAIL 8.3h > 5h, ledger FAILED not found. Previous GREEN_VERIFIED came from 2026-12-28 run 52255873361 and is superseded. See issue #1917.",
    "workflow_state": "active"
   },
   {
@@ -1388,7 +1388,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 6,
    "slug": "audit-drift-telemetry",
    "triggers": [
@@ -1397,7 +1397,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "2026-12-28 run 52245064341: drift-score leg wrote 9 rows + artifact 18028089475; backtest-drift leg permanently skipped because dashboard_data.json is 404 on main.",
+   "verdict_note": "GREEN_VERIFIED run 52873597063: drift pipeline completed (9 rows, 6 probation actions, artifact uploaded). Caveat: forward-drift input dashboard_data.json missing (audit-dashboard RED) so only a skip artifact was validated; SPA scan 7 low-WR strategies is warn-only.",
    "workflow_state": "active"
   },
   {
@@ -1474,7 +1474,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 6,
    "slug": "audit-hourly-update",
    "triggers": [
@@ -1482,7 +1482,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "2026-12-28 run 52275131028: hourly entry patched, marker written, commit 3143fedb pushed on attempt 1.",
+   "verdict_note": "GREEN_VERIFIED run 52908256616: hourly update regenerated, updates/index.html patched, marker written, pushed attempt 1. Caveat: System metrics n=0 so the published figures are vacuous zeros.",
    "workflow_state": "active"
   },
   {
@@ -1558,7 +1558,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 4,
    "slug": "audit3-denylist-watchdog",
    "triggers": [
@@ -1567,7 +1567,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "2026-12-28 run 52269610876: ledger armed/recent with kills, \"denylist healthy\".",
+   "verdict_note": "GREEN_VERIFIED run 52911253901: ledger armed/recent (0.2d) with 6 strategy + 8 symbol + 1 class kills; \"denylist healthy\". Read-only watchdog.",
    "workflow_state": "active"
   },
   {
