@@ -73,16 +73,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-08",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48781823674,
-    "conclusion": null,
-    "at": "2026-12-11T12:23:01Z",
+    "id": 52748228761,
+    "conclusion": "success",
+    "at": "2026-12-30T14:19:56Z",
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": null,
-   "feature_disabled_note": "last_completed_run conclusion=None (verdict=COST_DEFECT); not STABLE",
+   "feature_disabled_note": "last_completed_run conclusion='success' (verdict=COST_DEFECT); not STABLE",
    "cost": {
     "minutes": 733.0,
     "runs": 6,
@@ -90,7 +90,7 @@
     "avg_minutes_per_run": 122.2,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "green but 122.2 min/run over 6 runs (733 min, 0.0% fail)\n\n2026-12-10T15:26:47Z RECLASSIFIED -> COST_DEFECT with measurements. cron '5 12 * * 1-5' (weekdays). Four successful runs measured: 121.7, 121.5, 122.6, 121.4 min -> median 121.6, mean 121.8; a FAILING run cost 126.5 min, so failure does not reduce the spend. That is ~10.2 runner-hours/week (~44/month) for an artifact with NO consumer: 0 references to REAL_CHALLENGE_RESULTS or REAL_CHALLENGE_FINAL on /audit, /audit2 or /audit3 (HTTP probe of all three), and the independent Q6 client-side scan in updates/2026-12-10-q6-client-side-consumers.md lists REAL_CHALLENGE_RESULTS.json as a genuine orphan after it removed 78 false positives - two different methods, same answer. The same script (python real_2hour_challenge.py) is ALSO run by real_2hour_challenge.yml, which is dispatch-only and last succeeded 2026-11-26, so the duplicate costs nothing; the daily cron is the whole cost. Recommendation: retire the weekday cron (or wire the artifact into a page). Not disabled here because the output may be read by a human and that is an owner call, but the cost is 2 runner-hours per weekday with no machine reader."
+   "verdict_note": "re-evidencing 2026-12-31 from run 52748228761 (schedule, main, success, 2026-12-30T12:17Z): results saved (REAL_CHALLENGE_RESULTS.json/FINAL.md), first push lost a non-fast-forward race, 'Pushed successfully on attempt 2', challenge completed. Cost verdict unchanged - 2h daily runner time is the recorded defect; this run shows the job itself is healthy."
   },
   {
    "slug": "_dynamic-runner-template",
@@ -1029,11 +1029,11 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48738128679,
+    "id": 52915913382,
     "conclusion": "success",
-    "at": "2026-12-11T07:40:42Z",
+    "at": "2026-12-31T06:29:51Z",
     "branch": "main"
    },
    "final_state": "STABLE",
@@ -1046,7 +1046,7 @@
     "avg_minutes_per_run": 1.1,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "was VACUOUS_NOOP: scan mode imported the registry, printed three names and exited -- 48 runs/day, 60/60 green, median 64 s (~51 runner-minutes/day, zero output). The strategies are executed by alpha_engine/scanner.py in dynamic-alpha-engine.yml. Fixed in PR #2114 (squash b9956455): scan mode now asserts registry contents, callability and both scanner.py merge lines, cron dropped to '17 6 * * *'. V"
+   "verdict_note": "re-evidencing 2026-12-31 from run 52915913382 (schedule, main, success): '[quant-stack-gate] OK: scanner.py merges all 3 quant-stack strategies into the full-cycle strategy set' then 'No data changes to commit' - honest idempotent no-op, no masked step, no error line."
   },
   {
    "slug": "alpha-suite-daily-refresh",
@@ -1438,16 +1438,16 @@
    "event_type": null,
    "priority_quadrant": null,
    "priority": null,
-   "reviewed_at": "2026-12-31T09:51:32Z",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "at": "2026-12-11T13:13:54Z",
-    "branch": "main",
-    "conclusion": "success",
-    "id": 48782261639
+    "id": 52930264229,
+    "conclusion": "failure",
+    "at": "2026-12-31T09:51:40Z",
+    "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
    "last_verified_run_id": 52900237275,
-   "feature_disabled_note": "2026-12-31 re-verify: still RED - newest completed run 52900237275 fails the 5h payload-freshness gate (9.4h old)",
+   "feature_disabled_note": "RED confirmed 2026-12-31 on run 52930264229 (schedule, main, failure, attempt 3): '##[error]published payload generated_at ... is 12.8h old > 5.0h threshold', exit 1, all four Hyro sub-steps skipped, live check 'GitHub Pages: 404'. Previous completed run 2026-12-30T20:15Z succeeded - regression in ~16h.",
    "cost": {
     "minutes": 5649.0,
     "runs": 76,
@@ -1455,7 +1455,7 @@
     "avg_minutes_per_run": 74.3,
     "wasted_minutes": 1540.5
    },
-   "verdict_note": "2026-12-31 re-verify: still RED - newest completed run 52900237275 fails the 5h payload-freshness gate (9.4h old)"
+   "verdict_note": "RED confirmed 2026-12-31 on run 52930264229 (schedule, main, failure, attempt 3): '##[error]published payload generated_at ... is 12.8h old > 5.0h threshold', exit 1, all four Hyro sub-steps skipped, live check 'GitHub Pages: 404'. Previous completed run 2026-12-30T20:15Z succeeded - regression in ~16h."
   },
   {
    "slug": "audit-drift-telemetry",
@@ -2649,11 +2649,11 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48798846163,
+    "id": 52765910114,
     "conclusion": "success",
-    "at": "2026-12-11T14:06:43Z",
+    "at": "2026-12-30T14:06:04Z",
     "branch": "main"
    },
    "final_state": "STABLE",
@@ -2666,7 +2666,7 @@
     "avg_minutes_per_run": 1.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "verified 2026-12-14T03:45Z from run 48798846163 (schedule, attempt 1, 2026-12-11T14:06Z \u2014 cron is weekdays 14:01Z so no weekend runs): 'FRED T10Y2Y: 273 obs, latest=0.15pp', 'Merged 10 bond picks into active_picks.json (total now 79)', 'Pushed successfully on attempt 1'."
+   "verdict_note": "re-evidencing 2026-12-31 from run 52765910114 (schedule, main, success, 2026-12-30T14:04Z): 'FRED T10Y2Y: 273 obs, latest=0.22pp', 1 quality pick from 6 raw (TLT SELL bond_ust_tsmom), merged 0 new into active_picks.json (total 100), commit 0de08539, 'Pushed successfully on attempt 1'."
   },
   {
    "slug": "branch-large-file-dup-guard",
@@ -2739,11 +2739,11 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-30T01:45:00Z",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48796522114,
+    "id": 52968145511,
     "conclusion": "success",
-    "at": "2026-12-11T13:55:25Z",
+    "at": "2026-12-31T12:55:01Z",
     "branch": "main"
    },
    "final_state": "STABLE",
@@ -2756,7 +2756,7 @@
     "avg_minutes_per_run": 1.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "batch 134: run 52649994083 log-reviewed; 3 scanners ran on live data, 0 signals from ATR/volume filters, no commit; Approach B WR 0.0% over 44 closed picks needs operator attention."
+   "verdict_note": "re-evidencing 2026-12-31 from run 52968145511 (schedule, main, success): hourly scan ran, 'No changes to commit' - manifest working, no error lines."
   },
   {
    "slug": "bt-backtest-trades-sync",
@@ -3105,11 +3105,11 @@
     "runs": 378,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-10",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48784010057,
+    "id": 52964859735,
     "conclusion": "success",
-    "at": "2026-12-11T12:43:16Z",
+    "at": "2026-12-31T12:36:56Z",
     "branch": "main"
    },
    "final_state": "STABLE",
@@ -3122,7 +3122,7 @@
     "avg_minutes_per_run": 1.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Supersedes MASKED. The masked git-add failure ('pathspec claude_gainer_ml/data/' + 'Nothing to push') was fixed in PR #1857, which also added the explicit 'book stays empty' warning with threshold diagnostics. Verified on run 48489613829: models present at that commit (claude_rf 1,167,172 B / claude_scaler 1,303 B / claude_xgb 1,067,907 B) and runtime output '[MODEL] Loaded RF + XGB ensemble' + 'Coins: top 200 | Threshold: 0.65'. LOG TRAP: the step's fail-open branch echoes ::warning::No model .joblib files ... in EVERY log even when not executed, so grepping 'no_models' yields a false skip; check for '[MODEL] Loaded' instead."
+   "verdict_note": "re-evidencing 2026-12-31 from run 52964859735 (schedule, main, success): 'Scorecard synced: 4 picks, 25.0% WR', 8 active picks, 'Wrote 83 resolved picks to updates/data/antigravity_ml_pick_history.json', hub-vintage-guard restored 1 JSON publisher, pushed a6b0fab95 attempt 1. Latent defect noted: backticked comment in the sync step's double-quoted python heredoc makes bash run `scanner` ('command not found'); benign today, would splice output into source if a scanner binary existed."
   },
   {
    "slug": "claude-gainer-short-term",
@@ -3204,11 +3204,11 @@
     "runs": 59,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-10T01:55Z",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48789768530,
+    "id": 52962901025,
     "conclusion": "success",
-    "at": "2026-12-11T13:19:08Z",
+    "at": "2026-12-31T12:22:57Z",
     "branch": "main"
    },
    "final_state": "STABLE",
@@ -3221,7 +3221,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "SILENT_FAILURE was real and is fixed. Step 1 ran `python tp_sl_tracker.py || echo \"No active picks to track\"`, but the script prints '[INFO] No active picks to track' and exits 0 on an empty book (tp_sl_tracker.py:526-530), so the '||' branch could only fire on a crash - and printed that reassuring message while exiting 0. Removed in PR #1859 (merged 23c916020341). VERIFIED POST-MERGE on run 48451036604 (main, sha b0405717, success): step 1 printed '[TRACK] 0 active picks / 0 total' then '[INFO] No active picks to track' from the script itself, with no '||' fallback left in the file. cp ... 2>/dev/null || true and the Discord notification masks were left alone."
+   "verdict_note": "re-evidencing 2026-12-31 from run 52962901025 (schedule, main, success): '[BRIDGE] Wrote 319 predictions to .../gainer_predictions.json', 'Pushed successfully on attempt 1'. The 'Failed to save: Unable to reserve cache' line is a sibling job creating the cache, not a failure."
   },
   {
    "slug": "claudes-test-portfolios",
@@ -3250,11 +3250,11 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-13",
+   "reviewed_at": "2026-12-31",
    "last_completed_run": {
-    "id": 48796114931,
+    "id": 52967761438,
     "conclusion": "success",
-    "at": "2026-12-11T13:52:47Z",
+    "at": "2026-12-31T12:52:45Z",
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
@@ -3267,7 +3267,7 @@
     "avg_minutes_per_run": 2.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "badge-only T158b: GREEN_VERIFIED on run 49175004067 - 2026-12-13T22:52:27.9730535Z Active picks: 14, Systems: 134"
+   "verdict_note": "re-evidencing 2026-12-31 from run 52967761438 (schedule, main, success, gx10 self-hosted runner): 'Uploaded to findtorontoevents.ca/audit/claudes_test.html', 'Uploaded data/claudes_test_state.json (3066622B)', dashboard 1160004B, and the page mirrored to tdotevent.ca. No error lines."
   },
   {
    "slug": "clean-ledger-v2-rebuild",

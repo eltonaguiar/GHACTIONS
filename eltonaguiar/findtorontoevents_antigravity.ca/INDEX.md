@@ -19,7 +19,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 
 | verdict | quadrant | event | workflow | shard | minutes | wasted | last run | final state | verified run | claim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RED | Q? | ? | `audit-dashboard` | 7 | 5,649 | 1,540 | 48782261639 | ACTIVE_WORK | 52900237275 | - |
+| RED | Q? | ? | `audit-dashboard` | 7 | 5,649 | 1,540 | 52930264229 | ACTIVE_WORK | 52900237275 | - |
 | RED | Q3 | schedule | `backfill` | 2 | 409 | 64 | 52138808588 | ACTIVE_WORK | 52932806468 | - |
 | RED | Q3 | schedule | `model-picks-emission` | 5 | 31 | 10 | 48204853860 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `backtest-trades-import` | 3 | 40 | 0 | 49070654358 | ACTIVE_WORK | 49070654358 | - |
@@ -67,7 +67,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `update-creator-news` | 7 | 452 | 0 | 51059421270 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q? | schedule | `value_resolver_quarterly` | 4 | - | - | 45783540507 | ACTIVE_WORK | 45783540507 | - |
 | SILENT_FAILURE | Q? | schedule | `weekly-filter` | 3 | 1 | 0 | 47764312717 | ACTIVE_WORK | 50742944103 | - |
-| COST_DEFECT | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 48781823674 | ACTIVE_WORK | - | - |
+| COST_DEFECT | Q4 | schedule | `2hour_challenge` | 3 | 733 | 0 | 52748228761 | ACTIVE_WORK | - | - |
 | COST_DEFECT | Q4 | schedule | `hierarchical-bayes` | 5 | 15 | 0 | 49199310219 | ACTIVE_WORK | - | - |
 | SKIPPED | Q2 | schedule | `winner-pattern-scanner` | 5 | 777 | 0 | 48796521601 | ACTIVE_WORK | 52224386514 | - |
 | BY_DESIGN | Q? | schedule | `ai-tournament-pipeline` | 5 | - | - | 48101686557 | ACTIVE_WORK | - | - |
@@ -116,7 +116,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `alpha-engine-etf` | 4 | 125 | 0 | 52965252127 | STABLE | 48730759029 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-equity-breakout` | 6 | 11 | 0 | 52857173997 | STABLE | 48667296339 | - |
 | GREEN_VERIFIED | Q2 | schedule | `alpha-gainer-capture` | 3 | 789 | 0 | 52963504390 | STABLE | 48738857420 | - |
-| GREEN_VERIFIED | Q2 | schedule | `alpha-quant-stack` | 4 | 402 | 0 | 48738128679 | STABLE | 48741205261 | - |
+| GREEN_VERIFIED | Q2 | schedule | `alpha-quant-stack` | 4 | 402 | 0 | 52915913382 | STABLE | 48741205261 | - |
 | GREEN_VERIFIED | Q4 | schedule | `alpha-verify-predictions` | 5 | 100 | 0 | 50798954264 | STABLE | 50798954264 | - |
 | GREEN_VERIFIED | Q? | schedule | `alpha-weekly-validation` | 6 | 2 | 0 | 49230723960 | STABLE | 49230723960 | - |
 | GREEN_VERIFIED | Q4 | schedule | `asset-class-freshness-watchdog` | 7 | 19 | 0 | 50630488764 | STABLE | 50630488764 | - |
@@ -137,15 +137,15 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `benchmark-comparison` | 5 | 8 | 0 | 49082003277 | STABLE | 49082003277 | - |
 | GREEN_VERIFIED | Q? | schedule | `beta-portfolio-refresh` | 2 | 1 | 0 | 46591557410 | STABLE | 46591557410 | - |
 | GREEN_VERIFIED | Q4 | schedule | `blacklist-reconciler` | 1 | 17 | 0 | 52901070118 | STABLE | 52449607584 | - |
-| GREEN_VERIFIED | Q4 | schedule | `bond-agent` | 1 | 8 | 0 | 48798846163 | STABLE | 48798846163 | - |
-| GREEN_VERIFIED | Q4 | schedule | `breakout-arena` | 2 | 303 | 0 | 48796522114 | STABLE | 52649994083 | - |
+| GREEN_VERIFIED | Q4 | schedule | `bond-agent` | 1 | 8 | 0 | 52765910114 | STABLE | 48798846163 | - |
+| GREEN_VERIFIED | Q4 | schedule | `breakout-arena` | 2 | 303 | 0 | 52968145511 | STABLE | 52649994083 | - |
 | GREEN_VERIFIED | Q? | schedule | `bt-backtest-trades-sync` | 4 | 7 | 0 | 47608382340 | STABLE | 52056780159 | - |
 | GREEN_VERIFIED | Q4 | schedule | `buy-now-analysis` | 1 | 32 | 0 | 49188815378 | STABLE | 52917888544 | - |
 | GREEN_VERIFIED | Q? | schedule | `cftc-cot-refresh` | 6 | 1 | 0 | 47520692610 | STABLE | 51948683358 | hermes-deepseek-flash |
-| GREEN_VERIFIED | Q2 | schedule | `claude-gainer-ml-live` | 3 | 680 | 0 | 48784010057 | STABLE | 48446162076 | - |
+| GREEN_VERIFIED | Q2 | schedule | `claude-gainer-ml-live` | 3 | 680 | 0 | 52964859735 | STABLE | 48446162076 | - |
 | GREEN_VERIFIED | Q2 | schedule | `claude-gainer-short-term` | 6 | 749 | 0 | 51037367795 | STABLE | 51037367795 | - |
-| GREEN_VERIFIED | Q4 | schedule | `claude-gainer-tracker` | 4 | 155 | 0 | 48789768530 | STABLE | 48451036604 | - |
-| GREEN_VERIFIED | Q2 | schedule | `claudes-test-portfolios` | 4 | 875 | 0 | 48796114931 | ACTIVE_WORK | 49175004067 | - |
+| GREEN_VERIFIED | Q4 | schedule | `claude-gainer-tracker` | 4 | 155 | 0 | 52962901025 | STABLE | 48451036604 | - |
+| GREEN_VERIFIED | Q2 | schedule | `claudes-test-portfolios` | 4 | 875 | 0 | 52967761438 | ACTIVE_WORK | 49175004067 | - |
 | GREEN_VERIFIED | Q4 | schedule | `commodities-agent` | 0 | 30 | 0 | 48870026419 | STABLE | 48870026419 | - |
 | GREEN_VERIFIED | Q2 | schedule | `consensus-outcome-tracker` | 1 | 432 | 0 | 48794173985 | STABLE | 52282624429 | - |
 | GREEN_VERIFIED | Q2 | schedule | `contested-pick-checker` | 5 | 225 | 0 | 48793441538 | STABLE | 52276463910 | - |
