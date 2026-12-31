@@ -1,96 +1,99 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 3.1,
-  "failure_pct": 0.0,
-  "minutes": 22.0,
-  "runs": 7,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 2,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/alpha-engine-daily-picks/logs/",
-   "run_id": 47932538827
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 3.1,
+    "failure_pct": 0.0,
+    "minutes": 22.0,
+    "runs": 7,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/alpha-engine-daily-picks/jobs_47932538827.json",
-   "run_id": 47932538827
+  "crons": 2,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/alpha-engine-daily-picks/logs/",
+      "run_id": 47932538827
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/alpha-engine-daily-picks/jobs_47932538827.json",
+      "run_id": 47932538827
+    },
+    "workflow_yml": {
+      "bytes": 11733,
+      "captured_at": "2026-12-22T12:26:29Z",
+      "git_blob_sha": "e08c0af32d2c37fce21467a6e66cd94d776d63bd",
+      "sha256": "7339b031f355418a519167b9e1a6e57ba716a953b1db564345594424ecb938bb",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "7339b031f355418a519167b9e1a6e57ba716a953b1db564345594424ecb938bb",
-   "bytes": 11733,
-   "git_blob_sha": "e08c0af32d2c37fce21467a6e66cd94d776d63bd",
-   "captured_at": "2026-12-22T12:26:29Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "alpha-engine-daily-picks.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48174734009,
-  "conclusion": "success",
-  "at": "2026-12-08T22:20:29Z",
-  "branch": "main"
- },
- "path": ".github/workflows/alpha-engine-daily-picks.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-29",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 7,
- "slug": "alpha-engine-daily-picks",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "PROVISIONAL_GREEN",
- "verdict_note": "Badge-evidence review 2026-12-29 (run 52397432316, schedule on main, success): deploy verified - 'Deployed to: https://findtorontoevents.ca/findstocks/alpha/' - BUT 19/19 picks lacked proof-protocol keys pf/sharpe/n/wr/oos_pf and the gate only warns ('##[warning]Proof-protocol metadata incomplete - candidates not money-ready'): green while not money-ready. Held at PROVISIONAL_GREEN.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 4,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.69,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 7,
-  "failure_rate": 0.0,
-  "avg_minutes": 3.1,
-  "flags": [
-   "P0",
-   "P1"
+  "file": "alpha-engine-daily-picks.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-08T22:20:29Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48174734009
+  },
+  "last_reviewed_utc": "2026-12-31T10:30:00Z",
+  "last_verified_run_at": "2026-12-30T22:17:02Z",
+  "last_verified_run_id": 52851343773,
+  "metrics_measured": {
+    "avg_minutes": 2.69,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 4,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 2,
+    "writes": []
+  },
+  "path": ".github/workflows/alpha-engine-daily-picks.yml",
+  "priority": {
+    "avg_minutes": 3.1,
+    "failure_rate": 0.0,
+    "findings": [
+      {
+        "evidence": "WORKFLOWS/alpha-engine-daily-picks/workflow.yml:236",
+        "flag": "P0",
+        "why": "TLS certificate verification disabled on a secret-bearing transfer"
+      },
+      {
+        "evidence": "WORKFLOWS/alpha-engine-daily-picks/workflow.yml:223",
+        "flag": "P1",
+        "why": "warning then exit 0 hides a failed step"
+      }
+    ],
+    "flags": [
+      "P0",
+      "P1"
+    ],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
+    "runs": 7,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-31",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 7,
+  "slug": "alpha-engine-daily-picks",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "findings": [
-   {
-    "flag": "P0",
-    "why": "TLS certificate verification disabled on a secret-bearing transfer",
-    "evidence": "WORKFLOWS/alpha-engine-daily-picks/workflow.yml:236"
-   },
-   {
-    "flag": "P1",
-    "why": "warning then exit 0 hides a failed step",
-    "evidence": "WORKFLOWS/alpha-engine-daily-picks/workflow.yml:223"
-   }
-  ]
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 2,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 52397432316
+  "verdict": "PROVISIONAL_GREEN",
+  "verdict_note": "Badge-evidence review 2026-12-29 (run 52397432316, schedule on main, success): deploy verified - 'Deployed to: https://findtorontoevents.ca/findstocks/alpha/' - BUT 19/19 picks lacked proof-protocol keys pf/sharpe/n/wr/oos_pf and the gate only warns ('##[warning]Proof-protocol metadata incomplete - candidates not money-ready'): green while not money-ready. Held at PROVISIONAL_GREEN. | 2026-12-31 hermes-deepseek-flash: run 52851343773 success, 19 picks generated and deployed to findstocks/alpha, but all 19 carry 'missing proof-protocol keys' warnings and 'candidates not money-ready' - promotion withheld.",
+  "workflow_state": "active"
 }

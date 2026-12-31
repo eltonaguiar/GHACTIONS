@@ -1,84 +1,85 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 5.4,
-  "failure_pct": 0.0,
-  "minutes": 49.0,
-  "runs": 9,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/index-creator-content/logs/",
-   "run_id": 47981945455
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 5.4,
+    "failure_pct": 0.0,
+    "minutes": 49.0,
+    "runs": 9,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/index-creator-content/jobs_47981945455.json",
-   "run_id": 47981945455
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/index-creator-content/logs/",
+      "run_id": 47981945455
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/index-creator-content/jobs_47981945455.json",
+      "run_id": 47981945455
+    },
+    "workflow_yml": {
+      "bytes": 7876,
+      "captured_at": "2026-12-22T12:26:30Z",
+      "git_blob_sha": "acd0df49b3d334d8860a62acce6839770c48e0d4",
+      "sha256": "e443adbb52a7dd0f889f011a78111e2a12e9547ba7ba044e726a73dbf9e3c460",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "e443adbb52a7dd0f889f011a78111e2a12e9547ba7ba044e726a73dbf9e3c460",
-   "bytes": 7876,
-   "git_blob_sha": "acd0df49b3d334d8860a62acce6839770c48e0d4",
-   "captured_at": "2026-12-22T12:26:30Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "index-creator-content.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48709110845,
-  "conclusion": "success",
-  "at": "2026-12-11T03:58:24Z",
-  "branch": "main"
- },
- "last_reviewed_utc": "2026-12-09T12:50:00Z",
- "path": ".github/workflows/index-creator-content.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-28",
- "reviewed_by": "opencode-gemini-4-neon",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 5,
- "slug": "index-creator-content",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "PROVISIONAL_GREEN",
- "verdict_note": "Badge-evidence review 2026-12-29 (run 52445215770, schedule on main, success): all 5 batches returned HTTP 200 (accounts checked 23/15/67/72/72) but every batch reported content_added 0 and errors 0, and the summary step hit '0: arithmetic syntax error in expression' while adding the per-batch counts. A green badge over an all-zero payload plus a broken counter is not evidence of a working indexer. Downgraded GREEN_VERIFIED -> PROVISIONAL_GREEN.",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 3,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 5.4,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 9 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 9,
-  "failure_rate": 0.0,
-  "avg_minutes": 5.4,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 1,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- },
- "last_verified_run_id": 52445215770
+  "file": "index-creator-content.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "at": "2026-12-11T03:58:24Z",
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48709110845
+  },
+  "last_reviewed_utc": "2026-12-31T10:30:00Z",
+  "last_verified_run_at": "2026-12-31T03:50:29Z",
+  "last_verified_run_id": 52896773188,
+  "metrics_measured": {
+    "avg_minutes": 5.4,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "runs": 3,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 1,
+    "writes": []
+  },
+  "path": ".github/workflows/index-creator-content.yml",
+  "priority": {
+    "avg_minutes": 5.4,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 9 < 192 (p75 of source)",
+    "runs": 9,
+    "source": "usage-export"
+  },
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-31",
+  "reviewed_by": "hermes-deepseek-flash",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 5,
+  "slug": "index-creator-content",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "RED",
+  "verdict_note": "Badge-evidence review 2026-12-29 (run 52445215770, schedule on main, success): all 5 batches returned HTTP 200 (accounts checked 23/15/67/72/72) but every batch reported content_added 0 and errors 0, and the summary step hit '0: arithmetic syntax error in expression' while adding the per-batch counts. A green badge over an all-zero payload plus a broken counter is not evidence of a working indexer. Downgraded GREEN_VERIFIED -> PROVISIONAL_GREEN. | 2026-12-31 hermes-deepseek-flash: run 52896773188 (attempt 3) FAILED - all 5 batch responses lacked ok:true, payload 'Database connection failed: Access denied for user \\'ejaguiar1_favcreators\\'@\\'localhost\\''; Check Results step exit 1. Regression vs green 52674236157 (2026-12-30).",
+  "workflow_state": "active"
 }

@@ -35,9 +35,9 @@
  "verdicts": {
   "GREEN_VERIFIED": 344,
   "BY_DESIGN": 67,
-  "SILENT_FAILURE": 27,
-  "RED": 18,
-  "PROVISIONAL_GREEN": 7,
+  "SILENT_FAILURE": 28,
+  "RED": 19,
+  "PROVISIONAL_GREEN": 5,
   "COST_DEFECT": 2,
   "SKIPPED": 1
  },
@@ -673,38 +673,38 @@
    "event_type": "schedule",
    "file": "alpha-engine-daily-picks.yml",
    "last_completed_run": {
-    "id": 48174734009,
-    "conclusion": "success",
     "at": "2026-12-08T22:20:29Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48174734009
    },
    "path": ".github/workflows/alpha-engine-daily-picks.yml",
    "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 7,
-    "failure_rate": 0.0,
     "avg_minutes": 3.1,
+    "failure_rate": 0.0,
+    "findings": [
+     {
+      "evidence": "WORKFLOWS/alpha-engine-daily-picks/workflow.yml:236",
+      "flag": "P0",
+      "why": "TLS certificate verification disabled on a secret-bearing transfer"
+     },
+     {
+      "evidence": "WORKFLOWS/alpha-engine-daily-picks/workflow.yml:223",
+      "flag": "P1",
+      "why": "warning then exit 0 hides a failed step"
+     }
+    ],
     "flags": [
      "P0",
      "P1"
     ],
-    "findings": [
-     {
-      "flag": "P0",
-      "why": "TLS certificate verification disabled on a secret-bearing transfer",
-      "evidence": "WORKFLOWS/alpha-engine-daily-picks/workflow.yml:236"
-     },
-     {
-      "flag": "P1",
-      "why": "warning then exit 0 hides a failed step",
-      "evidence": "WORKFLOWS/alpha-engine-daily-picks/workflow.yml:223"
-     }
-    ]
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
+    "runs": 7,
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-29",
+   "reviewed_at": "2026-12-31",
    "shard": 7,
    "slug": "alpha-engine-daily-picks",
    "triggers": [
@@ -712,7 +712,7 @@
     "workflow_dispatch"
    ],
    "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "Badge-evidence review 2026-12-29 (run 52397432316, schedule on main, success): deploy verified - 'Deployed to: https://findtorontoevents.ca/findstocks/alpha/' - BUT 19/19 picks lacked proof-protocol keys pf/sharpe/n/wr/oos_pf and the gate only warns ('##[warning]Proof-protocol metadata incomplete - candidates not money-ready'): green while not money-ready. Held at PROVISIONAL_GREEN.",
+   "verdict_note": "Badge-evidence review 2026-12-29 (run 52397432316, schedule on main, success): deploy verified - 'Deployed to: https://findtorontoevents.ca/findstocks/alpha/' - BUT 19/19 picks lacked proof-protocol keys pf/sharpe/n/wr/oos_pf and the gate only warns ('##[warning]Proof-protocol metadata incomplete - candidates not money-ready'): green while not money-ready. Held at PROVISIONAL_GREEN. | 2026-12-31 hermes-deepseek-flash: run 52851343773 success, 19 picks generated and deployed to findstocks/alpha, but all 19 carry 'missing proof-protocol keys' warnings and 'candidates not money-ready' - promotion withheld.",
    "workflow_state": "active"
   },
   {
@@ -9360,32 +9360,32 @@
    "event_type": "schedule",
    "file": "index-creator-content.yml",
    "last_completed_run": {
-    "id": 48709110845,
-    "conclusion": "success",
     "at": "2026-12-11T03:58:24Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48709110845
    },
    "path": ".github/workflows/index-creator-content.yml",
    "priority": {
+    "avg_minutes": 5.4,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 9 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 9,
-    "failure_rate": 0.0,
-    "avg_minutes": 5.4,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2026-12-31",
    "shard": 5,
    "slug": "index-creator-content",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "Badge-evidence review 2026-12-29 (run 52445215770, schedule on main, success): all 5 batches returned HTTP 200 (accounts checked 23/15/67/72/72) but every batch reported content_added 0 and errors 0, and the summary step hit '0: arithmetic syntax error in expression' while adding the per-batch counts. A green badge over an all-zero payload plus a broken counter is not evidence of a working indexer. Downgraded GREEN_VERIFIED -> PROVISIONAL_GREEN.",
+   "verdict": "RED",
+   "verdict_note": "Badge-evidence review 2026-12-29 (run 52445215770, schedule on main, success): all 5 batches returned HTTP 200 (accounts checked 23/15/67/72/72) but every batch reported content_added 0 and errors 0, and the summary step hit '0: arithmetic syntax error in expression' while adding the per-batch counts. A green badge over an all-zero payload plus a broken counter is not evidence of a working indexer. Downgraded GREEN_VERIFIED -> PROVISIONAL_GREEN. | 2026-12-31 hermes-deepseek-flash: run 52896773188 (attempt 3) FAILED - all 5 batch responses lacked ok:true, payload 'Database connection failed: Access denied for user \\'ejaguiar1_favcreators\\'@\\'localhost\\''; Check Results step exit 1. Regression vs green 52674236157 (2026-12-30).",
    "workflow_state": "active"
   },
   {
@@ -9944,24 +9944,24 @@
    "event_type": "schedule",
    "file": "macd-rsi-m048-shadow-daily.yml",
    "last_completed_run": {
-    "id": 48186290771,
-    "conclusion": "success",
     "at": "2026-12-08T23:27:24Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48186290771
    },
    "path": ".github/workflows/macd-rsi-m048-shadow-daily.yml",
    "priority": {
+    "avg_minutes": 2.3,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 7 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 7,
-    "failure_rate": 0.0,
-    "avg_minutes": 2.3,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-30T01:10:00Z",
+   "reviewed_at": "2026-12-31",
    "shard": 1,
    "slug": "macd-rsi-m048-shadow-daily",
    "triggers": [
@@ -9969,7 +9969,7 @@
     "workflow_dispatch"
    ],
    "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "batch 133: run 52636153380 log-reviewed; demoted from GREEN_VERIFIED - green badge covers a no-op/warn-only/unhealthy signal.",
+   "verdict_note": "batch 133: run 52636153380 log-reviewed; demoted from GREEN_VERIFIED - green badge covers a no-op/warn-only/unhealthy signal. | 2026-12-31 hermes-deepseek-flash: run 52861425847 success but '[shadow] generated 0 would-be pick(s)' and the push was a no-op ('origin/main already holds these file contents'); no data-source lines, so no-signal vs silent data failure is indistinguishable.",
    "workflow_state": "active"
   },
   {
@@ -10974,24 +10974,24 @@
    "event_type": "schedule",
    "file": "ml-health-monitor.yml",
    "last_completed_run": {
-    "id": 48780926151,
-    "conclusion": "success",
     "at": "2026-12-11T12:17:51Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48780926151
    },
    "path": ".github/workflows/ml-health-monitor.yml",
    "priority": {
+    "avg_minutes": 1.2,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 32,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.2,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-30T01:10:00Z",
+   "reviewed_at": "2026-12-31",
    "shard": 4,
    "slug": "ml-health-monitor",
    "triggers": [
@@ -10999,7 +10999,7 @@
     "workflow_dispatch"
    ],
    "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "batch 133: run 52645246965 log-reviewed; demoted from GREEN_VERIFIED - green badge covers a no-op/warn-only/unhealthy signal.",
+   "verdict_note": "batch 133: run 52645246965 log-reviewed; demoted from GREEN_VERIFIED - green badge covers a no-op/warn-only/unhealthy signal. | 2026-12-31 hermes-deepseek-flash: run 52914494749 success; report says 'Summary: 2/8 systems healthy' with 6 OFFLINE (No models found / No picks file) and Crypto ML Edge 0 active; reporter stays green, no Discord channel set.",
    "workflow_state": "active"
   },
   {
@@ -11100,24 +11100,24 @@
    "event_type": "schedule",
    "file": "ml-staleness-watchdog.yml",
    "last_completed_run": {
-    "id": 48794540617,
-    "conclusion": "success",
     "at": "2026-12-11T13:42:15Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48794540617
    },
    "path": ".github/workflows/ml-staleness-watchdog.yml",
    "priority": {
+    "avg_minutes": 1.0,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 26 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 26,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.0,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-30T01:10:00Z",
+   "reviewed_at": "2026-12-31",
    "shard": 3,
    "slug": "ml-staleness-watchdog",
    "triggers": [
@@ -11126,7 +11126,7 @@
     "workflow_dispatch"
    ],
    "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "batch 133: run 52532559638 log-reviewed; demoted from GREEN_VERIFIED - green badge covers a no-op/warn-only/unhealthy signal.",
+   "verdict_note": "batch 133: run 52532559638 log-reviewed; demoted from GREEN_VERIFIED - green badge covers a no-op/warn-only/unhealthy signal. | 2026-12-31 hermes-deepseek-flash: run 52761609158 success; executed with --warn-only so it can never fail; measured 9 fresh / 1 stale (claude_gainer_ml training_meta 20.94d) / 2 missing.",
    "workflow_state": "active"
   },
   {
@@ -15973,32 +15973,32 @@
    "event_type": "schedule",
    "file": "smart-money-tracker.yml",
    "last_completed_run": {
-    "id": 48773005802,
-    "conclusion": "success",
     "at": "2026-12-11T11:27:04Z",
-    "branch": "main"
+    "branch": "main",
+    "conclusion": "success",
+    "id": 48773005802
    },
    "path": ".github/workflows/smart-money-tracker.yml",
    "priority": {
+    "avg_minutes": 3.5,
+    "failure_rate": 0.0,
+    "findings": [],
+    "flags": [],
     "quadrant": "Q4",
     "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "source": "usage-export",
     "runs": 8,
-    "failure_rate": 0.0,
-    "avg_minutes": 3.5,
-    "flags": [],
-    "findings": []
+    "source": "usage-export"
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2026-12-31",
    "shard": 4,
    "slug": "smart-money-tracker",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "PROVISIONAL_GREEN",
-   "verdict_note": "local log 1627 lines (4 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: schedule-fields / resolve=success, social-sentiment=success, finnhub-data=success, sec-13f=skipped, consensus=success Jobs: 4 success + sec-13f skipped. Fatal markers 0. | 2026-12-27 batch-106: reviewed run 51777123378 (schedule, 2026-12-25T11:21:59Z): success, but payload empty - 'Scores calculated: 12' with every top score 0/100, 'Challenger rank: 1/0/?', WR 0%. Promotion withheld; meta's earlier GREEN_VERIFIED contradicted latest/REVIEW.md's PROVISIONAL_GREEN and is resolved to the conservative side.",
+   "verdict": "SILENT_FAILURE",
+   "verdict_note": "local log 1627 lines (4 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: schedule-fields / resolve=success, social-sentiment=success, finnhub-data=success, sec-13f=skipped, consensus=success Jobs: 4 success + sec-13f skipped. Fatal markers 0. | 2026-12-27 batch-106: reviewed run 51777123378 (schedule, 2026-12-25T11:21:59Z): success, but payload empty - 'Scores calculated: 12' with every top score 0/100, 'Challenger rank: 1/0/?', WR 0%. Promotion withheld; meta's earlier GREEN_VERIFIED contradicted latest/REVIEW.md's PROVISIONAL_GREEN and is resolved to the conservative side. | 2026-12-31 hermes-deepseek-flash: run 52739666362 green but SILENT_FAILURE - 12 scores all 0/100, 0 challenger signals, 'Challenger rank: 1/0/?', win rate 0%, 0 sentiment rows, 0 targets, Reddit skipped, empty overview. Same lines as run 51777123378 five days earlier; the showdown guard only exits when rank is None.",
    "workflow_state": "active"
   },
   {
