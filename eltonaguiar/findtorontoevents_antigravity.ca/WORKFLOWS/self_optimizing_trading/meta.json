@@ -1,99 +1,99 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 3.0,
-  "failure_pct": 28.57,
-  "minutes": 176.0,
-  "runs": 58,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 50.3,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/self_optimizing_trading/logs/",
-   "run_id": 48168663548
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 3.0,
+    "failure_pct": 28.57,
+    "minutes": 176.0,
+    "runs": 58,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 50.3,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/self_optimizing_trading/jobs_48168663548.json",
-   "run_id": 48168663548
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/self_optimizing_trading/logs/",
+      "run_id": 48168663548
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/self_optimizing_trading/jobs_48168663548.json",
+      "run_id": 48168663548
+    },
+    "workflow_yml": {
+      "sha256": "f32f465d32e2c4f1421bb9ce763a08e40e8a88ca4a7a3a3ddeb5c3a779dbe1b0",
+      "bytes": 7254,
+      "git_blob_sha": "46018ef3f51dadc39530333f4e936ccdac420c27",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "f32f465d32e2c4f1421bb9ce763a08e40e8a88ca4a7a3a3ddeb5c3a779dbe1b0",
-   "bytes": 7254,
-   "git_blob_sha": "46018ef3f51dadc39530333f4e936ccdac420c27",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "self_optimizing_trading.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48782503373,
-  "conclusion": "success",
-  "at": "2026-12-11T12:30:01Z",
-  "branch": "main"
- },
- "path": ".github/workflows/self_optimizing_trading.yml",
- "priority_quadrant": "Q3",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 7,
- "slug": "self_optimizing_trading",
- "triggers": [
-  "push",
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 11,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.85,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q3",
-  "reason": "failure 28.6% >= 10.0% on runs 58 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 58,
-  "failure_rate": 28.57,
-  "avg_minutes": 3.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "trading_results.json"
+  "file": "self_optimizing_trading.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 53031863801,
+    "conclusion": "success",
+    "at": "2026-12-31T20:16:38Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/self_optimizing_trading.yml",
+  "priority_quadrant": "Q3",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 7,
+  "slug": "self_optimizing_trading",
+  "triggers": [
+    "push",
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [
-   "performance_history.json"
-  ],
-  "non_writer_readers": 5,
-  "per_path": {
-   "trading_results.json": {
+  "verdict": "PROVISIONAL_GREEN",
+  "verdict_note": "2026-12-31 badge batch 12: PROVISIONAL_GREEN on run 53031863801 - cycle committed and pushed, but fatal pathspec performance_history.json plus 0 trades / 0.0% win rate make the 'Performance Validated' claim unbacked.",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 11,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 2.85,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q3",
+    "reason": "failure 28.6% >= 10.0% on runs 58 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 58,
+    "failure_rate": 28.57,
+    "avg_minutes": 3.0,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "trading_results.json"
+    ],
+    "missing_on_main": [
+      "performance_history.json"
+    ],
     "non_writer_readers": 5,
-    "sample": [
-     "live_spike_trader.py",
-     "live_trading_bot.py",
-     "live_trading_bot_canada.py",
-     "self_optimizing_bot.py",
-     "trading_dashboard.py"
-    ]
-   }
-  },
-  "runs_per_day": 6,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+    "per_path": {
+      "trading_results.json": {
+        "non_writer_readers": 5,
+        "sample": [
+          "live_spike_trader.py",
+          "live_trading_bot.py",
+          "live_trading_bot_canada.py",
+          "self_optimizing_bot.py",
+          "trading_dashboard.py"
+        ]
+      }
+    },
+    "runs_per_day": 6,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  }
 }
