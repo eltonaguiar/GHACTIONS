@@ -1,95 +1,104 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 2.4,
-  "failure_pct": 0.0,
-  "minutes": 453.0,
-  "runs": 192,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/strategy-funnel-hourly/logs/",
-   "run_id": 48166387194
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 2.4,
+    "failure_pct": 0.0,
+    "minutes": 453.0,
+    "runs": 192,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/strategy-funnel-hourly/jobs_48166387194.json",
-   "run_id": 48166387194
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/strategy-funnel-hourly/logs/",
+      "run_id": 48166387194
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/strategy-funnel-hourly/jobs_48166387194.json",
+      "run_id": 48166387194
+    },
+    "workflow_yml": {
+      "sha256": "6199f430233ecfe703682e73741e230c0a8574416d980d36ca80e62475e5443b",
+      "bytes": 5355,
+      "git_blob_sha": "af02244b25287f8c3adbb601ae1d1536b8ef54d0",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "6199f430233ecfe703682e73741e230c0a8574416d980d36ca80e62475e5443b",
-   "bytes": 5355,
-   "git_blob_sha": "af02244b25287f8c3adbb601ae1d1536b8ef54d0",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
-  }
- },
- "file": "strategy-funnel-hourly.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48793538941,
-  "conclusion": "success",
-  "at": "2026-12-11T13:38:17Z",
-  "branch": "main"
- },
- "path": ".github/workflows/strategy-funnel-hourly.yml",
- "priority_quadrant": "Q2",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 6,
- "slug": "strategy-funnel-hourly",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "in-parent batch review",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 21,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.18,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q2",
-  "reason": "failure 0.0% < 10.0% but runs 192 >= 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 192,
-  "failure_rate": 0.0,
-  "avg_minutes": 2.4,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "wired",
-  "writes": [
-   "audit_dashboard/data/strategy_funnel_data.json"
+  "file": "strategy-funnel-hourly.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 53009078503,
+    "conclusion": "failure",
+    "at": "2026-12-31T17:32:25Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/strategy-funnel-hourly.yml",
+  "priority_quadrant": "Q2",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 6,
+  "slug": "strategy-funnel-hourly",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
   ],
-  "missing_on_main": [],
-  "non_writer_readers": 4,
-  "per_path": {
-   "audit_dashboard/data/strategy_funnel_data.json": {
-    "non_writer_readers": 4,
-    "sample": [
-     "alpha_engine/new_strategies/generate_strategy_roadmap.py",
-     "alpha_engine/rigorous_backtest_harness.py",
-     "alpha_engine/strategy_verification_engine.py",
-     "tools/deploy_audit_files.py"
-    ]
-   }
+  "verdict": "RED",
+  "verdict_note": "RED 2026-12-31 from run 53009078503 (schedule, main, failure, 2026-12-31T17:32:25Z): Rebuilding strategy_funnel_data.json from ejaguiar1_stocks... | pymysql.err.OperationalError: (1045, \"Access denied for user 'ejaguiar1_stocks'@'4.155.196.109' (using password: YES)\") The newest four hourly runs on main all failed at the DB rebuild step: MySQL 1045 for the runner IP, python exits 1, so strategy_funnel_data",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 21,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 2.18,
+    "source": "gha_job_tracker.sqlite3"
   },
-  "runs_per_day": 24,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
+  "priority": {
+    "quadrant": "Q2",
+    "reason": "failure 0.0% < 10.0% but runs 192 >= 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 192,
+    "failure_rate": 0.0,
+    "avg_minutes": 2.4,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "wired",
+    "writes": [
+      "audit_dashboard/data/strategy_funnel_data.json"
+    ],
+    "missing_on_main": [],
+    "non_writer_readers": 4,
+    "per_path": {
+      "audit_dashboard/data/strategy_funnel_data.json": {
+        "non_writer_readers": 4,
+        "sample": [
+          "alpha_engine/new_strategies/generate_strategy_roadmap.py",
+          "alpha_engine/rigorous_backtest_harness.py",
+          "alpha_engine/strategy_verification_engine.py",
+          "tools/deploy_audit_files.py"
+        ]
+      }
+    },
+    "runs_per_day": 24,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "reviewed_by": "hermes-deepseek-flash",
+  "output_chain": {
+    "measured_utc": "2026-12-31T18:14Z",
+    "writes": "audit_dashboard/data/strategy_funnel_data.json",
+    "on_main": true,
+    "non_writer_readers": 4,
+    "state": "unknown",
+    "detail": "The rebuild step reads ejaguiar1_stocks and writes strategy_funnel_data.json; it dies on MySQL 1045 (runner IP 4.155.196.109) before writing, so main keeps the last good file and the file->reader links (4 non-writer readers, from output_chain_auto git grep on origin/main) are intact while workflow->file is broken every hourly run. Not classified further because no run has produced a fresh file to compare."
+  }
 }

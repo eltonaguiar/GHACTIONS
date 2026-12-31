@@ -1,81 +1,90 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 7.2,
-  "failure_pct": 0.0,
-  "minutes": 696.0,
-  "runs": 97,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/social-prediction-tracker/logs/",
-   "run_id": 48159428565
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 7.2,
+    "failure_pct": 0.0,
+    "minutes": 696.0,
+    "runs": 97,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/social-prediction-tracker/jobs_48159428565.json",
-   "run_id": 48159428565
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/social-prediction-tracker/logs/",
+      "run_id": 48159428565
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/social-prediction-tracker/jobs_48159428565.json",
+      "run_id": 48159428565
+    },
+    "workflow_yml": {
+      "sha256": "10ccd3bcbfe0ff70469f617a9e442de9112fb0e2d1eb87635283e2daaf35ef3f",
+      "bytes": 9717,
+      "git_blob_sha": "ed17657ccad7f7aacd4a4e2ff4366956afbc10fd",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "10ccd3bcbfe0ff70469f617a9e442de9112fb0e2d1eb87635283e2daaf35ef3f",
-   "bytes": 9717,
-   "git_blob_sha": "ed17657ccad7f7aacd4a4e2ff4366956afbc10fd",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "social-prediction-tracker.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 53003762155,
+    "conclusion": "success",
+    "at": "2026-12-31T16:56:13Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/social-prediction-tracker.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 0,
+  "slug": "social-prediction-tracker",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "SILENT_FAILURE",
+  "verdict_note": "SILENT_FAILURE 2026-12-31 from run 53003762155 (schedule, main, success, 2026-12-31T16:56:13Z): [ERROR] audit_trail.mysql: MySQL write failed after 3 attempts: (1045, \"Access denied for user 'ejaguiar1_stocks'@'3.41.210.134' (using pass | [WARNING] audit_trail.recorder: MySQL record_raw_pick wrote no rows for 156315b7-4c1f-46c2-bd3d-0bcd6b0ccb6c (run 096b98ed-9b7a-448f-8a6f-ed The run is green, but every MySQL write failed after 3 attempts (1045 from runner IP 3.41.210.134), the SQLite rows were deleted in response",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 14,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 7.27,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 97,
+    "failure_rate": 0.0,
+    "avg_minutes": 7.2,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 12,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "reviewed_by": "hermes-deepseek-flash",
+  "output_chain": {
+    "measured_utc": "2026-12-31T18:14Z",
+    "writes": "audit trail (SQLite working store -> MySQL ejaguiar1_stocks); no git-tracked data path in 'git add'",
+    "on_main": false,
+    "non_writer_readers": 0,
+    "state": "dropped",
+    "detail": "Run 53003762155: 126 raw picks were recorded then every MySQL write failed after 3 attempts (1045), the SQLite rows were deleted, and the audit push reported '0 recorded, 126 skipped' with status ok. The computed bundle is dropped at the MySQL link and the green badge hides it."
   }
- },
- "file": "social-prediction-tracker.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48787267747,
-  "conclusion": "success",
-  "at": "2026-12-11T13:03:42Z",
-  "branch": "main"
- },
- "path": ".github/workflows/social-prediction-tracker.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 0,
- "slug": "social-prediction-tracker",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 14,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 7.27,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 97,
-  "failure_rate": 0.0,
-  "avg_minutes": 7.2,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 12,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }

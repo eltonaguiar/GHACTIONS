@@ -1,81 +1,90 @@
 {
- "category": "scheduled",
- "claimed_by": null,
- "cost": {
-  "avg_minutes_per_run": 1.0,
-  "failure_pct": 0.0,
-  "minutes": 98.0,
-  "runs": 96,
-  "source": "actions usage export (workflow minutes + failure rate)",
-  "wasted_minutes": 0.0,
-  "window": "2026-12 export (windows A+B)"
- },
- "crons": 1,
- "event_type": "schedule",
- "evidence": {
-  "log": {
-   "files": 1,
-   "path": "runs/spike-scanner/logs/",
-   "run_id": 48154074419
+  "category": "scheduled",
+  "claimed_by": null,
+  "cost": {
+    "avg_minutes_per_run": 1.0,
+    "failure_pct": 0.0,
+    "minutes": 98.0,
+    "runs": 96,
+    "source": "actions usage export (workflow minutes + failure rate)",
+    "wasted_minutes": 0.0,
+    "window": "2026-12 export (windows A+B)"
   },
-  "run_json": {
-   "jobs": 1,
-   "path": "runs/spike-scanner/jobs_48154074419.json",
-   "run_id": 48154074419
+  "crons": 1,
+  "event_type": "schedule",
+  "evidence": {
+    "log": {
+      "files": 1,
+      "path": "runs/spike-scanner/logs/",
+      "run_id": 48154074419
+    },
+    "run_json": {
+      "jobs": 1,
+      "path": "runs/spike-scanner/jobs_48154074419.json",
+      "run_id": 48154074419
+    },
+    "workflow_yml": {
+      "sha256": "1a1ddc0050b7ea26ac79fca48bb61aa4a8683cb94e1ece80411f135f914cf808",
+      "bytes": 4294,
+      "git_blob_sha": "a1b379913a060c10b49dd8bbe19c802a7e986b16",
+      "captured_at": "2026-12-22T12:26:31Z",
+      "source": "origin/main sparse clone (.github/workflows)"
+    }
   },
-  "workflow_yml": {
-   "sha256": "1a1ddc0050b7ea26ac79fca48bb61aa4a8683cb94e1ece80411f135f914cf808",
-   "bytes": 4294,
-   "git_blob_sha": "a1b379913a060c10b49dd8bbe19c802a7e986b16",
-   "captured_at": "2026-12-22T12:26:31Z",
-   "source": "origin/main sparse clone (.github/workflows)"
+  "file": "spike-scanner.yml",
+  "kind": "active",
+  "last_completed_run": {
+    "id": 52999621837,
+    "conclusion": "failure",
+    "at": "2026-12-31T16:28:13Z",
+    "branch": "main"
+  },
+  "path": ".github/workflows/spike-scanner.yml",
+  "priority_quadrant": "Q4",
+  "reviewed_at": "2026-12-31",
+  "runtime_verified": true,
+  "schema": "gha-workflow/v1",
+  "shard": 0,
+  "slug": "spike-scanner",
+  "triggers": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "verdict": "RED",
+  "verdict_note": "RED 2026-12-31 from run 52999621837 (schedule, main, failure, 2026-12-31T16:28:13Z): spike_scan rc=0 body={\"ok\":false,\"error\":\"DB connection failed\"} | ##[error]server answered: {\"ok\":false,\"error\":\"DB connection failed\"} - if this is Unauthorized, reconcile secrets.LIVE_MONITOR_KEY with the The scan endpoint answered HTTP 200 with a JSON error body instead of {\"ok\":true}, so the workflow's grep gate exited 1. All three newest ma",
+  "workflow_state": "active",
+  "metrics_measured": {
+    "runs": 13,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "avg_minutes": 0.92,
+    "source": "gha_job_tracker.sqlite3"
+  },
+  "priority": {
+    "quadrant": "Q4",
+    "reason": "failure 0.0% < 10.0% and runs 96 < 192 (p75 of source)",
+    "source": "usage-export",
+    "runs": 96,
+    "failure_rate": 0.0,
+    "avg_minutes": 1.0,
+    "flags": [],
+    "findings": []
+  },
+  "output_chain_auto": {
+    "derived_state": "none",
+    "writes": [],
+    "note": "no concrete data path in any 'git add'",
+    "runs_per_day": 12,
+    "measured_utc": "2026-12-10",
+    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+  },
+  "reviewed_by": "hermes-deepseek-flash",
+  "output_chain": {
+    "measured_utc": "2026-12-31T18:14Z",
+    "writes": "(none - no concrete data path in any 'git add')",
+    "on_main": false,
+    "non_writer_readers": 0,
+    "state": "none",
+    "detail": "The workflow only curls the live-monitor scan endpoint; run 52999621837 got HTTP 200 with body {\"ok\":false,\"error\":\"DB connection failed\"} and exited 1, so no scan artifact exists at all. Nothing to trace to a file or reader until the endpoint's DB answers."
   }
- },
- "file": "spike-scanner.yml",
- "kind": "active",
- "last_completed_run": {
-  "id": 48784219503,
-  "conclusion": "success",
-  "at": "2026-12-11T12:39:00Z",
-  "branch": "main"
- },
- "path": ".github/workflows/spike-scanner.yml",
- "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-09",
- "runtime_verified": true,
- "schema": "gha-workflow/v1",
- "shard": 0,
- "slug": "spike-scanner",
- "triggers": [
-  "schedule",
-  "workflow_dispatch"
- ],
- "verdict": "GREEN_VERIFIED",
- "verdict_note": "parallel review: recent runs success",
- "workflow_state": "active",
- "metrics_measured": {
-  "runs": 13,
-  "failures": 0,
-  "failure_rate": 0.0,
-  "avg_minutes": 0.92,
-  "source": "gha_job_tracker.sqlite3"
- },
- "priority": {
-  "quadrant": "Q4",
-  "reason": "failure 0.0% < 10.0% and runs 96 < 192 (p75 of source)",
-  "source": "usage-export",
-  "runs": 96,
-  "failure_rate": 0.0,
-  "avg_minutes": 1.0,
-  "flags": [],
-  "findings": []
- },
- "output_chain_auto": {
-  "derived_state": "none",
-  "writes": [],
-  "note": "no concrete data path in any 'git add'",
-  "runs_per_day": 12,
-  "measured_utc": "2026-12-10",
-  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
- }
 }
