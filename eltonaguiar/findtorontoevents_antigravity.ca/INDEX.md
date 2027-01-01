@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=297, PROVISIONAL_GREEN=15, RED=43, SILENT_FAILURE=40, SKIPPED=2
+Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=296, PROVISIONAL_GREEN=15, RED=44, SILENT_FAILURE=40, SKIPPED=2
 
 Final states: ACTIVE_WORK=157, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=271 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -61,6 +61,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | RED | Q4 | schedule | `strategy-health-monitor` | 2 | 123 | 0 | 48785496404 | ACTIVE_WORK | 53034524480 | - |
 | RED | Q4 | schedule | `strategy-health-report` | 2 | 8 | 0 | 48749015435 | ACTIVE_WORK | 52934852746 | - |
 | RED | Q4 | schedule | `strategy-hub-db-publish` | 0 | 235 | 0 | 53008286468 | ACTIVE_WORK | 52210062042 | - |
+| RED | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 53071849945 | ACTIVE_WORK | 53071849945 | hermes-deepseek-flash |
 | RED | Q4 | schedule | `worldclass-pipeline` | 4 | 130 | 0 | 48643622286 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q2 | schedule | `qa-market-validation` | 2 | 2,177 | 242 | 48789624517 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q2 | schedule | `db-freshness-guardian` | 6 | 322 | 36 | 50463982797 | ACTIVE_WORK | 52979367442 | - |
@@ -332,7 +333,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `test-portfolios` | 3 | 209 | 0 | 48791817912 | STABLE | 52209323938 | - |
 | GREEN_VERIFIED | Q4 | schedule | `top-gainers-scan` | 4 | 90 | 0 | 48794157781 | STABLE | 51837504373 | - |
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-backtest-and-deploy` | 7 | 809 | 0 | 48730434600 | STABLE | 52166685843 | - |
-| GREEN_VERIFIED | Q2 | schedule | `torontoevent-deploy-riseoftheclaw` | 5 | 2,833 | 0 | 53020291223 | ACTIVE_WORK | 48443167252 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `torontoevent-goldmine-tracker` | 5 | 25 | 0 | 48736292807 | STABLE | 52198461996 | - |
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-rapid-validation` | 7 | 200 | 0 | 49112688215 | ACTIVE_WORK | 49112688215 | - |
 | GREEN_VERIFIED | Q2 | schedule | `torontoevent-spike-scanner` | 4 | 425 | 0 | 51029773763 | STABLE | 51029773763 | - |

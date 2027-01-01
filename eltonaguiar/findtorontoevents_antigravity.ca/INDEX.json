@@ -12,10 +12,10 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 67,
-  "GREEN_VERIFIED": 297,
+  "GREEN_VERIFIED": 296,
   "SILENT_FAILURE": 40,
   "PROVISIONAL_GREEN": 15,
-  "RED": 43,
+  "RED": 44,
   "SKIPPED": 2
  },
  "final_states": {
@@ -19170,7 +19170,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": "hermes-deepseek-flash",
    "workflow_state": "active",
    "event_type": "schedule",
@@ -19185,15 +19185,15 @@
     "runs": 641,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-31",
+   "reviewed_at": "2027-01-01T02:11Z",
    "last_completed_run": {
-    "id": 53020291223,
-    "conclusion": "success",
-    "at": "2026-12-31T18:51:20Z",
+    "id": 53071849945,
+    "conclusion": "failure",
+    "at": "2027-01-01T01:51:24Z",
     "branch": "main"
    },
    "final_state": "ACTIVE_WORK",
-   "last_verified_run_id": "48443167252",
+   "last_verified_run_id": "53071849945",
    "feature_disabled_note": "masked-step fix pushed on branch fix/gha-masked-high-20261209; fresh validation run pending (GitHub API quota/auth blocked 2026-12-09) - do not mark STABLE until a post-merge run + log line + side-effect evidence are recorded",
    "cost": {
     "minutes": 2833.0,
@@ -19202,7 +19202,7 @@
     "avg_minutes_per_run": 4.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "GREEN_VERIFIED 2026-12-31 from run 53020291223 (schedule, main, success, 2026-12-31T18:51:20Z): 2026-12-31T18:55:20.4378348Z  Deployed 67 files to *** in 32.6s | 2026-12-31T18:55:32.3214893Z  Deployed 67 files to findtorontoevents.ca (50webs) | 2026-12-31T18:55:32.3394965Z primary_deployed=success"
+   "verdict_note": "RED 2027-01-01T02:11Z from run 53071849945 (schedule, main, failure, created 2027-01-01T01:51:24Z, head 18f731103f): the 50webs FTP leg died at TLS login with 'ftplib.error_temp: 421 Home directory not available - aborting'; primary_deployed=failure while mirror_deployed=success; findtorontoevents.ca main probe returned 000000 (curl 28 timeout) and deploy_stamp.json run_id was empty, so the verify step failed the run. Intermittent: run 53068681742 (01:23Z, same workflow) succeeded. Login is outside the step's retry loop, so a transient 421 is unhandled."
   },
   {
    "slug": "torontoevent-goldmine-tracker",
