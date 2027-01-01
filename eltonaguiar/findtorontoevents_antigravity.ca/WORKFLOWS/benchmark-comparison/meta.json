@@ -1,86 +1,86 @@
 {
-  "schema": "gha-workflow/v1",
-  "slug": "benchmark-comparison",
-  "file": "benchmark-comparison.yml",
-  "path": ".github/workflows/benchmark-comparison.yml",
-  "category": "scheduled",
-  "shard": 5,
-  "kind": "active",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
+ "schema": "gha-workflow/v1",
+ "slug": "benchmark-comparison",
+ "file": "benchmark-comparison.yml",
+ "path": ".github/workflows/benchmark-comparison.yml",
+ "category": "scheduled",
+ "shard": 5,
+ "kind": "active",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "crons": 1,
+ "runtime_verified": true,
+ "last_completed_run": {
+  "id": 49082003277,
+  "conclusion": "success",
+  "at": "2026-12-13T07:28:58Z",
+  "branch": "main"
+ },
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "batch 16 re-evidencing 2027-01-01T00:33Z from run 52923249995 (success, schedule, main, 2026-12-31T07:25:14Z): The comparison ran over 2026-03-19 to 2026-12-31, saved the report and correctly skipped the push because the generated JSON did not change. The report itself is a real measurement: our system PnL -97.32% vs BTC HODL -27.03%, alpha -70.29% - a strategy performance signal, not a workflow defect.",
+ "evidence": {
+  "log": {
+   "run_id": 52923249995,
+   "files": 1,
+   "path": "runs/benchmark-comparison/logs/"
+  },
+  "run_json": {
+   "run_id": 48010623089,
+   "jobs": 1,
+   "path": "runs/benchmark-comparison/jobs_48010623089.json"
+  },
+  "workflow_yml": {
+   "sha256": "6770dc6d4400a7752a22f95b3b4afd60ed8e97a1b31796a954c52d7449ab1100",
+   "bytes": 1629,
+   "git_blob_sha": "b4d8ac2ef796704d1333eeb0a05962f68826f467",
+   "captured_at": "2026-12-22T12:26:30Z",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "claimed_by": null,
+ "reviewed_at": "2027-01-01T00:33Z",
+ "cost": {
+  "window": "2026-12 export (windows A+B)",
+  "minutes": 8.0,
+  "runs": 8,
+  "failure_pct": 0.0,
+  "avg_minutes_per_run": 1.0,
+  "wasted_minutes": 0.0,
+  "source": "actions usage export (workflow minutes + failure rate)"
+ },
+ "event_type": "schedule",
+ "priority_quadrant": "Q4",
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 3,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_minutes": 0.62,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
+  "source": "usage-export",
+  "runs": 8,
+  "failure_rate": 0.0,
+  "avg_minutes": 1.0,
+  "flags": [],
+  "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "uncommitted",
+  "writes": [],
+  "missing_on_main": [
+   "alpha_engine/data/benchmark_comparison.json"
   ],
-  "crons": 1,
-  "runtime_verified": true,
-  "last_completed_run": {
-    "id": 49082003277,
-    "conclusion": "success",
-    "at": "2026-12-13T07:28:58Z",
-    "branch": "main"
-  },
-  "verdict": "GREEN_VERIFIED",
-  "verdict_note": "verified 2026-12-14T03:45Z from run 49082003277 (schedule, attempt 1): report computed and saved (PnL -97.49% vs BTC HODL -30.63%, EMA cross -19.98%; Max DD -99.05%; Alpha vs HODL -66.86%), then 'No changes to benchmark report' (identical to committed copy). Green is honest about the job; the numbers say the system is catastrophically unprofitable.",
-  "evidence": {
-    "log": {
-      "run_id": 48010623089,
-      "files": 1,
-      "path": "runs/benchmark-comparison/logs/"
-    },
-    "run_json": {
-      "run_id": 48010623089,
-      "jobs": 1,
-      "path": "runs/benchmark-comparison/jobs_48010623089.json"
-    },
-    "workflow_yml": {
-      "sha256": "6770dc6d4400a7752a22f95b3b4afd60ed8e97a1b31796a954c52d7449ab1100",
-      "bytes": 1629,
-      "git_blob_sha": "b4d8ac2ef796704d1333eeb0a05962f68826f467",
-      "captured_at": "2026-12-22T12:26:30Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
-  },
-  "claimed_by": null,
-  "reviewed_at": "2026-12-14",
-  "cost": {
-    "window": "2026-12 export (windows A+B)",
-    "minutes": 8.0,
-    "runs": 8,
-    "failure_pct": 0.0,
-    "avg_minutes_per_run": 1.0,
-    "wasted_minutes": 0.0,
-    "source": "actions usage export (workflow minutes + failure rate)"
-  },
-  "event_type": "schedule",
-  "priority_quadrant": "Q4",
-  "workflow_state": "active",
-  "metrics_measured": {
-    "runs": 3,
-    "failures": 0,
-    "failure_rate": 0.0,
-    "avg_minutes": 0.62,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 8 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 8,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.0,
-    "flags": [],
-    "findings": []
-  },
-  "output_chain_auto": {
-    "derived_state": "uncommitted",
-    "writes": [],
-    "missing_on_main": [
-      "alpha_engine/data/benchmark_comparison.json"
-    ],
-    "non_writer_readers": 0,
-    "per_path": {},
-    "runs_per_day": 1,
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
-  },
-  "last_verified_run_id": 49082003277
+  "non_writer_readers": 0,
+  "per_path": {},
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "last_verified_run_id": 49082003277
 }

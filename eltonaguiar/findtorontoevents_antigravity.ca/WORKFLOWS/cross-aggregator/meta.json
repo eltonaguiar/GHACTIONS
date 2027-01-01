@@ -1,174 +1,174 @@
 {
-  "category": "scheduled",
-  "claimed_by": null,
-  "cost": {
-    "avg_minutes_per_run": 3.5,
-    "failure_pct": 0.0,
-    "minutes": 1344.0,
-    "runs": 379,
-    "source": "actions usage export (workflow minutes + failure rate)",
-    "wasted_minutes": 0.0,
-    "window": "2026-12 export (windows A+B)"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 3.5,
+  "failure_pct": 0.0,
+  "minutes": 1344.0,
+  "runs": 379,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/cross-aggregator/logs/",
+   "run_id": 53060349579
   },
-  "crons": 1,
-  "event_type": "schedule",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "runs/cross-aggregator/logs/",
-      "run_id": 48168557919
-    },
-    "run_json": {
-      "jobs": 1,
-      "path": "runs/cross-aggregator/jobs_48168557919.json",
-      "run_id": 48168557919
-    },
-    "workflow_yml": {
-      "sha256": "c586a44653fe1f5271f4e768da848616e2ea5e7897ac7e2447f21aca196cc973",
-      "bytes": 14322,
-      "git_blob_sha": "afb9b091a8933dd4ec25b1d059b1d1c942f61f2e",
-      "captured_at": "2026-12-22T12:26:30Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/cross-aggregator/jobs_48168557919.json",
+   "run_id": 48168557919
   },
-  "file": "cross-aggregator.yml",
-  "kind": "active",
-  "last_completed_run": {
-    "at": "2026-12-14T03:46:30Z",
-    "branch": "main",
-    "conclusion": "success",
-    "id": 49207206934
-  },
-  "last_reviewed_utc": "2026-12-14T04:01:00Z",
-  "last_verified_run_id": 49207206934,
-  "linked_prs": [
-    "#1670"
+  "workflow_yml": {
+   "sha256": "c586a44653fe1f5271f4e768da848616e2ea5e7897ac7e2447f21aca196cc973",
+   "bytes": 14322,
+   "git_blob_sha": "afb9b091a8933dd4ec25b1d059b1d1c942f61f2e",
+   "captured_at": "2026-12-22T12:26:30Z",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "file": "cross-aggregator.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "at": "2026-12-14T03:46:30Z",
+  "branch": "main",
+  "conclusion": "success",
+  "id": 49207206934
+ },
+ "last_reviewed_utc": "2026-12-14T04:01:00Z",
+ "last_verified_run_id": 49207206934,
+ "linked_prs": [
+  "#1670"
+ ],
+ "metrics_measured": {
+  "avg_minutes": 2.15,
+  "failure_rate": 3.33,
+  "failures": 1,
+  "runs": 30,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
+  "missing_on_main": [
+   "data/audit_trail.db",
+   "data/dna_master_picks.db",
+   "data/elite_picks.json",
+   "data/experimental_picks.json",
+   "smart_money/data/active_picks.json"
   ],
-  "metrics_measured": {
-    "avg_minutes": 2.15,
-    "failure_rate": 3.33,
-    "failures": 1,
-    "runs": 30,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "output_chain_auto": {
-    "derived_state": "wired",
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main",
-    "missing_on_main": [
-      "data/audit_trail.db",
-      "data/dna_master_picks.db",
-      "data/elite_picks.json",
-      "data/experimental_picks.json",
-      "smart_money/data/active_picks.json"
-    ],
-    "non_writer_readers": 52,
-    "per_path": {
-      "cross_aggregation/data/beta_score_tracker.json": {
-        "non_writer_readers": 3,
-        "sample": [
-          "cross_aggregation/aggregator.py",
-          "cross_aggregation/consensus_outcome_tracker.py",
-          "scripts/run_elimination.py"
-        ]
-      },
-      "cross_aggregation/data/consensus_outcomes.json": {
-        "non_writer_readers": 7,
-        "sample": [
-          "alpha_engine/cyclic_momentum_strategy.py",
-          "alpha_engine/meta_labeler.py",
-          "audit_dashboard/database_consolidation.py",
-          "audit_trail/dashboard_generator.py",
-          "battleground/audit_impact_tracker.py",
-          "cross_aggregation/consensus_outcome_tracker.py"
-        ]
-      },
-      "cross_aggregation/data/forward_test_results.json": {
-        "non_writer_readers": 8,
-        "sample": [
-          "alpha_engine/inverse_contrarian_analysis.py",
-          "audit_trail/quality_gates.py",
-          "battle_test_real_time.py",
-          "cross_aggregation/discord_notify.py",
-          "cross_aggregation/forward_test_tracker.py",
-          "discord_status.py"
-        ]
-      },
-      "cross_aggregation/data/super_signals.json": {
-        "non_writer_readers": 13,
-        "sample": [
-          "alpha_engine/feed_health_monitor.py",
-          "alpha_engine/hybrid_strategies.py",
-          "audit_trail/backfill_missing_sources.py",
-          "audit_trail/dashboard_generator.py",
-          "audit_trail/universal_pick_resolver.py",
-          "cross_aggregation/consensus_outcome_tracker.py"
-        ]
-      },
-      "data/aggregated_picks.json": {
-        "non_writer_readers": 13,
-        "sample": [
-          "alpha_engine/hybrid_strategies.py",
-          "audit_trail/backfill.py",
-          "audit_trail/dashboard_generator.py",
-          "audit_trail/universal_pick_resolver.py",
-          "cross_aggregation/aggregator.py",
-          "cross_aggregation/consensus_outcome_tracker.py"
-        ]
-      },
-      "data/freshpicks_consensus_sent.json": {
-        "non_writer_readers": 3,
-        "sample": [
-          "audit_trail/backfill.py",
-          "audit_trail/backfill_discord.py",
-          "sync_all_picks_to_mysql.py"
-        ]
-      },
-      "data/freshpicks_gate_state.json": {
-        "non_writer_readers": 5,
-        "sample": [
-          "audit_trail/backfill.py",
-          "audit_trail/backfill_discord.py",
-          "cross_aggregation/freshpicks_gate.py",
-          "sync_all_picks_to_mysql.py",
-          "tools/gha_quality_framework.py"
-        ]
-      }
-    },
-    "runs_per_day": 48,
-    "writes": [
-      "cross_aggregation/data/beta_score_tracker.json",
-      "cross_aggregation/data/consensus_outcomes.json",
-      "cross_aggregation/data/forward_test_results.json",
-      "cross_aggregation/data/super_signals.json",
-      "data/aggregated_picks.json",
-      "data/freshpicks_consensus_sent.json",
-      "data/freshpicks_gate_state.json"
+  "non_writer_readers": 52,
+  "per_path": {
+   "cross_aggregation/data/beta_score_tracker.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "cross_aggregation/aggregator.py",
+     "cross_aggregation/consensus_outcome_tracker.py",
+     "scripts/run_elimination.py"
     ]
+   },
+   "cross_aggregation/data/consensus_outcomes.json": {
+    "non_writer_readers": 7,
+    "sample": [
+     "alpha_engine/cyclic_momentum_strategy.py",
+     "alpha_engine/meta_labeler.py",
+     "audit_dashboard/database_consolidation.py",
+     "audit_trail/dashboard_generator.py",
+     "battleground/audit_impact_tracker.py",
+     "cross_aggregation/consensus_outcome_tracker.py"
+    ]
+   },
+   "cross_aggregation/data/forward_test_results.json": {
+    "non_writer_readers": 8,
+    "sample": [
+     "alpha_engine/inverse_contrarian_analysis.py",
+     "audit_trail/quality_gates.py",
+     "battle_test_real_time.py",
+     "cross_aggregation/discord_notify.py",
+     "cross_aggregation/forward_test_tracker.py",
+     "discord_status.py"
+    ]
+   },
+   "cross_aggregation/data/super_signals.json": {
+    "non_writer_readers": 13,
+    "sample": [
+     "alpha_engine/feed_health_monitor.py",
+     "alpha_engine/hybrid_strategies.py",
+     "audit_trail/backfill_missing_sources.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "cross_aggregation/consensus_outcome_tracker.py"
+    ]
+   },
+   "data/aggregated_picks.json": {
+    "non_writer_readers": 13,
+    "sample": [
+     "alpha_engine/hybrid_strategies.py",
+     "audit_trail/backfill.py",
+     "audit_trail/dashboard_generator.py",
+     "audit_trail/universal_pick_resolver.py",
+     "cross_aggregation/aggregator.py",
+     "cross_aggregation/consensus_outcome_tracker.py"
+    ]
+   },
+   "data/freshpicks_consensus_sent.json": {
+    "non_writer_readers": 3,
+    "sample": [
+     "audit_trail/backfill.py",
+     "audit_trail/backfill_discord.py",
+     "sync_all_picks_to_mysql.py"
+    ]
+   },
+   "data/freshpicks_gate_state.json": {
+    "non_writer_readers": 5,
+    "sample": [
+     "audit_trail/backfill.py",
+     "audit_trail/backfill_discord.py",
+     "cross_aggregation/freshpicks_gate.py",
+     "sync_all_picks_to_mysql.py",
+     "tools/gha_quality_framework.py"
+    ]
+   }
   },
-  "path": ".github/workflows/cross-aggregator.yml",
-  "priority": {
-    "avg_minutes": 3.5,
-    "failure_rate": 0.0,
-    "findings": [],
-    "flags": [],
-    "quadrant": "Q2",
-    "reason": "failure 0.0% < 10.0% but runs 379 >= 192 (p75 of source)",
-    "runs": 379,
-    "source": "usage-export"
-  },
-  "priority_quadrant": "Q2",
-  "reviewed_at": "2026-12-14",
-  "reviewed_by": "hermes-deepseek-flash",
-  "runtime_verified": true,
-  "schema": "gha-workflow/v1",
-  "shard": 2,
-  "slug": "cross-aggregator",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
-  ],
-  "verdict": "GREEN_VERIFIED",
-  "verdict_note": "Run 49207206934 (schedule, attempt 1, created 2026-12-14T03:42:46Z): produced 5 consensus picks, wrote data/aggregated_picks.json + cross_aggregation/data/super_signals.json, and pushed on attempt 1. CAVEAT / defect noted: every audit push logged 'MySQL record_raw_pick wrote no rows ... removing the SQLite row' - 93 occurrences in this run, all 5 Signal Aggregator picks among them. mysql_client inserts with INSERT IGNORE, so rowcount 0 means either a dedup_hash duplicate (benign) or an ignored insert error (audit-trail loss); the log does not distinguish them and the step stays green either way.",
-  "workflow_state": "active"
+  "runs_per_day": 48,
+  "writes": [
+   "cross_aggregation/data/beta_score_tracker.json",
+   "cross_aggregation/data/consensus_outcomes.json",
+   "cross_aggregation/data/forward_test_results.json",
+   "cross_aggregation/data/super_signals.json",
+   "data/aggregated_picks.json",
+   "data/freshpicks_consensus_sent.json",
+   "data/freshpicks_gate_state.json"
+  ]
+ },
+ "path": ".github/workflows/cross-aggregator.yml",
+ "priority": {
+  "avg_minutes": 3.5,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q2",
+  "reason": "failure 0.0% < 10.0% but runs 379 >= 192 (p75 of source)",
+  "runs": 379,
+  "source": "usage-export"
+ },
+ "priority_quadrant": "Q2",
+ "reviewed_at": "2027-01-01T00:33Z",
+ "reviewed_by": "hermes-deepseek-flash",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 2,
+ "slug": "cross-aggregator",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "PROVISIONAL_GREEN",
+ "verdict_note": "batch 16 re-evidencing 2027-01-01T00:33Z from run 53060349579 (success, schedule, main, 2027-01-01T00:11:52Z): The aggregation ran and pushed its output commit on attempt 1, but every MySQL record_raw_pick wrote no rows (SQLite rows removed so picks are not falsely counted) and audit_push recorded 0 with 5 skipped - the audit-trail leg silently received nothing.",
+ "workflow_state": "active"
 }

@@ -1,17 +1,26 @@
-# World-Class Algorithm Pipeline — GREEN_VERIFIED
+# worldclass-pipeline - badge re-evidencing (batch 16, 2026-12-31)
 
-**Review:** 2026-12-11 03:15Z (`hermes-deepseek-flash`) · run `48643622286` (2026-12-10T20:45:37Z, success)
+- **Verdict:** RED
+- run: 53035646374 (schedule, main, failure, 2026-12-31T20:45:33Z)
+- workflow: .github/workflows/worldclass-pipeline.yml
+- reviewed_by: hermes-deepseek-flash
 
-Supersedes the 2026-12-10 SILENT_FAILURE review. That review's five defects were all absent from this
-run's own 3,810 log lines:
+## Evidence (verbatim runtime lines)
 
-- zero `1045` / `Access denied for user` (was twice) — DB grant effective from this runner IP
-- zero `[fred_macro] ERROR ... 400 Client Error` (was five series) — FRED key accepted
-- zero `ingest_regime: Missing market data`; both posts returned `ok: True`
-- `portfolio_optimizer` completed on 251 days × 12 tickers (`risk_parity` selected)
-- `transfer_entropy` and `regime_detector` posted successfully; no `'Adj Close'` / `VIX fetch failed`
+```text
+API post failed: Database connection failed
+##[error]Process completed with exit code 1.
+Signal Bundles: failure
+```
 
-One warning remains and is cosmetic: a caller still posts a flat `ingest_regime` payload and `utils`
-wraps it. Full evidence: `reviews/2026-12-11-recovered-green.md`.
+## Mechanism
 
-**Next run must show:** the same — no 1045 and no FRED 400 in the runtime output.
+The bundles job exited 1 after update_bundles could not reach the database, and the summary job reports "Signal Bundles: failure"; regime and alphas succeeded.
+
+## Next run must show
+
+next run must show bundles completing without "Database connection failed" and a summary with "Signal Bundles: success".
+
+## Superseded
+
+Previous latest review was replaced; its history remains under reviews/.

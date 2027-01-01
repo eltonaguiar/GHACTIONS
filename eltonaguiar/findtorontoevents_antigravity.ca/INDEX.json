@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 67,
-  "GREEN_VERIFIED": 302,
+  "GREEN_VERIFIED": 300,
   "SILENT_FAILURE": 40,
-  "PROVISIONAL_GREEN": 12,
-  "RED": 41,
+  "PROVISIONAL_GREEN": 13,
+  "RED": 42,
   "SKIPPED": 2
  },
  "final_states": {
-  "ACTIVE_WORK": 152,
-  "STABLE": 276,
+  "ACTIVE_WORK": 154,
+  "STABLE": 274,
   "ONE_OFF_ARCHIVE": 35,
   "DISABLED_FEATURE_RESIDUAL": 3
  },
@@ -2468,7 +2468,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2027-01-01T00:33Z",
    "last_completed_run": {
     "id": 49082003277,
     "conclusion": "success",
@@ -2485,7 +2485,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "verified 2026-12-14T03:45Z from run 49082003277 (schedule, attempt 1): report computed and saved (PnL -97.49% vs BTC HODL -30.63%, EMA cross -19.98%; Max DD -99.05%; Alpha vs HODL -66.86%), then 'No changes to benchmark report' (identical to committed copy). Green is honest about the job; the numbers say the system is catastrophically unprofitable."
+   "verdict_note": "batch 16 re-evidencing 2027-01-01T00:33Z from run 52923249995 (success, schedule, main, 2026-12-31T07:25:14Z): The comparison ran over 2026-03-19 to 2026-12-31, saved the report and correctly skipped the push because the generated JSON did not change. The report itself is a real measurement: our system PnL -97.32% vs BTC HODL -27.03%, alpha -70.29% - a strategy performance signal, not a workflow defect."
   },
   {
    "slug": "bestiejob-page-qa",
@@ -3468,7 +3468,7 @@
     "runs": 13,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2027-01-01T00:33Z",
    "last_completed_run": {
     "at": "2026-12-11T20:35:50Z",
     "branch": "main",
@@ -3485,7 +3485,7 @@
     "avg_minutes_per_run": 2.3,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 48870026419 (schedule, attempt 1, created 2026-12-11T20:33:20Z): the scanner loaded data, produced 5 raw picks, applied its confidence filter (0 quality picks), printed the DATA_FAIL/EMPTY-aware summary, and pushed commodities_picks.json (commit 48eff462, 1 file changed). No DATA_FAIL guard fired."
+   "verdict_note": "batch 16 re-evidencing 2027-01-01T00:33Z from run 53033939328 (success, schedule, main, 2026-12-31T20:32:24Z): The main commodity scan honestly produced 0 quality picks from 1 raw pick on healthy data, while the COT contrarian leg emitted 7 live picks, saved its signals file and pushed commit ec7098f3e on attempt 1. Binance Futures is disabled for this session by config and several yfinance futures symbols are delisted; both are reported, not hidden."
   },
   {
    "slug": "conflict-marker-check",
@@ -3863,7 +3863,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2027-01-01T00:33Z",
    "last_completed_run": {
     "id": 49200854737,
     "conclusion": "success",
@@ -3880,7 +3880,7 @@
     "avg_minutes_per_run": 1.4,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "verified 2026-12-14T03:45Z from run 49200854737 (schedule, attempt 1): 'Equity: $23,418.90', 'Closed trades: 745 (326W-419L = 44% WR)', 'Pushed successfully on attempt 1' after a clean rebase."
+   "verdict_note": "batch 16 re-evidencing 2027-01-01T00:33Z from run 53050091658 (success, schedule, main, 2026-12-31T22:41:29Z): The tracker printed the portfolio (equity $23,539.40, 769 closed trades, 1 open position), committed 4d3aee89 and pushed it on attempt 1 after a rebase."
   },
   {
    "slug": "correlation-monitor",
@@ -3938,7 +3938,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -3953,16 +3953,16 @@
     "runs": 379,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2027-01-01T00:33Z",
    "last_completed_run": {
     "at": "2026-12-14T03:46:30Z",
     "branch": "main",
     "conclusion": "success",
     "id": 49207206934
    },
-   "final_state": "STABLE",
+   "final_state": "ACTIVE_WORK",
    "last_verified_run_id": 49207206934,
-   "feature_disabled_note": "",
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 1344.0,
     "runs": 379,
@@ -3970,7 +3970,7 @@
     "avg_minutes_per_run": 3.5,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Run 49207206934 (schedule, attempt 1, created 2026-12-14T03:42:46Z): produced 5 consensus picks, wrote data/aggregated_picks.json + cross_aggregation/data/super_signals.json, and pushed on attempt 1. CAVEAT / defect noted: every audit push logged 'MySQL record_raw_pick wrote no rows ... removing the SQLite row' - 93 occurrences in this run, all 5 Signal Aggregator picks among them. mysql_client inserts with INSERT IGNORE, so rowcount 0 means either a dedup_hash duplicate (benign) or an ignored insert error (audit-trail loss); the log does not distinguish them and the step stays green either way."
+   "verdict_note": "batch 16 re-evidencing 2027-01-01T00:33Z from run 53060349579 (success, schedule, main, 2027-01-01T00:11:52Z): The aggregation ran and pushed its output commit on attempt 1, but every MySQL record_raw_pick wrote no rows (SQLite rows removed so picks are not falsely counted) and audit_push recorded 0 with 5 skipped - the audit-trail leg silently received nothing."
   },
   {
    "slug": "cross-db-audit",
@@ -15301,7 +15301,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-13T14:00:00Z",
+   "reviewed_at": "2027-01-01T00:33Z",
    "last_completed_run": {
     "id": 49117402064,
     "conclusion": "success",
@@ -15318,7 +15318,7 @@
     "avg_minutes_per_run": 3.1,
     "wasted_minutes": 94.6
    },
-   "verdict_note": "2026-12-13 fleet review: run 49117402064 (schedule, main, success, 2026-12-13T13:47:32Z) \u2014 commit/audit/deploy side effect verified in-log; see reviews/2026-12-13-run-49117402064-green.md."
+   "verdict_note": "batch 16 re-evidencing 2027-01-01T00:33Z from run 53057534797 (success, schedule, main, 2026-12-31T23:46:43Z): The scanner produced 3 new signals, audit_push recorded 3/3 to MySQL and the MySQL verification read 3 rows back as COMPLETED, then the results commit was pushed on attempt 1. Futures price fetches for some continuous symbols log yfinance \"possibly delisted\" noise but do not stop the outcome resolver."
   },
   {
    "slug": "quant-auditor-deep-nightly",
@@ -18574,7 +18574,7 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-01T00:33Z",
    "last_completed_run": {
     "id": 48709034247,
     "conclusion": "success",
@@ -18591,7 +18591,7 @@
     "avg_minutes_per_run": 2.6,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "parallel review: recent runs success"
+   "verdict_note": "batch 16 re-evidencing 2027-01-01T00:33Z from run 49458565792 (success, schedule, main, 2026-12-15T03:53:08Z): The nightly swarm resolver rebuilt the AI leaderboard (43 engines, 301/340 picks resolved), committed a9cc7a6f142 and pushed it to main on attempt 1. The 0-pick store is honestly reported (\"No picks in store.\") rather than hidden."
   },
   {
    "slug": "swarm-sync-v2",
@@ -19275,7 +19275,7 @@
     "runs": 194,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-13T14:00:00Z",
+   "reviewed_at": "2027-01-01T00:33Z",
    "last_completed_run": {
     "id": 49112688215,
     "conclusion": "success",
@@ -19292,7 +19292,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "2026-12-13 fleet review: run 49112688215 (schedule, main, success, 2026-12-13T13:00:49Z) \u2014 commit/audit/deploy side effect verified in-log; see reviews/2026-12-13-run-49112688215-green.md."
+   "verdict_note": "batch 16 re-evidencing 2027-01-01T00:33Z from run 53059007147 (success, schedule, main, 2027-01-01T00:00:26Z): All three PHP files uploaded to the host on attempt 1, run_validation.php answered HTTP 200 with ok, and the deployed status endpoint reports the engine initialized with a real last_updated timestamp and 14 promoted / 37 testing / 23 eliminated rankings. The missing dashboard HTML is only a warning because that file is not in the repository."
   },
   {
    "slug": "torontoevent-spike-scanner",
@@ -20669,7 +20669,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -20684,16 +20684,16 @@
     "runs": 11,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-11",
+   "reviewed_at": "2027-01-01T00:33Z",
    "last_completed_run": {
     "at": "2026-12-10T20:45:37Z",
     "branch": "main",
     "conclusion": "success",
     "id": 48643622286
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 48643622286,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": null,
+   "feature_disabled_note": "batch 16 re-evidencing 2027-01-01T00:33Z from run 53035646374 (failure, schedule, main, 2026-12-31T20:45:33Z): The bundles job exited 1 after update_bundles could not reach the database, and the summary job reports \"Signal Bundles: failure\"; regime and alphas succeeded.",
    "cost": {
     "minutes": 130.0,
     "runs": 11,
@@ -20701,7 +20701,7 @@
     "avg_minutes_per_run": 11.8,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "Promoted 2026-12-11 on run 48643622286 (2026-12-10T20:45:37Z, success): zero 1045/Access-denied, zero FRED 400, zero Missing-market-data, portfolio_optimizer 251d x 12 tickers complete, both ingest_regime posts ok:True. Evidence: reviews/2026-12-11-recovered-green.md."
+   "verdict_note": "batch 16 re-evidencing 2027-01-01T00:33Z from run 53035646374 (failure, schedule, main, 2026-12-31T20:45:33Z): The bundles job exited 1 after update_bundles could not reach the database, and the summary job reports \"Signal Bundles: failure\"; regime and alphas succeeded."
   },
   {
    "slug": "wsl-runner-manager",

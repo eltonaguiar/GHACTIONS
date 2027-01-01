@@ -1,26 +1,26 @@
-# copytrader-tracker — GREEN_VERIFIED
+# copytrader-tracker - badge re-evidencing (batch 16, 2026-12-31)
 
-**Verdict: GREEN_VERIFIED**
+- **Verdict:** GREEN_VERIFIED
+- run: 53050091658 (schedule, main, success, 2026-12-31T22:41:29Z)
+- workflow: .github/workflows/copytrader-tracker.yml
+- reviewed_by: hermes-deepseek-flash
 
-**Run:** 49200854737 (schedule, 2026-12-14T02:47:48Z, attempt 1)
-**Reviewer:** hermes-deepseek-flash, 2026-12-14T03:45Z
+## Evidence (verbatim runtime lines)
 
-## Cited log lines
-
+```text
+[main 4d3aee89] Copy trader portfolio: 2026-12-31 22:42 UTC [skip ci]
+Closed trades: 769 (339W-430L = 44% WR)
+Pushed successfully on attempt 1
 ```
-2026-12-14T02:49:14.6229162Z Equity: $23,418.90
-2026-12-14T02:49:14.6229691Z Closed trades: 745 (326W-419L = 44% WR)
-2026-12-14T02:49:21.3108612Z Pushed successfully on attempt 1
-```
 
-## What this establishes
+## Mechanism
 
-The tracker recomputed a portfolio from 745 closed trades ($10,000 start, $23,418.90 equity, $13,877.33 realized), listed 2 open positions and committed the updated portfolio JSON (10 insertions / 10 deletions) with the hub-vintage and source-reversion guards passing.
+The tracker printed the portfolio (equity $23,539.40, 769 closed trades, 1 open position), committed 4d3aee89 and pushed it on attempt 1 after a rebase.
 
-## Caveat
+## Next run must show
 
-Equity is entirely realized P&L plus two flat positions; the 44% win rate is carried by the 24h+ bucket (167W/211, +$11,914). Nothing here is broken, but the headline balance rests on 211 long-hold trades.
+next run must keep committing the portfolio snapshot and pushing on attempt 1.
 
-## Method
+## Superseded
 
-Run id resolved from this workflow's own `/actions/workflows/copytrader-tracker.yml/runs?branch=main&event=schedule` endpoint — never reused from a neighbouring workflow. Every cited line above was extracted verbatim from that run's own log and re-checked as an exact substring after ANSI stripping; executor echoes (`[command]`, shell `echo`, `print(` source, YAML bodies) were excluded before framing, so no line here is source code printed into the log.
+Previous latest review was replaced; its history remains under reviews/.

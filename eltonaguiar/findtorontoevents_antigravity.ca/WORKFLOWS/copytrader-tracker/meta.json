@@ -1,98 +1,98 @@
 {
-  "category": "scheduled",
-  "claimed_by": null,
-  "cost": {
-    "avg_minutes_per_run": 1.4,
-    "failure_pct": 0.0,
-    "minutes": 131.0,
-    "runs": 97,
-    "source": "actions usage export (workflow minutes + failure rate)",
-    "wasted_minutes": 0.0,
-    "window": "2026-12 export (windows A+B)"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 1.4,
+  "failure_pct": 0.0,
+  "minutes": 131.0,
+  "runs": 97,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/copytrader-tracker/logs/",
+   "run_id": 53050091658
   },
-  "crons": 1,
-  "event_type": "schedule",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "runs/copytrader-tracker/logs/",
-      "run_id": 48156644260
-    },
-    "run_json": {
-      "jobs": 1,
-      "path": "runs/copytrader-tracker/jobs_48156644260.json",
-      "run_id": 48156644260
-    },
-    "workflow_yml": {
-      "sha256": "154e1444f743926d1cca087e2bca3716cf2e94f6862055ff41a5386b353c5fde",
-      "bytes": 1823,
-      "git_blob_sha": "2f839ac0e4b1c77e3683f3d38e11a8bc7d929386",
-      "captured_at": "2026-12-22T12:26:30Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/copytrader-tracker/jobs_48156644260.json",
+   "run_id": 48156644260
   },
-  "file": "copytrader-tracker.yml",
-  "kind": "active",
-  "last_completed_run": {
-    "id": 49200854737,
-    "conclusion": "success",
-    "at": "2026-12-14T02:47:48Z",
-    "branch": "main"
-  },
-  "path": ".github/workflows/copytrader-tracker.yml",
-  "priority_quadrant": "Q4",
-  "reviewed_at": "2026-12-14",
-  "runtime_verified": true,
-  "schema": "gha-workflow/v1",
-  "shard": 6,
-  "slug": "copytrader-tracker",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
+  "workflow_yml": {
+   "sha256": "154e1444f743926d1cca087e2bca3716cf2e94f6862055ff41a5386b353c5fde",
+   "bytes": 1823,
+   "git_blob_sha": "2f839ac0e4b1c77e3683f3d38e11a8bc7d929386",
+   "captured_at": "2026-12-22T12:26:30Z",
+   "source": "origin/main sparse clone (.github/workflows)"
+  }
+ },
+ "file": "copytrader-tracker.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "id": 49200854737,
+  "conclusion": "success",
+  "at": "2026-12-14T02:47:48Z",
+  "branch": "main"
+ },
+ "path": ".github/workflows/copytrader-tracker.yml",
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2027-01-01T00:33Z",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 6,
+ "slug": "copytrader-tracker",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "batch 16 re-evidencing 2027-01-01T00:33Z from run 53050091658 (success, schedule, main, 2026-12-31T22:41:29Z): The tracker printed the portfolio (equity $23,539.40, 769 closed trades, 1 open position), committed 4d3aee89 and pushed it on attempt 1 after a rebase.",
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 14,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_minutes": 2.42,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
+  "source": "usage-export",
+  "runs": 97,
+  "failure_rate": 0.0,
+  "avg_minutes": 1.4,
+  "flags": [],
+  "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "alpha_engine/data/portfolio_copytrader.json"
   ],
-  "verdict": "GREEN_VERIFIED",
-  "verdict_note": "verified 2026-12-14T03:45Z from run 49200854737 (schedule, attempt 1): 'Equity: $23,418.90', 'Closed trades: 745 (326W-419L = 44% WR)', 'Pushed successfully on attempt 1' after a clean rebase.",
-  "workflow_state": "active",
-  "metrics_measured": {
-    "runs": 14,
-    "failures": 0,
-    "failure_rate": 0.0,
-    "avg_minutes": 2.42,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 97 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 97,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.4,
-    "flags": [],
-    "findings": []
-  },
-  "output_chain_auto": {
-    "derived_state": "wired",
-    "writes": [
-      "alpha_engine/data/portfolio_copytrader.json"
-    ],
-    "missing_on_main": [],
+  "missing_on_main": [],
+  "non_writer_readers": 8,
+  "per_path": {
+   "alpha_engine/data/portfolio_copytrader.json": {
     "non_writer_readers": 8,
-    "per_path": {
-      "alpha_engine/data/portfolio_copytrader.json": {
-        "non_writer_readers": 8,
-        "sample": [
-          "alpha_engine/equity_tracker.py",
-          "alpha_engine/portfolio_monitor.py",
-          "alpha_engine/portfolio_tracker_copytrader.py",
-          "alpha_engine/portfolio_tracker_copytrader_raw.py",
-          "alpha_engine/score_corrector.py",
-          "alpha_engine/strategy_mutations_v1.py"
-        ]
-      }
-    },
-    "runs_per_day": 12,
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+    "sample": [
+     "alpha_engine/equity_tracker.py",
+     "alpha_engine/portfolio_monitor.py",
+     "alpha_engine/portfolio_tracker_copytrader.py",
+     "alpha_engine/portfolio_tracker_copytrader_raw.py",
+     "alpha_engine/score_corrector.py",
+     "alpha_engine/strategy_mutations_v1.py"
+    ]
+   }
   },
-  "last_verified_run_id": 49200854737
+  "runs_per_day": 12,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "last_verified_run_id": 49200854737
 }

@@ -1,26 +1,26 @@
-# commodities-agent — GREEN_VERIFIED
+# commodities-agent - badge re-evidencing (batch 16, 2026-12-31)
 
-**Verdict: GREEN_VERIFIED**
+- **Verdict:** GREEN_VERIFIED
+- run: 53033939328 (schedule, main, success, 2026-12-31T20:32:24Z)
+- workflow: .github/workflows/commodities-agent.yml
+- reviewed_by: hermes-deepseek-flash
 
-**Run:** 48870026419 (schedule, attempt 1, 2026-12-11T20:33:20Z, Commodities Agent)
-**Reviewer:** hermes-deepseek-flash, 2026-12-14T04:01Z
+## Evidence (verbatim runtime lines)
 
-## Cited log lines
-
+```text
+Commodities agent: 0 quality picks from 1 raw
+live picks emitted: 7
+Pushed successfully on attempt 1
 ```
-2026-12-11T20:33:56.4943110Z Commodities agent: 0 quality picks from 5 raw
-2026-12-11T20:35:36.5469201Z live picks emitted: 7
-2026-12-11T20:35:45.7762904Z Pushed successfully on attempt 1
-```
 
-## What this establishes
+## Mechanism
 
-Commodities scan ran end-to-end and wrote/pushed its picks file; the low count reflects the 0.50 confidence floor, and the workflow's explicit non-green exit for missing/empty data did not trip.
+The main commodity scan honestly produced 0 quality picks from 1 raw pick on healthy data, while the COT contrarian leg emitted 7 live picks, saved its signals file and pushed commit ec7098f3e on attempt 1. Binance Futures is disabled for this session by config and several yfinance futures symbols are delisted; both are reported, not hidden.
 
-## Caveat
+## Next run must show
 
-Only 5 raw picks this run; zero quality picks means no commodity signal met the confidence floor.
+next run must still emit COT picks and push, or explicitly report a real-empty market.
 
-## Method
+## Superseded
 
-Run id resolved from this workflow's own `/actions/workflows/commodities-agent.yml/runs?branch=main&per_page=5` endpoint (never borrowed from a neighbouring workflow); the newest scheduled run is reviewed. Every cited line above was re-checked programmatically as an exact substring of that run's own log after ANSI stripping. Executor echoes (`[command]`, shell `echo`, `print(` source, YAML bodies) were excluded before framing.
+Previous latest review was replaced; its history remains under reviews/.

@@ -1,14 +1,27 @@
-# quan-engine-live — GREEN_VERIFIED (run 49117402064)
+# quan-engine-live - badge re-evidencing (batch 16, 2026-12-31)
 
-- **Seat:** hermes-deepseek-flash-psc (cron fleet review) · **Date:** 2026-12-13 09:00 EST
-- **Evidence run:** `49117402064` — `schedule`, `main`, **success**, created 2026-12-13T13:47:32Z, job `quan-engine`
-- **Side effect (outside the runner):** step 7 `Push picks to audit trail` success, runtime log:
+- **Verdict:** GREEN_VERIFIED
+- run: 53057534797 (schedule, main, success, 2026-12-31T23:46:43Z)
+- workflow: .github/workflows/quan-engine-live.yml
+- reviewed_by: hermes-deepseek-flash
 
+## Evidence (verbatim runtime lines)
+
+```text
+2026-12-31 23:47:56,108 [QuanEngine.Scanner] INFO: Scan complete: 3 new signals
+2026-12-31 23:48:43,209 [INFO] quan_engine.audit_push: Result: {'status': 'ok', 'recorded': 3, 'skipped': 0
+MySQL verification: {'status': 'ok'
+Pushed successfully on attempt 1
 ```
-2026-12-13 13:49:34 [INFO] quan_engine.audit_push: Pushing 7 signals to audit trail...
-2026-12-13 13:49:35 [INFO] quan_engine.audit_push: Audit push complete: 7 recorded, 0 skipped (run_id=42199fde-07c3-4bba-a6ca-ad94f87bfdcc)
-```
 
-- Step 9 `Commit results` success, step 10 `Verify audit trail persisted to MySQL` success.
-- Consecutive green: `49111619276` (12:49Z), `49114490127` (13:18Z), `49117402064` (13:47Z). The 2026-12-12 RED was a push-contention failure; the audit-trail write is now verified persisted.
-- **Next run must show:** `Audit push complete: N recorded` with `--verify-last-run --require-mysql` exiting 0.
+## Mechanism
+
+The scanner produced 3 new signals, audit_push recorded 3/3 to MySQL and the MySQL verification read 3 rows back as COMPLETED, then the results commit was pushed on attempt 1. Futures price fetches for some continuous symbols log yfinance "possibly delisted" noise but do not stop the outcome resolver.
+
+## Next run must show
+
+next run must keep recording N/N picks with MySQL verification rows == expected.
+
+## Superseded
+
+Previous latest review was replaced; its history remains under reviews/.
