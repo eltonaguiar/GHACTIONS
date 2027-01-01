@@ -12,15 +12,15 @@
  "verdicts": {
   "COST_DEFECT": 2,
   "BY_DESIGN": 67,
-  "GREEN_VERIFIED": 295,
+  "GREEN_VERIFIED": 293,
   "SILENT_FAILURE": 40,
-  "PROVISIONAL_GREEN": 15,
-  "RED": 45,
+  "PROVISIONAL_GREEN": 16,
+  "RED": 46,
   "SKIPPED": 2
  },
  "final_states": {
-  "ACTIVE_WORK": 157,
-  "STABLE": 271,
+  "ACTIVE_WORK": 159,
+  "STABLE": 269,
   "ONE_OFF_ARCHIVE": 35,
   "DISABLED_FEATURE_RESIDUAL": 3
  },
@@ -12734,7 +12734,7 @@
     "workflow_dispatch"
    ],
    "crons": 1,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "PROVISIONAL_GREEN",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -12749,16 +12749,16 @@
     "flags": [],
     "findings": []
    },
-   "reviewed_at": "2026-12-31",
+   "reviewed_at": "2027-01-01T04:30Z",
    "last_completed_run": {
     "id": 52988175894,
     "conclusion": "success",
     "at": "2026-12-31T15:11:31Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
+   "final_state": "ACTIVE_WORK",
    "last_verified_run_id": 52988175894,
-   "feature_disabled_note": "",
+   "feature_disabled_note": "provisional green (no REVIEW.md); needs a review file before STABLE",
    "cost": {
     "minutes": 2.0,
     "runs": 2,
@@ -12766,7 +12766,7 @@
     "avg_minutes_per_run": 1.0,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "GREEN_VERIFIED run 52988175894: health check completed 8 OK / 9 warnings / 0 failures"
+   "verdict_note": "batch 20 re-evidencing 2026-12-31 from run 52988175894 (newest run, success): health check printed 8 OK / 9 warnings (HTTP 404 on 9 live-stream channels) / 0 failures. Report-only workflow - no commit, artifact or API write - so it has no side effect to promote beyond the printed report."
   },
   {
    "slug": "no-stale-db-passwords",
@@ -20624,7 +20624,7 @@
     "workflow_dispatch"
    ],
    "crons": 2,
-   "verdict": "GREEN_VERIFIED",
+   "verdict": "RED",
    "claimed_by": null,
    "workflow_state": "active",
    "event_type": "schedule",
@@ -20639,16 +20639,16 @@
     "runs": 8,
     "source": "usage-export"
    },
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2027-01-01T04:30Z",
    "last_completed_run": {
     "id": 48773817337,
     "conclusion": "success",
     "at": "2026-12-11T11:35:28Z",
     "branch": "main"
    },
-   "final_state": "STABLE",
-   "last_verified_run_id": 52126304686,
-   "feature_disabled_note": "",
+   "final_state": "ACTIVE_WORK",
+   "last_verified_run_id": 52956678158,
+   "feature_disabled_note": "batch 20 re-evidencing 2026-12-31 from run 52956678158 (newest run, failure): 8 required steps failed with HTTP 503 {\"ok\":false,\"error\":\"Database connection failed\",\"error_code\":1045} from the world_class_intelligence.php endpoint (MySQL access-denied, same class as #1917). The previous GREEN_VERIFIED (reviewed 2026-12-27, run 52126304686) was stale evidence.",
    "cost": {
     "minutes": 39.0,
     "runs": 8,
@@ -20656,7 +20656,7 @@
     "avg_minutes_per_run": 4.9,
     "wasted_minutes": 0.0
    },
-   "verdict_note": "run 52126304686: \"Required steps: 8/8 succeeded\", \"Optional enrichment: 9 ok, 0 failed (of 9 recorded)\"; Kelly fractions and alpha-decay computed server-side. Caveats (disclosed): walk-forward step \"##[warning]SM_ADMIN_KEY is not set\" + \"Insufficient trade history (20 trades, need 30+)\"; on-chain ETH \"##[warning]skipping ETH: no contract address configured (placeholder '0x...')\" written=0 skipped=1; congress_tracker got 403 from both house/senate S3 feeds -> 0 transactions."
+   "verdict_note": "batch 20 re-evidencing 2026-12-31 from run 52956678158 (newest run, failure): 8 required steps failed with HTTP 503 {\"ok\":false,\"error\":\"Database connection failed\",\"error_code\":1045} from the world_class_intelligence.php endpoint (MySQL access-denied, same class as #1917). The previous GREEN_VERIFIED (reviewed 2026-12-27, run 52126304686) was stale evidence."
   },
   {
    "slug": "worldclass-pipeline",
