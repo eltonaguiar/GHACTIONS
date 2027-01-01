@@ -1,21 +1,25 @@
-# Badge batch 8 - incidents-enhancements-nightly - 2026-12-31
+# incidents-enhancements-nightly - badge re-evidencing (batch 15, 2026-12-31)
 
 - **Verdict:** RED
-- **Run:** 52904647118 (newest completed on main; conclusion failure, schedule, created 2026-12-31T04:54:36Z)
-- **Reviewed:** 2026-12-31 by hermes-deepseek-flash
-- **Method:** run id resolved from this workflow's OWN runs endpoint (`gh api repos/eltonaguiar/findtorontoevents_antigravity.ca/actions/workflows/incidents-enhancements-nightly.yml/runs?branch=main`); log read with `gh run view 52904647118 --repo eltonaguiar/findtorontoevents_antigravity.ca --log`; every quoted line asserted verbatim as a substring of that log before writing.
+- run: 52904647118 (schedule, main, failure, 2026-12-31T04:54:36Z)
+- workflow: .github/workflows/incidents-enhancements-nightly.yml
+- reviewed_by: hermes-deepseek-flash
 
-## Cited runtime evidence (verbatim)
+## Evidence (verbatim runtime lines)
 
-```log
+```text
+2026-12-31T05:54:35.5797342Z Traceback (most recent call last):
 2026-12-31T05:54:35.5824676Z pymysql.err.OperationalError: (1045, "Access denied for user '***_stocks'@'9.234.222.109' (using password: YES)")
-2026-12-31T05:54:35.5924196Z ##[error]Process completed with exit code 1.
 ```
 
 ## Mechanism
 
-render_incidents_page.py fetch_all() died at pymysql.connect with error 1045 Access denied for user '***_stocks'@'9.234.222.109' (using password: YES), then the job exited 1. This is the rotating-runner-IP 1045 class tracked as #1917, not a leaked credential. The prior review (2026-12-28) was green on run 52227551982; this is the newest completed run on main and it fails, so the green badge was stale.
+render_incidents_page.fetch_all dies on a pymysql 1045 for the runner IP 9.234.222.109 (same rotating-IP family as #1917); the two prior scheduled runs (12-30, 12-29) succeeded, so it is intermittent by runner IP rather than a code regression.
 
 ## Next run must show
 
-The render step must connect to MySQL without a 1045 and exit 0; a 1045 from yet another runner IP confirms the rotating-IP class rather than a bad password.
+next run must show the nightly run rendering the incidents/enhancements page with no 1045 - or a code change that pins/whitelists the runner IPs.
+
+## Superseded
+
+Previous latest review was replaced; its history remains under reviews/.

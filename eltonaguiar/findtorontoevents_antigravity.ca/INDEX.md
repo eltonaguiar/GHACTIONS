@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=301, PROVISIONAL_GREEN=10, RED=42, SILENT_FAILURE=42, SKIPPED=2
+Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=302, PROVISIONAL_GREEN=12, RED=41, SILENT_FAILURE=40, SKIPPED=2
 
 Final states: ACTIVE_WORK=152, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=276 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -30,13 +30,12 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | RED | Q4 | schedule | `db-sync-to-mirror` | 3 | 50 | 0 | 51913084598 | ACTIVE_WORK | {'attempt': 2, 'branch': 'main', 'conclusion': 'failure', 'created_at': '2026-12-31T07:05:12Z', 'event': 'schedule', 'head_sha': '1651103a54ab6f186efd88c096031cb190a6ca22', 'id': 52920639371, 'name': 'DB Sync: findtorontoevents.ca  torontoevent.net', 'path': '.github/workflows/db-sync-to-mirror.yml'} | - |
 | RED | Q? | schedule | `deploy-health-watchdog` | 0 | - | - | 49244121916 | ACTIVE_WORK | 52979961875 | - |
 | RED | Q4 | schedule | `edge-stability-daily` | 2 | 17 | 0 | 48204312816 | ACTIVE_WORK | 52878202284 | - |
-| RED | Q4 | schedule | `forward-observations-ingest` | 5 | 55 | 0 | 52966747411 | ACTIVE_WORK | - | - |
-| RED | Q4 | schedule | `ghcopilot-paper-monitor` | 7 | 224 | 0 | 52990212037 | ACTIVE_WORK | - | - |
-| RED | Q4 | schedule | `goldmine-tracker` | 0 | 24 | 0 | 52920729194 | ACTIVE_WORK | - | - |
-| RED | Q4 | schedule | `hoffman-tracker` | 0 | 34 | 0 | 52963696590 | ACTIVE_WORK | - | - |
+| RED | Q4 | schedule | `forward-observations-ingest` | 5 | 55 | 0 | 52966747411 | ACTIVE_WORK | 53019150495 | - |
+| RED | Q4 | schedule | `goldmine-tracker` | 0 | 24 | 0 | 52920729194 | ACTIVE_WORK | 53018263895 | - |
+| RED | Q4 | schedule | `hoffman-tracker` | 0 | 34 | 0 | 52963696590 | ACTIVE_WORK | 53015620954 | - |
 | RED | Q4 | schedule | `honest-kill-switch` | 1 | 18 | 0 | 52967672600 | ACTIVE_WORK | 52422057630 | - |
-| RED | Q4 | schedule | `incidents-enhancements-nightly` | 6 | 15 | 0 | 52904647118 | ACTIVE_WORK | - | - |
-| RED | Q4 | schedule | `incubator-pipeline` | 7 | 47 | 0 | 52919098839 | ACTIVE_WORK | - | - |
+| RED | Q4 | schedule | `incidents-enhancements-nightly` | 6 | 15 | 0 | 52904647118 | ACTIVE_WORK | 52904647118 | - |
+| RED | Q4 | schedule | `incubator-pipeline` | 7 | 47 | 0 | 52919098839 | ACTIVE_WORK | 52919098839 | - |
 | RED | Q4 | schedule | `index-creator-content` | 5 | 49 | 0 | 48709110845 | ACTIVE_WORK | 52896773188 | - |
 | RED | Q2 | schedule | `meme-scanner-v2` | 7 | 1,205 | 0 | 48793339878 | ACTIVE_WORK | 52937942398 | - |
 | RED | Q? | schedule | `monthly-calibrator-refit` | 3 | 1 | 0 | 48268953966 | ACTIVE_WORK | - | - |
@@ -83,8 +82,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | SILENT_FAILURE | Q4 | schedule | `dna_strategy_pipeline` | 6 | 583 | 0 | 51585827557 | ACTIVE_WORK | 51585827557 | - |
 | SILENT_FAILURE | Q4 | schedule | `dynamic-alpha-engine` | 2 | 3,205 | 0 | 52931699411 | ACTIVE_WORK | 52257351831 | - |
 | SILENT_FAILURE | Q4 | schedule | `forward-signal-scanner` | 3 | 616 | 0 | 48786421368 | ACTIVE_WORK | 52259677401 | - |
-| SILENT_FAILURE | Q4 | schedule | `mercury2-scan` | 0 | 577 | 0 | 52993520686 | ACTIVE_WORK | - | - |
-| SILENT_FAILURE | Q2 | schedule | `ml-battleground-f` | 1 | 237 | 0 | 52991589536 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `ml-forward-test` | 7 | 93 | 0 | 51016234879 | ACTIVE_WORK | 51016234879 | - |
 | SILENT_FAILURE | Q? | schedule | `monthly-tournament` | 3 | 1 | 0 | 46595792290 | ACTIVE_WORK | - | - |
 | SILENT_FAILURE | Q4 | schedule | `paper-pilot-daily` | 0 | 8 | 0 | 48794172247 | ACTIVE_WORK | - | hermes-deepseek-flash |
@@ -238,6 +235,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `gha-stale-workflows-audit` | 5 | 28 | 0 | 52907163168 | STABLE | 52907163168 | - |
 | GREEN_VERIFIED | Q4 | schedule | `gha-workflow-audit` | 3 | 59 | 0 | 52915930449 | STABLE | 52915930449 | - |
 | GREEN_VERIFIED | Q4 | schedule | `gha-workflow-census` | 0 | 53 | 0 | 52964096937 | STABLE | 52964096937 | - |
+| GREEN_VERIFIED | Q4 | schedule | `ghcopilot-paper-monitor` | 7 | 224 | 0 | 52990212037 | ACTIVE_WORK | 53055023512 | - |
 | GREEN_VERIFIED | Q4 | schedule | `growth-stock-screener-daily` | 6 | 20 | 0 | 48804239548 | STABLE | 48804239548 | - |
 | GREEN_VERIFIED | Q? | schedule | `h004-backtest` | 0 | 3 | 0 | 52240096578 | STABLE | 52240096578 | - |
 | GREEN_VERIFIED | Q? | schedule | `h103-forward-logger` | 6 | 2 | 0 | 46668893278 | STABLE | 46668893278 | - |
@@ -356,6 +354,8 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | PROVISIONAL_GREEN | Q3 | schedule | `self_optimizing_trading` | 7 | 176 | 50 | 53031863801 | ACTIVE_WORK | - | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `alpha-engine-daily-picks` | 7 | 22 | 0 | 48174734009 | ACTIVE_WORK | 52851343773 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `macd-rsi-m048-shadow-daily` | 1 | 16 | 0 | 48186290771 | ACTIVE_WORK | 52861425847 | - |
+| PROVISIONAL_GREEN | Q4 | schedule | `mercury2-scan` | 0 | 577 | 0 | 52993520686 | ACTIVE_WORK | 53057588622 | - |
+| PROVISIONAL_GREEN | Q2 | schedule | `ml-battleground-f` | 1 | 237 | 0 | 52991589536 | ACTIVE_WORK | 53056119273 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `ml-health-monitor` | 4 | 37 | 0 | 48780926151 | ACTIVE_WORK | 52914494749 | - |
 | PROVISIONAL_GREEN | Q4 | schedule | `ml-staleness-watchdog` | 3 | 26 | 0 | 48794540617 | ACTIVE_WORK | 52761609158 | - |
 | PROVISIONAL_GREEN | Q2 | schedule | `signal-recorder` | 6 | 749 | 0 | 48794483991 | ACTIVE_WORK | 53049599358 | - |

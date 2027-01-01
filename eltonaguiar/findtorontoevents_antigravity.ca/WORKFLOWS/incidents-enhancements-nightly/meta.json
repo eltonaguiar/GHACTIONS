@@ -20,7 +20,7 @@
   "branch": "main"
  },
  "verdict": "RED",
- "verdict_note": "2026-12-31 badge batch 8: RED on run 52904647118 (schedule, 2026-12-31T04:54:36Z) - pymysql.err.OperationalError: (1045, \"Access denied for user '***_stocks'@'9.234.222.109' (using password: YES)\")",
+ "verdict_note": "batch 15 re-evidencing 2026-12-31 from run 52904647118 (failure, schedule, main, 2026-12-31T04:54:36Z): render_incidents_page.fetch_all dies on a pymysql 1045 for the runner IP 9.234.222.109 (same rotating-IP family as #1917); the two prior scheduled runs (12-30, 12-29) succeeded, so it is intermittent by runner IP rather than a code regression.",
  "evidence": {
   "log": {
    "run_id": 47990156376,
@@ -41,7 +41,7 @@
   }
  },
  "claimed_by": null,
- "reviewed_at": "2026-12-31",
+ "reviewed_at": "2026-12-31T23:59Z",
  "cost": {
   "window": "2026-12 export (windows A+B)",
   "minutes": 15.0,
@@ -79,7 +79,7 @@
   "measured_utc": "2026-12-10",
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
- "last_verified_run_id": null,
+ "last_verified_run_id": "52904647118",
  "reviewed_by": "hermes-deepseek-flash",
  "last_reviewed_utc": "2026-12-31T20:05:00Z"
 }

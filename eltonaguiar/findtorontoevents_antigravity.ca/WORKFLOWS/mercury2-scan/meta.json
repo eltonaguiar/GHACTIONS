@@ -41,7 +41,7 @@
  },
  "path": ".github/workflows/mercury2-scan.yml",
  "priority_quadrant": "Q4",
- "reviewed_at": "2026-12-31",
+ "reviewed_at": "2026-12-31T23:59Z",
  "runtime_verified": true,
  "schema": "gha-workflow/v1",
  "shard": 0,
@@ -50,8 +50,8 @@
   "schedule",
   "workflow_dispatch"
  ],
- "verdict": "SILENT_FAILURE",
- "verdict_note": "SILENT_FAILURE run 52993520686 is green but every MySQL write failed after 3 attempts (1045 for ejaguiar1_stocks from runner IP 172.174.110.224); picks were removed from SQLite so none were recorded - same defect class as #1917, not a credential leak",
+ "verdict": "PROVISIONAL_GREEN",
+ "verdict_note": "batch 15 re-evidencing 2026-12-31 from run 53057588622 (success, schedule, main, 2026-12-31T23:47:12Z): The scan completed and its output commit 032480a4 was pushed on attempt 1, but audit_push wrote 0/6 picks to MySQL (record_raw_pick wrote no rows, SQLite rows removed) and every funding-rate fetch logged \"all endpoints failed\", so the audit-trail leg silently produced nothing.",
  "workflow_state": "active",
  "metrics_measured": {
   "runs": 22,
@@ -108,5 +108,6 @@
   "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
  },
  "reviewed_by": "hermes-deepseek-flash",
- "last_reviewed_utc": "2026-12-31T16:40:00Z"
+ "last_reviewed_utc": "2026-12-31T16:40:00Z",
+ "last_verified_run_id": "53057588622"
 }

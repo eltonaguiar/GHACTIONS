@@ -1,22 +1,25 @@
-# Badge batch 8 - incubator-pipeline - 2026-12-31
+# incubator-pipeline - badge re-evidencing (batch 15, 2026-12-31)
 
 - **Verdict:** RED
-- **Run:** 52919098839 (newest completed on main; conclusion failure, schedule, created 2026-12-31T06:53:01Z)
-- **Reviewed:** 2026-12-31 by hermes-deepseek-flash
-- **Method:** run id resolved from this workflow's OWN runs endpoint (`gh api repos/eltonaguiar/findtorontoevents_antigravity.ca/actions/workflows/incubator-pipeline.yml/runs?branch=main`); log read with `gh run view 52919098839 --repo eltonaguiar/findtorontoevents_antigravity.ca --log`; every quoted line asserted verbatim as a substring of that log before writing.
+- run: 52919098839 (schedule, main, failure, 2026-12-31T06:53:01Z)
+- workflow: .github/workflows/incubator-pipeline.yml
+- reviewed_by: hermes-deepseek-flash
 
-## Cited runtime evidence (verbatim)
+## Evidence (verbatim runtime lines)
 
-```log
-2026-12-31T07:54:51.6354531Z [seed_extractor] MySQL connection failed: (1045, "Access denied for user '***_stocks'@'168.62.197.21' (using password: YES)")
-2026-12-31T07:54:51.6378239Z ##[error]No seed strategies found from audit DB. The pipeline cannot proceed without seeds. See issue #2302.
-2026-12-31T07:54:51.6841280Z ##[error]Process completed with exit code 1.
+```text
+2026-12-31T07:54:51.6354536Z [seed_extractor] MySQL connection failed: (1045, "Access denied for user '***_stocks'@'168.62.197.21' (using password: YES)")
+2026-12-31T07:54:51.6356060Z   Found 0 seed strategies
 ```
 
 ## Mechanism
 
-The seed extractor's MySQL connect failed with 1045 Access denied for user '***_stocks'@'168.62.197.21' (using password: YES), it fell through to 'MySQL not available, skipping', found 0 seed strategies, and the pipeline aborted with exit 1 (its own message points at issue #2302). Same rotating-runner-IP 1045 class as #1917; the workflow turns the DB failure into a hard abort.
+The seed extractor's MySQL connect is refused with 1045 for runner IP 168.62.197.21, so it finds 0 seed strategies and the pipeline aborts (its own error cites issue #2302).
 
 ## Next run must show
 
-The seed step must read seeds (no 1045) and the pipeline must exit 0; while the DB is unreachable the run stays RED.
+next run must show Found N seed strategies with N>0, i.e. an accepted MySQL connect from the runner.
+
+## Superseded
+
+Previous latest review was replaced; its history remains under reviews/.

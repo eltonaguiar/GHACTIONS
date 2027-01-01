@@ -1,16 +1,27 @@
-# Run evidence re-check - forward-observations-ingest - run 52966747411
+# forward-observations-ingest - badge re-evidencing (batch 15, 2026-12-31)
 
-- Verdict: **RED**
-- Run: `52966747411` (schedule, main, 2026-12-31T12:43:15Z) resolved from this workflow's own `/actions/workflows/forward-observations-ingest.yml/runs` endpoint
-- Mechanism: re-read the run's own log and quote verbatim timestamped runtime lines; source lines echoed into the log were rejected.
+- **Verdict:** RED
+- run: 53019150495 (schedule, main, failure, 2026-12-31T18:43:06Z)
+- workflow: .github/workflows/forward-observations-ingest.yml
+- reviewed_by: hermes-deepseek-flash
 
+## Evidence (verbatim runtime lines)
+
+```text
+2026-12-31T19:24:13.8474565Z mkdir: Access failed: 550 Can't create directory: File exists (.fwd-db-private)
+2026-12-31T19:24:14.5110190Z credential exposure .fwd-db-private/credentials.php: HTTP 403
+2026-12-31T19:24:15.0631555Z read endpoint ping: HTTP 500
+2026-12-31T19:24:15.0658411Z {"error":"connect failed: Access denied for user '***'@'localhost' (using password: YES)"}::error::read endpoint unreachable (HTTP 500)
 ```
-2026-12-31T13:26:08.2863034Z read endpoint ping: HTTP 500
-2026-12-31T13:26:08.2894856Z {"error":"connect failed: Access denied for user '***'@'localhost' (using password: YES)"}::error::read endpoint unreachable (HTTP 500)
-2026-12-31T13:26:08.2908367Z ##[error]Process completed with exit code 1.
-```
 
-- Note: The ingest run failed: the credential directory correctly returned 403 on both probes, but the read endpoint answered HTTP 500 because the DB credentials on the host were rejected (`Access denied for user '***'@'localhost'`). The mkdir 550 for `.fwd-db-private` means the private dir already exists, so the stale credentials.php was not overwritten. Both of the newest main runs (52966747411, 52918415608) failed the same way.
-- Next run must show: a run that either connects (ping 200, rows ingested) or fails with the credential error removed and the endpoint reachable.
+## Mechanism
 
-- reviewer: hermes-deepseek-flash / backlog tick 2026-12-31T09:53 EST
+The private credential dir already exists (FTP mkdir 550), the exposure checks are correctly 403, but the deployed read endpoint answers HTTP 500 because its DB connect is denied (1045 for '***'@'localhost'), and the step exits 1 on the unreachable endpoint.
+
+## Next run must show
+
+next run must show read endpoint ping HTTP 200 and no "connect failed: Access denied" behind it - i.e. the endpoint's DB credentials accepted from the host.
+
+## Superseded
+
+Previous latest review was replaced; its history remains under reviews/.

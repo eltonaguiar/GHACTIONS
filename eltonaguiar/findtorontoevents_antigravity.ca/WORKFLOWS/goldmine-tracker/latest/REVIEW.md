@@ -1,15 +1,26 @@
-# Run evidence re-check - goldmine-tracker - run 52920729194
+# goldmine-tracker - badge re-evidencing (batch 15, 2026-12-31)
 
-- Verdict: **RED**
-- Run: `52920729194` (schedule, main, 2026-12-31T07:05:51Z) resolved from this workflow's own `/actions/workflows/goldmine-tracker.yml/runs` endpoint
-- Mechanism: re-read the run's own log and quote verbatim timestamped runtime lines; source lines echoed into the log were rejected.
+- **Verdict:** RED
+- run: 53018263895 (schedule, main, failure, 2026-12-31T18:36:43Z)
+- workflow: .github/workflows/goldmine-tracker.yml
+- reviewed_by: hermes-deepseek-flash
 
+## Evidence (verbatim runtime lines)
+
+```text
+2026-12-31T19:23:27.3132459Z Archive response: {"ok":false,"error":"timeout or blocked"}
+2026-12-31T19:23:27.6955624Z Maintenance response: {"ok":false,"error":"DB connection failed: Access denied for user 'ejaguiar1_stocks'@'198.23.52.86' (using password: YES)"}
+2026-12-31T19:23:27.9678884Z GOLDMINE TRACKER FAILED
 ```
-2026-12-31T07:52:53.1569296Z Maintenance response: {"ok":false,"error":"DB connection failed: Access denied for user 'ejaguiar1_stocks'@'198.23.52.86' (using password: YES)"}
-2026-12-31T07:52:53.6283974Z ##[error]Process completed with exit code 1.
-```
 
-- Note: CORRECTED from GREEN_VERIFIED: the newest two main runs both failed (the third succeeded). MySQL rejects ejaguiar1_stocks from the runner IP - same defect class as #1917 (rotating runner IPs vs the host allowlist), not a credential leak.
-- Next run must show: a green main run whose archive/health steps report ok:true
+## Mechanism
 
-- reviewer: hermes-deepseek-flash / backlog tick 2026-12-31T11:00 EST
+Every endpoint leg failed: archive and health answered "timeout or blocked", and maintenance/status both returned a DB 1045 for 'ejaguiar1_stocks'@'198.23.52.86', so no tracking data was written and the job exits red.
+
+## Next run must show
+
+next run must show a maintenance response of {"ok":true} from a DB-accepted runner IP and no "timeout or blocked" on the archive/health calls.
+
+## Superseded
+
+Previous latest review was replaced; its history remains under reviews/.

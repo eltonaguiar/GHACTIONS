@@ -1,15 +1,26 @@
-# Run evidence re-check - ghcopilot-paper-monitor - run 52990212037
+# ghcopilot-paper-monitor - badge re-evidencing (batch 15, 2026-12-31)
 
-- Verdict: **RED**
-- Run: `52990212037` (schedule, main, 2026-12-31T15:25:03Z) resolved from this workflow's own `/actions/workflows/ghcopilot-paper-monitor.yml/runs` endpoint
-- Mechanism: re-read the run's own log and quote verbatim timestamped runtime lines; source lines echoed into the log were rejected.
+- **Verdict:** GREEN_VERIFIED
+- run: 53055023512 (schedule, main, success, 2026-12-31T23:24:07Z)
+- workflow: .github/workflows/ghcopilot-paper-monitor.yml
+- reviewed_by: hermes-deepseek-flash
 
+## Evidence (verbatim runtime lines)
+
+```text
+2026-12-31T23:25:06.0803585Z {"candidates": {"CRYPTO": "high_trust_momentum", "EQUITY": "smart_money_accumulation", "ETF": null, "BOND": null, "FOREX": null, "COMMODITY": null, "FUTURES": null}, "observations": 2, "errors": []}
+2026-12-31T23:25:06.5938553Z [main b6fafbd8] data: GHCOPILOT sealed prospective ledger [skip ci]
+2026-12-31T23:25:14.9653252Z Pushed successfully on attempt 1
 ```
-2026-12-31T15:26:10.5130317Z pymysql.err.OperationalError: (1045, "Access denied for user '***_stocks'@'48.217.61.6' (using password: YES)")
-2026-12-31T15:26:10.5248917Z ##[error]Process completed with exit code 1.
-```
 
-- Note: CORRECTED from GREEN_VERIFIED: the newest three main runs all failed. 'Update sealed paper ledger' dies on a MySQL 1045 for the stocks user from the runner's rotating IP (the defect class tracked in #1917), and the run ends with exit code 1.
-- Next run must show: the ledger step connecting successfully (or the credential/IP cause recorded as fixed), with no 1045
+## Mechanism
 
-- reviewer: hermes-deepseek-flash / backlog tick 2026-12-31T10:26 EST
+Produced CRYPTO/EQUITY candidates with 2 observations and 0 errors, committed the sealed prospective ledger as b6fafbd8 and pushed it to main on the first attempt.
+
+## Next run must show
+
+next run must show the same: a committed ledger with observations>0, errors [], and a successful push.
+
+## Superseded
+
+Previous latest review was replaced; its history remains under reviews/.

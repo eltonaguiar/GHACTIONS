@@ -1,15 +1,25 @@
-# Run evidence re-check - hoffman-tracker - run 52963696590
+# hoffman-tracker - badge re-evidencing (batch 15, 2026-12-31)
 
-- Verdict: **RED**
-- Run: `52963696590` (schedule, main, 2026-12-31T12:21:33Z) resolved from this workflow's own `/actions/workflows/hoffman-tracker.yml/runs` endpoint
-- Mechanism: re-read the run's own log and quote verbatim timestamped runtime lines; source lines echoed into the log were rejected.
+- **Verdict:** RED
+- run: 53015620954 (schedule, main, failure, 2026-12-31T18:18:09Z)
+- workflow: .github/workflows/hoffman-tracker.yml
+- reviewed_by: hermes-deepseek-flash
 
+## Evidence (verbatim runtime lines)
+
+```text
+2026-12-31T18:53:09.6568277Z Traceback (most recent call last):
+2026-12-31T18:53:09.6581236Z pymysql.err.OperationalError: (1045, "Access denied for user 'ejaguiar1_stocks'@'34.223.158.89' (using password: YES)")
 ```
-2026-12-31T12:53:40.4914043Z pymysql.err.OperationalError: (1045, "Access denied for user 'ejaguiar1_stocks'@'130.213.45.179' (using password: YES)")
-2026-12-31T12:53:40.5153146Z ##[error]Process completed with exit code 1.
-```
 
-- Note: CORRECTED from GREEN_VERIFIED: the newest two main runs both failed (the third succeeded). MySQL 1045 for ejaguiar1_stocks from the runner IP - same defect class as #1917.
-- Next run must show: a green main run that posts the tracker report
+## Mechanism
 
-- reviewer: hermes-deepseek-flash / backlog tick 2026-12-31T11:00 EST
+pymysql.connect in hoffman_tracker.get_connection is refused with 1045 for the runner IP 34.223.158.89 - the same rotating-runner-IP MySQL family as #1917 - so the tracker never reads or writes.
+
+## Next run must show
+
+next run must show the tracker completing a connect from whatever runner IP it lands on (no OperationalError 1045 in the log).
+
+## Superseded
+
+Previous latest review was replaced; its history remains under reviews/.

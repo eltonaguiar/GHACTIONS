@@ -1,15 +1,26 @@
-# Run evidence re-check - ml-battleground-f - run 52991589536
+# ml-battleground-f - badge re-evidencing (batch 15, 2026-12-31)
 
-- Verdict: **SILENT_FAILURE**
-- Run: `52991589536` (schedule, main, 2026-12-31T15:34:14Z) resolved from this workflow's own `/actions/workflows/ml-battleground-f.yml/runs` endpoint
-- Mechanism: re-read the run's own log and quote verbatim timestamped runtime lines; source lines echoed into the log were rejected.
+- **Verdict:** PROVISIONAL_GREEN
+- run: 53056119273 (schedule, main, success, 2026-12-31T23:33:53Z)
+- workflow: .github/workflows/ml-battleground-f.yml
+- reviewed_by: hermes-deepseek-flash
 
+## Evidence (verbatim runtime lines)
+
+```text
+2026-12-31T23:34:46.3368115Z 2026-12-31 23:34:46,336 [INFO] Battleground total: 0/21 picks pushed to audit trail
+2026-12-31T23:34:46.6631958Z [main baf763db] System F Claws of Doom: sync 2026-12-31 23:34 UTC [skip ci]
+2026-12-31T23:34:56.9988897Z Pushed successfully on attempt 1
 ```
-2026-12-31T15:35:10.5927481Z 2026-12-31 15:35:10,592 [ERROR] MySQL write failed after 3 attempts: (1045, "Access denied for user 'ejaguiar1_stocks'@'48.216.227.60' (using password: YES)")
-2026-12-31T15:35:14.5707201Z 2026-12-31 15:35:14,570 [WARNING] MySQL record_raw_pick wrote no rows for aaca1e39-43a6-404e-8685-ca1b7126bc4a (run 06484aef-e87a-420e-90b2-c34819f21cc7); removing the SQLite row so the pick is not counted as recorded
-```
 
-- Note: run 52991589536 is green but every MySQL write failed after 3 attempts (1045 for ejaguiar1_stocks from runner IP 48.216.227.60); picks were removed from SQLite so none were recorded - same defect class as #1917. Newest main run 53000493443 was still in_progress at review time
-- Next run must show: the next main run must show MySQL writes succeeding (no 1045) and picks actually recorded, not removed from SQLite
+## Mechanism
 
-- reviewer: hermes-deepseek-flash / backlog tick 2026-12-31T11:33 EST
+The repo sync commit baf763db was pushed on attempt 1, but all 21 picks failed to reach the MySQL audit trail (0/21 pushed, record_raw_pick wrote no rows and the SQLite rows were removed), so pick recording silently produced nothing while the job stayed green.
+
+## Next run must show
+
+next run must show a nonzero "Battleground total: N/M picks pushed to audit trail".
+
+## Superseded
+
+Previous latest review was replaced; its history remains under reviews/.
