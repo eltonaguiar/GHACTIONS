@@ -33,11 +33,11 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 300,
+  "GREEN_VERIFIED": 297,
   "BY_DESIGN": 67,
-  "RED": 42,
+  "RED": 43,
   "SILENT_FAILURE": 40,
-  "PROVISIONAL_GREEN": 13,
+  "PROVISIONAL_GREEN": 15,
   "COST_DEFECT": 2,
   "SKIPPED": 2
  },
@@ -3275,7 +3275,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-11T13:20:00Z",
+   "reviewed_at": "2027-01-01T01:07Z",
    "shard": 1,
    "slug": "conflict-marker-check",
    "triggers": [
@@ -3284,7 +3284,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48789593113 (2026-12-11T13:12Z push): 'OK - no conflict markers in tracked files.'",
+   "verdict_note": "batch 17 re-evidencing 2027-01-01T01:07Z from run 53065399611 (success, push, main, 2027-01-01T00:54:54Z): The conflict-marker scan ran against the full checkout (64,384 tracked files at 27a36ee41090438d54bb4057d02d6041c81e9b09) and reported a genuine negative; no step failed and no step is masked.",
    "workflow_state": "active"
   },
   {
@@ -3727,7 +3727,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-30T01:45:00Z",
+   "reviewed_at": "2027-01-01T01:07Z",
    "shard": 3,
    "slug": "cross-db-audit",
    "triggers": [
@@ -3735,8 +3735,8 @@
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "batch 134: run 52463597489 log-reviewed; matched=446, orphaned=780 (real 689), 19,776 B artifact uploaded.",
+   "verdict": "RED",
+   "verdict_note": "batch 17 re-evidencing 2027-01-01T01:07Z from run 52915080477 (failure, schedule, main, 2026-12-31T06:20:51Z): The audit never produced a report: tools/cross_db_consistency.py:169 _connect(\"stocks\") raised a pymysql 1045 access-denied before any comparison ran. This is the #1917 MySQL-1045 family (credential / rotating runner IP), a silent-failure class already open as an issue.",
    "workflow_state": "active"
   },
   {
@@ -4406,7 +4406,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-30T01:45:00Z",
+   "reviewed_at": "2027-01-01T01:07Z",
    "shard": 3,
    "slug": "dashboard-pick-trader",
    "triggers": [
@@ -4414,7 +4414,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "batch 134: run 52656649013 log-reviewed; payload gate saw 12 active picks, trader selected 0 under its filters, portfolio update pushed.",
+   "verdict_note": "batch 17 re-evidencing 2027-01-01T01:07Z from run 53065154292 (success, schedule, main, 2027-01-01T00:52:49Z): The payload gate passed (14 active picks), the trader then admitted 0 picks through its entry filter, and the portfolio commit was still rebased and pushed on attempt 1 (114cd6548..dca40e06c). The pipeline works end to end; the zero is the strategy filter, not a workflow failure.",
    "workflow_state": "active"
   },
   {
@@ -4618,14 +4618,14 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-28",
+   "reviewed_at": "2027-01-01T01:07Z",
    "shard": 5,
    "slug": "db-password-leak-guard",
    "triggers": [
     "pull_request"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 52245032701 (pull_request, chore/runner-fetch-depth-1-20261228, 2026-12-28T07:07:03Z): 2026-12-28T07:07:44.4205102Z OK - no new hardcoded DB password literals.. Caveat: DB_PASSWORDS_JSON unavailable, so the weak-suffix fallback ran instead of the exact-literal scan; workflow is pull_request-only, so there is no main run. Review: reviews/2026-12-28-run-evidence-52245032701.md",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "batch 17 re-evidencing 2027-01-01T01:07Z from run 52894507954 (success, pull_request, fix/pbo-cscv-digest-parity-20261231, 2026-12-31T03:31:53Z): This was a pull_request run without the DB_PASSWORDS_JSON secret, so the strong literal scan fell back to the weak-suffix pattern; the \"OK\" covers only weak matches. For a credential class a green scan in weak mode is not evidence the class is clean.",
    "workflow_state": "active"
   },
   {
@@ -5043,7 +5043,7 @@
     ]
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-11T13:52:00Z",
+   "reviewed_at": "2027-01-01T01:07Z",
    "shard": 0,
    "slug": "deploy-competition-to-site",
    "triggers": [
@@ -5052,7 +5052,7 @@
     "workflow_run"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "re-verified 48794192455 (2026-12-11T13:39Z workflow_run): 'deploy: cross_aggregation/data/super_signals.json differs from the live copy' then FTP deploy started (creds set)",
+   "verdict_note": "batch 17 re-evidencing 2027-01-01T01:07Z from run 53065988225 (success, workflow_run, main, 2027-01-01T01:00:05Z): Real FTP side effects with credentials present: lftp uploaded to findtorontoevents.ca and then mirrored the audit files to tdotevent.ca. The diff gate line (\"claudes_test_dashboard.json differs from the live copy\") is the gate working, not a failure.",
    "workflow_state": "active"
   },
   {
@@ -5620,14 +5620,14 @@
    "path": ".github/workflows/deploy-php-snapshot.yml",
    "priority": null,
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-30T03:30:00Z",
+   "reviewed_at": "2027-01-01T01:07Z",
    "shard": 0,
    "slug": "deploy-php-snapshot",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "RED was run 48330703533 (2026-12-09T14:59); the workflow has since run successfully at 48416044579 (2026-12-09T22:03). Recovery is NOT reviewed - no log of 48416044579 was read - so this is PROVISIONAL_GREEN, not a fix claim. | 2026-12-10 promoted from PROVISIONAL_GREEN on run 48416044579: completed success 22:03:40Z. The snapshot step names the files it deployed: deployed_snapshot/findstocks2_global/api/picks2.php, .../resolve_picks2.php and deployed_snapshot/live-monitor/api/daily_picks.php. Cited: 'deployed_snapshot/live-monitor/api/daily_picks.php'\n\nbatch 137 (2026-12-30): run 48416044579 log-reviewed -> GREEN_VERIFIED (caveat: Manual dispatch; the newest run is 2026-12-09, so the evidence is 3 weeks old and covers a snapshot, not a live deploy)",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "batch 17 re-evidencing 2027-01-01T01:07Z from run 48416044579 (success, workflow_dispatch, main, 2026-12-09T22:03:40Z): This workflow_dispatch ran with the default dry_run=true, so the Upload and Verify steps were skipped by their `if: inputs.dry_run == false` guards; only the credential-refusal + php -l gate executed (11/11 files linted). The upload path is unproven by this run.",
    "workflow_state": "active"
   },
   {
@@ -5924,14 +5924,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-01T01:07Z",
    "shard": 5,
    "slug": "dispatch-registry-changed",
    "triggers": [
     "push"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "batch 17 re-evidencing 2027-01-01T01:07Z from run 48157061140 (success, push, main, 2026-12-08T20:43:43Z): The cross-repo repository_dispatch was accepted by eltonaguiar/antigravity_review_Nov192026 with HTTP 204 on attempt 1 - a real external side effect, not just a green step.",
    "workflow_state": "active"
   },
   {
@@ -7050,7 +7050,7 @@
     ]
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-01T01:07Z",
    "shard": 6,
    "slug": "fix-battleground",
    "triggers": [
@@ -7058,7 +7058,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "batch 17 re-evidencing 2027-01-01T01:07Z from run 52438284449 (success, push, main, 2026-12-29T03:06:08Z): It rebuilt gh-pages from main and force-pushed: commit 1eb9e8f6fea landed as 0296054ff4a..1eb9e8f6fea HEAD -> gh-pages, which is the deployment branch's real side effect.",
    "workflow_state": "active"
   },
   {

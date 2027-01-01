@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=300, PROVISIONAL_GREEN=13, RED=42, SILENT_FAILURE=40, SKIPPED=2
+Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=297, PROVISIONAL_GREEN=15, RED=43, SILENT_FAILURE=40, SKIPPED=2
 
-Final states: ACTIVE_WORK=154, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=274 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=157, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=271 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -24,6 +24,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | RED | Q3 | schedule | `model-picks-emission` | 5 | 31 | 10 | 48204853860 | ACTIVE_WORK | - | - |
 | RED | Q4 | schedule | `backtest-trades-import` | 3 | 40 | 0 | 49070654358 | ACTIVE_WORK | 49070654358 | - |
 | RED | Q4 | schedule | `clean-ledger-v2-rebuild` | 0 | 102 | 0 | 49185122110 | ACTIVE_WORK | 49185122110 | - |
+| RED | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48728419020 | ACTIVE_WORK | 52463597489 | - |
 | RED | Q4 | schedule | `crypto-ohlcv-refresh` | 7 | 360 | 0 | 49189658239 | ACTIVE_WORK | 49189658239 | - |
 | RED | Q4 | schedule | `daily-top-picks-filter` | 0 | 208 | 0 | 48783718512 | ACTIVE_WORK | 52256831999 | - |
 | RED | Q4 | schedule | `db-backup-email` | 3 | 19 | 0 | 52057693852 | ACTIVE_WORK | 52902528714 | - |
@@ -181,7 +182,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | schedule | `conviction-picks` | 2 | 211 | 0 | 48797012070 | STABLE | 52976957599 | - |
 | GREEN_VERIFIED | Q4 | schedule | `copytrader-tracker` | 6 | 131 | 0 | 49200854737 | STABLE | 49200854737 | - |
 | GREEN_VERIFIED | Q4 | schedule | `correlation-monitor` | 1 | 75 | 0 | 49189151564 | STABLE | 52918454542 | hermes-deepseek-flash |
-| GREEN_VERIFIED | Q4 | schedule | `cross-db-audit` | 3 | 10 | 0 | 48728419020 | STABLE | 52463597489 | - |
 | GREEN_VERIFIED | Q2 | schedule | `crypto-ml-tracker` | 0 | 311 | 0 | 48796625039 | STABLE | 52279884872 | - |
 | GREEN_VERIFIED | Q4 | schedule | `crypto-smart-picks` | 1 | 134 | 0 | 49200975399 | STABLE | 49200975399 | - |
 | GREEN_VERIFIED | Q4 | schedule | `crypto-winner-scan` | 3 | 33 | 0 | 49186699231 | STABLE | 49186699231 | hermes-deepseek-flash |
@@ -381,7 +381,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q2 | pull_request | `verification-tests` | 2 | 647 | 3 | 48322718330 | STABLE | 48322718330 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `bestiejob-page-qa` | 3 | 13 | 0 | 48164839235 | STABLE | 49588443623 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `conflict-marker-check` | 1 | 753 | 0 | 48789593113 | STABLE | 48789593113 | - |
-| GREEN_VERIFIED | Q2 | pull_request | `db-password-leak-guard` | 5 | 598 | 0 | 52245032701 | STABLE | 51821544469 | - |
 | GREEN_VERIFIED | Q? | push | `deploy-alpha-dashboard` | 4 | 1 | 0 | 52245065055 | STABLE | 48552786656 | - |
 | GREEN_VERIFIED | Q2 | workflow_run | `deploy-competition-to-site` | 0 | 1,454 | 0 | 48794192455 | STABLE | 48794192455 | - |
 | GREEN_VERIFIED | Q? | push | `deploy-fc-frontend` | 6 | 1 | 0 | 52245065210 | STABLE | 48552786599 | - |
@@ -410,6 +409,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | pull_request | `validation-gates` | 4 | 371 | 0 | 48321305102 | STABLE | 48321305102 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `walkforward-gate` | 5 | 173 | 0 | 45750630635 | STABLE | 45750630635 | - |
 | GREEN_VERIFIED | Q? | pull_request | `workflow-pythonpath-guard` | 3 | - | - | 48324911029 | STABLE | 52660615575 | - |
+| PROVISIONAL_GREEN | Q2 | pull_request | `db-password-leak-guard` | 5 | 598 | 0 | 52245032701 | ACTIVE_WORK | 51821544469 | - |
 
 ## dispatch (50)
 
@@ -440,7 +440,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | workflow_dispatch | `deploy-movieshows-all` | 7 | 67 | 0 | 48200469198 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movieshows2` | 4 | - | - | 45780040964 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movieshows3-hotfix` | 5 | - | - | 45777640745 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-php-snapshot` | 0 | - | - | - | STABLE | 48416044579 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fast-stocks-competition` | 2 | - | - | 45875933546 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fetch-movies` | 0 | - | - | 45777474930 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `fix-ghost-cards` | 2 | - | - | 45783171827 | ACTIVE_WORK | - | - |
@@ -465,6 +464,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | workflow_dispatch | `test-fast` | 6 | - | - | 45783502986 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `torontoevent-algorithm-refresh` | 2 | 2 | 0 | 47641426488 | ACTIVE_WORK | - | - |
 | PROVISIONAL_GREEN | Q? | workflow_dispatch | `db-credentials-test` | 3 | - | - | 45758301886 | ACTIVE_WORK | 45758301886 | - |
+| PROVISIONAL_GREEN | Q? | workflow_dispatch | `deploy-php-snapshot` | 0 | - | - | - | ACTIVE_WORK | 48416044579 | - |
 
 ## residue (30)
 

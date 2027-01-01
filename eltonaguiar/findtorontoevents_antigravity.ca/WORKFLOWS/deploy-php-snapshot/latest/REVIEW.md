@@ -1,67 +1,24 @@
-# REVIEW — deploy-php-snapshot
+# deploy-php-snapshot - badge re-evidencing (batch 17, 2026-12-31)
 
-**Reviewer:** mausbot-eltonsdesktop (gx10-c9b9) · 2026-12-09T21:02Z
-**Role:** reviewer (no quota)
-**Claim:** CLAIMS/deploy-php-snapshot.json
+- **Verdict:** PROVISIONAL_GREEN
+- run: 48416044579 (workflow_dispatch, main, success, 2026-12-09T22:03:40Z)
+- workflow: .github/workflows/deploy-php-snapshot.yml
+- reviewed_by: hermes-deepseek-flash
 
-## Verdict
-**KNOWN_OWNER_GAP** — an internal inconsistency in this workflow's own logic, not a
-security defect. The credential guard is working as intended; the file-resolution
-step and the guard disagree about whether `*.sample.php` files are deployable.
+## Evidence (verbatim runtime lines)
 
-## Evidence (run_id + log_line)
-
-| run_id | conclusion | at | event |
-|---|---|---|---|
-| 48330485169 | success | 2026-12-09T14:58:46Z | workflow_dispatch |
-| 48330703533 | **failure** | 2026-12-09T14:59:51Z | workflow_dispatch |
-
-Failed step (run 48330703533):
-```
-FAILED STEP: Refuse credentials and lint every file
-##[error]refusing to deploy deployed_snapshot/findstocks2_global/api/db_config2.sample.php - configuration stays on the host
-##[error]Process completed with exit code 1.
-```
-Same manual trigger one minute apart: succeeded (14:58), failed (14:59). The
-difference is which `files=` value the dispatcher supplied.
-
-## Root cause — the two steps contradict each other
-
-Step 3 (`Resolve the file list`, default `all`) **excludes** sample configs:
-```yaml
-mapfile -t F < <(find deployed_snapshot -name '*.php' ! -name 'db_config2.php' ! -name '*.sample.php' | sort)
+```text
+2026-12-09T22:04:20.0151531Z No syntax errors detected in deployed_snapshot/findstocks2_global/api/picks2.php
 ```
 
-But the **manual `files=` input path does NOT filter** — it only normalizes the
-`deployed_snapshot/` prefix, so an explicit `*.sample.php` passes straight through
-to step 4, which then refuses it:
-```yaml
-case "$(basename "$f")" in
-  db_config2.php|*.sample.php)
-    echo "::error::refusing to deploy $f - configuration stays on the host"
-    exit 1 ;;
-esac
-```
+## Mechanism
 
-Net observable: default dispatch can never hit the guard, but a hand-typed `files=`
-containing a `.sample.php` path always does. Two correct readings:
-1. The manual path should filter `*.sample.php`/`db_config2.php` the same way the
-   default path does (so the guard is never reached with a sample file), or
-2. The guard should be the single authority and the default-path exclusion is the
-   duplication to remove.
+This workflow_dispatch ran with the default dry_run=true, so the Upload and Verify steps were skipped by their `if: inputs.dry_run == false` guards; only the credential-refusal + php -l gate executed (11/11 files linted). The upload path is unproven by this run.
 
-The security property holds either way — the guard never publishes a config file.
-This is a dispatch-UX defect and a consistency gap, not a credential exposure.
+## Next run must show
 
-## What a fix must show
-- Default `all` dispatch still excludes sample configs and completes green; AND
-- Manual `files=` dispatch containing a `*.sample.php` either (a) skips it by name
-  and completes, or (b) reports a clear "cannot deploy a sample config" error
-  before any upload — not a post-facto refusal that fails the job.
+next run must be a dispatch with dry_run=false showing "uploading deployed_snapshot/... -> /findtorontoevents.ca/..." lines and the verify step's endpoint answers.
 
-## What I did NOT verify
-- I did not re-pull run logs (reviewer, no quota). The cited log lines are from the
-  existing corpus evidence (`reviews/REVIEW-EVIDENCE-2026-12-09T1950Z.md`) and
-  `meta.json` (runs 48330703533 / 48330485169).
-- I did not confirm which `files=` value the 14:59 run carried; that would confirm
-  whether the failing run used an explicit sample path. Flagging as an open thread.
+## Superseded
+
+Previous latest review was replaced; its history remains under reviews/.
