@@ -3,7 +3,7 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=296, PROVISIONAL_GREEN=15, RED=44, SILENT_FAILURE=40, SKIPPED=2
+Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=295, PROVISIONAL_GREEN=15, RED=45, SILENT_FAILURE=40, SKIPPED=2
 
 Final states: ACTIVE_WORK=157, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=271 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
@@ -32,6 +32,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | RED | Q? | schedule | `deploy-health-watchdog` | 0 | - | - | 49244121916 | ACTIVE_WORK | 52979961875 | - |
 | RED | Q4 | schedule | `edge-stability-daily` | 2 | 17 | 0 | 48204312816 | ACTIVE_WORK | 52878202284 | - |
 | RED | Q4 | schedule | `forward-observations-ingest` | 5 | 55 | 0 | 52966747411 | ACTIVE_WORK | 53019150495 | - |
+| RED | Q4 | schedule | `ghcopilot-paper-monitor` | 7 | 224 | 0 | 53075903135 | ACTIVE_WORK | 53075903135 | - |
 | RED | Q4 | schedule | `goldmine-tracker` | 0 | 24 | 0 | 52920729194 | ACTIVE_WORK | 53018263895 | - |
 | RED | Q4 | schedule | `hoffman-tracker` | 0 | 34 | 0 | 52963696590 | ACTIVE_WORK | 53015620954 | - |
 | RED | Q4 | schedule | `honest-kill-switch` | 1 | 18 | 0 | 52967672600 | ACTIVE_WORK | 52422057630 | - |
@@ -236,7 +237,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `gha-stale-workflows-audit` | 5 | 28 | 0 | 52907163168 | STABLE | 52907163168 | - |
 | GREEN_VERIFIED | Q4 | schedule | `gha-workflow-audit` | 3 | 59 | 0 | 52915930449 | STABLE | 52915930449 | - |
 | GREEN_VERIFIED | Q4 | schedule | `gha-workflow-census` | 0 | 53 | 0 | 52964096937 | STABLE | 52964096937 | - |
-| GREEN_VERIFIED | Q4 | schedule | `ghcopilot-paper-monitor` | 7 | 224 | 0 | 52990212037 | ACTIVE_WORK | 53055023512 | - |
 | GREEN_VERIFIED | Q4 | schedule | `growth-stock-screener-daily` | 6 | 20 | 0 | 48804239548 | STABLE | 48804239548 | - |
 | GREEN_VERIFIED | Q? | schedule | `h004-backtest` | 0 | 3 | 0 | 52240096578 | STABLE | 52240096578 | - |
 | GREEN_VERIFIED | Q? | schedule | `h103-forward-logger` | 6 | 2 | 0 | 46668893278 | STABLE | 46668893278 | - |
