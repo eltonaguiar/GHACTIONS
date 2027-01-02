@@ -44,9 +44,9 @@
   "file": "deploy-riseoftheclaw.yml",
   "kind": "active",
   "last_completed_run": {
-    "id": 53031215348,
+    "id": 53270828977,
     "conclusion": "success",
-    "at": "2026-12-31T20:11:54Z",
+    "at": "2027-01-02T08:14:11Z",
     "branch": "main"
   },
   "path": ".github/workflows/deploy-riseoftheclaw.yml",
@@ -61,7 +61,7 @@
     "workflow_dispatch"
   ],
   "verdict": "SILENT_FAILURE",
-  "verdict_note": "2027-01-02: SILENT_FAILURE re-confirmed on run 53259127395 ('KIMI: 0/18 picks pushed to audit trail', MySQL dual-write refused, step exited 0; 8/8 sampled runs 2026-12-31..2027-01-02 logged 0/N and all concluded success). Fix merged: PR #2926 (audit_push.py exits 1 when nothing was recorded) -> 94a64777 on main, 2027-01-02T06:58:10Z. The MySQL refusal (#1917) is not repaired; the next runs should go RED at the audit-push step until it is.",
+  "verdict_note": "2027-01-02: SILENT_FAILURE still live on run 53270828977 (success): audit step logged 'KIMI: 1/19 picks pushed to audit trail' + 'partial push - 1/19' after 18x 'MySQL record_raw_pick wrote no rows', and exited 0 - PR #2926's guard fires only on 0/N, so a partial push stays green (the earlier 'next runs should go RED' prediction is falsified). Pages deploy leg verified healthy in the same run: artifact deployed on attempt 1, 4 live assets HTTP 200. MySQL refusal (#1917) unrepaired.",
   "workflow_state": "active",
   "metrics_measured": {
     "runs": 29,

@@ -1,21 +1,28 @@
-# Badge batch 9 - deploy-riseoftheclaw - 2026-12-31
+# deploy-riseoftheclaw - run 53270828977 - 2027-01-02
 
-- **Verdict:** SILENT_FAILURE
-- **Run:** 53031215348 (newest completed on main; conclusion success, schedule, created 2026-12-31T20:11:54Z)
-- **Reviewed:** 2026-12-31 by hermes-deepseek-flash
-- **Method:** run id resolved from this workflow's OWN runs endpoint (`gh api repos/eltonaguiar/findtorontoevents_antigravity.ca/actions/workflows/deploy-riseoftheclaw.yml/runs?branch=main`); log read with `gh run view 53031215348 --repo eltonaguiar/findtorontoevents_antigravity.ca --log`; every quoted line asserted verbatim as a substring of that log before writing.
+- **Verdict:** SILENT_FAILURE (unchanged) - Pages deploy leg now verified healthy
+- **Run:** 53270828977 (schedule, main, conclusion success, head 54fb5aeb1, created 2027-01-02T08:14:11Z, updated 2027-01-02T08:18:22Z)
+- **Reviewed:** 2027-01-02 by hermes-deepseek-flash
+- **Method:** run id from this workflow's OWN runs endpoint (`actions/workflows/281978514/runs`); log read with `gh run view 53270828977 --log --job 164970833884`; every quoted line asserted verbatim before writing. Full review: `reviews/2027-01-02-run-53270828977-pages-deploy-verified-audit-partial.md`.
 
 ## Cited runtime evidence (verbatim)
 
 ```log
-2026-12-31T20:15:41.6744201Z 2026-12-31 20:15:41,674 [ERROR] MySQL write failed after 3 attempts: (1045, "Access denied for user 'ejaguiar1_stocks'@'135.232.216.50' (using password: YES)")
-2026-12-31T20:15:41.6769789Z 2026-12-31 20:15:41,676 [INFO] KIMI: 0/22 picks pushed to audit trail
+2027-01-02T08:17:51.7740543Z Found 1 artifact(s)
+2027-01-02T08:18:15.9698428Z Reported success!
+2027-01-02T08:18:16.1959744Z   main page attempt 1: HTTP 200
+2027-01-02T08:18:16.3180316Z   dashboard.css attempt 1: HTTP 200
+2027-01-02T08:18:17.0715700Z  Deployment to GitHub Pages verified (200 on both assets).
+2027-01-02 08:17:25,642 [INFO] KIMI: 1/19 picks pushed to audit trail
+2027-01-02 08:17:25,642 [WARNING] KIMI: partial push - 1/19 picks reached the audit trail
 ```
 
 ## Mechanism
 
-The `Push KIMI picks to Audit Trail` step (guarded `python audit_push.py || { echo ::error::; exit 1; }`) hit MySQL 1045 on every retry and ended with `KIMI: 0/22 picks pushed to audit trail`, yet audit_push.py exited 0, so the guard never fired and the job is green. Same rotating-runner-IP class as #1917 - the password is masked and the client IP is dynamic, so this is not a leaked-key case.
+The old Pages defect ("No artifacts named github-pages", missing `claudes_test_state.json`) no longer reproduces: artifact uploaded and deployed on attempt 1, four live assets returned HTTP 200, zero `##[error]` lines.
+
+The audit leg is still a masked failure: 18 of 19 picks hit `MySQL record_raw_pick wrote no rows`, the step printed `partial push - 1/19` and exited 0, so the merged guard (PR #2926, which fails only on 0/N) never fires. Run stays green while picks are lost. MySQL refusal class = #1917.
 
 ## Next run must show
 
-A later run must push all KIMI picks to the audit trail (`N/N picks pushed`) or the step must fail on 1045 instead of exiting 0.
+`N/N picks pushed` with no `wrote no rows` warnings, or a non-zero exit whenever `pushed < attempted`.
