@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=290, PROVISIONAL_GREEN=18, RED=46, SILENT_FAILURE=41, SKIPPED=2
+Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=289, PROVISIONAL_GREEN=19, RED=46, SILENT_FAILURE=41, SKIPPED=2
 
-Final states: ACTIVE_WORK=162, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=266 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=163, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=265 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -406,10 +406,10 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q? | push | `torontoevent-deploy-live-monitor` | 0 | 2 | 0 | 48317578356 | STABLE | 48317578356 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `tribunal-runtime-gate` | 5 | 743 | 0 | 45758285417 | STABLE | 45758285417 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `ueps_smoke_tests` | 1 | 36 | 0 | 45783534142 | STABLE | 45783534142 | - |
-| GREEN_VERIFIED | Q4 | pull_request | `validation-gates` | 4 | 371 | 0 | 48321305102 | STABLE | 48321305102 | - |
 | GREEN_VERIFIED | Q4 | pull_request | `walkforward-gate` | 5 | 173 | 0 | 45750630635 | STABLE | 45750630635 | - |
 | GREEN_VERIFIED | Q? | pull_request | `workflow-pythonpath-guard` | 3 | - | - | 48324911029 | STABLE | 52660615575 | - |
 | PROVISIONAL_GREEN | Q2 | pull_request | `db-password-leak-guard` | 5 | 598 | 0 | 52245032701 | ACTIVE_WORK | 51821544469 | - |
+| PROVISIONAL_GREEN | Q4 | pull_request | `validation-gates` | 4 | 371 | 0 | 48321305102 | ACTIVE_WORK | - | - |
 
 ## dispatch (50)
 
