@@ -67,7 +67,23 @@ analysis). Keep `fetch-depth: 1` unless a concrete failure is documented.
 - Caller list from `git grep -n gh_curl_json FETCH_HEAD` on freshly fetched origin/main.
 - Backoff arithmetic from the two script versions in the diff.
 
+## CI evidence (added 2027-01-02 05:53 EST) - the finding is now proven by CI
+
+- Run 53283428473 at head `e2de7a94ad1febbcddd308e5c3975d2f15a5165d`, `test (3.12, shard 2/3)` (job 165011164555):
+  `5 failed, 3346 passed, 16 skipped, 22 deselected, 1 xpassed, 25 warnings in 211.28s (0:03:31)`.
+- All 5 failures are in `tests/test_gh_curl_refusal_retry.py`, which drives the real script with the positional `attempts=3`:
+  - `FAILED tests/test_gh_curl_refusal_retry.py::test_412_then_200_retries_and_returns_the_answer - AssertionError: assert 2 == 0`
+  - `FAILED tests/test_gh_curl_refusal_retry.py::test_500_crash_page_then_200_retries - AssertionError: assert 2 == 0`
+  - `FAILED tests/test_gh_curl_refusal_retry.py::test_a_burst_of_412_until_the_last_attempt_gives_up_as_a_host_refusal - assert 1 == 3`
+  - `FAILED tests/test_gh_curl_refusal_retry.py::test_a_200_with_an_html_body_is_retried - AssertionError: assert 2 == 0`
+  - `FAILED tests/test_gh_curl_refusal_retry.py::test_a_transport_failure_then_200_retries - AssertionError: assert 2 == 0`
+- Runtime log line: `gh_curl_json: gave up after 8 attempts (last: HTTP 412, rc=0) - the host refused, this is not a verdict on the API key`.
+- Main-side control: ci-tests is green on main (runs 53271565914 @ 2027-01-02 03:21 EST, 53268575799 @ 02:51 EST), so the red is the PR's, not main's.
+- `coverage ratchet (gating)` (job 165014043480) is collateral, not a second defect: `##[error]a test shard did not pass (failure); no coverage verdict is possible` - its step short-circuits on `needs.test.result != success`.
+- Posted on the PR: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/pull/2931#issuecomment-8305192101
+  (a `--request-changes` review is rejected with `Can not request changes on your own pull request` - the token is the owner's).
+
 ## Not done
 
-- No GitHub comment posted, no merge, no branch touched.
-- Tests were still queued at review time; re-review after they finish.
+- No merge, no branch touched.
+- Did not run shard 2 locally; the CI run is the evidence.
