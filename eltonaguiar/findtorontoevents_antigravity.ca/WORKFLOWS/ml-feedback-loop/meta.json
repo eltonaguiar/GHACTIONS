@@ -1,103 +1,103 @@
 {
-  "category": "scheduled",
-  "claimed_by": null,
-  "cost": {
-    "avg_minutes_per_run": 1.2,
-    "failure_pct": 0.0,
-    "minutes": 39.0,
-    "runs": 32,
-    "source": "actions usage export (workflow minutes + failure rate)",
-    "wasted_minutes": 0.0,
-    "window": "2026-12 export (windows A+B)"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 1.2,
+  "failure_pct": 0.0,
+  "minutes": 39.0,
+  "runs": 32,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/ml-feedback-loop/logs/",
+   "run_id": 48129590507
   },
-  "crons": 1,
-  "event_type": "schedule",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "runs/ml-feedback-loop/logs/",
-      "run_id": 48129590507
-    },
-    "run_json": {
-      "jobs": 1,
-      "path": "runs/ml-feedback-loop/jobs_48129590507.json",
-      "run_id": 48129590507
-    },
-    "workflow_yml": {
-      "sha256": "d1361d3a42a943bcb667193a8cf22ab186a361d2d6cbc03d35b4df147ee81285",
-      "bytes": 3633,
-      "git_blob_sha": "e245619684c3b1666a2d14cc4a0f83aa9e39ceb1",
-      "captured_at": "2026-12-22T12:26:31Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    },
-    "review": "reviews\\2027-01-02-tick-run-53223627427-badge-batch-146-ml-feedback-loop.md"
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/ml-feedback-loop/jobs_48129590507.json",
+   "run_id": 48129590507
   },
-  "file": "ml-feedback-loop.yml",
-  "kind": "active",
-  "last_completed_run": {
-    "id": 48782837454,
-    "conclusion": "success",
-    "at": "2026-12-11T12:30:19Z",
-    "branch": "main"
+  "workflow_yml": {
+   "sha256": "d1361d3a42a943bcb667193a8cf22ab186a361d2d6cbc03d35b4df147ee81285",
+   "bytes": 3633,
+   "git_blob_sha": "e245619684c3b1666a2d14cc4a0f83aa9e39ceb1",
+   "captured_at": "2026-12-22T12:26:31Z",
+   "source": "origin/main sparse clone (.github/workflows)"
   },
-  "path": ".github/workflows/ml-feedback-loop.yml",
-  "priority_quadrant": "Q4",
-  "reviewed_at": "2027-01-02",
-  "runtime_verified": true,
-  "schema": "gha-workflow/v1",
-  "shard": 3,
-  "slug": "ml-feedback-loop",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
+  "review": "reviews\\2027-01-02-tick-run-53259809949-batch-154-ml-feedback-loop.md"
+ },
+ "file": "ml-feedback-loop.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "id": 53259809949,
+  "conclusion": "success",
+  "at": "2027-01-02T06:24:16Z",
+  "branch": "main"
+ },
+ "path": ".github/workflows/ml-feedback-loop.yml",
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2027-01-02",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 3,
+ "slug": "ml-feedback-loop",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "run 53259809949 success: degradation detector fired (135/256 losses, p=0.0000) -> retrain_and_conservative_mode + ml-retrain-triggered dispatch; push ok attempt 1 See reviews/2027-01-02-tick-run-53259809949-batch-154-ml-feedback-loop.md",
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 6,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_minutes": 0.88,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
+  "source": "usage-export",
+  "runs": 32,
+  "failure_rate": 0.0,
+  "avg_minutes": 1.2,
+  "flags": [],
+  "findings": []
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "ml_battleground/baseline_metrics.json",
+   "ml_battleground/retrain_trigger.json"
   ],
-  "verdict": "GREEN_VERIFIED",
-  "verdict_note": "run 53223627427 success: drift trigger fired (\"Binomial test FAILED: 135/263 losses (p=0.0000 < 0.05, baseline WR=66.7%)\"), repository-dispatch ml-retrain-triggered, commit e30cb9bb pushed See reviews/2027-01-02-tick-run-53223627427-badge-batch-146-ml-feedback-loop.md",
-  "workflow_state": "active",
-  "metrics_measured": {
-    "runs": 6,
-    "failures": 0,
-    "failure_rate": 0.0,
-    "avg_minutes": 0.88,
-    "source": "gha_job_tracker.sqlite3"
+  "missing_on_main": [],
+  "non_writer_readers": 3,
+  "per_path": {
+   "ml_battleground/baseline_metrics.json": {
+    "non_writer_readers": 1,
+    "sample": [
+     "ml_battleground/shared/feedback_loop.py"
+    ]
+   },
+   "ml_battleground/retrain_trigger.json": {
+    "non_writer_readers": 2,
+    "sample": [
+     "ml_battleground/shared/feedback_loop.py",
+     "tools/assert_model_freshness.py"
+    ]
+   }
   },
-  "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 32 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 32,
-    "failure_rate": 0.0,
-    "avg_minutes": 1.2,
-    "flags": [],
-    "findings": []
-  },
-  "output_chain_auto": {
-    "derived_state": "wired",
-    "writes": [
-      "ml_battleground/baseline_metrics.json",
-      "ml_battleground/retrain_trigger.json"
-    ],
-    "missing_on_main": [],
-    "non_writer_readers": 3,
-    "per_path": {
-      "ml_battleground/baseline_metrics.json": {
-        "non_writer_readers": 1,
-        "sample": [
-          "ml_battleground/shared/feedback_loop.py"
-        ]
-      },
-      "ml_battleground/retrain_trigger.json": {
-        "non_writer_readers": 2,
-        "sample": [
-          "ml_battleground/shared/feedback_loop.py",
-          "tools/assert_model_freshness.py"
-        ]
-      }
-    },
-    "runs_per_day": 4,
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
-  },
-  "reviewed_by": "hermes-deepseek-flash",
-  "last_verified_run_id": 53223627427
+  "runs_per_day": 4,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "reviewed_by": "hermes-deepseek-flash",
+ "last_verified_run_id": 53223627427
 }
