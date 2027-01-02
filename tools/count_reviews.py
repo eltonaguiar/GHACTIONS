@@ -143,14 +143,22 @@ def main():
         # by one byte moved median_bytes 1125 -> 1124 and failed this gate as "lost
         # evidence", which is not what a shrink means. Counts still fail hard.
         SIZE_KEYS = {"median_bytes", "max_bytes"}
+        # slugs_without_review is an INVERSE metric: fewer slugs without a review is
+        # more evidence, not less. Treated as a normal counter it failed the gate on
+        # 2027-01-02 with "recorded 18 now 17" while review_docs went 461 -> 463 --
+        # growth misreported as loss. For inverse keys the loss direction is a RISE.
+        INVERSE_KEYS = {"slugs_without_review"}
         diffs = {k: (old.get(k), got[k]) for k in got if k not in VOLATILE and old.get(k) != got[k]}
         shrink = {k: v for k, v in diffs.items()
-                  if k not in SIZE_KEYS and isinstance(v[0], (int, float)) and v[1] < v[0]}
+                  if k not in SIZE_KEYS and isinstance(v[0], (int, float))
+                  and (v[1] > v[0] if k in INVERSE_KEYS else v[1] < v[0])}
         grow = {k: v for k, v in diffs.items() if k not in shrink}
         if shrink:
             # Fewer logs/reviews/rows than the published figure = evidence was lost. That is the defect.
             print("::error::the corpus has FEWER items than the published figures: "
-                  + ", ".join(f"{k} recorded {v[0]} now {v[1]}" for k, v in shrink.items()))
+                  + ", ".join(f"{k} recorded {v[0]} now {v[1]}"
+                               + (" (inverse metric: higher is worse)" if k in INVERSE_KEYS else "")
+                               for k, v in shrink.items()))
             print("::error::if the loss is real, re-run with --write to publish it; if not, restore the files")
             return 1
         if grow:
