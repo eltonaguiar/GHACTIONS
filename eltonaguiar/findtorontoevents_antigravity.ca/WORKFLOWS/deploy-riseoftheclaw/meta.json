@@ -33,6 +33,12 @@
     "review": {
       "path": "WORKFLOWS/deploy-riseoftheclaw/reviews/2027-01-02-kimi-audit-push-0-of-18.md",
       "run_id": 53259127395
+    },
+    "fix": {
+      "pr": 2926,
+      "merged_commit": "94a64777e12586a0e0a5287dfa6c0e0a3fe55d75",
+      "merged_at": "2027-01-02T06:58:10Z",
+      "review": "WORKFLOWS/deploy-riseoftheclaw/reviews/2027-01-02-kimi-audit-push-fix-merged.md"
     }
   },
   "file": "deploy-riseoftheclaw.yml",
@@ -55,7 +61,7 @@
     "workflow_dispatch"
   ],
   "verdict": "SILENT_FAILURE",
-  "verdict_note": "2027-01-02: SILENT_FAILURE re-confirmed on run 53259127395 - 'KIMI: 0/18 picks pushed to audit trail' with the MySQL dual-write refused and the step exiting 0; 8/8 sampled runs (2026-12-31..2027-01-02) logged 0/N and all concluded success; fix opened as PR #2926 (audit_push exits 1 when nothing was recorded)",
+  "verdict_note": "2027-01-02: SILENT_FAILURE re-confirmed on run 53259127395 ('KIMI: 0/18 picks pushed to audit trail', MySQL dual-write refused, step exited 0; 8/8 sampled runs 2026-12-31..2027-01-02 logged 0/N and all concluded success). Fix merged: PR #2926 (audit_push.py exits 1 when nothing was recorded) -> 94a64777 on main, 2027-01-02T06:58:10Z. The MySQL refusal (#1917) is not repaired; the next runs should go RED at the audit-push step until it is.",
   "workflow_state": "active",
   "metrics_measured": {
     "runs": 29,
