@@ -1,4 +1,5 @@
-# pead-shadow-collector — GREEN_VERIFIED
-**Review:** 2026-12-08 23:02:21 (in-parent batch)
-**Verdict:** GREEN_VERIFIED — parallel review: recent runs success.
-**Next run must show:** success.
+# pead-shadow-collector - GREEN_VERIFIED
+**Review:** 2027-01-02 (badge-only backlog batch 146)
+**Verdict:** GREEN_VERIFIED - run 53207673954: run 53207673954 success: earnings 498/498 ok, 'wrote 3 new entries; total=11 in log', commit 942e88f3 pushed on attempt 1
+**Evidence:** reviews/2027-01-02-tick-run-53207673954-badge-batch-146-pead-shadow-collector.md
+**Next run must show:** see reviews/2027-01-02-tick-run-53207673954-badge-batch-146-pead-shadow-collector.md
