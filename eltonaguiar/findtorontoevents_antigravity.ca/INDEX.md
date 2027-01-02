@@ -3,9 +3,9 @@
 Source: https://github.com/eltonaguiar/findtorontoevents_antigravity.ca
 Derived from `WORKFLOWS/*/meta.json` | 466 workflows | 9 shards
 
-Verdicts: BY_DESIGN=67, COST_DEFECT=2, GREEN_VERIFIED=289, PROVISIONAL_GREEN=19, RED=46, SILENT_FAILURE=41, SKIPPED=2
+Verdicts: BY_DESIGN=90, COST_DEFECT=2, GREEN_VERIFIED=266, PROVISIONAL_GREEN=19, RED=46, SILENT_FAILURE=41, SKIPPED=2
 
-Final states: ACTIVE_WORK=163, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=265 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
+Final states: ACTIVE_WORK=162, DISABLED_FEATURE_RESIDUAL=3, ONE_OFF_ARCHIVE=35, STABLE=266 - STABLE = verified, skip unless a new failure/skip appears; ACTIVE_WORK = fix/review outstanding; COST_ONLY = green but >=60 min/run; ONE_OFF_ARCHIVE = residue files; DISABLED_FEATURE_RESIDUAL = confirmed delivery-only residual (peer-reviewed).
 
 Quadrants: Q1=1, Q2=88, Q3=14, Q4=227, Q?=136 - Q1 = failure>=10% and runs>=p75-of-source (fix first), Q2 = low fail/high runs (maintain), Q3 = high fail/low runs, Q4 = low/low, Q? = no usage data or sample too small (n<5, unmeasured - not low value); high runs = p75 of measured runs per source (tracker vs usage-export), floor n>=5
 
@@ -120,6 +120,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | schedule | `ml-monthly-retrain` | 3 | 43 | 0 | 46579478199 | STABLE | 46579478199 | - |
 | BY_DESIGN | Q4 | schedule | `ml-strategy-reviver` | 0 | 130 | 0 | 48781511617 | STABLE | 52929683830 | - |
 | BY_DESIGN | Q4 | schedule | `parquet-ingest` | 6 | 91 | 0 | 49543520030 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q4 | schedule | `picks_dispatch` | 6 | 60 | 0 | 48196924975 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q4 | schedule | `prune-strategy-performance` | 7 | 8 | 0 | 49454239887 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q2 | schedule | `send-accountability-reminders` | 7 | 196 | 0 | 48220431863 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q2 | schedule | `tv-paper-tpsl-watchdog` | 2 | 701 | 0 | 48790952429 | STABLE | 52208797403 | - |
@@ -289,7 +290,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | schedule | `penny-skyrocket-runner` | 6 | 11 | 0 | 48326814371 | STABLE | 53152913136 | - |
 | GREEN_VERIFIED | Q4 | schedule | `pick-data-quality-gate` | 7 | 11 | 0 | 48792755172 | STABLE | 52759558720 | hermes-deepseek-flash |
 | GREEN_VERIFIED | Q4 | schedule | `pick-monitor-30min` | 4 | 122 | 0 | 53014756778 | STABLE | 53014756778 | - |
-| GREEN_VERIFIED | Q4 | schedule | `picks_dispatch` | 6 | 60 | 0 | 48196924975 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q4 | schedule | `pod-h201-forward-clock` | 1 | 18 | 0 | 52852132219 | STABLE | 52852132219 | - |
 | GREEN_VERIFIED | Q2 | schedule | `polymarket-signals` | 4 | 2,768 | 0 | 52957380320 | STABLE | 52957380320 | - |
 | GREEN_VERIFIED | Q4 | schedule | `populate-alpha-macro-daily` | 6 | 12 | 0 | 52840723147 | STABLE | 52840723147 | - |
@@ -371,6 +371,7 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | unknown | `dependabot-updates` | None | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | unknown | `pages-build-deployment` | None | - | - | - | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q4 | pull_request | `quant-auditor-fast-pr` | 7 | 22 | 0 | 48543376436 | STABLE | 48543376436 | - |
+| BY_DESIGN | Q? | pull_request | `sports-smoke-and-e2e` | 3 | - | - | 43774227781 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | pull_request | `strategy-performance-no-regression` | 6 | - | - | 48265950286 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | unknown | `update-graph` | None | - | - | - | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q1 | schedule | `ci-tests` | 4 | 14,106 | 8,567 | 53032358835 | STABLE | 52056087445 | - |
@@ -401,7 +402,6 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | GREEN_VERIFIED | Q4 | pull_request | `php52-gate` | 4 | 12 | 0 | 45917775056 | STABLE | 45917775056 | - |
 | GREEN_VERIFIED | Q? | pull_request | `prereg-denominator-guard` | 2 | - | - | 48243801952 | STABLE | 48243801952 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `schedule-guard-gate` | 7 | 528 | 0 | 48324911022 | STABLE | 48324911022 | - |
-| GREEN_VERIFIED | Q? | pull_request | `sports-smoke-and-e2e` | 3 | - | - | 43774227781 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q4 | workflow_run | `torontoevent-deploy-competition` | 3 | 408 | 0 | 48324551219 | STABLE | 48324551219 | - |
 | GREEN_VERIFIED | Q? | push | `torontoevent-deploy-live-monitor` | 0 | 2 | 0 | 48317578356 | STABLE | 48317578356 | - |
 | GREEN_VERIFIED | Q2 | pull_request | `tribunal-runtime-gate` | 5 | 743 | 0 | 45758285417 | STABLE | 45758285417 | - |
@@ -424,45 +424,45 @@ Ordering inside a category is a work queue: RED -> SILENT_FAILURE -> COST_DEFECT
 | BY_DESIGN | Q? | workflow_dispatch | `algorithm-competition-refresh` | 5 | 2 | 0 | 47639994223 | ACTIVE_WORK | 47639994223 | - |
 | BY_DESIGN | Q? | workflow_dispatch | `battleground-mass-backtest` | 4 | - | - | 45782875832 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `battleground-mass-backtest-part2` | 1 | - | - | 45782869582 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `closed-picks-command` | 2 | - | - | 45875901667 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `deploy-bestiejob-page` | 3 | - | - | 45782977682 | ACTIVE_WORK | 45782977682 | - |
+| BY_DESIGN | Q? | workflow_dispatch | `deploy-movies-status-oracle` | 0 | 5 | 0 | 46849456649 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q4 | workflow_dispatch | `deploy-movieshows-all` | 7 | 67 | 0 | 48200469198 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `deploy-movieshows2` | 4 | - | - | 45780040964 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `deploy-movieshows3-hotfix` | 5 | - | - | 45777640745 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `discord-token-selftest` | 4 | 1 | 0 | 48072962653 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `fast-stocks-competition` | 2 | - | - | 45875933546 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `fetch-movies` | 0 | - | - | 45777474930 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `fix-ghost-cards` | 2 | - | - | 45783171827 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_call | `gha-scan-job` | 0 | - | - | 48266407905 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `kimi-fetch-movies` | 4 | - | - | 45777044885 | STABLE | 45777044885 | - |
+| BY_DESIGN | Q? | workflow_dispatch | `mysql_dedup_fix` | 4 | - | - | 45783239438 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `ops-ftp-docroot-test` | 6 | - | - | 45883005741 | DISABLED_FEATURE_RESIDUAL | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `ops-ftp-names` | 6 | - | - | 45883908583 | DISABLED_FEATURE_RESIDUAL | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `ops-ftp-php-test` | 6 | - | - | 45883470956 | DISABLED_FEATURE_RESIDUAL | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `pick-flow-snapshot-fast` | 2 | - | - | 45783312535 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `poc-picks-checkpoint` | 2 | - | - | 45783318792 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `pod-equity-breakout-emit` | 4 | - | - | 45923973282 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `queue-reaper-selftest` | 4 | 8 | 0 | 47993339051 | STABLE | 47993339051 | - |
+| BY_DESIGN | Q? | workflow_dispatch | `real_2hour_challenge` | 2 | - | - | - | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `resolver-step5-6-backfill` | 5 | - | - | 45740917859 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `resolver-step7-apply` | 3 | - | - | - | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `sports-betting-refresh` | 2 | - | - | 43779773270 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `sports-data-snapshots` | 2 | - | - | 43780854109 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `sports-forensics-weekly` | 4 | - | - | 42575069885 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `sports-prediction-market-sync` | 2 | - | - | 43756373683 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `test-fast` | 6 | - | - | 45783502986 | ACTIVE_WORK | - | - |
+| BY_DESIGN | Q? | workflow_dispatch | `torontoevent-algorithm-refresh` | 2 | 2 | 0 | 47641426488 | ACTIVE_WORK | - | - |
 | BY_DESIGN | Q? | workflow_dispatch | `won-pnl-contradiction-backfill` | 1 | 2 | 0 | 47817781673 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `closed-picks-command` | 2 | - | - | 45875901667 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-bestiejob-page` | 3 | - | - | 45782977682 | ACTIVE_WORK | 45782977682 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-fc-api-hotfix` | 7 | - | - | 45782990674 | ACTIVE_WORK | 45782990674 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movies-status-oracle` | 0 | 5 | 0 | 46849456649 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q4 | workflow_dispatch | `deploy-movieshows-all` | 7 | 67 | 0 | 48200469198 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movieshows2` | 4 | - | - | 45780040964 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-movieshows3-hotfix` | 5 | - | - | 45777640745 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `fast-stocks-competition` | 2 | - | - | 45875933546 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `fetch-movies` | 0 | - | - | 45777474930 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `fix-ghost-cards` | 2 | - | - | 45783171827 | ACTIVE_WORK | - | - |
+| GREEN_VERIFIED | Q? | workflow_dispatch | `deploy-fc-api-hotfix` | 7 | - | - | 45782990674 | STABLE | 45782990674 | - |
 | GREEN_VERIFIED | Q? | push | `literal-secret-ratchet` | 0 | - | - | 48939955933 | STABLE | 52660615795 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `mysql_dedup_fix` | 4 | - | - | 45783239438 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ops-db-egress-probe` | 0 | - | - | 50881698120 | STABLE | 50881698120 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-docroot-probe` | 4 | - | - | 45793728964 | ONE_OFF_ARCHIVE | 45793728964 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-locate` | 0 | - | - | 45795145735 | ONE_OFF_ARCHIVE | 45795145735 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ops-ftp-matrix` | 4 | - | - | 45794043665 | ONE_OFF_ARCHIVE | 45794043665 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `ops-htaccess-audit` | 0 | - | - | 45884314421 | ONE_OFF_ARCHIVE | 45884314421 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `pick-flow-snapshot-fast` | 2 | - | - | 45783312535 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `poc-picks-checkpoint` | 2 | - | - | 45783318792 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `pod-equity-breakout-emit` | 4 | - | - | 45923973282 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `real_2hour_challenge` | 2 | - | - | - | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `resolver-step5-6-backfill` | 5 | - | - | 45740917859 | ACTIVE_WORK | - | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `runner-smoke-test` | 7 | 7 | 0 | 48180267447 | STABLE | 48180267447 | - |
 | GREEN_VERIFIED | Q? | workflow_dispatch | `runner-smoke-test-linux` | 0 | - | - | 45907858271 | STABLE | 45907858271 | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `sports-betting-refresh` | 2 | - | - | 43779773270 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `sports-data-snapshots` | 2 | - | - | 43780854109 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `sports-forensics-weekly` | 4 | - | - | 42575069885 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `sports-prediction-market-sync` | 2 | - | - | 43756373683 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `test-fast` | 6 | - | - | 45783502986 | ACTIVE_WORK | - | - |
-| GREEN_VERIFIED | Q? | workflow_dispatch | `torontoevent-algorithm-refresh` | 2 | 2 | 0 | 47641426488 | ACTIVE_WORK | - | - |
 | PROVISIONAL_GREEN | Q? | workflow_dispatch | `db-credentials-test` | 3 | - | - | 45758301886 | ACTIVE_WORK | 45758301886 | - |
 | PROVISIONAL_GREEN | Q? | workflow_dispatch | `deploy-php-snapshot` | 0 | - | - | - | ACTIVE_WORK | 48416044579 | - |
 

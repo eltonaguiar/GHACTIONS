@@ -33,11 +33,11 @@
  "repo_url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca",
  "schema": "gha-index/v1",
  "verdicts": {
-  "GREEN_VERIFIED": 291,
-  "BY_DESIGN": 67,
+  "GREEN_VERIFIED": 266,
+  "BY_DESIGN": 90,
   "RED": 46,
   "SILENT_FAILURE": 41,
-  "PROVISIONAL_GREEN": 17,
+  "PROVISIONAL_GREEN": 19,
   "COST_DEFECT": 2,
   "SKIPPED": 2
  },
@@ -2339,7 +2339,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02T07:30Z",
    "shard": 3,
    "slug": "bestiejob-page-qa",
    "triggers": [
@@ -2348,7 +2348,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 49588443623 (push, 2026-12-15T16:22:56Z): 8 passed (3.1s) (2026-12-15T16:27:31.7481656Z)",
+   "verdict_note": "badge batch A (2027-01-02): run 52245064419 log-reviewed - playwright 8 passed | prev: parallel review: recent runs success | 2026-12-27 batch-105: re-verified from this workflow's own runs endpoint, run 49588443623 (push, 2026-12-15T16:22:56Z): 8 passed (3.1s) (2026-12-15T16:27:31.7481656Z)",
    "workflow_state": "active"
   },
   {
@@ -3147,14 +3147,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-30T02:58:00Z",
+   "reviewed_at": "2027-01-02",
    "shard": 2,
    "slug": "closed-picks-command",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 327 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: send-closed-picks=success 2x 'No module named numpy' hits are echoed script comments (historical run#6 note), not executed errors; actual markers 0.\n\nbatch 136 (2026-12-30): run 45875901667 log-reviewed -> GREEN_VERIFIED",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"local log 327 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: send-closed-picks=success 2x 'No m\". Last completed run 45875901667 (success, 2026-11-26T18:26:54Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || local log 327 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: send-closed-picks=success 2x 'No module named numpy' hits are echoed script comments (historical run#6 note), not executed errors; actual markers 0.\n\nbatch 136 (2026-12-30): run 45875901667 log-reviewed -> GREEN_VERIFIED",
    "workflow_state": "disabled_manually"
   },
   {
@@ -4986,14 +4986,14 @@
     ]
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 3,
    "slug": "deploy-bestiejob-page",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 45782977682 (2026-11-26T08:25:05Z, workflow_dispatch only - this workflow has no schedule and no push trigger) printed `No changes to deploy.` and exited 0. Checked rather than assumed: gh-pages:bestiejob and main:docs/bestiejob hold identical blobs (index.html 0564c9254432, data/verified_leads.json f544681cbf73, tree cd6218d6cbd6), and https://eltonaguiar.github.io/findtorontoevents_antigravity.ca/bestiejob/ answers 200 with the 'BestieJob - ServiceNow / Salesforce Developer Leads' title. The no-op is therefore correct at review time, not a masked miss.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"Run 45782977682 (2026-11-26T08:25:05Z, workflow_dispatch only - this workflow has no schedule and no push trigger) print\". Last completed run 45782977682 (success, 2026-11-26T08:25:05Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || Run 45782977682 (2026-11-26T08:25:05Z, workflow_dispatch only - this workflow has no schedule and no push trigger) printed `No changes to deploy.` and exited 0. Checked rather than assumed: gh-pages:bestiejob and main:docs/bestiejob hold identical blobs (index.html 0564c9254432, data/verified_leads.json f544681cbf73, tree cd6218d6cbd6), and https://eltonaguiar.github.io/findtorontoevents_antigravity.ca/bestiejob/ answers 200 with the 'BestieJob - ServiceNow / Salesforce Developer Leads' title. The no-op is therefore correct at review time, not a masked miss.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -5129,8 +5129,8 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "Run 45782990674 (2026-11-26T08:25:10Z) uploaded 21 files to each of findtorontoevents.ca, torontoevent.net and tdotevent.ca (every target printed `Uploaded <site>/fc/api/...` / `Uploaded <site>/favcreators/api/...`, e.g. `Uploaded findtorontoevents.ca/fc/api/config.php`, ending `Deployed to findtorontoevents.ca + tdotevent.ca` and `Deployed to torontoevent.net`), then `HTTP 200` on all seven google_auth/google_signin URLs and `{\"ok\":true,\"db\":\"connected\",\"read_ok\":true,\"notes_count\":3}` from status.php on all three hosts. Deployment verified; the DB step prints the body without asserting `ok:true`, so it is a gate hole (see deploy-fc-api-env-godaddy): re-probed live now, findtorontoevents.ca and tdotevent.ca still `ok:true`, torontoevent.net `ok:false` 1045 while this workflow's only assertion is the HTTP 200.",
-   "workflow_state": "disabled_manually"
+   "verdict_note": "2027-01-02 state re-measured via /actions/workflows: active (meta had disabled_manually). Run 45782990674 (2026-11-26T08:25:10Z) uploaded 21 files to each of findtorontoevents.ca, torontoevent.net and tdotevent.ca (every target printed `Uploaded <site>/fc/api/...` / `Uploaded <site>/favcreators/api/...`, e.g. `Uploaded findtorontoevents.ca/fc/api/config.php`, ending `Deployed to findtorontoevents.ca + tdotevent.ca` and `Deployed to torontoevent.net`), then `HTTP 200` on all seven google_auth/google_signin URLs and `{\"ok\":true,\"db\":\"connected\",\"read_ok\":true,\"notes_count\":3}` from status.php on all three hosts. Deployment verified; the DB step prints the body without asserting `ok:true`, so it is a gate hole (see deploy-fc-api-env-godaddy): re-probed live now, findtorontoevents.ca and tdotevent.ca still `ok:true`, torontoevent.net `ok:false` 1045 while this workflow's only assertion is the HTTP 200.",
+   "workflow_state": "active"
   },
   {
    "category": "main",
@@ -5445,14 +5445,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-30T02:58:00Z",
+   "reviewed_at": "2027-01-02",
    "shard": 0,
    "slug": "deploy-movies-status-oracle",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 345 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: deploy=success First-pass error hits were echoed script lines (failed=0/::error:: template), actual markers 0.\n\nbatch 136 (2026-12-30): run 46849456649 log-reviewed -> GREEN_VERIFIED",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"local log 345 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: deploy=success First-pass error hi\". Last completed run 46849456649 (success, 2026-12-02T09:17:48Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || local log 345 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: deploy=success First-pass error hits were echoed script lines (failed=0/::error:: template), actual markers 0.\n\nbatch 136 (2026-12-30): run 46849456649 log-reviewed -> GREEN_VERIFIED",
    "workflow_state": "disabled_manually"
   },
   {
@@ -5486,14 +5486,14 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 7,
    "slug": "deploy-movieshows-all",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success\". Last completed run 48200469198 (success, 2026-12-09T01:06:05Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success",
    "workflow_state": "disabled_manually"
   },
   {
@@ -5521,14 +5521,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-30T02:58:00Z",
+   "reviewed_at": "2027-01-02",
    "shard": 4,
    "slug": "deploy-movieshows2",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success\n\nbatch 136 (2026-12-30): run 45780040964 log-reviewed -> GREEN_VERIFIED",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success  batch 136 (2026-12-30): run 45780040964 log-reviewed -> GREEN_VERIFIED\". Last completed run 45780040964 (success, 2026-11-26T08:04:26Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success\n\nbatch 136 (2026-12-30): run 45780040964 log-reviewed -> GREEN_VERIFIED",
    "workflow_state": "disabled_manually"
   },
   {
@@ -5556,14 +5556,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 5,
    "slug": "deploy-movieshows3-hotfix",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success\". Last completed run 45777640745 (success, 2026-11-26T07:45:03Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success",
    "workflow_state": "disabled_manually"
   },
   {
@@ -5672,7 +5672,7 @@
     ]
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-31",
+   "reviewed_at": "2027-01-02",
    "shard": 6,
    "slug": "deploy-riseoftheclaw",
    "triggers": [
@@ -5680,7 +5680,7 @@
     "workflow_dispatch"
    ],
    "verdict": "SILENT_FAILURE",
-   "verdict_note": "2026-12-31 badge batch 9: SILENT_FAILURE on run 53031215348 - MySQL 1045 and 'KIMI: 0/22 picks pushed to audit trail' but the step exited 0",
+   "verdict_note": "2027-01-02: SILENT_FAILURE re-confirmed on run 53259127395 ('KIMI: 0/18 picks pushed to audit trail', MySQL dual-write refused, step exited 0; 8/8 sampled runs 2026-12-31..2027-01-02 logged 0/N and all concluded success). Fix merged: PR #2926 (audit_push.py exits 1 when nothing was recorded) -> 94a64777 on main, 2027-01-02T06:58:10Z. The MySQL refusal (#1917) is not repaired; the next runs should go RED at the audit-push step until it is.",
    "workflow_state": "active"
   },
   {
@@ -6683,14 +6683,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 2,
    "slug": "fast-stocks-competition",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "gh jobs: scan=success, steps_failed=0 gh log 361 lines, ##[error]=0 exit-fail=0 traceback=0 gh log fallback (tracker local log truncated to 8 lines): full log 361 lines fatal markers 0. disabled_manually.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"gh jobs: scan=success, steps_failed=0 gh log 361 lines, ##[error]=0 exit-fail=0 traceback=0 gh log fallback (tracker loc\". Last completed run 45875933546 (success, 2026-11-26T18:26:51Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || gh jobs: scan=success, steps_failed=0 gh log 361 lines, ##[error]=0 exit-fail=0 traceback=0 gh log fallback (tracker local log truncated to 8 lines): full log 361 lines fatal markers 0. disabled_manually.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -6957,14 +6957,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 0,
    "slug": "fetch-movies",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 268 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: refresh=success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"local log 268 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: refresh=success\". Last completed run 45777474930 (success, 2026-11-26T07:44:22Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || local log 268 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: refresh=success",
    "workflow_state": "disabled_manually"
   },
   {
@@ -7084,14 +7084,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 2,
    "slug": "fix-ghost-cards",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success\". Last completed run 45783171827 (success, 2026-11-26T08:26:28Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success",
    "workflow_state": "disabled_manually"
   },
   {
@@ -9123,7 +9123,7 @@
     ]
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02T07:30Z",
    "shard": 4,
    "slug": "hypothesis-registry-guard",
    "triggers": [
@@ -9132,7 +9132,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "badge batch A (2027-01-02): run 51561018317 log-reviewed - 4 passed; append-only 236->236 OK",
    "workflow_state": "active"
   },
   {
@@ -9927,7 +9927,7 @@
     ]
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-30T01:10:00Z",
+   "reviewed_at": "2027-01-02",
    "shard": 1,
    "slug": "luxalgo-signals",
    "triggers": [
@@ -9935,7 +9935,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "batch 133: run 52649279141 log-reviewed; promoted from badge to verified.",
+   "verdict_note": "run 53231008247 success: [main b5beddcc] LuxAlgo signals commit + 'Pushed successfully on attempt 1' See reviews/2027-01-02-tick-run-53231008247-badge-batch-146-luxalgo-signals.md",
    "workflow_state": "active"
   },
   {
@@ -10797,7 +10797,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-30T01:10:00Z",
+   "reviewed_at": "2027-01-02",
    "shard": 3,
    "slug": "ml-feedback-loop",
    "triggers": [
@@ -10805,7 +10805,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "batch 133: run 52647108826 log-reviewed; promoted from badge to verified.",
+   "verdict_note": "run 53223627427 success: drift trigger fired (\"Binomial test FAILED: 135/263 losses (p=0.0000 < 0.05, baseline WR=66.7%)\"), repository-dispatch ml-retrain-triggered, commit e30cb9bb pushed See reviews/2027-01-02-tick-run-53223627427-badge-batch-146-ml-feedback-loop.md",
    "workflow_state": "active"
   },
   {
@@ -10839,7 +10839,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-31",
+   "reviewed_at": "2027-01-02",
    "shard": 2,
    "slug": "ml-feedback-retrain",
    "triggers": [
@@ -10847,7 +10847,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED run 52871229968: retrained (AUC 0.7518, acc 0.6930), cache+artifact saved, pushed (4ddb9a01).",
+   "verdict_note": "run 53223419874 success: commit 7f7c8bae '8832 trades (+2408 new)' + 'Pushed successfully on attempt 1' See reviews/2027-01-02-tick-run-53223419874-badge-batch-146-ml-feedback-retrain.md",
    "workflow_state": "active"
   },
   {
@@ -10957,7 +10957,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-31",
+   "reviewed_at": "2027-01-02",
    "shard": 2,
    "slug": "ml-gatekeeper-train-ab",
    "triggers": [
@@ -10965,7 +10965,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED run 52825901366: both A/B legs trained and pushed; OLD leg push failed once then succeeded on attempt 2.",
+   "verdict_note": "run 53189591667 success: both arms committed (0d14f357a91 NEW, 37473e04a3d OLD) and each pushed on attempt 1 See reviews/2027-01-02-tick-run-53189591667-badge-batch-146-ml-gatekeeper-train-ab.md",
    "workflow_state": "active"
   },
   {
@@ -11041,15 +11041,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-31",
+   "reviewed_at": "2027-01-02",
    "shard": 5,
    "slug": "ml-model-autotraining",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED run 52873249919: honest no-op, 0 resolved signals < 50 threshold, no models exist yet.",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "run 53225113961 success but all training steps skipped: 'Insufficient data: 4/50 signals' -> 'Training not needed. Skipping.'; no commit, so no side effect to verify See reviews/2027-01-02-tick-run-53225113961-badge-batch-146-ml-model-autotraining.md",
    "workflow_state": "active"
   },
   {
@@ -11337,7 +11337,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-28T05:58Z",
+   "reviewed_at": "2027-01-02",
    "shard": 4,
    "slug": "momentum-tracker",
    "triggers": [
@@ -11345,7 +11345,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52227769060: [main 5891cf7c] MOMENTUM TRACKER [2026-12-28 04:57 UTC] - 1 active picks [skip ci]; Pushed successfully on attempt 1",
+   "verdict_note": "run 53226070251 success: commit 7f5c0a21 'MOMENTUM TRACKER ... - 0 active picks' + 'Pushed successfully on attempt 1' (0-pick output is a watch item) See reviews/2027-01-02-tick-run-53226070251-badge-batch-146-momentum-tracker.md",
    "workflow_state": "active"
   },
   {
@@ -11379,7 +11379,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02T07:30Z",
    "shard": 4,
    "slug": "money-ready-registry-gate",
    "triggers": [
@@ -11388,7 +11388,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "badge batch A (2027-01-02): run 52245065198 log-reviewed - gate PASS (3 DSR-skip warnings)",
    "workflow_state": "active"
   },
   {
@@ -11827,14 +11827,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 4,
    "slug": "mysql_dedup_fix",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success\". Last completed run 45783239438 (success, 2026-11-26T08:26:57Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success",
    "workflow_state": "disabled_manually"
   },
   {
@@ -12672,7 +12672,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-28T05:58Z",
+   "reviewed_at": "2027-01-02",
    "shard": 0,
    "slug": "outcome-resolver",
    "triggers": [
@@ -12680,7 +12680,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52226795135: [main 8f442768] auto: outcome resolver - resolved 0 picks (WR=0%) [skip ci]; Pushed successfully on attempt 2",
+   "verdict_note": "run 53225511672 success: 470 stale picks resolved (two-table close works) + commit 5ef7fc97 pushed; commit message still says 'resolved 0 picks' because it counts only outcome_resolver's summary See reviews/2027-01-02-tick-run-53225511672-badge-batch-146-outcome-resolver.md",
    "workflow_state": "active"
   },
   {
@@ -12947,7 +12947,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2027-01-02",
    "shard": 5,
    "slug": "pead-shadow-collector",
    "triggers": [
@@ -12955,7 +12955,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED verified 2026-12-26 from run 51855913120: \"{\\\"ok\\\": true, \\\"ticker_count\\\": 498, \\\"completed\\\": 498, \\\"missing\\\": 0}\" + earnings-cache commit pushed (\"Pushed successfully on attempt 1\"). See reviews/2026-12-26-tick-T383-badge-batch-78.md",
+   "verdict_note": "run 53207673954 success: earnings 498/498 ok, 'wrote 3 new entries; total=11 in log', commit 942e88f3 pushed on attempt 1 See reviews/2027-01-02-tick-run-53207673954-badge-batch-146-pead-shadow-collector.md",
    "workflow_state": "active"
   },
   {
@@ -12989,7 +12989,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2027-01-02",
    "shard": 7,
    "slug": "peer-claim-verification",
    "triggers": [
@@ -12997,7 +12997,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED verified 2026-12-26 from run 50744817252: \"[verify_peer_claims] 18 claims: 17 active (10 agree, 7 disagree (5 non-manual), 5 manual), 1 retired (B11); strict violations: 5\" then \"Pushed 9eb6d01332f on index-only attempt 2\". The 5 strict violations are annotated ::warning by design (run stays green). See reviews/2026-12-26-tick-T383-badge-batch-78.md",
+   "verdict_note": "run 52241654672: The verifier DISAGREES with the hand-asserted claims on several entries (A1i, A1ii, B6, B7, B9) and warns the working tree was dirty; the run is healthy, the claims it checks are not all true.",
    "workflow_state": "active"
   },
   {
@@ -13031,7 +13031,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2027-01-02",
    "shard": 6,
    "slug": "penny-skyrocket-runner",
    "triggers": [
@@ -13039,7 +13039,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED verified 2026-12-26 from run 51800879059: \"Scan complete: 0 picks from 41 symbols\" then commit \"data: skyrocket_picks refresh - 0 picks\" pushed on attempt 1. 0 picks is a real scan result, not a failure. See reviews/2026-12-26-tick-T383-badge-batch-78.md",
+   "verdict_note": "run 53152913136: Only 41 of 59 symbols returned data (the rest are delisted/renamed) and the cycle produced just 1 pick; the detector step is also masked with `|| echo ... non-fatal`, so a future failure there would still be green.",
    "workflow_state": "active"
   },
   {
@@ -13158,7 +13158,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02T07:30Z",
    "shard": 4,
    "slug": "php52-gate",
    "triggers": [
@@ -13167,7 +13167,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "badge batch A (2027-01-02): run 52245064318 log-reviewed - PHP 5.2 validation passed 7 files",
    "workflow_state": "active"
   },
   {
@@ -13238,14 +13238,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 2,
    "slug": "pick-flow-snapshot-fast",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success\". Last completed run 45783312535 (success, 2026-11-26T08:27:29Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success",
    "workflow_state": "disabled_manually"
   },
   {
@@ -13490,15 +13490,15 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-31",
+   "reviewed_at": "2027-01-02",
    "shard": 6,
    "slug": "picks_dispatch",
    "triggers": [
     "schedule",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "2026-12-31 badge batch 11: GREEN_VERIFIED on run 48196924975 - The dispatch script ran with the picks whitelist loaded (8 core, 5 incubator, 11 kill-list), the safety filters removed all 16 candidate signals (low_conf=16), and it posted the explicit no-picks status to master-picks (HTTP 204).",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"2026-12-31 badge batch 11: GREEN_VERIFIED on run 48196924975 - The dispatch script ran with the picks whitelist loaded (\". Last completed run 48196924975 (success, 2026-12-09T00:43:59Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || 2026-12-31 badge batch 11: GREEN_VERIFIED on run 48196924975 - The dispatch script ran with the picks whitelist loaded (8 core, 5 incubator, 11 kill-list), the safety filters removed all 16 candidate signals (low_conf=16), and it posted the explicit no-picks status to master-picks (HTTP 204).",
    "workflow_state": "disabled_manually"
   },
   {
@@ -13526,14 +13526,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 2,
    "slug": "poc-picks-checkpoint",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success | event_type -> workflow_dispatch 2026-12-09: the stored workflow.yml says '2026-12-08 schedule hygiene: the two dated crons (2026-07-18 and 2026-07-20) were July-2026-only and are now dead. Retired to manual dispatch'. No cron remains, yet meta declared a schedule.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success | event_type -> workflow_dispatch 2026-12-09: the stored workflow.yml says '2026-12\". Last completed run 45783318792 (success, 2026-11-26T08:27:31Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success | event_type -> workflow_dispatch 2026-12-09: the stored workflow.yml says '2026-12-08 schedule hygiene: the two dated crons (2026-07-18 and 2026-07-20) were July-2026-only and are now dead. Retired to manual dispatch'. No cron remains, yet meta declared a schedule.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -13604,14 +13604,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 4,
    "slug": "pod-equity-breakout-emit",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "local log 360 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: emit=success Log line 'rows appended: 25100 failed: 0' is success data.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"local log 360 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: emit=success Log line 'rows append\". Last completed run 45923973282 (success, 2026-11-27T01:41:58Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || local log 360 lines (1 job log(s)), ##[error]_actual=0 exit-fail=0 traceback=0; jobs: emit=success Log line 'rows appended: 25100 failed: 0' is success data.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -13815,7 +13815,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-28T05:58Z",
+   "reviewed_at": "2027-01-02T04:05Z",
    "shard": 0,
    "slug": "portfolio-trackers",
    "triggers": [
@@ -13823,7 +13823,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52227096954: Wrote 21 theory rows -> /home/runner/work/findtorontoevents_antigravity.ca/findtorontoevents_antigravity.ca/audit_dashboard/data/theory_tracker.json; Pushed 7807822d on index-only attempt 1",
+   "verdict_note": "run 53244355642: The theory-portfolio leg silently skips every benchmark symbol because yfinance is not installed in the job (`yfinance not installed -- skipping SPY/QQQ/IWM/TLT/GLD/XLE`) while the step stays green; `git add ... || true` is also masked. Real-money equity is $8",
    "workflow_state": "active"
   },
   {
@@ -13949,7 +13949,7 @@
     "source": "usage-export"
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-30T02:25:00Z",
+   "reviewed_at": "2027-01-02T04:05Z",
    "shard": 4,
    "slug": "prediction-quality-tracker",
    "triggers": [
@@ -13957,7 +13957,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "batch 135: run 52649114322 log-reviewed; held GREEN_VERIFIED",
+   "verdict_note": "run 53225117579: The metrics are alarming (direction accuracy 29.97%, Sharpe -6.70, 30d PnL -366%), and Binance Futures ping failed (BINANCE_FUTURES_DISABLED=True); the workflow itself ran and pushed correctly, so the verdict is about the pipeline, not the trading performance.",
    "workflow_state": "active"
   },
   {
@@ -14114,7 +14114,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-28T05:58Z",
+   "reviewed_at": "2027-01-02T04:05Z",
    "shard": 6,
    "slug": "provenance-verify",
    "triggers": [
@@ -14123,7 +14123,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52227805432: [main 0d2f5353] chore(provenance): chain n=0 head=none [skip ci];  \"resolution_chain_ok\": true; wrote reports/provenance/resolved_status.json",
+   "verdict_note": "run 53244997119: The ledger is empty (`chain n=0 head=none`, resolver `BLOCKED: pick ledger is empty. Nothing to resolve.`), so the gate passes vacuously; the resolver warning is by design (network must not fail the gate) but `--status || true` and `git add ... || true` are ma",
    "workflow_state": "active"
   },
   {
@@ -14466,7 +14466,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-30T02:25:00Z",
+   "reviewed_at": "2027-01-02T04:05Z",
    "shard": 6,
    "slug": "quick-guess-ml",
    "triggers": [
@@ -14474,7 +14474,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "batch 135: run 52661333907 log-reviewed; held GREEN_VERIFIED",
+   "verdict_note": "run 53240533794: HOLD MODE skipped every prediction because accuracy 36.2% is under the 50% threshold; the retrain changed accuracy by 0.00%, and the only pushed change was the model artifact (c162cd7b3..2aa2928fd). The run did what it was designed to do, but it produced no pr",
    "workflow_state": "active"
   },
   {
@@ -14529,14 +14529,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 2,
    "slug": "real_2hour_challenge",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success || 2026-12-10 recorded that the most recent dispatch (48223425766, 2026-12-09T03:46:35Z) was cancelled rather than failed, so last_completed_run now points at the last run that completed (45783347665, 2026-11-26T08:27:44Z, success). Verdict unchanged: cancellation is supersession, not a defect, and this corpus does not redden a row for it.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success || 2026-12-10 recorded that the most recent dispatch (48223425766, 2026-12-09T03:46\". Last completed run None (success, 2026-11-26T08:27:44Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success || 2026-12-10 recorded that the most recent dispatch (48223425766, 2026-12-09T03:46:35Z) was cancelled rather than failed, so last_completed_run now points at the last run that completed (45783347665, 2026-11-26T08:27:44Z, success). Verdict unchanged: cancellation is supersession, not a defect, and this corpus does not redden a row for it.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -14859,14 +14859,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 5,
    "slug": "resolver-step5-6-backfill",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success\". Last completed run 45740917859 (success, 2026-11-26T02:13:01Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success",
    "workflow_state": "disabled_manually"
   },
   {
@@ -14943,7 +14943,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-28T05:03Z",
+   "reviewed_at": "2027-01-02T04:05Z",
    "shard": 6,
    "slug": "riseoftheclaw-weekly-backtest",
    "triggers": [
@@ -14951,7 +14951,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52052074562: Loaded 99 symbols; Deployed 2 files to findtorontoevents.ca; caveat 3 delisted tickers (APT/GRT/MATIC-USD)",
+   "verdict_note": "run 52052074562: The backtest engine raises divide-by-zero / invalid-value RuntimeWarnings on several strategies, and the second deploy target is masked as `***` in the log; both deploys report 2 files uploaded.",
    "workflow_state": "active"
   },
   {
@@ -15069,14 +15069,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02T07:30Z",
    "shard": 7,
    "slug": "runner-smoke-test",
    "triggers": [
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "badge batch A (2027-01-02): run 48180267447 log-reviewed - gx10 runner reachable, deliberate warning surfaced",
    "workflow_state": "active"
   },
   {
@@ -15399,7 +15399,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-28T05:03Z",
+   "reviewed_at": "2027-01-02T04:05Z",
    "shard": 3,
    "slug": "secret-rotation-reminder",
    "triggers": [
@@ -15407,7 +15407,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 46615989161: Created rotation reminder issue #1254 for December 2026; closed #1167; caveat label 'security' not found",
+   "verdict_note": "run 53117961178: `gh issue create ... || true` and the close step are masked, so an API failure would still be green; this month the issue was created, matching open issue #2923.",
    "workflow_state": "active"
   },
   {
@@ -15619,7 +15619,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-28T05:03Z",
+   "reviewed_at": "2027-01-02T04:37:13Z",
    "shard": 0,
    "slug": "sign-coherence-gate",
    "triggers": [
@@ -15627,7 +15627,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52225846086: Scanned 33043 rows | Sign-flips found: 0 | Sign-coherence clean (0 flips). Resolver healthy.; commit [main f78f514c]",
+   "verdict_note": "batch 148: run 53089442519 log-reviewed (success, 2027-01-01T04:37:31Z); GREEN_VERIFIED held",
    "workflow_state": "active"
   },
   {
@@ -15661,7 +15661,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-30T02:25:00Z",
+   "reviewed_at": "2027-01-02T04:37:13Z",
    "shard": 4,
    "slug": "signal-engine",
    "triggers": [
@@ -15669,7 +15669,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "batch 135: run 52656591757 log-reviewed; held GREEN_VERIFIED",
+   "verdict_note": "batch 148: run 53246900404 log-reviewed (success, 2027-01-02T04:15:23Z); GREEN_VERIFIED held",
    "workflow_state": "active"
   },
   {
@@ -15703,7 +15703,7 @@
     "findings": []
    },
    "priority_quadrant": "Q2",
-   "reviewed_at": "2026-12-30T02:25:00Z",
+   "reviewed_at": "2027-01-02T04:37:13Z",
    "shard": 7,
    "slug": "signal-integrator",
    "triggers": [
@@ -15711,7 +15711,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "batch 135: run 52653802337 log-reviewed; held GREEN_VERIFIED",
+   "verdict_note": "batch 148: run 53247606872 log-reviewed (success, 2027-01-02T04:22:12Z); GREEN_VERIFIED held",
    "workflow_state": "active"
   },
   {
@@ -16246,14 +16246,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 2,
    "slug": "sports-betting-refresh",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success\". Last completed run 43779773270 (success, 2026-11-16T00:20:21Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success",
    "workflow_state": "disabled_manually"
   },
   {
@@ -16278,7 +16278,7 @@
    "path": ".github/workflows/sports-clv-closing-capture.yml",
    "priority": null,
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-30T02:58:00Z",
+   "reviewed_at": "2027-01-02",
    "shard": null,
    "slug": "sports-clv-closing-capture",
    "triggers": [
@@ -16286,7 +16286,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "run 52227738083: 71 passed in 0.55s; freshness gate rows=38 verdict=fresh ('38 row(s) in the last 25h'); caveat preserved_last.json artifact absent\n\nbatch 136 (2026-12-30): run 52665972829 log-reviewed -> GREEN_VERIFIED",
+   "verdict_note": "run 53256047226: 71 passed in 1.24s; artifact sports-clv-capture ID 18448806796 (507B); freshness rows=22 verdict=fresh ('22 row(s) in the last 25h'); caveat preserved_last.json artifact absent. See reviews/2027-01-02-log-evidence-sports-clv-closing-capture.md",
    "workflow_state": "active"
   },
   {
@@ -16328,14 +16328,14 @@
     ]
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 2,
    "slug": "sports-data-snapshots",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success\". Last completed run 43780854109 (success, 2026-11-16T00:31:13Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success",
    "workflow_state": "disabled_manually"
   },
   {
@@ -16363,14 +16363,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 4,
    "slug": "sports-forensics-weekly",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success\". Last completed run 42575069885 (success, 2026-11-09T06:45:58Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success",
    "workflow_state": "disabled_manually"
   },
   {
@@ -16398,14 +16398,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 2,
    "slug": "sports-prediction-market-sync",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success\". Last completed run 43756373683 (success, 2026-11-15T20:08:41Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success",
    "workflow_state": "disabled_manually"
   },
   {
@@ -16441,15 +16441,15 @@
     ]
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 3,
    "slug": "sports-smoke-and-e2e",
    "triggers": [
     "pull_request",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success\". Last completed run 43774227781 (success, 2026-11-15T23:20:00Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success",
    "workflow_state": "disabled_manually"
   },
   {
@@ -17071,7 +17071,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2027-01-02T04:37:13Z",
    "shard": 7,
    "slug": "strategy-perf-by-class-rebuild",
    "triggers": [
@@ -17079,7 +17079,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success | batch87 (2026-12-27): run 52113256715 verified - strategy_perf_by_class.json written (11 classes, 1094 cells) and Pushed 459f7c1a3 on index-only attempt 2 (attempt 1 lost the ref race)",
+   "verdict_note": "batch 148: run 53142992624 log-reviewed (success, 2027-01-01T13:09:30Z); GREEN_VERIFIED held",
    "workflow_state": "active"
   },
   {
@@ -17148,7 +17148,7 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2027-01-02T04:37:13Z",
    "shard": 7,
    "slug": "strategy-tribunal",
    "triggers": [
@@ -17156,7 +17156,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success | batch87 (2026-12-27): run 51803231498 verified - tribunal exit code: 0, weekly kill report committed (+266/-65) and Pushed successfully on attempt 1; report holds 3 KILL and several PROBATION rows",
+   "verdict_note": "batch 148: run 53155104863 log-reviewed (success, 2027-01-01T14:56:57Z); GREEN_VERIFIED held",
    "workflow_state": "active"
   },
   {
@@ -17233,7 +17233,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2027-01-02T04:37:13Z",
    "shard": 1,
    "slug": "swarm-janitor",
    "triggers": [
@@ -17241,7 +17241,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success | batch87 (2026-12-27): run 52055693349 verified - Expired 0 session(s) older than 168h. Reclaimed 0 B. / no janitor log changes (proven no-op, no commit)",
+   "verdict_note": "batch 148: run 53247063927 log-reviewed (success, 2027-01-02T04:16:58Z); GREEN_VERIFIED held",
    "workflow_state": "active"
   },
   {
@@ -17479,14 +17479,14 @@
     "findings": []
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 6,
    "slug": "test-fast",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success\". Last completed run 45783502986 (success, 2026-11-26T08:28:50Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success",
    "workflow_state": "disabled_manually"
   },
   {
@@ -17520,7 +17520,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2027-01-02T04:37:13Z",
    "shard": 3,
    "slug": "test-portfolios",
    "triggers": [
@@ -17528,7 +17528,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "in-parent batch review\n\n2026-12-27 22:20:00 EST badge batch 88 (hermes-deepseek-flash): run 52209323938: `TEST PORTFOLIO UPDATE — 2026-12-28 02:26 UTC` / `LEADER: Portfolio D: Best Per-Trade ($996.59, -0.34% ROI)` / `ba9c3586e..518009805  HEAD -> main` / `Pushed successfully on attempt 1`.",
+   "verdict_note": "batch 148: run 53247529796 log-reviewed (success, 2027-01-02T04:21:27Z); GREEN_VERIFIED held",
    "workflow_state": "active"
   },
   {
@@ -17618,14 +17618,14 @@
     ]
    },
    "priority_quadrant": "Q?",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02",
    "shard": 2,
    "slug": "torontoevent-algorithm-refresh",
    "triggers": [
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success | event_type -> workflow_dispatch 2026-12-09: stored workflow.yml has 'on: # schedule: # - cron: \"58 10 * * 0\"' COMMENTED OUT with only workflow_dispatch live; meta still declared a schedule.",
+   "verdict": "BY_DESIGN",
+   "verdict_note": "2027-01-02 BY_DESIGN (disabled_manually): re-measured via /actions/workflows - state=disabled_manually, so the workflow cannot run. Previous GREEN_VERIFIED rested on a run badge/note with no log review proving the current file: \"parallel review: recent runs success | event_type -> workflow_dispatch 2026-12-09: stored workflow.yml has 'on: # schedu\". Last completed run 47641426488 (success, 2026-12-06T11:00:18Z) stays as history. Re-enable + a fresh run with a cited log line before any promotion. || parallel review: recent runs success | event_type -> workflow_dispatch 2026-12-09: stored workflow.yml has 'on: # schedule: # - cron: \"58 10 * * 0\"' COMMENTED OUT with only workflow_dispatch live; meta still declared a schedule.",
    "workflow_state": "disabled_manually"
   },
   {
@@ -18050,7 +18050,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-27",
+   "reviewed_at": "2027-01-02T04:37:13Z",
    "shard": 7,
    "slug": "traditional-test-portfolios",
    "triggers": [
@@ -18058,7 +18058,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "RED->REMEDIATED. run 48073542863 (2026-12-08T13:45Z) cancelled at cap: compute 7s, 'Commit results' hung 14m23s, same safe_push.sh pipeline; fixed by 48c479da9. Post-fix green; median run 1.1 min against a 15 min cap.\n\n2026-12-27 22:20:00 EST badge batch 88 (hermes-deepseek-flash): run 52204581671: `[TradPortfolios] Running at 2026-12-28T01:47:15.864085+00:00` / `Results saved to .../alpha_engine/data/traditional_portfolio_results.json` / `[main 6be23eba] Auto-update traditional portfolios 2026-12-28 01:47 UTC [skip ci]` / `f9335eb33..c75bf556d  HEAD -> main` / `Pushed successfully on attempt 1`.",
+   "verdict_note": "batch 148: run 53190153004 log-reviewed (success, 2027-01-01T19:46:54Z); GREEN_VERIFIED held",
    "workflow_state": "active"
   },
   {
@@ -18260,7 +18260,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02T07:30Z",
    "shard": 1,
    "slug": "ueps_smoke_tests",
    "triggers": [
@@ -18268,7 +18268,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "badge batch A (2027-01-02): run 45783534142 log-reviewed - 171 passed",
    "workflow_state": "active"
   },
   {
@@ -18459,7 +18459,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02T07:30Z",
    "shard": 4,
    "slug": "validation-gates",
    "triggers": [
@@ -18467,8 +18467,8 @@
     "push",
     "workflow_dispatch"
    ],
-   "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict": "PROVISIONAL_GREEN",
+   "verdict_note": "badge batch A (2027-01-02): run 51495042724 green but no positive gate output in log",
    "workflow_state": "active"
   },
   {
@@ -18750,7 +18750,7 @@
     "findings": []
    },
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-09",
+   "reviewed_at": "2027-01-02T07:30Z",
    "shard": 5,
    "slug": "walkforward-gate",
    "triggers": [
@@ -18759,7 +18759,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "parallel review: recent runs success",
+   "verdict_note": "badge batch A (2027-01-02): run 50351524057 log-reviewed - 10 passed",
    "workflow_state": "active"
   },
   {
@@ -19319,7 +19319,7 @@
    "path": ".github/workflows/zero-job-run-guard.yml",
    "priority": null,
    "priority_quadrant": "Q4",
-   "reviewed_at": "2026-12-31",
+   "reviewed_at": "2027-01-02",
    "shard": 0,
    "slug": "zero-job-run-guard",
    "triggers": [
@@ -19327,7 +19327,7 @@
     "workflow_dispatch"
    ],
    "verdict": "GREEN_VERIFIED",
-   "verdict_note": "GREEN_VERIFIED run 52923419884: self-test OK, scanned 299 runs (40 failure job lookups), zero-job runs: 0; artifact 18313320272.",
+   "verdict_note": "run 53254004818: self-test OK, scanned 299 runs, zero-job runs: 0; artifact zero-job-runs ID 18447668179 (203B). See reviews/2027-01-02-log-evidence-zero-job-run-guard.md",
    "workflow_state": "active"
   }
  ]
