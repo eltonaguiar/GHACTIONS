@@ -1,15 +1,5 @@
-# Run evidence re-check - h103-forward-logger - run 46668893278
-
-- Verdict: **GREEN_VERIFIED**
-- Run: `46668893278` (schedule, main, 2026-12-01T14:34:12Z) resolved from this workflow's own `/actions/workflows/h103-forward-logger.yml/runs` endpoint
-- Mechanism: re-read the run's own log and quote verbatim timestamped runtime lines; source lines echoed into the log were rejected.
-
-```
-2026-12-01T14:35:17.2963401Z LOGGED 2026-12: hold ['SPY']  (forward n=6/100)
-2026-12-01T14:35:21.8117456Z Pushed successfully on attempt 1
-```
-
-- Note: Monthly cron: the logger recorded the 2026-12 forward sample (n=6 of 100) and pushed the log file. This is the newest main run; the monthly cadence explains its age.
-- Next run must show: next monthly run logging a new forward sample and pushing it
-
-- reviewer: hermes-deepseek-flash / backlog tick 2026-12-31T11:00 EST
+# h103-forward-logger - GREEN_VERIFIED
+**Review:** 2027-01-02 (badge-only backlog batch 155)
+**Verdict:** GREEN_VERIFIED - run 53151958244 success: the logger appended its record (jsonl at 6 lines) and the 'Commit forward-log record' step concluded success
+**Evidence:** reviews/2027-01-02-tick-run-53151958244-batch-155-h103-forward-logger.md
+**Next run must show:** the jsonl grows past 6 records, or the commit step prints the new commit sha (safe_push is quiet in the log, so the step conclusion is the push evidence).

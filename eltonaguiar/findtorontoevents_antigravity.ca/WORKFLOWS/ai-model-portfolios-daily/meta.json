@@ -1,107 +1,108 @@
 {
-  "category": "scheduled",
-  "claimed_by": null,
-  "cost": {
-    "avg_minutes_per_run": 5.0,
-    "failure_pct": 0.0,
-    "minutes": 30.0,
-    "runs": 6,
-    "source": "actions usage export (workflow minutes + failure rate)",
-    "wasted_minutes": 0.0,
-    "window": "2026-12 export (windows A+B)"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 5.0,
+  "failure_pct": 0.0,
+  "minutes": 30.0,
+  "runs": 6,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/ai-model-portfolios-daily/logs/",
+   "run_id": 47939493156
   },
-  "crons": 1,
-  "event_type": "schedule",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "runs/ai-model-portfolios-daily/logs/",
-      "run_id": 47939493156
-    },
-    "run_json": {
-      "jobs": 1,
-      "path": "runs/ai-model-portfolios-daily/jobs_47939493156.json",
-      "run_id": 47939493156
-    },
-    "workflow_yml": {
-      "sha256": "4c4388dff2179ea60ccdd14fd8a4d9fb565fcd22233195c8295455790c308c3a",
-      "bytes": 6278,
-      "git_blob_sha": "98bfe3d4ab4a4dd437b43bc3fcae71863acab4b9",
-      "captured_at": "2026-12-22T12:26:29Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/ai-model-portfolios-daily/jobs_47939493156.json",
+   "run_id": 47939493156
   },
-  "file": "ai-model-portfolios-daily.yml",
-  "kind": "active",
-  "last_completed_run": {
-    "id": 53051903755,
-    "conclusion": "success",
-    "at": "2026-12-31T23:06:47Z",
-    "branch": "main"
+  "workflow_yml": {
+   "sha256": "4c4388dff2179ea60ccdd14fd8a4d9fb565fcd22233195c8295455790c308c3a",
+   "bytes": 6278,
+   "git_blob_sha": "98bfe3d4ab4a4dd437b43bc3fcae71863acab4b9",
+   "captured_at": "2026-12-22T12:26:29Z",
+   "source": "origin/main sparse clone (.github/workflows)"
   },
-  "path": ".github/workflows/ai-model-portfolios-daily.yml",
-  "priority_quadrant": "Q4",
-  "reviewed_at": "2027-01-01",
-  "runtime_verified": true,
-  "schema": "gha-workflow/v1",
-  "shard": 4,
-  "slug": "ai-model-portfolios-daily",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
+  "review": "reviews\\2027-01-02-tick-run-53212775918-batch-155-ai-model-portfolios-daily.md"
+ },
+ "file": "ai-model-portfolios-daily.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "id": 53212775918,
+  "conclusion": "success",
+  "at": "2027-01-01T22:57:30Z",
+  "branch": "main"
+ },
+ "path": ".github/workflows/ai-model-portfolios-daily.yml",
+ "priority_quadrant": "Q4",
+ "reviewed_at": "2027-01-02",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 4,
+ "slug": "ai-model-portfolios-daily",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "run 53212775918 success: portfolio JSON family uploaded to the audit site over FTP and the commit pushed See reviews/2027-01-02-tick-run-53212775918-batch-155-ai-model-portfolios-daily.md.",
+ "workflow_state": "active",
+ "metrics_measured": {
+  "runs": 4,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_minutes": 6.19,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "priority": {
+  "quadrant": "Q4",
+  "reason": "failure 0.0% < 10.0% and runs 6 < 192 (p75 of source)",
+  "source": "usage-export",
+  "runs": 6,
+  "failure_rate": 0.0,
+  "avg_minutes": 5.0,
+  "flags": [],
+  "findings": []
+ },
+ "output_chain": {
+  "measured_utc": "2026-12-12T07:50Z",
+  "writes": "audit_dashboard/data/pf_portfolios.json (+ audit_dashboard/data/pf_portfolio_*.json)",
+  "on_main": true,
+  "non_writer_readers": 4,
+  "state": "empty-producer",
+  "note": "Readers measured 2026-12-12 on origin/main: 4 code files (*.py/*.php/*.js, writer tools/portfolios/export_json.py and docs excluded) reference pf_portfolios.json, and main holds a 60,549 B file from an earlier run. Run 48667670019 (2026-12-10T22:57Z) died at 'Run daily portfolio engine' (MySQL 2013 lost connection, then rollback on the dead connection raised pymysql InterfaceError); that step has no continue-on-error, so 'Export PF JSON snapshots' never ran and that day's snapshot was never produced. The verdict predates two green runs (48669995277, 48893745674) and is due a re-verdict."
+ },
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/data/pf_portfolios.json"
   ],
-  "verdict": "GREEN_VERIFIED",
-  "verdict_note": "GREEN_VERIFIED run 53051903755: pf_portfolios.json written, FTP upload confirmed, commit 57236958 pushed on attempt 1. Caveat: many per-symbol 429/404 data-source warnings.",
-  "workflow_state": "active",
-  "metrics_measured": {
-    "runs": 4,
-    "failures": 0,
-    "failure_rate": 0.0,
-    "avg_minutes": 6.19,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "priority": {
-    "quadrant": "Q4",
-    "reason": "failure 0.0% < 10.0% and runs 6 < 192 (p75 of source)",
-    "source": "usage-export",
-    "runs": 6,
-    "failure_rate": 0.0,
-    "avg_minutes": 5.0,
-    "flags": [],
-    "findings": []
-  },
-  "output_chain": {
-    "measured_utc": "2026-12-12T07:50Z",
-    "writes": "audit_dashboard/data/pf_portfolios.json (+ audit_dashboard/data/pf_portfolio_*.json)",
-    "on_main": true,
-    "non_writer_readers": 4,
-    "state": "empty-producer",
-    "note": "Readers measured 2026-12-12 on origin/main: 4 code files (*.py/*.php/*.js, writer tools/portfolios/export_json.py and docs excluded) reference pf_portfolios.json, and main holds a 60,549 B file from an earlier run. Run 48667670019 (2026-12-10T22:57Z) died at 'Run daily portfolio engine' (MySQL 2013 lost connection, then rollback on the dead connection raised pymysql InterfaceError); that step has no continue-on-error, so 'Export PF JSON snapshots' never ran and that day's snapshot was never produced. The verdict predates two green runs (48669995277, 48893745674) and is due a re-verdict."
-  },
-  "output_chain_auto": {
-    "derived_state": "wired",
-    "writes": [
-      "audit_dashboard/data/pf_portfolios.json"
-    ],
-    "missing_on_main": [],
+  "missing_on_main": [],
+  "non_writer_readers": 5,
+  "per_path": {
+   "audit_dashboard/data/pf_portfolios.json": {
     "non_writer_readers": 5,
-    "per_path": {
-      "audit_dashboard/data/pf_portfolios.json": {
-        "non_writer_readers": 5,
-        "sample": [
-          "tests/test_meta_effectiveness.py",
-          "tools/deploy_audit_files.py",
-          "tools/portfolios/export_json.py",
-          "tools/portfolios/meta_effectiveness.py",
-          "tools/strategy_admissibility_report.py"
-        ]
-      }
-    },
-    "runs_per_day": 1,
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+    "sample": [
+     "tests/test_meta_effectiveness.py",
+     "tools/deploy_audit_files.py",
+     "tools/portfolios/export_json.py",
+     "tools/portfolios/meta_effectiveness.py",
+     "tools/strategy_admissibility_report.py"
+    ]
+   }
   },
-  "last_verified_run_id": 53051903755,
-  "reviewed_by": "hermes-deepseek-flash",
-  "last_reviewed_utc": "2027-01-01T05:05:00Z"
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "last_verified_run_id": 53051903755,
+ "reviewed_by": "hermes-deepseek-flash",
+ "last_reviewed_utc": "2027-01-01T05:05:00Z"
 }

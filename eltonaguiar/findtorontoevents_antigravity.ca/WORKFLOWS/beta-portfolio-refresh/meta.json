@@ -1,94 +1,95 @@
 {
-  "category": "scheduled",
-  "claimed_by": null,
-  "cost": {
-    "avg_minutes_per_run": 1.0,
-    "failure_pct": 0.0,
-    "minutes": 1.0,
-    "runs": 1,
-    "source": "actions usage export (workflow minutes + failure rate)",
-    "wasted_minutes": 0.0,
-    "window": "2026-12 export (windows A+B)"
+ "category": "scheduled",
+ "claimed_by": null,
+ "cost": {
+  "avg_minutes_per_run": 1.0,
+  "failure_pct": 0.0,
+  "minutes": 1.0,
+  "runs": 1,
+  "source": "actions usage export (workflow minutes + failure rate)",
+  "wasted_minutes": 0.0,
+  "window": "2026-12 export (windows A+B)"
+ },
+ "crons": 1,
+ "event_type": "schedule",
+ "evidence": {
+  "log": {
+   "files": 1,
+   "path": "runs/beta-portfolio-refresh/logs/",
+   "run_id": 46591557410
   },
-  "crons": 1,
-  "event_type": "schedule",
-  "evidence": {
-    "log": {
-      "files": 1,
-      "path": "runs/beta-portfolio-refresh/logs/",
-      "run_id": 46591557410
-    },
-    "run_json": {
-      "jobs": 1,
-      "path": "runs/beta-portfolio-refresh/jobs_46591557410.json",
-      "run_id": 46591557410
-    },
-    "workflow_yml": {
-      "sha256": "45575526af7f1c7feccd6d26ae7fb991a8334dacc4ae1dd86f119d7ff426718c",
-      "bytes": 5095,
-      "git_blob_sha": "8e81ade7c126cbd2608109b4817e00fdfa287dac",
-      "captured_at": "2026-12-22T12:26:30Z",
-      "source": "origin/main sparse clone (.github/workflows)"
-    }
+  "run_json": {
+   "jobs": 1,
+   "path": "runs/beta-portfolio-refresh/jobs_46591557410.json",
+   "run_id": 46591557410
   },
-  "file": "beta-portfolio-refresh.yml",
-  "kind": "active",
-  "last_completed_run": {
-    "at": "2026-12-01T06:35:47Z",
-    "branch": "main",
-    "conclusion": "success",
-    "id": 46591557410
+  "workflow_yml": {
+   "sha256": "45575526af7f1c7feccd6d26ae7fb991a8334dacc4ae1dd86f119d7ff426718c",
+   "bytes": 5095,
+   "git_blob_sha": "8e81ade7c126cbd2608109b4817e00fdfa287dac",
+   "captured_at": "2026-12-22T12:26:30Z",
+   "source": "origin/main sparse clone (.github/workflows)"
   },
-  "metrics_measured": {
-    "avg_minutes": 0.87,
-    "failure_rate": 0.0,
-    "failures": 0,
-    "runs": 2,
-    "source": "gha_job_tracker.sqlite3"
-  },
-  "path": ".github/workflows/beta-portfolio-refresh.yml",
-  "priority": {
-    "avg_minutes": 0.87,
-    "failure_rate": 0.0,
-    "findings": [],
-    "flags": [],
-    "quadrant": "Q?",
-    "reason": "sample too small (n=2 < 5) - not evidence of low value",
-    "runs": 2,
-    "source": "tracker"
-  },
-  "priority_quadrant": "Q?",
-  "reviewed_at": "2026-12-31",
-  "runtime_verified": true,
-  "schema": "gha-workflow/v1",
-  "shard": 2,
-  "slug": "beta-portfolio-refresh",
-  "triggers": [
-    "schedule",
-    "workflow_dispatch"
+  "review": "reviews\\2027-01-02-tick-run-53100099678-batch-155-beta-portfolio-refresh.md"
+ },
+ "file": "beta-portfolio-refresh.yml",
+ "kind": "active",
+ "last_completed_run": {
+  "id": 53100099678,
+  "conclusion": "success",
+  "at": "2027-01-01T06:23:03Z",
+  "branch": "main"
+ },
+ "metrics_measured": {
+  "avg_minutes": 0.87,
+  "failure_rate": 0.0,
+  "failures": 0,
+  "runs": 2,
+  "source": "gha_job_tracker.sqlite3"
+ },
+ "path": ".github/workflows/beta-portfolio-refresh.yml",
+ "priority": {
+  "avg_minutes": 0.87,
+  "failure_rate": 0.0,
+  "findings": [],
+  "flags": [],
+  "quadrant": "Q?",
+  "reason": "sample too small (n=2 < 5) - not evidence of low value",
+  "runs": 2,
+  "source": "tracker"
+ },
+ "priority_quadrant": "Q?",
+ "reviewed_at": "2027-01-02",
+ "runtime_verified": true,
+ "schema": "gha-workflow/v1",
+ "shard": 2,
+ "slug": "beta-portfolio-refresh",
+ "triggers": [
+  "schedule",
+  "workflow_dispatch"
+ ],
+ "verdict": "GREEN_VERIFIED",
+ "verdict_note": "run 53100099678 success: beta_portfolio_status.json regenerated, committed as 880ce41d, and pushed See reviews/2027-01-02-tick-run-53100099678-batch-155-beta-portfolio-refresh.md.",
+ "workflow_state": "active",
+ "output_chain_auto": {
+  "derived_state": "wired",
+  "writes": [
+   "audit_dashboard/data/beta_portfolio_status.json"
   ],
-  "verdict": "GREEN_VERIFIED",
-  "verdict_note": "GREEN_VERIFIED run 46591557410: the newest main run (2026-12-01) refreshed and pushed portfolio state on attempt 1. The run is 30 days old and nothing newer exists, so the verdict describes that run only.",
-  "workflow_state": "active",
-  "output_chain_auto": {
-    "derived_state": "wired",
-    "writes": [
-      "audit_dashboard/data/beta_portfolio_status.json"
-    ],
-    "missing_on_main": [],
+  "missing_on_main": [],
+  "non_writer_readers": 1,
+  "per_path": {
+   "audit_dashboard/data/beta_portfolio_status.json": {
     "non_writer_readers": 1,
-    "per_path": {
-      "audit_dashboard/data/beta_portfolio_status.json": {
-        "non_writer_readers": 1,
-        "sample": [
-          "tools/beta_portfolio_tracker.py"
-        ]
-      }
-    },
-    "runs_per_day": 1,
-    "measured_utc": "2026-12-10",
-    "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+    "sample": [
+     "tools/beta_portfolio_tracker.py"
+    ]
+   }
   },
-  "last_verified_run_id": 46591557410,
-  "reviewed_by": "hermes-deepseek-flash"
+  "runs_per_day": 1,
+  "measured_utc": "2026-12-10",
+  "method": "git add paths in the stored workflow.yml; readers = git grep of each basename in *.py/*.php/*.js on origin/main"
+ },
+ "last_verified_run_id": 46591557410,
+ "reviewed_by": "hermes-deepseek-flash"
 }
